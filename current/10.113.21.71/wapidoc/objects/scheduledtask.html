@@ -1,0 +1,964 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>scheduledtask : Scheduled Task object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="search : Search object." href="search.html" />
+    <link rel="prev" title="scavengingtask : DNS scavenging task object." href="scavengingtask.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="search.html" title="search : Search object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="scavengingtask.html" title="scavengingtask : DNS scavenging task object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="scheduledtask.html">scheduledtask : Scheduled Task object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-scheduledtask"></span><section id="scheduledtask-scheduled-task-object">
+<h1>scheduledtask : Scheduled Task object.<a class="headerlink" href="scheduledtask.html#scheduledtask-scheduled-task-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents a scheduled task.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="scheduledtask.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to scheduledtask are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a scheduled task object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The Task ID of the task</p></li>
+<li><p>Execution status of the task</p></li>
+</ul>
+</div></blockquote>
+<p>Example: scheduledtask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:12/PENDING</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="scheduledtask.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="scheduledtask.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>approval_status, execution_status, task_id</strong>.</p>
+<section id="approval-status">
+<h3>approval_status<a class="headerlink" href="scheduledtask.html#approval-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-approval-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.approval_status">
+<span class="sig-name descname"><span class="pre">approval_status</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.approval_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The approval status of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>APPROVED</p></li>
+<li><p>NONE</p></li>
+<li><p>PENDING</p></li>
+<li><p>REJECTED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The approval_status is part of the base object.</p>
+</section>
+<section id="approver">
+<h3>approver<a class="headerlink" href="scheduledtask.html#approver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-approver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.approver">
+<span class="sig-name descname"><span class="pre">approver</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.approver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The approver of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The approver cannot be updated.</p>
+<p>approver cannot be written.</p>
+</section>
+<section id="approver-comment">
+<h3>approver_comment<a class="headerlink" href="scheduledtask.html#approver-comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-approver-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.approver_comment">
+<span class="sig-name descname"><span class="pre">approver_comment</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.approver_comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The comment specified by the approver of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="automatic-restart">
+<h3>automatic_restart<a class="headerlink" href="scheduledtask.html#automatic-restart" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-automatic-restart"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.automatic_restart">
+<span class="sig-name descname"><span class="pre">automatic_restart</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.automatic_restart" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates whether there will be an automatic restart when the
+appliance executes the task.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="changed-objects">
+<h3>changed_objects<a class="headerlink" href="scheduledtask.html#changed-objects" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-changed-objects"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.changed_objects">
+<span class="sig-name descname"><span class="pre">changed_objects</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.changed_objects" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A list of objects that are affected by the task.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-changedobject"><span class="std std-ref">Changed object information</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The changed_objects cannot be updated.</p>
+<p>changed_objects cannot be written.</p>
+</section>
+<section id="dependent-tasks">
+<h3>dependent_tasks<a class="headerlink" href="scheduledtask.html#dependent-tasks" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-dependent-tasks"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.dependent_tasks">
+<span class="sig-name descname"><span class="pre">dependent_tasks</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.dependent_tasks" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this scheduled task has dependent tasks, their references will be
+returned in this field.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="scheduledtask.html#"><span class="doc">scheduledtask</span></a> object array.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dependent_tasks cannot be updated.</p>
+<p>dependent_tasks cannot be written.</p>
+</section>
+<section id="execute-now">
+<h3>execute_now<a class="headerlink" href="scheduledtask.html#execute-now" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-execute-now"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.execute_now">
+<span class="sig-name descname"><span class="pre">execute_now</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.execute_now" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this field is set to True the specified task will be
+executed immediately.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>execute_now is not readable.</p>
+</section>
+<section id="execution-details">
+<h3>execution_details<a class="headerlink" href="scheduledtask.html#execution-details" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-execution-details"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.execution_details">
+<span class="sig-name descname"><span class="pre">execution_details</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.execution_details" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Messages generated by the execution of the scheduled task
+after its completion.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The execution_details cannot be updated.</p>
+<p>execution_details cannot be written.</p>
+</section>
+<section id="execution-details-type">
+<h3>execution_details_type<a class="headerlink" href="scheduledtask.html#execution-details-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-execution-details-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.execution_details_type">
+<span class="sig-name descname"><span class="pre">execution_details_type</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.execution_details_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of details generated by the execution of the scheduled task
+after its completion.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NONE</p></li>
+<li><p>WARNING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The execution_details_type cannot be updated.</p>
+<p>execution_details_type cannot be written.</p>
+</section>
+<section id="execution-status">
+<h3>execution_status<a class="headerlink" href="scheduledtask.html#execution-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-execution-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.execution_status">
+<span class="sig-name descname"><span class="pre">execution_status</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.execution_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The execution status of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMPLETED</p></li>
+<li><p>FAILED</p></li>
+<li><p>PENDING</p></li>
+<li><p>WAITING_EXECUTION</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The execution_status is part of the base object.</p>
+<p>The execution_status cannot be updated.</p>
+<p>execution_status cannot be written.</p>
+</section>
+<section id="execution-time">
+<h3>execution_time<a class="headerlink" href="scheduledtask.html#execution-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-execution-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.execution_time">
+<span class="sig-name descname"><span class="pre">execution_time</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.execution_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time when the appliance executed the task.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The execution_time cannot be updated.</p>
+<p>execution_time cannot be written.</p>
+</section>
+<section id="is-network-insight-task">
+<h3>is_network_insight_task<a class="headerlink" href="scheduledtask.html#is-network-insight-task" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-is-network-insight-task"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.is_network_insight_task">
+<span class="sig-name descname"><span class="pre">is_network_insight_task</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.is_network_insight_task" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates whether this is a Network Insight scheduled task.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The is_network_insight_task cannot be updated.</p>
+<p>is_network_insight_task cannot be written.</p>
+</section>
+<section id="member">
+<h3>member<a class="headerlink" href="scheduledtask.html#member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.member">
+<span class="sig-name descname"><span class="pre">member</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The member where this task was created.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The member cannot be updated.</p>
+<p>member cannot be written.</p>
+</section>
+<section id="predecessor-task">
+<h3>predecessor_task<a class="headerlink" href="scheduledtask.html#predecessor-task" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-predecessor-task"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.predecessor_task">
+<span class="sig-name descname"><span class="pre">predecessor_task</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.predecessor_task" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this scheduled task has a predecessor task set, its reference
+will be returned in this field.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The predecessor_task cannot be updated.</p>
+<p>predecessor_task cannot be written.</p>
+</section>
+<section id="re-execute-task">
+<h3>re_execute_task<a class="headerlink" href="scheduledtask.html#re-execute-task" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-re-execute-task"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.re_execute_task">
+<span class="sig-name descname"><span class="pre">re_execute_task</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.re_execute_task" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True, if the scheduled task is a Network Insight task
+and it failed, a new task will be cloned from this task and re-executed.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="scheduled-time">
+<h3>scheduled_time<a class="headerlink" href="scheduledtask.html#scheduled-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-scheduled-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.scheduled_time">
+<span class="sig-name descname"><span class="pre">scheduled_time</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.scheduled_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time when the task is scheduled to occur.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The scheduled time</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+</section>
+<section id="submit-time">
+<h3>submit_time<a class="headerlink" href="scheduledtask.html#submit-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-submit-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.submit_time">
+<span class="sig-name descname"><span class="pre">submit_time</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.submit_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time when the task was submitted.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The submit_time cannot be updated.</p>
+<p>submit_time cannot be written.</p>
+</section>
+<section id="submitter">
+<h3>submitter<a class="headerlink" href="scheduledtask.html#submitter" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-submitter"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.submitter">
+<span class="sig-name descname"><span class="pre">submitter</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.submitter" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The submitter of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The submitter cannot be updated.</p>
+<p>submitter cannot be written.</p>
+</section>
+<section id="submitter-comment">
+<h3>submitter_comment<a class="headerlink" href="scheduledtask.html#submitter-comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-submitter-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.submitter_comment">
+<span class="sig-name descname"><span class="pre">submitter_comment</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.submitter_comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The comment specified by the submitter of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="task-id">
+<h3>task_id<a class="headerlink" href="scheduledtask.html#task-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-task-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.task_id">
+<span class="sig-name descname"><span class="pre">task_id</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.task_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The task ID.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The task_id is part of the base object.</p>
+<p>The task_id cannot be updated.</p>
+<p>task_id cannot be written.</p>
+</section>
+<section id="task-type">
+<h3>task_type<a class="headerlink" href="scheduledtask.html#task-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-task-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.task_type">
+<span class="sig-name descname"><span class="pre">task_type</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.task_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The task type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>OBJECT_CHANGE</p></li>
+<li><p>PORT_CONTROL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The task_type cannot be updated.</p>
+<p>task_type cannot be written.</p>
+</section>
+<section id="ticket-number">
+<h3>ticket_number<a class="headerlink" href="scheduledtask.html#ticket-number" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-ticket-number"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.ticket_number">
+<span class="sig-name descname"><span class="pre">ticket_number</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.ticket_number" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The task ticket number.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ticket_number cannot be updated.</p>
+<p>ticket_number cannot be written.</p>
+</section>
+</section>
+<section id="search-only-fields">
+<h2>Search-only Fields<a class="headerlink" href="scheduledtask.html#search-only-fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
+<section id="changed-objects-action">
+<h3>changed_objects.action<a class="headerlink" href="scheduledtask.html#changed-objects-action" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-changed-objects-action"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.changed_objects.action">
+<span class="sig-prename descclassname"><span class="pre">changed_objects.</span></span><span class="sig-name descname"><span class="pre">action</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.changed_objects.action" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The action to search for, valid values are:</p>
+<ul class="simple">
+<li><p>Convert IPv4 Lease</p></li>
+<li><p>Delete</p></li>
+<li><p>Restart Services</p></li>
+<li><p>Add</p></li>
+<li><p>Convert IPv6 Lease</p></li>
+<li><p>Lock/Unlock Zone</p></li>
+<li><p>Reset Grid</p></li>
+<li><p>Configure Grid</p></li>
+<li><p>Restart Services</p></li>
+<li><p>Network Discovery</p></li>
+<li><p>Upgrade Grid</p></li>
+<li><p>Modify</p></li>
+</ul>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>changed_objects.action is a search-only field.</p>
+</section>
+<section id="changed-objects-name">
+<h3>changed_objects.name<a class="headerlink" href="scheduledtask.html#changed-objects-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-changed-objects-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.changed_objects.name">
+<span class="sig-prename descclassname"><span class="pre">changed_objects.</span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.changed_objects.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the changed object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>changed_objects.name is a search-only field.</p>
+</section>
+<section id="changed-objects-object-type">
+<h3>changed_objects.object_type<a class="headerlink" href="scheduledtask.html#changed-objects-object-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-changed-objects-object-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.changed_objects.object_type">
+<span class="sig-prename descclassname"><span class="pre">changed_objects.</span></span><span class="sig-name descname"><span class="pre">object_type</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.changed_objects.object_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The WAPI object type of the specified object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>changed_objects.object_type is a search-only field.</p>
+</section>
+<section id="changed-objects-type">
+<h3>changed_objects.type<a class="headerlink" href="scheduledtask.html#changed-objects-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="scheduledtask-changed-objects-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="scheduledtask.changed_objects.type">
+<span class="sig-prename descclassname"><span class="pre">changed_objects.</span></span><span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="scheduledtask.html#scheduledtask.changed_objects.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The object type. Following are samples of valid type values:</p>
+<ul class="simple">
+<li><p>A Record</p></li>
+<li><p>AAAA Record</p></li>
+<li><p>Authoritative Zone</p></li>
+<li><p>Bulk Host</p></li>
+<li><p>CNAME Record</p></li>
+<li><p>Delegated Zone</p></li>
+<li><p>DHCP Range</p></li>
+<li><p>DNAME Record</p></li>
+<li><p>DNS View</p></li>
+<li><p>Fixed Address</p></li>
+<li><p>Forward Zone</p></li>
+<li><p>Host Record</p></li>
+<li><p>IPv4 Network</p></li>
+<li><p>IPv4 Network Container</p></li>
+<li><p>IPv6 Network</p></li>
+<li><p>IPv6 Network Container</p></li>
+<li><p>MX Record</p></li>
+<li><p>NS Record</p></li>
+<li><p>PTR Record</p></li>
+<li><p>Reservation</p></li>
+<li><p>Roaming Host</p></li>
+<li><p>Shared A Record</p></li>
+<li><p>Shared AAAA Record</p></li>
+<li><p>Shared MX Record</p></li>
+<li><p>Shared Network</p></li>
+<li><p>Shared Record Group</p></li>
+<li><p>Shared SRV Record</p></li>
+<li><p>Shared TXT Record</p></li>
+<li><p>SRV Record</p></li>
+<li><p>Stub Zone</p></li>
+<li><p>TXT Record</p></li>
+</ul>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>changed_objects.type is a search-only field.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="scheduledtask.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>approval_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>approver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>approver_comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>automatic_restart</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>changed_objects</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dependent_tasks</p></td>
+<td><p>[obj]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>execute_now</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>execution_details</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>execution_details_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>execution_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>execution_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>&lt; = &gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_network_insight_task</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>member</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>predecessor_task</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>re_execute_task</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>scheduled_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>&lt; = &gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>submit_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>&lt; = &gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>submitter</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>submitter_comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>task_id</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>task_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ticket_number</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List<a class="headerlink" href="scheduledtask.html#search-only-fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>changed_objects.action</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>changed_objects.name</p></td>
+<td><p>String</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>changed_objects.object_type</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>changed_objects.type</p></td>
+<td><p>String</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="scheduledtask.html#">scheduledtask : Scheduled Task object.</a><ul>
+<li><a class="reference internal" href="scheduledtask.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="scheduledtask.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="scheduledtask.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="scheduledtask.html#approval-status">approval_status</a></li>
+<li><a class="reference internal" href="scheduledtask.html#approver">approver</a></li>
+<li><a class="reference internal" href="scheduledtask.html#approver-comment">approver_comment</a></li>
+<li><a class="reference internal" href="scheduledtask.html#automatic-restart">automatic_restart</a></li>
+<li><a class="reference internal" href="scheduledtask.html#changed-objects">changed_objects</a></li>
+<li><a class="reference internal" href="scheduledtask.html#dependent-tasks">dependent_tasks</a></li>
+<li><a class="reference internal" href="scheduledtask.html#execute-now">execute_now</a></li>
+<li><a class="reference internal" href="scheduledtask.html#execution-details">execution_details</a></li>
+<li><a class="reference internal" href="scheduledtask.html#execution-details-type">execution_details_type</a></li>
+<li><a class="reference internal" href="scheduledtask.html#execution-status">execution_status</a></li>
+<li><a class="reference internal" href="scheduledtask.html#execution-time">execution_time</a></li>
+<li><a class="reference internal" href="scheduledtask.html#is-network-insight-task">is_network_insight_task</a></li>
+<li><a class="reference internal" href="scheduledtask.html#member">member</a></li>
+<li><a class="reference internal" href="scheduledtask.html#predecessor-task">predecessor_task</a></li>
+<li><a class="reference internal" href="scheduledtask.html#re-execute-task">re_execute_task</a></li>
+<li><a class="reference internal" href="scheduledtask.html#scheduled-time">scheduled_time</a></li>
+<li><a class="reference internal" href="scheduledtask.html#submit-time">submit_time</a></li>
+<li><a class="reference internal" href="scheduledtask.html#submitter">submitter</a></li>
+<li><a class="reference internal" href="scheduledtask.html#submitter-comment">submitter_comment</a></li>
+<li><a class="reference internal" href="scheduledtask.html#task-id">task_id</a></li>
+<li><a class="reference internal" href="scheduledtask.html#task-type">task_type</a></li>
+<li><a class="reference internal" href="scheduledtask.html#ticket-number">ticket_number</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="scheduledtask.html#search-only-fields">Search-only Fields</a><ul>
+<li><a class="reference internal" href="scheduledtask.html#changed-objects-action">changed_objects.action</a></li>
+<li><a class="reference internal" href="scheduledtask.html#changed-objects-name">changed_objects.name</a></li>
+<li><a class="reference internal" href="scheduledtask.html#changed-objects-object-type">changed_objects.object_type</a></li>
+<li><a class="reference internal" href="scheduledtask.html#changed-objects-type">changed_objects.type</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="scheduledtask.html#fields-list">Fields List</a></li>
+<li><a class="reference internal" href="scheduledtask.html#search-only-fields-list">Search-only Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="scavengingtask.html"
+                        title="previous chapter">scavengingtask : DNS scavenging task object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="search.html"
+                        title="next chapter">search : Search object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="search.html" title="search : Search object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="scavengingtask.html" title="scavengingtask : DNS scavenging task object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="scheduledtask.html">scheduledtask : Scheduled Task object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

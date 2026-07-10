@@ -1,0 +1,842 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>parentalcontrol:subscriberrecord : Parental control subscriber record object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="parentalcontrol:subscribersite : Subscriber site parental control properties object." href="parentalcontrol.subscribersite.html" />
+    <link rel="prev" title="parentalcontrol:subscriber : The parental control subscriber object." href="parentalcontrol.subscriber.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.subscribersite.html" title="parentalcontrol:subscribersite : Subscriber site parental control properties object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.subscriber.html" title="parentalcontrol:subscriber : The parental control subscriber object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="parentalcontrol.subscriberrecord.html">parentalcontrol:subscriberrecord : Parental control subscriber record object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-parentalcontrol:subscriberrecord"></span><section id="parentalcontrol-subscriberrecord-parental-control-subscriber-record-object">
+<h1>parentalcontrol:subscriberrecord : Parental control subscriber record object.<a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol-subscriberrecord-parental-control-subscriber-record-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents a set of parental control properties for
+subscriber record.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="parentalcontrol.subscriberrecord.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to parentalcontrol:subscriberrecord are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>IP/Prefix/LocalId/IPSD</em> part of the subscriberrecord object
+reference has the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>IP: IP Address of the subscriberrecord.</p></li>
+<li><p>Prefix: Prefix length for IP Address of the subscriberrecord.</p></li>
+<li><p>LocalId: Local Id of the subscriberrecord.</p></li>
+<li><p>IPSD: IP Address Space Discriminator of the subscriberrecord.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><dl class="simple">
+<dt>“parentalcontrol:subscriberrecord/</dt><dd><dl class="simple">
+<dt>MTAuMTAuMTAuMTAkMzIkYTBiMGMwZDBlMGYwJEJMUg:10.10.10.10/32/</dt><dd><p>a0b0c0d0e0f0/BLR”</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="parentalcontrol.subscriberrecord.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="parentalcontrol.subscriberrecord.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>accounting_session_id, ip_addr, ipsd, localid, prefix, site, subscriber_id</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ip_addr</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>ipsd</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>localid</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>prefix</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>site</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>subscriber_id</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="accounting-session-id">
+<h3>accounting_session_id<a class="headerlink" href="parentalcontrol.subscriberrecord.html#accounting-session-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-accounting-session-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.accounting_session_id">
+<span class="sig-name descname"><span class="pre">accounting_session_id</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.accounting_session_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>accounting_session_id</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The accounting_session_id is part of the base object.</p>
+</section>
+<section id="alt-ip-addr">
+<h3>alt_ip_addr<a class="headerlink" href="parentalcontrol.subscriberrecord.html#alt-ip-addr" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-alt-ip-addr"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.alt_ip_addr">
+<span class="sig-name descname"><span class="pre">alt_ip_addr</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.alt_ip_addr" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>alt_ip_addr</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ans0">
+<h3>ans0<a class="headerlink" href="parentalcontrol.subscriberrecord.html#ans0" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-ans0"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.ans0">
+<span class="sig-name descname"><span class="pre">ans0</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.ans0" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>ans0</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ans1">
+<h3>ans1<a class="headerlink" href="parentalcontrol.subscriberrecord.html#ans1" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-ans1"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.ans1">
+<span class="sig-name descname"><span class="pre">ans1</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.ans1" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>ans1</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ans2">
+<h3>ans2<a class="headerlink" href="parentalcontrol.subscriberrecord.html#ans2" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-ans2"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.ans2">
+<span class="sig-name descname"><span class="pre">ans2</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.ans2" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>ans2</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ans3">
+<h3>ans3<a class="headerlink" href="parentalcontrol.subscriberrecord.html#ans3" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-ans3"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.ans3">
+<span class="sig-name descname"><span class="pre">ans3</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.ans3" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>ans3</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ans4">
+<h3>ans4<a class="headerlink" href="parentalcontrol.subscriberrecord.html#ans4" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-ans4"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.ans4">
+<span class="sig-name descname"><span class="pre">ans4</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.ans4" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>ans4</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="black-list">
+<h3>black_list<a class="headerlink" href="parentalcontrol.subscriberrecord.html#black-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-black-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.black_list">
+<span class="sig-name descname"><span class="pre">black_list</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.black_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>black_list</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="bwflag">
+<h3>bwflag<a class="headerlink" href="parentalcontrol.subscriberrecord.html#bwflag" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-bwflag"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.bwflag">
+<span class="sig-name descname"><span class="pre">bwflag</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.bwflag" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>bwflag</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dynamic-category-policy">
+<h3>dynamic_category_policy<a class="headerlink" href="parentalcontrol.subscriberrecord.html#dynamic-category-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-dynamic-category-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.dynamic_category_policy">
+<span class="sig-name descname"><span class="pre">dynamic_category_policy</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.dynamic_category_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>dynamic_category_policy</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="flags">
+<h3>flags<a class="headerlink" href="parentalcontrol.subscriberrecord.html#flags" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-flags"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.flags">
+<span class="sig-name descname"><span class="pre">flags</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.flags" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>flags</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ip-addr">
+<h3>ip_addr<a class="headerlink" href="parentalcontrol.subscriberrecord.html#ip-addr" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-ip-addr"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.ip_addr">
+<span class="sig-name descname"><span class="pre">ip_addr</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.ip_addr" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>ip_addr</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The ip_addr is part of the base object.</p>
+</section>
+<section id="ipsd">
+<h3>ipsd<a class="headerlink" href="parentalcontrol.subscriberrecord.html#ipsd" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-ipsd"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.ipsd">
+<span class="sig-name descname"><span class="pre">ipsd</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.ipsd" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>ipsd</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The ipsd is part of the base object.</p>
+</section>
+<section id="localid">
+<h3>localid<a class="headerlink" href="parentalcontrol.subscriberrecord.html#localid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-localid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.localid">
+<span class="sig-name descname"><span class="pre">localid</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.localid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>localid</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The localid is part of the base object.</p>
+</section>
+<section id="nas-contextual">
+<h3>nas_contextual<a class="headerlink" href="parentalcontrol.subscriberrecord.html#nas-contextual" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-nas-contextual"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.nas_contextual">
+<span class="sig-name descname"><span class="pre">nas_contextual</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.nas_contextual" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>nas_contextual</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="op-code">
+<h3>op_code<a class="headerlink" href="parentalcontrol.subscriberrecord.html#op-code" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-op-code"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.op_code">
+<span class="sig-name descname"><span class="pre">op_code</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.op_code" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>op_code</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="parental-control-policy">
+<h3>parental_control_policy<a class="headerlink" href="parentalcontrol.subscriberrecord.html#parental-control-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-parental-control-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.parental_control_policy">
+<span class="sig-name descname"><span class="pre">parental_control_policy</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.parental_control_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>parental_control_policy</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="prefix">
+<h3>prefix<a class="headerlink" href="parentalcontrol.subscriberrecord.html#prefix" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-prefix"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.prefix">
+<span class="sig-name descname"><span class="pre">prefix</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.prefix" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>prefix</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The prefix is part of the base object.</p>
+</section>
+<section id="proxy-all">
+<h3>proxy_all<a class="headerlink" href="parentalcontrol.subscriberrecord.html#proxy-all" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-proxy-all"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.proxy_all">
+<span class="sig-name descname"><span class="pre">proxy_all</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.proxy_all" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>proxy_all</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="site">
+<h3>site<a class="headerlink" href="parentalcontrol.subscriberrecord.html#site" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-site"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.site">
+<span class="sig-name descname"><span class="pre">site</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.site" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>site</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The site is part of the base object.</p>
+</section>
+<section id="subscriber-id">
+<h3>subscriber_id<a class="headerlink" href="parentalcontrol.subscriberrecord.html#subscriber-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-subscriber-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.subscriber_id">
+<span class="sig-name descname"><span class="pre">subscriber_id</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.subscriber_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>subscriber_id</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The subscriber_id is part of the base object.</p>
+</section>
+<section id="subscriber-secure-policy">
+<h3>subscriber_secure_policy<a class="headerlink" href="parentalcontrol.subscriberrecord.html#subscriber-secure-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-subscriber-secure-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.subscriber_secure_policy">
+<span class="sig-name descname"><span class="pre">subscriber_secure_policy</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.subscriber_secure_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>subscriber_secure_policy</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="unknown-category-policy">
+<h3>unknown_category_policy<a class="headerlink" href="parentalcontrol.subscriberrecord.html#unknown-category-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-unknown-category-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.unknown_category_policy">
+<span class="sig-name descname"><span class="pre">unknown_category_policy</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.unknown_category_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>unknown_category_policy</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="white-list">
+<h3>white_list<a class="headerlink" href="parentalcontrol.subscriberrecord.html#white-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-white-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.white_list">
+<span class="sig-name descname"><span class="pre">white_list</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.white_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>white_list</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="wpc-category-policy">
+<h3>wpc_category_policy<a class="headerlink" href="parentalcontrol.subscriberrecord.html#wpc-category-policy" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="parentalcontrol-subscriberrecord-wpc-category-policy"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="parentalcontrol:subscriberrecord.wpc_category_policy">
+<span class="sig-name descname"><span class="pre">wpc_category_policy</span></span><a class="headerlink" href="parentalcontrol.subscriberrecord.html#parentalcontrol:subscriberrecord.wpc_category_policy" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>wpc_category_policy</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="parentalcontrol.subscriberrecord.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>accounting_session_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>alt_ip_addr</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ans0</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ans1</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ans2</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ans3</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ans4</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>black_list</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>bwflag</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dynamic_category_policy</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>flags</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ip_addr</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>ipsd</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>localid</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>nas_contextual</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>op_code</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>parental_control_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>prefix</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>proxy_all</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>site</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>subscriber_id</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>subscriber_secure_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>unknown_category_policy</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>white_list</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>wpc_category_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#">parentalcontrol:subscriberrecord : Parental control subscriber record object.</a><ul>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#accounting-session-id">accounting_session_id</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#alt-ip-addr">alt_ip_addr</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#ans0">ans0</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#ans1">ans1</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#ans2">ans2</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#ans3">ans3</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#ans4">ans4</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#black-list">black_list</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#bwflag">bwflag</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#dynamic-category-policy">dynamic_category_policy</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#flags">flags</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#ip-addr">ip_addr</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#ipsd">ipsd</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#localid">localid</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#nas-contextual">nas_contextual</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#op-code">op_code</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#parental-control-policy">parental_control_policy</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#prefix">prefix</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#proxy-all">proxy_all</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#site">site</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#subscriber-id">subscriber_id</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#subscriber-secure-policy">subscriber_secure_policy</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#unknown-category-policy">unknown_category_policy</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#white-list">white_list</a></li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#wpc-category-policy">wpc_category_policy</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="parentalcontrol.subscriberrecord.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="parentalcontrol.subscriber.html"
+                        title="previous chapter">parentalcontrol:subscriber : The parental control subscriber object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="parentalcontrol.subscribersite.html"
+                        title="next chapter">parentalcontrol:subscribersite : Subscriber site parental control properties object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.subscribersite.html" title="parentalcontrol:subscribersite : Subscriber site parental control properties object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="parentalcontrol.subscriber.html" title="parentalcontrol:subscriber : The parental control subscriber object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="parentalcontrol.subscriberrecord.html">parentalcontrol:subscriberrecord : Parental control subscriber record object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

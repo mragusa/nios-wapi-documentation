@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid:cloudapi:tenant : Grid Cloud API Tenant object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:cloudapi:vm : Grid Cloud API vm object." href="grid.cloudapi.vm.html" />
+    <link rel="prev" title="grid:cloudapi:cloudstatistics : Grid Cloud Statistics object." href="grid.cloudapi.cloudstatistics.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.vm.html" title="grid:cloudapi:vm : Grid Cloud API vm object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.cloudstatistics.html" title="grid:cloudapi:cloudstatistics : Grid Cloud Statistics object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.cloudapi.tenant.html">grid:cloudapi:tenant : Grid Cloud API Tenant object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid:cloudapi:tenant"></span><section id="grid-cloudapi-tenant-grid-cloud-api-tenant-object">
+<h1>grid:cloudapi:tenant : Grid Cloud API Tenant object.<a class="headerlink" href="grid.cloudapi.tenant.html#grid-cloudapi-tenant-grid-cloud-api-tenant-object" title="Permalink to this headline">¶</a></h1>
+<p>A Tenant object represents an abstract administrative concept in Cloud
+Management Platforms, which encompasses all network elements such as networks,
+zones, VMs, IP addresses (fixed and floating), network views, default DNS view,
+and all related extensive attributes.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.cloudapi.tenant.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid:cloudapi:tenant are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a Grid Cloud API Tenant object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>ID of the Grid Cloud API Tenant</p></li>
+<li><p>Name of the Grid Cloud API Tenant</p></li>
+</ul>
+</div></blockquote>
+<p>Example: grid:cloudapi:tenant/ZGldHdvcmtfdmlldyQxMTk:tenant1</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.cloudapi.tenant.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.cloudapi.tenant.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, id, name</strong>.</p>
+<section id="cloud-info">
+<h3>cloud_info<a class="headerlink" href="grid.cloudapi.tenant.html#cloud-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-tenant-cloud-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:tenant.cloud_info">
+<span class="sig-name descname"><span class="pre">cloud_info</span></span><a class="headerlink" href="grid.cloudapi.tenant.html#grid:cloudapi:tenant.cloud_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Structure containing all cloud API related information for this object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cloudapi-info"><span class="std std-ref">Cloud Information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="grid.cloudapi.tenant.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-tenant-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:tenant.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="grid.cloudapi.tenant.html#grid:cloudapi:tenant.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the Grid Cloud API Tenant object; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="created-ts">
+<h3>created_ts<a class="headerlink" href="grid.cloudapi.tenant.html#created-ts" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-tenant-created-ts"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:tenant.created_ts">
+<span class="sig-name descname"><span class="pre">created_ts</span></span><a class="headerlink" href="grid.cloudapi.tenant.html#grid:cloudapi:tenant.created_ts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp when the tenant was first created in the system.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The created_ts cannot be updated.</p>
+<p>created_ts cannot be written.</p>
+</section>
+<section id="id">
+<h3>id<a class="headerlink" href="grid.cloudapi.tenant.html#id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-tenant-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:tenant.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="grid.cloudapi.tenant.html#grid:cloudapi:tenant.id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Unique ID associated with the tenant. This is set only when the tenant
+is first created.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The id is part of the base object.</p>
+<p>The id cannot be updated.</p>
+<p>id cannot be written.</p>
+</section>
+<section id="last-event-ts">
+<h3>last_event_ts<a class="headerlink" href="grid.cloudapi.tenant.html#last-event-ts" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-tenant-last-event-ts"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:tenant.last_event_ts">
+<span class="sig-name descname"><span class="pre">last_event_ts</span></span><a class="headerlink" href="grid.cloudapi.tenant.html#grid:cloudapi:tenant.last_event_ts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp when the last event associated with the tenant happened.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_event_ts cannot be updated.</p>
+<p>last_event_ts cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="grid.cloudapi.tenant.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-tenant-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:tenant.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="grid.cloudapi.tenant.html#grid:cloudapi:tenant.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the tenant.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="network-count">
+<h3>network_count<a class="headerlink" href="grid.cloudapi.tenant.html#network-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-tenant-network-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:tenant.network_count">
+<span class="sig-name descname"><span class="pre">network_count</span></span><a class="headerlink" href="grid.cloudapi.tenant.html#grid:cloudapi:tenant.network_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Number of Networks associated with the tenant.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The network_count cannot be updated.</p>
+<p>network_count cannot be written.</p>
+</section>
+<section id="vm-count">
+<h3>vm_count<a class="headerlink" href="grid.cloudapi.tenant.html#vm-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-tenant-vm-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:tenant.vm_count">
+<span class="sig-name descname"><span class="pre">vm_count</span></span><a class="headerlink" href="grid.cloudapi.tenant.html#grid:cloudapi:tenant.vm_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Number of VMs associated with the tenant.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The vm_count cannot be updated.</p>
+<p>vm_count cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.cloudapi.tenant.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>created_ts</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>last_event_ts</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vm_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#">grid:cloudapi:tenant : Grid Cloud API Tenant object.</a><ul>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#cloud-info">cloud_info</a></li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#comment">comment</a></li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#created-ts">created_ts</a></li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#id">id</a></li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#last-event-ts">last_event_ts</a></li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#name">name</a></li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#network-count">network_count</a></li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#vm-count">vm_count</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.cloudapi.tenant.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="grid.cloudapi.cloudstatistics.html"
+                        title="previous chapter">grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.cloudapi.vm.html"
+                        title="next chapter">grid:cloudapi:vm : Grid Cloud API vm object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.vm.html" title="grid:cloudapi:vm : Grid Cloud API vm object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.cloudstatistics.html" title="grid:cloudapi:cloudstatistics : Grid Cloud Statistics object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.cloudapi.tenant.html">grid:cloudapi:tenant : Grid Cloud API Tenant object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

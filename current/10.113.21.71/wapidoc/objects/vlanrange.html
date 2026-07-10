@@ -1,0 +1,506 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>vlanrange : VLAN Range object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="vlanview : VLAN View object." href="vlanview.html" />
+    <link rel="prev" title="vlan : VLAN object." href="vlan.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="vlanview.html" title="vlanview : VLAN View object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="vlan.html" title="vlan : VLAN object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="vlanrange.html">vlanrange : VLAN Range object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-vlanrange"></span><section id="vlanrange-vlan-range-object">
+<h1>vlanrange : VLAN Range object.<a class="headerlink" href="vlanrange.html#vlanrange-vlan-range-object" title="Permalink to this headline">¶</a></h1>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="vlanrange.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to vlanrange are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the vlanrange object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the VLAN View to which this VLAN Range belongs.</p></li>
+<li><p>Name of the VLAN Range.</p></li>
+<li><p>Start vlan id of the VLAN Range.</p></li>
+<li><p>End vlan id of the VLAN Range.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>vlanrange/ZG5zLm5ldHdvcmskMTAuMC4wLjAvMjQvMA:vl_view1/vl_range1/1/10</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="vlanrange.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="vlanrange.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>end_vlan_id, name, start_vlan_id, vlan_view</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>end_vlan_id</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>pre_create_vlan</p></td>
+<td><p>This can be specified only on creation</p></td>
+</tr>
+<tr class="row-odd"><td><p>start_vlan_id</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>vlan_name_prefix</p></td>
+<td><p>This can be specified only on creation</p></td>
+</tr>
+<tr class="row-odd"><td><p>vlan_view</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="vlanrange.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vlanrange-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vlanrange.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="vlanrange.html#vlanrange.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A descriptive comment for this VLAN Range.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="end-vlan-id">
+<h3>end_vlan_id<a class="headerlink" href="vlanrange.html#end-vlan-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vlanrange-end-vlan-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vlanrange.end_vlan_id">
+<span class="sig-name descname"><span class="pre">end_vlan_id</span></span><a class="headerlink" href="vlanrange.html#vlanrange.end_vlan_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>End ID for VLAN Range.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The end_vlan_id is part of the base object.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="vlanrange.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vlanrange-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vlanrange.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="vlanrange.html#vlanrange.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="vlanrange.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vlanrange-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vlanrange.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="vlanrange.html#vlanrange.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the VLAN Range.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="pre-create-vlan">
+<h3>pre_create_vlan<a class="headerlink" href="vlanrange.html#pre-create-vlan" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vlanrange-pre-create-vlan"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vlanrange.pre_create_vlan">
+<span class="sig-name descname"><span class="pre">pre_create_vlan</span></span><a class="headerlink" href="vlanrange.html#vlanrange.pre_create_vlan" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set on creation VLAN objects will be created
+once VLAN Range created.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required and can be specifiedonly on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="start-vlan-id">
+<h3>start_vlan_id<a class="headerlink" href="vlanrange.html#start-vlan-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vlanrange-start-vlan-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vlanrange.start_vlan_id">
+<span class="sig-name descname"><span class="pre">start_vlan_id</span></span><a class="headerlink" href="vlanrange.html#vlanrange.start_vlan_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Start ID for VLAN Range.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The start_vlan_id is part of the base object.</p>
+</section>
+<section id="vlan-name-prefix">
+<h3>vlan_name_prefix<a class="headerlink" href="vlanrange.html#vlan-name-prefix" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vlanrange-vlan-name-prefix"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vlanrange.vlan_name_prefix">
+<span class="sig-name descname"><span class="pre">vlan_name_prefix</span></span><a class="headerlink" href="vlanrange.html#vlanrange.vlan_name_prefix" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set on creation prefix string will be used for VLAN name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required and can be specifiedonly on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="vlan-view">
+<h3>vlan_view<a class="headerlink" href="vlanrange.html#vlan-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vlanrange-vlan-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vlanrange.vlan_view">
+<span class="sig-name descname"><span class="pre">vlan_view</span></span><a class="headerlink" href="vlanrange.html#vlanrange.vlan_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The VLAN View to which this VLAN Range belongs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The vlan_view is part of the base object.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="vlanrange.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="next-available-vlan-id">
+<span id="vlanrange-next-available-vlan-id"></span><h3>next_available_vlan_id<a class="headerlink" href="vlanrange.html#next-available-vlan-id" title="Permalink to this headline">¶</a></h3>
+<p>This function retrieves the next available VLAN IDs in the VLAN Range.</p>
+<p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>exclude</strong> ( String array. )
+A list of VLAN IDs to exclude.</p>
+<p><strong>num</strong> ( Unsigned integer. )
+The number of VLAN IDs you are requesting.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>vlan_ids</strong> ( String array. )
+The requested VLAN IDs addresses.</p>
+</section>
+</section>
+<section id="delete-arguments">
+<h2>Delete arguments<a class="headerlink" href="vlanrange.html#delete-arguments" title="Permalink to this headline">¶</a></h2>
+<p>These fields are used only as delete arguments. They are not actual members of the object and therefore will never be returned by the server with this name unless they are nested return fields.</p>
+<section id="delete-vlans">
+<h3>delete_vlans<a class="headerlink" href="vlanrange.html#delete-vlans" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="vlanrange-delete-vlans"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="vlanrange.delete_vlans">
+<span class="sig-name descname"><span class="pre">delete_vlans</span></span><a class="headerlink" href="vlanrange.html#vlanrange.delete_vlans" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Vlans delete option. Determines whether all child objects should
+be removed alongside with the VLAN Range or child objects should
+be assigned to another parental VLAN Range/View. By default child
+objects are re-parented.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Notes</strong></p>
+<p>delete_vlans is a delete argument.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="vlanrange.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>end_vlan_id</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>! &lt; = &gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>pre_create_vlan</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>start_vlan_id</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>! &lt; = &gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>vlan_name_prefix</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vlan_view</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="delete-arguments-list">
+<h2>Delete Arguments List<a class="headerlink" href="vlanrange.html#delete-arguments-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 79%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>delete_vlans</p></td>
+<td><p>Bool</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="vlanrange.html#">vlanrange : VLAN Range object.</a><ul>
+<li><a class="reference internal" href="vlanrange.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="vlanrange.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="vlanrange.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="vlanrange.html#comment">comment</a></li>
+<li><a class="reference internal" href="vlanrange.html#end-vlan-id">end_vlan_id</a></li>
+<li><a class="reference internal" href="vlanrange.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="vlanrange.html#name">name</a></li>
+<li><a class="reference internal" href="vlanrange.html#pre-create-vlan">pre_create_vlan</a></li>
+<li><a class="reference internal" href="vlanrange.html#start-vlan-id">start_vlan_id</a></li>
+<li><a class="reference internal" href="vlanrange.html#vlan-name-prefix">vlan_name_prefix</a></li>
+<li><a class="reference internal" href="vlanrange.html#vlan-view">vlan_view</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="vlanrange.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="vlanrange.html#next-available-vlan-id">next_available_vlan_id</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="vlanrange.html#delete-arguments">Delete arguments</a><ul>
+<li><a class="reference internal" href="vlanrange.html#delete-vlans">delete_vlans</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="vlanrange.html#fields-list">Fields List</a></li>
+<li><a class="reference internal" href="vlanrange.html#delete-arguments-list">Delete Arguments List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="vlan.html"
+                        title="previous chapter">vlan : VLAN object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="vlanview.html"
+                        title="next chapter">vlanview : VLAN View object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="vlanview.html" title="vlanview : VLAN View object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="vlan.html" title="vlan : VLAN object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="vlanrange.html">vlanrange : VLAN Range object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

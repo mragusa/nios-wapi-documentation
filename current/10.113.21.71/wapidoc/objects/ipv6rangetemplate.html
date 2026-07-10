@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>ipv6rangetemplate : IPv6 DHCP Range template object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ipv6sharednetwork : DHCP IPv6 Shared Network object." href="ipv6sharednetwork.html" />
+    <link rel="prev" title="ipv6range : DHCP IPv6 Range object." href="ipv6range.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ipv6sharednetwork.html" title="ipv6sharednetwork : DHCP IPv6 Shared Network object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="ipv6range.html" title="ipv6range : DHCP IPv6 Range object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ipv6rangetemplate.html">ipv6rangetemplate : IPv6 DHCP Range template object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-ipv6rangetemplate"></span><section id="ipv6rangetemplate-ipv6-dhcp-range-template-object">
+<h1>ipv6rangetemplate : IPv6 DHCP Range template object.<a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate-ipv6-dhcp-range-template-object" title="Permalink to this headline">¶</a></h1>
+<p>The IPv6 range template used to create an IPv6 range object in a quick and
+consistent way. The DHCP IPv6 range created from the DHCP IPv6 range
+template will inherit the properties defined in this template.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="ipv6rangetemplate.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to ipv6rangetemplate are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the IPv6 DHCP Range template object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the IPv6 DHCP Range template.</p></li>
+</ul>
+</div></blockquote>
+<p>Example: ipv6rangetemplate/ZG5zLmJpbmRfY25h:templatename</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="ipv6rangetemplate.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="ipv6rangetemplate.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name, number_of_addresses, offset</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>number_of_addresses</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>offset</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="cloud-api-compatible">
+<h3>cloud_api_compatible<a class="headerlink" href="ipv6rangetemplate.html#cloud-api-compatible" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-cloud-api-compatible"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.cloud_api_compatible">
+<span class="sig-name descname"><span class="pre">cloud_api_compatible</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.cloud_api_compatible" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the IPv6 DHCP range template can be used to create
+network objects in a cloud-computing deployment.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="ipv6rangetemplate.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IPv6 DHCP range template descriptive comment.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="delegated-member">
+<h3>delegated_member<a class="headerlink" href="ipv6rangetemplate.html#delegated-member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-delegated-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.delegated_member">
+<span class="sig-name descname"><span class="pre">delegated_member</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.delegated_member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The vConnector member that the object should be delegated to when
+created from the IPv6 DHCP range template.
+I assume that vConnector refers to VMware vConnector.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpmember"><span class="std std-ref">Grid member serving DHCP</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="exclude">
+<h3>exclude<a class="headerlink" href="ipv6rangetemplate.html#exclude" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-exclude"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.exclude">
+<span class="sig-name descname"><span class="pre">exclude</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.exclude" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>These are ranges of IPv6 addresses that the appliance does not use to
+assign to clients. You can use these excluded addresses as static
+IPv6 addresses. They contain the start and end addresses of the
+excluded range, and optionally, information about this excluded
+range.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-exclusionrangetemplate"><span class="std std-ref">Exclusion range template</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="logic-filter-rules">
+<h3>logic_filter_rules<a class="headerlink" href="ipv6rangetemplate.html#logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.logic_filter_rules">
+<span class="sig-name descname"><span class="pre">logic_filter_rules</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the logic filters to be applied on this IPv6 range.</p>
+<p>This list corresponds to the match rules that are written to the DHCPv6
+configuration file.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-logicfilterrule"><span class="std std-ref">Logic Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>logic_filter_rules is associated with the field <a class="reference internal" href="ipv6rangetemplate.html#ipv6rangetemplate-use-logic-filter-rules"><span class="std std-ref">use_logic_filter_rules</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="member">
+<h3>member<a class="headerlink" href="ipv6rangetemplate.html#member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.member">
+<span class="sig-name descname"><span class="pre">member</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The member that will provide service for the IPv6 DHCP range.</p>
+<p>Set <a class="reference internal" href="ipv6rangetemplate.html#ipv6rangetemplate-server-association-type"><span class="std std-ref">server_association_type</span></a> to ‘MEMBER’ if you want the
+server specified here to serve the range. For searching by this
+field, use an HTTP method that contains a body (POST or
+PUT) with <a class="reference internal" href="../additional/structs.html#struct-msdhcpserver"><span class="std std-ref">MS DHCP server structure</span></a> and the
+request should have option _method=GET.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpmember"><span class="std std-ref">Grid member serving DHCP</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="ipv6rangetemplate.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the IPv6 DHCP range template.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="number-of-addresses">
+<h3>number_of_addresses<a class="headerlink" href="ipv6rangetemplate.html#number-of-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-number-of-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.number_of_addresses">
+<span class="sig-name descname"><span class="pre">number_of_addresses</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.number_of_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of addresses for the IPv6 DHCP range.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The number_of_addresses is part of the base object.</p>
+</section>
+<section id="offset">
+<h3>offset<a class="headerlink" href="ipv6rangetemplate.html#offset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-offset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.offset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The start address offset for the IPv6 DHCP range.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The offset is part of the base object.</p>
+</section>
+<section id="option-filter-rules">
+<h3>option_filter_rules<a class="headerlink" href="ipv6rangetemplate.html#option-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-option-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.option_filter_rules">
+<span class="sig-name descname"><span class="pre">option_filter_rules</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.option_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the Option filters to be applied to this IPv6 range.
+The appliance uses the matching rules of these filters to select the
+address range from which it assigns a lease.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-filterrule"><span class="std std-ref">Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="recycle-leases">
+<h3>recycle_leases<a class="headerlink" href="ipv6rangetemplate.html#recycle-leases" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-recycle-leases"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.recycle_leases">
+<span class="sig-name descname"><span class="pre">recycle_leases</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.recycle_leases" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the leases are kept in Recycle Bin until one week
+after expiry. If this is set to False, the leases are permanently
+deleted.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>recycle_leases is associated with the field <a class="reference internal" href="ipv6rangetemplate.html#ipv6rangetemplate-use-recycle-leases"><span class="std std-ref">use_recycle_leases</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="server-association-type">
+<h3>server_association_type<a class="headerlink" href="ipv6rangetemplate.html#server-association-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-server-association-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.server_association_type">
+<span class="sig-name descname"><span class="pre">server_association_type</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.server_association_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of server that is going to serve the IPv6 DHCP range.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FAILOVER</p></li>
+<li><p>MEMBER</p></li>
+<li><p>MS_FAILOVER</p></li>
+<li><p>MS_SERVER</p></li>
+<li><p>NONE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="use-logic-filter-rules">
+<h3>use_logic_filter_rules<a class="headerlink" href="ipv6rangetemplate.html#use-logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-use-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.use_logic_filter_rules">
+<span class="sig-name descname"><span class="pre">use_logic_filter_rules</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.use_logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: logic_filter_rules</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-recycle-leases">
+<h3>use_recycle_leases<a class="headerlink" href="ipv6rangetemplate.html#use-recycle-leases" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6rangetemplate-use-recycle-leases"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6rangetemplate.use_recycle_leases">
+<span class="sig-name descname"><span class="pre">use_recycle_leases</span></span><a class="headerlink" href="ipv6rangetemplate.html#ipv6rangetemplate.use_recycle_leases" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: recycle_leases</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="ipv6rangetemplate.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cloud_api_compatible</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>delegated_member</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>exclude</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>logic_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>member</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>number_of_addresses</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>offset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>option_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>recycle_leases</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>server_association_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>use_logic_filter_rules</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_recycle_leases</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="ipv6rangetemplate.html#">ipv6rangetemplate : IPv6 DHCP Range template object.</a><ul>
+<li><a class="reference internal" href="ipv6rangetemplate.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="ipv6rangetemplate.html#cloud-api-compatible">cloud_api_compatible</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#comment">comment</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#delegated-member">delegated_member</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#exclude">exclude</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#logic-filter-rules">logic_filter_rules</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#member">member</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#name">name</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#number-of-addresses">number_of_addresses</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#offset">offset</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#option-filter-rules">option_filter_rules</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#recycle-leases">recycle_leases</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#server-association-type">server_association_type</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#use-logic-filter-rules">use_logic_filter_rules</a></li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#use-recycle-leases">use_recycle_leases</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="ipv6rangetemplate.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="ipv6range.html"
+                        title="previous chapter">ipv6range : DHCP IPv6 Range object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="ipv6sharednetwork.html"
+                        title="next chapter">ipv6sharednetwork : DHCP IPv6 Shared Network object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ipv6sharednetwork.html" title="ipv6sharednetwork : DHCP IPv6 Shared Network object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="ipv6range.html" title="ipv6range : DHCP IPv6 Range object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ipv6rangetemplate.html">ipv6rangetemplate : IPv6 DHCP Range template object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

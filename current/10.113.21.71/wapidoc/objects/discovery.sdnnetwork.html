@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>discovery:sdnnetwork : The SDN network object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="discovery:status : Discovery Status object." href="discovery.status.html" />
+    <link rel="prev" title="discovery:memberproperties : The Grid discovery member properties object." href="discovery.memberproperties.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.status.html" title="discovery:status : Discovery Status object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="discovery.memberproperties.html" title="discovery:memberproperties : The Grid discovery member properties object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.sdnnetwork.html">discovery:sdnnetwork : The SDN network object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-discovery:sdnnetwork"></span><section id="discovery-sdnnetwork-the-sdn-network-object">
+<h1>discovery:sdnnetwork : The SDN network object.<a class="headerlink" href="discovery.sdnnetwork.html#discovery-sdnnetwork-the-sdn-network-object" title="Permalink to this headline">¶</a></h1>
+<p>This object provides information about the SDN networks.
+They are the elements of address space hierarchy
+discovered on SDN/SDWAN controllers</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="discovery.sdnnetwork.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to discovery:sdnnetwork are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the discovery:sdnnetwork object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the SDN network</p></li>
+</ul>
+</div></blockquote>
+<p>Example: discovery:sdnnetwork/Li5zZG5fbmV0d29yayQyMTQzOQ:DeLab%2FLyoli</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="discovery.sdnnetwork.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="discovery.sdnnetwork.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>name, network_view, source_sdn_config</strong>.</p>
+<section id="first-seen">
+<h3>first_seen<a class="headerlink" href="discovery.sdnnetwork.html#first-seen" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-sdnnetwork-first-seen"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:sdnnetwork.first_seen">
+<span class="sig-name descname"><span class="pre">first_seen</span></span><a class="headerlink" href="discovery.sdnnetwork.html#discovery:sdnnetwork.first_seen" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Timestamp when this SDN network was first discovered.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The first_seen cannot be updated.</p>
+<p>first_seen cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="discovery.sdnnetwork.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-sdnnetwork-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:sdnnetwork.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="discovery.sdnnetwork.html#discovery:sdnnetwork.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the SDN network.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="discovery.sdnnetwork.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-sdnnetwork-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:sdnnetwork.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="discovery.sdnnetwork.html#discovery:sdnnetwork.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the network view assigned to this SDN network.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p>
+</section>
+<section id="source-sdn-config">
+<h3>source_sdn_config<a class="headerlink" href="discovery.sdnnetwork.html#source-sdn-config" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-sdnnetwork-source-sdn-config"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:sdnnetwork.source_sdn_config">
+<span class="sig-name descname"><span class="pre">source_sdn_config</span></span><a class="headerlink" href="discovery.sdnnetwork.html#discovery:sdnnetwork.source_sdn_config" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of SDN configuration this network belongs to.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The source_sdn_config is part of the base object.</p>
+<p>The source_sdn_config cannot be updated.</p>
+<p>source_sdn_config cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="discovery.sdnnetwork.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>first_seen</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>source_sdn_config</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="discovery.sdnnetwork.html#">discovery:sdnnetwork : The SDN network object.</a><ul>
+<li><a class="reference internal" href="discovery.sdnnetwork.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="discovery.sdnnetwork.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="discovery.sdnnetwork.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="discovery.sdnnetwork.html#first-seen">first_seen</a></li>
+<li><a class="reference internal" href="discovery.sdnnetwork.html#name">name</a></li>
+<li><a class="reference internal" href="discovery.sdnnetwork.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="discovery.sdnnetwork.html#source-sdn-config">source_sdn_config</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="discovery.sdnnetwork.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="discovery.memberproperties.html"
+                        title="previous chapter">discovery:memberproperties : The Grid discovery member properties object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="discovery.status.html"
+                        title="next chapter">discovery:status : Discovery Status object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.status.html" title="discovery:status : Discovery Status object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="discovery.memberproperties.html" title="discovery:memberproperties : The Grid discovery member properties object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.sdnnetwork.html">discovery:sdnnetwork : The SDN network object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

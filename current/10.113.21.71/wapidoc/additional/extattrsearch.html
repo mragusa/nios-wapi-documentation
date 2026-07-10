@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Valid values for extensible attributes &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Glossary" href="glossary.html" />
+    <link rel="prev" title="Examples using object body requests" href="samplebodyrequests.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="glossary.html" title="Glossary"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="samplebodyrequests.html" title="Examples using object body requests"
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="extattrsearch.html">Valid values for extensible attributes</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="valid-values-for-extensible-attributes">
+<span id="extattrs-values"></span><h1>Valid values for extensible attributes<a class="headerlink" href="extattrsearch.html#valid-values-for-extensible-attributes" title="Permalink to this headline">¶</a></h1>
+<p>Extensible attributes are sets of name/value pairs associated with an
+object. The name and the type of value are defined in the extensible
+attribute definition.</p>
+<p>Objects that support extensible attributes have an
+<strong>extattrs</strong> field, which is a dictionary that contains the
+name/value dictionary pairs.</p>
+<p>Following is an example of using JSON to encode the extensible attributes field:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;extattrs&quot;</span><span class="p">:</span> <span class="p">{</span>
+             <span class="s2">&quot;attrstring&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;test string&quot;</span><span class="p">},</span>
+             <span class="s2">&quot;attrinteger&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="o">-</span><span class="mi">1</span><span class="p">},</span>
+             <span class="s2">&quot;attremail&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;test@test.com&quot;</span><span class="p">},</span>
+             <span class="s2">&quot;attrdate&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;2011-11-23T11:01:00Z&quot;</span><span class="p">},</span>
+             <span class="s2">&quot;attrenum&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;Enum Value&quot;</span><span class="p">},</span>
+             <span class="p">}</span>
+</pre></div>
+</div>
+<p>where each attribute has a valid type described by its name.</p>
+</section>
+<section id="extensible-attributes-inheritance">
+<span id="extattrs-inheritance"></span><h1>Extensible attributes inheritance<a class="headerlink" href="extattrsearch.html#extensible-attributes-inheritance" title="Permalink to this headline">¶</a></h1>
+<p>If inheritance is enabled for this extensible attribute, the following
+fields are supported in the extensible attribute value object:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;attr&quot;</span><span class="p">:</span> <span class="p">{</span>
+     <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">the</span> <span class="n">extattr</span> <span class="n">value</span><span class="o">&gt;</span><span class="p">,</span>
+     <span class="c1"># The following is a read-only field</span>
+     <span class="s2">&quot;inheritance_source&quot;</span><span class="p">:</span> <span class="o">&lt;</span><span class="n">reference</span> <span class="n">to</span> <span class="n">the</span> <span class="nb">object</span> <span class="n">this</span> <span class="n">EA</span> <span class="ow">is</span> <span class="n">inheriting</span> <span class="n">from</span><span class="o">&gt;</span><span class="p">,</span>
+
+     <span class="c1"># The following are write-only fields</span>
+     <span class="s2">&quot;inheritance_operation&quot;</span><span class="p">:</span> <span class="n">one</span> <span class="n">of</span> <span class="s1">&#39;INHERIT&#39;</span><span class="p">,</span> <span class="s1">&#39;DELETE&#39;</span> <span class="ow">or</span> <span class="s1">&#39;OVERRIDE&#39;</span>
+     <span class="s2">&quot;descendants_action&quot;</span><span class="p">:</span> <span class="p">{</span>
+           <span class="s2">&quot;option_delete_ea&quot;</span><span class="p">:</span> <span class="n">one</span> <span class="n">of</span> <span class="s1">&#39;REMOVE&#39;</span> <span class="ow">or</span> <span class="s1">&#39;RETAIN&#39;</span>
+           <span class="s2">&quot;option_with_ea&quot;</span><span class="p">:</span> <span class="n">one</span> <span class="n">of</span> <span class="s1">&#39;CONVERT&#39;</span><span class="p">,</span> <span class="s1">&#39;INHERIT&#39;</span> <span class="ow">or</span> <span class="s1">&#39;RETAIN&#39;</span>
+           <span class="s2">&quot;option_without_ea&quot;</span><span class="p">:</span> <span class="n">one</span> <span class="n">of</span> <span class="s1">&#39;INHERIT&#39;</span> <span class="ow">or</span> <span class="s1">&#39;NOT_INHERIT&#39;</span>
+     <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Following is an example of using JSON to insert a set of
+extensible attributes exercising the above fields:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;extattrs&quot;</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">&quot;EAname&quot;</span><span class="p">:</span> <span class="p">{</span>
+          <span class="s2">&quot;descendants_action&quot;</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">&quot;option_with_ea&quot;</span><span class="p">:</span> <span class="s2">&quot;RETAIN&quot;</span><span class="p">,</span>
+                <span class="s2">&quot;option_without_ea&quot;</span><span class="p">:</span> <span class="s2">&quot;NOT_INHERIT&quot;</span><span class="p">},</span>
+          <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;EAvalue&quot;</span><span class="p">}}</span>
+</pre></div>
+</div>
+<p><strong>Note:</strong> For extensible attributes inheritance to work correctly with
+Host Record object (record:host) use_for_ea_inheritance
+should be set to true for one of its IP host addresses:
+IPv4 Host address object (record:host_ipv4addr) or
+IPv6 Host address object (record:host_ipv6addr).</p>
+<section id="inheritance-operation">
+<h2>inheritance_operation<a class="headerlink" href="extattrsearch.html#inheritance-operation" title="Permalink to this headline">¶</a></h2>
+<p>By default, this field is set to ‘OVERRIDE’ if it is not specified.
+If it is set to ‘INHERIT’, the value field will be ignored or omitted, and the value
+will be set to inherit from the object’s parent.</p>
+</section>
+<section id="inheritance-source">
+<h2>inheritance_source<a class="headerlink" href="extattrsearch.html#inheritance-source" title="Permalink to this headline">¶</a></h2>
+<p>This is a read-only field. If present, it contains the reference to the object
+from which the value of the extensible attribute is inherited.</p>
+</section>
+<section id="descendants-action-option-delete-ea">
+<h2>descendants_action:option_delete_ea<a class="headerlink" href="extattrsearch.html#descendants-action-option-delete-ea" title="Permalink to this headline">¶</a></h2>
+<p>This field determines the action to be taken for the object’s children when
+the extensible attribute is removed. This field is meaningful only when
+inheritance_operation is set to ‘DELETE’.</p>
+<p>If this field is set to ‘REMOVE’, the extensible attributes of the object’s children
+will also be removed. If it set to ‘RETAIN’, they will be retained.</p>
+</section>
+<section id="descendants-action-option-with-ea">
+<h2>descendants_action:option_with_ea<a class="headerlink" href="extattrsearch.html#descendants-action-option-with-ea" title="Permalink to this headline">¶</a></h2>
+<p>This field determines the action to be taken for the object’s children when
+the extensible attribute is added or modified. This field is meaningful only when
+inheritance_operation is set to ‘INHERIT’.</p>
+<p>If this field is set to ‘CONVERT’ and the extensible attribute value of
+the object’s children is the same as that of the parent, the value will
+change to an inherited attribute. If the value is different, it will not
+be changed.</p>
+<p>If this field is set to ‘INHERIT’, the extensible attribute value of the
+object’s children will be set to inherit from the parent, regardless of
+its previous value.</p>
+<p>If the field is set to ‘RETAIN’, the extensible attribute value of the
+object’s children will not be modified.</p>
+</section>
+<section id="descendants-action-option-without-ea">
+<h2>descendants_action:option_without_ea<a class="headerlink" href="extattrsearch.html#descendants-action-option-without-ea" title="Permalink to this headline">¶</a></h2>
+<p>This field determines the action to be taken for the object’s children when
+the extensible attribute is added or modified. This field is meaningful only when
+inheritance_operation is set to ‘INHERIT’ or ‘OVERRIDE’ and the object’s children do not
+have values set for this extensible attribute.</p>
+<p>If this field is set to ‘INHERIT’, the object’s children will have a new
+extensible attribute added, which is inherited from its parent.</p>
+<p>If this field is set to ‘NOT_INHERIT’, no changes will be made to the object’s children.</p>
+</section>
+</section>
+<section id="extensible-attributes-search">
+<span id="extattrs-search"></span><h1>Extensible attributes search<a class="headerlink" href="extattrsearch.html#extensible-attributes-search" title="Permalink to this headline">¶</a></h1>
+<p>Extensible attributes require a special search syntax. Searches for
+extensible attributes are sent by prefixing the extensible attribute
+name with an asterisk (*). Standard search suffixes can be applied to
+the extensible attribute if they are supported by the attribute type.</p>
+<p>For example, a search for all networks that contain a string extensible
+attribute named ‘Building’ with a case-insensitive value ‘data center’
+should be sent to the server as follows (using HTTP GET):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>GET /wapi/v2.13.7/network?*Building:=&#39;Data Center&#39;
+</pre></div>
+</div>
+</section>
+<section id="extensible-attributes-update">
+<span id="extattrs-update"></span><h1>Extensible attributes update<a class="headerlink" href="extattrsearch.html#extensible-attributes-update" title="Permalink to this headline">¶</a></h1>
+<p>The extensible attributes field allows +/- to be specified as part of the field
+name while updating the object, which will respectively add/modify or remove
+the specified extensible attribute. The appliance returns an error when
+the specified extensible attribute does not exist. Note that this is supported
+only when using JSON to access WAPI.</p>
+<p>Following is an example of unconditionally removing the “attrstring” and
+“attrinteger” extensible attributes:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;extattrs-&quot;</span><span class="p">:</span> <span class="p">{</span>
+             <span class="s2">&quot;attrstring&quot;</span><span class="p">:</span> <span class="p">{},</span>
+             <span class="s2">&quot;attrinteger&quot;</span><span class="p">:</span> <span class="p">{}</span>
+             <span class="p">}</span>
+</pre></div>
+</div>
+<p>To remove an extensible attribute that has a specific value, the value should
+be passed to the request as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;extattrs-&quot;</span><span class="p">:</span> <span class="p">{</span>
+             <span class="s2">&quot;attrstring&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;test string&quot;</span><span class="p">},</span>
+             <span class="p">}</span>
+</pre></div>
+</div>
+<p>If the specified value is different than the existing value, the appliance
+returns an error.</p>
+<p>Following is an example of adding or updating (if the extensible attribute
+already exists) the “attrstring” extensible attribute:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;extattrs+&quot;</span><span class="p">:</span> <span class="p">{</span>
+             <span class="s2">&quot;attrstring&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;new string&quot;</span><span class="p">}</span>
+             <span class="p">}</span>
+</pre></div>
+</div>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="extattrsearch.html#">Valid values for extensible attributes</a></li>
+<li><a class="reference internal" href="extattrsearch.html#extensible-attributes-inheritance">Extensible attributes inheritance</a><ul>
+<li><a class="reference internal" href="extattrsearch.html#inheritance-operation">inheritance_operation</a></li>
+<li><a class="reference internal" href="extattrsearch.html#inheritance-source">inheritance_source</a></li>
+<li><a class="reference internal" href="extattrsearch.html#descendants-action-option-delete-ea">descendants_action:option_delete_ea</a></li>
+<li><a class="reference internal" href="extattrsearch.html#descendants-action-option-with-ea">descendants_action:option_with_ea</a></li>
+<li><a class="reference internal" href="extattrsearch.html#descendants-action-option-without-ea">descendants_action:option_without_ea</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="extattrsearch.html#extensible-attributes-search">Extensible attributes search</a></li>
+<li><a class="reference internal" href="extattrsearch.html#extensible-attributes-update">Extensible attributes update</a></li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="samplebodyrequests.html"
+                        title="previous chapter">Examples using object body requests</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="glossary.html"
+                        title="next chapter">Glossary</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="glossary.html" title="Glossary"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="samplebodyrequests.html" title="Examples using object body requests"
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="extattrsearch.html">Valid values for extensible attributes</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

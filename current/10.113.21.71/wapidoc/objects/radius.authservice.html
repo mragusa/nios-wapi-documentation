@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>radius:authservice : The RADIUS authentication service object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="range : DHCP Range object." href="range.html" />
+    <link rel="prev" title="pxgrid:endpoint : The PXGrid endpoint object." href="pxgrid.endpoint.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="range.html" title="range : DHCP Range object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="pxgrid.endpoint.html" title="pxgrid:endpoint : The PXGrid endpoint object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="radius.authservice.html">radius:authservice : The RADIUS authentication service object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-radius:authservice"></span><section id="radius-authservice-the-radius-authentication-service-object">
+<h1>radius:authservice : The RADIUS authentication service object.<a class="headerlink" href="radius.authservice.html#radius-authservice-the-radius-authentication-service-object" title="Permalink to this headline">¶</a></h1>
+<p>RADIUS provides authentication, accounting, and authorization functions.</p>
+<p>The NIOS appliance supports authentication using the following RADIUS
+servers: FreeRADIUS, Microsoft, Cisco, and Funk.</p>
+<p>When NIOS authenticates administrators against RADIUS servers, NIOS acts
+similarly to a network access server (NAS), which is a RADIUS client
+that sends authentication and accounting requests to a RADIUS server.</p>
+<p>To configure NIOS to use one or more RADIUS server groups to authenticate
+administrators, do the following:
+1. Configure at least one RADIUS authentication server
+group (authentication service)
+2. Define admin groups for the admins that are authenticated by the
+RADIUS servers and specify their privileges and settings
+3. Add the RADIUS server groups and the admin groups that match those on
+RADIUS server to authentication policy.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="radius.authservice.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to radius:authservice are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of a RADIUS authentication service has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the RADIUS authentication service.</p></li>
+</ul>
+</div></blockquote>
+<p>Example:radius:authservice/ZG5zLm5ldHdvcmtfdmlldyQxMTk:RADIUSAuth</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="radius.authservice.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="radius.authservice.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, disable, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>servers</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="acct-retries">
+<h3>acct_retries<a class="headerlink" href="radius.authservice.html#acct-retries" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-acct-retries"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.acct_retries">
+<span class="sig-name descname"><span class="pre">acct_retries</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.acct_retries" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of times to attempt to contact an accounting RADIUS server.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="acct-timeout">
+<h3>acct_timeout<a class="headerlink" href="radius.authservice.html#acct-timeout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-acct-timeout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.acct_timeout">
+<span class="sig-name descname"><span class="pre">acct_timeout</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.acct_timeout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of seconds to wait for a response from the RADIUS server.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>5000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auth-retries">
+<h3>auth_retries<a class="headerlink" href="radius.authservice.html#auth-retries" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-auth-retries"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.auth_retries">
+<span class="sig-name descname"><span class="pre">auth_retries</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.auth_retries" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of times to attempt to contact an authentication RADIUS
+server.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>6</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auth-timeout">
+<h3>auth_timeout<a class="headerlink" href="radius.authservice.html#auth-timeout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-auth-timeout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.auth_timeout">
+<span class="sig-name descname"><span class="pre">auth_timeout</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.auth_timeout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of seconds to wait for a response from the RADIUS server.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>5000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="cache-ttl">
+<h3>cache_ttl<a class="headerlink" href="radius.authservice.html#cache-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-cache-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.cache_ttl">
+<span class="sig-name descname"><span class="pre">cache_ttl</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.cache_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The TTL of cached authentication data in seconds.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>3600</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="radius.authservice.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RADIUS descriptive comment.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="radius.authservice.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the RADIUS authentication service is disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The disable is part of the base object.</p>
+</section>
+<section id="enable-cache">
+<h3>enable_cache<a class="headerlink" href="radius.authservice.html#enable-cache" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-enable-cache"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.enable_cache">
+<span class="sig-name descname"><span class="pre">enable_cache</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.enable_cache" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the authentication cache is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="mode">
+<h3>mode<a class="headerlink" href="radius.authservice.html#mode" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-mode"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.mode">
+<span class="sig-name descname"><span class="pre">mode</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.mode" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The way to contact the RADIUS server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>HUNT_GROUP</p></li>
+<li><p>ROUND_ROBIN</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>HUNT_GROUP</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="radius.authservice.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RADIUS authentication service name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="recovery-interval">
+<h3>recovery_interval<a class="headerlink" href="radius.authservice.html#recovery-interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-recovery-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.recovery_interval">
+<span class="sig-name descname"><span class="pre">recovery_interval</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.recovery_interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time period to wait before retrying a server that
+has been marked as down.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>30</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="servers">
+<h3>servers<a class="headerlink" href="radius.authservice.html#servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="radius-authservice-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="radius:authservice.servers">
+<span class="sig-name descname"><span class="pre">servers</span></span><a class="headerlink" href="radius.authservice.html#radius:authservice.servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The ordered list of RADIUS authentication servers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-radius-server"><span class="std std-ref">The RADIUS authentication server structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="radius.authservice.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="check-radius-server-settings">
+<span id="radius-authservice-check-radius-server-settings"></span><h3>check_radius_server_settings<a class="headerlink" href="radius.authservice.html#check-radius-server-settings" title="Permalink to this headline">¶</a></h3>
+<p>Test connectivity to the server, authentication and accounting
+settings.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>acct_timeout</strong> ( Unsigned integer. )
+The accounting timeout in milliseconds.
+The default value is “5000”.</p>
+<p><strong>auth_timeout</strong> ( Unsigned integer. )
+The authentication timeout in milliseconds.
+The default value is “5000”.</p>
+<p><strong>radius_authservice</strong> ( String. )
+The name of the parent RADIUS authentication service.</p>
+<p><strong>radius_server</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-radius-server"><span class="std std-ref">The RADIUS authentication server structure</span></a> struct. ). This parameter is mandatory.
+The RADIUS server which will be tested. The ‘disable’ flag is ignored.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_message</strong> ( String. )
+The detailed description of failure.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “SUCCESS”, “FAILED” )
+The overall status of the test.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="radius.authservice.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>acct_retries</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>acct_timeout</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>auth_retries</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>auth_timeout</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cache_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_cache</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mode</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>recovery_interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>servers</p></td>
+<td><p>[struct]</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="radius.authservice.html#">radius:authservice : The RADIUS authentication service object.</a><ul>
+<li><a class="reference internal" href="radius.authservice.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="radius.authservice.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="radius.authservice.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="radius.authservice.html#acct-retries">acct_retries</a></li>
+<li><a class="reference internal" href="radius.authservice.html#acct-timeout">acct_timeout</a></li>
+<li><a class="reference internal" href="radius.authservice.html#auth-retries">auth_retries</a></li>
+<li><a class="reference internal" href="radius.authservice.html#auth-timeout">auth_timeout</a></li>
+<li><a class="reference internal" href="radius.authservice.html#cache-ttl">cache_ttl</a></li>
+<li><a class="reference internal" href="radius.authservice.html#comment">comment</a></li>
+<li><a class="reference internal" href="radius.authservice.html#disable">disable</a></li>
+<li><a class="reference internal" href="radius.authservice.html#enable-cache">enable_cache</a></li>
+<li><a class="reference internal" href="radius.authservice.html#mode">mode</a></li>
+<li><a class="reference internal" href="radius.authservice.html#name">name</a></li>
+<li><a class="reference internal" href="radius.authservice.html#recovery-interval">recovery_interval</a></li>
+<li><a class="reference internal" href="radius.authservice.html#servers">servers</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="radius.authservice.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="radius.authservice.html#check-radius-server-settings">check_radius_server_settings</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="radius.authservice.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="pxgrid.endpoint.html"
+                        title="previous chapter">pxgrid:endpoint : The PXGrid endpoint object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="range.html"
+                        title="next chapter">range : DHCP Range object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="range.html" title="range : DHCP Range object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="pxgrid.endpoint.html" title="pxgrid:endpoint : The PXGrid endpoint object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="radius.authservice.html">radius:authservice : The RADIUS authentication service object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

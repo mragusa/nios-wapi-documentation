@@ -1,0 +1,1451 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>upgradestatus : The upgrade status object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="userprofile : User profile object." href="userprofile.html" />
+    <link rel="prev" title="upgradeschedule : Upgrade schedule object." href="upgradeschedule.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="userprofile.html" title="userprofile : User profile object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="upgradeschedule.html" title="upgradeschedule : Upgrade schedule object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="upgradestatus.html">upgradestatus : The upgrade status object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-upgradestatus"></span><section id="upgradestatus-the-upgrade-status-object">
+<h1>upgradestatus : The upgrade status object.<a class="headerlink" href="upgradestatus.html#upgradestatus-the-upgrade-status-object" title="Permalink to this headline">¶</a></h1>
+<p>The Upgrade Status object is used to view the upgrade status
+of Infoblox Grid elements.</p>
+<section id="note">
+<h2>Note<a class="headerlink" href="upgradestatus.html#note" title="Permalink to this headline">¶</a></h2>
+<p>Parameter type is required for object searches.</p>
+</section>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="upgradestatus.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to upgradestatus are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the upgradestatus object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the element of the Grid</p></li>
+<li><p>Upgrade status of which was requested.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>upgradestatus/Li51c2VyX3Byb2ZpbGUkMjI:Infoblox</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="upgradestatus.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="upgradestatus.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>alternate_version, comment, current_version, distribution_version, element_status, grid_state, group_state, ha_status, hotfixes, ipv4_address, ipv6_address, member, message, pnode_role, reverted, status_value, status_value_update_time, steps, steps_completed, steps_total, type, upgrade_group, upgrade_state, upgrade_test_status, upload_version</strong>.</p>
+<section id="allow-distribution">
+<h3>allow_distribution<a class="headerlink" href="upgradestatus.html#allow-distribution" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-allow-distribution"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.allow_distribution">
+<span class="sig-name descname"><span class="pre">allow_distribution</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.allow_distribution" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if distribution is allowed for the Grid.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_distribution cannot be updated.</p>
+<p>allow_distribution cannot be written.</p>
+</section>
+<section id="allow-distribution-scheduling">
+<h3>allow_distribution_scheduling<a class="headerlink" href="upgradestatus.html#allow-distribution-scheduling" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-allow-distribution-scheduling"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.allow_distribution_scheduling">
+<span class="sig-name descname"><span class="pre">allow_distribution_scheduling</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.allow_distribution_scheduling" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if distribution scheduling is allowed.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_distribution_scheduling cannot be updated.</p>
+<p>allow_distribution_scheduling cannot be written.</p>
+</section>
+<section id="allow-upgrade">
+<h3>allow_upgrade<a class="headerlink" href="upgradestatus.html#allow-upgrade" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-allow-upgrade"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.allow_upgrade">
+<span class="sig-name descname"><span class="pre">allow_upgrade</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.allow_upgrade" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if upgrade is allowed for the Grid.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_upgrade cannot be updated.</p>
+<p>allow_upgrade cannot be written.</p>
+</section>
+<section id="allow-upgrade-cancel">
+<h3>allow_upgrade_cancel<a class="headerlink" href="upgradestatus.html#allow-upgrade-cancel" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-allow-upgrade-cancel"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.allow_upgrade_cancel">
+<span class="sig-name descname"><span class="pre">allow_upgrade_cancel</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.allow_upgrade_cancel" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the Grid is allowed to cancel an upgrade.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_upgrade_cancel cannot be updated.</p>
+<p>allow_upgrade_cancel cannot be written.</p>
+</section>
+<section id="allow-upgrade-pause">
+<h3>allow_upgrade_pause<a class="headerlink" href="upgradestatus.html#allow-upgrade-pause" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-allow-upgrade-pause"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.allow_upgrade_pause">
+<span class="sig-name descname"><span class="pre">allow_upgrade_pause</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.allow_upgrade_pause" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the Grid is allowed to pause an upgrade.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_upgrade_pause cannot be updated.</p>
+<p>allow_upgrade_pause cannot be written.</p>
+</section>
+<section id="allow-upgrade-resume">
+<h3>allow_upgrade_resume<a class="headerlink" href="upgradestatus.html#allow-upgrade-resume" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-allow-upgrade-resume"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.allow_upgrade_resume">
+<span class="sig-name descname"><span class="pre">allow_upgrade_resume</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.allow_upgrade_resume" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the Grid is allowed to resume an upgrade.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_upgrade_resume cannot be updated.</p>
+<p>allow_upgrade_resume cannot be written.</p>
+</section>
+<section id="allow-upgrade-scheduling">
+<h3>allow_upgrade_scheduling<a class="headerlink" href="upgradestatus.html#allow-upgrade-scheduling" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-allow-upgrade-scheduling"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.allow_upgrade_scheduling">
+<span class="sig-name descname"><span class="pre">allow_upgrade_scheduling</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.allow_upgrade_scheduling" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determine if the Grid is allowed to schedule an upgrade.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_upgrade_scheduling cannot be updated.</p>
+<p>allow_upgrade_scheduling cannot be written.</p>
+</section>
+<section id="allow-upgrade-test">
+<h3>allow_upgrade_test<a class="headerlink" href="upgradestatus.html#allow-upgrade-test" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-allow-upgrade-test"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.allow_upgrade_test">
+<span class="sig-name descname"><span class="pre">allow_upgrade_test</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.allow_upgrade_test" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the Grid is allowed to test an upgrade.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_upgrade_test cannot be updated.</p>
+<p>allow_upgrade_test cannot be written.</p>
+</section>
+<section id="allow-upload">
+<h3>allow_upload<a class="headerlink" href="upgradestatus.html#allow-upload" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-allow-upload"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.allow_upload">
+<span class="sig-name descname"><span class="pre">allow_upload</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.allow_upload" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determine if the Grid is allowed to upload a build.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_upload cannot be updated.</p>
+<p>allow_upload cannot be written.</p>
+</section>
+<section id="alternate-version">
+<h3>alternate_version<a class="headerlink" href="upgradestatus.html#alternate-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-alternate-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.alternate_version">
+<span class="sig-name descname"><span class="pre">alternate_version</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.alternate_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The alternative version.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The alternate_version is part of the base object.</p>
+<p>The alternate_version cannot be updated.</p>
+<p>alternate_version cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="upgradestatus.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment in readable format for an upgrade group a or virtual node.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p>
+</section>
+<section id="current-version">
+<h3>current_version<a class="headerlink" href="upgradestatus.html#current-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-current-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.current_version">
+<span class="sig-name descname"><span class="pre">current_version</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.current_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The current version.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The current_version is part of the base object.</p>
+<p>The current_version cannot be updated.</p>
+<p>current_version cannot be written.</p>
+</section>
+<section id="current-version-summary">
+<h3>current_version_summary<a class="headerlink" href="upgradestatus.html#current-version-summary" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-current-version-summary"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.current_version_summary">
+<span class="sig-name descname"><span class="pre">current_version_summary</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.current_version_summary" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Current version summary for the ‘type’ requested.
+This field can be requested for the Grid, a certain group that
+has virtual nodes as subelements, or for the overall group status.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The current_version_summary cannot be updated.</p>
+<p>current_version_summary cannot be written.</p>
+</section>
+<section id="distribution-schedule-active">
+<h3>distribution_schedule_active<a class="headerlink" href="upgradestatus.html#distribution-schedule-active" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-distribution-schedule-active"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.distribution_schedule_active">
+<span class="sig-name descname"><span class="pre">distribution_schedule_active</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.distribution_schedule_active" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the distribution schedule is active for the Grid.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The distribution_schedule_active cannot be updated.</p>
+<p>distribution_schedule_active cannot be written.</p>
+</section>
+<section id="distribution-schedule-time">
+<h3>distribution_schedule_time<a class="headerlink" href="upgradestatus.html#distribution-schedule-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-distribution-schedule-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.distribution_schedule_time">
+<span class="sig-name descname"><span class="pre">distribution_schedule_time</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.distribution_schedule_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid master distribution schedule time.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The distribution_schedule_time cannot be updated.</p>
+<p>distribution_schedule_time cannot be written.</p>
+</section>
+<section id="distribution-state">
+<h3>distribution_state<a class="headerlink" href="upgradestatus.html#distribution-state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-distribution-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.distribution_state">
+<span class="sig-name descname"><span class="pre">distribution_state</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.distribution_state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The current state of distribution process.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMPLETED</p></li>
+<li><p>NONE</p></li>
+<li><p>PROGRESSING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The distribution_state cannot be updated.</p>
+<p>distribution_state cannot be written.</p>
+</section>
+<section id="distribution-version">
+<h3>distribution_version<a class="headerlink" href="upgradestatus.html#distribution-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-distribution-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.distribution_version">
+<span class="sig-name descname"><span class="pre">distribution_version</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.distribution_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The version that is distributed.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The distribution_version is part of the base object.</p>
+<p>The distribution_version cannot be updated.</p>
+<p>distribution_version cannot be written.</p>
+</section>
+<section id="distribution-version-summary">
+<h3>distribution_version_summary<a class="headerlink" href="upgradestatus.html#distribution-version-summary" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-distribution-version-summary"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.distribution_version_summary">
+<span class="sig-name descname"><span class="pre">distribution_version_summary</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.distribution_version_summary" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Distribution version summary for the ‘type’ requested.
+This field can be requested for the Grid, a certain group that
+has virtual nodes as subelements, or for the overall group status.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The distribution_version_summary cannot be updated.</p>
+<p>distribution_version_summary cannot be written.</p>
+</section>
+<section id="element-status">
+<h3>element_status<a class="headerlink" href="upgradestatus.html#element-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-element-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.element_status">
+<span class="sig-name descname"><span class="pre">element_status</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.element_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The status of a certain element with regards to the type requested.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FAILED</p></li>
+<li><p>OFFLINE</p></li>
+<li><p>WARNING</p></li>
+<li><p>WORKING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The element_status is part of the base object.</p>
+<p>The element_status cannot be updated.</p>
+<p>element_status cannot be written.</p>
+</section>
+<section id="grid-state">
+<h3>grid_state<a class="headerlink" href="upgradestatus.html#grid-state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-grid-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.grid_state">
+<span class="sig-name descname"><span class="pre">grid_state</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.grid_state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The state of the Grid.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DEFAULT</p></li>
+<li><p>DISTRIBUTING</p></li>
+<li><p>DISTRIBUTING_COMPLETE</p></li>
+<li><p>DISTRIBUTING_ENDED</p></li>
+<li><p>DISTRIBUTING_FAILED</p></li>
+<li><p>DISTRIBUTING_PAUSED</p></li>
+<li><p>DOWNGRADING_COMPLETE</p></li>
+<li><p>DOWNGRADING_FAILED</p></li>
+<li><p>NONE</p></li>
+<li><p>REVERTING</p></li>
+<li><p>REVERTING_COMPLETE</p></li>
+<li><p>REVERTING_FAILED</p></li>
+<li><p>TEST_UPGRADING</p></li>
+<li><p>UPGRADING</p></li>
+<li><p>UPGRADING_COMPLETE</p></li>
+<li><p>UPGRADING_FAILED</p></li>
+<li><p>UPGRADING_PAUSED</p></li>
+<li><p>UPLOADED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The grid_state is part of the base object.</p>
+<p>The grid_state cannot be updated.</p>
+<p>grid_state cannot be written.</p>
+</section>
+<section id="group-state">
+<h3>group_state<a class="headerlink" href="upgradestatus.html#group-state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-group-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.group_state">
+<span class="sig-name descname"><span class="pre">group_state</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.group_state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The state of a group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>GROUP_DISTRIBUTING</p></li>
+<li><p>GROUP_DISTRIBUTING_COMPLETE</p></li>
+<li><p>GROUP_DISTRIBUTING_FAILED</p></li>
+<li><p>GROUP_DISTRIBUTING_WAITING</p></li>
+<li><p>GROUP_NONE</p></li>
+<li><p>GROUP_UPGRADING</p></li>
+<li><p>GROUP_UPGRADING_COMPLETE</p></li>
+<li><p>GROUP_UPGRADING_WAITING</p></li>
+<li><p>UPGRADE_STARTED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The group_state is part of the base object.</p>
+<p>The group_state cannot be updated.</p>
+<p>group_state cannot be written.</p>
+</section>
+<section id="ha-status">
+<h3>ha_status<a class="headerlink" href="upgradestatus.html#ha-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-ha-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.ha_status">
+<span class="sig-name descname"><span class="pre">ha_status</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.ha_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Status of the HA pair.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ACTIVE</p></li>
+<li><p>NOT_CONFIGURED</p></li>
+<li><p>PASSIVE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ha_status is part of the base object.</p>
+<p>The ha_status cannot be updated.</p>
+<p>ha_status cannot be written.</p>
+</section>
+<section id="hotfixes">
+<h3>hotfixes<a class="headerlink" href="upgradestatus.html#hotfixes" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-hotfixes"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.hotfixes">
+<span class="sig-name descname"><span class="pre">hotfixes</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.hotfixes" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of hotfixes.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-hotfix"><span class="std std-ref">Upgrade process hotfix</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The hotfixes is part of the base object.</p>
+<p>The hotfixes cannot be updated.</p>
+<p>hotfixes cannot be written.</p>
+</section>
+<section id="ipv4-address">
+<h3>ipv4_address<a class="headerlink" href="upgradestatus.html#ipv4-address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-ipv4-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.ipv4_address">
+<span class="sig-name descname"><span class="pre">ipv4_address</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.ipv4_address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> of virtual node or physical one.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ipv4_address is part of the base object.</p>
+<p>The ipv4_address cannot be updated.</p>
+<p>ipv4_address cannot be written.</p>
+</section>
+<section id="ipv6-address">
+<h3>ipv6_address<a class="headerlink" href="upgradestatus.html#ipv6-address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-ipv6-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.ipv6_address">
+<span class="sig-name descname"><span class="pre">ipv6_address</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.ipv6_address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a> of virtual node or physical one.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ipv6_address is part of the base object.</p>
+<p>The ipv6_address cannot be updated.</p>
+<p>ipv6_address cannot be written.</p>
+</section>
+<section id="member">
+<h3>member<a class="headerlink" href="upgradestatus.html#member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.member">
+<span class="sig-name descname"><span class="pre">member</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Member that participates in the upgrade process.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The member is part of the base object.</p>
+<p>The member cannot be updated.</p>
+<p>member cannot be written.</p>
+</section>
+<section id="message">
+<h3>message<a class="headerlink" href="upgradestatus.html#message" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-message"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.message">
+<span class="sig-name descname"><span class="pre">message</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.message" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid message.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The message is part of the base object.</p>
+<p>The message cannot be updated.</p>
+<p>message cannot be written.</p>
+</section>
+<section id="pnode-role">
+<h3>pnode_role<a class="headerlink" href="upgradestatus.html#pnode-role" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-pnode-role"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.pnode_role">
+<span class="sig-name descname"><span class="pre">pnode_role</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.pnode_role" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Status of the physical node in the HA pair.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The pnode_role is part of the base object.</p>
+<p>The pnode_role cannot be updated.</p>
+<p>pnode_role cannot be written.</p>
+</section>
+<section id="reverted">
+<h3>reverted<a class="headerlink" href="upgradestatus.html#reverted" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-reverted"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.reverted">
+<span class="sig-name descname"><span class="pre">reverted</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.reverted" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the upgrade process is reverted.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The reverted is part of the base object.</p>
+<p>The reverted cannot be updated.</p>
+<p>reverted cannot be written.</p>
+</section>
+<section id="status-time">
+<h3>status_time<a class="headerlink" href="upgradestatus.html#status-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-status-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.status_time">
+<span class="sig-name descname"><span class="pre">status_time</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.status_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The status time.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status_time cannot be updated.</p>
+<p>status_time cannot be written.</p>
+</section>
+<section id="status-value">
+<h3>status_value<a class="headerlink" href="upgradestatus.html#status-value" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-status-value"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.status_value">
+<span class="sig-name descname"><span class="pre">status_value</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.status_value" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Status of a certain group, virtual node or physical node.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMPLETED</p></li>
+<li><p>FAILURE</p></li>
+<li><p>NOT_CONNECTED</p></li>
+<li><p>NO_STATUS</p></li>
+<li><p>PROGRESSING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status_value is part of the base object.</p>
+<p>The status_value cannot be updated.</p>
+<p>status_value cannot be written.</p>
+</section>
+<section id="status-value-update-time">
+<h3>status_value_update_time<a class="headerlink" href="upgradestatus.html#status-value-update-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-status-value-update-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.status_value_update_time">
+<span class="sig-name descname"><span class="pre">status_value_update_time</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.status_value_update_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Timestamp of when the status was updated.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status_value_update_time is part of the base object.</p>
+<p>The status_value_update_time cannot be updated.</p>
+<p>status_value_update_time cannot be written.</p>
+</section>
+<section id="steps">
+<h3>steps<a class="headerlink" href="upgradestatus.html#steps" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-steps"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.steps">
+<span class="sig-name descname"><span class="pre">steps</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.steps" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of upgrade process steps.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-upgradestep"><span class="std std-ref">Upgrade process step</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The steps is part of the base object.</p>
+<p>The steps cannot be updated.</p>
+<p>steps cannot be written.</p>
+</section>
+<section id="steps-completed">
+<h3>steps_completed<a class="headerlink" href="upgradestatus.html#steps-completed" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-steps-completed"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.steps_completed">
+<span class="sig-name descname"><span class="pre">steps_completed</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.steps_completed" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of steps done.</p>
+<p><strong>Type</strong></p>
+<p>Integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The steps_completed is part of the base object.</p>
+<p>The steps_completed cannot be updated.</p>
+<p>steps_completed cannot be written.</p>
+</section>
+<section id="steps-total">
+<h3>steps_total<a class="headerlink" href="upgradestatus.html#steps-total" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-steps-total"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.steps_total">
+<span class="sig-name descname"><span class="pre">steps_total</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.steps_total" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Total number steps in the upgrade process.</p>
+<p><strong>Type</strong></p>
+<p>Integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The steps_total is part of the base object.</p>
+<p>The steps_total cannot be updated.</p>
+<p>steps_total cannot be written.</p>
+</section>
+<section id="subelement-type">
+<h3>subelement_type<a class="headerlink" href="upgradestatus.html#subelement-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-subelement-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.subelement_type">
+<span class="sig-name descname"><span class="pre">subelement_type</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.subelement_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of subelements to be requested. If ‘type’ is ‘GROUP’, or
+‘VNODE’, then ‘upgrade_group’ or ‘member’ should have proper values for
+an operation to return data specific for the values passed.
+Otherwise, overall data is returned for every group or physical node.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>GROUP</p></li>
+<li><p>PNODE</p></li>
+<li><p>VNODE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The subelement_type cannot be updated.</p>
+<p>subelement_type cannot be written.</p>
+</section>
+<section id="subelements-completed">
+<h3>subelements_completed<a class="headerlink" href="upgradestatus.html#subelements-completed" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-subelements-completed"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.subelements_completed">
+<span class="sig-name descname"><span class="pre">subelements_completed</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.subelements_completed" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Number of subelements that have accomplished an upgrade.</p>
+<p><strong>Type</strong></p>
+<p>Integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The subelements_completed cannot be updated.</p>
+<p>subelements_completed cannot be written.</p>
+</section>
+<section id="subelements-status">
+<h3>subelements_status<a class="headerlink" href="upgradestatus.html#subelements-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-subelements-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.subelements_status">
+<span class="sig-name descname"><span class="pre">subelements_status</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.subelements_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The upgrade process information of subelements.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="upgradestatus.html#"><span class="doc">upgradestatus</span></a> object array.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="subelements-total">
+<h3>subelements_total<a class="headerlink" href="upgradestatus.html#subelements-total" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-subelements-total"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.subelements_total">
+<span class="sig-name descname"><span class="pre">subelements_total</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.subelements_total" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Number of subelements number in a certain group, virtual node,
+or the Grid.</p>
+<p><strong>Type</strong></p>
+<p>Integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The subelements_total cannot be updated.</p>
+<p>subelements_total cannot be written.</p>
+</section>
+<section id="type">
+<h3>type<a class="headerlink" href="upgradestatus.html#type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of upper level elements to be requested.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>GRID</p></li>
+<li><p>GROUP</p></li>
+<li><p>PNODE</p></li>
+<li><p>VNODE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p>
+</section>
+<section id="upgrade-group">
+<h3>upgrade_group<a class="headerlink" href="upgradestatus.html#upgrade-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-upgrade-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.upgrade_group">
+<span class="sig-name descname"><span class="pre">upgrade_group</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.upgrade_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Upgrade group that participates in the upgrade process.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The upgrade_group is part of the base object.</p>
+<p>The upgrade_group cannot be updated.</p>
+<p>upgrade_group cannot be written.</p>
+</section>
+<section id="upgrade-schedule-active">
+<h3>upgrade_schedule_active<a class="headerlink" href="upgradestatus.html#upgrade-schedule-active" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-upgrade-schedule-active"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.upgrade_schedule_active">
+<span class="sig-name descname"><span class="pre">upgrade_schedule_active</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.upgrade_schedule_active" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the upgrade schedule is active.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The upgrade_schedule_active cannot be updated.</p>
+<p>upgrade_schedule_active cannot be written.</p>
+</section>
+<section id="upgrade-state">
+<h3>upgrade_state<a class="headerlink" href="upgradestatus.html#upgrade-state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-upgrade-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.upgrade_state">
+<span class="sig-name descname"><span class="pre">upgrade_state</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.upgrade_state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The upgrade state of the Grid.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NONE</p></li>
+<li><p>PROGRESSING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The upgrade_state is part of the base object.</p>
+<p>The upgrade_state cannot be updated.</p>
+<p>upgrade_state cannot be written.</p>
+</section>
+<section id="upgrade-test-status">
+<h3>upgrade_test_status<a class="headerlink" href="upgradestatus.html#upgrade-test-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-upgrade-test-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.upgrade_test_status">
+<span class="sig-name descname"><span class="pre">upgrade_test_status</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.upgrade_test_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The upgrade test status of the Grid.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMPLETED</p></li>
+<li><p>FAILED</p></li>
+<li><p>NONE</p></li>
+<li><p>PROGRESSING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The upgrade_test_status is part of the base object.</p>
+<p>The upgrade_test_status cannot be updated.</p>
+<p>upgrade_test_status cannot be written.</p>
+</section>
+<section id="upload-version">
+<h3>upload_version<a class="headerlink" href="upgradestatus.html#upload-version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-upload-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.upload_version">
+<span class="sig-name descname"><span class="pre">upload_version</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.upload_version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The version that is uploaded.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The upload_version is part of the base object.</p>
+<p>The upload_version cannot be updated.</p>
+<p>upload_version cannot be written.</p>
+</section>
+<section id="upload-version-summary">
+<h3>upload_version_summary<a class="headerlink" href="upgradestatus.html#upload-version-summary" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradestatus-upload-version-summary"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradestatus.upload_version_summary">
+<span class="sig-name descname"><span class="pre">upload_version_summary</span></span><a class="headerlink" href="upgradestatus.html#upgradestatus.upload_version_summary" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Upload version summary for the ‘type’ requested.
+This field can be requested for the Grid, a certain group that
+has virtual nodes as subelements, or overall group status.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The upload_version_summary cannot be updated.</p>
+<p>upload_version_summary cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="upgradestatus.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>allow_distribution</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>allow_distribution_scheduling</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>allow_upgrade</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>allow_upgrade_cancel</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>allow_upgrade_pause</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>allow_upgrade_resume</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>allow_upgrade_scheduling</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>allow_upgrade_test</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>allow_upload</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>alternate_version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>current_version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>current_version_summary</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>distribution_schedule_active</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>distribution_schedule_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>distribution_state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>distribution_version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>distribution_version_summary</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>element_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>grid_state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>group_state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ha_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>hotfixes</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv4_address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>member</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>message</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>pnode_role</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>reverted</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>status_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>status_value</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>status_value_update_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>steps</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>steps_completed</p></td>
+<td><p>Integer</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>steps_total</p></td>
+<td><p>Integer</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>subelement_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>subelements_completed</p></td>
+<td><p>Integer</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>subelements_status</p></td>
+<td><p>[obj]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>subelements_total</p></td>
+<td><p>Integer</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>upgrade_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>upgrade_schedule_active</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>upgrade_state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>upgrade_test_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>upload_version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>upload_version_summary</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="upgradestatus.html#">upgradestatus : The upgrade status object.</a><ul>
+<li><a class="reference internal" href="upgradestatus.html#note">Note</a></li>
+<li><a class="reference internal" href="upgradestatus.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="upgradestatus.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="upgradestatus.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="upgradestatus.html#allow-distribution">allow_distribution</a></li>
+<li><a class="reference internal" href="upgradestatus.html#allow-distribution-scheduling">allow_distribution_scheduling</a></li>
+<li><a class="reference internal" href="upgradestatus.html#allow-upgrade">allow_upgrade</a></li>
+<li><a class="reference internal" href="upgradestatus.html#allow-upgrade-cancel">allow_upgrade_cancel</a></li>
+<li><a class="reference internal" href="upgradestatus.html#allow-upgrade-pause">allow_upgrade_pause</a></li>
+<li><a class="reference internal" href="upgradestatus.html#allow-upgrade-resume">allow_upgrade_resume</a></li>
+<li><a class="reference internal" href="upgradestatus.html#allow-upgrade-scheduling">allow_upgrade_scheduling</a></li>
+<li><a class="reference internal" href="upgradestatus.html#allow-upgrade-test">allow_upgrade_test</a></li>
+<li><a class="reference internal" href="upgradestatus.html#allow-upload">allow_upload</a></li>
+<li><a class="reference internal" href="upgradestatus.html#alternate-version">alternate_version</a></li>
+<li><a class="reference internal" href="upgradestatus.html#comment">comment</a></li>
+<li><a class="reference internal" href="upgradestatus.html#current-version">current_version</a></li>
+<li><a class="reference internal" href="upgradestatus.html#current-version-summary">current_version_summary</a></li>
+<li><a class="reference internal" href="upgradestatus.html#distribution-schedule-active">distribution_schedule_active</a></li>
+<li><a class="reference internal" href="upgradestatus.html#distribution-schedule-time">distribution_schedule_time</a></li>
+<li><a class="reference internal" href="upgradestatus.html#distribution-state">distribution_state</a></li>
+<li><a class="reference internal" href="upgradestatus.html#distribution-version">distribution_version</a></li>
+<li><a class="reference internal" href="upgradestatus.html#distribution-version-summary">distribution_version_summary</a></li>
+<li><a class="reference internal" href="upgradestatus.html#element-status">element_status</a></li>
+<li><a class="reference internal" href="upgradestatus.html#grid-state">grid_state</a></li>
+<li><a class="reference internal" href="upgradestatus.html#group-state">group_state</a></li>
+<li><a class="reference internal" href="upgradestatus.html#ha-status">ha_status</a></li>
+<li><a class="reference internal" href="upgradestatus.html#hotfixes">hotfixes</a></li>
+<li><a class="reference internal" href="upgradestatus.html#ipv4-address">ipv4_address</a></li>
+<li><a class="reference internal" href="upgradestatus.html#ipv6-address">ipv6_address</a></li>
+<li><a class="reference internal" href="upgradestatus.html#member">member</a></li>
+<li><a class="reference internal" href="upgradestatus.html#message">message</a></li>
+<li><a class="reference internal" href="upgradestatus.html#pnode-role">pnode_role</a></li>
+<li><a class="reference internal" href="upgradestatus.html#reverted">reverted</a></li>
+<li><a class="reference internal" href="upgradestatus.html#status-time">status_time</a></li>
+<li><a class="reference internal" href="upgradestatus.html#status-value">status_value</a></li>
+<li><a class="reference internal" href="upgradestatus.html#status-value-update-time">status_value_update_time</a></li>
+<li><a class="reference internal" href="upgradestatus.html#steps">steps</a></li>
+<li><a class="reference internal" href="upgradestatus.html#steps-completed">steps_completed</a></li>
+<li><a class="reference internal" href="upgradestatus.html#steps-total">steps_total</a></li>
+<li><a class="reference internal" href="upgradestatus.html#subelement-type">subelement_type</a></li>
+<li><a class="reference internal" href="upgradestatus.html#subelements-completed">subelements_completed</a></li>
+<li><a class="reference internal" href="upgradestatus.html#subelements-status">subelements_status</a></li>
+<li><a class="reference internal" href="upgradestatus.html#subelements-total">subelements_total</a></li>
+<li><a class="reference internal" href="upgradestatus.html#type">type</a></li>
+<li><a class="reference internal" href="upgradestatus.html#upgrade-group">upgrade_group</a></li>
+<li><a class="reference internal" href="upgradestatus.html#upgrade-schedule-active">upgrade_schedule_active</a></li>
+<li><a class="reference internal" href="upgradestatus.html#upgrade-state">upgrade_state</a></li>
+<li><a class="reference internal" href="upgradestatus.html#upgrade-test-status">upgrade_test_status</a></li>
+<li><a class="reference internal" href="upgradestatus.html#upload-version">upload_version</a></li>
+<li><a class="reference internal" href="upgradestatus.html#upload-version-summary">upload_version_summary</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="upgradestatus.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="upgradeschedule.html"
+                        title="previous chapter">upgradeschedule : Upgrade schedule object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="userprofile.html"
+                        title="next chapter">userprofile : User profile object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="userprofile.html" title="userprofile : User profile object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="upgradeschedule.html" title="upgradeschedule : Upgrade schedule object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="upgradestatus.html">upgradestatus : The upgrade status object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

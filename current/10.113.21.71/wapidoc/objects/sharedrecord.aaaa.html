@@ -1,0 +1,448 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>sharedrecord:aaaa : DNS Shared AAAA record object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="sharedrecord:cname : DNS Shared CNAME record object." href="sharedrecord.cname.html" />
+    <link rel="prev" title="sharedrecord:a : DNS Shared A record object." href="sharedrecord.a.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="sharedrecord.cname.html" title="sharedrecord:cname : DNS Shared CNAME record object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="sharedrecord.a.html" title="sharedrecord:a : DNS Shared A record object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="sharedrecord.aaaa.html">sharedrecord:aaaa : DNS Shared AAAA record object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-sharedrecord:aaaa"></span><section id="sharedrecord-aaaa-dns-shared-aaaa-record-object">
+<h1>sharedrecord:aaaa : DNS Shared AAAA record object.<a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord-aaaa-dns-shared-aaaa-record-object" title="Permalink to this headline">¶</a></h1>
+<p>A shared AAAA (address) record is similar to a regular AAAA record. It maps
+a domain name to an IPv6 address. The difference is that a shared AAAA record
+should be added to a shared record group. If the shared record group is
+associated with other zones, the shared AAAA record is shared among these
+zones.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="sharedrecord.aaaa.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to sharedrecord:aaaa are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a shared AAAA record object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the shared record</p></li>
+<li><p>Name of the shared record group</p></li>
+</ul>
+</div></blockquote>
+<p>Example: sharedrecord:aaaa/ZG5zLmhvc3RjkuMC4xLg:9.9.0.1/some.name/default</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="sharedrecord.aaaa.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="sharedrecord.aaaa.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>ipv6addr, name, shared_record_group</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ipv6addr</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>shared_record_group</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="sharedrecord.aaaa.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="sharedrecord-aaaa-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="sharedrecord:aaaa.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord:aaaa.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for this shared record; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="sharedrecord.aaaa.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="sharedrecord-aaaa-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="sharedrecord:aaaa.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord:aaaa.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if this shared record is disabled or not.
+False means that the record is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-name">
+<h3>dns_name<a class="headerlink" href="sharedrecord.aaaa.html#dns-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="sharedrecord-aaaa-dns-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="sharedrecord:aaaa.dns_name">
+<span class="sig-name descname"><span class="pre">dns_name</span></span><a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord:aaaa.dns_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name for this shared record in punycode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dns_name cannot be updated.</p>
+<p>dns_name cannot be written.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="sharedrecord.aaaa.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="sharedrecord-aaaa-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="sharedrecord:aaaa.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord:aaaa.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="ipv6addr">
+<h3>ipv6addr<a class="headerlink" href="sharedrecord.aaaa.html#ipv6addr" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="sharedrecord-aaaa-ipv6addr"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="sharedrecord:aaaa.ipv6addr">
+<span class="sig-name descname"><span class="pre">ipv6addr</span></span><a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord:aaaa.ipv6addr" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a> of the shared record.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The ipv6addr is part of the base object.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="sharedrecord.aaaa.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="sharedrecord-aaaa-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="sharedrecord:aaaa.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord:aaaa.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name for this shared record.
+This value can be in unicode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="shared-record-group">
+<h3>shared_record_group<a class="headerlink" href="sharedrecord.aaaa.html#shared-record-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="sharedrecord-aaaa-shared-record-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="sharedrecord:aaaa.shared_record_group">
+<span class="sig-name descname"><span class="pre">shared_record_group</span></span><a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord:aaaa.shared_record_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the shared record group in which the record resides.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The shared_record_group is part of the base object.</p>
+</section>
+<section id="ttl">
+<h3>ttl<a class="headerlink" href="sharedrecord.aaaa.html#ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="sharedrecord-aaaa-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="sharedrecord:aaaa.ttl">
+<span class="sig-name descname"><span class="pre">ttl</span></span><a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord:aaaa.ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Time To Live (TTL) value for this shared record. A <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a>
+that represents the duration, in seconds, for which the shared record
+is valid (cached). Zero indicates that the shared record should not be
+cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ttl is associated with the field <a class="reference internal" href="sharedrecord.aaaa.html#sharedrecord-aaaa-use-ttl"><span class="std std-ref">use_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-ttl">
+<h3>use_ttl<a class="headerlink" href="sharedrecord.aaaa.html#use-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="sharedrecord-aaaa-use-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="sharedrecord:aaaa.use_ttl">
+<span class="sig-name descname"><span class="pre">use_ttl</span></span><a class="headerlink" href="sharedrecord.aaaa.html#sharedrecord:aaaa.use_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="sharedrecord.aaaa.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6addr</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>shared_record_group</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#">sharedrecord:aaaa : DNS Shared AAAA record object.</a><ul>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#comment">comment</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#disable">disable</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#dns-name">dns_name</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#ipv6addr">ipv6addr</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#name">name</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#shared-record-group">shared_record_group</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#ttl">ttl</a></li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#use-ttl">use_ttl</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="sharedrecord.aaaa.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="sharedrecord.a.html"
+                        title="previous chapter">sharedrecord:a : DNS Shared A record object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="sharedrecord.cname.html"
+                        title="next chapter">sharedrecord:cname : DNS Shared CNAME record object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="sharedrecord.cname.html" title="sharedrecord:cname : DNS Shared CNAME record object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="sharedrecord.a.html" title="sharedrecord:a : DNS Shared A record object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="sharedrecord.aaaa.html">sharedrecord:aaaa : DNS Shared AAAA record object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

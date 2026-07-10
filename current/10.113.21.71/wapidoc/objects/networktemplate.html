@@ -1,0 +1,2003 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>networktemplate : DHCP Network template object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="networkuser : Network User object." href="networkuser.html" />
+    <link rel="prev" title="networkcontainer : DHCP Network Container object." href="networkcontainer.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="networkuser.html" title="networkuser : Network User object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="networkcontainer.html" title="networkcontainer : DHCP Network Container object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="networktemplate.html">networktemplate : DHCP Network template object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-networktemplate"></span><section id="networktemplate-dhcp-network-template-object">
+<h1>networktemplate : DHCP Network template object.<a class="headerlink" href="networktemplate.html#networktemplate-dhcp-network-template-object" title="Permalink to this headline">¶</a></h1>
+<p>The network template used to create networks in a quick and consistent way.
+Networks created from a network template inherit all the properties defined
+in the network template, except for the comment and netmask that can be
+defined in the network.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="networktemplate.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to networktemplate are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a network template object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the network template</p></li>
+</ul>
+</div></blockquote>
+<p>Example: networktemplate/5ldHdvcmskMTEuMC4:testnt</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="networktemplate.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="networktemplate.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>netmask</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+</tbody>
+</table>
+<section id="allow-any-netmask">
+<h3>allow_any_netmask<a class="headerlink" href="networktemplate.html#allow-any-netmask" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-allow-any-netmask"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.allow_any_netmask">
+<span class="sig-name descname"><span class="pre">allow_any_netmask</span></span><a class="headerlink" href="networktemplate.html#networktemplate.allow_any_netmask" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag controls whether the template allows any netmask.
+You must specify a netmask when creating a network using this template.
+If you set this parameter to false, you must specify the “netmask” field
+for the network template object.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="authority">
+<h3>authority<a class="headerlink" href="networktemplate.html#authority" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-authority"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.authority">
+<span class="sig-name descname"><span class="pre">authority</span></span><a class="headerlink" href="networktemplate.html#networktemplate.authority" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Authority for the DHCP network.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>authority is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-authority"><span class="std std-ref">use_authority</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="auto-create-reversezone">
+<h3>auto_create_reversezone<a class="headerlink" href="networktemplate.html#auto-create-reversezone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-auto-create-reversezone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.auto_create_reversezone">
+<span class="sig-name descname"><span class="pre">auto_create_reversezone</span></span><a class="headerlink" href="networktemplate.html#networktemplate.auto_create_reversezone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag controls whether reverse zones are automatically created
+when the network is added.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="bootfile">
+<h3>bootfile<a class="headerlink" href="networktemplate.html#bootfile" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-bootfile"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.bootfile">
+<span class="sig-name descname"><span class="pre">bootfile</span></span><a class="headerlink" href="networktemplate.html#networktemplate.bootfile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The boot server <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> or name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> format for the
+network. You can specify the name and/or IP address of the boot server that
+the host needs to boot.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>bootfile is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-bootfile"><span class="std std-ref">use_bootfile</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="bootserver">
+<h3>bootserver<a class="headerlink" href="networktemplate.html#bootserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-bootserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.bootserver">
+<span class="sig-name descname"><span class="pre">bootserver</span></span><a class="headerlink" href="networktemplate.html#networktemplate.bootserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The bootserver address for the network. You can specify the name and/or IP
+address of the boot server that the host needs to boot.</p>
+<p>The boot server <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> or name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a>
+format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>bootserver is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-bootserver"><span class="std std-ref">use_bootserver</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="cloud-api-compatible">
+<h3>cloud_api_compatible<a class="headerlink" href="networktemplate.html#cloud-api-compatible" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-cloud-api-compatible"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.cloud_api_compatible">
+<span class="sig-name descname"><span class="pre">cloud_api_compatible</span></span><a class="headerlink" href="networktemplate.html#networktemplate.cloud_api_compatible" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag controls whether this template can be used to create network
+objects in a cloud-computing deployment.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="networktemplate.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="networktemplate.html#networktemplate.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the network; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="ddns-domainname">
+<h3>ddns_domainname<a class="headerlink" href="networktemplate.html#ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ddns_domainname">
+<span class="sig-name descname"><span class="pre">ddns_domainname</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The dynamic DNS domain name the appliance uses specifically for
+DDNS updates for this network.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_domainname is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-ddns-domainname"><span class="std std-ref">use_ddns_domainname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-generate-hostname">
+<h3>ddns_generate_hostname<a class="headerlink" href="networktemplate.html#ddns-generate-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ddns-generate-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ddns_generate_hostname">
+<span class="sig-name descname"><span class="pre">ddns_generate_hostname</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ddns_generate_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this field is set to True, the DHCP server generates a hostname and updates
+DNS with it when the DHCP client request does not contain a hostname.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_generate_hostname is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-ddns-generate-hostname"><span class="std std-ref">use_ddns_generate_hostname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-server-always-updates">
+<h3>ddns_server_always_updates<a class="headerlink" href="networktemplate.html#ddns-server-always-updates" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ddns-server-always-updates"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ddns_server_always_updates">
+<span class="sig-name descname"><span class="pre">ddns_server_always_updates</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ddns_server_always_updates" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether the DHCP server is allowed to update DNS,
+regardless of the DHCP client requests.
+Note that changes for this field take effect only if ddns_use_option81 is True.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ddns-ttl">
+<h3>ddns_ttl<a class="headerlink" href="networktemplate.html#ddns-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ddns-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ddns_ttl">
+<span class="sig-name descname"><span class="pre">ddns_ttl</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ddns_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DNS update Time to Live (TTL) value of a DHCP network object.</p>
+<p>The TTL is a <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents the duration, in seconds,
+for which the update is cached. Zero indicates that the update is not
+cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_ttl is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-ddns-ttl"><span class="std std-ref">use_ddns_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-update-fixed-addresses">
+<h3>ddns_update_fixed_addresses<a class="headerlink" href="networktemplate.html#ddns-update-fixed-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ddns-update-fixed-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ddns_update_fixed_addresses">
+<span class="sig-name descname"><span class="pre">ddns_update_fixed_addresses</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ddns_update_fixed_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>By default, the DHCP server does not update DNS when it
+allocates a fixed address to a client. You can configure
+the DHCP server to update the A and PTR records of a client
+with a fixed address. When this feature is enabled and the
+DHCP server adds A and PTR records for a fixed address, the
+DHCP server never discards the records.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_update_fixed_addresses is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-ddns-update-fixed-addresses"><span class="std std-ref">use_ddns_update_fixed_addresses</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-use-option81">
+<h3>ddns_use_option81<a class="headerlink" href="networktemplate.html#ddns-use-option81" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ddns-use-option81"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ddns_use_option81">
+<span class="sig-name descname"><span class="pre">ddns_use_option81</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ddns_use_option81" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The support for DHCP Option 81 at the network level.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_use_option81 is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-ddns-use-option81"><span class="std std-ref">use_ddns_use_option81</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="delegated-member">
+<h3>delegated_member<a class="headerlink" href="networktemplate.html#delegated-member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-delegated-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.delegated_member">
+<span class="sig-name descname"><span class="pre">delegated_member</span></span><a class="headerlink" href="networktemplate.html#networktemplate.delegated_member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Reference the Cloud Platform Appliance to which authority of the object should
+be delegated when the object is created using the template.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpmember"><span class="std std-ref">Grid member serving DHCP</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="deny-bootp">
+<h3>deny_bootp<a class="headerlink" href="networktemplate.html#deny-bootp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-deny-bootp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.deny_bootp">
+<span class="sig-name descname"><span class="pre">deny_bootp</span></span><a class="headerlink" href="networktemplate.html#networktemplate.deny_bootp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True, BOOTP settings are disabled and BOOTP requests will be denied.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>deny_bootp is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-deny-bootp"><span class="std std-ref">use_deny_bootp</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="email-list">
+<h3>email_list<a class="headerlink" href="networktemplate.html#email-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-email-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.email_list">
+<span class="sig-name descname"><span class="pre">email_list</span></span><a class="headerlink" href="networktemplate.html#networktemplate.email_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The e-mail lists to which the appliance sends DHCP threshold alarm
+e-mail messages.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>email_list is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-email-list"><span class="std std-ref">use_email_list</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-ddns">
+<h3>enable_ddns<a class="headerlink" href="networktemplate.html#enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.enable_ddns">
+<span class="sig-name descname"><span class="pre">enable_ddns</span></span><a class="headerlink" href="networktemplate.html#networktemplate.enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The dynamic DNS updates flag of a DHCP network object. If set to True, the DHCP
+server sends DDNS updates to DNS servers in the same Grid, and to external DNS
+servers.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_ddns is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-enable-ddns"><span class="std std-ref">use_enable_ddns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-dhcp-thresholds">
+<h3>enable_dhcp_thresholds<a class="headerlink" href="networktemplate.html#enable-dhcp-thresholds" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-enable-dhcp-thresholds"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.enable_dhcp_thresholds">
+<span class="sig-name descname"><span class="pre">enable_dhcp_thresholds</span></span><a class="headerlink" href="networktemplate.html#networktemplate.enable_dhcp_thresholds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if DHCP thresholds are enabled for the network.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_dhcp_thresholds is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-enable-dhcp-thresholds"><span class="std std-ref">use_enable_dhcp_thresholds</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-email-warnings">
+<h3>enable_email_warnings<a class="headerlink" href="networktemplate.html#enable-email-warnings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-enable-email-warnings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.enable_email_warnings">
+<span class="sig-name descname"><span class="pre">enable_email_warnings</span></span><a class="headerlink" href="networktemplate.html#networktemplate.enable_email_warnings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if DHCP threshold warnings are sent through email.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-pxe-lease-time">
+<h3>enable_pxe_lease_time<a class="headerlink" href="networktemplate.html#enable-pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-enable-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.enable_pxe_lease_time">
+<span class="sig-name descname"><span class="pre">enable_pxe_lease_time</span></span><a class="headerlink" href="networktemplate.html#networktemplate.enable_pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set this to True if you want the DHCP server to use a different lease
+time for PXE clients.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-snmp-warnings">
+<h3>enable_snmp_warnings<a class="headerlink" href="networktemplate.html#enable-snmp-warnings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-enable-snmp-warnings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.enable_snmp_warnings">
+<span class="sig-name descname"><span class="pre">enable_snmp_warnings</span></span><a class="headerlink" href="networktemplate.html#networktemplate.enable_snmp_warnings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if DHCP threshold warnings are send through SNMP.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="networktemplate.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="networktemplate.html#networktemplate.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="fixed-address-templates">
+<h3>fixed_address_templates<a class="headerlink" href="networktemplate.html#fixed-address-templates" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-fixed-address-templates"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.fixed_address_templates">
+<span class="sig-name descname"><span class="pre">fixed_address_templates</span></span><a class="headerlink" href="networktemplate.html#networktemplate.fixed_address_templates" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of fixed address templates assigned to this network template object.
+When you create a network based on a network template object that contains
+fixed address templates, the fixed addresses are created based on
+the associated fixed address templates.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="high-water-mark">
+<h3>high_water_mark<a class="headerlink" href="networktemplate.html#high-water-mark" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-high-water-mark"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.high_water_mark">
+<span class="sig-name descname"><span class="pre">high_water_mark</span></span><a class="headerlink" href="networktemplate.html#networktemplate.high_water_mark" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of DHCP network usage threshold above which network usage is not
+expected and may warrant your attention. When the high watermark is reached, the
+Infoblox appliance generates a syslog message and sends a warning (if enabled).</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>95</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="high-water-mark-reset">
+<h3>high_water_mark_reset<a class="headerlink" href="networktemplate.html#high-water-mark-reset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-high-water-mark-reset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.high_water_mark_reset">
+<span class="sig-name descname"><span class="pre">high_water_mark_reset</span></span><a class="headerlink" href="networktemplate.html#networktemplate.high_water_mark_reset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of DHCP network usage below which the
+corresponding SNMP trap is reset.</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100. The high watermark
+reset value must be lower than the high watermark value.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>85</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ignore-dhcp-option-list-request">
+<h3>ignore_dhcp_option_list_request<a class="headerlink" href="networktemplate.html#ignore-dhcp-option-list-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ignore-dhcp-option-list-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ignore_dhcp_option_list_request">
+<span class="sig-name descname"><span class="pre">ignore_dhcp_option_list_request</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ignore_dhcp_option_list_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this field is set to False, the appliance returns all DHCP options the client
+is eligible to receive, rather than only the list of options the client has
+requested.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ignore_dhcp_option_list_request is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-ignore-dhcp-option-list-request"><span class="std std-ref">use_ignore_dhcp_option_list_request</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ipam-email-addresses">
+<h3>ipam_email_addresses<a class="headerlink" href="networktemplate.html#ipam-email-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ipam-email-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ipam_email_addresses">
+<span class="sig-name descname"><span class="pre">ipam_email_addresses</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ipam_email_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The e-mail lists to which the appliance sends IPAM threshold alarm
+e-mail messages.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ipam_email_addresses is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-ipam-email-addresses"><span class="std std-ref">use_ipam_email_addresses</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ipam-threshold-settings">
+<h3>ipam_threshold_settings<a class="headerlink" href="networktemplate.html#ipam-threshold-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ipam-threshold-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ipam_threshold_settings">
+<span class="sig-name descname"><span class="pre">ipam_threshold_settings</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ipam_threshold_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IPAM Threshold settings for this network template.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-ipam-threshold"><span class="std std-ref">IPAM Threshold Settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;reset_value&#39;</span><span class="p">:</span> <span class="mi">85</span><span class="p">,</span> <span class="s1">&#39;trigger_value&#39;</span><span class="p">:</span> <span class="mi">95</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ipam_threshold_settings is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-ipam-threshold-settings"><span class="std std-ref">use_ipam_threshold_settings</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ipam-trap-settings">
+<h3>ipam_trap_settings<a class="headerlink" href="networktemplate.html#ipam-trap-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-ipam-trap-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.ipam_trap_settings">
+<span class="sig-name descname"><span class="pre">ipam_trap_settings</span></span><a class="headerlink" href="networktemplate.html#networktemplate.ipam_trap_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IPAM Trap settings for this network template.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-ipam-trap"><span class="std std-ref">IPAM Trap Settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;enable_email_warnings&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;enable_snmp_warnings&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ipam_trap_settings is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-ipam-trap-settings"><span class="std std-ref">use_ipam_trap_settings</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="lease-scavenge-time">
+<h3>lease_scavenge_time<a class="headerlink" href="networktemplate.html#lease-scavenge-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-lease-scavenge-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.lease_scavenge_time">
+<span class="sig-name descname"><span class="pre">lease_scavenge_time</span></span><a class="headerlink" href="networktemplate.html#networktemplate.lease_scavenge_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An integer that specifies the period of time (in seconds) that frees and backs
+up leases remained in the database before they are automatically deleted. To
+disable lease scavenging, set the parameter to -1. The minimum positive value
+must be greater than 86400 seconds (1 day).</p>
+<p><strong>Type</strong></p>
+<p>Integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>-1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>lease_scavenge_time is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-lease-scavenge-time"><span class="std std-ref">use_lease_scavenge_time</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="logic-filter-rules">
+<h3>logic_filter_rules<a class="headerlink" href="networktemplate.html#logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.logic_filter_rules">
+<span class="sig-name descname"><span class="pre">logic_filter_rules</span></span><a class="headerlink" href="networktemplate.html#networktemplate.logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the logic filters to be applied on the this network
+template.</p>
+<p>This list corresponds to the match rules that are written to the dhcpd
+configuration file.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-logicfilterrule"><span class="std std-ref">Logic Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>logic_filter_rules is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-logic-filter-rules"><span class="std std-ref">use_logic_filter_rules</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="low-water-mark">
+<h3>low_water_mark<a class="headerlink" href="networktemplate.html#low-water-mark" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-low-water-mark"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.low_water_mark">
+<span class="sig-name descname"><span class="pre">low_water_mark</span></span><a class="headerlink" href="networktemplate.html#networktemplate.low_water_mark" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of DHCP network usage below which the Infoblox
+appliance generates a syslog message and sends a warning (if
+enabled).</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="low-water-mark-reset">
+<h3>low_water_mark_reset<a class="headerlink" href="networktemplate.html#low-water-mark-reset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-low-water-mark-reset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.low_water_mark_reset">
+<span class="sig-name descname"><span class="pre">low_water_mark_reset</span></span><a class="headerlink" href="networktemplate.html#networktemplate.low_water_mark_reset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of DHCP network usage threshold below which network usage is not
+expected and may warrant your attention. When the low watermark is crossed, the
+Infoblox appliance generates a syslog message and sends a warning (if enabled).</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100. The low watermark
+reset value must be higher than the low watermark value.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>10</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="members">
+<h3>members<a class="headerlink" href="networktemplate.html#members" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-members"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.members">
+<span class="sig-name descname"><span class="pre">members</span></span><a class="headerlink" href="networktemplate.html#networktemplate.members" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A list of members or Microsoft (r) servers that serve DHCP for this network.</p>
+<blockquote>
+<div><p>All members in the array must be of the same type.
+The struct type must be indicated in each element, by
+setting the “_struct” member to the struct type.</p>
+</div></blockquote>
+<p><strong>Type</strong></p>
+<p>One of the following: <a class="reference internal" href="../additional/structs.html#struct-dhcpmember"><span class="std std-ref">Grid member serving DHCP</span></a> struct, <a class="reference internal" href="../additional/structs.html#struct-msdhcpserver"><span class="std std-ref">MS DHCP server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="networktemplate.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="networktemplate.html#networktemplate.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of this network template.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="netmask">
+<h3>netmask<a class="headerlink" href="networktemplate.html#netmask" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-netmask"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.netmask">
+<span class="sig-name descname"><span class="pre">netmask</span></span><a class="headerlink" href="networktemplate.html#networktemplate.netmask" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The netmask of the network in <a class="reference internal" href="../additional/glossary.html#glossary-cidr"><span class="std std-ref">CIDR</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>Field netmask is required if allow_any_netmask is False.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="nextserver">
+<h3>nextserver<a class="headerlink" href="networktemplate.html#nextserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-nextserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.nextserver">
+<span class="sig-name descname"><span class="pre">nextserver</span></span><a class="headerlink" href="networktemplate.html#networktemplate.nextserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> and/or <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> of the next
+server that the host needs to boot.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>nextserver is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-nextserver"><span class="std std-ref">use_nextserver</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="options">
+<h3>options<a class="headerlink" href="networktemplate.html#options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="networktemplate.html#networktemplate.options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An array of <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> structs
+that lists the DHCP options associated with the object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="p">{</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;dhcp-lease-time&#39;</span><span class="p">,</span>
+<span class="s1">&#39;num&#39;</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+<span class="s1">&#39;use_option&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="s1">&#39;43200&#39;</span><span class="p">,</span>
+<span class="s1">&#39;vendor_class&#39;</span><span class="p">:</span> <span class="s1">&#39;DHCP&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>options is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-options"><span class="std std-ref">use_options</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="pxe-lease-time">
+<h3>pxe_lease_time<a class="headerlink" href="networktemplate.html#pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.pxe_lease_time">
+<span class="sig-name descname"><span class="pre">pxe_lease_time</span></span><a class="headerlink" href="networktemplate.html#networktemplate.pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The PXE lease time value of a DHCP Network object. Some hosts use PXE
+(Preboot Execution Environment) to boot remotely from a server. To
+better manage your IP resources, set a different lease time for PXE
+boot requests. You can configure the DHCP server to allocate an IP
+address with a shorter lease time to hosts that send PXE boot
+requests, so IP addresses are not leased longer than necessary.</p>
+<p>A <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents the duration, in seconds, for which the
+update is cached. Zero indicates that the update is not cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>pxe_lease_time is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-pxe-lease-time"><span class="std std-ref">use_pxe_lease_time</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="range-templates">
+<h3>range_templates<a class="headerlink" href="networktemplate.html#range-templates" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-range-templates"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.range_templates">
+<span class="sig-name descname"><span class="pre">range_templates</span></span><a class="headerlink" href="networktemplate.html#networktemplate.range_templates" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of IP address range templates assigned to this network template
+object. When you create a network based on a network template object that
+contains range templates, the IP address ranges are created based on
+the associated IP address range templates.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="recycle-leases">
+<h3>recycle_leases<a class="headerlink" href="networktemplate.html#recycle-leases" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-recycle-leases"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.recycle_leases">
+<span class="sig-name descname"><span class="pre">recycle_leases</span></span><a class="headerlink" href="networktemplate.html#networktemplate.recycle_leases" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If the field is set to True, the leases are kept in the Recycle Bin until one
+week after expiration. Otherwise, the leases are permanently deleted.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>recycle_leases is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-recycle-leases"><span class="std std-ref">use_recycle_leases</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="rir">
+<h3>rir<a class="headerlink" href="networktemplate.html#rir" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-rir"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.rir">
+<span class="sig-name descname"><span class="pre">rir</span></span><a class="headerlink" href="networktemplate.html#networktemplate.rir" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>THe registry (RIR) that allocated the network address space.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NONE</p></li>
+<li><p>RIPE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The rir cannot be updated.</p>
+<p>rir cannot be written.</p>
+</section>
+<section id="rir-organization">
+<h3>rir_organization<a class="headerlink" href="networktemplate.html#rir-organization" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-rir-organization"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.rir_organization">
+<span class="sig-name descname"><span class="pre">rir_organization</span></span><a class="headerlink" href="networktemplate.html#networktemplate.rir_organization" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RIR organization assoicated with the network.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="rir-registration-action">
+<h3>rir_registration_action<a class="headerlink" href="networktemplate.html#rir-registration-action" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-rir-registration-action"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.rir_registration_action">
+<span class="sig-name descname"><span class="pre">rir_registration_action</span></span><a class="headerlink" href="networktemplate.html#networktemplate.rir_registration_action" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RIR registration action.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>CREATE</p></li>
+<li><p>NONE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="rir-registration-status">
+<h3>rir_registration_status<a class="headerlink" href="networktemplate.html#rir-registration-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-rir-registration-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.rir_registration_status">
+<span class="sig-name descname"><span class="pre">rir_registration_status</span></span><a class="headerlink" href="networktemplate.html#networktemplate.rir_registration_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The registration status of the network in RIR.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NOT_REGISTERED</p></li>
+<li><p>REGISTERED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NOT_REGISTERED</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="send-rir-request">
+<h3>send_rir_request<a class="headerlink" href="networktemplate.html#send-rir-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-send-rir-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.send_rir_request">
+<span class="sig-name descname"><span class="pre">send_rir_request</span></span><a class="headerlink" href="networktemplate.html#networktemplate.send_rir_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to send the RIR registration request.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="update-dns-on-lease-renewal">
+<h3>update_dns_on_lease_renewal<a class="headerlink" href="networktemplate.html#update-dns-on-lease-renewal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-update-dns-on-lease-renewal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.update_dns_on_lease_renewal">
+<span class="sig-name descname"><span class="pre">update_dns_on_lease_renewal</span></span><a class="headerlink" href="networktemplate.html#networktemplate.update_dns_on_lease_renewal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether the DHCP server updates DNS when a DHCP
+lease is renewed.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>update_dns_on_lease_renewal is associated with the field <a class="reference internal" href="networktemplate.html#networktemplate-use-update-dns-on-lease-renewal"><span class="std std-ref">use_update_dns_on_lease_renewal</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-authority">
+<h3>use_authority<a class="headerlink" href="networktemplate.html#use-authority" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-authority"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_authority">
+<span class="sig-name descname"><span class="pre">use_authority</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_authority" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: authority</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-bootfile">
+<h3>use_bootfile<a class="headerlink" href="networktemplate.html#use-bootfile" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-bootfile"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_bootfile">
+<span class="sig-name descname"><span class="pre">use_bootfile</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_bootfile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: bootfile</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-bootserver">
+<h3>use_bootserver<a class="headerlink" href="networktemplate.html#use-bootserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-bootserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_bootserver">
+<span class="sig-name descname"><span class="pre">use_bootserver</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_bootserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: bootserver</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-domainname">
+<h3>use_ddns_domainname<a class="headerlink" href="networktemplate.html#use-ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_ddns_domainname">
+<span class="sig-name descname"><span class="pre">use_ddns_domainname</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_domainname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-generate-hostname">
+<h3>use_ddns_generate_hostname<a class="headerlink" href="networktemplate.html#use-ddns-generate-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-ddns-generate-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_ddns_generate_hostname">
+<span class="sig-name descname"><span class="pre">use_ddns_generate_hostname</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_ddns_generate_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_generate_hostname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-ttl">
+<h3>use_ddns_ttl<a class="headerlink" href="networktemplate.html#use-ddns-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-ddns-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_ddns_ttl">
+<span class="sig-name descname"><span class="pre">use_ddns_ttl</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_ddns_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-update-fixed-addresses">
+<h3>use_ddns_update_fixed_addresses<a class="headerlink" href="networktemplate.html#use-ddns-update-fixed-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-ddns-update-fixed-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_ddns_update_fixed_addresses">
+<span class="sig-name descname"><span class="pre">use_ddns_update_fixed_addresses</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_ddns_update_fixed_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_update_fixed_addresses</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-use-option81">
+<h3>use_ddns_use_option81<a class="headerlink" href="networktemplate.html#use-ddns-use-option81" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-ddns-use-option81"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_ddns_use_option81">
+<span class="sig-name descname"><span class="pre">use_ddns_use_option81</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_ddns_use_option81" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_use_option81</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-deny-bootp">
+<h3>use_deny_bootp<a class="headerlink" href="networktemplate.html#use-deny-bootp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-deny-bootp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_deny_bootp">
+<span class="sig-name descname"><span class="pre">use_deny_bootp</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_deny_bootp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: deny_bootp</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-email-list">
+<h3>use_email_list<a class="headerlink" href="networktemplate.html#use-email-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-email-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_email_list">
+<span class="sig-name descname"><span class="pre">use_email_list</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_email_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: email_list</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-ddns">
+<h3>use_enable_ddns<a class="headerlink" href="networktemplate.html#use-enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_enable_ddns">
+<span class="sig-name descname"><span class="pre">use_enable_ddns</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_ddns</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-dhcp-thresholds">
+<h3>use_enable_dhcp_thresholds<a class="headerlink" href="networktemplate.html#use-enable-dhcp-thresholds" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-enable-dhcp-thresholds"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_enable_dhcp_thresholds">
+<span class="sig-name descname"><span class="pre">use_enable_dhcp_thresholds</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_enable_dhcp_thresholds" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_dhcp_thresholds</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ignore-dhcp-option-list-request">
+<h3>use_ignore_dhcp_option_list_request<a class="headerlink" href="networktemplate.html#use-ignore-dhcp-option-list-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-ignore-dhcp-option-list-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_ignore_dhcp_option_list_request">
+<span class="sig-name descname"><span class="pre">use_ignore_dhcp_option_list_request</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_ignore_dhcp_option_list_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ignore_dhcp_option_list_request</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ipam-email-addresses">
+<h3>use_ipam_email_addresses<a class="headerlink" href="networktemplate.html#use-ipam-email-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-ipam-email-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_ipam_email_addresses">
+<span class="sig-name descname"><span class="pre">use_ipam_email_addresses</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_ipam_email_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ipam_email_addresses</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ipam-threshold-settings">
+<h3>use_ipam_threshold_settings<a class="headerlink" href="networktemplate.html#use-ipam-threshold-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-ipam-threshold-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_ipam_threshold_settings">
+<span class="sig-name descname"><span class="pre">use_ipam_threshold_settings</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_ipam_threshold_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ipam_threshold_settings</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ipam-trap-settings">
+<h3>use_ipam_trap_settings<a class="headerlink" href="networktemplate.html#use-ipam-trap-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-ipam-trap-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_ipam_trap_settings">
+<span class="sig-name descname"><span class="pre">use_ipam_trap_settings</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_ipam_trap_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ipam_trap_settings</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-lease-scavenge-time">
+<h3>use_lease_scavenge_time<a class="headerlink" href="networktemplate.html#use-lease-scavenge-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-lease-scavenge-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_lease_scavenge_time">
+<span class="sig-name descname"><span class="pre">use_lease_scavenge_time</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_lease_scavenge_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: lease_scavenge_time</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-logic-filter-rules">
+<h3>use_logic_filter_rules<a class="headerlink" href="networktemplate.html#use-logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_logic_filter_rules">
+<span class="sig-name descname"><span class="pre">use_logic_filter_rules</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: logic_filter_rules</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-nextserver">
+<h3>use_nextserver<a class="headerlink" href="networktemplate.html#use-nextserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-nextserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_nextserver">
+<span class="sig-name descname"><span class="pre">use_nextserver</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_nextserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: nextserver</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-options">
+<h3>use_options<a class="headerlink" href="networktemplate.html#use-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_options">
+<span class="sig-name descname"><span class="pre">use_options</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: options</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-pxe-lease-time">
+<h3>use_pxe_lease_time<a class="headerlink" href="networktemplate.html#use-pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_pxe_lease_time">
+<span class="sig-name descname"><span class="pre">use_pxe_lease_time</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: pxe_lease_time</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-recycle-leases">
+<h3>use_recycle_leases<a class="headerlink" href="networktemplate.html#use-recycle-leases" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-recycle-leases"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_recycle_leases">
+<span class="sig-name descname"><span class="pre">use_recycle_leases</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_recycle_leases" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: recycle_leases</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-update-dns-on-lease-renewal">
+<h3>use_update_dns_on_lease_renewal<a class="headerlink" href="networktemplate.html#use-update-dns-on-lease-renewal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="networktemplate-use-update-dns-on-lease-renewal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="networktemplate.use_update_dns_on_lease_renewal">
+<span class="sig-name descname"><span class="pre">use_update_dns_on_lease_renewal</span></span><a class="headerlink" href="networktemplate.html#networktemplate.use_update_dns_on_lease_renewal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: update_dns_on_lease_renewal</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="networktemplate.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>allow_any_netmask</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>authority</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_create_reversezone</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>bootfile</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>bootserver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloud_api_compatible</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_domainname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_generate_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_server_always_updates</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_update_fixed_addresses</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_use_option81</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>delegated_member</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>deny_bootp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>email_list</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_dhcp_thresholds</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_email_warnings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_pxe_lease_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_snmp_warnings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>fixed_address_templates</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>high_water_mark</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>high_water_mark_reset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ignore_dhcp_option_list_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ipam_email_addresses</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipam_threshold_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ipam_trap_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>lease_scavenge_time</p></td>
+<td><p>Integer</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>logic_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>low_water_mark</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>low_water_mark_reset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>members</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>netmask</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>nextserver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>pxe_lease_time</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>range_templates</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>recycle_leases</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rir</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>rir_organization</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>rir_registration_action</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rir_registration_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>send_rir_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>update_dns_on_lease_renewal</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_authority</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_bootfile</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_bootserver</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_domainname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_generate_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_update_fixed_addresses</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_use_option81</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_deny_bootp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_email_list</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_enable_dhcp_thresholds</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ignore_dhcp_option_list_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ipam_email_addresses</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ipam_threshold_settings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ipam_trap_settings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_lease_scavenge_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_logic_filter_rules</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_nextserver</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_options</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_pxe_lease_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_recycle_leases</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_update_dns_on_lease_renewal</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="networktemplate.html#">networktemplate : DHCP Network template object.</a><ul>
+<li><a class="reference internal" href="networktemplate.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="networktemplate.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="networktemplate.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="networktemplate.html#allow-any-netmask">allow_any_netmask</a></li>
+<li><a class="reference internal" href="networktemplate.html#authority">authority</a></li>
+<li><a class="reference internal" href="networktemplate.html#auto-create-reversezone">auto_create_reversezone</a></li>
+<li><a class="reference internal" href="networktemplate.html#bootfile">bootfile</a></li>
+<li><a class="reference internal" href="networktemplate.html#bootserver">bootserver</a></li>
+<li><a class="reference internal" href="networktemplate.html#cloud-api-compatible">cloud_api_compatible</a></li>
+<li><a class="reference internal" href="networktemplate.html#comment">comment</a></li>
+<li><a class="reference internal" href="networktemplate.html#ddns-domainname">ddns_domainname</a></li>
+<li><a class="reference internal" href="networktemplate.html#ddns-generate-hostname">ddns_generate_hostname</a></li>
+<li><a class="reference internal" href="networktemplate.html#ddns-server-always-updates">ddns_server_always_updates</a></li>
+<li><a class="reference internal" href="networktemplate.html#ddns-ttl">ddns_ttl</a></li>
+<li><a class="reference internal" href="networktemplate.html#ddns-update-fixed-addresses">ddns_update_fixed_addresses</a></li>
+<li><a class="reference internal" href="networktemplate.html#ddns-use-option81">ddns_use_option81</a></li>
+<li><a class="reference internal" href="networktemplate.html#delegated-member">delegated_member</a></li>
+<li><a class="reference internal" href="networktemplate.html#deny-bootp">deny_bootp</a></li>
+<li><a class="reference internal" href="networktemplate.html#email-list">email_list</a></li>
+<li><a class="reference internal" href="networktemplate.html#enable-ddns">enable_ddns</a></li>
+<li><a class="reference internal" href="networktemplate.html#enable-dhcp-thresholds">enable_dhcp_thresholds</a></li>
+<li><a class="reference internal" href="networktemplate.html#enable-email-warnings">enable_email_warnings</a></li>
+<li><a class="reference internal" href="networktemplate.html#enable-pxe-lease-time">enable_pxe_lease_time</a></li>
+<li><a class="reference internal" href="networktemplate.html#enable-snmp-warnings">enable_snmp_warnings</a></li>
+<li><a class="reference internal" href="networktemplate.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="networktemplate.html#fixed-address-templates">fixed_address_templates</a></li>
+<li><a class="reference internal" href="networktemplate.html#high-water-mark">high_water_mark</a></li>
+<li><a class="reference internal" href="networktemplate.html#high-water-mark-reset">high_water_mark_reset</a></li>
+<li><a class="reference internal" href="networktemplate.html#ignore-dhcp-option-list-request">ignore_dhcp_option_list_request</a></li>
+<li><a class="reference internal" href="networktemplate.html#ipam-email-addresses">ipam_email_addresses</a></li>
+<li><a class="reference internal" href="networktemplate.html#ipam-threshold-settings">ipam_threshold_settings</a></li>
+<li><a class="reference internal" href="networktemplate.html#ipam-trap-settings">ipam_trap_settings</a></li>
+<li><a class="reference internal" href="networktemplate.html#lease-scavenge-time">lease_scavenge_time</a></li>
+<li><a class="reference internal" href="networktemplate.html#logic-filter-rules">logic_filter_rules</a></li>
+<li><a class="reference internal" href="networktemplate.html#low-water-mark">low_water_mark</a></li>
+<li><a class="reference internal" href="networktemplate.html#low-water-mark-reset">low_water_mark_reset</a></li>
+<li><a class="reference internal" href="networktemplate.html#members">members</a></li>
+<li><a class="reference internal" href="networktemplate.html#name">name</a></li>
+<li><a class="reference internal" href="networktemplate.html#netmask">netmask</a></li>
+<li><a class="reference internal" href="networktemplate.html#nextserver">nextserver</a></li>
+<li><a class="reference internal" href="networktemplate.html#options">options</a></li>
+<li><a class="reference internal" href="networktemplate.html#pxe-lease-time">pxe_lease_time</a></li>
+<li><a class="reference internal" href="networktemplate.html#range-templates">range_templates</a></li>
+<li><a class="reference internal" href="networktemplate.html#recycle-leases">recycle_leases</a></li>
+<li><a class="reference internal" href="networktemplate.html#rir">rir</a></li>
+<li><a class="reference internal" href="networktemplate.html#rir-organization">rir_organization</a></li>
+<li><a class="reference internal" href="networktemplate.html#rir-registration-action">rir_registration_action</a></li>
+<li><a class="reference internal" href="networktemplate.html#rir-registration-status">rir_registration_status</a></li>
+<li><a class="reference internal" href="networktemplate.html#send-rir-request">send_rir_request</a></li>
+<li><a class="reference internal" href="networktemplate.html#update-dns-on-lease-renewal">update_dns_on_lease_renewal</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-authority">use_authority</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-bootfile">use_bootfile</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-bootserver">use_bootserver</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-ddns-domainname">use_ddns_domainname</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-ddns-generate-hostname">use_ddns_generate_hostname</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-ddns-ttl">use_ddns_ttl</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-ddns-use-option81">use_ddns_use_option81</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-deny-bootp">use_deny_bootp</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-email-list">use_email_list</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-enable-ddns">use_enable_ddns</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-ipam-email-addresses">use_ipam_email_addresses</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-ipam-threshold-settings">use_ipam_threshold_settings</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-ipam-trap-settings">use_ipam_trap_settings</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-lease-scavenge-time">use_lease_scavenge_time</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-logic-filter-rules">use_logic_filter_rules</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-nextserver">use_nextserver</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-options">use_options</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-pxe-lease-time">use_pxe_lease_time</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-recycle-leases">use_recycle_leases</a></li>
+<li><a class="reference internal" href="networktemplate.html#use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="networktemplate.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="networkcontainer.html"
+                        title="previous chapter">networkcontainer : DHCP Network Container object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="networkuser.html"
+                        title="next chapter">networkuser : Network User object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="networkuser.html" title="networkuser : Network User object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="networkcontainer.html" title="networkcontainer : DHCP Network Container object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="networktemplate.html">networktemplate : DHCP Network template object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

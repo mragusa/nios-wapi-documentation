@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>tftpfiledir : TFTP file or directory object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="threatinsight:allowlist : Threat insight allowlist object." href="threatinsight.allowlist.html" />
+    <link rel="prev" title="taxii : Taxii Member object." href="taxii.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="threatinsight.allowlist.html" title="threatinsight:allowlist : Threat insight allowlist object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="taxii.html" title="taxii : Taxii Member object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="tftpfiledir.html">tftpfiledir : TFTP file or directory object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-tftpfiledir"></span><section id="tftpfiledir-tftp-file-or-directory-object">
+<h1>tftpfiledir : TFTP file or directory object.<a class="headerlink" href="tftpfiledir.html#tftpfiledir-tftp-file-or-directory-object" title="Permalink to this headline">¶</a></h1>
+<p>The TFTP file/directory object provides facilities for creating a
+directory structure for file distribution, modifying the directory name
+and permission, creating virtual TFTP root directories, and browsing the
+contents of the directories.</p>
+<section id="note">
+<h2>Note<a class="headerlink" href="tftpfiledir.html#note" title="Permalink to this headline">¶</a></h2>
+<p>Parameter directory is required for object searches.</p>
+</section>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="tftpfiledir.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to tftpfiledir are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the TFTP file/directory object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The type of TFTP file or directory entity</p></li>
+<li><p>The name of the TFTP file or directory entity</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>tftpfiledir/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:dir1</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="tftpfiledir.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="tftpfiledir.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>directory, name, type</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="directory">
+<h3>directory<a class="headerlink" href="tftpfiledir.html#directory" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="tftpfiledir-directory"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="tftpfiledir.directory">
+<span class="sig-name descname"><span class="pre">directory</span></span><a class="headerlink" href="tftpfiledir.html#tftpfiledir.directory" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The path to the directory that contains file or subdirectory.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>/</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The directory is part of the base object.</p>
+<p>The directory cannot be updated.</p>
+</section>
+<section id="is-synced-to-gm">
+<h3>is_synced_to_gm<a class="headerlink" href="tftpfiledir.html#is-synced-to-gm" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="tftpfiledir-is-synced-to-gm"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="tftpfiledir.is_synced_to_gm">
+<span class="sig-name descname"><span class="pre">is_synced_to_gm</span></span><a class="headerlink" href="tftpfiledir.html#tftpfiledir.is_synced_to_gm" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the TFTP entity is synchronized to Grid Master.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The is_synced_to_gm cannot be updated.</p>
+<p>is_synced_to_gm cannot be written.</p>
+</section>
+<section id="last-modify">
+<h3>last_modify<a class="headerlink" href="tftpfiledir.html#last-modify" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="tftpfiledir-last-modify"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="tftpfiledir.last_modify">
+<span class="sig-name descname"><span class="pre">last_modify</span></span><a class="headerlink" href="tftpfiledir.html#tftpfiledir.last_modify" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time when the file or directory was last modified.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_modify cannot be updated.</p>
+<p>last_modify cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="tftpfiledir.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="tftpfiledir-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="tftpfiledir.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="tftpfiledir.html#tftpfiledir.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The TFTP directory or file name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="type">
+<h3>type<a class="headerlink" href="tftpfiledir.html#type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="tftpfiledir-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="tftpfiledir.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="tftpfiledir.html#tftpfiledir.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of TFTP file system entity (directory or file).</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DIRECTORY</p></li>
+<li><p>FILE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+</section>
+<section id="vtftp-dir-members">
+<h3>vtftp_dir_members<a class="headerlink" href="tftpfiledir.html#vtftp-dir-members" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="tftpfiledir-vtftp-dir-members"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="tftpfiledir.vtftp_dir_members">
+<span class="sig-name descname"><span class="pre">vtftp_dir_members</span></span><a class="headerlink" href="tftpfiledir.html#tftpfiledir.vtftp_dir_members" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The replication members with TFTP client addresses where this virtual
+folder is applicable.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-vtftpdirmember"><span class="std std-ref">Virtual TFTP directory member</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="search-only-fields">
+<h2>Search-only Fields<a class="headerlink" href="tftpfiledir.html#search-only-fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
+<section id="recursive">
+<h3>recursive<a class="headerlink" href="tftpfiledir.html#recursive" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="tftpfiledir-recursive"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="tftpfiledir.recursive">
+<span class="sig-name descname"><span class="pre">recursive</span></span><a class="headerlink" href="tftpfiledir.html#tftpfiledir.recursive" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the recursive read is performed on directory.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>recursive is a search-only field.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="tftpfiledir.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>directory</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_synced_to_gm</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_modify</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>vtftp_dir_members</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List<a class="headerlink" href="tftpfiledir.html#search-only-fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>recursive</p></td>
+<td><p>Bool</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="tftpfiledir.html#">tftpfiledir : TFTP file or directory object.</a><ul>
+<li><a class="reference internal" href="tftpfiledir.html#note">Note</a></li>
+<li><a class="reference internal" href="tftpfiledir.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="tftpfiledir.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="tftpfiledir.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="tftpfiledir.html#directory">directory</a></li>
+<li><a class="reference internal" href="tftpfiledir.html#is-synced-to-gm">is_synced_to_gm</a></li>
+<li><a class="reference internal" href="tftpfiledir.html#last-modify">last_modify</a></li>
+<li><a class="reference internal" href="tftpfiledir.html#name">name</a></li>
+<li><a class="reference internal" href="tftpfiledir.html#type">type</a></li>
+<li><a class="reference internal" href="tftpfiledir.html#vtftp-dir-members">vtftp_dir_members</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="tftpfiledir.html#search-only-fields">Search-only Fields</a><ul>
+<li><a class="reference internal" href="tftpfiledir.html#recursive">recursive</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="tftpfiledir.html#fields-list">Fields List</a></li>
+<li><a class="reference internal" href="tftpfiledir.html#search-only-fields-list">Search-only Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="taxii.html"
+                        title="previous chapter">taxii : Taxii Member object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="threatinsight.allowlist.html"
+                        title="next chapter">threatinsight:allowlist : Threat insight allowlist object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="threatinsight.allowlist.html" title="threatinsight:allowlist : Threat insight allowlist object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="taxii.html" title="taxii : Taxii Member object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="tftpfiledir.html">tftpfiledir : TFTP file or directory object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

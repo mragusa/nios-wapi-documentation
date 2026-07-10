@@ -1,0 +1,635 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>userprofile : User profile object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="vdiscoverytask : Discovery task object." href="vdiscoverytask.html" />
+    <link rel="prev" title="upgradestatus : The upgrade status object." href="upgradestatus.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="vdiscoverytask.html" title="vdiscoverytask : Discovery task object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="upgradestatus.html" title="upgradestatus : The upgrade status object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="userprofile.html">userprofile : User profile object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-userprofile"></span><section id="userprofile-user-profile-object">
+<h1>userprofile : User profile object.<a class="headerlink" href="userprofile.html#userprofile-user-profile-object" title="Permalink to this headline">¶</a></h1>
+<p>The user profile of the admin who has logged in.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="userprofile.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to userprofile are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the userprofile object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the user who has logged in.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>userprofile/Li51c2VyX3Byb2ZpbGUkMjI:admin</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="userprofile.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="userprofile.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>name</strong>.</p>
+<section id="active-dashboard-type">
+<h3>active_dashboard_type<a class="headerlink" href="userprofile.html#active-dashboard-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-active-dashboard-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.active_dashboard_type">
+<span class="sig-name descname"><span class="pre">active_dashboard_type</span></span><a class="headerlink" href="userprofile.html#userprofile.active_dashboard_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the active dashboard type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>INFO</p></li>
+<li><p>TASK</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="admin-group">
+<h3>admin_group<a class="headerlink" href="userprofile.html#admin-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-admin-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.admin_group">
+<span class="sig-name descname"><span class="pre">admin_group</span></span><a class="headerlink" href="userprofile.html#userprofile.admin_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Admin Group object to which the admin belongs.
+An admin user can belong to only one admin group at a time.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The admin_group cannot be updated.</p>
+<p>admin_group cannot be written.</p>
+</section>
+<section id="days-to-expire">
+<h3>days_to_expire<a class="headerlink" href="userprofile.html#days-to-expire" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-days-to-expire"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.days_to_expire">
+<span class="sig-name descname"><span class="pre">days_to_expire</span></span><a class="headerlink" href="userprofile.html#userprofile.days_to_expire" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of days left before the admin’s password expires.</p>
+<p><strong>Type</strong></p>
+<p>Integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The days_to_expire cannot be updated.</p>
+<p>days_to_expire cannot be written.</p>
+</section>
+<section id="email">
+<h3>email<a class="headerlink" href="userprofile.html#email" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-email"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.email">
+<span class="sig-name descname"><span class="pre">email</span></span><a class="headerlink" href="userprofile.html#userprofile.email" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The email address of the admin.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="global-search-on-ea">
+<h3>global_search_on_ea<a class="headerlink" href="userprofile.html#global-search-on-ea" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-global-search-on-ea"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.global_search_on_ea">
+<span class="sig-name descname"><span class="pre">global_search_on_ea</span></span><a class="headerlink" href="userprofile.html#userprofile.global_search_on_ea" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if extensible attribute values will be returned by
+global search or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="global-search-on-ni-data">
+<h3>global_search_on_ni_data<a class="headerlink" href="userprofile.html#global-search-on-ni-data" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-global-search-on-ni-data"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.global_search_on_ni_data">
+<span class="sig-name descname"><span class="pre">global_search_on_ni_data</span></span><a class="headerlink" href="userprofile.html#userprofile.global_search_on_ni_data" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if global search will search for network insight
+devices and interfaces or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="grid-admin-groups">
+<h3>grid_admin_groups<a class="headerlink" href="userprofile.html#grid-admin-groups" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-grid-admin-groups"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.grid_admin_groups">
+<span class="sig-name descname"><span class="pre">grid_admin_groups</span></span><a class="headerlink" href="userprofile.html#userprofile.grid_admin_groups" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of Admin Group objects that the current user is mapped to.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The grid_admin_groups cannot be updated.</p>
+<p>grid_admin_groups cannot be written.</p>
+</section>
+<section id="last-login">
+<h3>last_login<a class="headerlink" href="userprofile.html#last-login" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-last-login"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.last_login">
+<span class="sig-name descname"><span class="pre">last_login</span></span><a class="headerlink" href="userprofile.html#userprofile.last_login" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp when the admin last logged in.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_login cannot be updated.</p>
+<p>last_login cannot be written.</p>
+</section>
+<section id="lb-tree-nodes-at-gen-level">
+<h3>lb_tree_nodes_at_gen_level<a class="headerlink" href="userprofile.html#lb-tree-nodes-at-gen-level" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-lb-tree-nodes-at-gen-level"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.lb_tree_nodes_at_gen_level">
+<span class="sig-name descname"><span class="pre">lb_tree_nodes_at_gen_level</span></span><a class="headerlink" href="userprofile.html#userprofile.lb_tree_nodes_at_gen_level" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines how many nodes are displayed at generation levels.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="lb-tree-nodes-at-last-level">
+<h3>lb_tree_nodes_at_last_level<a class="headerlink" href="userprofile.html#lb-tree-nodes-at-last-level" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-lb-tree-nodes-at-last-level"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.lb_tree_nodes_at_last_level">
+<span class="sig-name descname"><span class="pre">lb_tree_nodes_at_last_level</span></span><a class="headerlink" href="userprofile.html#userprofile.lb_tree_nodes_at_last_level" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines how many nodes are displayed at the last level.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="max-count-widgets">
+<h3>max_count_widgets<a class="headerlink" href="userprofile.html#max-count-widgets" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-max-count-widgets"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.max_count_widgets">
+<span class="sig-name descname"><span class="pre">max_count_widgets</span></span><a class="headerlink" href="userprofile.html#userprofile.max_count_widgets" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum count of widgets that can be added to one dashboard.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="userprofile.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="userprofile.html#userprofile.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The admin name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="old-password">
+<h3>old_password<a class="headerlink" href="userprofile.html#old-password" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-old-password"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.old_password">
+<span class="sig-name descname"><span class="pre">old_password</span></span><a class="headerlink" href="userprofile.html#userprofile.old_password" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The current password that will be replaced by a new password.
+To change a password in the database, you must provide both the
+current and new password values. This is a write-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>old_password is not readable.</p>
+</section>
+<section id="password">
+<h3>password<a class="headerlink" href="userprofile.html#password" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-password"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.password">
+<span class="sig-name descname"><span class="pre">password</span></span><a class="headerlink" href="userprofile.html#userprofile.password" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The new password of the admin. To change a password in the database,
+you must provide both the current and new password values.
+This is a write-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>password is not readable.</p>
+</section>
+<section id="table-size">
+<h3>table_size<a class="headerlink" href="userprofile.html#table-size" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-table-size"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.table_size">
+<span class="sig-name descname"><span class="pre">table_size</span></span><a class="headerlink" href="userprofile.html#userprofile.table_size" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of lines of data a table or a single list view can contain.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="time-zone">
+<h3>time_zone<a class="headerlink" href="userprofile.html#time-zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-time-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.time_zone">
+<span class="sig-name descname"><span class="pre">time_zone</span></span><a class="headerlink" href="userprofile.html#userprofile.time_zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time zone of the admin user.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>Empty value</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>time_zone is associated with the field <a class="reference internal" href="userprofile.html#userprofile-use-time-zone"><span class="std std-ref">use_time_zone</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-time-zone">
+<h3>use_time_zone<a class="headerlink" href="userprofile.html#use-time-zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-use-time-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.use_time_zone">
+<span class="sig-name descname"><span class="pre">use_time_zone</span></span><a class="headerlink" href="userprofile.html#userprofile.use_time_zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: time_zone</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="user-type">
+<h3>user_type<a class="headerlink" href="userprofile.html#user-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="userprofile-user-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="userprofile.user_type">
+<span class="sig-name descname"><span class="pre">user_type</span></span><a class="headerlink" href="userprofile.html#userprofile.user_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The admin type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>LOCAL</p></li>
+<li><p>REMOTE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The user_type cannot be updated.</p>
+<p>user_type cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="userprofile.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>active_dashboard_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>admin_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>days_to_expire</p></td>
+<td><p>Integer</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>email</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>global_search_on_ea</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>global_search_on_ni_data</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>grid_admin_groups</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_login</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>lb_tree_nodes_at_gen_level</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>lb_tree_nodes_at_last_level</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>max_count_widgets</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>old_password</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>password</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>table_size</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>time_zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_time_zone</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>user_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="userprofile.html#">userprofile : User profile object.</a><ul>
+<li><a class="reference internal" href="userprofile.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="userprofile.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="userprofile.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="userprofile.html#active-dashboard-type">active_dashboard_type</a></li>
+<li><a class="reference internal" href="userprofile.html#admin-group">admin_group</a></li>
+<li><a class="reference internal" href="userprofile.html#days-to-expire">days_to_expire</a></li>
+<li><a class="reference internal" href="userprofile.html#email">email</a></li>
+<li><a class="reference internal" href="userprofile.html#global-search-on-ea">global_search_on_ea</a></li>
+<li><a class="reference internal" href="userprofile.html#global-search-on-ni-data">global_search_on_ni_data</a></li>
+<li><a class="reference internal" href="userprofile.html#grid-admin-groups">grid_admin_groups</a></li>
+<li><a class="reference internal" href="userprofile.html#last-login">last_login</a></li>
+<li><a class="reference internal" href="userprofile.html#lb-tree-nodes-at-gen-level">lb_tree_nodes_at_gen_level</a></li>
+<li><a class="reference internal" href="userprofile.html#lb-tree-nodes-at-last-level">lb_tree_nodes_at_last_level</a></li>
+<li><a class="reference internal" href="userprofile.html#max-count-widgets">max_count_widgets</a></li>
+<li><a class="reference internal" href="userprofile.html#name">name</a></li>
+<li><a class="reference internal" href="userprofile.html#old-password">old_password</a></li>
+<li><a class="reference internal" href="userprofile.html#password">password</a></li>
+<li><a class="reference internal" href="userprofile.html#table-size">table_size</a></li>
+<li><a class="reference internal" href="userprofile.html#time-zone">time_zone</a></li>
+<li><a class="reference internal" href="userprofile.html#use-time-zone">use_time_zone</a></li>
+<li><a class="reference internal" href="userprofile.html#user-type">user_type</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="userprofile.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="upgradestatus.html"
+                        title="previous chapter">upgradestatus : The upgrade status object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="vdiscoverytask.html"
+                        title="next chapter">vdiscoverytask : Discovery task object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="vdiscoverytask.html" title="vdiscoverytask : Discovery task object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="upgradestatus.html" title="upgradestatus : The upgrade status object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="userprofile.html">userprofile : User profile object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

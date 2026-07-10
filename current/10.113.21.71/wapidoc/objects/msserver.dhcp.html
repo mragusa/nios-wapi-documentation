@@ -1,0 +1,727 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>msserver:dhcp : Microsoft Server DHCP properties object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="msserver:dns : Microsoft Server DNS properties object." href="msserver.dns.html" />
+    <link rel="prev" title="msserver:adsites:site : Active Directory Site object." href="msserver.adsites.site.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="msserver.dns.html" title="msserver:dns : Microsoft Server DNS properties object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="msserver.adsites.site.html" title="msserver:adsites:site : Active Directory Site object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="msserver.dhcp.html">msserver:dhcp : Microsoft Server DHCP properties object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-msserver:dhcp"></span><section id="msserver-dhcp-microsoft-server-dhcp-properties-object">
+<h1>msserver:dhcp : Microsoft Server DHCP properties object.<a class="headerlink" href="msserver.dhcp.html#msserver-dhcp-microsoft-server-dhcp-properties-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents a subset of the Microsoft Server DHCP properties.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="msserver.dhcp.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to msserver:dhcp are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a Microsoft Server DHCP properties object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The address of the Microsoft Server to which the DHCP properties apply.</p></li>
+</ul>
+</div></blockquote>
+<p>Example: msserver:dhcp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1.0.0.1</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="msserver.dhcp.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="msserver.dhcp.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>address</strong>.</p>
+<section id="address">
+<h3>address<a class="headerlink" href="msserver.dhcp.html#address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.address">
+<span class="sig-name descname"><span class="pre">address</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The address or FQDN of the DHCP Microsoft Server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="msserver.dhcp.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment from Microsoft Server</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p>
+</section>
+<section id="dhcp-utilization">
+<h3>dhcp_utilization<a class="headerlink" href="msserver.dhcp.html#dhcp-utilization" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-dhcp-utilization"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.dhcp_utilization">
+<span class="sig-name descname"><span class="pre">dhcp_utilization</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.dhcp_utilization" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The percentage of the total DHCP utilization of DHCP objects belonging
+to the DHCP Microsoft Server multiplied by 1000. This is the percentage
+of the total number of available IP addresses from all the DHCP objects
+belonging to the DHCP Microsoft Server versus the total number of all IP
+addresses in all of the DHCP objects on the DHCP Microsoft Server.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dhcp_utilization cannot be updated.</p>
+<p>dhcp_utilization cannot be written.</p>
+</section>
+<section id="dhcp-utilization-status">
+<h3>dhcp_utilization_status<a class="headerlink" href="msserver.dhcp.html#dhcp-utilization-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-dhcp-utilization-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.dhcp_utilization_status">
+<span class="sig-name descname"><span class="pre">dhcp_utilization_status</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.dhcp_utilization_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A string describing the utilization level of
+DHCP objects that belong to the DHCP Microsoft Server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FULL</p></li>
+<li><p>HIGH</p></li>
+<li><p>LOW</p></li>
+<li><p>NORMAL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dhcp_utilization_status cannot be updated.</p>
+<p>dhcp_utilization_status cannot be written.</p>
+</section>
+<section id="dynamic-hosts">
+<h3>dynamic_hosts<a class="headerlink" href="msserver.dhcp.html#dynamic-hosts" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-dynamic-hosts"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.dynamic_hosts">
+<span class="sig-name descname"><span class="pre">dynamic_hosts</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.dynamic_hosts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The total number of DHCP leases issued for the DHCP objects on the
+DHCP Microsoft Server.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dynamic_hosts cannot be updated.</p>
+<p>dynamic_hosts cannot be written.</p>
+</section>
+<section id="last-sync-ts">
+<h3>last_sync_ts<a class="headerlink" href="msserver.dhcp.html#last-sync-ts" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-last-sync-ts"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.last_sync_ts">
+<span class="sig-name descname"><span class="pre">last_sync_ts</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.last_sync_ts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Timestamp of the last synchronization attempt</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_sync_ts cannot be updated.</p>
+<p>last_sync_ts cannot be written.</p>
+</section>
+<section id="login-name">
+<h3>login_name<a class="headerlink" href="msserver.dhcp.html#login-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-login-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.login_name">
+<span class="sig-name descname"><span class="pre">login_name</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.login_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The login name of the DHCP Microsoft Server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>login_name is associated with the field <a class="reference internal" href="msserver.dhcp.html#msserver-dhcp-use-login"><span class="std std-ref">use_login</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="login-password">
+<h3>login_password<a class="headerlink" href="msserver.dhcp.html#login-password" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-login-password"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.login_password">
+<span class="sig-name descname"><span class="pre">login_password</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.login_password" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The login password of the DHCP Microsoft Server.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>login_password is associated with the field <a class="reference internal" href="msserver.dhcp.html#msserver-dhcp-use-login"><span class="std std-ref">use_login</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+<p>login_password is not readable.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="msserver.dhcp.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Network view to update</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p>
+</section>
+<section id="next-sync-control">
+<h3>next_sync_control<a class="headerlink" href="msserver.dhcp.html#next-sync-control" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-next-sync-control"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.next_sync_control">
+<span class="sig-name descname"><span class="pre">next_sync_control</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.next_sync_control" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Defines what control to apply on the DHCP server</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NONE</p></li>
+<li><p>START</p></li>
+<li><p>STOP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="read-only">
+<h3>read_only<a class="headerlink" href="msserver.dhcp.html#read-only" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-read-only"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.read_only">
+<span class="sig-name descname"><span class="pre">read_only</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.read_only" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether Microsoft server is read only</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The read_only cannot be updated.</p>
+<p>read_only cannot be written.</p>
+</section>
+<section id="server-name">
+<h3>server_name<a class="headerlink" href="msserver.dhcp.html#server-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-server-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.server_name">
+<span class="sig-name descname"><span class="pre">server_name</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.server_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Microsoft server address</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The server_name cannot be updated.</p>
+<p>server_name cannot be written.</p>
+</section>
+<section id="static-hosts">
+<h3>static_hosts<a class="headerlink" href="msserver.dhcp.html#static-hosts" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-static-hosts"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.static_hosts">
+<span class="sig-name descname"><span class="pre">static_hosts</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.static_hosts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of static DHCP addresses configured in DHCP objects that
+belong to the DHCP Microsoft Server.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The static_hosts cannot be updated.</p>
+<p>static_hosts cannot be written.</p>
+</section>
+<section id="status">
+<h3>status<a class="headerlink" href="msserver.dhcp.html#status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Status of the Microsoft DHCP Service</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FAILED</p></li>
+<li><p>INACTIVE</p></li>
+<li><p>OFFLINE</p></li>
+<li><p>UNKNOWN</p></li>
+<li><p>WARNING</p></li>
+<li><p>WORKING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="status-detail">
+<h3>status_detail<a class="headerlink" href="msserver.dhcp.html#status-detail" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-status-detail"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.status_detail">
+<span class="sig-name descname"><span class="pre">status_detail</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.status_detail" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Detailed status of the DHCP status</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status_detail cannot be updated.</p>
+<p>status_detail cannot be written.</p>
+</section>
+<section id="status-last-updated">
+<h3>status_last_updated<a class="headerlink" href="msserver.dhcp.html#status-last-updated" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-status-last-updated"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.status_last_updated">
+<span class="sig-name descname"><span class="pre">status_last_updated</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.status_last_updated" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Timestamp of the last update</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status_last_updated cannot be updated.</p>
+<p>status_last_updated cannot be written.</p>
+</section>
+<section id="supports-failover">
+<h3>supports_failover<a class="headerlink" href="msserver.dhcp.html#supports-failover" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-supports-failover"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.supports_failover">
+<span class="sig-name descname"><span class="pre">supports_failover</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.supports_failover" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Flag indicating if the DHCP supports Failover</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The supports_failover cannot be updated.</p>
+<p>supports_failover cannot be written.</p>
+</section>
+<section id="synchronization-interval">
+<h3>synchronization_interval<a class="headerlink" href="msserver.dhcp.html#synchronization-interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-synchronization-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.synchronization_interval">
+<span class="sig-name descname"><span class="pre">synchronization_interval</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.synchronization_interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The minimum number of minutes between two synchronizations.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>2</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>synchronization_interval is associated with the field <a class="reference internal" href="msserver.dhcp.html#msserver-dhcp-use-synchronization-interval"><span class="std std-ref">use_synchronization_interval</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="total-hosts">
+<h3>total_hosts<a class="headerlink" href="msserver.dhcp.html#total-hosts" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-total-hosts"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.total_hosts">
+<span class="sig-name descname"><span class="pre">total_hosts</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.total_hosts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The total number of DHCP addresses configured in DHCP objects that
+belong to the DHCP Microsoft Server.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The total_hosts cannot be updated.</p>
+<p>total_hosts cannot be written.</p>
+</section>
+<section id="use-login">
+<h3>use_login<a class="headerlink" href="msserver.dhcp.html#use-login" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-use-login"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.use_login">
+<span class="sig-name descname"><span class="pre">use_login</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.use_login" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: login_name
+, login_password</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-synchronization-interval">
+<h3>use_synchronization_interval<a class="headerlink" href="msserver.dhcp.html#use-synchronization-interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="msserver-dhcp-use-synchronization-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="msserver:dhcp.use_synchronization_interval">
+<span class="sig-name descname"><span class="pre">use_synchronization_interval</span></span><a class="headerlink" href="msserver.dhcp.html#msserver:dhcp.use_synchronization_interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: synchronization_interval</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="msserver.dhcp.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dhcp_utilization</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dhcp_utilization_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dynamic_hosts</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_sync_ts</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>login_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>login_password</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>next_sync_control</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>read_only</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>server_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>static_hosts</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>status_detail</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>status_last_updated</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>supports_failover</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>synchronization_interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>total_hosts</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_login</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_synchronization_interval</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="msserver.dhcp.html#">msserver:dhcp : Microsoft Server DHCP properties object.</a><ul>
+<li><a class="reference internal" href="msserver.dhcp.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="msserver.dhcp.html#address">address</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#comment">comment</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#dhcp-utilization">dhcp_utilization</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#dhcp-utilization-status">dhcp_utilization_status</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#dynamic-hosts">dynamic_hosts</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#last-sync-ts">last_sync_ts</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#login-name">login_name</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#login-password">login_password</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#next-sync-control">next_sync_control</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#read-only">read_only</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#server-name">server_name</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#static-hosts">static_hosts</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#status">status</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#status-detail">status_detail</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#status-last-updated">status_last_updated</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#supports-failover">supports_failover</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#synchronization-interval">synchronization_interval</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#total-hosts">total_hosts</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#use-login">use_login</a></li>
+<li><a class="reference internal" href="msserver.dhcp.html#use-synchronization-interval">use_synchronization_interval</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="msserver.dhcp.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="msserver.adsites.site.html"
+                        title="previous chapter">msserver:adsites:site : Active Directory Site object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="msserver.dns.html"
+                        title="next chapter">msserver:dns : Microsoft Server DNS properties object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="msserver.dns.html" title="msserver:dns : Microsoft Server DNS properties object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="msserver.adsites.site.html" title="msserver:adsites:site : Active Directory Site object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="msserver.dhcp.html">msserver:dhcp : Microsoft Server DHCP properties object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

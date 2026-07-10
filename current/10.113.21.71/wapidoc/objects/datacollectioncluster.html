@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>datacollectioncluster : DATA collection cluster object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="db_objects : The DB Objects object." href="db_objects.html" />
+    <link rel="prev" title="csvimporttask : CSV Import task object." href="csvimporttask.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="db_objects.html" title="db_objects : The DB Objects object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="csvimporttask.html" title="csvimporttask : CSV Import task object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="datacollectioncluster.html">datacollectioncluster : DATA collection cluster object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-datacollectioncluster"></span><section id="datacollectioncluster-data-collection-cluster-object">
+<h1>datacollectioncluster : DATA collection cluster object.<a class="headerlink" href="datacollectioncluster.html#datacollectioncluster-data-collection-cluster-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents data collection cluster</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="datacollectioncluster.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to datacollectioncluster are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the data collection cluster object reference has the following
+components:</p>
+<blockquote>
+<div><blockquote>
+<div><ul class="simple">
+<li><p>The name of the data collection cluster object..</p></li>
+</ul>
+</div></blockquote>
+<p>Example: “datacollectioncluster/b25lLmRhdGFjb2xsZWN0b3JfY2x1c3RlciQw”</p>
+</div></blockquote>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="datacollectioncluster.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="datacollectioncluster.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<section id="enable-registration">
+<h3>enable_registration<a class="headerlink" href="datacollectioncluster.html#enable-registration" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="datacollectioncluster-enable-registration"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="datacollectioncluster.enable_registration">
+<span class="sig-name descname"><span class="pre">enable_registration</span></span><a class="headerlink" href="datacollectioncluster.html#datacollectioncluster.enable_registration" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enable/disable new registration requests</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="datacollectioncluster.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="datacollectioncluster-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="datacollectioncluster.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="datacollectioncluster.html#datacollectioncluster.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Display name for cluster</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="datacollectioncluster.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>enable_registration</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="datacollectioncluster.html#">datacollectioncluster : DATA collection cluster object.</a><ul>
+<li><a class="reference internal" href="datacollectioncluster.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="datacollectioncluster.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="datacollectioncluster.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="datacollectioncluster.html#enable-registration">enable_registration</a></li>
+<li><a class="reference internal" href="datacollectioncluster.html#name">name</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="datacollectioncluster.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="csvimporttask.html"
+                        title="previous chapter">csvimporttask : CSV Import task object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="db_objects.html"
+                        title="next chapter">db_objects : The DB Objects object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="db_objects.html" title="db_objects : The DB Objects object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="csvimporttask.html" title="csvimporttask : CSV Import task object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="datacollectioncluster.html">datacollectioncluster : DATA collection cluster object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

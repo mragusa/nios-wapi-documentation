@@ -1,0 +1,2538 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>member : Member object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="member:dhcpproperties : Member DHCP properties object." href="member.dhcpproperties.html" />
+    <link rel="prev" title="mastergrid : Master Grid object." href="mastergrid.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="member.dhcpproperties.html" title="member:dhcpproperties : Member DHCP properties object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="mastergrid.html" title="mastergrid : Master Grid object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="member.html">member : Member object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-member"></span><section id="member-member-object">
+<h1>member : Member object.<a class="headerlink" href="member.html#member-member-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents the Infoblox Grid Member.
+Support for the Liquid Crystal Display (LCD) fields lcd_input and use_lcd_input has been deprecated from NIOS 9.0.4 onwards.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="member.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to member are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a member object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The member host name.</p></li>
+</ul>
+</div></blockquote>
+<p>Example: member/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member.com</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="member.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="member.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>config_addr_type, host_name, platform, service_type_configuration</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>host_name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_setting</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>vip_setting</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+</tbody>
+</table>
+<section id="active-position">
+<h3>active_position<a class="headerlink" href="member.html#active-position" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-active-position"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.active_position">
+<span class="sig-name descname"><span class="pre">active_position</span></span><a class="headerlink" href="member.html#member.active_position" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The active server of a Grid member.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The active_position cannot be updated.</p>
+<p>active_position cannot be written.</p>
+</section>
+<section id="additional-ip-list">
+<h3>additional_ip_list<a class="headerlink" href="member.html#additional-ip-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-additional-ip-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.additional_ip_list">
+<span class="sig-name descname"><span class="pre">additional_ip_list</span></span><a class="headerlink" href="member.html#member.additional_ip_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The additional IP list of a Grid member.
+This list contains additional interface information that can be used
+at the member level.</p>
+<p>Note that interface structure(s) with interface type set
+to ‘MGMT’ are not supported.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-interface"><span class="std std-ref">IPv6/IPv4 interfaces settings</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="automated-traffic-capture-setting">
+<h3>automated_traffic_capture_setting<a class="headerlink" href="member.html#automated-traffic-capture-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-automated-traffic-capture-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.automated_traffic_capture_setting">
+<span class="sig-name descname"><span class="pre">automated_traffic_capture_setting</span></span><a class="headerlink" href="member.html#member.automated_traffic_capture_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Member level settings for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-automatedtrafficcapture"><span class="std std-ref">Automated Traffic Capture</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;destination&#39;</span><span class="p">:</span> <span class="s1">&#39;NONE&#39;</span><span class="p">,</span>
+<span class="s1">&#39;include_support_bundle&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;keep_local_copy&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;traffic_capture_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>automated_traffic_capture_setting is associated with the field <a class="reference internal" href="member.html#member-use-automated-traffic-capture"><span class="std std-ref">use_automated_traffic_capture</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="bgp-as">
+<h3>bgp_as<a class="headerlink" href="member.html#bgp-as" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-bgp-as"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.bgp_as">
+<span class="sig-name descname"><span class="pre">bgp_as</span></span><a class="headerlink" href="member.html#member.bgp_as" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The BGP configuration for anycast for a Grid member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-bgpas"><span class="std std-ref">BGP (Border Gateway Protocol) Autonomous System (AS)</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="member.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="member.html#member.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A descriptive comment of the Grid member.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="config-addr-type">
+<h3>config_addr_type<a class="headerlink" href="member.html#config-addr-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-config-addr-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.config_addr_type">
+<span class="sig-name descname"><span class="pre">config_addr_type</span></span><a class="headerlink" href="member.html#member.config_addr_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Address configuration type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>BOTH</p></li>
+<li><p>IPV4</p></li>
+<li><p>IPV6</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>IPV4</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The config_addr_type is part of the base object.</p>
+</section>
+<section id="csp-access-key">
+<h3>csp_access_key<a class="headerlink" href="member.html#csp-access-key" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-csp-access-key"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.csp_access_key">
+<span class="sig-name descname"><span class="pre">csp_access_key</span></span><a class="headerlink" href="member.html#member.csp_access_key" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>CSP portal on-prem host access key</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="csp-member-setting">
+<h3>csp_member_setting<a class="headerlink" href="member.html#csp-member-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-csp-member-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.csp_member_setting">
+<span class="sig-name descname"><span class="pre">csp_member_setting</span></span><a class="headerlink" href="member.html#member.csp_member_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>csp setting at member level. Test Setting will be performed for any change under CSP_member_setting.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-member-cspmembersetting"><span class="std std-ref">CSP Member setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-resolver-setting">
+<h3>dns_resolver_setting<a class="headerlink" href="member.html#dns-resolver-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-dns-resolver-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.dns_resolver_setting">
+<span class="sig-name descname"><span class="pre">dns_resolver_setting</span></span><a class="headerlink" href="member.html#member.dns_resolver_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>DNS resolver setting for member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-dnsresolver"><span class="std std-ref">DNS resolver Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>See the dns resolver setting struct for default values</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>dns_resolver_setting is associated with the field <a class="reference internal" href="member.html#member-use-dns-resolver-setting"><span class="std std-ref">use_dns_resolver_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="dscp">
+<h3>dscp<a class="headerlink" href="member.html#dscp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-dscp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.dscp">
+<span class="sig-name descname"><span class="pre">dscp</span></span><a class="headerlink" href="member.html#member.dscp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DSCP (Differentiated Services Code Point) value.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>dscp is associated with the field <a class="reference internal" href="member.html#member-use-dscp"><span class="std std-ref">use_dscp</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="email-setting">
+<h3>email_setting<a class="headerlink" href="member.html#email-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-email-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.email_setting">
+<span class="sig-name descname"><span class="pre">email_setting</span></span><a class="headerlink" href="member.html#member.email_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The email setting for member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-email"><span class="std std-ref">The email settings for the Grid member</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;enabled&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;port_number&#39;</span><span class="p">:</span> <span class="mi">25</span><span class="p">,</span>
+<span class="s1">&#39;relay_enabled&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;smtps&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;use_authentication&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>email_setting is associated with the field <a class="reference internal" href="member.html#member-use-email-setting"><span class="std std-ref">use_email_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-ha">
+<h3>enable_ha<a class="headerlink" href="member.html#enable-ha" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-enable-ha"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.enable_ha">
+<span class="sig-name descname"><span class="pre">enable_ha</span></span><a class="headerlink" href="member.html#member.enable_ha" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True, the member has two physical nodes (HA pair).</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="enable-lom">
+<h3>enable_lom<a class="headerlink" href="member.html#enable-lom" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-enable-lom"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.enable_lom">
+<span class="sig-name descname"><span class="pre">enable_lom</span></span><a class="headerlink" href="member.html#member.enable_lom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the LOM functionality is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_lom is associated with the field <a class="reference internal" href="member.html#member-use-enable-lom"><span class="std std-ref">use_enable_lom</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-member-redirect">
+<h3>enable_member_redirect<a class="headerlink" href="member.html#enable-member-redirect" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-enable-member-redirect"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.enable_member_redirect">
+<span class="sig-name descname"><span class="pre">enable_member_redirect</span></span><a class="headerlink" href="member.html#member.enable_member_redirect" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the member will redirect GUI connections to the
+Grid Master or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_member_redirect is associated with the field <a class="reference internal" href="member.html#member-use-enable-member-redirect"><span class="std std-ref">use_enable_member_redirect</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-ro-api-access">
+<h3>enable_ro_api_access<a class="headerlink" href="member.html#enable-ro-api-access" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-enable-ro-api-access"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.enable_ro_api_access">
+<span class="sig-name descname"><span class="pre">enable_ro_api_access</span></span><a class="headerlink" href="member.html#member.enable_ro_api_access" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True and the member object is a Grid Master Candidate,
+then read-only API access is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="member.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="member.html#member.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="external-syslog-backup-servers">
+<h3>external_syslog_backup_servers<a class="headerlink" href="member.html#external-syslog-backup-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-external-syslog-backup-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.external_syslog_backup_servers">
+<span class="sig-name descname"><span class="pre">external_syslog_backup_servers</span></span><a class="headerlink" href="member.html#member.external_syslog_backup_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of external syslog backup servers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-extsyslogbackupserver"><span class="std std-ref">External syslog backup server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>external_syslog_backup_servers is associated with the field <a class="reference internal" href="member.html#member-use-external-syslog-backup-servers"><span class="std std-ref">use_external_syslog_backup_servers</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="external-syslog-server-enable">
+<h3>external_syslog_server_enable<a class="headerlink" href="member.html#external-syslog-server-enable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-external-syslog-server-enable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.external_syslog_server_enable">
+<span class="sig-name descname"><span class="pre">external_syslog_server_enable</span></span><a class="headerlink" href="member.html#member.external_syslog_server_enable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if external syslog servers should be enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>external_syslog_server_enable is associated with the field <a class="reference internal" href="member.html#member-use-syslog-proxy-setting"><span class="std std-ref">use_syslog_proxy_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ha-cloud-platform">
+<h3>ha_cloud_platform<a class="headerlink" href="member.html#ha-cloud-platform" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-ha-cloud-platform"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.ha_cloud_platform">
+<span class="sig-name descname"><span class="pre">ha_cloud_platform</span></span><a class="headerlink" href="member.html#member.ha_cloud_platform" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Cloud platform for HA.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AWS</p></li>
+<li><p>AZURE</p></li>
+<li><p>GCP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ha-on-cloud">
+<h3>ha_on_cloud<a class="headerlink" href="member.html#ha-on-cloud" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-ha-on-cloud"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.ha_on_cloud">
+<span class="sig-name descname"><span class="pre">ha_on_cloud</span></span><a class="headerlink" href="member.html#member.ha_on_cloud" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>True: HA on cloud. False: HA not on cloud.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="host-name">
+<h3>host_name<a class="headerlink" href="member.html#host-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-host-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.host_name">
+<span class="sig-name descname"><span class="pre">host_name</span></span><a class="headerlink" href="member.html#member.host_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The host name of the Grid member.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The host_name is part of the base object.</p>
+</section>
+<section id="ipv6-setting">
+<h3>ipv6_setting<a class="headerlink" href="member.html#ipv6-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-ipv6-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.ipv6_setting">
+<span class="sig-name descname"><span class="pre">ipv6_setting</span></span><a class="headerlink" href="member.html#member.ipv6_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>IPV6 setting for member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-ipv6setting"><span class="std std-ref">IPv6 Settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>At least one of vip_setting and ipv6_setting is required.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ipv6-static-routes">
+<h3>ipv6_static_routes<a class="headerlink" href="member.html#ipv6-static-routes" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-ipv6-static-routes"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.ipv6_static_routes">
+<span class="sig-name descname"><span class="pre">ipv6_static_routes</span></span><a class="headerlink" href="member.html#member.ipv6_static_routes" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of IPv6 static routes.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-ipv6networksetting"><span class="std std-ref">IPv6 Network Settings</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="is-dscp-capable">
+<h3>is_dscp_capable<a class="headerlink" href="member.html#is-dscp-capable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-is-dscp-capable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.is_dscp_capable">
+<span class="sig-name descname"><span class="pre">is_dscp_capable</span></span><a class="headerlink" href="member.html#member.is_dscp_capable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if a Grid member supports DSCP
+(Differentiated Services Code Point).</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The is_dscp_capable cannot be updated.</p>
+<p>is_dscp_capable cannot be written.</p>
+</section>
+<section id="lan2-enabled">
+<h3>lan2_enabled<a class="headerlink" href="member.html#lan2-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-lan2-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.lan2_enabled">
+<span class="sig-name descname"><span class="pre">lan2_enabled</span></span><a class="headerlink" href="member.html#member.lan2_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this is set to “true”, the LAN2 port is enabled
+as an independent port or as a port for failover purposes.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="lan2-port-setting">
+<h3>lan2_port_setting<a class="headerlink" href="member.html#lan2-port-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-lan2-port-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.lan2_port_setting">
+<span class="sig-name descname"><span class="pre">lan2_port_setting</span></span><a class="headerlink" href="member.html#member.lan2_port_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Settings for the Grid member LAN2 port
+if ‘lan2_enabled’ is set to “true”.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-lan2portsetting"><span class="std std-ref">LAN2 Port Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="lom-network-config">
+<h3>lom_network_config<a class="headerlink" href="member.html#lom-network-config" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-lom-network-config"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.lom_network_config">
+<span class="sig-name descname"><span class="pre">lom_network_config</span></span><a class="headerlink" href="member.html#member.lom_network_config" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Network configurations for LOM.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-lomnetworkconfig"><span class="std std-ref">The LOM network configuration structure</span></a> struct array. The array supports a maximum of 2 element(s).</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{</span><span class="s1">&#39;is_lom_capable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span> <span class="p">{</span><span class="s1">&#39;is_lom_capable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="lom-users">
+<h3>lom_users<a class="headerlink" href="member.html#lom-users" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-lom-users"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.lom_users">
+<span class="sig-name descname"><span class="pre">lom_users</span></span><a class="headerlink" href="member.html#member.lom_users" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of LOM users.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-lomuser"><span class="std std-ref">The Lights Out Management (LOM) user</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="master-candidate">
+<h3>master_candidate<a class="headerlink" href="member.html#master-candidate" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-master-candidate"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.master_candidate">
+<span class="sig-name descname"><span class="pre">master_candidate</span></span><a class="headerlink" href="member.html#member.master_candidate" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if a Grid member is a Grid Master Candidate or not.
+This flag enables the Grid member to assume the role of the
+Grid Master as a disaster recovery measure.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="member-service-communication">
+<h3>member_service_communication<a class="headerlink" href="member.html#member-service-communication" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-member-service-communication"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.member_service_communication">
+<span class="sig-name descname"><span class="pre">member_service_communication</span></span><a class="headerlink" href="member.html#member.member_service_communication" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Configure communication type for various services.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-memberservicecommunication"><span class="std std-ref">Member Service Communication</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="mgmt-port-setting">
+<h3>mgmt_port_setting<a class="headerlink" href="member.html#mgmt-port-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-mgmt-port-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.mgmt_port_setting">
+<span class="sig-name descname"><span class="pre">mgmt_port_setting</span></span><a class="headerlink" href="member.html#member.mgmt_port_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Settings for the member MGMT port.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-mgmtportsetting"><span class="std std-ref">MGMT Port Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="mmdb-ea-build-time">
+<h3>mmdb_ea_build_time<a class="headerlink" href="member.html#mmdb-ea-build-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-mmdb-ea-build-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.mmdb_ea_build_time">
+<span class="sig-name descname"><span class="pre">mmdb_ea_build_time</span></span><a class="headerlink" href="member.html#member.mmdb_ea_build_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes Topology database build time.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The mmdb_ea_build_time cannot be updated.</p>
+<p>mmdb_ea_build_time cannot be written.</p>
+</section>
+<section id="mmdb-geoip-build-time">
+<h3>mmdb_geoip_build_time<a class="headerlink" href="member.html#mmdb-geoip-build-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-mmdb-geoip-build-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.mmdb_geoip_build_time">
+<span class="sig-name descname"><span class="pre">mmdb_geoip_build_time</span></span><a class="headerlink" href="member.html#member.mmdb_geoip_build_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>GeoIP Topology database build time.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The mmdb_geoip_build_time cannot be updated.</p>
+<p>mmdb_geoip_build_time cannot be written.</p>
+</section>
+<section id="nat-setting">
+<h3>nat_setting<a class="headerlink" href="member.html#nat-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-nat-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.nat_setting">
+<span class="sig-name descname"><span class="pre">nat_setting</span></span><a class="headerlink" href="member.html#member.nat_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>NAT settings for the member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-natsetting"><span class="std std-ref">NAT Settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="node-info">
+<h3>node_info<a class="headerlink" href="member.html#node-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-node-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.node_info">
+<span class="sig-name descname"><span class="pre">node_info</span></span><a class="headerlink" href="member.html#member.node_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The node information list with detailed status
+report on the operations of the Grid Member,
+mgmt_port_setting must be enabled when configuring
+the MGMT Port using the node_info field.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-nodeinfo"><span class="std std-ref">Node Info</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[{}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ntp-setting">
+<h3>ntp_setting<a class="headerlink" href="member.html#ntp-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-ntp-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.ntp_setting">
+<span class="sig-name descname"><span class="pre">ntp_setting</span></span><a class="headerlink" href="member.html#member.ntp_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The member Network Time Protocol (NTP) settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-member-ntp"><span class="std std-ref">The member Network Time Protocol (NTP) settings structure</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;enable_external_ntp_servers&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;enable_ntp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;exclude_grid_master_ntp_server&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;local_ntp_stratum:&#39;</span><span class="p">:</span> <span class="mi">15</span><span class="p">,</span>
+<span class="s1">&#39;ntp_acl&#39;</span><span class="p">:</span> <span class="p">{</span><span class="s1">&#39;ac_list&#39;</span><span class="p">:</span> <span class="p">[],</span> <span class="s1">&#39;acl_type&#39;</span><span class="p">:</span> <span class="s1">&#39;NONE&#39;</span><span class="p">,</span> <span class="s1">&#39;service&#39;</span><span class="p">:</span> <span class="s1">&#39;TIME&#39;</span><span class="p">},</span>
+<span class="s1">&#39;ntp_keys&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;ntp_kod&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;ntp_servers&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;use_default_stratum:&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;use_local_ntp_stratum&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;use_ntp_acl&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;use_ntp_keys&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;use_ntp_kod&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;use_ntp_servers&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ospf-list">
+<h3>ospf_list<a class="headerlink" href="member.html#ospf-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-ospf-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.ospf_list">
+<span class="sig-name descname"><span class="pre">ospf_list</span></span><a class="headerlink" href="member.html#member.ospf_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The OSPF area configuration (for anycast)
+list for a Grid member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-ospf"><span class="std std-ref">OSPF Settings</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="passive-ha-arp-enabled">
+<h3>passive_ha_arp_enabled<a class="headerlink" href="member.html#passive-ha-arp-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-passive-ha-arp-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.passive_ha_arp_enabled">
+<span class="sig-name descname"><span class="pre">passive_ha_arp_enabled</span></span><a class="headerlink" href="member.html#member.passive_ha_arp_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The ARP protocol setting on the passive node of an HA pair.
+If you do not specify a value, the default value is “false”.
+You can only set this value to “true” if the member is an
+HA pair.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="platform">
+<h3>platform<a class="headerlink" href="member.html#platform" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-platform"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.platform">
+<span class="sig-name descname"><span class="pre">platform</span></span><a class="headerlink" href="member.html#member.platform" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Hardware Platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>CISCO</p></li>
+<li><p>IBVM</p></li>
+<li><p>INFOBLOX</p></li>
+<li><p>RIVERBED</p></li>
+<li><p>VNIOS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>INFOBLOX</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The platform is part of the base object.</p>
+</section>
+<section id="pre-provisioning">
+<h3>pre_provisioning<a class="headerlink" href="member.html#pre-provisioning" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-pre-provisioning"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.pre_provisioning">
+<span class="sig-name descname"><span class="pre">pre_provisioning</span></span><a class="headerlink" href="member.html#member.pre_provisioning" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Pre-provisioning information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-preprovision"><span class="std std-ref">Pre-provisioning Settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="preserve-if-owns-delegation">
+<h3>preserve_if_owns_delegation<a class="headerlink" href="member.html#preserve-if-owns-delegation" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-preserve-if-owns-delegation"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.preserve_if_owns_delegation">
+<span class="sig-name descname"><span class="pre">preserve_if_owns_delegation</span></span><a class="headerlink" href="member.html#member.preserve_if_owns_delegation" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set this flag to “true” to prevent the deletion of
+the member if any delegated object remains attached to it.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="remote-console-access-enable">
+<h3>remote_console_access_enable<a class="headerlink" href="member.html#remote-console-access-enable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-remote-console-access-enable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.remote_console_access_enable">
+<span class="sig-name descname"><span class="pre">remote_console_access_enable</span></span><a class="headerlink" href="member.html#member.remote_console_access_enable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If set to True, superuser admins can access the Infoblox CLI from a
+remote location using an SSH (Secure Shell) v2 client.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>remote_console_access_enable is associated with the field <a class="reference internal" href="member.html#member-use-remote-console-access-enable"><span class="std std-ref">use_remote_console_access_enable</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="router-id">
+<h3>router_id<a class="headerlink" href="member.html#router-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-router-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.router_id">
+<span class="sig-name descname"><span class="pre">router_id</span></span><a class="headerlink" href="member.html#member.router_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Virutal router identifier. Provide this ID if “ha_enabled”
+is set to “true”. This is a unique VRID number (from 1 to 255)
+for the local subnet.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="service-status">
+<h3>service_status<a class="headerlink" href="member.html#service-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-service-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.service_status">
+<span class="sig-name descname"><span class="pre">service_status</span></span><a class="headerlink" href="member.html#member.service_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The service status list of a grid member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-memberservicestatus"><span class="std std-ref">Member Service Status</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The service_status cannot be updated.</p>
+<p>service_status cannot be written.</p>
+</section>
+<section id="service-type-configuration">
+<h3>service_type_configuration<a class="headerlink" href="member.html#service-type-configuration" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-service-type-configuration"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.service_type_configuration">
+<span class="sig-name descname"><span class="pre">service_type_configuration</span></span><a class="headerlink" href="member.html#member.service_type_configuration" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Configure all services to the given type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ALL_V4</p></li>
+<li><p>ALL_V6</p></li>
+<li><p>CUSTOM</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>ALL_V4</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The service_type_configuration is part of the base object.</p>
+</section>
+<section id="snmp-setting">
+<h3>snmp_setting<a class="headerlink" href="member.html#snmp-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-snmp-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.snmp_setting">
+<span class="sig-name descname"><span class="pre">snmp_setting</span></span><a class="headerlink" href="member.html#member.snmp_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Member SNMP settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-snmp"><span class="std std-ref">SNMP setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>See the SNMP settings struct for default values</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>snmp_setting is associated with the field <a class="reference internal" href="member.html#member-use-snmp-setting"><span class="std std-ref">use_snmp_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="static-routes">
+<h3>static_routes<a class="headerlink" href="member.html#static-routes" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-static-routes"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.static_routes">
+<span class="sig-name descname"><span class="pre">static_routes</span></span><a class="headerlink" href="member.html#member.static_routes" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of static routes.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-network"><span class="std std-ref">Network settings</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="support-access-enable">
+<h3>support_access_enable<a class="headerlink" href="member.html#support-access-enable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-support-access-enable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.support_access_enable">
+<span class="sig-name descname"><span class="pre">support_access_enable</span></span><a class="headerlink" href="member.html#member.support_access_enable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if support access for the Grid member should be enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>support_access_enable is associated with the field <a class="reference internal" href="member.html#member-use-support-access-enable"><span class="std std-ref">use_support_access_enable</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="support-access-info">
+<h3>support_access_info<a class="headerlink" href="member.html#support-access-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-support-access-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.support_access_info">
+<span class="sig-name descname"><span class="pre">support_access_info</span></span><a class="headerlink" href="member.html#member.support_access_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The information string for support access.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The support_access_info cannot be updated.</p>
+<p>support_access_info cannot be written.</p>
+</section>
+<section id="syslog-proxy-setting">
+<h3>syslog_proxy_setting<a class="headerlink" href="member.html#syslog-proxy-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-syslog-proxy-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.syslog_proxy_setting">
+<span class="sig-name descname"><span class="pre">syslog_proxy_setting</span></span><a class="headerlink" href="member.html#member.syslog_proxy_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Member syslog proxy settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-syslogproxy"><span class="std std-ref">Syslog proxy settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>See the syslog proxy settings struct for default values</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>syslog_proxy_setting is associated with the field <a class="reference internal" href="member.html#member-use-syslog-proxy-setting"><span class="std std-ref">use_syslog_proxy_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="syslog-servers">
+<h3>syslog_servers<a class="headerlink" href="member.html#syslog-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-syslog-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.syslog_servers">
+<span class="sig-name descname"><span class="pre">syslog_servers</span></span><a class="headerlink" href="member.html#member.syslog_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of external syslog servers.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-syslogserver"><span class="std std-ref">Syslog server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>syslog_servers is associated with the field <a class="reference internal" href="member.html#member-use-syslog-proxy-setting"><span class="std std-ref">use_syslog_proxy_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="syslog-size">
+<h3>syslog_size<a class="headerlink" href="member.html#syslog-size" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-syslog-size"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.syslog_size">
+<span class="sig-name descname"><span class="pre">syslog_size</span></span><a class="headerlink" href="member.html#member.syslog_size" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum size for the syslog file expressed in megabytes.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>300</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>syslog_size is associated with the field <a class="reference internal" href="member.html#member-use-syslog-proxy-setting"><span class="std std-ref">use_syslog_proxy_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="threshold-traps">
+<h3>threshold_traps<a class="headerlink" href="member.html#threshold-traps" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-threshold-traps"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.threshold_traps">
+<span class="sig-name descname"><span class="pre">threshold_traps</span></span><a class="headerlink" href="member.html#member.threshold_traps" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the list of threshold traps.
+The user can only change the values for each trap or remove traps.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-thresholdtrap"><span class="std std-ref">The Grid SNMP threshold trap structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>All threshold traps</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>threshold_traps is associated with the field <a class="reference internal" href="member.html#member-use-threshold-traps"><span class="std std-ref">use_threshold_traps</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="time-zone">
+<h3>time_zone<a class="headerlink" href="member.html#time-zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-time-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.time_zone">
+<span class="sig-name descname"><span class="pre">time_zone</span></span><a class="headerlink" href="member.html#member.time_zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time zone of the Grid member. The UTC string that represents
+the time zone, such as “Asia/Kolkata”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>UTC</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>time_zone is associated with the field <a class="reference internal" href="member.html#member-use-time-zone"><span class="std std-ref">use_time_zone</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="traffic-capture-auth-dns-setting">
+<h3>traffic_capture_auth_dns_setting<a class="headerlink" href="member.html#traffic-capture-auth-dns-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-traffic-capture-auth-dns-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.traffic_capture_auth_dns_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_auth_dns_setting</span></span><a class="headerlink" href="member.html#member.traffic_capture_auth_dns_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid level settings for enabling authoritative DNS latency
+thresholds for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-triggeruthdnslatency"><span class="std std-ref">Member level settings for traffic based on authoritative DNS</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;auth_dns_latency_listen_on_source&#39;</span><span class="p">:</span> <span class="s1">&#39;VIP_V4&#39;</span><span class="p">,</span>
+<span class="s1">&#39;auth_dns_latency_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>traffic_capture_auth_dns_setting is associated with the field <a class="reference internal" href="member.html#member-use-traffic-capture-auth-dns"><span class="std std-ref">use_traffic_capture_auth_dns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="traffic-capture-chr-setting">
+<h3>traffic_capture_chr_setting<a class="headerlink" href="member.html#traffic-capture-chr-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-traffic-capture-chr-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.traffic_capture_chr_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_chr_setting</span></span><a class="headerlink" href="member.html#member.traffic_capture_chr_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Member level settings for enabling DNS cache hit ratio threshold
+for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-trafficcapturechr"><span class="std std-ref">Grid level Traffic capture chr setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;chr_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>traffic_capture_chr_setting is associated with the field <a class="reference internal" href="member.html#member-use-traffic-capture-chr"><span class="std std-ref">use_traffic_capture_chr</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="traffic-capture-qps-setting">
+<h3>traffic_capture_qps_setting<a class="headerlink" href="member.html#traffic-capture-qps-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-traffic-capture-qps-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.traffic_capture_qps_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_qps_setting</span></span><a class="headerlink" href="member.html#member.traffic_capture_qps_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Member level settings for enabling DNS query per second threshold
+for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-trafficcaptureqps"><span class="std std-ref">Grid level traffic capture QPS setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;qps_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>traffic_capture_qps_setting is associated with the field <a class="reference internal" href="member.html#member-use-traffic-capture-qps"><span class="std std-ref">use_traffic_capture_qps</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="traffic-capture-rec-dns-setting">
+<h3>traffic_capture_rec_dns_setting<a class="headerlink" href="member.html#traffic-capture-rec-dns-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-traffic-capture-rec-dns-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.traffic_capture_rec_dns_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_rec_dns_setting</span></span><a class="headerlink" href="member.html#member.traffic_capture_rec_dns_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid level settings for enabling recursive DNS latency thresholds
+for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-triggerrecdnslatency"><span class="std std-ref">Grid level settings for traffic capture based on recursive</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;kpi_monitored_domains&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;rec_dns_latency_listen_on_source&#39;</span><span class="p">:</span> <span class="s1">&#39;VIP_V4&#39;</span><span class="p">,</span>
+<span class="s1">&#39;rec_dns_latency_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>traffic_capture_rec_dns_setting is associated with the field <a class="reference internal" href="member.html#member-use-traffic-capture-rec-dns"><span class="std std-ref">use_traffic_capture_rec_dns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="traffic-capture-rec-queries-setting">
+<h3>traffic_capture_rec_queries_setting<a class="headerlink" href="member.html#traffic-capture-rec-queries-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-traffic-capture-rec-queries-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.traffic_capture_rec_queries_setting">
+<span class="sig-name descname"><span class="pre">traffic_capture_rec_queries_setting</span></span><a class="headerlink" href="member.html#member.traffic_capture_rec_queries_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid level settings for enabling count for concurrent outgoing
+recursive queries for automated traffic capture.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-triggerrecqueries"><span class="std std-ref">Grid level settings for traffic capture based on recursive</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;recursive_clients_count_trigger_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>traffic_capture_rec_queries_setting is associated with the field <a class="reference internal" href="member.html#member-use-traffic-capture-rec-queries"><span class="std std-ref">use_traffic_capture_rec_queries</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="trap-notifications">
+<h3>trap_notifications<a class="headerlink" href="member.html#trap-notifications" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-trap-notifications"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.trap_notifications">
+<span class="sig-name descname"><span class="pre">trap_notifications</span></span><a class="headerlink" href="member.html#member.trap_notifications" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines configuration of the trap notifications.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-trapnotification"><span class="std std-ref">The Grid SNMP trap notification structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>All trap notifications</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>trap_notifications is associated with the field <a class="reference internal" href="member.html#member-use-trap-notifications"><span class="std std-ref">use_trap_notifications</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="upgrade-group">
+<h3>upgrade_group<a class="headerlink" href="member.html#upgrade-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-upgrade-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.upgrade_group">
+<span class="sig-name descname"><span class="pre">upgrade_group</span></span><a class="headerlink" href="member.html#member.upgrade_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the upgrade group to which this Grid
+member belongs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>Default</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-automated-traffic-capture">
+<h3>use_automated_traffic_capture<a class="headerlink" href="member.html#use-automated-traffic-capture" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-automated-traffic-capture"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_automated_traffic_capture">
+<span class="sig-name descname"><span class="pre">use_automated_traffic_capture</span></span><a class="headerlink" href="member.html#member.use_automated_traffic_capture" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag is the use flag for enabling automated traffic capture
+based on DNS cache ratio thresholds.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-dns-resolver-setting">
+<h3>use_dns_resolver_setting<a class="headerlink" href="member.html#use-dns-resolver-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-dns-resolver-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_dns_resolver_setting">
+<span class="sig-name descname"><span class="pre">use_dns_resolver_setting</span></span><a class="headerlink" href="member.html#member.use_dns_resolver_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: dns_resolver_setting</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-dscp">
+<h3>use_dscp<a class="headerlink" href="member.html#use-dscp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-dscp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_dscp">
+<span class="sig-name descname"><span class="pre">use_dscp</span></span><a class="headerlink" href="member.html#member.use_dscp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: dscp</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-email-setting">
+<h3>use_email_setting<a class="headerlink" href="member.html#use-email-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-email-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_email_setting">
+<span class="sig-name descname"><span class="pre">use_email_setting</span></span><a class="headerlink" href="member.html#member.use_email_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: email_setting</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-lom">
+<h3>use_enable_lom<a class="headerlink" href="member.html#use-enable-lom" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-enable-lom"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_enable_lom">
+<span class="sig-name descname"><span class="pre">use_enable_lom</span></span><a class="headerlink" href="member.html#member.use_enable_lom" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_lom</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-member-redirect">
+<h3>use_enable_member_redirect<a class="headerlink" href="member.html#use-enable-member-redirect" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-enable-member-redirect"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_enable_member_redirect">
+<span class="sig-name descname"><span class="pre">use_enable_member_redirect</span></span><a class="headerlink" href="member.html#member.use_enable_member_redirect" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_member_redirect</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-external-syslog-backup-servers">
+<h3>use_external_syslog_backup_servers<a class="headerlink" href="member.html#use-external-syslog-backup-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-external-syslog-backup-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_external_syslog_backup_servers">
+<span class="sig-name descname"><span class="pre">use_external_syslog_backup_servers</span></span><a class="headerlink" href="member.html#member.use_external_syslog_backup_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: external_syslog_backup_servers</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-remote-console-access-enable">
+<h3>use_remote_console_access_enable<a class="headerlink" href="member.html#use-remote-console-access-enable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-remote-console-access-enable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_remote_console_access_enable">
+<span class="sig-name descname"><span class="pre">use_remote_console_access_enable</span></span><a class="headerlink" href="member.html#member.use_remote_console_access_enable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: remote_console_access_enable</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-snmp-setting">
+<h3>use_snmp_setting<a class="headerlink" href="member.html#use-snmp-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-snmp-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_snmp_setting">
+<span class="sig-name descname"><span class="pre">use_snmp_setting</span></span><a class="headerlink" href="member.html#member.use_snmp_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: snmp_setting</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-support-access-enable">
+<h3>use_support_access_enable<a class="headerlink" href="member.html#use-support-access-enable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-support-access-enable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_support_access_enable">
+<span class="sig-name descname"><span class="pre">use_support_access_enable</span></span><a class="headerlink" href="member.html#member.use_support_access_enable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: support_access_enable</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-syslog-proxy-setting">
+<h3>use_syslog_proxy_setting<a class="headerlink" href="member.html#use-syslog-proxy-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-syslog-proxy-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_syslog_proxy_setting">
+<span class="sig-name descname"><span class="pre">use_syslog_proxy_setting</span></span><a class="headerlink" href="member.html#member.use_syslog_proxy_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: external_syslog_server_enable
+, syslog_servers, syslog_proxy_setting, syslog_size</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-threshold-traps">
+<h3>use_threshold_traps<a class="headerlink" href="member.html#use-threshold-traps" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-threshold-traps"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_threshold_traps">
+<span class="sig-name descname"><span class="pre">use_threshold_traps</span></span><a class="headerlink" href="member.html#member.use_threshold_traps" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: threshold_traps</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-time-zone">
+<h3>use_time_zone<a class="headerlink" href="member.html#use-time-zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-time-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_time_zone">
+<span class="sig-name descname"><span class="pre">use_time_zone</span></span><a class="headerlink" href="member.html#member.use_time_zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: time_zone</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-traffic-capture-auth-dns">
+<h3>use_traffic_capture_auth_dns<a class="headerlink" href="member.html#use-traffic-capture-auth-dns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-traffic-capture-auth-dns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_traffic_capture_auth_dns">
+<span class="sig-name descname"><span class="pre">use_traffic_capture_auth_dns</span></span><a class="headerlink" href="member.html#member.use_traffic_capture_auth_dns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag is the use flag for enabling automated traffic capture
+based on authorative DNS latency.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-traffic-capture-chr">
+<h3>use_traffic_capture_chr<a class="headerlink" href="member.html#use-traffic-capture-chr" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-traffic-capture-chr"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_traffic_capture_chr">
+<span class="sig-name descname"><span class="pre">use_traffic_capture_chr</span></span><a class="headerlink" href="member.html#member.use_traffic_capture_chr" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag is the use flag for automated traffic capture settings
+at member level.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-traffic-capture-qps">
+<h3>use_traffic_capture_qps<a class="headerlink" href="member.html#use-traffic-capture-qps" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-traffic-capture-qps"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_traffic_capture_qps">
+<span class="sig-name descname"><span class="pre">use_traffic_capture_qps</span></span><a class="headerlink" href="member.html#member.use_traffic_capture_qps" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag is the use flag for enabling automated traffic capture
+based on DNS querie per second thresholds.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-traffic-capture-rec-dns">
+<h3>use_traffic_capture_rec_dns<a class="headerlink" href="member.html#use-traffic-capture-rec-dns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-traffic-capture-rec-dns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_traffic_capture_rec_dns">
+<span class="sig-name descname"><span class="pre">use_traffic_capture_rec_dns</span></span><a class="headerlink" href="member.html#member.use_traffic_capture_rec_dns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag is the use flag for enabling automated traffic capture
+based on recursive DNS latency.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-traffic-capture-rec-queries">
+<h3>use_traffic_capture_rec_queries<a class="headerlink" href="member.html#use-traffic-capture-rec-queries" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-traffic-capture-rec-queries"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_traffic_capture_rec_queries">
+<span class="sig-name descname"><span class="pre">use_traffic_capture_rec_queries</span></span><a class="headerlink" href="member.html#member.use_traffic_capture_rec_queries" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag is the use flag for enabling automated traffic capture
+based on outgoing recursive queries.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-trap-notifications">
+<h3>use_trap_notifications<a class="headerlink" href="member.html#use-trap-notifications" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-trap-notifications"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_trap_notifications">
+<span class="sig-name descname"><span class="pre">use_trap_notifications</span></span><a class="headerlink" href="member.html#member.use_trap_notifications" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: trap_notifications</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-v4-vrrp">
+<h3>use_v4_vrrp<a class="headerlink" href="member.html#use-v4-vrrp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-use-v4-vrrp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.use_v4_vrrp">
+<span class="sig-name descname"><span class="pre">use_v4_vrrp</span></span><a class="headerlink" href="member.html#member.use_v4_vrrp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Specify “true” to use VRRPv4 or “false” to use VRRPv6.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="vip-setting">
+<h3>vip_setting<a class="headerlink" href="member.html#vip-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-vip-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.vip_setting">
+<span class="sig-name descname"><span class="pre">vip_setting</span></span><a class="headerlink" href="member.html#member.vip_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network settings for the Grid member.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-network"><span class="std std-ref">Network settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>At least one of vip_setting and ipv6_setting is required.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="vpn-mtu">
+<h3>vpn_mtu<a class="headerlink" href="member.html#vpn-mtu" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-vpn-mtu"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.vpn_mtu">
+<span class="sig-name descname"><span class="pre">vpn_mtu</span></span><a class="headerlink" href="member.html#member.vpn_mtu" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The VPN maximum transmission unit (MTU).</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1450</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="member.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="capture-traffic-control">
+<span id="member-capture-traffic-control"></span><h3>capture_traffic_control<a class="headerlink" href="member.html#capture-traffic-control" title="Permalink to this headline">¶</a></h3>
+<p>Starts/Stops a traffic capture session on the specified member node.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “START”, “STOP” ). This parameter is mandatory.
+The traffic capture action.</p>
+<p><strong>interface</strong> ( String. Valid values are: “ALL”, “HA”, “LAN1”, “LAN2”, “MGMT” ). This parameter is mandatory.
+The interface on which the traffic is captured.</p>
+<p><strong>seconds_to_run</strong> ( Unsigned integer. )
+The number of seconds for which the traffic capture
+is going to run.
+The default value is “30”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="capture-traffic-status">
+<span id="member-capture-traffic-status"></span><h3>capture_traffic_status<a class="headerlink" href="member.html#capture-traffic-status" title="Permalink to this headline">¶</a></h3>
+<p>Gets traffic capture status on the specified member node.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>file_exists</strong> ( Bool. )
+Determines if the capture file for the member exist or not.</p>
+<p><strong>file_size</strong> ( Unsigned integer. )
+The size of the traffic capture file for the member.</p>
+<p><strong>status</strong> ( String. Valid values are: “STOPPED”, “RUNNING”, “UNKNOWN” )
+The status of the capture operation for the member.</p>
+</section>
+<section id="create-token">
+<span id="member-create-token"></span><h3>create_token<a class="headerlink" href="member.html#create-token" title="Permalink to this headline">¶</a></h3>
+<p>Creates tokens for all available physical nodes
+on the member (virtual_node) and returns an array
+of records for pnode_token (physical_oid, token,
+and token_exp_date).</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>pnode_tokens</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-member-pnodetoken"><span class="std std-ref">Pysical Node Token</span></a> struct array. )
+An array of tokens. One token for each physical node of
+the Grid member.</p>
+</section>
+<section id="member-admin-operation">
+<span id="member-member-admin-operation"></span><h3>member_admin_operation<a class="headerlink" href="member.html#member-admin-operation" title="Permalink to this headline">¶</a></h3>
+<p>Performs requested admin operation on the specified member node.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>operation</strong> ( String. Valid values are: “FORCE_FAILOVER” ). This parameter is mandatory.
+The operation to be performed on the member.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="read-token">
+<span id="member-read-token"></span><h3>read_token<a class="headerlink" href="member.html#read-token" title="Permalink to this headline">¶</a></h3>
+<p>Returns tokens for all available physical nodes
+on the member (virtual_node).</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>pnode_tokens</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-member-pnodetoken"><span class="std std-ref">Pysical Node Token</span></a> struct array. )
+An array of tokens. One token for each physical node of
+the Grid member.</p>
+</section>
+<section id="requestrestartservicestatus">
+<span id="member-requestrestartservicestatus"></span><h3>requestrestartservicestatus<a class="headerlink" href="member.html#requestrestartservicestatus" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to request the Member service status.
+This function will refresh <a class="reference internal" href="restartservicestatus.html"><span class="doc">the restartservicestatus object</span></a>.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” )
+This field indicates the services for which you want to
+request status.
+The default value is “ALL”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="restartservices">
+<span id="member-restartservices"></span><h3>restartservices<a class="headerlink" href="member.html#restartservices" title="Permalink to this headline">¶</a></h3>
+<p>This function controls the Member services.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>restart_option</strong> ( String. Valid values are: “FORCE_RESTART”, “RESTART_IF_NEEDED” ). This parameter is mandatory.
+This field controls whether services are restarted
+unconditionally or when needed.</p>
+<p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” ). This parameter is mandatory.
+This field indicates the services that the appliance
+restarts.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="search-only-fields">
+<h2>Search-only Fields<a class="headerlink" href="member.html#search-only-fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
+<section id="ipv4-address">
+<h3>ipv4_address<a class="headerlink" href="member.html#ipv4-address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-ipv4-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.ipv4_address">
+<span class="sig-name descname"><span class="pre">ipv4_address</span></span><a class="headerlink" href="member.html#member.ipv4_address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The member’s <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>ipv4_address is a search-only field.</p>
+</section>
+<section id="ipv6-address">
+<h3>ipv6_address<a class="headerlink" href="member.html#ipv6-address" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="member-ipv6-address"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="member.ipv6_address">
+<span class="sig-name descname"><span class="pre">ipv6_address</span></span><a class="headerlink" href="member.html#member.ipv6_address" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The member’s <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>ipv6_address is a search-only field.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="member.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>active_position</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>additional_ip_list</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>automated_traffic_capture_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>bgp_as</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>config_addr_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>csp_access_key</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>csp_member_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_resolver_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dscp</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>email_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_ha</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_lom</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_member_redirect</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_ro_api_access</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>external_syslog_backup_servers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>external_syslog_server_enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ha_cloud_platform</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ha_on_cloud</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>host_name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_setting</p></td>
+<td><p>struct</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ipv6_static_routes</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_dscp_capable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>lan2_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>lan2_port_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>lom_network_config</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>lom_users</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>master_candidate</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>member_service_communication</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mgmt_port_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>mmdb_ea_build_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mmdb_geoip_build_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>nat_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>node_info</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ntp_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ospf_list</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>passive_ha_arp_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>platform</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>pre_provisioning</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>preserve_if_owns_delegation</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>remote_console_access_enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>router_id</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>service_status</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>service_type_configuration</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>snmp_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>static_routes</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>support_access_enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>support_access_info</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>syslog_proxy_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>syslog_servers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>syslog_size</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>threshold_traps</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>time_zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>traffic_capture_auth_dns_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>traffic_capture_chr_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>traffic_capture_qps_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>traffic_capture_rec_dns_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>traffic_capture_rec_queries_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>trap_notifications</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>upgrade_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_automated_traffic_capture</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_dns_resolver_setting</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_dscp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_email_setting</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_enable_lom</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_enable_member_redirect</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_external_syslog_backup_servers</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_remote_console_access_enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_snmp_setting</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_support_access_enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_syslog_proxy_setting</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_threshold_traps</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_time_zone</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_traffic_capture_auth_dns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_traffic_capture_chr</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_traffic_capture_qps</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_traffic_capture_rec_dns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_traffic_capture_rec_queries</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_trap_notifications</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_v4_vrrp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vip_setting</p></td>
+<td><p>struct</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vpn_mtu</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List<a class="headerlink" href="member.html#search-only-fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ipv4_address</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>ipv6_address</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="member.html#">member : Member object.</a><ul>
+<li><a class="reference internal" href="member.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="member.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="member.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="member.html#active-position">active_position</a></li>
+<li><a class="reference internal" href="member.html#additional-ip-list">additional_ip_list</a></li>
+<li><a class="reference internal" href="member.html#automated-traffic-capture-setting">automated_traffic_capture_setting</a></li>
+<li><a class="reference internal" href="member.html#bgp-as">bgp_as</a></li>
+<li><a class="reference internal" href="member.html#comment">comment</a></li>
+<li><a class="reference internal" href="member.html#config-addr-type">config_addr_type</a></li>
+<li><a class="reference internal" href="member.html#csp-access-key">csp_access_key</a></li>
+<li><a class="reference internal" href="member.html#csp-member-setting">csp_member_setting</a></li>
+<li><a class="reference internal" href="member.html#dns-resolver-setting">dns_resolver_setting</a></li>
+<li><a class="reference internal" href="member.html#dscp">dscp</a></li>
+<li><a class="reference internal" href="member.html#email-setting">email_setting</a></li>
+<li><a class="reference internal" href="member.html#enable-ha">enable_ha</a></li>
+<li><a class="reference internal" href="member.html#enable-lom">enable_lom</a></li>
+<li><a class="reference internal" href="member.html#enable-member-redirect">enable_member_redirect</a></li>
+<li><a class="reference internal" href="member.html#enable-ro-api-access">enable_ro_api_access</a></li>
+<li><a class="reference internal" href="member.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="member.html#external-syslog-backup-servers">external_syslog_backup_servers</a></li>
+<li><a class="reference internal" href="member.html#external-syslog-server-enable">external_syslog_server_enable</a></li>
+<li><a class="reference internal" href="member.html#ha-cloud-platform">ha_cloud_platform</a></li>
+<li><a class="reference internal" href="member.html#ha-on-cloud">ha_on_cloud</a></li>
+<li><a class="reference internal" href="member.html#host-name">host_name</a></li>
+<li><a class="reference internal" href="member.html#ipv6-setting">ipv6_setting</a></li>
+<li><a class="reference internal" href="member.html#ipv6-static-routes">ipv6_static_routes</a></li>
+<li><a class="reference internal" href="member.html#is-dscp-capable">is_dscp_capable</a></li>
+<li><a class="reference internal" href="member.html#lan2-enabled">lan2_enabled</a></li>
+<li><a class="reference internal" href="member.html#lan2-port-setting">lan2_port_setting</a></li>
+<li><a class="reference internal" href="member.html#lom-network-config">lom_network_config</a></li>
+<li><a class="reference internal" href="member.html#lom-users">lom_users</a></li>
+<li><a class="reference internal" href="member.html#master-candidate">master_candidate</a></li>
+<li><a class="reference internal" href="member.html#member-service-communication">member_service_communication</a></li>
+<li><a class="reference internal" href="member.html#mgmt-port-setting">mgmt_port_setting</a></li>
+<li><a class="reference internal" href="member.html#mmdb-ea-build-time">mmdb_ea_build_time</a></li>
+<li><a class="reference internal" href="member.html#mmdb-geoip-build-time">mmdb_geoip_build_time</a></li>
+<li><a class="reference internal" href="member.html#nat-setting">nat_setting</a></li>
+<li><a class="reference internal" href="member.html#node-info">node_info</a></li>
+<li><a class="reference internal" href="member.html#ntp-setting">ntp_setting</a></li>
+<li><a class="reference internal" href="member.html#ospf-list">ospf_list</a></li>
+<li><a class="reference internal" href="member.html#passive-ha-arp-enabled">passive_ha_arp_enabled</a></li>
+<li><a class="reference internal" href="member.html#platform">platform</a></li>
+<li><a class="reference internal" href="member.html#pre-provisioning">pre_provisioning</a></li>
+<li><a class="reference internal" href="member.html#preserve-if-owns-delegation">preserve_if_owns_delegation</a></li>
+<li><a class="reference internal" href="member.html#remote-console-access-enable">remote_console_access_enable</a></li>
+<li><a class="reference internal" href="member.html#router-id">router_id</a></li>
+<li><a class="reference internal" href="member.html#service-status">service_status</a></li>
+<li><a class="reference internal" href="member.html#service-type-configuration">service_type_configuration</a></li>
+<li><a class="reference internal" href="member.html#snmp-setting">snmp_setting</a></li>
+<li><a class="reference internal" href="member.html#static-routes">static_routes</a></li>
+<li><a class="reference internal" href="member.html#support-access-enable">support_access_enable</a></li>
+<li><a class="reference internal" href="member.html#support-access-info">support_access_info</a></li>
+<li><a class="reference internal" href="member.html#syslog-proxy-setting">syslog_proxy_setting</a></li>
+<li><a class="reference internal" href="member.html#syslog-servers">syslog_servers</a></li>
+<li><a class="reference internal" href="member.html#syslog-size">syslog_size</a></li>
+<li><a class="reference internal" href="member.html#threshold-traps">threshold_traps</a></li>
+<li><a class="reference internal" href="member.html#time-zone">time_zone</a></li>
+<li><a class="reference internal" href="member.html#traffic-capture-auth-dns-setting">traffic_capture_auth_dns_setting</a></li>
+<li><a class="reference internal" href="member.html#traffic-capture-chr-setting">traffic_capture_chr_setting</a></li>
+<li><a class="reference internal" href="member.html#traffic-capture-qps-setting">traffic_capture_qps_setting</a></li>
+<li><a class="reference internal" href="member.html#traffic-capture-rec-dns-setting">traffic_capture_rec_dns_setting</a></li>
+<li><a class="reference internal" href="member.html#traffic-capture-rec-queries-setting">traffic_capture_rec_queries_setting</a></li>
+<li><a class="reference internal" href="member.html#trap-notifications">trap_notifications</a></li>
+<li><a class="reference internal" href="member.html#upgrade-group">upgrade_group</a></li>
+<li><a class="reference internal" href="member.html#use-automated-traffic-capture">use_automated_traffic_capture</a></li>
+<li><a class="reference internal" href="member.html#use-dns-resolver-setting">use_dns_resolver_setting</a></li>
+<li><a class="reference internal" href="member.html#use-dscp">use_dscp</a></li>
+<li><a class="reference internal" href="member.html#use-email-setting">use_email_setting</a></li>
+<li><a class="reference internal" href="member.html#use-enable-lom">use_enable_lom</a></li>
+<li><a class="reference internal" href="member.html#use-enable-member-redirect">use_enable_member_redirect</a></li>
+<li><a class="reference internal" href="member.html#use-external-syslog-backup-servers">use_external_syslog_backup_servers</a></li>
+<li><a class="reference internal" href="member.html#use-remote-console-access-enable">use_remote_console_access_enable</a></li>
+<li><a class="reference internal" href="member.html#use-snmp-setting">use_snmp_setting</a></li>
+<li><a class="reference internal" href="member.html#use-support-access-enable">use_support_access_enable</a></li>
+<li><a class="reference internal" href="member.html#use-syslog-proxy-setting">use_syslog_proxy_setting</a></li>
+<li><a class="reference internal" href="member.html#use-threshold-traps">use_threshold_traps</a></li>
+<li><a class="reference internal" href="member.html#use-time-zone">use_time_zone</a></li>
+<li><a class="reference internal" href="member.html#use-traffic-capture-auth-dns">use_traffic_capture_auth_dns</a></li>
+<li><a class="reference internal" href="member.html#use-traffic-capture-chr">use_traffic_capture_chr</a></li>
+<li><a class="reference internal" href="member.html#use-traffic-capture-qps">use_traffic_capture_qps</a></li>
+<li><a class="reference internal" href="member.html#use-traffic-capture-rec-dns">use_traffic_capture_rec_dns</a></li>
+<li><a class="reference internal" href="member.html#use-traffic-capture-rec-queries">use_traffic_capture_rec_queries</a></li>
+<li><a class="reference internal" href="member.html#use-trap-notifications">use_trap_notifications</a></li>
+<li><a class="reference internal" href="member.html#use-v4-vrrp">use_v4_vrrp</a></li>
+<li><a class="reference internal" href="member.html#vip-setting">vip_setting</a></li>
+<li><a class="reference internal" href="member.html#vpn-mtu">vpn_mtu</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="member.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="member.html#capture-traffic-control">capture_traffic_control</a></li>
+<li><a class="reference internal" href="member.html#capture-traffic-status">capture_traffic_status</a></li>
+<li><a class="reference internal" href="member.html#create-token">create_token</a></li>
+<li><a class="reference internal" href="member.html#member-admin-operation">member_admin_operation</a></li>
+<li><a class="reference internal" href="member.html#read-token">read_token</a></li>
+<li><a class="reference internal" href="member.html#requestrestartservicestatus">requestrestartservicestatus</a></li>
+<li><a class="reference internal" href="member.html#restartservices">restartservices</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="member.html#search-only-fields">Search-only Fields</a><ul>
+<li><a class="reference internal" href="member.html#ipv4-address">ipv4_address</a></li>
+<li><a class="reference internal" href="member.html#ipv6-address">ipv6_address</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="member.html#fields-list">Fields List</a></li>
+<li><a class="reference internal" href="member.html#search-only-fields-list">Search-only Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="mastergrid.html"
+                        title="previous chapter">mastergrid : Master Grid object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="member.dhcpproperties.html"
+                        title="next chapter">member:dhcpproperties : Member DHCP properties object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="member.dhcpproperties.html" title="member:dhcpproperties : Member DHCP properties object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="mastergrid.html" title="mastergrid : Master Grid object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="member.html">member : Member object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

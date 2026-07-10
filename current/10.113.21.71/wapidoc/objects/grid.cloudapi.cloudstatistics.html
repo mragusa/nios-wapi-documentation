@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid:cloudapi:cloudstatistics : Grid Cloud Statistics object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:cloudapi:tenant : Grid Cloud API Tenant object." href="grid.cloudapi.tenant.html" />
+    <link rel="prev" title="grid:cloudapi : Grid Cloud API object." href="grid.cloudapi.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.tenant.html" title="grid:cloudapi:tenant : Grid Cloud API Tenant object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.html" title="grid:cloudapi : Grid Cloud API object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.cloudapi.cloudstatistics.html">grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid:cloudapi:cloudstatistics"></span><section id="grid-cloudapi-cloudstatistics-grid-cloud-statistics-object">
+<h1>grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#grid-cloudapi-cloudstatistics-grid-cloud-statistics-object" title="Permalink to this headline">¶</a></h1>
+<p>Represents the cloud statistics data.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid:cloudapi:cloudstatistics are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a Grid Cloud Statistics object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The “CloudStatistics” string</p></li>
+</ul>
+</div></blockquote>
+<p>Example: grid:cloudapi:cloudstatistics/ZGldHdvcmtfdmlldyQxMTk:CloudStatistics</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>allocated_available_ratio, allocated_ip_count, available_ip_count, fixed_ip_count, floating_ip_count, tenant_count, tenant_ip_count, tenant_vm_count</strong>.</p>
+<section id="allocated-available-ratio">
+<h3>allocated_available_ratio<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#allocated-available-ratio" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-cloudstatistics-allocated-available-ratio"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:cloudstatistics.allocated_available_ratio">
+<span class="sig-name descname"><span class="pre">allocated_available_ratio</span></span><a class="headerlink" href="grid.cloudapi.cloudstatistics.html#grid:cloudapi:cloudstatistics.allocated_available_ratio" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Ratio of allocated vs. available IPs</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allocated_available_ratio is part of the base object.</p>
+<p>The allocated_available_ratio cannot be updated.</p>
+<p>allocated_available_ratio cannot be written.</p>
+</section>
+<section id="allocated-ip-count">
+<h3>allocated_ip_count<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#allocated-ip-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-cloudstatistics-allocated-ip-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:cloudstatistics.allocated_ip_count">
+<span class="sig-name descname"><span class="pre">allocated_ip_count</span></span><a class="headerlink" href="grid.cloudapi.cloudstatistics.html#grid:cloudapi:cloudstatistics.allocated_ip_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Total number of IPs allocated by tenants.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allocated_ip_count is part of the base object.</p>
+<p>The allocated_ip_count cannot be updated.</p>
+<p>allocated_ip_count cannot be written.</p>
+</section>
+<section id="available-ip-count">
+<h3>available_ip_count<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#available-ip-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-cloudstatistics-available-ip-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:cloudstatistics.available_ip_count">
+<span class="sig-name descname"><span class="pre">available_ip_count</span></span><a class="headerlink" href="grid.cloudapi.cloudstatistics.html#grid:cloudapi:cloudstatistics.available_ip_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The total number of IP addresses available to tenants. Only IP
+addresses in networks that are within a delegation scope are counted.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The available_ip_count is part of the base object.</p>
+<p>The available_ip_count cannot be updated.</p>
+<p>available_ip_count cannot be written.</p>
+</section>
+<section id="fixed-ip-count">
+<h3>fixed_ip_count<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#fixed-ip-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-cloudstatistics-fixed-ip-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:cloudstatistics.fixed_ip_count">
+<span class="sig-name descname"><span class="pre">fixed_ip_count</span></span><a class="headerlink" href="grid.cloudapi.cloudstatistics.html#grid:cloudapi:cloudstatistics.fixed_ip_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The total number of fixed IP addresses currently in use by all tenants
+in the system.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The fixed_ip_count is part of the base object.</p>
+<p>The fixed_ip_count cannot be updated.</p>
+<p>fixed_ip_count cannot be written.</p>
+</section>
+<section id="floating-ip-count">
+<h3>floating_ip_count<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#floating-ip-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-cloudstatistics-floating-ip-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:cloudstatistics.floating_ip_count">
+<span class="sig-name descname"><span class="pre">floating_ip_count</span></span><a class="headerlink" href="grid.cloudapi.cloudstatistics.html#grid:cloudapi:cloudstatistics.floating_ip_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The total number of floating IP addresses currently in use by all
+tenants in the system.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The floating_ip_count is part of the base object.</p>
+<p>The floating_ip_count cannot be updated.</p>
+<p>floating_ip_count cannot be written.</p>
+</section>
+<section id="tenant-count">
+<h3>tenant_count<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#tenant-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-cloudstatistics-tenant-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:cloudstatistics.tenant_count">
+<span class="sig-name descname"><span class="pre">tenant_count</span></span><a class="headerlink" href="grid.cloudapi.cloudstatistics.html#grid:cloudapi:cloudstatistics.tenant_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Total number of tenant currently in the system.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The tenant_count is part of the base object.</p>
+<p>The tenant_count cannot be updated.</p>
+<p>tenant_count cannot be written.</p>
+</section>
+<section id="tenant-ip-count">
+<h3>tenant_ip_count<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#tenant-ip-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-cloudstatistics-tenant-ip-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:cloudstatistics.tenant_ip_count">
+<span class="sig-name descname"><span class="pre">tenant_ip_count</span></span><a class="headerlink" href="grid.cloudapi.cloudstatistics.html#grid:cloudapi:cloudstatistics.tenant_ip_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The total number of IP addresses currently in use by all tenants in
+the system.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The tenant_ip_count is part of the base object.</p>
+<p>The tenant_ip_count cannot be updated.</p>
+<p>tenant_ip_count cannot be written.</p>
+</section>
+<section id="tenant-vm-count">
+<h3>tenant_vm_count<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#tenant-vm-count" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-cloudapi-cloudstatistics-tenant-vm-count"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:cloudapi:cloudstatistics.tenant_vm_count">
+<span class="sig-name descname"><span class="pre">tenant_vm_count</span></span><a class="headerlink" href="grid.cloudapi.cloudstatistics.html#grid:cloudapi:cloudstatistics.tenant_vm_count" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The total number of VMs currently in use by all tenants in the system.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The tenant_vm_count is part of the base object.</p>
+<p>The tenant_vm_count cannot be updated.</p>
+<p>tenant_vm_count cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.cloudapi.cloudstatistics.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>allocated_available_ratio</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>allocated_ip_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>available_ip_count</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>fixed_ip_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>floating_ip_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>tenant_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>tenant_ip_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>tenant_vm_count</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#">grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.</a><ul>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#allocated-available-ratio">allocated_available_ratio</a></li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#allocated-ip-count">allocated_ip_count</a></li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#available-ip-count">available_ip_count</a></li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#fixed-ip-count">fixed_ip_count</a></li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#floating-ip-count">floating_ip_count</a></li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#tenant-count">tenant_count</a></li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#tenant-ip-count">tenant_ip_count</a></li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#tenant-vm-count">tenant_vm_count</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.cloudapi.cloudstatistics.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="grid.cloudapi.html"
+                        title="previous chapter">grid:cloudapi : Grid Cloud API object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.cloudapi.tenant.html"
+                        title="next chapter">grid:cloudapi:tenant : Grid Cloud API Tenant object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.tenant.html" title="grid:cloudapi:tenant : Grid Cloud API Tenant object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.html" title="grid:cloudapi : Grid Cloud API object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.cloudapi.cloudstatistics.html">grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

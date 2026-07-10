@@ -1,0 +1,1374 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>discovery:deviceinterface : Device Interface object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="discovery:deviceneighbor : Device Neighbor object." href="discovery.deviceneighbor.html" />
+    <link rel="prev" title="discovery:devicecomponent : Device Component object." href="discovery.devicecomponent.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.deviceneighbor.html" title="discovery:deviceneighbor : Device Neighbor object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="discovery.devicecomponent.html" title="discovery:devicecomponent : Device Component object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.deviceinterface.html">discovery:deviceinterface : Device Interface object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-discovery:deviceinterface"></span><section id="discovery-deviceinterface-device-interface-object">
+<h1>discovery:deviceinterface : Device Interface object.<a class="headerlink" href="discovery.deviceinterface.html#discovery-deviceinterface-device-interface-object" title="Permalink to this headline">¶</a></h1>
+<p>Interfaces on devices discovered by Network Automation</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="discovery.deviceinterface.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to discovery:deviceinterface are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a Discovery Device Interface object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the device interface</p></li>
+</ul>
+</div></blockquote>
+<p>Example: discovery:deviceinterface/ZG5zLmJpbmRfY25h:deviceinterface</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="discovery.deviceinterface.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="discovery.deviceinterface.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>name, type</strong>.</p>
+<section id="admin-status">
+<h3>admin_status<a class="headerlink" href="discovery.deviceinterface.html#admin-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-admin-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.admin_status">
+<span class="sig-name descname"><span class="pre">admin_status</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.admin_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Administrative state of the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DOWN</p></li>
+<li><p>UP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The admin_status cannot be updated.</p>
+<p>admin_status cannot be written.</p>
+</section>
+<section id="admin-status-task-info">
+<h3>admin_status_task_info<a class="headerlink" href="discovery.deviceinterface.html#admin-status-task-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-admin-status-task-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.admin_status_task_info">
+<span class="sig-name descname"><span class="pre">admin_status_task_info</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.admin_status_task_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The configured admin status task info of the interface.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-port-config-adminstatus"><span class="std std-ref">Port Config Admin Status</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The admin_status_task_info cannot be updated.</p>
+<p>admin_status_task_info cannot be written.</p>
+</section>
+<section id="aggr-interface-name">
+<h3>aggr_interface_name<a class="headerlink" href="discovery.deviceinterface.html#aggr-interface-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-aggr-interface-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.aggr_interface_name">
+<span class="sig-name descname"><span class="pre">aggr_interface_name</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.aggr_interface_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the port channel current interface belongs to.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The aggr_interface_name cannot be updated.</p>
+<p>aggr_interface_name cannot be written.</p>
+</section>
+<section id="cap-if-admin-status-ind">
+<h3>cap_if_admin_status_ind<a class="headerlink" href="discovery.deviceinterface.html#cap-if-admin-status-ind" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-admin-status-ind"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_admin_status_ind">
+<span class="sig-name descname"><span class="pre">cap_if_admin_status_ind</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_admin_status_ind" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to modify the admin status of the interface.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_admin_status_ind cannot be updated.</p>
+<p>cap_if_admin_status_ind cannot be written.</p>
+</section>
+<section id="cap-if-admin-status-na-reason">
+<h3>cap_if_admin_status_na_reason<a class="headerlink" href="discovery.deviceinterface.html#cap-if-admin-status-na-reason" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-admin-status-na-reason"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_admin_status_na_reason">
+<span class="sig-name descname"><span class="pre">cap_if_admin_status_na_reason</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_admin_status_na_reason" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reason that the edit admin status action is not available.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_admin_status_na_reason cannot be updated.</p>
+<p>cap_if_admin_status_na_reason cannot be written.</p>
+</section>
+<section id="cap-if-description-ind">
+<h3>cap_if_description_ind<a class="headerlink" href="discovery.deviceinterface.html#cap-if-description-ind" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-description-ind"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_description_ind">
+<span class="sig-name descname"><span class="pre">cap_if_description_ind</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_description_ind" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to modify the description of the interface.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_description_ind cannot be updated.</p>
+<p>cap_if_description_ind cannot be written.</p>
+</section>
+<section id="cap-if-description-na-reason">
+<h3>cap_if_description_na_reason<a class="headerlink" href="discovery.deviceinterface.html#cap-if-description-na-reason" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-description-na-reason"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_description_na_reason">
+<span class="sig-name descname"><span class="pre">cap_if_description_na_reason</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_description_na_reason" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reason that the edit description action is not available.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_description_na_reason cannot be updated.</p>
+<p>cap_if_description_na_reason cannot be written.</p>
+</section>
+<section id="cap-if-net-deprovisioning-ipv4-ind">
+<h3>cap_if_net_deprovisioning_ipv4_ind<a class="headerlink" href="discovery.deviceinterface.html#cap-if-net-deprovisioning-ipv4-ind" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-net-deprovisioning-ipv4-ind"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_net_deprovisioning_ipv4_ind">
+<span class="sig-name descname"><span class="pre">cap_if_net_deprovisioning_ipv4_ind</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_net_deprovisioning_ipv4_ind" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to deprovision a IPv4 network from the
+interfaces.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_net_deprovisioning_ipv4_ind cannot be updated.</p>
+<p>cap_if_net_deprovisioning_ipv4_ind cannot be written.</p>
+</section>
+<section id="cap-if-net-deprovisioning-ipv4-na-reason">
+<h3>cap_if_net_deprovisioning_ipv4_na_reason<a class="headerlink" href="discovery.deviceinterface.html#cap-if-net-deprovisioning-ipv4-na-reason" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-net-deprovisioning-ipv4-na-reason"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_net_deprovisioning_ipv4_na_reason">
+<span class="sig-name descname"><span class="pre">cap_if_net_deprovisioning_ipv4_na_reason</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_net_deprovisioning_ipv4_na_reason" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reason that the deprovision a IPv4 network from the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_net_deprovisioning_ipv4_na_reason cannot be updated.</p>
+<p>cap_if_net_deprovisioning_ipv4_na_reason cannot be written.</p>
+</section>
+<section id="cap-if-net-deprovisioning-ipv6-ind">
+<h3>cap_if_net_deprovisioning_ipv6_ind<a class="headerlink" href="discovery.deviceinterface.html#cap-if-net-deprovisioning-ipv6-ind" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-net-deprovisioning-ipv6-ind"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_net_deprovisioning_ipv6_ind">
+<span class="sig-name descname"><span class="pre">cap_if_net_deprovisioning_ipv6_ind</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_net_deprovisioning_ipv6_ind" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to deprovision a IPv6 network from the
+interfaces.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_net_deprovisioning_ipv6_ind cannot be updated.</p>
+<p>cap_if_net_deprovisioning_ipv6_ind cannot be written.</p>
+</section>
+<section id="cap-if-net-deprovisioning-ipv6-na-reason">
+<h3>cap_if_net_deprovisioning_ipv6_na_reason<a class="headerlink" href="discovery.deviceinterface.html#cap-if-net-deprovisioning-ipv6-na-reason" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-net-deprovisioning-ipv6-na-reason"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_net_deprovisioning_ipv6_na_reason">
+<span class="sig-name descname"><span class="pre">cap_if_net_deprovisioning_ipv6_na_reason</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_net_deprovisioning_ipv6_na_reason" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reason that the deprovision a IPv6 network from the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_net_deprovisioning_ipv6_na_reason cannot be updated.</p>
+<p>cap_if_net_deprovisioning_ipv6_na_reason cannot be written.</p>
+</section>
+<section id="cap-if-net-provisioning-ipv4-ind">
+<h3>cap_if_net_provisioning_ipv4_ind<a class="headerlink" href="discovery.deviceinterface.html#cap-if-net-provisioning-ipv4-ind" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-net-provisioning-ipv4-ind"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_net_provisioning_ipv4_ind">
+<span class="sig-name descname"><span class="pre">cap_if_net_provisioning_ipv4_ind</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_net_provisioning_ipv4_ind" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to modify the IPv4 network associated to the
+interface.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_net_provisioning_ipv4_ind cannot be updated.</p>
+<p>cap_if_net_provisioning_ipv4_ind cannot be written.</p>
+</section>
+<section id="cap-if-net-provisioning-ipv4-na-reason">
+<h3>cap_if_net_provisioning_ipv4_na_reason<a class="headerlink" href="discovery.deviceinterface.html#cap-if-net-provisioning-ipv4-na-reason" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-net-provisioning-ipv4-na-reason"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_net_provisioning_ipv4_na_reason">
+<span class="sig-name descname"><span class="pre">cap_if_net_provisioning_ipv4_na_reason</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_net_provisioning_ipv4_na_reason" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reason that IPv4 network provisioning is not available.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_net_provisioning_ipv4_na_reason cannot be updated.</p>
+<p>cap_if_net_provisioning_ipv4_na_reason cannot be written.</p>
+</section>
+<section id="cap-if-net-provisioning-ipv6-ind">
+<h3>cap_if_net_provisioning_ipv6_ind<a class="headerlink" href="discovery.deviceinterface.html#cap-if-net-provisioning-ipv6-ind" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-net-provisioning-ipv6-ind"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_net_provisioning_ipv6_ind">
+<span class="sig-name descname"><span class="pre">cap_if_net_provisioning_ipv6_ind</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_net_provisioning_ipv6_ind" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to modify the IPv6 network associated to the
+interface.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_net_provisioning_ipv6_ind cannot be updated.</p>
+<p>cap_if_net_provisioning_ipv6_ind cannot be written.</p>
+</section>
+<section id="cap-if-net-provisioning-ipv6-na-reason">
+<h3>cap_if_net_provisioning_ipv6_na_reason<a class="headerlink" href="discovery.deviceinterface.html#cap-if-net-provisioning-ipv6-na-reason" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-net-provisioning-ipv6-na-reason"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_net_provisioning_ipv6_na_reason">
+<span class="sig-name descname"><span class="pre">cap_if_net_provisioning_ipv6_na_reason</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_net_provisioning_ipv6_na_reason" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reason that IPv6 network provisioning is not available.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_net_provisioning_ipv6_na_reason cannot be updated.</p>
+<p>cap_if_net_provisioning_ipv6_na_reason cannot be written.</p>
+</section>
+<section id="cap-if-vlan-assignment-ind">
+<h3>cap_if_vlan_assignment_ind<a class="headerlink" href="discovery.deviceinterface.html#cap-if-vlan-assignment-ind" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-vlan-assignment-ind"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_vlan_assignment_ind">
+<span class="sig-name descname"><span class="pre">cap_if_vlan_assignment_ind</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_vlan_assignment_ind" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to modify the VLAN assignement of the
+interface.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_vlan_assignment_ind cannot be updated.</p>
+<p>cap_if_vlan_assignment_ind cannot be written.</p>
+</section>
+<section id="cap-if-vlan-assignment-na-reason">
+<h3>cap_if_vlan_assignment_na_reason<a class="headerlink" href="discovery.deviceinterface.html#cap-if-vlan-assignment-na-reason" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-vlan-assignment-na-reason"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_vlan_assignment_na_reason">
+<span class="sig-name descname"><span class="pre">cap_if_vlan_assignment_na_reason</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_vlan_assignment_na_reason" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reason that VLAN assignment action is not available.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_vlan_assignment_na_reason cannot be updated.</p>
+<p>cap_if_vlan_assignment_na_reason cannot be written.</p>
+</section>
+<section id="cap-if-voice-vlan-ind">
+<h3>cap_if_voice_vlan_ind<a class="headerlink" href="discovery.deviceinterface.html#cap-if-voice-vlan-ind" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-voice-vlan-ind"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_voice_vlan_ind">
+<span class="sig-name descname"><span class="pre">cap_if_voice_vlan_ind</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_voice_vlan_ind" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to modify the voice VLAN assignement
+of the interface.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_voice_vlan_ind cannot be updated.</p>
+<p>cap_if_voice_vlan_ind cannot be written.</p>
+</section>
+<section id="cap-if-voice-vlan-na-reason">
+<h3>cap_if_voice_vlan_na_reason<a class="headerlink" href="discovery.deviceinterface.html#cap-if-voice-vlan-na-reason" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-cap-if-voice-vlan-na-reason"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.cap_if_voice_vlan_na_reason">
+<span class="sig-name descname"><span class="pre">cap_if_voice_vlan_na_reason</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.cap_if_voice_vlan_na_reason" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reason that voice VLAN assignment action is not available.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cap_if_voice_vlan_na_reason cannot be updated.</p>
+<p>cap_if_voice_vlan_na_reason cannot be written.</p>
+</section>
+<section id="description">
+<h3>description<a class="headerlink" href="discovery.deviceinterface.html#description" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-description"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.description" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The description of the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The description cannot be updated.</p>
+<p>description cannot be written.</p>
+</section>
+<section id="description-task-info">
+<h3>description_task_info<a class="headerlink" href="discovery.deviceinterface.html#description-task-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-description-task-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.description_task_info">
+<span class="sig-name descname"><span class="pre">description_task_info</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.description_task_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The configured description task info of the interface.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-port-config-description"><span class="std std-ref">Port Config Descrition</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The description_task_info cannot be updated.</p>
+<p>description_task_info cannot be written.</p>
+</section>
+<section id="device">
+<h3>device<a class="headerlink" href="discovery.deviceinterface.html#device" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-device"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.device">
+<span class="sig-name descname"><span class="pre">device</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.device" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The ref to the device to which the interface belongs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The device cannot be updated.</p>
+<p>device cannot be written.</p>
+</section>
+<section id="duplex">
+<h3>duplex<a class="headerlink" href="discovery.deviceinterface.html#duplex" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-duplex"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.duplex">
+<span class="sig-name descname"><span class="pre">duplex</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.duplex" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The duplex state of the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FULL</p></li>
+<li><p>HALF</p></li>
+<li><p>UNKNOWN</p></li>
+<li><p>UNSUPPORTED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The duplex cannot be updated.</p>
+<p>duplex cannot be written.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="discovery.deviceinterface.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="ifaddr-infos">
+<h3>ifaddr_infos<a class="headerlink" href="discovery.deviceinterface.html#ifaddr-infos" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-ifaddr-infos"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.ifaddr_infos">
+<span class="sig-name descname"><span class="pre">ifaddr_infos</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.ifaddr_infos" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of IFaddr information associated with the interface.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-ifaddrinfo"><span class="std std-ref">IfAddr information</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ifaddr_infos cannot be updated.</p>
+<p>ifaddr_infos cannot be written.</p>
+</section>
+<section id="index">
+<h3>index<a class="headerlink" href="discovery.deviceinterface.html#index" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-index"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.index">
+<span class="sig-name descname"><span class="pre">index</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.index" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The interface index number, as reported by SNMP.</p>
+<p><strong>Type</strong></p>
+<p>Integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The index cannot be updated.</p>
+<p>index cannot be written.</p>
+</section>
+<section id="last-change">
+<h3>last_change<a class="headerlink" href="discovery.deviceinterface.html#last-change" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-last-change"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.last_change">
+<span class="sig-name descname"><span class="pre">last_change</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.last_change" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Timestamp of the last interface property change detected.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_change cannot be updated.</p>
+<p>last_change cannot be written.</p>
+</section>
+<section id="link-aggregation">
+<h3>link_aggregation<a class="headerlink" href="discovery.deviceinterface.html#link-aggregation" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-link-aggregation"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.link_aggregation">
+<span class="sig-name descname"><span class="pre">link_aggregation</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.link_aggregation" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field indicates if this is a link aggregation interface.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The link_aggregation cannot be updated.</p>
+<p>link_aggregation cannot be written.</p>
+</section>
+<section id="mac">
+<h3>mac<a class="headerlink" href="discovery.deviceinterface.html#mac" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-mac"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.mac">
+<span class="sig-name descname"><span class="pre">mac</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.mac" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The MAC address of the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The mac cannot be updated.</p>
+<p>mac cannot be written.</p>
+</section>
+<section id="ms-ad-user-data">
+<h3>ms_ad_user_data<a class="headerlink" href="discovery.deviceinterface.html#ms-ad-user-data" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-ms-ad-user-data"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.ms_ad_user_data">
+<span class="sig-name descname"><span class="pre">ms_ad_user_data</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.ms_ad_user_data" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Microsoft Active Directory user related information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-msserver-aduser-data"><span class="std std-ref">Active Directory User Data</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_ad_user_data cannot be updated.</p>
+<p>ms_ad_user_data cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="discovery.deviceinterface.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The interface system name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="discovery.deviceinterface.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Th name of the network view.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p>
+</section>
+<section id="oper-status">
+<h3>oper_status<a class="headerlink" href="discovery.deviceinterface.html#oper-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-oper-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.oper_status">
+<span class="sig-name descname"><span class="pre">oper_status</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.oper_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Operating state of the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DOWN</p></li>
+<li><p>UP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The oper_status cannot be updated.</p>
+<p>oper_status cannot be written.</p>
+</section>
+<section id="port-fast">
+<h3>port_fast<a class="headerlink" href="discovery.deviceinterface.html#port-fast" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-port-fast"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.port_fast">
+<span class="sig-name descname"><span class="pre">port_fast</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.port_fast" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Port Fast status of the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DISABLED</p></li>
+<li><p>ENABLED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The port_fast cannot be updated.</p>
+<p>port_fast cannot be written.</p>
+</section>
+<section id="reserved-object">
+<h3>reserved_object<a class="headerlink" href="discovery.deviceinterface.html#reserved-object" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-reserved-object"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.reserved_object">
+<span class="sig-name descname"><span class="pre">reserved_object</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.reserved_object" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reference to object(Host/FixedAddress/GridMember) to which this
+port is reserved.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The reserved_object cannot be updated.</p>
+<p>reserved_object cannot be written.</p>
+</section>
+<section id="speed">
+<h3>speed<a class="headerlink" href="discovery.deviceinterface.html#speed" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-speed"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.speed">
+<span class="sig-name descname"><span class="pre">speed</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.speed" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The interface speed in bps.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The speed cannot be updated.</p>
+<p>speed cannot be written.</p>
+</section>
+<section id="trunk-status">
+<h3>trunk_status<a class="headerlink" href="discovery.deviceinterface.html#trunk-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-trunk-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.trunk_status">
+<span class="sig-name descname"><span class="pre">trunk_status</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.trunk_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Indicates if the interface is tagged as a VLAN trunk or not.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>OFF</p></li>
+<li><p>ON</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The trunk_status cannot be updated.</p>
+<p>trunk_status cannot be written.</p>
+</section>
+<section id="type">
+<h3>type<a class="headerlink" href="discovery.deviceinterface.html#type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p>
+</section>
+<section id="vlan-info-task-info">
+<h3>vlan_info_task_info<a class="headerlink" href="discovery.deviceinterface.html#vlan-info-task-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-vlan-info-task-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.vlan_info_task_info">
+<span class="sig-name descname"><span class="pre">vlan_info_task_info</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.vlan_info_task_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The configured VLAN status task info of the interface.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-port-config-vlaninfo"><span class="std std-ref">Port Config VLAN info</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The vlan_info_task_info cannot be updated.</p>
+<p>vlan_info_task_info cannot be written.</p>
+</section>
+<section id="vlan-infos">
+<h3>vlan_infos<a class="headerlink" href="discovery.deviceinterface.html#vlan-infos" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-vlan-infos"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.vlan_infos">
+<span class="sig-name descname"><span class="pre">vlan_infos</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.vlan_infos" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of VLAN information associated with the interface.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-vlaninfo"><span class="std std-ref">VLAN information</span></a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The vlan_infos cannot be updated.</p>
+<p>vlan_infos cannot be written.</p>
+</section>
+<section id="vpc-peer">
+<h3>vpc_peer<a class="headerlink" href="discovery.deviceinterface.html#vpc-peer" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-vpc-peer"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.vpc_peer">
+<span class="sig-name descname"><span class="pre">vpc_peer</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.vpc_peer" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Aggregated interface name of vPC peer device current port is connected to.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The vpc_peer cannot be updated.</p>
+<p>vpc_peer cannot be written.</p>
+</section>
+<section id="vpc-peer-device">
+<h3>vpc_peer_device<a class="headerlink" href="discovery.deviceinterface.html#vpc-peer-device" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-vpc-peer-device"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.vpc_peer_device">
+<span class="sig-name descname"><span class="pre">vpc_peer_device</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.vpc_peer_device" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reference to vPC peer device.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The vpc_peer_device cannot be updated.</p>
+<p>vpc_peer_device cannot be written.</p>
+</section>
+<section id="vrf-description">
+<h3>vrf_description<a class="headerlink" href="discovery.deviceinterface.html#vrf-description" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-vrf-description"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.vrf_description">
+<span class="sig-name descname"><span class="pre">vrf_description</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.vrf_description" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The description of the Virtual Routing and Forwarding (VRF) associated
+with the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The vrf_description cannot be updated.</p>
+<p>vrf_description cannot be written.</p>
+</section>
+<section id="vrf-name">
+<h3>vrf_name<a class="headerlink" href="discovery.deviceinterface.html#vrf-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-vrf-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.vrf_name">
+<span class="sig-name descname"><span class="pre">vrf_name</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.vrf_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the Virtual Routing and Forwarding (VRF) associated with
+the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The vrf_name cannot be updated.</p>
+<p>vrf_name cannot be written.</p>
+</section>
+<section id="vrf-rd">
+<h3>vrf_rd<a class="headerlink" href="discovery.deviceinterface.html#vrf-rd" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discovery-deviceinterface-vrf-rd"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discovery:deviceinterface.vrf_rd">
+<span class="sig-name descname"><span class="pre">vrf_rd</span></span><a class="headerlink" href="discovery.deviceinterface.html#discovery:deviceinterface.vrf_rd" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The route distinguisher of the Virtual Routing and Forwarding (VRF)
+associated with the interface.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The vrf_rd cannot be updated.</p>
+<p>vrf_rd cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="discovery.deviceinterface.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>admin_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>admin_status_task_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>aggr_interface_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>cap_if_admin_status_ind</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cap_if_admin_status_na_reason</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cap_if_description_ind</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cap_if_description_na_reason</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cap_if_net_deprovisioning_ipv4_ind</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cap_if_net_deprovisioning_ipv4_na_reason</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cap_if_net_deprovisioning_ipv6_ind</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cap_if_net_deprovisioning_ipv6_na_reason</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cap_if_net_provisioning_ipv4_ind</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cap_if_net_provisioning_ipv4_na_reason</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cap_if_net_provisioning_ipv6_ind</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cap_if_net_provisioning_ipv6_na_reason</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cap_if_vlan_assignment_ind</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cap_if_vlan_assignment_na_reason</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cap_if_voice_vlan_ind</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cap_if_voice_vlan_na_reason</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>description</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>description_task_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>device</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>duplex</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>ifaddr_infos</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>index</p></td>
+<td><p>Integer</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_change</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>link_aggregation</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mac</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ms_ad_user_data</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>oper_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>port_fast</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>reserved_object</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>speed</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>! &lt; = &gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>trunk_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>vlan_info_task_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vlan_infos</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vpc_peer</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>vpc_peer_device</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>vrf_description</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>vrf_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>vrf_rd</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="discovery.deviceinterface.html#">discovery:deviceinterface : Device Interface object.</a><ul>
+<li><a class="reference internal" href="discovery.deviceinterface.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="discovery.deviceinterface.html#admin-status">admin_status</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#admin-status-task-info">admin_status_task_info</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#aggr-interface-name">aggr_interface_name</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-admin-status-ind">cap_if_admin_status_ind</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-admin-status-na-reason">cap_if_admin_status_na_reason</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-description-ind">cap_if_description_ind</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-description-na-reason">cap_if_description_na_reason</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-net-deprovisioning-ipv4-ind">cap_if_net_deprovisioning_ipv4_ind</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-net-deprovisioning-ipv4-na-reason">cap_if_net_deprovisioning_ipv4_na_reason</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-net-deprovisioning-ipv6-ind">cap_if_net_deprovisioning_ipv6_ind</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-net-deprovisioning-ipv6-na-reason">cap_if_net_deprovisioning_ipv6_na_reason</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-net-provisioning-ipv4-ind">cap_if_net_provisioning_ipv4_ind</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-net-provisioning-ipv4-na-reason">cap_if_net_provisioning_ipv4_na_reason</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-net-provisioning-ipv6-ind">cap_if_net_provisioning_ipv6_ind</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-net-provisioning-ipv6-na-reason">cap_if_net_provisioning_ipv6_na_reason</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-vlan-assignment-ind">cap_if_vlan_assignment_ind</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-vlan-assignment-na-reason">cap_if_vlan_assignment_na_reason</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-voice-vlan-ind">cap_if_voice_vlan_ind</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#cap-if-voice-vlan-na-reason">cap_if_voice_vlan_na_reason</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#description">description</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#description-task-info">description_task_info</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#device">device</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#duplex">duplex</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#ifaddr-infos">ifaddr_infos</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#index">index</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#last-change">last_change</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#link-aggregation">link_aggregation</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#mac">mac</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#ms-ad-user-data">ms_ad_user_data</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#name">name</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#oper-status">oper_status</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#port-fast">port_fast</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#reserved-object">reserved_object</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#speed">speed</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#trunk-status">trunk_status</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#type">type</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#vlan-info-task-info">vlan_info_task_info</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#vlan-infos">vlan_infos</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#vpc-peer">vpc_peer</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#vpc-peer-device">vpc_peer_device</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#vrf-description">vrf_description</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#vrf-name">vrf_name</a></li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#vrf-rd">vrf_rd</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="discovery.deviceinterface.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="discovery.devicecomponent.html"
+                        title="previous chapter">discovery:devicecomponent : Device Component object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="discovery.deviceneighbor.html"
+                        title="next chapter">discovery:deviceneighbor : Device Neighbor object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="discovery.deviceneighbor.html" title="discovery:deviceneighbor : Device Neighbor object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="discovery.devicecomponent.html" title="discovery:devicecomponent : Device Component object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discovery.deviceinterface.html">discovery:deviceinterface : Device Interface object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,251 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid:license_pool_container : Grid License Pool Container object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:maxminddbinfo : Topology DB Info object." href="grid.maxminddbinfo.html" />
+    <link rel="prev" title="grid:license_pool : Grid License Pool object." href="grid.license_pool.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.maxminddbinfo.html" title="grid:maxminddbinfo : Topology DB Info object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grid.license_pool.html" title="grid:license_pool : Grid License Pool object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.license_pool_container.html">grid:license_pool_container : Grid License Pool Container object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid:license_pool_container"></span><section id="grid-license-pool-container-grid-license-pool-container-object">
+<h1>grid:license_pool_container : Grid License Pool Container object.<a class="headerlink" href="grid.license_pool_container.html#grid-license-pool-container-grid-license-pool-container-object" title="Permalink to this headline">¶</a></h1>
+<p>This object represents the Grid license pool container.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.license_pool_container.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid:license_pool_container are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a Grid License Pool Container object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The “LicensePoolContainer” string</p></li>
+</ul>
+</div></blockquote>
+<p>Example: grid:license_pool_container/b25lLmxpY2Vuc2VfcG9vbF:LicensePoolContainer</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.license_pool_container.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.license_pool_container.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<section id="last-entitlement-update">
+<h3>last_entitlement_update<a class="headerlink" href="grid.license_pool_container.html#last-entitlement-update" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-license-pool-container-last-entitlement-update"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:license_pool_container.last_entitlement_update">
+<span class="sig-name descname"><span class="pre">last_entitlement_update</span></span><a class="headerlink" href="grid.license_pool_container.html#grid:license_pool_container.last_entitlement_update" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp when the last pool licenses were updated.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_entitlement_update cannot be updated.</p>
+<p>last_entitlement_update cannot be written.</p>
+</section>
+<section id="lpc-uid">
+<h3>lpc_uid<a class="headerlink" href="grid.license_pool_container.html#lpc-uid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-license-pool-container-lpc-uid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:license_pool_container.lpc_uid">
+<span class="sig-name descname"><span class="pre">lpc_uid</span></span><a class="headerlink" href="grid.license_pool_container.html#grid:license_pool_container.lpc_uid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The world-wide unique ID for the license pool container.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The lpc_uid cannot be updated.</p>
+<p>lpc_uid cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="grid.license_pool_container.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="allocate-licenses">
+<span id="grid-license-pool-container-allocate-licenses"></span><h3>allocate_licenses<a class="headerlink" href="grid.license_pool_container.html#allocate-licenses" title="Permalink to this headline">¶</a></h3>
+<p>Use this function to allocate dynamic licenses to a node.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>hwid</strong> ( String. ). This parameter is mandatory.
+The hardware ID of a physical node on which dynamic
+licenses will be installed.</p>
+<p><strong>license_pools</strong> ( A/An <a class="reference internal" href="grid.license_pool.html"><span class="doc">grid:license_pool</span></a> object array. ). This parameter is mandatory.
+The license pools from which you allocate dynamic licenses.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.license_pool_container.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>last_entitlement_update</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>lpc_uid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.license_pool_container.html#">grid:license_pool_container : Grid License Pool Container object.</a><ul>
+<li><a class="reference internal" href="grid.license_pool_container.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.license_pool_container.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.license_pool_container.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.license_pool_container.html#last-entitlement-update">last_entitlement_update</a></li>
+<li><a class="reference internal" href="grid.license_pool_container.html#lpc-uid">lpc_uid</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.license_pool_container.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="grid.license_pool_container.html#allocate-licenses">allocate_licenses</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.license_pool_container.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="grid.license_pool.html"
+                        title="previous chapter">grid:license_pool : Grid License Pool object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.maxminddbinfo.html"
+                        title="next chapter">grid:maxminddbinfo :  Topology DB Info object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.maxminddbinfo.html" title="grid:maxminddbinfo : Topology DB Info object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grid.license_pool.html" title="grid:license_pool : Grid License Pool object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.license_pool_container.html">grid:license_pool_container : Grid License Pool Container object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

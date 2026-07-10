@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>network_discovery : Network discovery object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="networkcontainer : DHCP Network Container object." href="networkcontainer.html" />
+    <link rel="prev" title="network : DHCP Network object." href="network.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="networkcontainer.html" title="networkcontainer : DHCP Network Container object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="network.html" title="network : DHCP Network object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="network_discovery.html">network_discovery : Network discovery object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-network_discovery"></span><section id="network-discovery-network-discovery-object">
+<h1>network_discovery : Network discovery object.<a class="headerlink" href="network_discovery.html#network-discovery-network-discovery-object" title="Permalink to this headline">¶</a></h1>
+<p>This object can be used to control the network discovery process.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="network_discovery.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="network_discovery.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="network_discovery.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support any fields.</p>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="network_discovery.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="clear-discovery-data">
+<span id="network-discovery-clear-discovery-data"></span><h3>clear_discovery_data<a class="headerlink" href="network_discovery.html#clear-discovery-data" title="Permalink to this headline">¶</a></h3>
+<dl class="simple">
+<dt>Reset the discovery data on all discovered or converted</dt><dd><p>objects.</p>
+</dd>
+</dl>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>ip_address</strong> ( String. )
+IP address to be cleared. This parameter is mandatory if scope is
+‘IP_ADDRESS’.</p>
+<p><strong>network</strong> ( String. )
+Network containing IP objects to be cleared. This parameter is
+mandatory if scope is ‘NETWORK’ or ‘IP_ADDRESS’.</p>
+<p><strong>network_view</strong> ( String. )
+Network view name containing IP objects to be cleared. This
+parameter is optional (‘default’ network view is used by default).</p>
+<p><strong>scope</strong> ( String. Valid values are: “GLOBAL”, “TENANT”, “NETWORK”, “IP_ADDRESS”, “VDISCOVERY_TASK” ). This parameter is mandatory.
+Discovery data scope to clear.</p>
+<p><strong>tenant</strong> ( String. )
+Tenant containing the IP objects to be cleared. This parameter is
+mandatory if scope is ‘TENANT’.</p>
+<p><strong>usage</strong> ( String. Valid values are: “UNMANAGED”, “MANAGED”, “ALL” )
+Discovery data usage to clear. The value ‘ALL’ is allowed only
+for the ‘VDISCOVERY_TASK’ scope.
+The default value is “MANAGED”.</p>
+<p><strong>vdiscovery_task</strong> ( String. )
+VDiscoveryTask containing the IP objects to be cleared. This
+parameter is mandatory if scope is ‘VDISCOVERY_TASK’.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="network_discovery.html#">network_discovery : Network discovery object.</a><ul>
+<li><a class="reference internal" href="network_discovery.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="network_discovery.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="network_discovery.html#fields">Fields</a></li>
+<li><a class="reference internal" href="network_discovery.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="network_discovery.html#clear-discovery-data">clear_discovery_data</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="network.html"
+                        title="previous chapter">network : DHCP Network object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="networkcontainer.html"
+                        title="next chapter">networkcontainer : DHCP Network Container object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="networkcontainer.html" title="networkcontainer : DHCP Network Container object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="network.html" title="network : DHCP Network object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="network_discovery.html">network_discovery : Network discovery object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

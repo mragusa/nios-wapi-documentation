@@ -1,0 +1,643 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>ipv6fixedaddresstemplate : The IPv6 fixed address template object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ipv6network : DHCP IPv6Network object." href="ipv6network.html" />
+    <link rel="prev" title="ipv6fixedaddress : DHCP IPv6 Fixed Address object." href="ipv6fixedaddress.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ipv6network.html" title="ipv6network : DHCP IPv6Network object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="ipv6fixedaddress.html" title="ipv6fixedaddress : DHCP IPv6 Fixed Address object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ipv6fixedaddresstemplate.html">ipv6fixedaddresstemplate : The IPv6 fixed address template object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-ipv6fixedaddresstemplate"></span><section id="ipv6fixedaddresstemplate-the-ipv6-fixed-address-template-object">
+<h1>ipv6fixedaddresstemplate : The IPv6 fixed address template object.<a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate-the-ipv6-fixed-address-template-object" title="Permalink to this headline">¶</a></h1>
+<p>The IPv6 fixed address template used to create IPv6 fixed address objects
+in a quick and consistent way. An IPv6 fixed address object created from
+an IPv6 fixed address template will inherit most properties defined in the
+IPv6 fixed address template object; therefor, most of the IPv6 fixed address
+template properties are the same as the fixed address object properties.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="ipv6fixedaddresstemplate.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to ipv6fixedaddresstemplate are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of an IPv6 DHCP Fixed Address template object reference has
+the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the IPv6 fixed address template</p></li>
+</ul>
+</div></blockquote>
+<p>Example: ipv6fixedaddresstemplate/ZG5zLmJpbmRfY25h:template_name</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="ipv6fixedaddresstemplate.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="ipv6fixedaddresstemplate.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="ipv6fixedaddresstemplate.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A descriptive comment of an IPv6 fixed address template object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="domain-name">
+<h3>domain_name<a class="headerlink" href="ipv6fixedaddresstemplate.html#domain-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-domain-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.domain_name">
+<span class="sig-name descname"><span class="pre">domain_name</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.domain_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Domain name of the IPv6 fixed address template object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>domain_name is associated with the field <a class="reference internal" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate-use-domain-name"><span class="std std-ref">use_domain_name</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="domain-name-servers">
+<h3>domain_name_servers<a class="headerlink" href="ipv6fixedaddresstemplate.html#domain-name-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-domain-name-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.domain_name_servers">
+<span class="sig-name descname"><span class="pre">domain_name_servers</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.domain_name_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The IPv6 addresses of DNS recursive name servers to which the DHCP
+client can send name resolution requests. The DHCP server includes
+this information in the DNS Recursive Name Server option in Advertise,
+Rebind, Information-Request, and Reply messages.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is  supported only if you use JSON to access the WAPI.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>domain_name_servers is associated with the field <a class="reference internal" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate-use-domain-name-servers"><span class="std std-ref">use_domain_name_servers</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="ipv6fixedaddresstemplate.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="logic-filter-rules">
+<h3>logic_filter_rules<a class="headerlink" href="ipv6fixedaddresstemplate.html#logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.logic_filter_rules">
+<span class="sig-name descname"><span class="pre">logic_filter_rules</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the logic filters to be applied to
+this IPv6 fixed address.</p>
+<p>This list corresponds to the match rules
+that are written to the DHCPv6 configuration file.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-logicfilterrule"><span class="std std-ref">Logic Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>logic_filter_rules is associated with the field <a class="reference internal" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate-use-logic-filter-rules"><span class="std std-ref">use_logic_filter_rules</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="ipv6fixedaddresstemplate.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of an IPv6 fixed address template object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="number-of-addresses">
+<h3>number_of_addresses<a class="headerlink" href="ipv6fixedaddresstemplate.html#number-of-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-number-of-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.number_of_addresses">
+<span class="sig-name descname"><span class="pre">number_of_addresses</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.number_of_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of IPv6 addresses for this fixed address.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="offset">
+<h3>offset<a class="headerlink" href="ipv6fixedaddresstemplate.html#offset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-offset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.offset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The start address offset for this IPv6 fixed address.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="options">
+<h3>options<a class="headerlink" href="ipv6fixedaddresstemplate.html#options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An array of <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> structs
+that lists the DHCP options associated with the object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="p">{</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;dhcp-lease-time&#39;</span><span class="p">,</span>
+<span class="s1">&#39;num&#39;</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+<span class="s1">&#39;use_option&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="s1">&#39;43200&#39;</span><span class="p">,</span>
+<span class="s1">&#39;vendor_class&#39;</span><span class="p">:</span> <span class="s1">&#39;DHCP&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>options is associated with the field <a class="reference internal" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate-use-options"><span class="std std-ref">use_options</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="preferred-lifetime">
+<h3>preferred_lifetime<a class="headerlink" href="ipv6fixedaddresstemplate.html#preferred-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-preferred-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.preferred_lifetime">
+<span class="sig-name descname"><span class="pre">preferred_lifetime</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.preferred_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The preferred lifetime value for this
+DHCP IPv6 fixed address template object.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>27000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>preferred_lifetime is associated with the field <a class="reference internal" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate-use-preferred-lifetime"><span class="std std-ref">use_preferred_lifetime</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-domain-name">
+<h3>use_domain_name<a class="headerlink" href="ipv6fixedaddresstemplate.html#use-domain-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-use-domain-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.use_domain_name">
+<span class="sig-name descname"><span class="pre">use_domain_name</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.use_domain_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: domain_name</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-domain-name-servers">
+<h3>use_domain_name_servers<a class="headerlink" href="ipv6fixedaddresstemplate.html#use-domain-name-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-use-domain-name-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.use_domain_name_servers">
+<span class="sig-name descname"><span class="pre">use_domain_name_servers</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.use_domain_name_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: domain_name_servers</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-logic-filter-rules">
+<h3>use_logic_filter_rules<a class="headerlink" href="ipv6fixedaddresstemplate.html#use-logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-use-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.use_logic_filter_rules">
+<span class="sig-name descname"><span class="pre">use_logic_filter_rules</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.use_logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: logic_filter_rules</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-options">
+<h3>use_options<a class="headerlink" href="ipv6fixedaddresstemplate.html#use-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-use-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.use_options">
+<span class="sig-name descname"><span class="pre">use_options</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.use_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: options</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-preferred-lifetime">
+<h3>use_preferred_lifetime<a class="headerlink" href="ipv6fixedaddresstemplate.html#use-preferred-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-use-preferred-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.use_preferred_lifetime">
+<span class="sig-name descname"><span class="pre">use_preferred_lifetime</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.use_preferred_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: preferred_lifetime</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-valid-lifetime">
+<h3>use_valid_lifetime<a class="headerlink" href="ipv6fixedaddresstemplate.html#use-valid-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-use-valid-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.use_valid_lifetime">
+<span class="sig-name descname"><span class="pre">use_valid_lifetime</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.use_valid_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: valid_lifetime</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="valid-lifetime">
+<h3>valid_lifetime<a class="headerlink" href="ipv6fixedaddresstemplate.html#valid-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6fixedaddresstemplate-valid-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6fixedaddresstemplate.valid_lifetime">
+<span class="sig-name descname"><span class="pre">valid_lifetime</span></span><a class="headerlink" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate.valid_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The valid lifetime value for this
+DHCP IPv6 fixed address template object.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>43200</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>valid_lifetime is associated with the field <a class="reference internal" href="ipv6fixedaddresstemplate.html#ipv6fixedaddresstemplate-use-valid-lifetime"><span class="std std-ref">use_valid_lifetime</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="ipv6fixedaddresstemplate.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>domain_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>domain_name_servers</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>logic_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>number_of_addresses</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>offset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>preferred_lifetime</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_domain_name</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_domain_name_servers</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_logic_filter_rules</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_options</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_preferred_lifetime</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_valid_lifetime</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>valid_lifetime</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#">ipv6fixedaddresstemplate : The IPv6 fixed address template object.</a><ul>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#comment">comment</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#domain-name">domain_name</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#domain-name-servers">domain_name_servers</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#logic-filter-rules">logic_filter_rules</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#name">name</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#number-of-addresses">number_of_addresses</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#offset">offset</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#options">options</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#preferred-lifetime">preferred_lifetime</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#use-domain-name">use_domain_name</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#use-domain-name-servers">use_domain_name_servers</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#use-logic-filter-rules">use_logic_filter_rules</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#use-options">use_options</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#use-preferred-lifetime">use_preferred_lifetime</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#use-valid-lifetime">use_valid_lifetime</a></li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#valid-lifetime">valid_lifetime</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="ipv6fixedaddresstemplate.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="ipv6fixedaddress.html"
+                        title="previous chapter">ipv6fixedaddress : DHCP IPv6 Fixed Address object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="ipv6network.html"
+                        title="next chapter">ipv6network : DHCP IPv6Network object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ipv6network.html" title="ipv6network : DHCP IPv6Network object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="ipv6fixedaddress.html" title="ipv6fixedaddress : DHCP IPv6 Fixed Address object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ipv6fixedaddresstemplate.html">ipv6fixedaddresstemplate : The IPv6 fixed address template object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

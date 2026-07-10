@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>ftpuser : FTP user object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="gcpdnstaskgroup : Gcp DNS task group object." href="gcpdnstaskgroup.html" />
+    <link rel="prev" title="fixedaddresstemplate : The fixed address template object." href="fixedaddresstemplate.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="gcpdnstaskgroup.html" title="gcpdnstaskgroup : Gcp DNS task group object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="fixedaddresstemplate.html" title="fixedaddresstemplate : The fixed address template object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ftpuser.html">ftpuser : FTP user object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-ftpuser"></span><section id="ftpuser-ftp-user-object">
+<h1>ftpuser : FTP user object.<a class="headerlink" href="ftpuser.html#ftpuser-ftp-user-object" title="Permalink to this headline">¶</a></h1>
+<p>The FTP user represents the user accounts to be used with the FTP client.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="ftpuser.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to ftpuser are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the FTP user object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The FTP username</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>ftpuser/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:user1</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="ftpuser.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="ftpuser.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>username</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>create_home_dir</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>home_dir</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>password</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>username</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="create-home-dir">
+<h3>create_home_dir<a class="headerlink" href="ftpuser.html#create-home-dir" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ftpuser-create-home-dir"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ftpuser.create_home_dir">
+<span class="sig-name descname"><span class="pre">create_home_dir</span></span><a class="headerlink" href="ftpuser.html#ftpuser.create_home_dir" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to create the home directory with the user name or
+to use the existing directory as the home directory.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>You cannot specify home_dir when create_home_dir is set to True</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The create_home_dir cannot be updated.</p>
+<p>create_home_dir is not readable.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="ftpuser.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ftpuser-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ftpuser.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="ftpuser.html#ftpuser.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="home-dir">
+<h3>home_dir<a class="headerlink" href="ftpuser.html#home-dir" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ftpuser-home-dir"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ftpuser.home_dir">
+<span class="sig-name descname"><span class="pre">home_dir</span></span><a class="headerlink" href="ftpuser.html#ftpuser.home_dir" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The absolute path of the FTP user’s home directory.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>You must specify home_dir when create_home_dir is set to False</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The home_dir cannot be updated.</p>
+</section>
+<section id="password">
+<h3>password<a class="headerlink" href="ftpuser.html#password" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ftpuser-password"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ftpuser.password">
+<span class="sig-name descname"><span class="pre">password</span></span><a class="headerlink" href="ftpuser.html#ftpuser.password" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The FTP user password.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>password is not readable.</p>
+</section>
+<section id="permission">
+<h3>permission<a class="headerlink" href="ftpuser.html#permission" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ftpuser-permission"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ftpuser.permission">
+<span class="sig-name descname"><span class="pre">permission</span></span><a class="headerlink" href="ftpuser.html#ftpuser.permission" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The FTP user permission.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>RO</p></li>
+<li><p>RW</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>RO</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="username">
+<h3>username<a class="headerlink" href="ftpuser.html#username" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ftpuser-username"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ftpuser.username">
+<span class="sig-name descname"><span class="pre">username</span></span><a class="headerlink" href="ftpuser.html#ftpuser.username" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The FTP user name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The username is part of the base object.</p>
+<p>The username cannot be updated.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="ftpuser.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>create_home_dir</p></td>
+<td><p>Bool</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>home_dir</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>password</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>permission</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>username</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="ftpuser.html#">ftpuser : FTP user object.</a><ul>
+<li><a class="reference internal" href="ftpuser.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="ftpuser.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="ftpuser.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="ftpuser.html#create-home-dir">create_home_dir</a></li>
+<li><a class="reference internal" href="ftpuser.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="ftpuser.html#home-dir">home_dir</a></li>
+<li><a class="reference internal" href="ftpuser.html#password">password</a></li>
+<li><a class="reference internal" href="ftpuser.html#permission">permission</a></li>
+<li><a class="reference internal" href="ftpuser.html#username">username</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="ftpuser.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="fixedaddresstemplate.html"
+                        title="previous chapter">fixedaddresstemplate : The fixed address template object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="gcpdnstaskgroup.html"
+                        title="next chapter">gcpdnstaskgroup : Gcp DNS task group object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="gcpdnstaskgroup.html" title="gcpdnstaskgroup : Gcp DNS task group object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="fixedaddresstemplate.html" title="fixedaddresstemplate : The fixed address template object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ftpuser.html">ftpuser : FTP user object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

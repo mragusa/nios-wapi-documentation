@@ -1,0 +1,1168 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>fileop : File operations object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="filterfingerprint : DHCP Fingerprint Filter object." href="filterfingerprint.html" />
+    <link rel="prev" title="fedipamop : Federated IPAM operations object." href="fedipamop.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="filterfingerprint.html" title="filterfingerprint : DHCP Fingerprint Filter object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="fedipamop.html" title="fedipamop : Federated IPAM operations object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="fileop.html">fileop : File operations object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-fileop"></span><section id="fileop-file-operations-object">
+<h1>fileop : File operations object.<a class="headerlink" href="fileop.html#fileop-file-operations-object" title="Permalink to this headline">¶</a></h1>
+<p>This object controls uploading and downloading data from the appliance.</p>
+<section id="file-uploading">
+<h2>File uploading<a class="headerlink" href="fileop.html#file-uploading" title="Permalink to this headline">¶</a></h2>
+<p>If a call to ‘uploadinit’ is made, this will return a token and a URL, and
+the file will be uploaded to the URL. Depending on what the file is used
+for, the appropriate uploading function call will be executed. Example:
+setfiledest.</p>
+<p>For an invocation example, see the sample code section in the manual
+<a class="reference internal" href="../additional/sample.html#samplecode-upload"><span class="std std-ref">here</span></a>.</p>
+</section>
+<section id="file-downloading">
+<h2>File downloading<a class="headerlink" href="fileop.html#file-downloading" title="Permalink to this headline">¶</a></h2>
+<p>If a call to the function that provides the requested data (such as
+getgriddata) is made, the appliance will return a token and a URL, and the
+file will be downloaded from the URL. Afterwards, ‘downloadcomplete’ needs
+to be called.</p>
+<p>For an invocation example, see the sample code section in the manual
+<a class="reference internal" href="../additional/sample.html#samplecode-download"><span class="std std-ref">here</span></a>.</p>
+<p>Note: the returned URL should be used as-is, without further processing.
+Some functions, for example csv_snapshot_file, will return URLs with
+embedded %-encoded characters.</p>
+</section>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="fileop.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
+</section>
+<section id="scheduling">
+<h2>Scheduling<a class="headerlink" href="fileop.html#scheduling" title="Permalink to this headline">¶</a></h2>
+<p>The ‘read’ and ‘csv_export’ functions support scheduling, other functions
+don’t; ‘csv_export’ supports scheduling only if exporting to a file.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="fileop.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="fileop.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support any fields.</p>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="fileop.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="download-atp-rule-update">
+<span id="fileop-download-atp-rule-update"></span><h3>download_atp_rule_update<a class="headerlink" href="fileop.html#download-atp-rule-update" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download and apply ATP rules.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="downloadcomplete">
+<span id="fileop-downloadcomplete"></span><h3>downloadcomplete<a class="headerlink" href="fileop.html#downloadcomplete" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to signal to the appliance that a file
+download operation was completed.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the function call used to request the data.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="update-licenses">
+<span id="fileop-update-licenses"></span><h3>update_licenses<a class="headerlink" href="fileop.html#update-licenses" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload a license file.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+Upload information. Used to upload license file.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="uploadinit">
+<span id="fileop-uploadinit"></span><h3>uploadinit<a class="headerlink" href="fileop.html#uploadinit" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to begin an upload operation.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>filename</strong> ( String. )
+This is an optional parameter governing the name of the file
+that is being uploaded to the appliance. Unless specified in the
+description of the uploaded function that is used, this is going
+to be ignored.
+The default value is “import_file”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the upload function.</p>
+<p><strong>url</strong> ( String. )
+The URL to which the file is being uploaded.</p>
+</section>
+<section id="upload-creategcpuser">
+<span id="fileop-creategcpuser"></span><h3>(upload) creategcpuser<a class="headerlink" href="fileop.html#upload-creategcpuser" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload service account file for GCP user creation.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>client_credentials_token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>user_name</strong> ( String. ). This parameter is mandatory.
+The GCP client’s user name.
+Maximum 64 characters.</p>
+<p><strong>user_name</strong> ( String. )
+The gcp user name which has
+been stored</p>
+<p><strong>Output fields</strong></p>
+<p><strong>user_name</strong> ( String. )
+The GCP client’s user name.
+Maximum 64 characters.</p>
+</section>
+<section id="upload-csv-import">
+<span id="fileop-csv-import"></span><h3>(upload) csv_import<a class="headerlink" href="fileop.html#upload-csv-import" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to import objects to the appliance in CSV
+format.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “START”, “TEST” )
+The action to execute. ‘TEST’ is valid only when operation is set to
+‘REPLACE’.
+The default value is “START”.</p>
+<p><strong>doimport</strong> ( Bool. )
+If this is set to True, the import will begin immediately.
+The default value is “True”.</p>
+<p><strong>on_error</strong> ( String. Valid values are: “CONTINUE”, “STOP” )
+The action to be taken if the import operation encounters an error.
+The default value is “STOP”.</p>
+<p><strong>operation</strong> ( String. Valid values are: “INSERT”, “UPDATE”, “REPLACE”, “DELETE”, “CUSTOM” )
+The operation to execute.
+The default value is “INSERT”.</p>
+<p><strong>separator</strong> ( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” )
+The separator to be used for the data in the CSV file.
+The default value is “COMMA”.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>update_method</strong> ( String. Valid values are: “MERGE”, “OVERRIDE” )
+The update method to be used for the operation.
+The default value is “OVERRIDE”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>csv_import_task</strong> ( String. )
+The <a class="reference internal" href="csvimporttask.html"><span class="doc">the csvimporttask object</span></a> that can be used to control
+this import task.</p>
+</section>
+<section id="upload-restapi-template-import">
+<span id="fileop-restapi-template-import"></span><h3>(upload) restapi_template_import<a class="headerlink" href="fileop.html#upload-restapi-template-import" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to import REST API template parameters.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>overwrite</strong> ( Bool. )
+Determines if existing templates have to be overwritten.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token used for calling the restapi_template_import function.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_message</strong> ( String. )
+Description of an error that occurs if an import operation fails.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
+The overall status of import procedure.</p>
+</section>
+<section id="upload-restoredatabase">
+<span id="fileop-restoredatabase"></span><h3>(upload) restoredatabase<a class="headerlink" href="fileop.html#upload-restoredatabase" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to restore an existing database backup.
+Supported file type is “tar.gz”.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>discovery_data</strong> ( Bool. )
+Determines whether to restore NetMRI data.
+The default value is “False”.</p>
+<p><strong>keep_grid_ip</strong> ( Bool. )
+Determines whether to preserve the Grid IP for a forced restore.
+The default value is “False”.</p>
+<p><strong>mode</strong> ( String. Valid values are: “NORMAL”, “FORCED”, “CLONE” ). This parameter is mandatory.
+The restore mode.</p>
+<p><strong>nios_data</strong> ( Bool. )
+Determines whether to restore the NIOS data.
+The default value is “True”.</p>
+<p><strong>splunk_app_data</strong> ( Bool. )
+Determines whether to restore the Splunk data.
+The default value is “False”.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-restoredtcconfig">
+<span id="fileop-restoredtcconfig"></span><h3>(upload) restoredtcconfig<a class="headerlink" href="fileop.html#upload-restoredtcconfig" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload data to the appliance (
+for example a backup).</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>forced</strong> ( Bool. ). This parameter is mandatory.
+A flag that indicates if we should force Restore DTC
+config process in case of any issues with associating
+DTC LBDNS in backup file to DNS zones.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>aborted</strong> ( Bool. )
+A flag that indicates if Restore DTC config was aborted
+due to any warnings detected in the process.</p>
+<p><strong>warning_list</strong> ( String. )
+List of warnings detected during DTC Restore attempt</p>
+</section>
+<section id="upload-set-captive-portal-file">
+<span id="fileop-set-captive-portal-file"></span><h3>(upload) set_captive_portal_file<a class="headerlink" href="fileop.html#upload-set-captive-portal-file" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload a Captive Portal file to the appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>filename</strong> ( String. ). This parameter is mandatory.
+The name of the file shown to user.</p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member for which the Captive Portal file
+will be uploaded.</p>
+<p><strong>override</strong> ( Bool. )
+Determines if the previous uploaded file
+will be overriden.
+The default value is “False”.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>type</strong> ( String. Valid values are: “IMG_LOGO”, “IMG_FOOTER”, “IMG_HEADER”, “AUP” ). This parameter is mandatory.
+The captive portal file type.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-set-dhcp-leases">
+<span id="fileop-set-dhcp-leases"></span><h3>(upload) set_dhcp_leases<a class="headerlink" href="fileop.html#upload-set-dhcp-leases" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to import DHCP leases from the local system
+to the Infoblox appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>lease_format</strong> ( String. Valid values are: “ISC_LEASE” )
+The lease format.
+The default value is “ISC_LEASE”.</p>
+<p><strong>lease_precedence</strong> ( String. Valid values are: “KEEP_NEWEST”, “KEEP_PREVIOUS”, “REPLACE_PREVIOUS” ). This parameter is mandatory.
+The lease precedence.</p>
+<p><strong>network_view</strong> ( String. )
+The lease network view.</p>
+<p><strong>protocol</strong> ( String. Valid values are: “IPv4”, “IPv6” )
+The lease protocol.
+The default value is “IPv4”.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-set-downgrade-file">
+<span id="fileop-set-downgrade-file"></span><h3>(upload) set_downgrade_file<a class="headerlink" href="fileop.html#upload-set-downgrade-file" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload a downgrade file to the appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-set-last-uploaded-atp-ruleset">
+<span id="fileop-set-last-uploaded-atp-ruleset"></span><h3>(upload) set_last_uploaded_atp_ruleset<a class="headerlink" href="fileop.html#upload-set-last-uploaded-atp-ruleset" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to set the last uploaded ATP ruleset.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call if the ruleset
+is uploaded. It can be also used to call the downloadcomplete
+function to download the ruleset.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token returned by the uploadinit function call if the ruleset
+is uploaded. It can be also used to call the downloadcomplete
+function to download the ruleset.</p>
+</section>
+<section id="upload-set-tls-certificate-file">
+<span id="fileop-set-tls-certificate-file"></span><h3>(upload) set_tls_certificate_file<a class="headerlink" href="fileop.html#upload-set-tls-certificate-file" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload TLS certificates for API
+and DNSTAP violation features to the appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>type</strong> ( String. Valid values are: “SERVER_CERT”, “SERVER_KEY”, “CA_CERT”, “DNSTAP_CERT”, “DNSTAP_KEY”, “DNSTAP_CA_CERT” ). This parameter is mandatory.
+The TLS certificate file type.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-set-upgrade-file">
+<span id="fileop-set-upgrade-file"></span><h3>(upload) set_upgrade_file<a class="headerlink" href="fileop.html#upload-set-upgrade-file" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload an upgrade file to the appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-setdiscoverycsv">
+<span id="fileop-setdiscoverycsv"></span><h3>(upload) setdiscoverycsv<a class="headerlink" href="fileop.html#upload-setdiscoverycsv" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to set the discovery CSV file.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>merge_data</strong> ( Bool. )
+Determines whether the GM sorter should replace the old data with
+the new data.
+The default value is “True”.</p>
+<p><strong>network_view</strong> ( String. )
+The discovery network view.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-setfiledest">
+<span id="fileop-setfiledest"></span><h3>(upload) setfiledest<a class="headerlink" href="fileop.html#upload-setfiledest" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload a file to the appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>dest_path</strong> ( String. ). This parameter is mandatory.
+The location on the appliance to which the uploaded file should be
+moved. For TFTP_FILE files this is relative to the TFTP file
+distribution directory.</p>
+<p><strong>extract</strong> ( Bool. )
+If set to True, the uploaded archive is extracted.
+The default value is “False”.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>type</strong> ( String. Valid values are: “TFTP_FILE” )
+The type of file that was uploaded.
+The default value is “TFTP_FILE”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-setleasehistoryfiles">
+<span id="fileop-setleasehistoryfiles"></span><h3>(upload) setleasehistoryfiles<a class="headerlink" href="fileop.html#upload-setleasehistoryfiles" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload DHCP lease
+history files to the appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-setmemberdata">
+<span id="fileop-setmemberdata"></span><h3>(upload) setmemberdata<a class="headerlink" href="fileop.html#upload-setmemberdata" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to set member data.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member for which the particular data
+will be uploaded.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>type</strong> ( String. Valid values are: “DHCP_EXPERT_MODE_CFG” ). This parameter is mandatory.
+Member data type.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-update-atp-ruleset">
+<span id="fileop-update-atp-ruleset"></span><h3>(upload) update_atp_ruleset<a class="headerlink" href="fileop.html#upload-update-atp-ruleset" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload an ATP ruleset.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_message</strong> ( String. )
+The description of an error occurred if import operation fails.</p>
+</section>
+<section id="upload-updategcpuser">
+<span id="fileop-updategcpuser"></span><h3>(upload) updategcpuser<a class="headerlink" href="fileop.html#upload-updategcpuser" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload service account file for GCP user update.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>client_credentials_token</strong> ( String. )
+The token returned by the uploadinit function call.</p>
+<p><strong>client_id</strong> ( String. ). This parameter is mandatory.
+The GCP client’s client ID.</p>
+<p><strong>user_name</strong> ( String. )
+The GCP client’s user name.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-uploadcertificate">
+<span id="fileop-uploadcertificate"></span><h3>(upload) uploadcertificate<a class="headerlink" href="fileop.html#upload-uploadcertificate" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload certificates.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>certificate_usage</strong> ( String. Valid values are: “ADMIN”, “CAPTIVE_PORTAL”, “SFNT_CLIENT_CERT”, “IFMAP_DHCP”, “EAP_CA”, “TAE_CA” ). This parameter is mandatory.
+Certificate usage specifies the intended purpose of a certificate that
+will be uploaded. Below are the few types of certificates to be
+uploaded for specific services.</p>
+<p>‘ADMIN’ - Used to export the Grid member certificate.</p>
+<p>‘CAPTIVE_PORTAL’ - Used for the Captive Portal service.</p>
+<p>‘SFNT_CLIENT_CERT’ - Used for SafeNet Client.</p>
+<p>‘IFMAP_DHCP’ - Used for the IF-MAP [Interface for Metadata Access
+Points] client.</p>
+<p>‘EAP_CA’ - Used for Extensible Authentication Protocol Certificate
+Authority (EAP CA).</p>
+<p>‘TAE_CA’ - Used for the Trinzic Automation Engine license.</p>
+<p><strong>member</strong> ( String. )
+The member for which the certificate will be uploaded.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="upload-uploadserviceaccount">
+<span id="fileop-uploadserviceaccount"></span><h3>(upload) uploadserviceaccount<a class="headerlink" href="fileop.html#upload-uploadserviceaccount" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload service account file for GCP vDiscovery.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>service_account_file</strong> ( String. )
+The service account file name with which file has
+been stored</p>
+</section>
+<section id="download-csv-error-log">
+<span id="fileop-csv-error-log"></span><h3>(download) csv_error_log<a class="headerlink" href="fileop.html#download-csv-error-log" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to export objects from the appliance in CSV
+format.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>import_id</strong> ( Unsigned integer. )
+The import_id of the operation to download the error log for.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-csv-export">
+<span id="fileop-csv-export"></span><h3>(download) csv_export<a class="headerlink" href="fileop.html#download-csv-export" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to export objects from the appliance in CSV
+format.</p>
+<p>Any parameter passed to this function and is not included in the list
+of input parameters below will be treated as a search parameter for the
+object type specified in _object. For example, if _object is set to
+‘record:a’ and an additional search parameter of zone ‘zone.com’ is
+passed, all A record objects in zone.com will be exported.</p>
+<section id="local-file-export">
+<h4>Local file export<a class="headerlink" href="fileop.html#local-file-export" title="Permalink to this headline">¶</a></h4>
+<p>This function also supports exporting the CSV file to a named file in a
+subdirectory called <em>wapi_output</em> in the file distribution area.</p>
+<p>If the <em>_filename</em> or <em>_fileprefix</em> argument is passed, the function
+exports the named file and does not return a token/url. The caller also
+does not need to call downloadcomplete afterwards.</p>
+<p>Exports older than a week are removed automatically from the file
+area. Additional older exports are also removed automatically to keep
+the size of the WAPI export file directory under 50% of the TFTP file
+distribution area storage limit. The default value of the file
+distribution storage limit is 500MB and can be configured in the file
+distribution settings.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>_filename</strong> ( String. )
+The filename to be used when exporting the data. Only _filename or
+_fileprefix can be specified.</p>
+<p><strong>_fileprefix</strong> ( String. )
+The prefix to be used for the filename created when exporting the data.
+The object type used in the export and the date/time the export was
+executed are appended to the value. The extension “.txt” is
+automatically added as well.</p>
+<p><strong>_gzipfile</strong> ( Bool. )
+Only used when exporting to a local file. If set to True, the exported
+file is gzipped. In that case, the extension “.gz” is automatically
+added.
+The default value is “False”.</p>
+<p><strong>_object</strong> ( String. ). This parameter is mandatory.
+The WAPI object to be exported.</p>
+<p><strong>_separator</strong> ( String. Valid values are: “COMMA”, “SEMICOLON”, “SPACE”, “TAB” )
+The separator to be used for the data in the CSV file.
+The default value is “COMMA”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function. Only present
+if _filename and _fileprefix are not specified.</p>
+<p><strong>url</strong> ( String. )
+The URL from which the requested file is downloaded. Only present if
+_filename and _fileprefix are not specified.</p>
+</section>
+</section>
+<section id="download-csv-snapshot-file">
+<span id="fileop-csv-snapshot-file"></span><h3>(download) csv_snapshot_file<a class="headerlink" href="fileop.html#download-csv-snapshot-file" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download the snapshot file for a zone which
+has been overwritten. If a zone is overwritten the server will take
+a snapshot before the overwriting operation starts, and after it
+completes it will be made available to download.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>import_id</strong> ( Unsigned integer. )
+The import_id of the operation to download the snapshot file for.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-csv-uploaded-file">
+<span id="fileop-csv-uploaded-file"></span><h3>(download) csv_uploaded_file<a class="headerlink" href="fileop.html#download-csv-uploaded-file" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download the original file uploaded by the
+user for the CSV Import operation.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>import_id</strong> ( Unsigned integer. )
+The import_id of the operation to download the CSV file for.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-download-pool-status">
+<span id="fileop-download-pool-status"></span><h3>(download) download_pool_status<a class="headerlink" href="fileop.html#download-download-pool-status" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download a signed file with license
+pools/static licenses.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+Download information. Used to download license file.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-downloadcertificate">
+<span id="fileop-downloadcertificate"></span><h3>(download) downloadcertificate<a class="headerlink" href="fileop.html#download-downloadcertificate" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download certificates.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>certificate_usage</strong> ( String. Valid values are: “ADMIN”, “CAPTIVE_PORTAL”, “SFNT_CLIENT_CERT”, “IFMAP_DHCP”, “EAP_CA”, “TAE_CA” ). This parameter is mandatory.
+Certificate usage.</p>
+<p><strong>member</strong> ( String. )
+The member for which the certificate will be downloaded.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-generatecsr">
+<span id="fileop-generatecsr"></span><h3>(download) generatecsr<a class="headerlink" href="fileop.html#download-generatecsr" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to generate a
+certificate signing request (CSR).</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>algorithm</strong> ( String. Valid values are: “SHA-1”, “SHA-256”, “SHA-384”, “SHA-512” )
+The digest algorithm.
+The default value is “SHA-256”.</p>
+<p><strong>certificate_usage</strong> ( String. Valid values are: “ADMIN”, “CAPTIVE_PORTAL”, “SFNT_CLIENT_CERT”, “IFMAP_DHCP” ). This parameter is mandatory.
+The certificate usage.</p>
+<p><strong>cn</strong> ( String. ). This parameter is mandatory.
+The common name for the certificate.</p>
+<p><strong>comment</strong> ( String. )
+The descriptive comment.
+The default value is “None”.</p>
+<p><strong>country</strong> ( String. )
+The 2-letter country code used to construct
+the distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>email</strong> ( String. )
+The contact email address used to construct
+the distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>key_size</strong> ( Unsigned integer. )
+The number of bits in the key. It must be 1024, 2048 or 4096.
+The default value is “2048”.</p>
+<p><strong>locality</strong> ( String. )
+The location (e.g., city, town) used to construct
+the distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member for which you want to generate the certificate.</p>
+<p><strong>org</strong> ( String. )
+The organization used to construct the
+distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>org_unit</strong> ( String. )
+The organizational unit used to construct the
+distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>state</strong> ( String. )
+The state or province used to construct the
+distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>subject_alternative_names</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-subjectalternativename"><span class="std std-ref">Subject alternative name structure</span></a> struct array. )
+List of subject alternative names for certificate.
+The default value is “None”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-generatedxlendpointcerts">
+<span id="fileop-generatedxlendpointcerts"></span><h3>(download) generatedxlendpointcerts<a class="headerlink" href="fileop.html#download-generatedxlendpointcerts" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to generate DXL endpoint certificate
+and retrieve CA certificate.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>ca_certificate_token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>ca_certificate_url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+<p><strong>client_certificate_token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>client_certificate_url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-generateselfsignedcert">
+<span id="fileop-generateselfsignedcert"></span><h3>(download) generateselfsignedcert<a class="headerlink" href="fileop.html#download-generateselfsignedcert" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to generate
+self-signed certificate.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>algorithm</strong> ( String. Valid values are: “SHA-1”, “SHA-256”, “SHA-384”, “SHA-512” )
+The digest algorithm.
+The default value is “SHA-256”.</p>
+<p><strong>certificate_usage</strong> ( String. Valid values are: “ADMIN”, “CAPTIVE_PORTAL”, “SFNT_CLIENT_CERT”, “IFMAP_DHCP” ). This parameter is mandatory.
+The certificate usage.</p>
+<p><strong>cn</strong> ( String. ). This parameter is mandatory.
+The common name for the certificate.</p>
+<p><strong>comment</strong> ( String. )
+The descriptive comment.
+The default value is “None”.</p>
+<p><strong>country</strong> ( String. )
+The 2-letter country code used to construct
+the distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>days_valid</strong> ( Unsigned integer. ). This parameter is mandatory.
+The certificate validity period in days.</p>
+<p><strong>email</strong> ( String. )
+The contact email address used to construct
+the distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>key_size</strong> ( Unsigned integer. )
+The number of bits in the key. It must be 1024, 2048 or 4096.
+The default value is “2048”.</p>
+<p><strong>locality</strong> ( String. )
+The location (e.g., city, town) used to construct
+the distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member for which you want to generate the certificate.</p>
+<p><strong>org</strong> ( String. )
+The organization used to construct the
+distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>org_unit</strong> ( String. )
+The organizational unit used to construct the
+distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>state</strong> ( String. )
+The state or province used to construct the
+distinguished name of the subject.
+The default value is “None”.</p>
+<p><strong>subject_alternative_names</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-subjectalternativename"><span class="std std-ref">Subject alternative name structure</span></a> struct array. )
+List of subject alternative names for certificate.
+The default value is “None”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-generatethaleslunaclientcert">
+<span id="fileop-generatethaleslunaclientcert"></span><h3>(download) generatethaleslunaclientcert<a class="headerlink" href="fileop.html#download-generatethaleslunaclientcert" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to generate a
+Thales Luna client certificate.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>algorithm</strong> ( String. Valid values are: “RSASHA1”, “RSASHA256” ). This parameter is mandatory.
+The Thales Luna certificate digest algorithm.</p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member the Thales Luna client certificate belongs to.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-get-file-url">
+<span id="fileop-get-file-url"></span><h3>(download) get_file_url<a class="headerlink" href="fileop.html#download-get-file-url" title="Permalink to this headline">¶</a></h3>
+<p>You can use this function to retrieve the URL of the file that was
+created using the fileop read request.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>task_id</strong> ( Unsigned integer. )
+The task_id of the operation for which the URL is downloaded.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>url</strong> ( String. )
+The URL from which the requested file is downloaded.</p>
+</section>
+<section id="download-get-last-uploaded-atp-ruleset">
+<span id="fileop-get-last-uploaded-atp-ruleset"></span><h3>(download) get_last_uploaded_atp_ruleset<a class="headerlink" href="fileop.html#download-get-last-uploaded-atp-ruleset" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to obtain the last uploaded ATP ruleset.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token to donwload the ruleset. It can be used for calling
+the downloadcomplete function.</p>
+</section>
+<section id="download-get-log-files">
+<span id="fileop-get-log-files"></span><h3>(download) get_log_files<a class="headerlink" href="fileop.html#download-get-log-files" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download log files from the Grid members,
+Microsoft servers or endpoints.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>endpoint</strong> ( String. )
+The endpoint is to be used to gather log files. You must specify
+the endpoint if log_type is ‘OUTBOUND’. You must specify only a
+member, a Microsoft(r) server, or an endpoint.</p>
+<p><strong>high_frequency</strong> ( Bool. )
+Determines which ptop log files are to be downloaded.
+The default value is “False”.</p>
+<p><strong>include_rotated</strong> ( Bool. )
+Determines if rotated files are to be included.
+The default value is “False”.</p>
+<p><strong>log_type</strong> ( String. Valid values are: “SYSLOG”, “AUDITLOG”, “MSMGMTLOG”, “DELTALOG”, “OUTBOUND”, “PTOPLOG”, “DISCOVERY_CSV_ERRLOG” ). This parameter is mandatory.
+The type of log files are to be downloaded.</p>
+<p><strong>member</strong> ( String. )
+The member from which you are downloading the logs.
+You must specify only a member, a Microsoft(r) server, or an
+endpoint.</p>
+<p><strong>msserver</strong> ( String. )
+The Microsoft server from which you are downloading the logs.
+You must specify only a member, a Microsoft(r) server, or an
+endpoint.</p>
+<p><strong>node_type</strong> ( String. Valid values are: “ACTIVE”, “BACKUP” )
+The node type.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+The URL to download files.</p>
+</section>
+<section id="download-get-support-bundle">
+<span id="fileop-get-support-bundle"></span><h3>(download) get_support_bundle<a class="headerlink" href="fileop.html#download-get-support-bundle" title="Permalink to this headline">¶</a></h3>
+<p>Export the support bundle from a member. Exported file is in
+“tar.gz” format.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>cached_zone_data</strong> ( Bool. )
+Include cached zone data files.
+The default value is “False”.</p>
+<p><strong>core_files</strong> ( Bool. )
+Include core files in support bundle.
+The default value is “True”.</p>
+<p><strong>log_files</strong> ( Bool. )
+Include log files in support bundle.
+The default value is “True”.</p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member from which the support bundle is downloaded.</p>
+<p><strong>nm_snmp_logs</strong> ( Bool. )
+Include NetMRI SNMP logs.
+The default value is “False”.</p>
+<p><strong>recursive_cache_file</strong> ( Bool. )
+Include DNS recursive cache dump.
+If the cached DNS recursive data is large in size, it
+might temporarily affect performance during the support
+bundle download.
+The default value is “True”.</p>
+<p><strong>remote_url</strong> ( String. )
+If set, the data will be uploaded to the specified location, the
+format is [ftp|tftp|scp]://user:password&#64;hostip/path/filename</p>
+<p><strong>rotate_log_files</strong> ( Bool. )
+Include rotate_log files in support bundle.
+The default value is “True”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-getgriddata">
+<span id="fileop-getgriddata"></span><h3>(download) getgriddata<a class="headerlink" href="fileop.html#download-getgriddata" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download data from the appliance (
+for example a backup).</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>discovery_data</strong> ( Bool. )
+This flag controls whether Network Automation data should be exported.
+The field is valid only when type is set to BACKUP.
+The default value is “False”.</p>
+<p><strong>download_keys</strong> ( Bool. )
+If set, scp backup support to download keysThe default value is “False”.</p>
+<p><strong>key_type</strong> ( String. Valid values are: “id_rsa”, “id_ecdsa” )
+If set, scp backup support based on keys type</p>
+<p><strong>nios_data</strong> ( Bool. )
+This flag controls whether NIOS data should be exported.
+The field is valid only when type is set to BACKUP.
+The default value is “True”.</p>
+<p><strong>remote_url</strong> ( String. )
+If set, the data will be uploaded to the specified location, the
+format is [ftp|tftp|scp]://user:password&#64;hostip/path/filename</p>
+<p><strong>splunk_app_data</strong> ( Bool. )
+This flag controls whether Splunk data should be exported.
+The field is valid only when type is set to BACKUP.
+The default value is “False”.</p>
+<p><strong>type</strong> ( String. Valid values are: “NTP_KEY_FILE”, “SNMP_MIBS_FILE”, “BACKUP”, “BACKUP_DTC”, “HF_MANIFEST_FILE” ). This parameter is mandatory.
+The type of data to download.</p>
+<p><strong>upload_keys</strong> ( Bool. )
+If set, scp backup support to upload keysThe default value is “False”.</p>
+<p><strong>use_keys</strong> ( Bool. )
+If set, scp backup support based on keysThe default value is “False”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-getleasehistoryfiles">
+<span id="fileop-getleasehistoryfiles"></span><h3>(download) getleasehistoryfiles<a class="headerlink" href="fileop.html#download-getleasehistoryfiles" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download DHCP lease history files from
+the appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>end_time</strong> ( Timestamp. )
+End of the requested lease history period.</p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member from which the DHCP lease history
+files will be downloaded.</p>
+<p><strong>remote_url</strong> ( String. )
+If set, the data will be uploaded to the specified location, the
+format is [ftp|tftp|scp]://user:password&#64;hostip/path/filename</p>
+<p><strong>start_time</strong> ( Timestamp. )
+Start of the requested lease history period.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-getmemberdata">
+<span id="fileop-getmemberdata"></span><h3>(download) getmemberdata<a class="headerlink" href="fileop.html#download-getmemberdata" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download member
+data from the appliance.</p>
+<p>Note : When ‘type’ is ‘DNS_ACCEL_CACHE’, the operation may take
+approximately 15 seconds to complete. During this period, there
+may be a slight impact on the DNS query performance for the member.
+WRED operations may also be impacted when you run the command.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member from which the data will be downloaded.</p>
+<p><strong>remote_url</strong> ( String. )
+If set, the data will be uploaded to the specified location, the
+format is [ftp|tftp|scp]://user:password&#64;hostip/path/filename</p>
+<p><strong>type</strong> ( String. Valid values are: “NTP_KEY_FILE”, “DNS_CFG”, “DHCP_CFG”, “DHCPV6_CFG”, “RADIUS_CFG”, “DNS_CACHE”, “DNS_ACCEL_CACHE”, “DHCP_EXPERT_MODE_CFG”, “TRAFFIC_CAPTURE_FILE”, “DNS_STATS”, “DNS_RECURSING_CACHE”, “FP_CPU_USAGE” ). This parameter is mandatory.
+Member data type.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-getthaleslunaclientcert">
+<span id="fileop-getthaleslunaclientcert"></span><h3>(download) getthaleslunaclientcert<a class="headerlink" href="fileop.html#download-getthaleslunaclientcert" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to download
+Thales Luna certificate.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>algorithm</strong> ( String. Valid values are: “RSASHA1”, “RSASHA256” ). This parameter is mandatory.
+The Thales Luna certificate digest algorithm.</p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member the Thales Luna client certificate belongs to.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-read">
+<span id="fileop-read"></span><h3>(download) read<a class="headerlink" href="fileop.html#download-read" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to read objects from the appliance and write them
+to a named file.</p>
+<p>Any parameter passed to this function and is not included in the list of
+input parameters below is treated as a search parameter for the object
+type specified in _object. For example, if _object is set to ‘record:a’
+and an additional search parameter of zone ‘zone.com’ is passed, all A
+record objects in zone.com are exported.</p>
+<p>If _output_location is specified as LOCAL, <em>_filename</em>
+or <em>_fileprefix</em> argument should not be passed, the name of exported
+file will be generated automatically and function will return the URL
+to exported file and token for downloadcomplete function. In case of
+scheduling, the reference to scheduling task will be returned instead.
+When scheduling task is complete, the get_file_url function should be
+used to retrieve URL of the exported file, no need for calling the
+downloadcomplete function.</p>
+<p>If _output_location is specified as FILE_DISTRIBUTION (default value),
+file with the results of the read is placed in a subdirectory called
+“wapi_output” in the file distribution area. In this case, <em>_filename</em>
+or <em>_fileprefix</em> argument must be passed. This function version does
+not return a token/url. The caller also does not need to call
+downloadcomplete afterwards.</p>
+<p>Reads older than a week are removed automatically from the file
+area. Additional older reads are also removed automatically to keep
+the size of the WAPI export file directory under 50% of the TFTP file
+distribution area storage limit. The default value of the file
+distribution storage limit is 500MB and can be configured in the file
+distribution settings.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>_encoding</strong> ( String. Valid values are: “JSON”, “XML”, “ROWJSON”, “ROWXML” )
+The format that will be used when writing the file.
+The default value is “JSON”.</p>
+<p><strong>_filename</strong> ( String. )
+The name of the file.</p>
+<p><strong>_fileprefix</strong> ( String. )
+The prefix to be used for the filename. The object type read and the
+date/time the read was exceuted are appended to the value. The
+extension “.txt” is automatically added as well.</p>
+<p><strong>_gzipfile</strong> ( Bool. )
+If set to True, the exported file is gzipped. In that case, the
+extension “.gz” is automatically added.
+The default value is “False”.</p>
+<p><strong>_max_results</strong> ( Integer. )
+The maximum number of objects to be returned in the read.
+The default value is “-1000”.</p>
+<p><strong>_object</strong> ( String. ). This parameter is mandatory.
+The WAPI object to be read.</p>
+<p><strong>_output_location</strong> ( String. Valid values are: “FILE_DISTRIBUTION”, “LOCAL” )
+The output location for the file.
+The default value is “FILE_DISTRIBUTION”.</p>
+<p><strong>_return_fields</strong> ( String. )
+The return fields to be used for the read.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function. Only present
+if _output_location is passed as LOCAL and _filename, _fileprefix and
+scheduling information are not specified.</p>
+<p><strong>url</strong> ( String. )
+The URL from which the requested file is downloaded. Only present if
+_output_location is passed as LOCAL and _filename, _fileprefix and
+scheduling information are not specified.</p>
+</section>
+<section id="download-restapi-template-export">
+<span id="fileop-restapi-template-export"></span><h3>(download) restapi_template_export<a class="headerlink" href="fileop.html#download-restapi-template-export" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to export REST API template parameters.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>restapi_template</strong> ( String. ). This parameter is mandatory.
+The name of REST API template to be exported.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="download-restapi-template-export-schema">
+<span id="fileop-restapi-template-export-schema"></span><h3>(download) restapi_template_export_schema<a class="headerlink" href="fileop.html#download-restapi-template-export-schema" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to export the schema for the RESTful API
+template.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>schema_type</strong> ( String. Valid values are: “REST_ENDPOINT”, “REST_EVENT” ). This parameter is mandatory.
+The type of RESTful API template schema to be exported.</p>
+<p><strong>version</strong> ( String. )
+The version of RESTful API template schema to be exported.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="fileop.html#">fileop : File operations object.</a><ul>
+<li><a class="reference internal" href="fileop.html#file-uploading">File uploading</a></li>
+<li><a class="reference internal" href="fileop.html#file-downloading">File downloading</a></li>
+<li><a class="reference internal" href="fileop.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="fileop.html#scheduling">Scheduling</a></li>
+<li><a class="reference internal" href="fileop.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="fileop.html#fields">Fields</a></li>
+<li><a class="reference internal" href="fileop.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="fileop.html#download-atp-rule-update">download_atp_rule_update</a></li>
+<li><a class="reference internal" href="fileop.html#downloadcomplete">downloadcomplete</a></li>
+<li><a class="reference internal" href="fileop.html#update-licenses">update_licenses</a></li>
+<li><a class="reference internal" href="fileop.html#uploadinit">uploadinit</a></li>
+<li><a class="reference internal" href="fileop.html#upload-creategcpuser">(upload) creategcpuser</a></li>
+<li><a class="reference internal" href="fileop.html#upload-csv-import">(upload) csv_import</a></li>
+<li><a class="reference internal" href="fileop.html#upload-restapi-template-import">(upload) restapi_template_import</a></li>
+<li><a class="reference internal" href="fileop.html#upload-restoredatabase">(upload) restoredatabase</a></li>
+<li><a class="reference internal" href="fileop.html#upload-restoredtcconfig">(upload) restoredtcconfig</a></li>
+<li><a class="reference internal" href="fileop.html#upload-set-captive-portal-file">(upload) set_captive_portal_file</a></li>
+<li><a class="reference internal" href="fileop.html#upload-set-dhcp-leases">(upload) set_dhcp_leases</a></li>
+<li><a class="reference internal" href="fileop.html#upload-set-downgrade-file">(upload) set_downgrade_file</a></li>
+<li><a class="reference internal" href="fileop.html#upload-set-last-uploaded-atp-ruleset">(upload) set_last_uploaded_atp_ruleset</a></li>
+<li><a class="reference internal" href="fileop.html#upload-set-tls-certificate-file">(upload) set_tls_certificate_file</a></li>
+<li><a class="reference internal" href="fileop.html#upload-set-upgrade-file">(upload) set_upgrade_file</a></li>
+<li><a class="reference internal" href="fileop.html#upload-setdiscoverycsv">(upload) setdiscoverycsv</a></li>
+<li><a class="reference internal" href="fileop.html#upload-setfiledest">(upload) setfiledest</a></li>
+<li><a class="reference internal" href="fileop.html#upload-setleasehistoryfiles">(upload) setleasehistoryfiles</a></li>
+<li><a class="reference internal" href="fileop.html#upload-setmemberdata">(upload) setmemberdata</a></li>
+<li><a class="reference internal" href="fileop.html#upload-update-atp-ruleset">(upload) update_atp_ruleset</a></li>
+<li><a class="reference internal" href="fileop.html#upload-updategcpuser">(upload) updategcpuser</a></li>
+<li><a class="reference internal" href="fileop.html#upload-uploadcertificate">(upload) uploadcertificate</a></li>
+<li><a class="reference internal" href="fileop.html#upload-uploadserviceaccount">(upload) uploadserviceaccount</a></li>
+<li><a class="reference internal" href="fileop.html#download-csv-error-log">(download) csv_error_log</a></li>
+<li><a class="reference internal" href="fileop.html#download-csv-export">(download) csv_export</a><ul>
+<li><a class="reference internal" href="fileop.html#local-file-export">Local file export</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="fileop.html#download-csv-snapshot-file">(download) csv_snapshot_file</a></li>
+<li><a class="reference internal" href="fileop.html#download-csv-uploaded-file">(download) csv_uploaded_file</a></li>
+<li><a class="reference internal" href="fileop.html#download-download-pool-status">(download) download_pool_status</a></li>
+<li><a class="reference internal" href="fileop.html#download-downloadcertificate">(download) downloadcertificate</a></li>
+<li><a class="reference internal" href="fileop.html#download-generatecsr">(download) generatecsr</a></li>
+<li><a class="reference internal" href="fileop.html#download-generatedxlendpointcerts">(download) generatedxlendpointcerts</a></li>
+<li><a class="reference internal" href="fileop.html#download-generateselfsignedcert">(download) generateselfsignedcert</a></li>
+<li><a class="reference internal" href="fileop.html#download-generatethaleslunaclientcert">(download) generatethaleslunaclientcert</a></li>
+<li><a class="reference internal" href="fileop.html#download-get-file-url">(download) get_file_url</a></li>
+<li><a class="reference internal" href="fileop.html#download-get-last-uploaded-atp-ruleset">(download) get_last_uploaded_atp_ruleset</a></li>
+<li><a class="reference internal" href="fileop.html#download-get-log-files">(download) get_log_files</a></li>
+<li><a class="reference internal" href="fileop.html#download-get-support-bundle">(download) get_support_bundle</a></li>
+<li><a class="reference internal" href="fileop.html#download-getgriddata">(download) getgriddata</a></li>
+<li><a class="reference internal" href="fileop.html#download-getleasehistoryfiles">(download) getleasehistoryfiles</a></li>
+<li><a class="reference internal" href="fileop.html#download-getmemberdata">(download) getmemberdata</a></li>
+<li><a class="reference internal" href="fileop.html#download-getthaleslunaclientcert">(download) getthaleslunaclientcert</a></li>
+<li><a class="reference internal" href="fileop.html#download-read">(download) read</a></li>
+<li><a class="reference internal" href="fileop.html#download-restapi-template-export">(download) restapi_template_export</a></li>
+<li><a class="reference internal" href="fileop.html#download-restapi-template-export-schema">(download) restapi_template_export_schema</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="fedipamop.html"
+                        title="previous chapter">fedipamop : Federated IPAM operations object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="filterfingerprint.html"
+                        title="next chapter">filterfingerprint : DHCP Fingerprint Filter object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="filterfingerprint.html" title="filterfingerprint : DHCP Fingerprint Filter object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="fedipamop.html" title="fedipamop : Federated IPAM operations object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="fileop.html">fileop : File operations object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

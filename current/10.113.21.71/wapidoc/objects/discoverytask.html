@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>discoverytask : The discovery task object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="distributionschedule : Distribution schedule object." href="distributionschedule.html" />
+    <link rel="prev" title="discovery:vrf : The VRF object." href="discovery.vrf.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="distributionschedule.html" title="distributionschedule : Distribution schedule object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="discovery.vrf.html" title="discovery:vrf : The VRF object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discoverytask.html">discoverytask : The discovery task object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-discoverytask"></span><section id="discoverytask-the-discovery-task-object">
+<h1>discoverytask : The discovery task object.<a class="headerlink" href="discoverytask.html#discoverytask-the-discovery-task-object" title="Permalink to this headline">¶</a></h1>
+<p>Represents the configuration of network discovery jobs. Configuration
+parameters have control over the behavior of network discovery jobs.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="discoverytask.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to discoverytask are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the discovery task object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>discovery_task_oid</p></li>
+</ul>
+</div></blockquote>
+<p>Example: discoverytask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:current</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="discoverytask.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="discoverytask.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>discovery_task_oid, member_name</strong>.</p>
+<section id="csv-file-name">
+<h3>csv_file_name<a class="headerlink" href="discoverytask.html#csv-file-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-csv-file-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.csv_file_name">
+<span class="sig-name descname"><span class="pre">csv_file_name</span></span><a class="headerlink" href="discoverytask.html#discoverytask.csv_file_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network discovery CSV file name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The csv_file_name cannot be updated.</p>
+<p>csv_file_name cannot be written.</p>
+</section>
+<section id="disable-ip-scanning">
+<h3>disable_ip_scanning<a class="headerlink" href="discoverytask.html#disable-ip-scanning" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-disable-ip-scanning"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.disable_ip_scanning">
+<span class="sig-name descname"><span class="pre">disable_ip_scanning</span></span><a class="headerlink" href="discoverytask.html#discoverytask.disable_ip_scanning" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether IP scanning is disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="disable-vmware-scanning">
+<h3>disable_vmware_scanning<a class="headerlink" href="discoverytask.html#disable-vmware-scanning" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-disable-vmware-scanning"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.disable_vmware_scanning">
+<span class="sig-name descname"><span class="pre">disable_vmware_scanning</span></span><a class="headerlink" href="discoverytask.html#discoverytask.disable_vmware_scanning" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether VMWare scanning is disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="discovery-task-oid">
+<h3>discovery_task_oid<a class="headerlink" href="discoverytask.html#discovery-task-oid" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-discovery-task-oid"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.discovery_task_oid">
+<span class="sig-name descname"><span class="pre">discovery_task_oid</span></span><a class="headerlink" href="discoverytask.html#discoverytask.discovery_task_oid" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The discovery task identifier.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The discovery_task_oid is part of the base object.</p>
+<p>The discovery_task_oid cannot be updated.</p>
+<p>discovery_task_oid cannot be written.</p>
+</section>
+<section id="member-name">
+<h3>member_name<a class="headerlink" href="discoverytask.html#member-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-member-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.member_name">
+<span class="sig-name descname"><span class="pre">member_name</span></span><a class="headerlink" href="discoverytask.html#discoverytask.member_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid member that runs the discovery.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The member_name is part of the base object.</p>
+</section>
+<section id="merge-data">
+<h3>merge_data<a class="headerlink" href="discoverytask.html#merge-data" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-merge-data"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.merge_data">
+<span class="sig-name descname"><span class="pre">merge_data</span></span><a class="headerlink" href="discoverytask.html#discoverytask.merge_data" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to replace or merge new data with existing data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="mode">
+<h3>mode<a class="headerlink" href="discoverytask.html#mode" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-mode"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.mode">
+<span class="sig-name descname"><span class="pre">mode</span></span><a class="headerlink" href="discoverytask.html#discoverytask.mode" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Network discovery scanning mode.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>CSV</p></li>
+<li><p>FULL</p></li>
+<li><p>ICMP</p></li>
+<li><p>NETBIOS</p></li>
+<li><p>TCP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>FULL</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="discoverytask.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="discoverytask.html#discoverytask.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the network view in which target networks for network
+discovery reside.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="networks">
+<h3>networks<a class="headerlink" href="discoverytask.html#networks" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-networks"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.networks">
+<span class="sig-name descname"><span class="pre">networks</span></span><a class="headerlink" href="discoverytask.html#discoverytask.networks" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of the networks on which the network discovery will be
+invoked.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="network.html"><span class="doc">network</span></a> object array.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ping-retries">
+<h3>ping_retries<a class="headerlink" href="discoverytask.html#ping-retries" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-ping-retries"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.ping_retries">
+<span class="sig-name descname"><span class="pre">ping_retries</span></span><a class="headerlink" href="discoverytask.html#discoverytask.ping_retries" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of times to perfrom ping for ICMP and FULL modes.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>2</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ping-timeout">
+<h3>ping_timeout<a class="headerlink" href="discoverytask.html#ping-timeout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-ping-timeout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.ping_timeout">
+<span class="sig-name descname"><span class="pre">ping_timeout</span></span><a class="headerlink" href="discoverytask.html#discoverytask.ping_timeout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The ping timeout for ICMP and FULL modes.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="scheduled-run">
+<h3>scheduled_run<a class="headerlink" href="discoverytask.html#scheduled-run" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-scheduled-run"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.scheduled_run">
+<span class="sig-name descname"><span class="pre">scheduled_run</span></span><a class="headerlink" href="discoverytask.html#discoverytask.scheduled_run" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The schedule setting for network discovery task.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-schedule"><span class="std std-ref">Schedule Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="state">
+<h3>state<a class="headerlink" href="discoverytask.html#state" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-state"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.state">
+<span class="sig-name descname"><span class="pre">state</span></span><a class="headerlink" href="discoverytask.html#discoverytask.state" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network discovery process state.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMPLETE</p></li>
+<li><p>END_PENDING</p></li>
+<li><p>ERROR</p></li>
+<li><p>PAUSED</p></li>
+<li><p>PAUSE_PENDING</p></li>
+<li><p>RUNNING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The state cannot be updated.</p>
+<p>state cannot be written.</p>
+</section>
+<section id="state-time">
+<h3>state_time<a class="headerlink" href="discoverytask.html#state-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-state-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.state_time">
+<span class="sig-name descname"><span class="pre">state_time</span></span><a class="headerlink" href="discoverytask.html#discoverytask.state_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Time when the network discovery process state was last updated.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The state_time cannot be updated.</p>
+<p>state_time cannot be written.</p>
+</section>
+<section id="status">
+<h3>status<a class="headerlink" href="discoverytask.html#status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="discoverytask.html#discoverytask.status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network discovery process descriptive status.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p>
+</section>
+<section id="status-time">
+<h3>status_time<a class="headerlink" href="discoverytask.html#status-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-status-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.status_time">
+<span class="sig-name descname"><span class="pre">status_time</span></span><a class="headerlink" href="discoverytask.html#discoverytask.status_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time when the network discovery process status was last updated.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The status_time cannot be updated.</p>
+<p>status_time cannot be written.</p>
+</section>
+<section id="tcp-ports">
+<h3>tcp_ports<a class="headerlink" href="discoverytask.html#tcp-ports" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-tcp-ports"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.tcp_ports">
+<span class="sig-name descname"><span class="pre">tcp_ports</span></span><a class="headerlink" href="discoverytask.html#discoverytask.tcp_ports" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The ports to scan for FULL and TCP modes.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discoverytaskport"><span class="std std-ref">The network discovery TCP port</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">[</span> <span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;ftp&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">21</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;ssh&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">22</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;telnet&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">23</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;smtp&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">25</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;finger&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">79</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;http&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">80</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;kerberos-sec&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">88</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;pop3&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">110</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;rpcbind&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">111</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;auth&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">113</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;msrpc&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">135</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;netbios-ns&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">137</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;netbios-dgm&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">138</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;netbios-ssn&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">139</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;imap&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">143</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;https&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">443</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;microsoft-ds&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">445</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;login&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">513</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;shell&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">514</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;printer&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">515</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;klogin&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">543</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;kerberos&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">750</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;kdm&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">1024</span><span class="p">},</span>
+<span class="p">{</span><span class="s1">&#39;comment&#39;</span><span class="p">:</span> <span class="s1">&#39;NFS-or-IIS&#39;</span><span class="p">,</span> <span class="s1">&#39;number&#39;</span><span class="p">:</span> <span class="mi">1025</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="tcp-scan-technique">
+<h3>tcp_scan_technique<a class="headerlink" href="discoverytask.html#tcp-scan-technique" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-tcp-scan-technique"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.tcp_scan_technique">
+<span class="sig-name descname"><span class="pre">tcp_scan_technique</span></span><a class="headerlink" href="discoverytask.html#discoverytask.tcp_scan_technique" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The TCP scan techinque for FULL and TCP modes.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>CONNECT</p></li>
+<li><p>SYN</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>SYN</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="v-network-view">
+<h3>v_network_view<a class="headerlink" href="discoverytask.html#v-network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-v-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.v_network_view">
+<span class="sig-name descname"><span class="pre">v_network_view</span></span><a class="headerlink" href="discoverytask.html#discoverytask.v_network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the network view in which target networks for VMWare
+scanning reside.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default network view</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="vservers">
+<h3>vservers<a class="headerlink" href="discoverytask.html#vservers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-vservers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.vservers">
+<span class="sig-name descname"><span class="pre">vservers</span></span><a class="headerlink" href="discoverytask.html#discoverytask.vservers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of VMware vSphere servers for VM discovery.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discoverytaskvserver"><span class="std std-ref">VMWare discovery server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="warning">
+<h3>warning<a class="headerlink" href="discoverytask.html#warning" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="discoverytask-warning"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="discoverytask.warning">
+<span class="sig-name descname"><span class="pre">warning</span></span><a class="headerlink" href="discoverytask.html#discoverytask.warning" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network discovery process warning.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The warning cannot be updated.</p>
+<p>warning cannot be written.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="discoverytask.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="network-discovery-control">
+<span id="discoverytask-network-discovery-control"></span><h3>network_discovery_control<a class="headerlink" href="discoverytask.html#network-discovery-control" title="Permalink to this headline">¶</a></h3>
+<p>Use this method to apply a specific action to a network discovery
+process.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “START”, “PAUSE”, “RESUME”, “END” ). This parameter is mandatory.
+The network discovery action.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="discoverytask.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>csv_file_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable_ip_scanning</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>disable_vmware_scanning</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>discovery_task_oid</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>member_name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>merge_data</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mode</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>networks</p></td>
+<td><p>[obj]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ping_retries</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ping_timeout</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>scheduled_run</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>state_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>status_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>tcp_ports</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>tcp_scan_technique</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>v_network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>vservers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>warning</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="discoverytask.html#">discoverytask : The discovery task object.</a><ul>
+<li><a class="reference internal" href="discoverytask.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="discoverytask.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="discoverytask.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="discoverytask.html#csv-file-name">csv_file_name</a></li>
+<li><a class="reference internal" href="discoverytask.html#disable-ip-scanning">disable_ip_scanning</a></li>
+<li><a class="reference internal" href="discoverytask.html#disable-vmware-scanning">disable_vmware_scanning</a></li>
+<li><a class="reference internal" href="discoverytask.html#discovery-task-oid">discovery_task_oid</a></li>
+<li><a class="reference internal" href="discoverytask.html#member-name">member_name</a></li>
+<li><a class="reference internal" href="discoverytask.html#merge-data">merge_data</a></li>
+<li><a class="reference internal" href="discoverytask.html#mode">mode</a></li>
+<li><a class="reference internal" href="discoverytask.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="discoverytask.html#networks">networks</a></li>
+<li><a class="reference internal" href="discoverytask.html#ping-retries">ping_retries</a></li>
+<li><a class="reference internal" href="discoverytask.html#ping-timeout">ping_timeout</a></li>
+<li><a class="reference internal" href="discoverytask.html#scheduled-run">scheduled_run</a></li>
+<li><a class="reference internal" href="discoverytask.html#state">state</a></li>
+<li><a class="reference internal" href="discoverytask.html#state-time">state_time</a></li>
+<li><a class="reference internal" href="discoverytask.html#status">status</a></li>
+<li><a class="reference internal" href="discoverytask.html#status-time">status_time</a></li>
+<li><a class="reference internal" href="discoverytask.html#tcp-ports">tcp_ports</a></li>
+<li><a class="reference internal" href="discoverytask.html#tcp-scan-technique">tcp_scan_technique</a></li>
+<li><a class="reference internal" href="discoverytask.html#v-network-view">v_network_view</a></li>
+<li><a class="reference internal" href="discoverytask.html#vservers">vservers</a></li>
+<li><a class="reference internal" href="discoverytask.html#warning">warning</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="discoverytask.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="discoverytask.html#network-discovery-control">network_discovery_control</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="discoverytask.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="discovery.vrf.html"
+                        title="previous chapter">discovery:vrf : The VRF object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="distributionschedule.html"
+                        title="next chapter">distributionschedule : Distribution schedule object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="distributionschedule.html" title="distributionschedule : Distribution schedule object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="discovery.vrf.html" title="discovery:vrf : The VRF object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="discoverytask.html">discoverytask : The discovery task object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

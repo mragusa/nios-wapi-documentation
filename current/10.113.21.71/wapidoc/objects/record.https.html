@@ -1,0 +1,739 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>record:https : DNS HTTPS record object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="record:mx : DNS MX record object." href="record.mx.html" />
+    <link rel="prev" title="record:host_ipv6addr : IPv6 Host address object." href="record.host_ipv6addr.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="record.mx.html" title="record:mx : DNS MX record object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="record.host_ipv6addr.html" title="record:host_ipv6addr : IPv6 Host address object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="record.https.html">record:https : DNS HTTPS record object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-record:https"></span><section id="record-https-dns-https-record-object">
+<h1>record:https : DNS HTTPS record object.<a class="headerlink" href="record.https.html#record-https-dns-https-record-object" title="Permalink to this headline">¶</a></h1>
+<p>The HTTPS DNS RR type (RR type 65) is a variation of SVCB for use with HTTP.
+For further details see RFC-9460.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="record.https.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to record:https are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a HTTPS record object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the record</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</div></blockquote>
+<p>Example: record:https/ZG5zLmJpbmRfY2FN1ZXIxLm9yZw:https_example.com/default</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="record.https.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations when managed on Cloud Platform members:</p>
+<ul class="simple">
+<li><p>Function calls</p></li>
+</ul>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="record.https.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>name, priority, target_name, view</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>priority</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>target_name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="aws-rte53-record-info">
+<h3>aws_rte53_record_info<a class="headerlink" href="record.https.html#aws-rte53-record-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-aws-rte53-record-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.aws_rte53_record_info">
+<span class="sig-name descname"><span class="pre">aws_rte53_record_info</span></span><a class="headerlink" href="record.https.html#record:https.aws_rte53_record_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Aws Route 53 record information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-awsrte53recordinfo"><span class="std std-ref">‘Aws Rte53 Record Info</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The aws_rte53_record_info cannot be updated.</p>
+<p>aws_rte53_record_info cannot be written.</p>
+</section>
+<section id="cloud-info">
+<h3>cloud_info<a class="headerlink" href="record.https.html#cloud-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-cloud-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.cloud_info">
+<span class="sig-name descname"><span class="pre">cloud_info</span></span><a class="headerlink" href="record.https.html#record:https.cloud_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Structure containing all cloud API related information for this object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cloudapi-info"><span class="std std-ref">Cloud Information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="record.https.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="record.https.html#record:https.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the record; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="creation-time">
+<h3>creation_time<a class="headerlink" href="record.https.html#creation-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-creation-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.creation_time">
+<span class="sig-name descname"><span class="pre">creation_time</span></span><a class="headerlink" href="record.https.html#record:https.creation_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time of the record creation in <a class="reference internal" href="../additional/glossary.html#glossary-epoch"><span class="std std-ref">Epoch seconds</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The creation_time cannot be updated.</p>
+<p>creation_time cannot be written.</p>
+</section>
+<section id="creator">
+<h3>creator<a class="headerlink" href="record.https.html#creator" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-creator"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.creator">
+<span class="sig-name descname"><span class="pre">creator</span></span><a class="headerlink" href="record.https.html#record:https.creator" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The record creator.</p>
+<p>Note that changing creator from or to ‘SYSTEM’ value is not allowed.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>DYNAMIC</p></li>
+<li><p>STATIC</p></li>
+<li><p>SYSTEM</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>STATIC</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="ddns-principal">
+<h3>ddns_principal<a class="headerlink" href="record.https.html#ddns-principal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-ddns-principal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.ddns_principal">
+<span class="sig-name descname"><span class="pre">ddns_principal</span></span><a class="headerlink" href="record.https.html#record:https.ddns_principal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The GSS-TSIG principal that owns this record.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="ddns-protected">
+<h3>ddns_protected<a class="headerlink" href="record.https.html#ddns-protected" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-ddns-protected"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.ddns_protected">
+<span class="sig-name descname"><span class="pre">ddns_protected</span></span><a class="headerlink" href="record.https.html#record:https.ddns_protected" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the DDNS updates for this record are allowed or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="record.https.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="record.https.html#record:https.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the record is disabled or not.False means that the record is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="record.https.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="record.https.html#record:https.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="forbid-reclamation">
+<h3>forbid_reclamation<a class="headerlink" href="record.https.html#forbid-reclamation" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-forbid-reclamation"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.forbid_reclamation">
+<span class="sig-name descname"><span class="pre">forbid_reclamation</span></span><a class="headerlink" href="record.https.html#record:https.forbid_reclamation" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the reclamation is allowed for the record or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="last-queried">
+<h3>last_queried<a class="headerlink" href="record.https.html#last-queried" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-last-queried"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.last_queried">
+<span class="sig-name descname"><span class="pre">last_queried</span></span><a class="headerlink" href="record.https.html#record:https.last_queried" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time of the last DNS query in <a class="reference internal" href="../additional/glossary.html#glossary-epoch"><span class="std std-ref">Epoch seconds</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_queried cannot be updated.</p>
+<p>last_queried cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="record.https.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="record.https.html#record:https.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name for a HTTPS record in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> format.
+This value can be in unicode format. Regular expression search is not supported for unicode values.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="priority">
+<h3>priority<a class="headerlink" href="record.https.html#priority" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-priority"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.priority">
+<span class="sig-name descname"><span class="pre">priority</span></span><a class="headerlink" href="record.https.html#record:https.priority" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The priority of the HTTPS record. Valid values are from 0 to 65535 (inclusive), in <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The priority is part of the base object.</p>
+</section>
+<section id="reclaimable">
+<h3>reclaimable<a class="headerlink" href="record.https.html#reclaimable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-reclaimable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.reclaimable">
+<span class="sig-name descname"><span class="pre">reclaimable</span></span><a class="headerlink" href="record.https.html#record:https.reclaimable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the record is reclaimable or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The reclaimable cannot be updated.</p>
+<p>reclaimable cannot be written.</p>
+</section>
+<section id="svc-parameters">
+<h3>svc_parameters<a class="headerlink" href="record.https.html#svc-parameters" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-svc-parameters"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.svc_parameters">
+<span class="sig-name descname"><span class="pre">svc_parameters</span></span><a class="headerlink" href="record.https.html#record:https.svc_parameters" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Structure to represent SVC Params.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-svcparams"><span class="std std-ref">Svc Params structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="target-name">
+<h3>target_name<a class="headerlink" href="record.https.html#target-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-target-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.target_name">
+<span class="sig-name descname"><span class="pre">target_name</span></span><a class="headerlink" href="record.https.html#record:https.target_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Target name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> format.
+This value can be in unicode format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The target_name is part of the base object.</p>
+</section>
+<section id="ttl">
+<h3>ttl<a class="headerlink" href="record.https.html#ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.ttl">
+<span class="sig-name descname"><span class="pre">ttl</span></span><a class="headerlink" href="record.https.html#record:https.ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Time To Live (TTL) value for record. A <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents
+the duration, in seconds, for which the record is valid (cached). Zero
+indicates that the record should not be cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ttl is associated with the field <a class="reference internal" href="record.https.html#record-https-use-ttl"><span class="std std-ref">use_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-ttl">
+<h3>use_ttl<a class="headerlink" href="record.https.html#use-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-use-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.use_ttl">
+<span class="sig-name descname"><span class="pre">use_ttl</span></span><a class="headerlink" href="record.https.html#record:https.use_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="view">
+<h3>view<a class="headerlink" href="record.https.html#view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.view">
+<span class="sig-name descname"><span class="pre">view</span></span><a class="headerlink" href="record.https.html#record:https.view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the DNS view in which the record resides. Example: “external”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default DNS view</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The view is part of the base object.</p>
+<p>The view cannot be updated.</p>
+</section>
+<section id="zone">
+<h3>zone<a class="headerlink" href="record.https.html#zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="record-https-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="record:https.zone">
+<span class="sig-name descname"><span class="pre">zone</span></span><a class="headerlink" href="record.https.html#record:https.zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the zone in which the record resides. Example: “zone.com”.
+If a view is not specified when searching by zone, the default view is used.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The zone cannot be updated.</p>
+<p>zone cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="record.https.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>aws_rte53_record_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>creation_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>creator</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_principal</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_protected</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>forbid_reclamation</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_queried</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>priority</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>&lt; = &gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>reclaimable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>svc_parameters</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>target_name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="record.https.html#">record:https : DNS HTTPS record object.</a><ul>
+<li><a class="reference internal" href="record.https.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="record.https.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="record.https.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="record.https.html#aws-rte53-record-info">aws_rte53_record_info</a></li>
+<li><a class="reference internal" href="record.https.html#cloud-info">cloud_info</a></li>
+<li><a class="reference internal" href="record.https.html#comment">comment</a></li>
+<li><a class="reference internal" href="record.https.html#creation-time">creation_time</a></li>
+<li><a class="reference internal" href="record.https.html#creator">creator</a></li>
+<li><a class="reference internal" href="record.https.html#ddns-principal">ddns_principal</a></li>
+<li><a class="reference internal" href="record.https.html#ddns-protected">ddns_protected</a></li>
+<li><a class="reference internal" href="record.https.html#disable">disable</a></li>
+<li><a class="reference internal" href="record.https.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="record.https.html#forbid-reclamation">forbid_reclamation</a></li>
+<li><a class="reference internal" href="record.https.html#last-queried">last_queried</a></li>
+<li><a class="reference internal" href="record.https.html#name">name</a></li>
+<li><a class="reference internal" href="record.https.html#priority">priority</a></li>
+<li><a class="reference internal" href="record.https.html#reclaimable">reclaimable</a></li>
+<li><a class="reference internal" href="record.https.html#svc-parameters">svc_parameters</a></li>
+<li><a class="reference internal" href="record.https.html#target-name">target_name</a></li>
+<li><a class="reference internal" href="record.https.html#ttl">ttl</a></li>
+<li><a class="reference internal" href="record.https.html#use-ttl">use_ttl</a></li>
+<li><a class="reference internal" href="record.https.html#view">view</a></li>
+<li><a class="reference internal" href="record.https.html#zone">zone</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="record.https.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="record.host_ipv6addr.html"
+                        title="previous chapter">record:host_ipv6addr : IPv6 Host address object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="record.mx.html"
+                        title="next chapter">record:mx : DNS MX record object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="record.mx.html" title="record:mx : DNS MX record object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="record.host_ipv6addr.html" title="record:host_ipv6addr : IPv6 Host address object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="record.https.html">record:https : DNS HTTPS record object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

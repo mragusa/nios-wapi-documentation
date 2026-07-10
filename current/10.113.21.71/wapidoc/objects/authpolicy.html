@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>authpolicy : The authentication policy object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="awsrte53taskgroup : AWS Route53 task group object." href="awsrte53taskgroup.html" />
+    <link rel="prev" title="approvalworkflow : The approval workflow object." href="approvalworkflow.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="awsrte53taskgroup.html" title="awsrte53taskgroup : AWS Route53 task group object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="approvalworkflow.html" title="approvalworkflow : The approval workflow object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="authpolicy.html">authpolicy : The authentication policy object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-authpolicy"></span><section id="authpolicy-the-authentication-policy-object">
+<h1>authpolicy : The authentication policy object.<a class="headerlink" href="authpolicy.html#authpolicy-the-authentication-policy-object" title="Permalink to this headline">¶</a></h1>
+<p>The authentication policy defines which authentication server
+groups the appliance uses to authenticate admins and lists the
+local admin groups that map to the remote admin groups.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="authpolicy.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to authpolicy are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of an authentication policy object has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The ‘authpolicy’ string</p></li>
+</ul>
+</div></blockquote>
+<p>Example:authpolicy/ZG5zLm5ldHdvcmtfdmlldyQxMTk:authpolicy</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="authpolicy.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="authpolicy.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>default_group, usage_type</strong>.</p>
+<section id="admin-groups">
+<h3>admin_groups<a class="headerlink" href="authpolicy.html#admin-groups" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="authpolicy-admin-groups"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="authpolicy.admin_groups">
+<span class="sig-name descname"><span class="pre">admin_groups</span></span><a class="headerlink" href="authpolicy.html#authpolicy.admin_groups" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of names of local administration groups that are mapped to remote
+administration groups.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auth-services">
+<h3>auth_services<a class="headerlink" href="authpolicy.html#auth-services" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="authpolicy-auth-services"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="authpolicy.auth_services">
+<span class="sig-name descname"><span class="pre">auth_services</span></span><a class="headerlink" href="authpolicy.html#authpolicy.auth_services" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The array that contains an ordered list of refs to
+<a class="reference internal" href="localuser.authservice.html"><span class="doc">localuser:authservice object</span></a>,
+<a class="reference internal" href="ldap_auth_service.html"><span class="doc">ldap_auth_service object</span></a>,
+<a class="reference internal" href="radius.authservice.html"><span class="doc">radius:authservice object</span></a>,
+<a class="reference internal" href="tacacsplus.authservice.html"><span class="doc">tacacsplus:authservice object</span></a>,
+<a class="reference internal" href="ad_auth_service.html"><span class="doc">ad_auth_service object</span></a>,
+<a class="reference internal" href="certificate.authservice.html"><span class="doc">certificate:authservice object</span></a>.
+<a class="reference internal" href="saml.authservice.html"><span class="doc">saml:authservice object</span></a>,</p>
+<p><strong>Type</strong></p>
+<p>An array of the following objects: <a class="reference internal" href="localuser.authservice.html"><span class="doc">localuser:authservice</span></a>, <a class="reference internal" href="ldap_auth_service.html"><span class="doc">ldap_auth_service</span></a>, <a class="reference internal" href="radius.authservice.html"><span class="doc">radius:authservice</span></a>, <a class="reference internal" href="tacacsplus.authservice.html"><span class="doc">tacacsplus:authservice</span></a>, <a class="reference internal" href="ad_auth_service.html"><span class="doc">ad_auth_service</span></a>, <a class="reference internal" href="certificate.authservice.html"><span class="doc">certificate:authservice</span></a>, <a class="reference internal" href="saml.authservice.html"><span class="doc">saml:authservice</span></a>.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default is a list that                               contains the reference to                               localuser:authservice object</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="default-group">
+<h3>default_group<a class="headerlink" href="authpolicy.html#default-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="authpolicy-default-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="authpolicy.default_group">
+<span class="sig-name descname"><span class="pre">default_group</span></span><a class="headerlink" href="authpolicy.html#authpolicy.default_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The default admin group that provides authentication in case no valid
+group is found.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The default_group is part of the base object.</p>
+</section>
+<section id="usage-type">
+<h3>usage_type<a class="headerlink" href="authpolicy.html#usage-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="authpolicy-usage-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="authpolicy.usage_type">
+<span class="sig-name descname"><span class="pre">usage_type</span></span><a class="headerlink" href="authpolicy.html#authpolicy.usage_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Remote policies usage.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>AUTH_ONLY</p></li>
+<li><p>FULL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>FULL</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The usage_type is part of the base object.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="authpolicy.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>admin_groups</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>auth_services</p></td>
+<td><p>obj</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>default_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>usage_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="authpolicy.html#">authpolicy : The authentication policy object.</a><ul>
+<li><a class="reference internal" href="authpolicy.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="authpolicy.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="authpolicy.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="authpolicy.html#admin-groups">admin_groups</a></li>
+<li><a class="reference internal" href="authpolicy.html#auth-services">auth_services</a></li>
+<li><a class="reference internal" href="authpolicy.html#default-group">default_group</a></li>
+<li><a class="reference internal" href="authpolicy.html#usage-type">usage_type</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="authpolicy.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="approvalworkflow.html"
+                        title="previous chapter">approvalworkflow : The approval workflow object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="awsrte53taskgroup.html"
+                        title="next chapter">awsrte53taskgroup : AWS Route53 task group object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="awsrte53taskgroup.html" title="awsrte53taskgroup : AWS Route53 task group object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="approvalworkflow.html" title="approvalworkflow : The approval workflow object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="authpolicy.html">authpolicy : The authentication policy object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

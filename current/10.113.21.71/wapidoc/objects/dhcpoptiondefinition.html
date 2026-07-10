@@ -1,0 +1,357 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>dhcpoptiondefinition : DHCP option definition object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="dhcpoptionspace : DHCP option space object." href="dhcpoptionspace.html" />
+    <link rel="prev" title="dhcpfailover : DHCP Failover Association object." href="dhcpfailover.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dhcpoptionspace.html" title="dhcpoptionspace : DHCP option space object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="dhcpfailover.html" title="dhcpfailover : DHCP Failover Association object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dhcpoptiondefinition.html">dhcpoptiondefinition : DHCP option definition object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-dhcpoptiondefinition"></span><section id="dhcpoptiondefinition-dhcp-option-definition-object">
+<h1>dhcpoptiondefinition : DHCP option definition object.<a class="headerlink" href="dhcpoptiondefinition.html#dhcpoptiondefinition-dhcp-option-definition-object" title="Permalink to this headline">¶</a></h1>
+<p>An option definition defines a DHCP option within a specific option space.
+A custom option can be defined in the predefined DHCP option space or
+in the user-defined vendor option space. To define an option, add the
+option definition to the required option space.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="dhcpoptiondefinition.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to dhcpoptiondefinition are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the dhcpoptiondefinition object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the DHCP option definition object.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>dhcpoptiondefinition/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:first</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="dhcpoptiondefinition.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="dhcpoptiondefinition.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>code, name, type</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>code</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>type</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="code">
+<h3>code<a class="headerlink" href="dhcpoptiondefinition.html#code" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpoptiondefinition-code"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpoptiondefinition.code">
+<span class="sig-name descname"><span class="pre">code</span></span><a class="headerlink" href="dhcpoptiondefinition.html#dhcpoptiondefinition.code" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The code of a DHCP option definition object.
+An option code number is used to identify the DHCP option.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The code is part of the base object.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="dhcpoptiondefinition.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpoptiondefinition-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpoptiondefinition.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="dhcpoptiondefinition.html#dhcpoptiondefinition.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of a DHCP option definition object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="space">
+<h3>space<a class="headerlink" href="dhcpoptiondefinition.html#space" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpoptiondefinition-space"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpoptiondefinition.space">
+<span class="sig-name descname"><span class="pre">space</span></span><a class="headerlink" href="dhcpoptiondefinition.html#dhcpoptiondefinition.space" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The space of a DHCP option definition object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>DHCP</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="type">
+<h3>type<a class="headerlink" href="dhcpoptiondefinition.html#type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dhcpoptiondefinition-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dhcpoptiondefinition.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="dhcpoptiondefinition.html#dhcpoptiondefinition.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The data type of the Grid DHCP option.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>16-bit signed integer</p></li>
+<li><p>16-bit unsigned integer</p></li>
+<li><p>32-bit signed integer</p></li>
+<li><p>32-bit unsigned integer</p></li>
+<li><p>64-bit unsigned integer</p></li>
+<li><p>8-bit signed integer</p></li>
+<li><p>8-bit unsigned integer</p></li>
+<li><p>8-bit unsigned integer (1,2,4,8)</p></li>
+<li><p>array of 16-bit integer</p></li>
+<li><p>array of 16-bit unsigned integer</p></li>
+<li><p>array of 32-bit integer</p></li>
+<li><p>array of 32-bit unsigned integer</p></li>
+<li><p>array of 64-bit unsigned integer</p></li>
+<li><p>array of 8-bit integer</p></li>
+<li><p>array of 8-bit unsigned integer</p></li>
+<li><p>array of ip-address</p></li>
+<li><p>array of ip-address pair</p></li>
+<li><p>array of string</p></li>
+<li><p>binary</p></li>
+<li><p>boolean</p></li>
+<li><p>boolean array of ip-address</p></li>
+<li><p>boolean-text</p></li>
+<li><p>domain-list</p></li>
+<li><p>domain-name</p></li>
+<li><p>encapsulated</p></li>
+<li><p>ip-address</p></li>
+<li><p>string</p></li>
+<li><p>text</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The type is part of the base object.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="dhcpoptiondefinition.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>code</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>space</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="dhcpoptiondefinition.html#">dhcpoptiondefinition : DHCP option definition object.</a><ul>
+<li><a class="reference internal" href="dhcpoptiondefinition.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="dhcpoptiondefinition.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="dhcpoptiondefinition.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="dhcpoptiondefinition.html#code">code</a></li>
+<li><a class="reference internal" href="dhcpoptiondefinition.html#name">name</a></li>
+<li><a class="reference internal" href="dhcpoptiondefinition.html#space">space</a></li>
+<li><a class="reference internal" href="dhcpoptiondefinition.html#type">type</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dhcpoptiondefinition.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="dhcpfailover.html"
+                        title="previous chapter">dhcpfailover : DHCP Failover Association object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="dhcpoptionspace.html"
+                        title="next chapter">dhcpoptionspace : DHCP option space object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dhcpoptionspace.html" title="dhcpoptionspace : DHCP option space object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="dhcpfailover.html" title="dhcpfailover : DHCP Failover Association object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dhcpoptiondefinition.html">dhcpoptiondefinition : DHCP option definition object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

@@ -1,0 +1,2436 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>view : DNS View object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="vlan : VLAN object." href="vlan.html" />
+    <link rel="prev" title="vdiscoverytask : Discovery task object." href="vdiscoverytask.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="vlan.html" title="vlan : VLAN object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="vdiscoverytask.html" title="vdiscoverytask : Discovery task object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="view.html">view : DNS View object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-view"></span><section id="view-dns-view-object">
+<h1>view : DNS View object.<a class="headerlink" href="view.html#view-dns-view-object" title="Permalink to this headline">¶</a></h1>
+<p>DNS views provide the ability to serve one version of DNS data to one set
+of clients and another version to another set of clients. With DNS views,
+the appliance can provide a different answer to the same query, depending
+on the source of the query.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="view.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to view are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a view object reference has the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of DNS view</p></li>
+<li><p>Displays ‘true’ for the default DNS view, ‘false’ otherwise</p></li>
+</ul>
+</div></blockquote>
+<p>Example: view/ZG5zLm5ldHdvcmtfdmlldyQxMTk:default/true</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="view.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>In addition the object does not support the following operations when managed on Cloud Platform members:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Function calls</p></li>
+</ul>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="view.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, is_default, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<dl class="simple">
+<dt><strong>NOTE:</strong></dt><dd><p>A named ACL (Access Control List) is a list of IPv4/IPv6
+addresses, networks, TSIG-based anonymous access controls, and
+other named ACLs. Only one named ACL is allowed for each
+field.</p>
+</dd>
+</dl>
+<section id="blacklist-action">
+<h3>blacklist_action<a class="headerlink" href="view.html#blacklist-action" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-blacklist-action"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.blacklist_action">
+<span class="sig-name descname"><span class="pre">blacklist_action</span></span><a class="headerlink" href="view.html#view.blacklist_action" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The action to perform when a domain name matches the pattern defined
+in a rule that is specified by the blacklist_ruleset method.
+Valid values are “REDIRECT” or “REFUSE”. The default value is “REFUSE”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>REDIRECT</p></li>
+<li><p>REFUSE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>REDIRECT</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>blacklist_action is associated with the field <a class="reference internal" href="view.html#view-use-blacklist"><span class="std std-ref">use_blacklist</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="blacklist-log-query">
+<h3>blacklist_log_query<a class="headerlink" href="view.html#blacklist-log-query" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-blacklist-log-query"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.blacklist_log_query">
+<span class="sig-name descname"><span class="pre">blacklist_log_query</span></span><a class="headerlink" href="view.html#view.blacklist_log_query" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that indicates whether blacklist redirection queries are
+logged. Specify “true” to enable logging, or “false” to disable it.
+The default value is “false”.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>blacklist_log_query is associated with the field <a class="reference internal" href="view.html#view-use-blacklist"><span class="std std-ref">use_blacklist</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="blacklist-redirect-addresses">
+<h3>blacklist_redirect_addresses<a class="headerlink" href="view.html#blacklist-redirect-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-blacklist-redirect-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.blacklist_redirect_addresses">
+<span class="sig-name descname"><span class="pre">blacklist_redirect_addresses</span></span><a class="headerlink" href="view.html#view.blacklist_redirect_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The array of IP addresses the appliance includes in the response
+it sends in place of a blacklisted IP address.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>blacklist_redirect_addresses is associated with the field <a class="reference internal" href="view.html#view-use-blacklist"><span class="std std-ref">use_blacklist</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="blacklist-redirect-ttl">
+<h3>blacklist_redirect_ttl<a class="headerlink" href="view.html#blacklist-redirect-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-blacklist-redirect-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.blacklist_redirect_ttl">
+<span class="sig-name descname"><span class="pre">blacklist_redirect_ttl</span></span><a class="headerlink" href="view.html#view.blacklist_redirect_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Time To Live (TTL) value of the synthetic DNS responses
+resulted from blacklist redirection. The TTL value is a <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a>
+that represents the TTL in seconds.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>60</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>blacklist_redirect_ttl is associated with the field <a class="reference internal" href="view.html#view-use-blacklist"><span class="std std-ref">use_blacklist</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="blacklist-rulesets">
+<h3>blacklist_rulesets<a class="headerlink" href="view.html#blacklist-rulesets" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-blacklist-rulesets"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.blacklist_rulesets">
+<span class="sig-name descname"><span class="pre">blacklist_rulesets</span></span><a class="headerlink" href="view.html#view.blacklist_rulesets" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the Ruleset object assigned at the Grid level for blacklist
+redirection.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>blacklist_rulesets is associated with the field <a class="reference internal" href="view.html#view-use-blacklist"><span class="std std-ref">use_blacklist</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="cloud-info">
+<h3>cloud_info<a class="headerlink" href="view.html#cloud-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-cloud-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.cloud_info">
+<span class="sig-name descname"><span class="pre">cloud_info</span></span><a class="headerlink" href="view.html#view.cloud_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Structure containing all cloud API related information for this object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cloudapi-info"><span class="std std-ref">Cloud Information</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="view.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="view.html#view.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the DNS view; maximum 64 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="custom-root-name-servers">
+<h3>custom_root_name_servers<a class="headerlink" href="view.html#custom-root-name-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-custom-root-name-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.custom_root_name_servers">
+<span class="sig-name descname"><span class="pre">custom_root_name_servers</span></span><a class="headerlink" href="view.html#view.custom_root_name_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of customized root name servers. You can either select and use
+Internet root name servers or specify custom root name servers by
+providing a host name and IP address to which the Infoblox appliance
+can send queries. Include the specified parameter to set the attribute
+value. Omit the parameter to retrieve the attribute value.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-extserver"><span class="std std-ref">External Server</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>custom_root_name_servers is associated with the field <a class="reference internal" href="view.html#view-use-root-name-server"><span class="std std-ref">use_root_name_server</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-force-creation-timestamp-update">
+<h3>ddns_force_creation_timestamp_update<a class="headerlink" href="view.html#ddns-force-creation-timestamp-update" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-ddns-force-creation-timestamp-update"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.ddns_force_creation_timestamp_update">
+<span class="sig-name descname"><span class="pre">ddns_force_creation_timestamp_update</span></span><a class="headerlink" href="view.html#view.ddns_force_creation_timestamp_update" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Defines whether creation timestamp of RR should be updated ‘
+when DDNS update happens even if there is no change to ‘
+the RR.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_force_creation_timestamp_update is associated with the field <a class="reference internal" href="view.html#view-use-ddns-force-creation-timestamp-update"><span class="std std-ref">use_ddns_force_creation_timestamp_update</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-principal-group">
+<h3>ddns_principal_group<a class="headerlink" href="view.html#ddns-principal-group" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-ddns-principal-group"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.ddns_principal_group">
+<span class="sig-name descname"><span class="pre">ddns_principal_group</span></span><a class="headerlink" href="view.html#view.ddns_principal_group" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DDNS Principal cluster group name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_principal_group is associated with the field <a class="reference internal" href="view.html#view-use-ddns-principal-security"><span class="std std-ref">use_ddns_principal_security</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-principal-tracking">
+<h3>ddns_principal_tracking<a class="headerlink" href="view.html#ddns-principal-tracking" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-ddns-principal-tracking"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.ddns_principal_tracking">
+<span class="sig-name descname"><span class="pre">ddns_principal_tracking</span></span><a class="headerlink" href="view.html#view.ddns_principal_tracking" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that indicates whether the DDNS principal track is enabled
+or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_principal_tracking is associated with the field <a class="reference internal" href="view.html#view-use-ddns-principal-security"><span class="std std-ref">use_ddns_principal_security</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-restrict-patterns">
+<h3>ddns_restrict_patterns<a class="headerlink" href="view.html#ddns-restrict-patterns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-ddns-restrict-patterns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.ddns_restrict_patterns">
+<span class="sig-name descname"><span class="pre">ddns_restrict_patterns</span></span><a class="headerlink" href="view.html#view.ddns_restrict_patterns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that indicates whether an option to restrict DDNS update
+request based on FQDN patterns is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_restrict_patterns is associated with the field <a class="reference internal" href="view.html#view-use-ddns-patterns-restriction"><span class="std std-ref">use_ddns_patterns_restriction</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-restrict-patterns-list">
+<h3>ddns_restrict_patterns_list<a class="headerlink" href="view.html#ddns-restrict-patterns-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-ddns-restrict-patterns-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.ddns_restrict_patterns_list">
+<span class="sig-name descname"><span class="pre">ddns_restrict_patterns_list</span></span><a class="headerlink" href="view.html#view.ddns_restrict_patterns_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The unordered list of restriction patterns for an option of to
+restrict DDNS updates based on FQDN patterns.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_restrict_patterns_list is associated with the field <a class="reference internal" href="view.html#view-use-ddns-patterns-restriction"><span class="std std-ref">use_ddns_patterns_restriction</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-restrict-protected">
+<h3>ddns_restrict_protected<a class="headerlink" href="view.html#ddns-restrict-protected" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-ddns-restrict-protected"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.ddns_restrict_protected">
+<span class="sig-name descname"><span class="pre">ddns_restrict_protected</span></span><a class="headerlink" href="view.html#view.ddns_restrict_protected" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that indicates whether an option to restrict DDNS update
+request to protected resource records is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_restrict_protected is associated with the field <a class="reference internal" href="view.html#view-use-ddns-restrict-protected"><span class="std std-ref">use_ddns_restrict_protected</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-restrict-secure">
+<h3>ddns_restrict_secure<a class="headerlink" href="view.html#ddns-restrict-secure" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-ddns-restrict-secure"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.ddns_restrict_secure">
+<span class="sig-name descname"><span class="pre">ddns_restrict_secure</span></span><a class="headerlink" href="view.html#view.ddns_restrict_secure" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that indicates whether DDNS update request for principal other
+than target resource record’s principal is restricted.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_restrict_secure is associated with the field <a class="reference internal" href="view.html#view-use-ddns-principal-security"><span class="std std-ref">use_ddns_principal_security</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-restrict-static">
+<h3>ddns_restrict_static<a class="headerlink" href="view.html#ddns-restrict-static" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-ddns-restrict-static"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.ddns_restrict_static">
+<span class="sig-name descname"><span class="pre">ddns_restrict_static</span></span><a class="headerlink" href="view.html#view.ddns_restrict_static" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that indicates whether an option to restrict DDNS update
+request to resource records which are marked as ‘STATIC’ is enabled
+or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_restrict_static is associated with the field <a class="reference internal" href="view.html#view-use-ddns-restrict-static"><span class="std std-ref">use_ddns_restrict_static</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="view.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="view.html#view.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the DNS view is disabled or not.
+When this is set to False, the DNS view is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns64-enabled">
+<h3>dns64_enabled<a class="headerlink" href="view.html#dns64-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-dns64-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.dns64_enabled">
+<span class="sig-name descname"><span class="pre">dns64_enabled</span></span><a class="headerlink" href="view.html#view.dns64_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the DNS64 s enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>dns64_enabled is associated with the field <a class="reference internal" href="view.html#view-use-dns64"><span class="std std-ref">use_dns64</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="dns64-groups">
+<h3>dns64_groups<a class="headerlink" href="view.html#dns64-groups" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-dns64-groups"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.dns64_groups">
+<span class="sig-name descname"><span class="pre">dns64_groups</span></span><a class="headerlink" href="view.html#view.dns64_groups" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of DNS64 synthesis groups associated with this DNS view.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>dns64_groups is associated with the field <a class="reference internal" href="view.html#view-use-dns64"><span class="std std-ref">use_dns64</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="dnssec-enabled">
+<h3>dnssec_enabled<a class="headerlink" href="view.html#dnssec-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-dnssec-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.dnssec_enabled">
+<span class="sig-name descname"><span class="pre">dnssec_enabled</span></span><a class="headerlink" href="view.html#view.dnssec_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the DNS security extension is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>dnssec_enabled is associated with the field <a class="reference internal" href="view.html#view-use-dnssec"><span class="std std-ref">use_dnssec</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="dnssec-expired-signatures-enabled">
+<h3>dnssec_expired_signatures_enabled<a class="headerlink" href="view.html#dnssec-expired-signatures-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-dnssec-expired-signatures-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.dnssec_expired_signatures_enabled">
+<span class="sig-name descname"><span class="pre">dnssec_expired_signatures_enabled</span></span><a class="headerlink" href="view.html#view.dnssec_expired_signatures_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the DNS security extension accepts expired signatures
+or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>dnssec_expired_signatures_enabled is associated with the field <a class="reference internal" href="view.html#view-use-dnssec"><span class="std std-ref">use_dnssec</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="dnssec-negative-trust-anchors">
+<h3>dnssec_negative_trust_anchors<a class="headerlink" href="view.html#dnssec-negative-trust-anchors" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-dnssec-negative-trust-anchors"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.dnssec_negative_trust_anchors">
+<span class="sig-name descname"><span class="pre">dnssec_negative_trust_anchors</span></span><a class="headerlink" href="view.html#view.dnssec_negative_trust_anchors" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A list of zones for which the server does not perform DNSSEC validation.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dnssec-trusted-keys">
+<h3>dnssec_trusted_keys<a class="headerlink" href="view.html#dnssec-trusted-keys" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-dnssec-trusted-keys"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.dnssec_trusted_keys">
+<span class="sig-name descname"><span class="pre">dnssec_trusted_keys</span></span><a class="headerlink" href="view.html#view.dnssec_trusted_keys" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of trusted keys for the DNS security extension.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dnssectrustedkey"><span class="std std-ref">DNSSEC Trusted Key</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>dnssec_trusted_keys is associated with the field <a class="reference internal" href="view.html#view-use-dnssec"><span class="std std-ref">use_dnssec</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="dnssec-validation-enabled">
+<h3>dnssec_validation_enabled<a class="headerlink" href="view.html#dnssec-validation-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-dnssec-validation-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.dnssec_validation_enabled">
+<span class="sig-name descname"><span class="pre">dnssec_validation_enabled</span></span><a class="headerlink" href="view.html#view.dnssec_validation_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the DNS security validation is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>dnssec_validation_enabled is associated with the field <a class="reference internal" href="view.html#view-use-dnssec"><span class="std std-ref">use_dnssec</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="edns-udp-size">
+<h3>edns_udp_size<a class="headerlink" href="view.html#edns-udp-size" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-edns-udp-size"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.edns_udp_size">
+<span class="sig-name descname"><span class="pre">edns_udp_size</span></span><a class="headerlink" href="view.html#view.edns_udp_size" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Advertises the EDNS0 buffer size to the upstream server.
+The value should be between 512 and 4096 bytes.
+The recommended value is between 512 and 1220 bytes.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1220</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>edns_udp_size is associated with the field <a class="reference internal" href="view.html#view-use-edns-udp-size"><span class="std std-ref">use_edns_udp_size</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-blacklist">
+<h3>enable_blacklist<a class="headerlink" href="view.html#enable-blacklist" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-enable-blacklist"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.enable_blacklist">
+<span class="sig-name descname"><span class="pre">enable_blacklist</span></span><a class="headerlink" href="view.html#view.enable_blacklist" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the blacklist in a DNS view is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>enable_blacklist is associated with the field <a class="reference internal" href="view.html#view-use-blacklist"><span class="std std-ref">use_blacklist</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-fixed-rrset-order-fqdns">
+<h3>enable_fixed_rrset_order_fqdns<a class="headerlink" href="view.html#enable-fixed-rrset-order-fqdns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-enable-fixed-rrset-order-fqdns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.enable_fixed_rrset_order_fqdns">
+<span class="sig-name descname"><span class="pre">enable_fixed_rrset_order_fqdns</span></span><a class="headerlink" href="view.html#view.enable_fixed_rrset_order_fqdns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the fixed RRset order FQDN is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_fixed_rrset_order_fqdns is associated with the field <a class="reference internal" href="view.html#view-use-fixed-rrset-order-fqdns"><span class="std std-ref">use_fixed_rrset_order_fqdns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-match-recursive-only">
+<h3>enable_match_recursive_only<a class="headerlink" href="view.html#enable-match-recursive-only" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-enable-match-recursive-only"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.enable_match_recursive_only">
+<span class="sig-name descname"><span class="pre">enable_match_recursive_only</span></span><a class="headerlink" href="view.html#view.enable_match_recursive_only" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the ‘match-recursive-only’ option in a DNS view is
+enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="view.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="view.html#view.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="filter-aaaa">
+<h3>filter_aaaa<a class="headerlink" href="view.html#filter-aaaa" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-filter-aaaa"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.filter_aaaa">
+<span class="sig-name descname"><span class="pre">filter_aaaa</span></span><a class="headerlink" href="view.html#view.filter_aaaa" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of AAAA filtering for this DNS view object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>BREAK_DNSSEC</p></li>
+<li><p>NO</p></li>
+<li><p>YES</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NO</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>filter_aaaa is associated with the field <a class="reference internal" href="view.html#view-use-filter-aaaa"><span class="std std-ref">use_filter_aaaa</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="filter-aaaa-list">
+<h3>filter_aaaa_list<a class="headerlink" href="view.html#filter-aaaa-list" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-filter-aaaa-list"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.filter_aaaa_list">
+<span class="sig-name descname"><span class="pre">filter_aaaa_list</span></span><a class="headerlink" href="view.html#view.filter_aaaa_list" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Applies AAAA filtering to a named ACL, or to a list of IPv4/IPv6
+addresses and networks from which queries are received. This field does
+not allow TSIG keys.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-addressac"><span class="std std-ref">Address ac</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>filter_aaaa_list is associated with the field <a class="reference internal" href="view.html#view-use-filter-aaaa"><span class="std std-ref">use_filter_aaaa</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="fixed-rrset-order-fqdns">
+<h3>fixed_rrset_order_fqdns<a class="headerlink" href="view.html#fixed-rrset-order-fqdns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-fixed-rrset-order-fqdns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.fixed_rrset_order_fqdns">
+<span class="sig-name descname"><span class="pre">fixed_rrset_order_fqdns</span></span><a class="headerlink" href="view.html#view.fixed_rrset_order_fqdns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The fixed RRset order FQDN.
+If this field does not contain an empty value, the appliance will
+automatically set the enable_fixed_rrset_order_fqdns field to ‘true’,
+unless the same request sets the enable field to ‘false’.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-dns-fixedrrsetorderfqdn"><span class="std std-ref">Fixed RRset order FQDN</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>fixed_rrset_order_fqdns is associated with the field <a class="reference internal" href="view.html#view-use-fixed-rrset-order-fqdns"><span class="std std-ref">use_fixed_rrset_order_fqdns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="forward-only">
+<h3>forward_only<a class="headerlink" href="view.html#forward-only" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-forward-only"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.forward_only">
+<span class="sig-name descname"><span class="pre">forward_only</span></span><a class="headerlink" href="view.html#view.forward_only" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if this DNS view sends queries to forwarders only or not.
+When the value is True, queries are sent to forwarders only, and not
+to other internal or Internet root servers.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>forward_only is associated with the field <a class="reference internal" href="view.html#view-use-forwarders"><span class="std std-ref">use_forwarders</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="forwarders">
+<h3>forwarders<a class="headerlink" href="view.html#forwarders" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-forwarders"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.forwarders">
+<span class="sig-name descname"><span class="pre">forwarders</span></span><a class="headerlink" href="view.html#view.forwarders" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of forwarders for the DNS view. A forwarder is
+a name server to which other name servers first send their
+off-site queries. The forwarder builds up a cache of information,
+avoiding the need for other name servers to send queries off-site.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>forwarders is associated with the field <a class="reference internal" href="view.html#view-use-forwarders"><span class="std std-ref">use_forwarders</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="is-default">
+<h3>is_default<a class="headerlink" href="view.html#is-default" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-is-default"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.is_default">
+<span class="sig-name descname"><span class="pre">is_default</span></span><a class="headerlink" href="view.html#view.is_default" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The NIOS appliance provides one default DNS view. You can rename the
+default view and change its settings, but you cannot delete it. There
+must always be at least one DNS view in the appliance.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The is_default is part of the base object.</p>
+<p>The is_default cannot be updated.</p>
+<p>is_default cannot be written.</p>
+</section>
+<section id="last-queried-acl">
+<h3>last_queried_acl<a class="headerlink" href="view.html#last-queried-acl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-last-queried-acl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.last_queried_acl">
+<span class="sig-name descname"><span class="pre">last_queried_acl</span></span><a class="headerlink" href="view.html#view.last_queried_acl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines last queried ACL for the specified IPv4 or
+IPv6 addresses and networks in scavenging settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-addressac"><span class="std std-ref">Address ac</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>last_queried_acl is associated with the field <a class="reference internal" href="view.html#view-use-scavenging-settings"><span class="std std-ref">use_scavenging_settings</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="match-clients">
+<h3>match_clients<a class="headerlink" href="view.html#match-clients" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-match-clients"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.match_clients">
+<span class="sig-name descname"><span class="pre">match_clients</span></span><a class="headerlink" href="view.html#view.match_clients" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A list of forwarders for the match clients. This list specifies a named
+ACL, or a list of IPv4/IPv6 addresses, networks, TSIG keys of clients
+that are allowed or denied access to the DNS view.</p>
+<p><strong>Type</strong></p>
+<p>One of the following: <a class="reference internal" href="../additional/structs.html#struct-addressac"><span class="std std-ref">Address ac</span></a> struct, <a class="reference internal" href="../additional/structs.html#struct-tsigac"><span class="std std-ref">TSIG ac</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="match-destinations">
+<h3>match_destinations<a class="headerlink" href="view.html#match-destinations" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-match-destinations"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.match_destinations">
+<span class="sig-name descname"><span class="pre">match_destinations</span></span><a class="headerlink" href="view.html#view.match_destinations" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A list of forwarders for the match destinations. This list specifies a
+name ACL, or a list of IPv4/IPv6 addresses, networks, TSIG keys of
+clients that are allowed or denied access to the DNS view.</p>
+<p><strong>Type</strong></p>
+<p>One of the following: <a class="reference internal" href="../additional/structs.html#struct-addressac"><span class="std std-ref">Address ac</span></a> struct, <a class="reference internal" href="../additional/structs.html#struct-tsigac"><span class="std std-ref">TSIG ac</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="max-cache-ttl">
+<h3>max_cache_ttl<a class="headerlink" href="view.html#max-cache-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-max-cache-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.max_cache_ttl">
+<span class="sig-name descname"><span class="pre">max_cache_ttl</span></span><a class="headerlink" href="view.html#view.max_cache_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum number of seconds to cache ordinary (positive) answers.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>604800</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>max_cache_ttl is associated with the field <a class="reference internal" href="view.html#view-use-max-cache-ttl"><span class="std std-ref">use_max_cache_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="max-ncache-ttl">
+<h3>max_ncache_ttl<a class="headerlink" href="view.html#max-ncache-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-max-ncache-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.max_ncache_ttl">
+<span class="sig-name descname"><span class="pre">max_ncache_ttl</span></span><a class="headerlink" href="view.html#view.max_ncache_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The maximum number of seconds to cache negative (NXDOMAIN) answers.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>10800</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>max_ncache_ttl is associated with the field <a class="reference internal" href="view.html#view-use-max-ncache-ttl"><span class="std std-ref">use_max_ncache_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="max-udp-size">
+<h3>max_udp_size<a class="headerlink" href="view.html#max-udp-size" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-max-udp-size"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.max_udp_size">
+<span class="sig-name descname"><span class="pre">max_udp_size</span></span><a class="headerlink" href="view.html#view.max_udp_size" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value is used by authoritative DNS servers to
+never send DNS responses larger than the configured value.
+The value should be between 512 and 4096 bytes.
+The recommended value is between 512 and 1220 bytes.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1220</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>max_udp_size is associated with the field <a class="reference internal" href="view.html#view-use-max-udp-size"><span class="std std-ref">use_max_udp_size</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="mgm-private">
+<h3>mgm_private<a class="headerlink" href="view.html#mgm-private" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-mgm-private"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.mgm_private">
+<span class="sig-name descname"><span class="pre">mgm_private</span></span><a class="headerlink" href="view.html#view.mgm_private" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether this object is synchronized with the
+Multi-Grid Master. If this field is set to True, objects are not
+synchronized.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="view.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="view.html#view.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the DNS view.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="view.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="view.html#view.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the network view object associated with this DNS view.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default DNS view</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="notify-delay">
+<h3>notify_delay<a class="headerlink" href="view.html#notify-delay" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-notify-delay"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.notify_delay">
+<span class="sig-name descname"><span class="pre">notify_delay</span></span><a class="headerlink" href="view.html#view.notify_delay" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of seconds of delay the notify messages are sent to
+secondaries.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>5</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="nxdomain-log-query">
+<h3>nxdomain_log_query<a class="headerlink" href="view.html#nxdomain-log-query" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-nxdomain-log-query"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.nxdomain_log_query">
+<span class="sig-name descname"><span class="pre">nxdomain_log_query</span></span><a class="headerlink" href="view.html#view.nxdomain_log_query" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that indicates whether NXDOMAIN redirection queries are
+logged. Specify “true” to enable logging, or “false” to disable it.
+The default value is “false”.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>nxdomain_log_query is associated with the field <a class="reference internal" href="view.html#view-use-nxdomain-redirect"><span class="std std-ref">use_nxdomain_redirect</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="nxdomain-redirect">
+<h3>nxdomain_redirect<a class="headerlink" href="view.html#nxdomain-redirect" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-nxdomain-redirect"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.nxdomain_redirect">
+<span class="sig-name descname"><span class="pre">nxdomain_redirect</span></span><a class="headerlink" href="view.html#view.nxdomain_redirect" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if NXDOMAIN redirection in a DNS view is enabled
+or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>nxdomain_redirect is associated with the field <a class="reference internal" href="view.html#view-use-nxdomain-redirect"><span class="std std-ref">use_nxdomain_redirect</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="nxdomain-redirect-addresses">
+<h3>nxdomain_redirect_addresses<a class="headerlink" href="view.html#nxdomain-redirect-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-nxdomain-redirect-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.nxdomain_redirect_addresses">
+<span class="sig-name descname"><span class="pre">nxdomain_redirect_addresses</span></span><a class="headerlink" href="view.html#view.nxdomain_redirect_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The array with IPv4 addresses the appliance includes in the response it
+sends in place of an NXDOMAIN response.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>nxdomain_redirect_addresses is associated with the field <a class="reference internal" href="view.html#view-use-nxdomain-redirect"><span class="std std-ref">use_nxdomain_redirect</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="nxdomain-redirect-addresses-v6">
+<h3>nxdomain_redirect_addresses_v6<a class="headerlink" href="view.html#nxdomain-redirect-addresses-v6" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-nxdomain-redirect-addresses-v6"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.nxdomain_redirect_addresses_v6">
+<span class="sig-name descname"><span class="pre">nxdomain_redirect_addresses_v6</span></span><a class="headerlink" href="view.html#view.nxdomain_redirect_addresses_v6" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The array with IPv6 addresses the appliance includes in the response it
+sends in place of an NXDOMAIN response.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>nxdomain_redirect_addresses_v6 is associated with the field <a class="reference internal" href="view.html#view-use-nxdomain-redirect"><span class="std std-ref">use_nxdomain_redirect</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="nxdomain-redirect-ttl">
+<h3>nxdomain_redirect_ttl<a class="headerlink" href="view.html#nxdomain-redirect-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-nxdomain-redirect-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.nxdomain_redirect_ttl">
+<span class="sig-name descname"><span class="pre">nxdomain_redirect_ttl</span></span><a class="headerlink" href="view.html#view.nxdomain_redirect_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Time To Live (TTL) value of the synthetic DNS responses
+resulted from NXDOMAIN redirection. The TTL value is a <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a>
+that represents the TTL in seconds.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>60</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>nxdomain_redirect_ttl is associated with the field <a class="reference internal" href="view.html#view-use-nxdomain-redirect"><span class="std std-ref">use_nxdomain_redirect</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="nxdomain-rulesets">
+<h3>nxdomain_rulesets<a class="headerlink" href="view.html#nxdomain-rulesets" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-nxdomain-rulesets"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.nxdomain_rulesets">
+<span class="sig-name descname"><span class="pre">nxdomain_rulesets</span></span><a class="headerlink" href="view.html#view.nxdomain_rulesets" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The names of the Ruleset objects assigned at the grid level for NXDOMAIN
+redirection.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>nxdomain_rulesets is associated with the field <a class="reference internal" href="view.html#view-use-nxdomain-redirect"><span class="std std-ref">use_nxdomain_redirect</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="recursion">
+<h3>recursion<a class="headerlink" href="view.html#recursion" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-recursion"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.recursion">
+<span class="sig-name descname"><span class="pre">recursion</span></span><a class="headerlink" href="view.html#view.recursion" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if recursion is enabled or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>recursion is associated with the field <a class="reference internal" href="view.html#view-use-recursion"><span class="std std-ref">use_recursion</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="response-rate-limiting">
+<h3>response_rate_limiting<a class="headerlink" href="view.html#response-rate-limiting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-response-rate-limiting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.response_rate_limiting">
+<span class="sig-name descname"><span class="pre">response_rate_limiting</span></span><a class="headerlink" href="view.html#view.response_rate_limiting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The response rate limiting settings for the DNS View.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-responseratelimiting"><span class="std std-ref">DNS Response Rate Limiting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;enable_rrl&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;log_only&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;responses_per_second&#39;</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+<span class="s1">&#39;slip&#39;</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span>
+<span class="s1">&#39;window&#39;</span><span class="p">:</span> <span class="mi">15</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>response_rate_limiting is associated with the field <a class="reference internal" href="view.html#view-use-response-rate-limiting"><span class="std std-ref">use_response_rate_limiting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="root-name-server-type">
+<h3>root_name_server_type<a class="headerlink" href="view.html#root-name-server-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-root-name-server-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.root_name_server_type">
+<span class="sig-name descname"><span class="pre">root_name_server_type</span></span><a class="headerlink" href="view.html#view.root_name_server_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the type of root name servers.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>CUSTOM</p></li>
+<li><p>INTERNET</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>INTERNET</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>root_name_server_type is associated with the field <a class="reference internal" href="view.html#view-use-root-name-server"><span class="std std-ref">use_root_name_server</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="rpz-drop-ip-rule-enabled">
+<h3>rpz_drop_ip_rule_enabled<a class="headerlink" href="view.html#rpz-drop-ip-rule-enabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-rpz-drop-ip-rule-enabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.rpz_drop_ip_rule_enabled">
+<span class="sig-name descname"><span class="pre">rpz_drop_ip_rule_enabled</span></span><a class="headerlink" href="view.html#view.rpz_drop_ip_rule_enabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Enables the appliance to ignore RPZ-IP triggers with prefix lengths
+less than the specified minimum prefix length.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>rpz_drop_ip_rule_enabled is associated with the field <a class="reference internal" href="view.html#view-use-rpz-drop-ip-rule"><span class="std std-ref">use_rpz_drop_ip_rule</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="rpz-drop-ip-rule-min-prefix-length-ipv4">
+<h3>rpz_drop_ip_rule_min_prefix_length_ipv4<a class="headerlink" href="view.html#rpz-drop-ip-rule-min-prefix-length-ipv4" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-rpz-drop-ip-rule-min-prefix-length-ipv4"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.rpz_drop_ip_rule_min_prefix_length_ipv4">
+<span class="sig-name descname"><span class="pre">rpz_drop_ip_rule_min_prefix_length_ipv4</span></span><a class="headerlink" href="view.html#view.rpz_drop_ip_rule_min_prefix_length_ipv4" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The minimum prefix length for IPv4 RPZ-IP triggers. The appliance
+ignores RPZ-IP triggers with prefix lengths less than the specified
+minimum IPv4 prefix length.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>29</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a class="reference internal" href="view.html#view-use-rpz-drop-ip-rule"><span class="std std-ref">use_rpz_drop_ip_rule</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="rpz-drop-ip-rule-min-prefix-length-ipv6">
+<h3>rpz_drop_ip_rule_min_prefix_length_ipv6<a class="headerlink" href="view.html#rpz-drop-ip-rule-min-prefix-length-ipv6" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-rpz-drop-ip-rule-min-prefix-length-ipv6"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.rpz_drop_ip_rule_min_prefix_length_ipv6">
+<span class="sig-name descname"><span class="pre">rpz_drop_ip_rule_min_prefix_length_ipv6</span></span><a class="headerlink" href="view.html#view.rpz_drop_ip_rule_min_prefix_length_ipv6" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The minimum prefix length for IPv6 RPZ-IP triggers. The appliance
+ignores RPZ-IP triggers with prefix lengths less than the specified
+minimum IPv6 prefix length.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>112</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a class="reference internal" href="view.html#view-use-rpz-drop-ip-rule"><span class="std std-ref">use_rpz_drop_ip_rule</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="rpz-qname-wait-recurse">
+<h3>rpz_qname_wait_recurse<a class="headerlink" href="view.html#rpz-qname-wait-recurse" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-rpz-qname-wait-recurse"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.rpz_qname_wait_recurse">
+<span class="sig-name descname"><span class="pre">rpz_qname_wait_recurse</span></span><a class="headerlink" href="view.html#view.rpz_qname_wait_recurse" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The flag that indicates whether recursive RPZ lookups are enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>rpz_qname_wait_recurse is associated with the field <a class="reference internal" href="view.html#view-use-rpz-qname-wait-recurse"><span class="std std-ref">use_rpz_qname_wait_recurse</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="scavenging-settings">
+<h3>scavenging_settings<a class="headerlink" href="view.html#scavenging-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-scavenging-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.scavenging_settings">
+<span class="sig-name descname"><span class="pre">scavenging_settings</span></span><a class="headerlink" href="view.html#view.scavenging_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The scavenging settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-scavenging"><span class="std std-ref">DNS scavenging settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;ea_expression_list&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;enable_auto_reclamation&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;enable_recurrent_scavenging&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;enable_rr_last_queried&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;enable_scavenging&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;enable_zone_last_queried&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;expression_list&#39;</span><span class="p">:</span> <span class="p">[],</span>
+<span class="s1">&#39;reclaim_associated_records&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>scavenging_settings is associated with the field <a class="reference internal" href="view.html#view-use-scavenging-settings"><span class="std std-ref">use_scavenging_settings</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="sortlist">
+<h3>sortlist<a class="headerlink" href="view.html#sortlist" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-sortlist"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.sortlist">
+<span class="sig-name descname"><span class="pre">sortlist</span></span><a class="headerlink" href="view.html#view.sortlist" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A sort list that determines the order of IP addresses in responses sent
+to DNS queries.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-sortlist"><span class="std std-ref">DNS Sortlist</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>sortlist is associated with the field <a class="reference internal" href="view.html#view-use-sortlist"><span class="std std-ref">use_sortlist</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-blacklist">
+<h3>use_blacklist<a class="headerlink" href="view.html#use-blacklist" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-blacklist"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_blacklist">
+<span class="sig-name descname"><span class="pre">use_blacklist</span></span><a class="headerlink" href="view.html#view.use_blacklist" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: blacklist_action
+, blacklist_log_query, blacklist_redirect_addresses, blacklist_redirect_ttl, blacklist_rulesets, enable_blacklist</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-force-creation-timestamp-update">
+<h3>use_ddns_force_creation_timestamp_update<a class="headerlink" href="view.html#use-ddns-force-creation-timestamp-update" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-ddns-force-creation-timestamp-update"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_ddns_force_creation_timestamp_update">
+<span class="sig-name descname"><span class="pre">use_ddns_force_creation_timestamp_update</span></span><a class="headerlink" href="view.html#view.use_ddns_force_creation_timestamp_update" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_force_creation_timestamp_update</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-patterns-restriction">
+<h3>use_ddns_patterns_restriction<a class="headerlink" href="view.html#use-ddns-patterns-restriction" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-ddns-patterns-restriction"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_ddns_patterns_restriction">
+<span class="sig-name descname"><span class="pre">use_ddns_patterns_restriction</span></span><a class="headerlink" href="view.html#view.use_ddns_patterns_restriction" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_restrict_patterns_list
+, ddns_restrict_patterns</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-principal-security">
+<h3>use_ddns_principal_security<a class="headerlink" href="view.html#use-ddns-principal-security" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-ddns-principal-security"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_ddns_principal_security">
+<span class="sig-name descname"><span class="pre">use_ddns_principal_security</span></span><a class="headerlink" href="view.html#view.use_ddns_principal_security" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_restrict_secure
+, ddns_principal_tracking, ddns_principal_group</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-restrict-protected">
+<h3>use_ddns_restrict_protected<a class="headerlink" href="view.html#use-ddns-restrict-protected" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-ddns-restrict-protected"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_ddns_restrict_protected">
+<span class="sig-name descname"><span class="pre">use_ddns_restrict_protected</span></span><a class="headerlink" href="view.html#view.use_ddns_restrict_protected" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_restrict_protected</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-restrict-static">
+<h3>use_ddns_restrict_static<a class="headerlink" href="view.html#use-ddns-restrict-static" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-ddns-restrict-static"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_ddns_restrict_static">
+<span class="sig-name descname"><span class="pre">use_ddns_restrict_static</span></span><a class="headerlink" href="view.html#view.use_ddns_restrict_static" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_restrict_static</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-dns64">
+<h3>use_dns64<a class="headerlink" href="view.html#use-dns64" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-dns64"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_dns64">
+<span class="sig-name descname"><span class="pre">use_dns64</span></span><a class="headerlink" href="view.html#view.use_dns64" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: dns64_enabled
+, dns64_groups</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-dnssec">
+<h3>use_dnssec<a class="headerlink" href="view.html#use-dnssec" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-dnssec"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_dnssec">
+<span class="sig-name descname"><span class="pre">use_dnssec</span></span><a class="headerlink" href="view.html#view.use_dnssec" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: dnssec_enabled
+, dnssec_expired_signatures_enabled, dnssec_validation_enabled, dnssec_trusted_keys</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-edns-udp-size">
+<h3>use_edns_udp_size<a class="headerlink" href="view.html#use-edns-udp-size" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-edns-udp-size"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_edns_udp_size">
+<span class="sig-name descname"><span class="pre">use_edns_udp_size</span></span><a class="headerlink" href="view.html#view.use_edns_udp_size" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: edns_udp_size</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-filter-aaaa">
+<h3>use_filter_aaaa<a class="headerlink" href="view.html#use-filter-aaaa" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-filter-aaaa"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_filter_aaaa">
+<span class="sig-name descname"><span class="pre">use_filter_aaaa</span></span><a class="headerlink" href="view.html#view.use_filter_aaaa" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: filter_aaaa
+, filter_aaaa_list</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-fixed-rrset-order-fqdns">
+<h3>use_fixed_rrset_order_fqdns<a class="headerlink" href="view.html#use-fixed-rrset-order-fqdns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-fixed-rrset-order-fqdns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_fixed_rrset_order_fqdns">
+<span class="sig-name descname"><span class="pre">use_fixed_rrset_order_fqdns</span></span><a class="headerlink" href="view.html#view.use_fixed_rrset_order_fqdns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: fixed_rrset_order_fqdns
+, enable_fixed_rrset_order_fqdns</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-forwarders">
+<h3>use_forwarders<a class="headerlink" href="view.html#use-forwarders" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-forwarders"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_forwarders">
+<span class="sig-name descname"><span class="pre">use_forwarders</span></span><a class="headerlink" href="view.html#view.use_forwarders" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: forwarders
+, forward_only</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-max-cache-ttl">
+<h3>use_max_cache_ttl<a class="headerlink" href="view.html#use-max-cache-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-max-cache-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_max_cache_ttl">
+<span class="sig-name descname"><span class="pre">use_max_cache_ttl</span></span><a class="headerlink" href="view.html#view.use_max_cache_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: max_cache_ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-max-ncache-ttl">
+<h3>use_max_ncache_ttl<a class="headerlink" href="view.html#use-max-ncache-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-max-ncache-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_max_ncache_ttl">
+<span class="sig-name descname"><span class="pre">use_max_ncache_ttl</span></span><a class="headerlink" href="view.html#view.use_max_ncache_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: max_ncache_ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-max-udp-size">
+<h3>use_max_udp_size<a class="headerlink" href="view.html#use-max-udp-size" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-max-udp-size"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_max_udp_size">
+<span class="sig-name descname"><span class="pre">use_max_udp_size</span></span><a class="headerlink" href="view.html#view.use_max_udp_size" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: max_udp_size</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-nxdomain-redirect">
+<h3>use_nxdomain_redirect<a class="headerlink" href="view.html#use-nxdomain-redirect" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-nxdomain-redirect"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_nxdomain_redirect">
+<span class="sig-name descname"><span class="pre">use_nxdomain_redirect</span></span><a class="headerlink" href="view.html#view.use_nxdomain_redirect" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: nxdomain_redirect
+, nxdomain_redirect_addresses, nxdomain_redirect_addresses_v6, nxdomain_redirect_ttl, nxdomain_log_query, nxdomain_rulesets</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-recursion">
+<h3>use_recursion<a class="headerlink" href="view.html#use-recursion" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-recursion"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_recursion">
+<span class="sig-name descname"><span class="pre">use_recursion</span></span><a class="headerlink" href="view.html#view.use_recursion" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: recursion</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-response-rate-limiting">
+<h3>use_response_rate_limiting<a class="headerlink" href="view.html#use-response-rate-limiting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-response-rate-limiting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_response_rate_limiting">
+<span class="sig-name descname"><span class="pre">use_response_rate_limiting</span></span><a class="headerlink" href="view.html#view.use_response_rate_limiting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: response_rate_limiting</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-root-name-server">
+<h3>use_root_name_server<a class="headerlink" href="view.html#use-root-name-server" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-root-name-server"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_root_name_server">
+<span class="sig-name descname"><span class="pre">use_root_name_server</span></span><a class="headerlink" href="view.html#view.use_root_name_server" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: custom_root_name_servers
+, root_name_server_type</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-rpz-drop-ip-rule">
+<h3>use_rpz_drop_ip_rule<a class="headerlink" href="view.html#use-rpz-drop-ip-rule" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-rpz-drop-ip-rule"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_rpz_drop_ip_rule">
+<span class="sig-name descname"><span class="pre">use_rpz_drop_ip_rule</span></span><a class="headerlink" href="view.html#view.use_rpz_drop_ip_rule" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: rpz_drop_ip_rule_enabled
+, rpz_drop_ip_rule_min_prefix_length_ipv4, rpz_drop_ip_rule_min_prefix_length_ipv6</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-rpz-qname-wait-recurse">
+<h3>use_rpz_qname_wait_recurse<a class="headerlink" href="view.html#use-rpz-qname-wait-recurse" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-rpz-qname-wait-recurse"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_rpz_qname_wait_recurse">
+<span class="sig-name descname"><span class="pre">use_rpz_qname_wait_recurse</span></span><a class="headerlink" href="view.html#view.use_rpz_qname_wait_recurse" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: rpz_qname_wait_recurse</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-scavenging-settings">
+<h3>use_scavenging_settings<a class="headerlink" href="view.html#use-scavenging-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-scavenging-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_scavenging_settings">
+<span class="sig-name descname"><span class="pre">use_scavenging_settings</span></span><a class="headerlink" href="view.html#view.use_scavenging_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: scavenging_settings
+, last_queried_acl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-sortlist">
+<h3>use_sortlist<a class="headerlink" href="view.html#use-sortlist" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="view-use-sortlist"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="view.use_sortlist">
+<span class="sig-name descname"><span class="pre">use_sortlist</span></span><a class="headerlink" href="view.html#view.use_sortlist" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: sortlist</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="view.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="run-scavenging">
+<span id="view-run-scavenging"></span><h3>run_scavenging<a class="headerlink" href="view.html#run-scavenging" title="Permalink to this headline">¶</a></h3>
+<p>This function performs the scavenging of the DNS Records.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “ANALYZE”, “RECLAIM”, “ANALYZE_RECLAIM”, “RESET” ). This parameter is mandatory.
+The scavenging action to perform.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="view.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>blacklist_action</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>blacklist_log_query</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>blacklist_redirect_addresses</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>blacklist_redirect_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>blacklist_rulesets</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>custom_root_name_servers</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_force_creation_timestamp_update</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_principal_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_principal_tracking</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_restrict_patterns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_restrict_patterns_list</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_restrict_protected</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_restrict_secure</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_restrict_static</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns64_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>dns64_groups</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dnssec_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>dnssec_expired_signatures_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>dnssec_negative_trust_anchors</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dnssec_trusted_keys</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dnssec_validation_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>edns_udp_size</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_blacklist</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_fixed_rrset_order_fqdns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_match_recursive_only</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>filter_aaaa</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>filter_aaaa_list</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>fixed_rrset_order_fqdns</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>forward_only</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>forwarders</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>is_default</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_queried_acl</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>match_clients</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>match_destinations</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>max_cache_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>max_ncache_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>max_udp_size</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>mgm_private</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>notify_delay</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>nxdomain_log_query</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>nxdomain_redirect</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>nxdomain_redirect_addresses</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>nxdomain_redirect_addresses_v6</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>nxdomain_redirect_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>nxdomain_rulesets</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>recursion</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>response_rate_limiting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>root_name_server_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_drop_ip_rule_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_drop_ip_rule_min_prefix_length_ipv4</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_drop_ip_rule_min_prefix_length_ipv6</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_qname_wait_recurse</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>scavenging_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>sortlist</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_blacklist</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_force_creation_timestamp_update</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_patterns_restriction</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_principal_security</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_restrict_protected</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_restrict_static</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_dns64</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_dnssec</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_edns_udp_size</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_filter_aaaa</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_fixed_rrset_order_fqdns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_forwarders</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_max_cache_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_max_ncache_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_max_udp_size</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_nxdomain_redirect</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_recursion</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_response_rate_limiting</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_root_name_server</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_rpz_drop_ip_rule</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_rpz_qname_wait_recurse</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_scavenging_settings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_sortlist</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="view.html#">view : DNS View object.</a><ul>
+<li><a class="reference internal" href="view.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="view.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="view.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="view.html#blacklist-action">blacklist_action</a></li>
+<li><a class="reference internal" href="view.html#blacklist-log-query">blacklist_log_query</a></li>
+<li><a class="reference internal" href="view.html#blacklist-redirect-addresses">blacklist_redirect_addresses</a></li>
+<li><a class="reference internal" href="view.html#blacklist-redirect-ttl">blacklist_redirect_ttl</a></li>
+<li><a class="reference internal" href="view.html#blacklist-rulesets">blacklist_rulesets</a></li>
+<li><a class="reference internal" href="view.html#cloud-info">cloud_info</a></li>
+<li><a class="reference internal" href="view.html#comment">comment</a></li>
+<li><a class="reference internal" href="view.html#custom-root-name-servers">custom_root_name_servers</a></li>
+<li><a class="reference internal" href="view.html#ddns-force-creation-timestamp-update">ddns_force_creation_timestamp_update</a></li>
+<li><a class="reference internal" href="view.html#ddns-principal-group">ddns_principal_group</a></li>
+<li><a class="reference internal" href="view.html#ddns-principal-tracking">ddns_principal_tracking</a></li>
+<li><a class="reference internal" href="view.html#ddns-restrict-patterns">ddns_restrict_patterns</a></li>
+<li><a class="reference internal" href="view.html#ddns-restrict-patterns-list">ddns_restrict_patterns_list</a></li>
+<li><a class="reference internal" href="view.html#ddns-restrict-protected">ddns_restrict_protected</a></li>
+<li><a class="reference internal" href="view.html#ddns-restrict-secure">ddns_restrict_secure</a></li>
+<li><a class="reference internal" href="view.html#ddns-restrict-static">ddns_restrict_static</a></li>
+<li><a class="reference internal" href="view.html#disable">disable</a></li>
+<li><a class="reference internal" href="view.html#dns64-enabled">dns64_enabled</a></li>
+<li><a class="reference internal" href="view.html#dns64-groups">dns64_groups</a></li>
+<li><a class="reference internal" href="view.html#dnssec-enabled">dnssec_enabled</a></li>
+<li><a class="reference internal" href="view.html#dnssec-expired-signatures-enabled">dnssec_expired_signatures_enabled</a></li>
+<li><a class="reference internal" href="view.html#dnssec-negative-trust-anchors">dnssec_negative_trust_anchors</a></li>
+<li><a class="reference internal" href="view.html#dnssec-trusted-keys">dnssec_trusted_keys</a></li>
+<li><a class="reference internal" href="view.html#dnssec-validation-enabled">dnssec_validation_enabled</a></li>
+<li><a class="reference internal" href="view.html#edns-udp-size">edns_udp_size</a></li>
+<li><a class="reference internal" href="view.html#enable-blacklist">enable_blacklist</a></li>
+<li><a class="reference internal" href="view.html#enable-fixed-rrset-order-fqdns">enable_fixed_rrset_order_fqdns</a></li>
+<li><a class="reference internal" href="view.html#enable-match-recursive-only">enable_match_recursive_only</a></li>
+<li><a class="reference internal" href="view.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="view.html#filter-aaaa">filter_aaaa</a></li>
+<li><a class="reference internal" href="view.html#filter-aaaa-list">filter_aaaa_list</a></li>
+<li><a class="reference internal" href="view.html#fixed-rrset-order-fqdns">fixed_rrset_order_fqdns</a></li>
+<li><a class="reference internal" href="view.html#forward-only">forward_only</a></li>
+<li><a class="reference internal" href="view.html#forwarders">forwarders</a></li>
+<li><a class="reference internal" href="view.html#is-default">is_default</a></li>
+<li><a class="reference internal" href="view.html#last-queried-acl">last_queried_acl</a></li>
+<li><a class="reference internal" href="view.html#match-clients">match_clients</a></li>
+<li><a class="reference internal" href="view.html#match-destinations">match_destinations</a></li>
+<li><a class="reference internal" href="view.html#max-cache-ttl">max_cache_ttl</a></li>
+<li><a class="reference internal" href="view.html#max-ncache-ttl">max_ncache_ttl</a></li>
+<li><a class="reference internal" href="view.html#max-udp-size">max_udp_size</a></li>
+<li><a class="reference internal" href="view.html#mgm-private">mgm_private</a></li>
+<li><a class="reference internal" href="view.html#name">name</a></li>
+<li><a class="reference internal" href="view.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="view.html#notify-delay">notify_delay</a></li>
+<li><a class="reference internal" href="view.html#nxdomain-log-query">nxdomain_log_query</a></li>
+<li><a class="reference internal" href="view.html#nxdomain-redirect">nxdomain_redirect</a></li>
+<li><a class="reference internal" href="view.html#nxdomain-redirect-addresses">nxdomain_redirect_addresses</a></li>
+<li><a class="reference internal" href="view.html#nxdomain-redirect-addresses-v6">nxdomain_redirect_addresses_v6</a></li>
+<li><a class="reference internal" href="view.html#nxdomain-redirect-ttl">nxdomain_redirect_ttl</a></li>
+<li><a class="reference internal" href="view.html#nxdomain-rulesets">nxdomain_rulesets</a></li>
+<li><a class="reference internal" href="view.html#recursion">recursion</a></li>
+<li><a class="reference internal" href="view.html#response-rate-limiting">response_rate_limiting</a></li>
+<li><a class="reference internal" href="view.html#root-name-server-type">root_name_server_type</a></li>
+<li><a class="reference internal" href="view.html#rpz-drop-ip-rule-enabled">rpz_drop_ip_rule_enabled</a></li>
+<li><a class="reference internal" href="view.html#rpz-drop-ip-rule-min-prefix-length-ipv4">rpz_drop_ip_rule_min_prefix_length_ipv4</a></li>
+<li><a class="reference internal" href="view.html#rpz-drop-ip-rule-min-prefix-length-ipv6">rpz_drop_ip_rule_min_prefix_length_ipv6</a></li>
+<li><a class="reference internal" href="view.html#rpz-qname-wait-recurse">rpz_qname_wait_recurse</a></li>
+<li><a class="reference internal" href="view.html#scavenging-settings">scavenging_settings</a></li>
+<li><a class="reference internal" href="view.html#sortlist">sortlist</a></li>
+<li><a class="reference internal" href="view.html#use-blacklist">use_blacklist</a></li>
+<li><a class="reference internal" href="view.html#use-ddns-force-creation-timestamp-update">use_ddns_force_creation_timestamp_update</a></li>
+<li><a class="reference internal" href="view.html#use-ddns-patterns-restriction">use_ddns_patterns_restriction</a></li>
+<li><a class="reference internal" href="view.html#use-ddns-principal-security">use_ddns_principal_security</a></li>
+<li><a class="reference internal" href="view.html#use-ddns-restrict-protected">use_ddns_restrict_protected</a></li>
+<li><a class="reference internal" href="view.html#use-ddns-restrict-static">use_ddns_restrict_static</a></li>
+<li><a class="reference internal" href="view.html#use-dns64">use_dns64</a></li>
+<li><a class="reference internal" href="view.html#use-dnssec">use_dnssec</a></li>
+<li><a class="reference internal" href="view.html#use-edns-udp-size">use_edns_udp_size</a></li>
+<li><a class="reference internal" href="view.html#use-filter-aaaa">use_filter_aaaa</a></li>
+<li><a class="reference internal" href="view.html#use-fixed-rrset-order-fqdns">use_fixed_rrset_order_fqdns</a></li>
+<li><a class="reference internal" href="view.html#use-forwarders">use_forwarders</a></li>
+<li><a class="reference internal" href="view.html#use-max-cache-ttl">use_max_cache_ttl</a></li>
+<li><a class="reference internal" href="view.html#use-max-ncache-ttl">use_max_ncache_ttl</a></li>
+<li><a class="reference internal" href="view.html#use-max-udp-size">use_max_udp_size</a></li>
+<li><a class="reference internal" href="view.html#use-nxdomain-redirect">use_nxdomain_redirect</a></li>
+<li><a class="reference internal" href="view.html#use-recursion">use_recursion</a></li>
+<li><a class="reference internal" href="view.html#use-response-rate-limiting">use_response_rate_limiting</a></li>
+<li><a class="reference internal" href="view.html#use-root-name-server">use_root_name_server</a></li>
+<li><a class="reference internal" href="view.html#use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a></li>
+<li><a class="reference internal" href="view.html#use-rpz-qname-wait-recurse">use_rpz_qname_wait_recurse</a></li>
+<li><a class="reference internal" href="view.html#use-scavenging-settings">use_scavenging_settings</a></li>
+<li><a class="reference internal" href="view.html#use-sortlist">use_sortlist</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="view.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="view.html#run-scavenging">run_scavenging</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="view.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="vdiscoverytask.html"
+                        title="previous chapter">vdiscoverytask : Discovery task object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="vlan.html"
+                        title="next chapter">vlan : VLAN object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="vlan.html" title="vlan : VLAN object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="vdiscoverytask.html" title="vdiscoverytask : Discovery task object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="view.html">view : DNS View object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

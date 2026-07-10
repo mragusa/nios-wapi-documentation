@@ -1,0 +1,2062 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>ipv6networkcontainer : DHCP IPv6NetworkContainer object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ipv6networktemplate : DHCP IPv6 network template object." href="ipv6networktemplate.html" />
+    <link rel="prev" title="ipv6network : DHCP IPv6Network object." href="ipv6network.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ipv6networktemplate.html" title="ipv6networktemplate : DHCP IPv6 network template object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="ipv6network.html" title="ipv6network : DHCP IPv6Network object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ipv6networkcontainer.html">ipv6networkcontainer : DHCP IPv6NetworkContainer object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-ipv6networkcontainer"></span><section id="ipv6networkcontainer-dhcp-ipv6networkcontainer-object">
+<h1>ipv6networkcontainer : DHCP IPv6NetworkContainer object.<a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer-dhcp-ipv6networkcontainer-object" title="Permalink to this headline">¶</a></h1>
+<p>A network can contain child networks. The network that contains child
+networks is called a network container. This object encapsulates an IPv6 network
+container object.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="ipv6networkcontainer.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to ipv6networkcontainer are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a nc object reference has the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Address of the network container</p></li>
+<li><p>CIDR for the network container</p></li>
+<li><p>Name of the network view</p></li>
+</ul>
+</div></blockquote>
+<p>Example: ipv6networkcontainer/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="ipv6networkcontainer.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="ipv6networkcontainer.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, network, network_view</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>network</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="auto-create-reversezone">
+<h3>auto_create_reversezone<a class="headerlink" href="ipv6networkcontainer.html#auto-create-reversezone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-auto-create-reversezone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.auto_create_reversezone">
+<span class="sig-name descname"><span class="pre">auto_create_reversezone</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.auto_create_reversezone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This flag controls whether reverse zones are automatically created
+when the network is added.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The auto_create_reversezone cannot be updated.</p>
+<p>auto_create_reversezone is not readable.</p>
+</section>
+<section id="cloud-info">
+<h3>cloud_info<a class="headerlink" href="ipv6networkcontainer.html#cloud-info" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-cloud-info"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.cloud_info">
+<span class="sig-name descname"><span class="pre">cloud_info</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.cloud_info" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Structure containing all cloud API related information for this object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-grid-cloudapi-info"><span class="std std-ref">Cloud Information</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="ipv6networkcontainer.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the network; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="ddns-domainname">
+<h3>ddns_domainname<a class="headerlink" href="ipv6networkcontainer.html#ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.ddns_domainname">
+<span class="sig-name descname"><span class="pre">ddns_domainname</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The dynamic DNS domain name the appliance uses specifically for
+DDNS updates for this network container.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_domainname is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-ddns-domainname"><span class="std std-ref">use_ddns_domainname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-enable-option-fqdn">
+<h3>ddns_enable_option_fqdn<a class="headerlink" href="ipv6networkcontainer.html#ddns-enable-option-fqdn" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-ddns-enable-option-fqdn"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.ddns_enable_option_fqdn">
+<span class="sig-name descname"><span class="pre">ddns_enable_option_fqdn</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.ddns_enable_option_fqdn" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use this method to set or retrieve the ddns_enable_option_fqdn flag of
+a DHCP IPv6 Network Container object. This method controls whether the
+FQDN option sent by the client is to be used, or if the server can
+automatically generate the FQDN.
+This setting overrides the upper-level settings.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_enable_option_fqdn is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-ddns-enable-option-fqdn"><span class="std std-ref">use_ddns_enable_option_fqdn</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-generate-hostname">
+<h3>ddns_generate_hostname<a class="headerlink" href="ipv6networkcontainer.html#ddns-generate-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-ddns-generate-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.ddns_generate_hostname">
+<span class="sig-name descname"><span class="pre">ddns_generate_hostname</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.ddns_generate_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this field is set to True, the DHCP server generates a hostname
+and updates DNS with it when the DHCP client request
+does not contain a hostname.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_generate_hostname is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-ddns-generate-hostname"><span class="std std-ref">use_ddns_generate_hostname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-server-always-updates">
+<h3>ddns_server_always_updates<a class="headerlink" href="ipv6networkcontainer.html#ddns-server-always-updates" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-ddns-server-always-updates"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.ddns_server_always_updates">
+<span class="sig-name descname"><span class="pre">ddns_server_always_updates</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.ddns_server_always_updates" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether the DHCP server is allowed to update DNS,
+regardless of the DHCP client requests.
+Note that changes for this field take effect only if
+ddns_enable_option_fqdn is True.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ddns-ttl">
+<h3>ddns_ttl<a class="headerlink" href="ipv6networkcontainer.html#ddns-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-ddns-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.ddns_ttl">
+<span class="sig-name descname"><span class="pre">ddns_ttl</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.ddns_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DNS update Time to Live (TTL) value of a DHCP network container
+object.</p>
+<p>The TTL is a <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents the duration, in seconds,
+for which the update is cached. Zero indicates that the update is not
+cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>0</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_ttl is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-ddns-ttl"><span class="std std-ref">use_ddns_ttl</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="delete-reason">
+<h3>delete_reason<a class="headerlink" href="ipv6networkcontainer.html#delete-reason" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-delete-reason"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.delete_reason">
+<span class="sig-name descname"><span class="pre">delete_reason</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.delete_reason" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The reason for deleting the RIR registration request.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>delete_reason is not readable.</p>
+</section>
+<section id="discover-now-status">
+<h3>discover_now_status<a class="headerlink" href="ipv6networkcontainer.html#discover-now-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-discover-now-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.discover_now_status">
+<span class="sig-name descname"><span class="pre">discover_now_status</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.discover_now_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Discover now status for this network container.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>COMPLETE</p></li>
+<li><p>FAILED</p></li>
+<li><p>NONE</p></li>
+<li><p>PENDING</p></li>
+<li><p>RUNNING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The discover_now_status cannot be updated.</p>
+<p>discover_now_status cannot be written.</p>
+</section>
+<section id="discovery-basic-poll-settings">
+<h3>discovery_basic_poll_settings<a class="headerlink" href="ipv6networkcontainer.html#discovery-basic-poll-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-discovery-basic-poll-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.discovery_basic_poll_settings">
+<span class="sig-name descname"><span class="pre">discovery_basic_poll_settings</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.discovery_basic_poll_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The discovery basic poll settings for this network container.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-discovery-basicpollsettings"><span class="std std-ref">Basic Poll Settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;auto_arp_refresh_before_switch_port_polling&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;cli_collection&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;complete_ping_sweep&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;credential_group&#39;</span><span class="p">:</span> <span class="s1">&#39;default&#39;</span><span class="p">,</span>
+<span class="s1">&#39;device_profile&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;netbios_scanning&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;polling_frequency_modifier&#39;</span><span class="p">:</span> <span class="s1">&#39;1&#39;</span><span class="p">,</span>
+<span class="s1">&#39;port_scanning&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;smart_subnet_ping_sweep&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;snmp_collection&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;switch_port_data_collection_polling&#39;</span><span class="p">:</span> <span class="s1">&#39;PERIODIC&#39;</span><span class="p">,</span>
+<span class="s1">&#39;switch_port_data_collection_polling_interval&#39;</span><span class="p">:</span> <span class="mi">3600</span><span class="p">,</span>
+<span class="s1">&#39;use_global_polling_frequency_modifier&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>discovery_basic_poll_settings is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-discovery-basic-polling-settings"><span class="std std-ref">use_discovery_basic_polling_settings</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="discovery-blackout-setting">
+<h3>discovery_blackout_setting<a class="headerlink" href="ipv6networkcontainer.html#discovery-blackout-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-discovery-blackout-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.discovery_blackout_setting">
+<span class="sig-name descname"><span class="pre">discovery_blackout_setting</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.discovery_blackout_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The discovery blackout setting for this network container.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-properties-blackoutsetting"><span class="std std-ref">Blackout Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;enable_blackout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>discovery_blackout_setting is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-blackout-setting"><span class="std std-ref">use_blackout_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="discovery-engine-type">
+<h3>discovery_engine_type<a class="headerlink" href="ipv6networkcontainer.html#discovery-engine-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-discovery-engine-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.discovery_engine_type">
+<span class="sig-name descname"><span class="pre">discovery_engine_type</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.discovery_engine_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network discovery engine type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NETMRI</p></li>
+<li><p>NETWORK_INSIGHT</p></li>
+<li><p>NONE</p></li>
+<li><p>UNKNOWN</p></li>
+<li><p>VDISCOVERY</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The discovery_engine_type cannot be updated.</p>
+<p>discovery_engine_type cannot be written.</p>
+</section>
+<section id="discovery-member">
+<h3>discovery_member<a class="headerlink" href="ipv6networkcontainer.html#discovery-member" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-discovery-member"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.discovery_member">
+<span class="sig-name descname"><span class="pre">discovery_member</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.discovery_member" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The member that will run discovery for this network
+container.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>discovery_member is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-enable-discovery"><span class="std std-ref">use_enable_discovery</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="domain-name-servers">
+<h3>domain_name_servers<a class="headerlink" href="ipv6networkcontainer.html#domain-name-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-domain-name-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.domain_name_servers">
+<span class="sig-name descname"><span class="pre">domain_name_servers</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.domain_name_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use this method to set or retrieve the dynamic DNS updates flag
+of a DHCP IPv6 Network Container object. The DHCP server can send DDNS
+updates to DNS servers in the same Grid and to external DNS servers.
+This setting overrides the member level settings.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is  supported only if you use JSON to access the WAPI.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>domain_name_servers is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-domain-name-servers"><span class="std std-ref">use_domain_name_servers</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-ddns">
+<h3>enable_ddns<a class="headerlink" href="ipv6networkcontainer.html#enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.enable_ddns">
+<span class="sig-name descname"><span class="pre">enable_ddns</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The dynamic DNS updates flag of a DHCP IPv6 network container object.
+If set to True, the DHCP server sends DDNS updates to DNS servers in
+the same Grid, and to external DNS servers.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_ddns is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-enable-ddns"><span class="std std-ref">use_enable_ddns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-discovery">
+<h3>enable_discovery<a class="headerlink" href="ipv6networkcontainer.html#enable-discovery" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-enable-discovery"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.enable_discovery">
+<span class="sig-name descname"><span class="pre">enable_discovery</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.enable_discovery" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether a discovery is enabled or not for this network
+container. When this is set to False, the network container discovery
+is disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_discovery is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-enable-discovery"><span class="std std-ref">use_enable_discovery</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-immediate-discovery">
+<h3>enable_immediate_discovery<a class="headerlink" href="ipv6networkcontainer.html#enable-immediate-discovery" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-enable-immediate-discovery"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.enable_immediate_discovery">
+<span class="sig-name descname"><span class="pre">enable_immediate_discovery</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.enable_immediate_discovery" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the discovery for the network container should be
+immediately enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_immediate_discovery is not readable.</p>
+</section>
+<section id="endpoint-sources">
+<h3>endpoint_sources<a class="headerlink" href="ipv6networkcontainer.html#endpoint-sources" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-endpoint-sources"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.endpoint_sources">
+<span class="sig-name descname"><span class="pre">endpoint_sources</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.endpoint_sources" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The endpoints that provides data for the DHCP IPv6 Network Container.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="pxgrid.endpoint.html"><span class="doc">pxgrid:endpoint</span></a> object array.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The endpoint_sources cannot be updated.</p>
+<p>endpoint_sources cannot be written.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="ipv6networkcontainer.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="federated-realms">
+<h3>federated_realms<a class="headerlink" href="ipv6networkcontainer.html#federated-realms" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-federated-realms"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.federated_realms">
+<span class="sig-name descname"><span class="pre">federated_realms</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.federated_realms" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the federated realms associated to this network container.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-federatedrealm"><span class="std std-ref">Federated Realms</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="last-rir-registration-update-sent">
+<h3>last_rir_registration_update_sent<a class="headerlink" href="ipv6networkcontainer.html#last-rir-registration-update-sent" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-last-rir-registration-update-sent"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.last_rir_registration_update_sent">
+<span class="sig-name descname"><span class="pre">last_rir_registration_update_sent</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.last_rir_registration_update_sent" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timestamp when the last RIR registration update was sent.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_rir_registration_update_sent cannot be updated.</p>
+<p>last_rir_registration_update_sent cannot be written.</p>
+</section>
+<section id="last-rir-registration-update-status">
+<h3>last_rir_registration_update_status<a class="headerlink" href="ipv6networkcontainer.html#last-rir-registration-update-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-last-rir-registration-update-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.last_rir_registration_update_status">
+<span class="sig-name descname"><span class="pre">last_rir_registration_update_status</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.last_rir_registration_update_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Last RIR registration update status.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_rir_registration_update_status cannot be updated.</p>
+<p>last_rir_registration_update_status cannot be written.</p>
+</section>
+<section id="logic-filter-rules">
+<h3>logic_filter_rules<a class="headerlink" href="ipv6networkcontainer.html#logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.logic_filter_rules">
+<span class="sig-name descname"><span class="pre">logic_filter_rules</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the logic filters to be applied on the this network
+container.</p>
+<p>This list corresponds to the match rules that are written to the dhcpd
+configuration file.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-logicfilterrule"><span class="std std-ref">Logic Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>logic_filter_rules is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-logic-filter-rules"><span class="std std-ref">use_logic_filter_rules</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="mgm-private">
+<h3>mgm_private<a class="headerlink" href="ipv6networkcontainer.html#mgm-private" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-mgm-private"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.mgm_private">
+<span class="sig-name descname"><span class="pre">mgm_private</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.mgm_private" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether this object is synchronized with the
+Multi-Grid Master. If this field is set to True, objects are not
+synchronized.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>mgm_private is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-mgm-private"><span class="std std-ref">use_mgm_private</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="mgm-private-overridable">
+<h3>mgm_private_overridable<a class="headerlink" href="ipv6networkcontainer.html#mgm-private-overridable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-mgm-private-overridable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.mgm_private_overridable">
+<span class="sig-name descname"><span class="pre">mgm_private_overridable</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.mgm_private_overridable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field is assumed to be True unless filled by any conforming
+objects, such as Network, IPv6 Network, Network Container, IPv6 Network
+Container, and Network View. This value is set to False if mgm_private
+is set to True in the parent object.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The mgm_private_overridable cannot be updated.</p>
+<p>mgm_private_overridable cannot be written.</p>
+</section>
+<section id="ms-ad-user-data">
+<h3>ms_ad_user_data<a class="headerlink" href="ipv6networkcontainer.html#ms-ad-user-data" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-ms-ad-user-data"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.ms_ad_user_data">
+<span class="sig-name descname"><span class="pre">ms_ad_user_data</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.ms_ad_user_data" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Microsoft Active Directory user related information.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-msserver-aduser-data"><span class="std std-ref">Active Directory User Data</span></a> struct.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ms_ad_user_data cannot be updated.</p>
+<p>ms_ad_user_data cannot be written.</p>
+</section>
+<section id="network">
+<h3>network<a class="headerlink" href="ipv6networkcontainer.html#network" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-network"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.network">
+<span class="sig-name descname"><span class="pre">network</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.network" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network address in <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a>/<a class="reference internal" href="../additional/glossary.html#glossary-cidr"><span class="std std-ref">CIDR</span></a> format. For
+regular expression searches, only the <a class="reference internal" href="../additional/glossary.html#glossary-ipv6addr"><span class="std std-ref">IPv6 Address</span></a> portion
+is supported. Searches for the <a class="reference internal" href="../additional/glossary.html#glossary-cidr"><span class="std std-ref">CIDR</span></a> portion is always an
+exact match.</p>
+<p>For example, both network containers 16::0/28 and 26::0/24 are matched
+by expression ‘.6’ and only 26::0/24 is matched by ‘.6/24’.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<blockquote>
+<div><blockquote>
+<div><p>The field also supports automatic selection of the next available
+network with selected CIDR in the specified IPv6 network or network
+container. You can specify the IPv6 network or network container in
+the following ways:</p>
+<p>Using a IPv6 network or network container WAPI reference:</p>
+<ul class="simple">
+<li><p>func:nextavailablenetwork:&lt;reference&gt;,&lt;CIDR&gt;</p></li>
+</ul>
+<p>Using a IPv6 network lookup (if the view is not specified, the
+default view will be used):</p>
+<ul class="simple">
+<li><p>func:nextavailablenetwork:&lt;network&gt;[,&lt;network view&gt;],&lt;CIDR&gt;</p></li>
+</ul>
+<p>Scheduled and approval operations are not supported when
+using the automatic network selection.</p>
+<p>If you specify a network view for automatic network selection,
+you should also add a network_view field in the object to be
+inserted with the same network view because the network view
+for automatic network selection is not used for the actual object
+insertion.</p>
+<p>If the grid has multiple network views, it is recommended to
+specify the network view information in the input data when
+calling the next_available_network function and also specify
+the same network view for the actual object insertion.</p>
+<p>NOTE: Automatic selection is supported only for JSON and XML
+requests.</p>
+<p>Examples:</p>
+<ul class="simple">
+<li><p>func:nextavailablenetwork:ipv6network/ZG54dfgsrDFEFfsfsLzA:1000::/8/default,16</p></li>
+<li><p>func:nextavailablenetwork:1000::/8,16</p></li>
+<li><p>func:nextavailablenetwork:1000::/8,external,16</p></li>
+</ul>
+</div></blockquote>
+<p>This field can also be retrieved from a function call as part of an object
+insertion. The supported function calls for this field are:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-next-available-network"><span class="std std-ref">the next_available_network function call in object ipv6networkcontainer</span></a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+</ul>
+</div></blockquote>
+<p>To find out if the function can be called when _object_parameters matches
+multiple objects, see the function documentation.</p>
+<p>The default parameters are passed to the specified function call and can be
+overridden by passing different values for the same parameter in
+_parameters.</p>
+<p>To execute the function call, a dictionary must be set in this field with
+the following parameters:</p>
+<blockquote>
+<div><table class="docutils align-default">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 17%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Mandatory</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Comment</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Y</p></td>
+<td><p><strong>_object_function</strong></p></td>
+<td><p>The name of the function.</p></td>
+</tr>
+<tr class="row-odd"><td><p>Y</p></td>
+<td><p><strong>_result_field</strong></p></td>
+<td><p>The field in which the function returns its result.</p></td>
+</tr>
+<tr class="row-even"><td><p>See comment</p></td>
+<td><p><strong>_object</strong></p></td>
+<td><p>The WAPI object type on which the function calls. Either _object or _object_ref must be set.</p></td>
+</tr>
+<tr class="row-odd"><td><p>See comment</p></td>
+<td><p><strong>_object_ref</strong></p></td>
+<td><p>A WAPI object reference on which the function calls. Either _object or _object_ref must be set.</p></td>
+</tr>
+<tr class="row-even"><td><p>N</p></td>
+<td><p><strong>_parameters</strong></p></td>
+<td><p>The parameters to be passed to the function.</p></td>
+</tr>
+<tr class="row-odd"><td><p>See comment</p></td>
+<td><p><strong>_object_parameters</strong></p></td>
+<td><p>The parameters used for the object search, mandatory if _object is set.</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p>As part of the insertion, the object identified by _object and
+_object_parameters will be fetched, and the function identified by
+_object_function will be called with the parameters specified in
+_parameters. The result of this function will be retrieved and the field of
+this function specified in _result_field will be extracted and used as the
+value for this field.</p>
+<p>Note that if the function call returns a list, and the field requires a
+single value, the first value on the list will be used.</p>
+<p>The following example uses a value for the ‘next_available_ip’ field in the
+9.0.0.0/8 network, excluding IP addresses 9.0.0.1 and 9.0.0.2:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s1">&#39;_object_function&#39;</span><span class="p">:</span> <span class="s1">&#39;next_available_ip&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;_parameters&#39;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">&#39;exclude&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;9.0.0.1&#39;</span><span class="p">,</span> <span class="s1">&#39;9.0.0.2&#39;</span><span class="p">],</span>
+    <span class="p">},</span>
+    <span class="s1">&#39;_result_field&#39;</span><span class="p">:</span> <span class="s1">&#39;ips&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;_object&#39;</span><span class="p">:</span> <span class="s1">&#39;network&#39;</span><span class="p">,</span>
+    <span class="s1">&#39;_object_parameters&#39;</span><span class="p">:</span> <span class="p">{</span>
+        <span class="s1">&#39;network&#39;</span><span class="p">:</span> <span class="s1">&#39;9.0.0.0/8&#39;</span><span class="p">,</span>
+        <span class="s1">&#39;network_view&#39;</span><span class="p">:</span> <span class="s1">&#39;newdefaultnv&#39;</span><span class="p">,</span>
+    <span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Note this function call might not be valid for this particular
+field, this is just an example.</p>
+</div></blockquote>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network is part of the base object.</p>
+</section>
+<section id="network-container">
+<h3>network_container<a class="headerlink" href="ipv6networkcontainer.html#network-container" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-network-container"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.network_container">
+<span class="sig-name descname"><span class="pre">network_container</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.network_container" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network container to which this network belongs, if any.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_container cannot be updated.</p>
+<p>network_container cannot be written.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="ipv6networkcontainer.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the network view in which this network resides.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The default DNS view</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view is part of the base object.</p>
+</section>
+<section id="options">
+<h3>options<a class="headerlink" href="ipv6networkcontainer.html#options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An array of <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> structs
+that lists the DHCP options associated with the object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="p">{</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;dhcp-lease-time&#39;</span><span class="p">,</span>
+<span class="s1">&#39;num&#39;</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+<span class="s1">&#39;use_option&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="s1">&#39;43200&#39;</span><span class="p">,</span>
+<span class="s1">&#39;vendor_class&#39;</span><span class="p">:</span> <span class="s1">&#39;DHCP&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>options is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-options"><span class="std std-ref">use_options</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="port-control-blackout-setting">
+<h3>port_control_blackout_setting<a class="headerlink" href="ipv6networkcontainer.html#port-control-blackout-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-port-control-blackout-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.port_control_blackout_setting">
+<span class="sig-name descname"><span class="pre">port_control_blackout_setting</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.port_control_blackout_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The port control blackout setting for this network container.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-properties-blackoutsetting"><span class="std std-ref">Blackout Setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;enable_blackout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>port_control_blackout_setting is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-blackout-setting"><span class="std std-ref">use_blackout_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="preferred-lifetime">
+<h3>preferred_lifetime<a class="headerlink" href="ipv6networkcontainer.html#preferred-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-preferred-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.preferred_lifetime">
+<span class="sig-name descname"><span class="pre">preferred_lifetime</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.preferred_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use this method to set or retrieve the preferred lifetime
+value of a DHCP IPv6 Network Container object.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>27000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>preferred_lifetime is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-preferred-lifetime"><span class="std std-ref">use_preferred_lifetime</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="restart-if-needed">
+<h3>restart_if_needed<a class="headerlink" href="ipv6networkcontainer.html#restart-if-needed" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-restart-if-needed"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.restart_if_needed">
+<span class="sig-name descname"><span class="pre">restart_if_needed</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.restart_if_needed" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Restarts the member service.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>restart_if_needed is not readable.</p>
+</section>
+<section id="rir">
+<h3>rir<a class="headerlink" href="ipv6networkcontainer.html#rir" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-rir"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.rir">
+<span class="sig-name descname"><span class="pre">rir</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.rir" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The registry (RIR) that allocated the IPv6 network container address
+space.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NONE</p></li>
+<li><p>RIPE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The rir cannot be updated.</p>
+<p>rir cannot be written.</p>
+</section>
+<section id="rir-organization">
+<h3>rir_organization<a class="headerlink" href="ipv6networkcontainer.html#rir-organization" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-rir-organization"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.rir_organization">
+<span class="sig-name descname"><span class="pre">rir_organization</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.rir_organization" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RIR organization associated with the IPv6 network container.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="rir-registration-action">
+<h3>rir_registration_action<a class="headerlink" href="ipv6networkcontainer.html#rir-registration-action" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-rir-registration-action"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.rir_registration_action">
+<span class="sig-name descname"><span class="pre">rir_registration_action</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.rir_registration_action" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The RIR registration action.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>CREATE</p></li>
+<li><p>DELETE</p></li>
+<li><p>MODIFY</p></li>
+<li><p>NONE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>rir_registration_action is not readable.</p>
+</section>
+<section id="rir-registration-status">
+<h3>rir_registration_status<a class="headerlink" href="ipv6networkcontainer.html#rir-registration-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-rir-registration-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.rir_registration_status">
+<span class="sig-name descname"><span class="pre">rir_registration_status</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.rir_registration_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The registration status of the IPv6 network container in RIR.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>NOT_REGISTERED</p></li>
+<li><p>REGISTERED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NOT_REGISTERED</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="same-port-control-discovery-blackout">
+<h3>same_port_control_discovery_blackout<a class="headerlink" href="ipv6networkcontainer.html#same-port-control-discovery-blackout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-same-port-control-discovery-blackout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.same_port_control_discovery_blackout">
+<span class="sig-name descname"><span class="pre">same_port_control_discovery_blackout</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.same_port_control_discovery_blackout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If the field is set to True, the discovery blackout setting will be
+used for port control blackout setting.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>same_port_control_discovery_blackout is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-blackout-setting"><span class="std std-ref">use_blackout_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="send-rir-request">
+<h3>send_rir_request<a class="headerlink" href="ipv6networkcontainer.html#send-rir-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-send-rir-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.send_rir_request">
+<span class="sig-name descname"><span class="pre">send_rir_request</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.send_rir_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to send the RIR registration request.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>send_rir_request is not readable.</p>
+</section>
+<section id="subscribe-settings">
+<h3>subscribe_settings<a class="headerlink" href="ipv6networkcontainer.html#subscribe-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-subscribe-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.subscribe_settings">
+<span class="sig-name descname"><span class="pre">subscribe_settings</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.subscribe_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DHCP IPv6 Network Container Cisco ISE subscribe settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-ciscoise-subscribesetting"><span class="std std-ref">Cisco ISE subscribe settings struct</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>subscribe_settings is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-subscribe-settings"><span class="std std-ref">use_subscribe_settings</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="unmanaged">
+<h3>unmanaged<a class="headerlink" href="ipv6networkcontainer.html#unmanaged" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-unmanaged"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.unmanaged">
+<span class="sig-name descname"><span class="pre">unmanaged</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.unmanaged" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the network container is unmanaged or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="update-dns-on-lease-renewal">
+<h3>update_dns_on_lease_renewal<a class="headerlink" href="ipv6networkcontainer.html#update-dns-on-lease-renewal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-update-dns-on-lease-renewal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.update_dns_on_lease_renewal">
+<span class="sig-name descname"><span class="pre">update_dns_on_lease_renewal</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.update_dns_on_lease_renewal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field controls whether the DHCP server updates DNS when a DHCP
+lease is renewed.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>update_dns_on_lease_renewal is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-update-dns-on-lease-renewal"><span class="std std-ref">use_update_dns_on_lease_renewal</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-blackout-setting">
+<h3>use_blackout_setting<a class="headerlink" href="ipv6networkcontainer.html#use-blackout-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-blackout-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_blackout_setting">
+<span class="sig-name descname"><span class="pre">use_blackout_setting</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_blackout_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: discovery_blackout_setting
+, port_control_blackout_setting, same_port_control_discovery_blackout</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-domainname">
+<h3>use_ddns_domainname<a class="headerlink" href="ipv6networkcontainer.html#use-ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_ddns_domainname">
+<span class="sig-name descname"><span class="pre">use_ddns_domainname</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_domainname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-enable-option-fqdn">
+<h3>use_ddns_enable_option_fqdn<a class="headerlink" href="ipv6networkcontainer.html#use-ddns-enable-option-fqdn" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-ddns-enable-option-fqdn"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_ddns_enable_option_fqdn">
+<span class="sig-name descname"><span class="pre">use_ddns_enable_option_fqdn</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_ddns_enable_option_fqdn" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_enable_option_fqdn</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-generate-hostname">
+<h3>use_ddns_generate_hostname<a class="headerlink" href="ipv6networkcontainer.html#use-ddns-generate-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-ddns-generate-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_ddns_generate_hostname">
+<span class="sig-name descname"><span class="pre">use_ddns_generate_hostname</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_ddns_generate_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_generate_hostname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-ttl">
+<h3>use_ddns_ttl<a class="headerlink" href="ipv6networkcontainer.html#use-ddns-ttl" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-ddns-ttl"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_ddns_ttl">
+<span class="sig-name descname"><span class="pre">use_ddns_ttl</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_ddns_ttl" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_ttl</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-discovery-basic-polling-settings">
+<h3>use_discovery_basic_polling_settings<a class="headerlink" href="ipv6networkcontainer.html#use-discovery-basic-polling-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-discovery-basic-polling-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_discovery_basic_polling_settings">
+<span class="sig-name descname"><span class="pre">use_discovery_basic_polling_settings</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_discovery_basic_polling_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: discovery_basic_poll_settings</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-domain-name-servers">
+<h3>use_domain_name_servers<a class="headerlink" href="ipv6networkcontainer.html#use-domain-name-servers" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-domain-name-servers"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_domain_name_servers">
+<span class="sig-name descname"><span class="pre">use_domain_name_servers</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_domain_name_servers" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: domain_name_servers</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-ddns">
+<h3>use_enable_ddns<a class="headerlink" href="ipv6networkcontainer.html#use-enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_enable_ddns">
+<span class="sig-name descname"><span class="pre">use_enable_ddns</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_ddns</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-discovery">
+<h3>use_enable_discovery<a class="headerlink" href="ipv6networkcontainer.html#use-enable-discovery" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-enable-discovery"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_enable_discovery">
+<span class="sig-name descname"><span class="pre">use_enable_discovery</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_enable_discovery" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: discovery_member
+, enable_discovery</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-logic-filter-rules">
+<h3>use_logic_filter_rules<a class="headerlink" href="ipv6networkcontainer.html#use-logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_logic_filter_rules">
+<span class="sig-name descname"><span class="pre">use_logic_filter_rules</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: logic_filter_rules</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-mgm-private">
+<h3>use_mgm_private<a class="headerlink" href="ipv6networkcontainer.html#use-mgm-private" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-mgm-private"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_mgm_private">
+<span class="sig-name descname"><span class="pre">use_mgm_private</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_mgm_private" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: mgm_private</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-options">
+<h3>use_options<a class="headerlink" href="ipv6networkcontainer.html#use-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_options">
+<span class="sig-name descname"><span class="pre">use_options</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: options</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-preferred-lifetime">
+<h3>use_preferred_lifetime<a class="headerlink" href="ipv6networkcontainer.html#use-preferred-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-preferred-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_preferred_lifetime">
+<span class="sig-name descname"><span class="pre">use_preferred_lifetime</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_preferred_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: preferred_lifetime</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-subscribe-settings">
+<h3>use_subscribe_settings<a class="headerlink" href="ipv6networkcontainer.html#use-subscribe-settings" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-subscribe-settings"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_subscribe_settings">
+<span class="sig-name descname"><span class="pre">use_subscribe_settings</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_subscribe_settings" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: subscribe_settings</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-update-dns-on-lease-renewal">
+<h3>use_update_dns_on_lease_renewal<a class="headerlink" href="ipv6networkcontainer.html#use-update-dns-on-lease-renewal" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-update-dns-on-lease-renewal"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_update_dns_on_lease_renewal">
+<span class="sig-name descname"><span class="pre">use_update_dns_on_lease_renewal</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_update_dns_on_lease_renewal" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: update_dns_on_lease_renewal</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-valid-lifetime">
+<h3>use_valid_lifetime<a class="headerlink" href="ipv6networkcontainer.html#use-valid-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-valid-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_valid_lifetime">
+<span class="sig-name descname"><span class="pre">use_valid_lifetime</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_valid_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: valid_lifetime</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-zone-associations">
+<h3>use_zone_associations<a class="headerlink" href="ipv6networkcontainer.html#use-zone-associations" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-use-zone-associations"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.use_zone_associations">
+<span class="sig-name descname"><span class="pre">use_zone_associations</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.use_zone_associations" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: zone_associations</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="utilization">
+<h3>utilization<a class="headerlink" href="ipv6networkcontainer.html#utilization" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-utilization"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.utilization">
+<span class="sig-name descname"><span class="pre">utilization</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.utilization" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The network container utilization in percentage.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The utilization cannot be updated.</p>
+<p>utilization cannot be written.</p>
+</section>
+<section id="valid-lifetime">
+<h3>valid_lifetime<a class="headerlink" href="ipv6networkcontainer.html#valid-lifetime" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-valid-lifetime"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.valid_lifetime">
+<span class="sig-name descname"><span class="pre">valid_lifetime</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.valid_lifetime" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use this method to set or retrieve the valid lifetime
+value of a DHCP IPv6 Network Container object.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>43200</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>valid_lifetime is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-valid-lifetime"><span class="std std-ref">use_valid_lifetime</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="zone-associations">
+<h3>zone_associations<a class="headerlink" href="ipv6networkcontainer.html#zone-associations" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-zone-associations"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.zone_associations">
+<span class="sig-name descname"><span class="pre">zone_associations</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.zone_associations" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The list of zones associated with this network container.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-zoneassociation"><span class="std std-ref">Zone association</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>zone_associations is associated with the field <a class="reference internal" href="ipv6networkcontainer.html#ipv6networkcontainer-use-zone-associations"><span class="std std-ref">use_zone_associations</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="ipv6networkcontainer.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="next-available-network">
+<span id="ipv6networkcontainer-next-available-network"></span><h3>next_available_network<a class="headerlink" href="ipv6networkcontainer.html#next-available-network" title="Permalink to this headline">¶</a></h3>
+<p>This function will retrieve the next available network
+in the network container.</p>
+<p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>cidr</strong> ( Unsigned integer. )
+The <a class="reference internal" href="../additional/glossary.html#glossary-cidr"><span class="std std-ref">CIDR</span></a> of the requested network(s). This is a required
+parameter.</p>
+<p><strong>exclude</strong> ( String array. )
+An array of networks you want to exclude from the results.</p>
+<p><strong>num</strong> ( Unsigned integer. )
+The number of networks you are requesting.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>networks</strong> ( String array. )
+The requested network(s).</p>
+</section>
+</section>
+<section id="delete-arguments">
+<h2>Delete arguments<a class="headerlink" href="ipv6networkcontainer.html#delete-arguments" title="Permalink to this headline">¶</a></h2>
+<p>These fields are used only as delete arguments. They are not actual members of the object and therefore will never be returned by the server with this name unless they are nested return fields.</p>
+<section id="remove-subnets">
+<h3>remove_subnets<a class="headerlink" href="ipv6networkcontainer.html#remove-subnets" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="ipv6networkcontainer-remove-subnets"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="ipv6networkcontainer.remove_subnets">
+<span class="sig-name descname"><span class="pre">remove_subnets</span></span><a class="headerlink" href="ipv6networkcontainer.html#ipv6networkcontainer.remove_subnets" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Remove subnets delete option. Determines whether all child objects
+should be removed alongside with the IPv6 network container or
+child objects should be assigned to another parental container.
+By default child objects are deleted with this network container.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Notes</strong></p>
+<p>remove_subnets is a delete argument.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="ipv6networkcontainer.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>auto_create_reversezone</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloud_info</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_domainname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_enable_option_fqdn</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_generate_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_server_always_updates</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_ttl</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>delete_reason</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>discover_now_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>discovery_basic_poll_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>discovery_blackout_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>discovery_engine_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>discovery_member</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>domain_name_servers</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_discovery</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_immediate_discovery</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>endpoint_sources</p></td>
+<td><p>[obj]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>federated_realms</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_rir_registration_update_sent</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>last_rir_registration_update_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>logic_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>mgm_private</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>mgm_private_overridable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ms_ad_user_data</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>network</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network_container</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>port_control_blackout_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>preferred_lifetime</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>restart_if_needed</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rir</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>rir_organization</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>rir_registration_action</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rir_registration_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>same_port_control_discovery_blackout</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>send_rir_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>subscribe_settings</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>unmanaged</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>update_dns_on_lease_renewal</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_blackout_setting</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_domainname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_enable_option_fqdn</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ddns_generate_hostname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_ttl</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_discovery_basic_polling_settings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_domain_name_servers</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_enable_discovery</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_logic_filter_rules</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_mgm_private</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_options</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_preferred_lifetime</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_subscribe_settings</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_update_dns_on_lease_renewal</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_valid_lifetime</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_zone_associations</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>utilization</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>valid_lifetime</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>zone_associations</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="delete-arguments-list">
+<h2>Delete Arguments List<a class="headerlink" href="ipv6networkcontainer.html#delete-arguments-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 79%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>remove_subnets</p></td>
+<td><p>Bool</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="ipv6networkcontainer.html#">ipv6networkcontainer : DHCP IPv6NetworkContainer object.</a><ul>
+<li><a class="reference internal" href="ipv6networkcontainer.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="ipv6networkcontainer.html#auto-create-reversezone">auto_create_reversezone</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#cloud-info">cloud_info</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#comment">comment</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#ddns-domainname">ddns_domainname</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#ddns-enable-option-fqdn">ddns_enable_option_fqdn</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#ddns-generate-hostname">ddns_generate_hostname</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#ddns-server-always-updates">ddns_server_always_updates</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#ddns-ttl">ddns_ttl</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#delete-reason">delete_reason</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#discover-now-status">discover_now_status</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#discovery-basic-poll-settings">discovery_basic_poll_settings</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#discovery-blackout-setting">discovery_blackout_setting</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#discovery-engine-type">discovery_engine_type</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#discovery-member">discovery_member</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#domain-name-servers">domain_name_servers</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#enable-ddns">enable_ddns</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#enable-discovery">enable_discovery</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#enable-immediate-discovery">enable_immediate_discovery</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#endpoint-sources">endpoint_sources</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#federated-realms">federated_realms</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#last-rir-registration-update-sent">last_rir_registration_update_sent</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#last-rir-registration-update-status">last_rir_registration_update_status</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#logic-filter-rules">logic_filter_rules</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#mgm-private">mgm_private</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#mgm-private-overridable">mgm_private_overridable</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#ms-ad-user-data">ms_ad_user_data</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#network">network</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#network-container">network_container</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#options">options</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#port-control-blackout-setting">port_control_blackout_setting</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#preferred-lifetime">preferred_lifetime</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#restart-if-needed">restart_if_needed</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#rir">rir</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#rir-organization">rir_organization</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#rir-registration-action">rir_registration_action</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#rir-registration-status">rir_registration_status</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#same-port-control-discovery-blackout">same_port_control_discovery_blackout</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#send-rir-request">send_rir_request</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#subscribe-settings">subscribe_settings</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#unmanaged">unmanaged</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#update-dns-on-lease-renewal">update_dns_on_lease_renewal</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-blackout-setting">use_blackout_setting</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-ddns-domainname">use_ddns_domainname</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-ddns-enable-option-fqdn">use_ddns_enable_option_fqdn</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-ddns-generate-hostname">use_ddns_generate_hostname</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-ddns-ttl">use_ddns_ttl</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-discovery-basic-polling-settings">use_discovery_basic_polling_settings</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-domain-name-servers">use_domain_name_servers</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-enable-ddns">use_enable_ddns</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-enable-discovery">use_enable_discovery</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-logic-filter-rules">use_logic_filter_rules</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-mgm-private">use_mgm_private</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-options">use_options</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-preferred-lifetime">use_preferred_lifetime</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-subscribe-settings">use_subscribe_settings</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-valid-lifetime">use_valid_lifetime</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#use-zone-associations">use_zone_associations</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#utilization">utilization</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#valid-lifetime">valid_lifetime</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#zone-associations">zone_associations</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="ipv6networkcontainer.html#next-available-network">next_available_network</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#delete-arguments">Delete arguments</a><ul>
+<li><a class="reference internal" href="ipv6networkcontainer.html#remove-subnets">remove_subnets</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#fields-list">Fields List</a></li>
+<li><a class="reference internal" href="ipv6networkcontainer.html#delete-arguments-list">Delete Arguments List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="ipv6network.html"
+                        title="previous chapter">ipv6network : DHCP IPv6Network object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="ipv6networktemplate.html"
+                        title="next chapter">ipv6networktemplate : DHCP IPv6 network template object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ipv6networktemplate.html" title="ipv6networktemplate : DHCP IPv6 network template object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="ipv6network.html" title="ipv6network : DHCP IPv6Network object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="ipv6networkcontainer.html">ipv6networkcontainer : DHCP IPv6NetworkContainer object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

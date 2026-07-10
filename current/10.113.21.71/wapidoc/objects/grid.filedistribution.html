@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid:filedistribution : Grid file distribution object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:license_pool : Grid License Pool object." href="grid.license_pool.html" />
+    <link rel="prev" title="grid:dns : Grid DNS properties object." href="grid.dns.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.license_pool.html" title="grid:license_pool : Grid License Pool object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grid.dns.html" title="grid:dns : Grid DNS properties object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.filedistribution.html">grid:filedistribution : Grid file distribution object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid:filedistribution"></span><section id="grid-filedistribution-grid-file-distribution-object">
+<h1>grid:filedistribution : Grid file distribution object.<a class="headerlink" href="grid.filedistribution.html#grid-filedistribution-grid-file-distribution-object" title="Permalink to this headline">¶</a></h1>
+<p>The Grid file distribution object represents the file distribution storage
+limit configuration and global file distribution statistics.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.filedistribution.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid:filedistribution are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the Grid file distribution object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the Grid</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>grid:filedistribution/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:Infoblox</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.filedistribution.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.filedistribution.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>allow_uploads, current_usage, global_status, name, storage_limit</strong>.</p>
+<section id="allow-uploads">
+<h3>allow_uploads<a class="headerlink" href="grid.filedistribution.html#allow-uploads" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-filedistribution-allow-uploads"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:filedistribution.allow_uploads">
+<span class="sig-name descname"><span class="pre">allow_uploads</span></span><a class="headerlink" href="grid.filedistribution.html#grid:filedistribution.allow_uploads" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the uploads to Grid members are allowed.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The allow_uploads is part of the base object.</p>
+</section>
+<section id="backup-storage">
+<h3>backup_storage<a class="headerlink" href="grid.filedistribution.html#backup-storage" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-filedistribution-backup-storage"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:filedistribution.backup_storage">
+<span class="sig-name descname"><span class="pre">backup_storage</span></span><a class="headerlink" href="grid.filedistribution.html#grid:filedistribution.backup_storage" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether to include distributed files in the backup.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="current-usage">
+<h3>current_usage<a class="headerlink" href="grid.filedistribution.html#current-usage" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-filedistribution-current-usage"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:filedistribution.current_usage">
+<span class="sig-name descname"><span class="pre">current_usage</span></span><a class="headerlink" href="grid.filedistribution.html#grid:filedistribution.current_usage" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value is the percentage of the allocated TFTP storage space that
+is used, expressed in tenth of a percent. Valid values are
+from 0 to 1000.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The current_usage is part of the base object.</p>
+<p>The current_usage cannot be updated.</p>
+<p>current_usage cannot be written.</p>
+</section>
+<section id="enable-anonymous-ftp">
+<h3>enable_anonymous_ftp<a class="headerlink" href="grid.filedistribution.html#enable-anonymous-ftp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-filedistribution-enable-anonymous-ftp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:filedistribution.enable_anonymous_ftp">
+<span class="sig-name descname"><span class="pre">enable_anonymous_ftp</span></span><a class="headerlink" href="grid.filedistribution.html#grid:filedistribution.enable_anonymous_ftp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the FTP anonymous login is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="global-status">
+<h3>global_status<a class="headerlink" href="grid.filedistribution.html#global-status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-filedistribution-global-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:filedistribution.global_status">
+<span class="sig-name descname"><span class="pre">global_status</span></span><a class="headerlink" href="grid.filedistribution.html#grid:filedistribution.global_status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid file distribution global status.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>FAILED</p></li>
+<li><p>INACTIVE</p></li>
+<li><p>UNKNOWN</p></li>
+<li><p>WARNING</p></li>
+<li><p>WORKING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The global_status is part of the base object.</p>
+<p>The global_status cannot be updated.</p>
+<p>global_status cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="grid.filedistribution.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-filedistribution-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:filedistribution.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="grid.filedistribution.html#grid:filedistribution.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="storage-limit">
+<h3>storage_limit<a class="headerlink" href="grid.filedistribution.html#storage-limit" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-filedistribution-storage-limit"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:filedistribution.storage_limit">
+<span class="sig-name descname"><span class="pre">storage_limit</span></span><a class="headerlink" href="grid.filedistribution.html#grid:filedistribution.storage_limit" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Maximum storage in megabytes allowed on the Grid.
+The maximum storage space allowed for all file distribution services on
+a Grid is equal to the storage space allowed to the Grid member with
+the smallest amount of space allowed.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>500</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The storage_limit is part of the base object.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.filedistribution.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>allow_uploads</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>backup_storage</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>current_usage</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_anonymous_ftp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>global_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>storage_limit</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.filedistribution.html#">grid:filedistribution : Grid file distribution object.</a><ul>
+<li><a class="reference internal" href="grid.filedistribution.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.filedistribution.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.filedistribution.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.filedistribution.html#allow-uploads">allow_uploads</a></li>
+<li><a class="reference internal" href="grid.filedistribution.html#backup-storage">backup_storage</a></li>
+<li><a class="reference internal" href="grid.filedistribution.html#current-usage">current_usage</a></li>
+<li><a class="reference internal" href="grid.filedistribution.html#enable-anonymous-ftp">enable_anonymous_ftp</a></li>
+<li><a class="reference internal" href="grid.filedistribution.html#global-status">global_status</a></li>
+<li><a class="reference internal" href="grid.filedistribution.html#name">name</a></li>
+<li><a class="reference internal" href="grid.filedistribution.html#storage-limit">storage_limit</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.filedistribution.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="grid.dns.html"
+                        title="previous chapter">grid:dns : Grid DNS properties object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.license_pool.html"
+                        title="next chapter">grid:license_pool : Grid License Pool object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.license_pool.html" title="grid:license_pool : Grid License Pool object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grid.dns.html" title="grid:dns : Grid DNS properties object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.filedistribution.html">grid:filedistribution : Grid file distribution object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

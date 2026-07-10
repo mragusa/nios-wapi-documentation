@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>threatinsight:insight_allowlist : Threat insight allowlist object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="threatinsight:moduleset : Threat insight module set object." href="threatinsight.moduleset.html" />
+    <link rel="prev" title="threatinsight:cloudclient : Threat Insight Cloud Client object." href="threatinsight.cloudclient.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="threatinsight.moduleset.html" title="threatinsight:moduleset : Threat insight module set object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="threatinsight.cloudclient.html" title="threatinsight:cloudclient : Threat Insight Cloud Client object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="threatinsight.insight_allowlist.html">threatinsight:insight_allowlist : Threat insight allowlist object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-threatinsight:insight_allowlist"></span><section id="threatinsight-insight-allowlist-threat-insight-allowlist-object">
+<h1>threatinsight:insight_allowlist : Threat insight allowlist object.<a class="headerlink" href="threatinsight.insight_allowlist.html#threatinsight-insight-allowlist-threat-insight-allowlist-object" title="Permalink to this headline">¶</a></h1>
+<p>The threat insight allowlist object contains trusted domains on which
+NIOS allows DNS traffic.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="threatinsight.insight_allowlist.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to threatinsight:insight_allowlist are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the threat insight allowlist object reference has
+the following components:</p>
+<ul class="simple">
+<li><p>The fully-qualified domain name (FQDN) of the threat insight allowlist</p></li>
+</ul>
+<dl class="simple">
+<dt>Example:</dt><dd><p>threatinsight:insight_allowlist/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:allowlist.com</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="threatinsight.insight_allowlist.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="threatinsight.insight_allowlist.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>version</strong>.</p>
+<section id="version">
+<h3>version<a class="headerlink" href="threatinsight.insight_allowlist.html#version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="threatinsight-insight-allowlist-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="threatinsight:insight_allowlist.version">
+<span class="sig-name descname"><span class="pre">version</span></span><a class="headerlink" href="threatinsight.insight_allowlist.html#threatinsight:insight_allowlist.version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Allowlist version string.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The version is part of the base object.</p>
+<p>The version cannot be updated.</p>
+<p>version cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="threatinsight.insight_allowlist.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="threatinsight.insight_allowlist.html#">threatinsight:insight_allowlist : Threat insight allowlist object.</a><ul>
+<li><a class="reference internal" href="threatinsight.insight_allowlist.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="threatinsight.insight_allowlist.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="threatinsight.insight_allowlist.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="threatinsight.insight_allowlist.html#version">version</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="threatinsight.insight_allowlist.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="threatinsight.cloudclient.html"
+                        title="previous chapter">threatinsight:cloudclient : Threat Insight Cloud Client object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="threatinsight.moduleset.html"
+                        title="next chapter">threatinsight:moduleset : Threat insight module set object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="threatinsight.moduleset.html" title="threatinsight:moduleset : Threat insight module set object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="threatinsight.cloudclient.html" title="threatinsight:cloudclient : Threat Insight Cloud Client object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="threatinsight.insight_allowlist.html">threatinsight:insight_allowlist : Threat insight allowlist object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

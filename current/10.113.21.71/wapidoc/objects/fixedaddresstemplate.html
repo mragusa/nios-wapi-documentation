@@ -1,0 +1,894 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>fixedaddresstemplate : The fixed address template object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="ftpuser : FTP user object." href="ftpuser.html" />
+    <link rel="prev" title="fixedaddress : DHCP Fixed Address object." href="fixedaddress.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ftpuser.html" title="ftpuser : FTP user object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="fixedaddress.html" title="fixedaddress : DHCP Fixed Address object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="fixedaddresstemplate.html">fixedaddresstemplate : The fixed address template object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-fixedaddresstemplate"></span><section id="fixedaddresstemplate-the-fixed-address-template-object">
+<h1>fixedaddresstemplate : The fixed address template object.<a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate-the-fixed-address-template-object" title="Permalink to this headline">¶</a></h1>
+<p>The fixed address template used to create a fixed address objects in a
+quick and consistent way. Fixed address object created from a fixed
+address template will inherit most properties defined in fixed address
+template object so most of the fixed address template properties are
+the same as the fixed address object properties.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="fixedaddresstemplate.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to fixedaddresstemplate are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of a DHCP Fixed Address template object reference has
+the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the fixed address template</p></li>
+</ul>
+</div></blockquote>
+<p>Example: fixedaddresstemplate/ZG5zLmJpbmRfY25h:template_name</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="fixedaddresstemplate.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="fixedaddresstemplate.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="bootfile">
+<h3>bootfile<a class="headerlink" href="fixedaddresstemplate.html#bootfile" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-bootfile"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.bootfile">
+<span class="sig-name descname"><span class="pre">bootfile</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.bootfile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The boot file name for the fixed address. You can configure the
+DHCP server to support clients that use the boot file name option
+in their DHCPREQUEST messages.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>bootfile is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-bootfile"><span class="std std-ref">use_bootfile</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="bootserver">
+<h3>bootserver<a class="headerlink" href="fixedaddresstemplate.html#bootserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-bootserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.bootserver">
+<span class="sig-name descname"><span class="pre">bootserver</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.bootserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The boot server address for the fixed address. You can specify the name
+and/or IP address of the boot server that the host needs to boot.</p>
+<p>The boot server <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> or name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>bootserver is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-bootserver"><span class="std std-ref">use_bootserver</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="fixedaddresstemplate.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A descriptive comment of a fixed address template object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="ddns-domainname">
+<h3>ddns_domainname<a class="headerlink" href="fixedaddresstemplate.html#ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.ddns_domainname">
+<span class="sig-name descname"><span class="pre">ddns_domainname</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The dynamic DNS domain name the appliance uses specifically for
+DDNS updates for this fixed address.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ddns_domainname is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-ddns-domainname"><span class="std std-ref">use_ddns_domainname</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="ddns-hostname">
+<h3>ddns_hostname<a class="headerlink" href="fixedaddresstemplate.html#ddns-hostname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-ddns-hostname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.ddns_hostname">
+<span class="sig-name descname"><span class="pre">ddns_hostname</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.ddns_hostname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The DDNS host name for this fixed address.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="deny-bootp">
+<h3>deny_bootp<a class="headerlink" href="fixedaddresstemplate.html#deny-bootp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-deny-bootp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.deny_bootp">
+<span class="sig-name descname"><span class="pre">deny_bootp</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.deny_bootp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if BOOTP settings are disabled and BOOTP
+requests will be denied.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>deny_bootp is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-deny-bootp"><span class="std std-ref">use_deny_bootp</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-ddns">
+<h3>enable_ddns<a class="headerlink" href="fixedaddresstemplate.html#enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.enable_ddns">
+<span class="sig-name descname"><span class="pre">enable_ddns</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the DHCP server sends DDNS updates to DNS servers
+in the same Grid, and to external DNS servers.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>enable_ddns is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-enable-ddns"><span class="std std-ref">use_enable_ddns</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="enable-pxe-lease-time">
+<h3>enable_pxe_lease_time<a class="headerlink" href="fixedaddresstemplate.html#enable-pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-enable-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.enable_pxe_lease_time">
+<span class="sig-name descname"><span class="pre">enable_pxe_lease_time</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.enable_pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set this to True if you want the DHCP server to use a different lease
+time for PXE clients.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="fixedaddresstemplate.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="ignore-dhcp-option-list-request">
+<h3>ignore_dhcp_option_list_request<a class="headerlink" href="fixedaddresstemplate.html#ignore-dhcp-option-list-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-ignore-dhcp-option-list-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.ignore_dhcp_option_list_request">
+<span class="sig-name descname"><span class="pre">ignore_dhcp_option_list_request</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.ignore_dhcp_option_list_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>If this field is set to False, the appliance returns all DHCP
+options the client is eligible to receive, rather than only
+the list of options the client has requested.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>ignore_dhcp_option_list_request is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-ignore-dhcp-option-list-request"><span class="std std-ref">use_ignore_dhcp_option_list_request</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="logic-filter-rules">
+<h3>logic_filter_rules<a class="headerlink" href="fixedaddresstemplate.html#logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.logic_filter_rules">
+<span class="sig-name descname"><span class="pre">logic_filter_rules</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This field contains the logic filters to be applied on
+this fixed address.</p>
+<p>This list corresponds to the match rules
+that are written to the dhcpd configuration file.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-logicfilterrule"><span class="std std-ref">Logic Filter rule</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>logic_filter_rules is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-logic-filter-rules"><span class="std std-ref">use_logic_filter_rules</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="fixedaddresstemplate.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of a fixed address template object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="nextserver">
+<h3>nextserver<a class="headerlink" href="fixedaddresstemplate.html#nextserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-nextserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.nextserver">
+<span class="sig-name descname"><span class="pre">nextserver</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.nextserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name in <a class="reference internal" href="../additional/glossary.html#glossary-fqdn"><span class="std std-ref">FQDN</span></a> and/or <a class="reference internal" href="../additional/glossary.html#glossary-ipv4addr"><span class="std std-ref">IPv4 Address</span></a> format
+of the next server that the host needs to boot.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>nextserver is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-nextserver"><span class="std std-ref">use_nextserver</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="number-of-addresses">
+<h3>number_of_addresses<a class="headerlink" href="fixedaddresstemplate.html#number-of-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-number-of-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.number_of_addresses">
+<span class="sig-name descname"><span class="pre">number_of_addresses</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.number_of_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of addresses for this fixed address.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="offset">
+<h3>offset<a class="headerlink" href="fixedaddresstemplate.html#offset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-offset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.offset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The start address offset for this fixed address.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="options">
+<h3>options<a class="headerlink" href="fixedaddresstemplate.html#options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.options">
+<span class="sig-name descname"><span class="pre">options</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>An array of <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> structs
+that lists the DHCP options associated with the object.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dhcpoption"><span class="std std-ref">DHCP option</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span> <span class="p">{</span> <span class="s1">&#39;name&#39;</span><span class="p">:</span> <span class="s1">&#39;dhcp-lease-time&#39;</span><span class="p">,</span>
+<span class="s1">&#39;num&#39;</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+<span class="s1">&#39;use_option&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;value&#39;</span><span class="p">:</span> <span class="s1">&#39;43200&#39;</span><span class="p">,</span>
+<span class="s1">&#39;vendor_class&#39;</span><span class="p">:</span> <span class="s1">&#39;DHCP&#39;</span><span class="p">}]</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>options is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-options"><span class="std std-ref">use_options</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="pxe-lease-time">
+<h3>pxe_lease_time<a class="headerlink" href="fixedaddresstemplate.html#pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.pxe_lease_time">
+<span class="sig-name descname"><span class="pre">pxe_lease_time</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The PXE lease time value for a DHCP Fixed Address object. Some hosts
+use PXE (Preboot Execution Environment) to boot remotely from a server.
+To better manage your IP resources, set a different lease time for PXE
+boot requests. You can configure the DHCP server to allocate an IP
+address with a shorter lease time to hosts that send PXE boot requests,
+so IP addresses are not leased longer than necessary.</p>
+<p>A <a class="reference internal" href="../additional/glossary.html#glossary-uint"><span class="std std-ref">32-bit unsigned integer</span></a> that represents the duration, in seconds, for which
+the update is cached. Zero indicates that the update is not cached.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>pxe_lease_time is associated with the field <a class="reference internal" href="fixedaddresstemplate.html#fixedaddresstemplate-use-pxe-lease-time"><span class="std std-ref">use_pxe_lease_time</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-bootfile">
+<h3>use_bootfile<a class="headerlink" href="fixedaddresstemplate.html#use-bootfile" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-bootfile"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_bootfile">
+<span class="sig-name descname"><span class="pre">use_bootfile</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_bootfile" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: bootfile</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-bootserver">
+<h3>use_bootserver<a class="headerlink" href="fixedaddresstemplate.html#use-bootserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-bootserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_bootserver">
+<span class="sig-name descname"><span class="pre">use_bootserver</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_bootserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: bootserver</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ddns-domainname">
+<h3>use_ddns_domainname<a class="headerlink" href="fixedaddresstemplate.html#use-ddns-domainname" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-ddns-domainname"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_ddns_domainname">
+<span class="sig-name descname"><span class="pre">use_ddns_domainname</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_ddns_domainname" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ddns_domainname</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-deny-bootp">
+<h3>use_deny_bootp<a class="headerlink" href="fixedaddresstemplate.html#use-deny-bootp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-deny-bootp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_deny_bootp">
+<span class="sig-name descname"><span class="pre">use_deny_bootp</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_deny_bootp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: deny_bootp</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-enable-ddns">
+<h3>use_enable_ddns<a class="headerlink" href="fixedaddresstemplate.html#use-enable-ddns" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-enable-ddns"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_enable_ddns">
+<span class="sig-name descname"><span class="pre">use_enable_ddns</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_enable_ddns" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: enable_ddns</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-ignore-dhcp-option-list-request">
+<h3>use_ignore_dhcp_option_list_request<a class="headerlink" href="fixedaddresstemplate.html#use-ignore-dhcp-option-list-request" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-ignore-dhcp-option-list-request"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_ignore_dhcp_option_list_request">
+<span class="sig-name descname"><span class="pre">use_ignore_dhcp_option_list_request</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_ignore_dhcp_option_list_request" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: ignore_dhcp_option_list_request</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-logic-filter-rules">
+<h3>use_logic_filter_rules<a class="headerlink" href="fixedaddresstemplate.html#use-logic-filter-rules" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-logic-filter-rules"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_logic_filter_rules">
+<span class="sig-name descname"><span class="pre">use_logic_filter_rules</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_logic_filter_rules" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: logic_filter_rules</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-nextserver">
+<h3>use_nextserver<a class="headerlink" href="fixedaddresstemplate.html#use-nextserver" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-nextserver"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_nextserver">
+<span class="sig-name descname"><span class="pre">use_nextserver</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_nextserver" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: nextserver</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-options">
+<h3>use_options<a class="headerlink" href="fixedaddresstemplate.html#use-options" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-options"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_options">
+<span class="sig-name descname"><span class="pre">use_options</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_options" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: options</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-pxe-lease-time">
+<h3>use_pxe_lease_time<a class="headerlink" href="fixedaddresstemplate.html#use-pxe-lease-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="fixedaddresstemplate-use-pxe-lease-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="fixedaddresstemplate.use_pxe_lease_time">
+<span class="sig-name descname"><span class="pre">use_pxe_lease_time</span></span><a class="headerlink" href="fixedaddresstemplate.html#fixedaddresstemplate.use_pxe_lease_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: pxe_lease_time</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="fixedaddresstemplate.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>bootfile</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>bootserver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>ddns_domainname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ddns_hostname</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>deny_bootp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_pxe_lease_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>ignore_dhcp_option_list_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>logic_filter_rules</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>nextserver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>number_of_addresses</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>offset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>options</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>pxe_lease_time</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_bootfile</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_bootserver</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ddns_domainname</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_deny_bootp</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_enable_ddns</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_ignore_dhcp_option_list_request</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_logic_filter_rules</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_nextserver</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_options</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_pxe_lease_time</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="fixedaddresstemplate.html#">fixedaddresstemplate : The fixed address template object.</a><ul>
+<li><a class="reference internal" href="fixedaddresstemplate.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="fixedaddresstemplate.html#bootfile">bootfile</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#bootserver">bootserver</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#comment">comment</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#ddns-domainname">ddns_domainname</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#ddns-hostname">ddns_hostname</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#deny-bootp">deny_bootp</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#enable-ddns">enable_ddns</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#enable-pxe-lease-time">enable_pxe_lease_time</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#ignore-dhcp-option-list-request">ignore_dhcp_option_list_request</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#logic-filter-rules">logic_filter_rules</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#name">name</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#nextserver">nextserver</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#number-of-addresses">number_of_addresses</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#offset">offset</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#options">options</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#pxe-lease-time">pxe_lease_time</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-bootfile">use_bootfile</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-bootserver">use_bootserver</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-ddns-domainname">use_ddns_domainname</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-deny-bootp">use_deny_bootp</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-enable-ddns">use_enable_ddns</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-logic-filter-rules">use_logic_filter_rules</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-nextserver">use_nextserver</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-options">use_options</a></li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#use-pxe-lease-time">use_pxe_lease_time</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="fixedaddresstemplate.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="fixedaddress.html"
+                        title="previous chapter">fixedaddress : DHCP Fixed Address object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="ftpuser.html"
+                        title="next chapter">ftpuser : FTP user object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="ftpuser.html" title="ftpuser : FTP user object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="fixedaddress.html" title="fixedaddress : DHCP Fixed Address object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="fixedaddresstemplate.html">fixedaddresstemplate : The fixed address template object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

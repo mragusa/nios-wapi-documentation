@@ -1,0 +1,590 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>filterrelayagent : The filter relay agent object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="fingerprint : DHCP Fingerprint object." href="fingerprint.html" />
+    <link rel="prev" title="filteroption : DHCP filter option object." href="filteroption.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="fingerprint.html" title="fingerprint : DHCP Fingerprint object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="filteroption.html" title="filteroption : DHCP filter option object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="filterrelayagent.html">filterrelayagent : The filter relay agent object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-filterrelayagent"></span><section id="filterrelayagent-the-filter-relay-agent-object">
+<h1>filterrelayagent : The filter relay agent object.<a class="headerlink" href="filterrelayagent.html#filterrelayagent-the-filter-relay-agent-object" title="Permalink to this headline">¶</a></h1>
+<p>The Infoblox appliance can screen address requests through relay agent
+filters (DHCP option 82) that assist the agents in forwarding address
+assignments across the proper circuit. When a relay agent receives
+the DHCPDISCOVER message, it can add one or two agent IDs in the DHCP
+option 82 suboption fields to the message. If the agent ID strings
+match those defined in a relay agent filter applied to a DHCP address
+range, the Infoblox appliance either assigns addresses from that range
+or denies the request (based on previously configured parameters; that
+is, the Grant lease and Deny lease parameters).</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="filterrelayagent.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to filterrelayagent are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the filterrelayagent object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of a DHCP relay agent filter object.</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>filterrelayagent/ZG5zLmRoY3Bfb3B0aW9uXzgyX2ZpbHRlciRCbG94:Blox</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="filterrelayagent.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="filterrelayagent.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>circuit_id_name</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>circuit_id_substring_length</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>circuit_id_substring_offset</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_circuit_id</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>is_circuit_id_substring</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_remote_id</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>is_remote_id_substring</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>remote_id_name</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>remote_id_substring_length</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>remote_id_substring_offset</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+</tbody>
+</table>
+<section id="circuit-id-name">
+<h3>circuit_id_name<a class="headerlink" href="filterrelayagent.html#circuit-id-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-circuit-id-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.circuit_id_name">
+<span class="sig-name descname"><span class="pre">circuit_id_name</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.circuit_id_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The circuit_id_name of a DHCP relay agent filter object.
+This filter identifies the circuit between the remote host and
+the relay agent. For example, the identifier can be the
+ingress interface number of the circuit access unit, perhaps
+concatenated with the unit ID number and slot number. Also, the
+circuit ID can be an ATM virtual circuit ID or cable data virtual
+circuit ID.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>You must specify circuit_id_name when is_circuit_id is set to “MATCHES_VALUE”.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="circuit-id-substring-length">
+<h3>circuit_id_substring_length<a class="headerlink" href="filterrelayagent.html#circuit-id-substring-length" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-circuit-id-substring-length"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.circuit_id_substring_length">
+<span class="sig-name descname"><span class="pre">circuit_id_substring_length</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.circuit_id_substring_length" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The circuit ID substring length.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>You must specify the circuit ID substring length when is_circuit_id_substring is set to true.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="circuit-id-substring-offset">
+<h3>circuit_id_substring_offset<a class="headerlink" href="filterrelayagent.html#circuit-id-substring-offset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-circuit-id-substring-offset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.circuit_id_substring_offset">
+<span class="sig-name descname"><span class="pre">circuit_id_substring_offset</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.circuit_id_substring_offset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The circuit ID substring offset.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>You must specify the circuit ID substring offset when is_circuit_id_substring is set to true.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="filterrelayagent.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A descriptive comment of a DHCP relay agent filter object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="filterrelayagent.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="is-circuit-id">
+<h3>is_circuit_id<a class="headerlink" href="filterrelayagent.html#is-circuit-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-is-circuit-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.is_circuit_id">
+<span class="sig-name descname"><span class="pre">is_circuit_id</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.is_circuit_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The circuit ID matching rule of a DHCP relay agent filter object.
+The circuit_id value takes effect only if the value is “MATCHES_VALUE”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ANY</p></li>
+<li><p>MATCHES_VALUE</p></li>
+<li><p>NOT_SET</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>You must specify a value for is_circuit_id or is_remote_id if the value is not set to “ANY”.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="is-circuit-id-substring">
+<h3>is_circuit_id_substring<a class="headerlink" href="filterrelayagent.html#is-circuit-id-substring" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-is-circuit-id-substring"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.is_circuit_id_substring">
+<span class="sig-name descname"><span class="pre">is_circuit_id_substring</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.is_circuit_id_substring" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the substring of circuit ID, instead of the full
+circuit ID, is matched.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>You must specify is_circuit_id_substring when is_circuit_id is set to “MATCHES_VALUE”.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="is-remote-id">
+<h3>is_remote_id<a class="headerlink" href="filterrelayagent.html#is-remote-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-is-remote-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.is_remote_id">
+<span class="sig-name descname"><span class="pre">is_remote_id</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.is_remote_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The remote ID matching rule of a DHCP relay agent filter object.
+The remote_id value takes effect only if the value is Matches_Value.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ANY</p></li>
+<li><p>MATCHES_VALUE</p></li>
+<li><p>NOT_SET</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>You must specify a value for is_circuit_id or is_remote_id if the value is not set to “ANY”.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="is-remote-id-substring">
+<h3>is_remote_id_substring<a class="headerlink" href="filterrelayagent.html#is-remote-id-substring" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-is-remote-id-substring"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.is_remote_id_substring">
+<span class="sig-name descname"><span class="pre">is_remote_id_substring</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.is_remote_id_substring" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines if the substring of remote ID, instead of the full
+remote ID, is matched.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>You must specify is_remote_id_substring when is_remote_id is set to “MATCHES_VALUE”.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="filterrelayagent.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of a DHCP relay agent filter object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="remote-id-name">
+<h3>remote_id_name<a class="headerlink" href="filterrelayagent.html#remote-id-name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-remote-id-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.remote_id_name">
+<span class="sig-name descname"><span class="pre">remote_id_name</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.remote_id_name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The remote ID name attribute of a relay agent filter object.
+This filter identifies the remote host. The remote ID name can
+represent many different things such as the caller ID telephone
+number for a dial-up connection, a user name for logging in to
+the ISP, a modem ID, etc. When the remote ID name is defined on
+the relay agent, the DHCP server will have a trusted relationship
+to identify the remote host. The remote ID name is considered as
+a trusted identifier.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>You must specify the remote id name when is_remote_id is set to “MATCHES_VALUE”.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="remote-id-substring-length">
+<h3>remote_id_substring_length<a class="headerlink" href="filterrelayagent.html#remote-id-substring-length" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-remote-id-substring-length"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.remote_id_substring_length">
+<span class="sig-name descname"><span class="pre">remote_id_substring_length</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.remote_id_substring_length" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The remote ID substring length.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>You must specify the the remote ID substring length when is_remote_id_substring is set to true.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="remote-id-substring-offset">
+<h3>remote_id_substring_offset<a class="headerlink" href="filterrelayagent.html#remote-id-substring-offset" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="filterrelayagent-remote-id-substring-offset"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="filterrelayagent.remote_id_substring_offset">
+<span class="sig-name descname"><span class="pre">remote_id_substring_offset</span></span><a class="headerlink" href="filterrelayagent.html#filterrelayagent.remote_id_substring_offset" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The remote ID substring offset.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>You must specify the the remote ID substring offset when is_remote_id_substring is set to true.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="filterrelayagent.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>circuit_id_name</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>circuit_id_substring_length</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>circuit_id_substring_offset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_circuit_id</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>is_circuit_id_substring</p></td>
+<td><p>Bool</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_remote_id</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>is_remote_id_substring</p></td>
+<td><p>Bool</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>remote_id_name</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>remote_id_substring_length</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>remote_id_substring_offset</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="filterrelayagent.html#">filterrelayagent : The filter relay agent object.</a><ul>
+<li><a class="reference internal" href="filterrelayagent.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="filterrelayagent.html#circuit-id-name">circuit_id_name</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#circuit-id-substring-length">circuit_id_substring_length</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#circuit-id-substring-offset">circuit_id_substring_offset</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#comment">comment</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#is-circuit-id">is_circuit_id</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#is-circuit-id-substring">is_circuit_id_substring</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#is-remote-id">is_remote_id</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#is-remote-id-substring">is_remote_id_substring</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#name">name</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#remote-id-name">remote_id_name</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#remote-id-substring-length">remote_id_substring_length</a></li>
+<li><a class="reference internal" href="filterrelayagent.html#remote-id-substring-offset">remote_id_substring_offset</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="filterrelayagent.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="filteroption.html"
+                        title="previous chapter">filteroption : DHCP filter option object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="fingerprint.html"
+                        title="next chapter">fingerprint : DHCP Fingerprint object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="fingerprint.html" title="fingerprint : DHCP Fingerprint object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="filteroption.html" title="filteroption : DHCP filter option object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="filterrelayagent.html">filterrelayagent : The filter relay agent object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

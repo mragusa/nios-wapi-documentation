@@ -1,0 +1,565 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>dtc:monitor:snmp : DTC SNMP monitor object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="dtc:monitor:tcp : DTC TCP monitor object." href="dtc.monitor.tcp.html" />
+    <link rel="prev" title="dtc:monitor:sip : DTC SIP monitor object." href="dtc.monitor.sip.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.tcp.html" title="dtc:monitor:tcp : DTC TCP monitor object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.sip.html" title="dtc:monitor:sip : DTC SIP monitor object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.monitor.snmp.html">dtc:monitor:snmp : DTC SNMP monitor object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-dtc:monitor:snmp"></span><section id="dtc-monitor-snmp-dtc-snmp-monitor-object">
+<h1>dtc:monitor:snmp : DTC SNMP monitor object.<a class="headerlink" href="dtc.monitor.snmp.html#dtc-monitor-snmp-dtc-snmp-monitor-object" title="Permalink to this headline">¶</a></h1>
+<p>The DTC SNMP Health Monitor determines the health of SNMP servers, such as SNMP
+Proxies and Session Border Controllers, and SNMP gateways by issuing SNMP
+options to a server and examining the response sent by the server. The service
+is considered available if the returned response matches the expected response.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="dtc.monitor.snmp.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to dtc:monitor:snmp are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a DTC SNMP monitor object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of DTC SNMP monitor</p></li>
+</ul>
+</div></blockquote>
+<p>Example: dtc:monitor:snmp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCSnmp1</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="dtc.monitor.snmp.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="dtc.monitor.snmp.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="comment">
+<h3>comment<a class="headerlink" href="dtc.monitor.snmp.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for this DTC monitor; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="community">
+<h3>community<a class="headerlink" href="dtc.monitor.snmp.html#community" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-community"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.community">
+<span class="sig-name descname"><span class="pre">community</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.community" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SNMP community string for SNMP authentication.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>public</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="context">
+<h3>context<a class="headerlink" href="dtc.monitor.snmp.html#context" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-context"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.context">
+<span class="sig-name descname"><span class="pre">context</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.context" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SNMPv3 context.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="engine-id">
+<h3>engine_id<a class="headerlink" href="dtc.monitor.snmp.html#engine-id" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-engine-id"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.engine_id">
+<span class="sig-name descname"><span class="pre">engine_id</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.engine_id" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SNMPv3 engine identifier.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="dtc.monitor.snmp.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="interval">
+<h3>interval<a class="headerlink" href="dtc.monitor.snmp.html#interval" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-interval"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.interval">
+<span class="sig-name descname"><span class="pre">interval</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.interval" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The interval for TCP health check.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>5</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="dtc.monitor.snmp.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The display name for this DTC monitor.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="oids">
+<h3>oids<a class="headerlink" href="dtc.monitor.snmp.html#oids" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-oids"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.oids">
+<span class="sig-name descname"><span class="pre">oids</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.oids" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A list of OIDs for SNMP monitoring.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-dtc-monitor-snmp-oid"><span class="std std-ref">DTC SNMP Monitor OID</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="port">
+<h3>port<a class="headerlink" href="dtc.monitor.snmp.html#port" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-port"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.port">
+<span class="sig-name descname"><span class="pre">port</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.port" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The port value for SNMP requests.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>161</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="retry-down">
+<h3>retry_down<a class="headerlink" href="dtc.monitor.snmp.html#retry-down" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-retry-down"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.retry_down">
+<span class="sig-name descname"><span class="pre">retry_down</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.retry_down" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value of how many times the server should appear as down
+to be treated as dead after it was alive.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="retry-up">
+<h3>retry_up<a class="headerlink" href="dtc.monitor.snmp.html#retry-up" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-retry-up"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.retry_up">
+<span class="sig-name descname"><span class="pre">retry_up</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.retry_up" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The value of how many times the server should appear as up
+to be treated as alive after it was dead.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="timeout">
+<h3>timeout<a class="headerlink" href="dtc.monitor.snmp.html#timeout" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-timeout"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.timeout">
+<span class="sig-name descname"><span class="pre">timeout</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.timeout" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The timeout for TCP health check in seconds.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>15</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="user">
+<h3>user<a class="headerlink" href="dtc.monitor.snmp.html#user" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-user"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.user">
+<span class="sig-name descname"><span class="pre">user</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.user" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SNMPv3 user setting.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="version">
+<h3>version<a class="headerlink" href="dtc.monitor.snmp.html#version" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="dtc-monitor-snmp-version"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="dtc:monitor:snmp.version">
+<span class="sig-name descname"><span class="pre">version</span></span><a class="headerlink" href="dtc.monitor.snmp.html#dtc:monitor:snmp.version" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The SNMP protocol version for the SNMP health check.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>V1</p></li>
+<li><p>V2C</p></li>
+<li><p>V3</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>V2C</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="dtc.monitor.snmp.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>community</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>context</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>engine_id</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>interval</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>oids</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>retry_down</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>retry_up</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>timeout</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>user</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>version</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#">dtc:monitor:snmp : DTC SNMP monitor object.</a><ul>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#comment">comment</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#community">community</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#context">context</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#engine-id">engine_id</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#interval">interval</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#name">name</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#oids">oids</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#port">port</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#retry-down">retry_down</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#retry-up">retry_up</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#timeout">timeout</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#user">user</a></li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#version">version</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="dtc.monitor.snmp.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="dtc.monitor.sip.html"
+                        title="previous chapter">dtc:monitor:sip : DTC SIP monitor object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="dtc.monitor.tcp.html"
+                        title="next chapter">dtc:monitor:tcp : DTC TCP monitor object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.tcp.html" title="dtc:monitor:tcp : DTC TCP monitor object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="dtc.monitor.sip.html" title="dtc:monitor:sip : DTC SIP monitor object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.monitor.snmp.html">dtc:monitor:snmp : DTC SNMP monitor object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

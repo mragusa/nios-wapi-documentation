@@ -1,0 +1,1554 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>admingroup : Admin Group object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="adminrole : Admin Role object." href="adminrole.html" />
+    <link rel="prev" title="ad_auth_service : Active Directory Authentication Service object." href="ad_auth_service.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="adminrole.html" title="adminrole : Admin Role object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="ad_auth_service.html" title="ad_auth_service : Active Directory Authentication Service object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="admingroup.html">admingroup : Admin Group object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-admingroup"></span><section id="admingroup-admin-group-object">
+<h1>admingroup : Admin Group object.<a class="headerlink" href="admingroup.html#admingroup-admin-group-object" title="Permalink to this headline">¶</a></h1>
+<p>An Admin Group object creates and manages a local admin group
+on the Infoblox appliance. The privileges and properties
+that are set for the group apply to all the admin accounts
+that are assigned to the group.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="admingroup.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to admingroup are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="admingroup.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="admingroup.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>name</p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<section id="access-method">
+<h3>access_method<a class="headerlink" href="admingroup.html#access-method" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-access-method"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.access_method">
+<span class="sig-name descname"><span class="pre">access_method</span></span><a class="headerlink" href="admingroup.html#admingroup.access_method" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Access methods specify whether an admin group can use the GUI and
+the API to access the appliance or to send Taxii messages to the
+appliance. Note that API includes both the
+Perl API and RESTful API.</p>
+<p><strong>Type</strong></p>
+<p>Enum values array.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>API</p></li>
+<li><p>CLI</p></li>
+<li><p>CLOUD_API</p></li>
+<li><p>GUI</p></li>
+<li><p>TAXII</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>[‘GUI’, ‘API’, ‘TAXII’, ‘CLI’]</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="admin-set-commands">
+<h3>admin_set_commands<a class="headerlink" href="admingroup.html#admin-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-admin-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.admin_set_commands">
+<span class="sig-name descname"><span class="pre">admin_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.admin_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Admin set commands for the admin command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-adminsetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;set_admin_group_acl&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_analytics_database_dump&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_analytics_parameter&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_bfd&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_bgp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_clean_mscache&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_collect_old_logs&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_core_files_quota&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_debug&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_delete_tasks_interval&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_disable_gui_one_click_support&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_enable_doh_key_logging&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_enable_dot_key_logging&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_expertmode&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_hardware_type&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_hotfix&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_hsm_group&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_hw_ident&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ibtrap&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_lines&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_maintenancemode&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_mgm&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ms_max_connection&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_nosafemode&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ntp_stratum&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ocsp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_pc_domain&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_query_logging_warnings&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_report_frequency&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_safemode&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_scheduled&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_snmptrap&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_sysname&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_term&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_thresholdtrap&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_transfer_reporting_data&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_transfer_supportbundle&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_wred&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="admin-show-commands">
+<h3>admin_show_commands<a class="headerlink" href="admingroup.html#admin-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-admin-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.admin_show_commands">
+<span class="sig-name descname"><span class="pre">admin_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.admin_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Admin show commands for the admin command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-adminshowcommands"><span class="std std-ref">Show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;show_admin_group_acl&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_analytics_database_dumps&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_arp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_bfd&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_bgp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_capacity&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_clusterd_info&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_config&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_cores&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_coresummary&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_cpu&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_csp_threat_db&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_date&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_debug&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_delete_tasks_interval&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_disk&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_hardware_type&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_hsm_group&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_hsm_info&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_hw_ident&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_hwid&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ibtrap&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_log&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_logfiles&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_memory&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ntp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ntp_stratum&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_pc_domain&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_pmap&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_process&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_pstack&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_query_logging_warnings&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_report_frequency&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_safenet_support_info&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_scheduled&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_snmp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_status&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_tech_support&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_temperature&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_thresholdtrap&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_upgrade_history&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_uptime&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_version&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_wred_stats&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_wred_status&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="admin-toplevel-commands">
+<h3>admin_toplevel_commands<a class="headerlink" href="admingroup.html#admin-toplevel-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-admin-toplevel-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.admin_toplevel_commands">
+<span class="sig-name descname"><span class="pre">admin_toplevel_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.admin_toplevel_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Admin_toplevel commands for the admin command group</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-admintoplevelcommands"><span class="std std-ref">Toplevel commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;iostat&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;netstat&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;ps&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;rndc&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;sar&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;synctime&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;tcpdump&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;vmstat&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="cloud-set-commands">
+<h3>cloud_set_commands<a class="headerlink" href="admingroup.html#cloud-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-cloud-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.cloud_set_commands">
+<span class="sig-name descname"><span class="pre">cloud_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.cloud_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Cloud set commands for the cloud command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-cloudsetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;set_cloud_services_portal&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_cloud_services_portal_force_refresh&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="cloud-show-commands">
+<h3>cloud_show_commands<a class="headerlink" href="admingroup.html#cloud-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-cloud-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.cloud_show_commands">
+<span class="sig-name descname"><span class="pre">cloud_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.cloud_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Cloud show commands for admin group</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-cloudshowcommands"><span class="std std-ref">Show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;show_cloud_services_portal&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="admingroup.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="admingroup.html#admingroup.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the Admin Group; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="database-set-commands">
+<h3>database_set_commands<a class="headerlink" href="admingroup.html#database-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-database-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.database_set_commands">
+<span class="sig-name descname"><span class="pre">database_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.database_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Database show commands for admin group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-databasesetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;set_circ_txn_trace&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_database_transfer&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_db_rollover&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_db_snapshot&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_dbsize&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_debug_tools&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_named_max_journal_size&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_txn_trace&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="database-show-commands">
+<h3>database_show_commands<a class="headerlink" href="admingroup.html#database-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-database-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.database_show_commands">
+<span class="sig-name descname"><span class="pre">database_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.database_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Database show commands for the database command</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-databaseshowcommands"><span class="std std-ref">Show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;show_backup&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_database_transfer_status&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_db_ph&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_dbsize&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ibdbstat&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_named_max_journal_size&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_txn_trace&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dhcp-set-commands">
+<h3>dhcp_set_commands<a class="headerlink" href="admingroup.html#dhcp-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-dhcp-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.dhcp_set_commands">
+<span class="sig-name descname"><span class="pre">dhcp_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.dhcp_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Dhcp set commands for the dhcp command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-dhcpsetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;set_dhcpd_recv_sock_buf_size&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_log_txn_id&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_overload_bootp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_regenerate_dhcp_updater_keys&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dhcp-show-commands">
+<h3>dhcp_show_commands<a class="headerlink" href="admingroup.html#dhcp-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-dhcp-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.dhcp_show_commands">
+<span class="sig-name descname"><span class="pre">dhcp_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.dhcp_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Dhcp show commands for the dhcp command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-dhcpshowcommands"><span class="std std-ref">show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;show_dhcpd_recv_sock_buf_size&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_log_txn_id&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_overload_bootp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="admingroup.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="admingroup.html#admingroup.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the Admin Group is disabled or not. When this is set
+to False, the Admin Group is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="disable-concurrent-login">
+<h3>disable_concurrent_login<a class="headerlink" href="admingroup.html#disable-concurrent-login" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-disable-concurrent-login"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.disable_concurrent_login">
+<span class="sig-name descname"><span class="pre">disable_concurrent_login</span></span><a class="headerlink" href="admingroup.html#admingroup.disable_concurrent_login" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Disable concurrent login feature</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-set-commands">
+<h3>dns_set_commands<a class="headerlink" href="admingroup.html#dns-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-dns-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.dns_set_commands">
+<span class="sig-name descname"><span class="pre">dns_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.dns_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Dns set commands for the dns command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-dnssetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;set_allow_query_domain&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_dns&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_dns_accel&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_dns_accel_debug&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_dns_auto_gen&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_dns_rrl&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_enable_match_recursive_only&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_log_guest_lookups&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_max_recursion_depth&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_max_recursion_queries&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_monitor&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ms_dns_reports_sync_interval&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ms_sticky_ip&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_restart_anycast_with_dns_restart&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_rpz_add_soa&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-show-commands">
+<h3>dns_show_commands<a class="headerlink" href="admingroup.html#dns-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-dns-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.dns_show_commands">
+<span class="sig-name descname"><span class="pre">dns_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.dns_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Dns show commands for the dns command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-dnsshowcommands"><span class="std std-ref">Show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;show_allow_query_domain&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_allow_query_domain_views&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_dns&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_dns_accel&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_dns_accel_debug&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_dns_rrl&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_dtc_ea&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_dtc_geoip&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_enable_match_recursive_only&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_log_guest_lookups&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_max_recursion_depth&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_max_recursion_queries&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_monitor&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ms_sticky_ip&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_query_capture&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_restart_anycast_with_dns_restart&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_rpz_add_soa&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-toplevel-commands">
+<h3>dns_toplevel_commands<a class="headerlink" href="admingroup.html#dns-toplevel-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-dns-toplevel-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.dns_toplevel_commands">
+<span class="sig-name descname"><span class="pre">dns_toplevel_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.dns_toplevel_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Dns toplevel commands for the dns command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-dnstoplevelcommands"><span class="std std-ref">Toplevel commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;ddns_add&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;ddns_delete&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;delete&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;dns_a_record_delete&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="docker-set-commands">
+<h3>docker_set_commands<a class="headerlink" href="admingroup.html#docker-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-docker-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.docker_set_commands">
+<span class="sig-name descname"><span class="pre">docker_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.docker_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Docker set commands for the dcoker command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-dockersetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;set_docker_bridge&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="docker-show-commands">
+<h3>docker_show_commands<a class="headerlink" href="admingroup.html#docker-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-docker-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.docker_show_commands">
+<span class="sig-name descname"><span class="pre">docker_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.docker_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Docker show commands for the dcoker command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-dockershowcommands"><span class="std std-ref">Show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;show_docker_bridge&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="email-addresses">
+<h3>email_addresses<a class="headerlink" href="admingroup.html#email-addresses" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-email-addresses"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.email_addresses">
+<span class="sig-name descname"><span class="pre">email_addresses</span></span><a class="headerlink" href="admingroup.html#admingroup.email_addresses" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The e-mail addresses for the Admin Group.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-restricted-user-access">
+<h3>enable_restricted_user_access<a class="headerlink" href="admingroup.html#enable-restricted-user-access" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-enable-restricted-user-access"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.enable_restricted_user_access">
+<span class="sig-name descname"><span class="pre">enable_restricted_user_access</span></span><a class="headerlink" href="admingroup.html#admingroup.enable_restricted_user_access" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the restrictions will be applied to the admin
+connector level for users of this Admin Group.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="admingroup.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="admingroup.html#admingroup.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="grid-set-commands">
+<h3>grid_set_commands<a class="headerlink" href="admingroup.html#grid-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-grid-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.grid_set_commands">
+<span class="sig-name descname"><span class="pre">grid_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.grid_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Grid set commands for the grid command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-gridsetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;set_default_revert_window&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_dscp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_membership&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_nogrid&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_nomastergrid&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_promote_master&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_revert_grid&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_token&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="grid-show-commands">
+<h3>grid_show_commands<a class="headerlink" href="admingroup.html#grid-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-grid-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.grid_show_commands">
+<span class="sig-name descname"><span class="pre">grid_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.grid_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Show commands for the grid command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-gridshowcommands"><span class="std std-ref">Show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;show_token&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="inactivity-lockout-setting">
+<h3>inactivity_lockout_setting<a class="headerlink" href="admingroup.html#inactivity-lockout-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-inactivity-lockout-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.inactivity_lockout_setting">
+<span class="sig-name descname"><span class="pre">inactivity_lockout_setting</span></span><a class="headerlink" href="admingroup.html#admingroup.inactivity_lockout_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Admin group inactivity lockout settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-setting-inactivelockout"><span class="std std-ref">Inactivity Lockout settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;account_inactivity_lockout_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;inactive_days&#39;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span>
+<span class="s1">&#39;reactivate_via_remote_console_enable&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;reactivate_via_serial_console_enable&#39;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+<span class="s1">&#39;reminder_days&#39;</span><span class="p">:</span> <span class="mi">15</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>inactivity_lockout_setting is associated with the field <a class="reference internal" href="admingroup.html#admingroup-use-account-inactivity-lockout-enable"><span class="std std-ref">use_account_inactivity_lockout_enable</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="licensing-set-commands">
+<h3>licensing_set_commands<a class="headerlink" href="admingroup.html#licensing-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-licensing-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.licensing_set_commands">
+<span class="sig-name descname"><span class="pre">licensing_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.licensing_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set commands for the licensing command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-licensingsetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;set_license&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_reporting_reset_license&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_temp_license&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="licensing-show-commands">
+<h3>licensing_show_commands<a class="headerlink" href="admingroup.html#licensing-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-licensing-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.licensing_show_commands">
+<span class="sig-name descname"><span class="pre">licensing_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.licensing_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Show commands for the licensing command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-licensingshowcommands"><span class="std std-ref">Show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;show_license&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_license_pool_container&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_license_uid&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="lockout-setting">
+<h3>lockout_setting<a class="headerlink" href="admingroup.html#lockout-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-lockout-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.lockout_setting">
+<span class="sig-name descname"><span class="pre">lockout_setting</span></span><a class="headerlink" href="admingroup.html#admingroup.lockout_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This struct specifies security policy settings
+in admin group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-lockoutsetting"><span class="std std-ref">lockout_setting</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;enable_sequential_failed_login_attempts_lockout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;failed_lockout_duration&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">,</span>
+<span class="s1">&#39;never_unlock_user&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;sequential_attempts&#39;</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>lockout_setting is associated with the field <a class="reference internal" href="admingroup.html#admingroup-use-lockout-setting"><span class="std std-ref">use_lockout_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="machine-control-toplevel-commands">
+<h3>machine_control_toplevel_commands<a class="headerlink" href="admingroup.html#machine-control-toplevel-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-machine-control-toplevel-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.machine_control_toplevel_commands">
+<span class="sig-name descname"><span class="pre">machine_control_toplevel_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.machine_control_toplevel_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Machine control toplevel commands for the machine control command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-machinecontroltoplevelcommands"><span class="std std-ref">Toplevel commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;reboot&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;reset&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;restart&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;shutdown&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="admingroup.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="admingroup.html#admingroup.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the Admin Group.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="networking-set-commands">
+<h3>networking_set_commands<a class="headerlink" href="admingroup.html#networking-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-networking-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.networking_set_commands">
+<span class="sig-name descname"><span class="pre">networking_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.networking_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set commands for the networking command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-networkingsetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;set_connection_limit&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_interface&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ip_rate_limit&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ipv6_disable_on_dad&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ipv6_neighbor&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ipv6_ospf&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ipv6_status&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_lom&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_mld_version_1&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_named_recv_sock_buf_size&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_named_tcp_clients_limit&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_network&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_ospf&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_prompt&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_remote_console&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_static_route&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_tcp_timestamps&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_traffic_capture&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_wins_forwarding&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="networking-show-commands">
+<h3>networking_show_commands<a class="headerlink" href="admingroup.html#networking-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-networking-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.networking_show_commands">
+<span class="sig-name descname"><span class="pre">networking_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.networking_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Show commands for the networking command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-networkingshowcommands"><span class="std std-ref">Show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;show_connection_limit&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_connections&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_default_route&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_interface&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_interface_stats&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ip_rate_limit&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_iproute&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_iprule&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_iptables&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ipv6_bgp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ipv6_disable_on_dad&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ipv6_neighbor&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ipv6_ospf&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_lom&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_mld_version&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_mtu_size&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_named_recv_sock_buf_size&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_named_tcp_clients_limit&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_network&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_network_connectivity&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_ospf&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_remote_console&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_routes&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_static_routes&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_tcp_timestamps&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_traffic_capture_status&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_trafficfiles&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_wins_forwarding&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="password-setting">
+<h3>password_setting<a class="headerlink" href="admingroup.html#password-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-password-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.password_setting">
+<span class="sig-name descname"><span class="pre">password_setting</span></span><a class="headerlink" href="admingroup.html#admingroup.password_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Admin Group password settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-passwordsetting"><span class="std std-ref">Password settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;expire_days&#39;</span><span class="p">:</span> <span class="mi">30</span><span class="p">,</span> <span class="s1">&#39;expire_enable&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;reminder_days&#39;</span><span class="p">:</span> <span class="mi">15</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>password_setting is associated with the field <a class="reference internal" href="admingroup.html#admingroup-use-password-setting"><span class="std std-ref">use_password_setting</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="roles">
+<h3>roles<a class="headerlink" href="admingroup.html#roles" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-roles"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.roles">
+<span class="sig-name descname"><span class="pre">roles</span></span><a class="headerlink" href="admingroup.html#admingroup.roles" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The names of roles this Admin Group applies to.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="saml-setting">
+<h3>saml_setting<a class="headerlink" href="admingroup.html#saml-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-saml-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.saml_setting">
+<span class="sig-name descname"><span class="pre">saml_setting</span></span><a class="headerlink" href="admingroup.html#admingroup.saml_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Admin Group SAML settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-samlsetting"><span class="std std-ref">SAML settings</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span><span class="s1">&#39;auto_create_user&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s1">&#39;persist_auto_created_user&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="security-set-commands">
+<h3>security_set_commands<a class="headerlink" href="admingroup.html#security-set-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-security-set-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.security_set_commands">
+<span class="sig-name descname"><span class="pre">security_set_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.security_set_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Set commands for the security command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-securitysetcommands"><span class="std std-ref">Set commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;set_adp&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_apache_https_cert&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_cc_mode&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_certificate_auth_admins&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_certificate_auth_services&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_check_auth_ns&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_disable_https_cert_regeneration&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_fips_mode&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_reporting_cert&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_security&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_session_timeout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_subscriber_secure_data&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_support_access&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_support_timeout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;set_update_rabbitmq_password&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="security-show-commands">
+<h3>security_show_commands<a class="headerlink" href="admingroup.html#security-show-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-security-show-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.security_show_commands">
+<span class="sig-name descname"><span class="pre">security_show_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.security_show_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Show commands for the security command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-securityshowcommands"><span class="std std-ref">Show commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;show_cc_mode&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_certificate_auth_admins&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_certificate_auth_services&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_check_auth_ns&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_fips_mode&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_security&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_session_timeout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_subscriber_secure_data&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_support_access&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_support_timeout&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;show_vpn_cert_dates&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="superuser">
+<h3>superuser<a class="headerlink" href="admingroup.html#superuser" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-superuser"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.superuser">
+<span class="sig-name descname"><span class="pre">superuser</span></span><a class="headerlink" href="admingroup.html#admingroup.superuser" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether this Admin Group is a superuser group.
+A superuser group can perform all operations on the appliance,
+and can view and configure all types of data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="trouble-shooting-toplevel-commands">
+<h3>trouble_shooting_toplevel_commands<a class="headerlink" href="admingroup.html#trouble-shooting-toplevel-commands" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-trouble-shooting-toplevel-commands"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.trouble_shooting_toplevel_commands">
+<span class="sig-name descname"><span class="pre">trouble_shooting_toplevel_commands</span></span><a class="headerlink" href="admingroup.html#admingroup.trouble_shooting_toplevel_commands" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Toplevel commands for the troubleshooting command group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-admingroup-troubleshootingtoplevelcommands"><span class="std std-ref">Toplevel commands</span></a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>  <span class="p">{</span> <span class="s1">&#39;console&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;dig&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;ping&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;ping6&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;rotate&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;snmpget&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;snmpwalk&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;strace&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;traceroute&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+<span class="s1">&#39;traffic_capture&#39;</span><span class="p">:</span> <span class="kc">False</span><span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-account-inactivity-lockout-enable">
+<h3>use_account_inactivity_lockout_enable<a class="headerlink" href="admingroup.html#use-account-inactivity-lockout-enable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-use-account-inactivity-lockout-enable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.use_account_inactivity_lockout_enable">
+<span class="sig-name descname"><span class="pre">use_account_inactivity_lockout_enable</span></span><a class="headerlink" href="admingroup.html#admingroup.use_account_inactivity_lockout_enable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>This is the use flag for account inactivity lockout settings.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-disable-concurrent-login">
+<h3>use_disable_concurrent_login<a class="headerlink" href="admingroup.html#use-disable-concurrent-login" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-use-disable-concurrent-login"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.use_disable_concurrent_login">
+<span class="sig-name descname"><span class="pre">use_disable_concurrent_login</span></span><a class="headerlink" href="admingroup.html#admingroup.use_disable_concurrent_login" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether to override grid concurrent login</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-lockout-setting">
+<h3>use_lockout_setting<a class="headerlink" href="admingroup.html#use-lockout-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-use-lockout-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.use_lockout_setting">
+<span class="sig-name descname"><span class="pre">use_lockout_setting</span></span><a class="headerlink" href="admingroup.html#admingroup.use_lockout_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether to override grid sequential lockout setting</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-password-setting">
+<h3>use_password_setting<a class="headerlink" href="admingroup.html#use-password-setting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-use-password-setting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.use_password_setting">
+<span class="sig-name descname"><span class="pre">use_password_setting</span></span><a class="headerlink" href="admingroup.html#admingroup.use_password_setting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Whether grid password expiry
+setting should be override.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="user-access">
+<h3>user_access<a class="headerlink" href="admingroup.html#user-access" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="admingroup-user-access"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="admingroup.user_access">
+<span class="sig-name descname"><span class="pre">user_access</span></span><a class="headerlink" href="admingroup.html#admingroup.user_access" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The access control items for this Admin Group.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-addressac"><span class="std std-ref">Address ac</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="admingroup.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>access_method</p></td>
+<td><p>[Enum]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>admin_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>admin_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>admin_toplevel_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cloud_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>cloud_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>database_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>database_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dhcp_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dhcp_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>disable_concurrent_login</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_toplevel_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>docker_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>docker_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>email_addresses</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_restricted_user_access</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-odd"><td><p>grid_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>grid_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>inactivity_lockout_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>licensing_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>licensing_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>lockout_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>machine_control_toplevel_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>networking_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>networking_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>password_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>roles</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>saml_setting</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>security_set_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>security_show_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>superuser</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>trouble_shooting_toplevel_commands</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_account_inactivity_lockout_enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_disable_concurrent_login</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_lockout_setting</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_password_setting</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>user_access</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="admingroup.html#">admingroup : Admin Group object.</a><ul>
+<li><a class="reference internal" href="admingroup.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="admingroup.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="admingroup.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="admingroup.html#access-method">access_method</a></li>
+<li><a class="reference internal" href="admingroup.html#admin-set-commands">admin_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#admin-show-commands">admin_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#admin-toplevel-commands">admin_toplevel_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#cloud-set-commands">cloud_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#cloud-show-commands">cloud_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#comment">comment</a></li>
+<li><a class="reference internal" href="admingroup.html#database-set-commands">database_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#database-show-commands">database_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#dhcp-set-commands">dhcp_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#dhcp-show-commands">dhcp_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#disable">disable</a></li>
+<li><a class="reference internal" href="admingroup.html#disable-concurrent-login">disable_concurrent_login</a></li>
+<li><a class="reference internal" href="admingroup.html#dns-set-commands">dns_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#dns-show-commands">dns_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#dns-toplevel-commands">dns_toplevel_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#docker-set-commands">docker_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#docker-show-commands">docker_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#email-addresses">email_addresses</a></li>
+<li><a class="reference internal" href="admingroup.html#enable-restricted-user-access">enable_restricted_user_access</a></li>
+<li><a class="reference internal" href="admingroup.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="admingroup.html#grid-set-commands">grid_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#grid-show-commands">grid_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#inactivity-lockout-setting">inactivity_lockout_setting</a></li>
+<li><a class="reference internal" href="admingroup.html#licensing-set-commands">licensing_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#licensing-show-commands">licensing_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#lockout-setting">lockout_setting</a></li>
+<li><a class="reference internal" href="admingroup.html#machine-control-toplevel-commands">machine_control_toplevel_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#name">name</a></li>
+<li><a class="reference internal" href="admingroup.html#networking-set-commands">networking_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#networking-show-commands">networking_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#password-setting">password_setting</a></li>
+<li><a class="reference internal" href="admingroup.html#roles">roles</a></li>
+<li><a class="reference internal" href="admingroup.html#saml-setting">saml_setting</a></li>
+<li><a class="reference internal" href="admingroup.html#security-set-commands">security_set_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#security-show-commands">security_show_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#superuser">superuser</a></li>
+<li><a class="reference internal" href="admingroup.html#trouble-shooting-toplevel-commands">trouble_shooting_toplevel_commands</a></li>
+<li><a class="reference internal" href="admingroup.html#use-account-inactivity-lockout-enable">use_account_inactivity_lockout_enable</a></li>
+<li><a class="reference internal" href="admingroup.html#use-disable-concurrent-login">use_disable_concurrent_login</a></li>
+<li><a class="reference internal" href="admingroup.html#use-lockout-setting">use_lockout_setting</a></li>
+<li><a class="reference internal" href="admingroup.html#use-password-setting">use_password_setting</a></li>
+<li><a class="reference internal" href="admingroup.html#user-access">user_access</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="admingroup.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="ad_auth_service.html"
+                        title="previous chapter">ad_auth_service : Active Directory Authentication Service object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="adminrole.html"
+                        title="next chapter">adminrole : Admin Role object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="adminrole.html" title="adminrole : Admin Role object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="ad_auth_service.html" title="ad_auth_service : Active Directory Authentication Service object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="admingroup.html">admingroup : Admin Group object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

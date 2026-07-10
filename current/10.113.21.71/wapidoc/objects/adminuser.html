@@ -1,0 +1,723 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>adminuser : Admin User object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="allendpoints : All Endpoints object." href="allendpoints.html" />
+    <link rel="prev" title="adminrole : Admin Role object." href="adminrole.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="allendpoints.html" title="allendpoints : All Endpoints object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="adminrole.html" title="adminrole : Admin Role object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="adminuser.html">adminuser : Admin User object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-adminuser"></span><section id="adminuser-admin-user-object">
+<h1>adminuser : Admin User object.<a class="headerlink" href="adminuser.html#adminuser-admin-user-object" title="Permalink to this headline">¶</a></h1>
+<p>An admin account provides access to the Infoblox appliance.
+An admin account inherits the privileges and properties of the group
+to which it belongs.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="adminuser.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to adminuser are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of a dmin User properties object reference has the following
+components:</p>
+<ul class="simple">
+<li><p>The name of the admin user</p></li>
+</ul>
+<p>Example: adminuser/ZG5zLm5ldHdvcmtfdmlldyQxMTk:user1</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="adminuser.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="adminuser.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>admin_groups, comment, name</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 46%" />
+<col style="width: 54%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>admin_groups</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>password</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+</tbody>
+</table>
+<section id="admin-groups">
+<h3>admin_groups<a class="headerlink" href="adminuser.html#admin-groups" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-admin-groups"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.admin_groups">
+<span class="sig-name descname"><span class="pre">admin_groups</span></span><a class="headerlink" href="adminuser.html#adminuser.admin_groups" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The names of the Admin Groups to which this Admin User belongs.
+Currently, this is limited to only one Admin Group.</p>
+<p><strong>Type</strong></p>
+<p>String array. The array supports a maximum of 1 element(s).</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The admin_groups is part of the base object.</p>
+</section>
+<section id="auth-method">
+<h3>auth_method<a class="headerlink" href="adminuser.html#auth-method" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-auth-method"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.auth_method">
+<span class="sig-name descname"><span class="pre">auth_method</span></span><a class="headerlink" href="adminuser.html#adminuser.auth_method" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines the way of authentication</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>KEYPAIR</p></li>
+<li><p>KEYPAIR_PASSWORD</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>KEYPAIR</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auth-type">
+<h3>auth_type<a class="headerlink" href="adminuser.html#auth-type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-auth-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.auth_type">
+<span class="sig-name descname"><span class="pre">auth_type</span></span><a class="headerlink" href="adminuser.html#adminuser.auth_type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The authentication type for the admin user.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>LOCAL</p></li>
+<li><p>REMOTE</p></li>
+<li><p>SAML</p></li>
+<li><p>SAML_LOCAL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>LOCAL</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="ca-certificate-issuer">
+<h3>ca_certificate_issuer<a class="headerlink" href="adminuser.html#ca-certificate-issuer" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-ca-certificate-issuer"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.ca_certificate_issuer">
+<span class="sig-name descname"><span class="pre">ca_certificate_issuer</span></span><a class="headerlink" href="adminuser.html#adminuser.ca_certificate_issuer" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The CA certificate that is used for user lookup
+during authentication.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="client-certificate-serial-number">
+<h3>client_certificate_serial_number<a class="headerlink" href="adminuser.html#client-certificate-serial-number" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-client-certificate-serial-number"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.client_certificate_serial_number">
+<span class="sig-name descname"><span class="pre">client_certificate_serial_number</span></span><a class="headerlink" href="adminuser.html#adminuser.client_certificate_serial_number" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The serial number of the client certificate.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="adminuser.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="adminuser.html#adminuser.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Comment for the admin user; maximum 256 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+</section>
+<section id="disable">
+<h3>disable<a class="headerlink" href="adminuser.html#disable" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-disable"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.disable">
+<span class="sig-name descname"><span class="pre">disable</span></span><a class="headerlink" href="adminuser.html#adminuser.disable" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the admin user is disabled or not. When this is set
+to False, the admin user is enabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="email">
+<h3>email<a class="headerlink" href="adminuser.html#email" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-email"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.email">
+<span class="sig-name descname"><span class="pre">email</span></span><a class="headerlink" href="adminuser.html#adminuser.email" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The e-mail address for the admin user.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="enable-certificate-authentication">
+<h3>enable_certificate_authentication<a class="headerlink" href="adminuser.html#enable-certificate-authentication" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-enable-certificate-authentication"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.enable_certificate_authentication">
+<span class="sig-name descname"><span class="pre">enable_certificate_authentication</span></span><a class="headerlink" href="adminuser.html#adminuser.enable_certificate_authentication" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the user is allowed to log in only with the
+certificate. Regular username/password authentication will be
+disabled for this user.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="extattrs">
+<h3>extattrs<a class="headerlink" href="adminuser.html#extattrs" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-extattrs"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.extattrs">
+<span class="sig-name descname"><span class="pre">extattrs</span></span><a class="headerlink" href="adminuser.html#adminuser.extattrs" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-values"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Type</strong></p>
+<p>Extensible attributes.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-update"><span class="std std-ref">the following information</span></a>.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>For how to search extensible attributes, see <a class="reference internal" href="../additional/extattrsearch.html#extattrs-search"><span class="std std-ref">the following information</span></a>.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="adminuser.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="adminuser.html#adminuser.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the admin user.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="password">
+<h3>password<a class="headerlink" href="adminuser.html#password" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-password"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.password">
+<span class="sig-name descname"><span class="pre">password</span></span><a class="headerlink" href="adminuser.html#adminuser.password" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The password for the administrator to use when logging in.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The password field is required if auth_type is not REMOTE or SAML.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>password is not readable.</p>
+</section>
+<section id="ssh-keys">
+<h3>ssh_keys<a class="headerlink" href="adminuser.html#ssh-keys" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-ssh-keys"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.ssh_keys">
+<span class="sig-name descname"><span class="pre">ssh_keys</span></span><a class="headerlink" href="adminuser.html#adminuser.ssh_keys" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>List of ssh keys for a particular user.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-ssh-key"><span class="std std-ref">‘List of ssh keys for a particular user</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">empty</span>
+</pre></div>
+</div>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="status">
+<h3>status<a class="headerlink" href="adminuser.html#status" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-status"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="adminuser.html#adminuser.status" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Status of the user account.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ACTIVE</p></li>
+<li><p>DISABLED</p></li>
+<li><p>INACTIVE</p></li>
+<li><p>LOCKED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p>
+</section>
+<section id="time-zone">
+<h3>time_zone<a class="headerlink" href="adminuser.html#time-zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-time-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.time_zone">
+<span class="sig-name descname"><span class="pre">time_zone</span></span><a class="headerlink" href="adminuser.html#adminuser.time_zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time zone for this admin user.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>UTC</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>time_zone is associated with the field <a class="reference internal" href="adminuser.html#adminuser-use-time-zone"><span class="std std-ref">use_time_zone</span></a> (see <a class="reference internal" href="../additional/glossary.html#glossary-use"><span class="std std-ref">use flag</span></a>).</p>
+</section>
+<section id="use-ssh-keys">
+<h3>use_ssh_keys<a class="headerlink" href="adminuser.html#use-ssh-keys" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-use-ssh-keys"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.use_ssh_keys">
+<span class="sig-name descname"><span class="pre">use_ssh_keys</span></span><a class="headerlink" href="adminuser.html#adminuser.use_ssh_keys" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="simple">
+<dt>,</dt><dd><p>Enable/disable the ssh keypair authentication.</p>
+</dd>
+</dl>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-time-zone">
+<h3>use_time_zone<a class="headerlink" href="adminuser.html#use-time-zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-use-time-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.use_time_zone">
+<span class="sig-name descname"><span class="pre">use_time_zone</span></span><a class="headerlink" href="adminuser.html#adminuser.use_time_zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Use flag for: time_zone</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="search-only-fields">
+<h2>Search-only Fields<a class="headerlink" href="adminuser.html#search-only-fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
+<section id="role">
+<h3>role<a class="headerlink" href="adminuser.html#role" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="adminuser-role"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="adminuser.role">
+<span class="sig-name descname"><span class="pre">role</span></span><a class="headerlink" href="adminuser.html#adminuser.role" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Role name to search for.
+If an empty string is specified, all users without Roles will be
+searched.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>role is a search-only field.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="adminuser.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>admin_groups</p></td>
+<td><p>[String]</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>auth_method</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>auth_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ca_certificate_issuer</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>client_certificate_serial_number</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>= ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>email</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>enable_certificate_authentication</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>extattrs</p></td>
+<td><p>Extattr</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>ext</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>password</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>ssh_keys</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>time_zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_ssh_keys</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_time_zone</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List<a class="headerlink" href="adminuser.html#search-only-fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 68%" />
+<col style="width: 18%" />
+<col style="width: 14%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>role</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="adminuser.html#">adminuser : Admin User object.</a><ul>
+<li><a class="reference internal" href="adminuser.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="adminuser.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="adminuser.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="adminuser.html#admin-groups">admin_groups</a></li>
+<li><a class="reference internal" href="adminuser.html#auth-method">auth_method</a></li>
+<li><a class="reference internal" href="adminuser.html#auth-type">auth_type</a></li>
+<li><a class="reference internal" href="adminuser.html#ca-certificate-issuer">ca_certificate_issuer</a></li>
+<li><a class="reference internal" href="adminuser.html#client-certificate-serial-number">client_certificate_serial_number</a></li>
+<li><a class="reference internal" href="adminuser.html#comment">comment</a></li>
+<li><a class="reference internal" href="adminuser.html#disable">disable</a></li>
+<li><a class="reference internal" href="adminuser.html#email">email</a></li>
+<li><a class="reference internal" href="adminuser.html#enable-certificate-authentication">enable_certificate_authentication</a></li>
+<li><a class="reference internal" href="adminuser.html#extattrs">extattrs</a></li>
+<li><a class="reference internal" href="adminuser.html#name">name</a></li>
+<li><a class="reference internal" href="adminuser.html#password">password</a></li>
+<li><a class="reference internal" href="adminuser.html#ssh-keys">ssh_keys</a></li>
+<li><a class="reference internal" href="adminuser.html#status">status</a></li>
+<li><a class="reference internal" href="adminuser.html#time-zone">time_zone</a></li>
+<li><a class="reference internal" href="adminuser.html#use-ssh-keys">use_ssh_keys</a></li>
+<li><a class="reference internal" href="adminuser.html#use-time-zone">use_time_zone</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="adminuser.html#search-only-fields">Search-only Fields</a><ul>
+<li><a class="reference internal" href="adminuser.html#role">role</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="adminuser.html#fields-list">Fields List</a></li>
+<li><a class="reference internal" href="adminuser.html#search-only-fields-list">Search-only Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="adminrole.html"
+                        title="previous chapter">adminrole : Admin Role object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="allendpoints.html"
+                        title="next chapter">allendpoints : All Endpoints object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="allendpoints.html" title="allendpoints : All Endpoints object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="adminrole.html" title="adminrole : Admin Role object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="adminuser.html">adminuser : Admin User object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

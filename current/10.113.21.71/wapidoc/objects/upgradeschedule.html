@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>upgradeschedule : Upgrade schedule object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="upgradestatus : The upgrade status object." href="upgradestatus.html" />
+    <link rel="prev" title="upgradegroup : Upgrade group object." href="upgradegroup.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="upgradestatus.html" title="upgradestatus : The upgrade status object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="upgradegroup.html" title="upgradegroup : Upgrade group object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="upgradeschedule.html">upgradeschedule : Upgrade schedule object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-upgradeschedule"></span><section id="upgradeschedule-upgrade-schedule-object">
+<h1>upgradeschedule : Upgrade schedule object.<a class="headerlink" href="upgradeschedule.html#upgradeschedule-upgrade-schedule-object" title="Permalink to this headline">¶</a></h1>
+<p>You can schedule lite and full upgrades for certain NIOS versions.
+When you schedule an upgrade, you schedule the upgrade for
+the Grid Master and the upgrade groups, including the Default group.
+The Grid Master must always upgrade before the upgrade groups.</p>
+<p>The upgrade schedule object provides configuration of the scheduled
+upgrade, activation of the latest upgrade, as well as date and time
+settings for the upgrade.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="upgradeschedule.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to upgradeschedule are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the upgrade group schedule object reference has
+the following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The ‘upgrade’ string</p></li>
+</ul>
+</div></blockquote>
+<dl class="simple">
+<dt>Example:</dt><dd><p>upgradeschedule/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:upgrade</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="upgradeschedule.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="upgradeschedule.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>active, start_time, time_zone</strong>.</p>
+<section id="active">
+<h3>active<a class="headerlink" href="upgradeschedule.html#active" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradeschedule-active"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradeschedule.active">
+<span class="sig-name descname"><span class="pre">active</span></span><a class="headerlink" href="upgradeschedule.html#upgradeschedule.active" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Determines whether the upgrade schedule is active.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The active is part of the base object.</p>
+</section>
+<section id="start-time">
+<h3>start_time<a class="headerlink" href="upgradeschedule.html#start-time" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradeschedule-start-time"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradeschedule.start_time">
+<span class="sig-name descname"><span class="pre">start_time</span></span><a class="headerlink" href="upgradeschedule.html#upgradeschedule.start_time" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The start time of the upgrade.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The start_time is part of the base object.</p>
+</section>
+<section id="time-zone">
+<h3>time_zone<a class="headerlink" href="upgradeschedule.html#time-zone" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradeschedule-time-zone"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradeschedule.time_zone">
+<span class="sig-name descname"><span class="pre">time_zone</span></span><a class="headerlink" href="upgradeschedule.html#upgradeschedule.time_zone" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The time zone for upgrade start time.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The time_zone is part of the base object.</p>
+<p>The time_zone cannot be updated.</p>
+<p>time_zone cannot be written.</p>
+</section>
+<section id="upgrade-groups">
+<h3>upgrade_groups<a class="headerlink" href="upgradeschedule.html#upgrade-groups" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="upgradeschedule-upgrade-groups"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="upgradeschedule.upgrade_groups">
+<span class="sig-name descname"><span class="pre">upgrade_groups</span></span><a class="headerlink" href="upgradeschedule.html#upgradeschedule.upgrade_groups" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The upgrade groups scheduling settings.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a class="reference internal" href="../additional/structs.html#struct-upgradegroup-schedule"><span class="std std-ref">Upgrade schedule group structure</span></a> struct array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="upgradeschedule.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>active</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>start_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>time_zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>upgrade_groups</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="upgradeschedule.html#">upgradeschedule : Upgrade schedule object.</a><ul>
+<li><a class="reference internal" href="upgradeschedule.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="upgradeschedule.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="upgradeschedule.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="upgradeschedule.html#active">active</a></li>
+<li><a class="reference internal" href="upgradeschedule.html#start-time">start_time</a></li>
+<li><a class="reference internal" href="upgradeschedule.html#time-zone">time_zone</a></li>
+<li><a class="reference internal" href="upgradeschedule.html#upgrade-groups">upgrade_groups</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="upgradeschedule.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="upgradegroup.html"
+                        title="previous chapter">upgradegroup : Upgrade group object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="upgradestatus.html"
+                        title="next chapter">upgradestatus : The upgrade status object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="upgradestatus.html" title="upgradestatus : The upgrade status object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="upgradegroup.html" title="upgradegroup : Upgrade group object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="upgradeschedule.html">upgradeschedule : Upgrade schedule object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

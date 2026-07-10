@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Glossary &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Object restrictions" href="restrictions.html" />
+    <link rel="prev" title="Valid values for extensible attributes" href="extattrsearch.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="restrictions.html" title="Object restrictions"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="extattrsearch.html" title="Valid values for extensible attributes"
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="glossary.html">Glossary</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="glossary">
+<span id="glossary-top"></span><h1>Glossary<a class="headerlink" href="glossary.html#glossary" title="Permalink to this headline">¶</a></h1>
+<section id="bit-unsigned-integers">
+<span id="glossary-uint"></span><h2>32-bit unsigned integers<a class="headerlink" href="glossary.html#bit-unsigned-integers" title="Permalink to this headline">¶</a></h2>
+<p>32-bit unsigned integers range from 0 to 4294967295.</p>
+</section>
+<section id="cidr">
+<span id="glossary-cidr"></span><h2>CIDR<a class="headerlink" href="glossary.html#cidr" title="Permalink to this headline">¶</a></h2>
+<p>A way to specify an IPv4 netmask using an integer from 0 to 32 and an IPv6
+netmask using an integer from 0 to 128.</p>
+</section>
+<section id="epoch-seconds">
+<span id="glossary-epoch"></span><h2>Epoch seconds<a class="headerlink" href="glossary.html#epoch-seconds" title="Permalink to this headline">¶</a></h2>
+<p>The number of seconds since midnight UTC on January 1, 1970.</p>
+</section>
+<section id="fqdn">
+<span id="glossary-fqdn"></span><h2>FQDN<a class="headerlink" href="glossary.html#fqdn" title="Permalink to this headline">¶</a></h2>
+<p>An FQDN consists of the host name followed by the domain name (Example: abc.com).</p>
+<p>Unless otherwise specified, FQDNs are limited to 256 characters.</p>
+</section>
+<section id="ipv4-address">
+<span id="glossary-ipv4addrs"></span><span id="glossary-ipv4addr"></span><h2>IPv4 Address<a class="headerlink" href="glossary.html#ipv4-address" title="Permalink to this headline">¶</a></h2>
+<p>An IPv4 address is a 32-bit number in dotted decimal
+notation. It consists of four 8-bit groups of decimal
+digits separated by decimal points (Example:
+192.168.1.2).</p>
+</section>
+<section id="ipv6-address">
+<span id="glossary-ipv6addrs"></span><span id="glossary-ipv6addr"></span><h2>IPv6 Address<a class="headerlink" href="glossary.html#ipv6-address" title="Permalink to this headline">¶</a></h2>
+<p>An IPv6 address is a string that consists of eight groups of four
+hexadecimal digits in which each group is separated by a colon (:)
+(Example: 2001:0db8:85a3:0000:0000:8a2e:0370:7334).</p>
+<p>Various shortcuts exist to shorten the string representation of an IPv6
+address. For example, you can omit the leading zeros of each group and
+replace one or any number of consecutive groups of 0 value with two
+colons(::). The previous example can be re-written as
+2001:db8:85a3::8a2e:370:7334.</p>
+</section>
+<section id="override-use-flags">
+<span id="glossary-use"></span><h2>Override/use flags<a class="headerlink" href="glossary.html#override-use-flags" title="Permalink to this headline">¶</a></h2>
+<p>If a field has an associated use flag, it becomes effective only if the
+corresponding use flag is set to True. Otherwise, the default inherited
+from the “parent” is applied(this could be either the parent or Grid-level object).</p>
+<p>When a field is first set to a value and the associated use flag
+is false, it will be automatically set to true.</p>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="glossary.html#">Glossary</a><ul>
+<li><a class="reference internal" href="glossary.html#bit-unsigned-integers">32-bit unsigned integers</a></li>
+<li><a class="reference internal" href="glossary.html#cidr">CIDR</a></li>
+<li><a class="reference internal" href="glossary.html#epoch-seconds">Epoch seconds</a></li>
+<li><a class="reference internal" href="glossary.html#fqdn">FQDN</a></li>
+<li><a class="reference internal" href="glossary.html#ipv4-address">IPv4 Address</a></li>
+<li><a class="reference internal" href="glossary.html#ipv6-address">IPv6 Address</a></li>
+<li><a class="reference internal" href="glossary.html#override-use-flags">Override/use flags</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="extattrsearch.html"
+                        title="previous chapter">Valid values for extensible attributes</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="restrictions.html"
+                        title="next chapter">Object restrictions</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="restrictions.html" title="Object restrictions"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="extattrsearch.html" title="Valid values for extensible attributes"
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="glossary.html">Glossary</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

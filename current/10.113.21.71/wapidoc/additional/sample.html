@@ -1,0 +1,1067 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Examples accessing WAPI using Curl &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Examples using object body requests" href="samplebodyrequests.html" />
+    <link rel="prev" title="ad_auth_server : Active Directory Authentication Server." href="structs.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="samplebodyrequests.html" title="Examples using object body requests"
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="structs.html" title="ad_auth_server : Active Directory Authentication Server."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="sample.html">Examples accessing WAPI using Curl</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="examples-accessing-wapi-using-curl">
+<span id="samplecode-start"></span><h1>Examples accessing WAPI using Curl<a class="headerlink" href="sample.html#examples-accessing-wapi-using-curl" title="Permalink to this headline">¶</a></h1>
+<p>The following sections demonstrate how to interact with WAPI through
+<strong>curl</strong> ( see <a class="reference external" href="http://curl.haxx.se/">http://curl.haxx.se/</a> for more information). This sample
+code shows you how to create an object, modify it, search for it, and
+delete it. The sample code uses the network object and assumes
+that no other networks exist on the appliance.</p>
+<p>Use <strong>-k1</strong> in curl to allow connections even if the appliance SSL
+certificate is not signed by a recognized SSL authority and to force TLS
+negotiation.  If you want to capture the actual traffic, use the –trace or
+–trace-ascii options to invoke curl.</p>
+<p>These tests assume that the appliance ip is 192.168.1.2, and that you have
+a valid user name of ‘admin’ and a password of ‘testpw’.</p>
+<p><strong>\</strong> at the end of the line means the line was wrapped for documentation
+purposes but should be joined with the previous line(s) when entering the
+command in your shell.</p>
+<p>Note that some shells can interact with quote characters inside the requests.
+In case of a failure, consider using the curl <strong>-v</strong> and <strong>–trace-ascii</strong>
+options to inspect what has been sent to the server to ensure that your
+shell did not affect the requested data.</p>
+<section id="standard-sample-code">
+<h2>Standard sample code<a class="headerlink" href="sample.html#standard-sample-code" title="Permalink to this headline">¶</a></h2>
+<section id="create-a-network">
+<h3>Create a network<a class="headerlink" href="sample.html#create-a-network" title="Permalink to this headline">¶</a></h3>
+<p>To create networks, use a POST request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">network</span><span class="o">=</span><span class="mf">10.1.0.0</span><span class="o">/</span><span class="mi">16</span>
+</pre></div>
+</div>
+<p>The server returns a reference of the created network:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0</span><span class="si">%2F</span><span class="s2">16&quot;</span>
+</pre></div>
+</div>
+<p>To create another network, send another POST request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">network</span><span class="o">=</span><span class="mf">10.2.0.0</span><span class="o">/</span><span class="mi">16</span>
+</pre></div>
+</div>
+</section>
+<section id="read-a-network">
+<h3>Read a network<a class="headerlink" href="sample.html#read-a-network" title="Permalink to this headline">¶</a></h3>
+<p>To verify that both networks have been created, send a GET request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span>
+</pre></div>
+</div>
+<p>The server returns a list with both networks:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0</span><span class="si">%2F</span><span class="s2">16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network&quot;</span><span class="p">:</span> <span class="s2">&quot;10.1.0.0/16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network_view&quot;</span><span class="p">:</span> <span class="s2">&quot;default&quot;</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;network/ZG5zLm5ldHdvcmskMTAuMi4wLjAvMTYvMA:10.2.0.0</span><span class="si">%2F</span><span class="s2">16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network&quot;</span><span class="p">:</span> <span class="s2">&quot;10.2.0.0/16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network_view&quot;</span><span class="p">:</span> <span class="s2">&quot;default&quot;</span>
+    <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Note that the returned references could be different in your installation. The sample code
+uses references returned in the above example. Depending on your installation, make sure that you
+use the references your server returns.</p>
+</section>
+<section id="modify-a-network">
+<h3>Modify a network<a class="headerlink" href="sample.html#modify-a-network" title="Permalink to this headline">¶</a></h3>
+<p>To modify a network, send a PUT request. Send the following to modify its comment:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">PUT</span> \
+    <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span><span class="o">/</span><span class="n">ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA</span><span class="p">:</span>\
+    <span class="mf">10.1.0.0</span><span class="o">%</span><span class="mi">2</span><span class="n">F16</span> <span class="o">-</span><span class="n">d</span> <span class="n">comment</span><span class="o">=</span><span class="s1">&#39;Sample comment&#39;</span>
+</pre></div>
+</div>
+<p>The server still returns the network reference. Note that this could be different from before:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0</span><span class="si">%2F</span><span class="s2">16&quot;</span>
+</pre></div>
+</div>
+<p>Check that the network was modified, since comment is not a field that is returned by default add _return_fields to the GET request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">_return_fields</span><span class="o">=</span><span class="n">network</span><span class="p">,</span><span class="n">network_view</span><span class="p">,</span><span class="n">comment</span>
+</pre></div>
+</div>
+<p>Note that the 10.1.0.0/16 network has been modified:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0</span><span class="si">%2F</span><span class="s2">16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;comment&quot;</span><span class="p">:</span> <span class="s2">&quot;Sample comment&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network&quot;</span><span class="p">:</span> <span class="s2">&quot;10.1.0.0/16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network_view&quot;</span><span class="p">:</span> <span class="s2">&quot;default&quot;</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;network/ZG5zLm5ldHdvcmskMTAuMi4wLjAvMTYvMA:10.2.0.0</span><span class="si">%2F</span><span class="s2">16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network&quot;</span><span class="p">:</span> <span class="s2">&quot;10.2.0.0/16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network_view&quot;</span><span class="p">:</span> <span class="s2">&quot;default&quot;</span>
+    <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="search-for-a-network">
+<h3>Search for a network<a class="headerlink" href="sample.html#search-for-a-network" title="Permalink to this headline">¶</a></h3>
+<p>To find networks with comments that contain the word sample in a case-insensitive way:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">comment</span><span class="o">~:=</span><span class="n">sample</span>
+</pre></div>
+</div>
+<p>The server returns the network we just modified:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0</span><span class="si">%2F</span><span class="s2">16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;comment&quot;</span><span class="p">:</span> <span class="s2">&quot;Sample comment&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network&quot;</span><span class="p">:</span> <span class="s2">&quot;10.1.0.0/16&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;network_view&quot;</span><span class="p">:</span> <span class="s2">&quot;default&quot;</span>
+    <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>If there is no match, the server returns an empty list:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">comment</span><span class="o">~:=</span><span class="n">nomatch</span>
+</pre></div>
+</div>
+<p>The server returns the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[]</span>
+</pre></div>
+</div>
+</section>
+<section id="delete-a-network">
+<h3>Delete a network<a class="headerlink" href="sample.html#delete-a-network" title="Permalink to this headline">¶</a></h3>
+<p>To delete a network, send a DELETE request using a reference you have
+retrieved by searching. For example, to delete the networks we created
+above, send the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">DELETE</span> \
+    <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span><span class="o">/</span><span class="n">ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA</span><span class="p">:</span>\
+    <span class="mf">10.1.0.0</span><span class="o">%</span><span class="mi">2</span><span class="n">F16</span>
+</pre></div>
+</div>
+<p>The server returns the reference of the object it just deleted, if the deletion was successful:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0</span><span class="si">%2F</span><span class="s2">16&quot;</span>
+</pre></div>
+</div>
+<p>To delete the other network, send the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">DELETE</span> \
+    <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span><span class="o">/</span><span class="n">ZG5zLm5ldHdvcmskMTAuMi4wLjAvMTYvMA</span><span class="p">:</span>\
+    <span class="mf">10.2.0.0</span><span class="o">%</span><span class="mi">2</span><span class="n">F16</span>
+</pre></div>
+</div>
+<p>Note that both networks have been removed:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span>
+</pre></div>
+</div>
+<p>The server returns the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[]</span>
+</pre></div>
+</div>
+</section>
+<section id="create-a-host-record">
+<h3>Create a host record<a class="headerlink" href="sample.html#create-a-host-record" title="Permalink to this headline">¶</a></h3>
+<p>To create a host record in a specified zone, first send the following request to create the zone:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/json&quot;</span> \
+<span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">zone_auth</span> \
+<span class="o">-</span><span class="n">d</span> <span class="s1">&#39;{&quot;fqdn&quot;: &quot;zone.com&quot;}&#39;</span>
+</pre></div>
+</div>
+<p>Then send the following request to create the host:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/json&quot;</span> \
+<span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">record</span><span class="p">:</span><span class="n">host</span> <span class="o">-</span><span class="n">d</span> \
+<span class="s1">&#39;{&quot;ipv4addrs&quot;:[{&quot;ipv4addr&quot;:&quot;10.222.0.12&quot;}],&quot;name&quot;:&quot;host.zone.com&quot;}&#39;</span>
+</pre></div>
+</div>
+<p>Note that it might be necessary to specify the content type explicitly when using the -d option in curl.</p>
+</section>
+<section id="schedule-an-object-creation">
+<h3>Schedule an object creation.<a class="headerlink" href="sample.html#schedule-an-object-creation" title="Permalink to this headline">¶</a></h3>
+<p>To schedule an object creation, use a POST request with the _schedinfo.scheduled_time parameter:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">network</span><span class="o">=</span><span class="mf">10.1.0.0</span><span class="o">/</span><span class="mi">16</span> <span class="o">-</span><span class="n">d</span> <span class="n">_schedinfo</span><span class="o">.</span><span class="n">scheduled_time</span><span class="o">=</span><span class="mi">1367752903</span>
+</pre></div>
+</div>
+<p>The server returns a reference of the created scheduled task:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;scheduledtask/b25lLnF1ZXVlZF90YXNrJDY:6/PENDING&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="execute-a-function-call">
+<h3>Execute a function call.<a class="headerlink" href="sample.html#execute-a-function-call" title="Permalink to this headline">¶</a></h3>
+<p>To execute a function call, use a POST request with the _function parameter. For example, first
+create a network:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">network</span><span class="o">=</span><span class="mf">10.1.0.0</span><span class="o">/</span><span class="mi">16</span>
+</pre></div>
+</div>
+<p>the server will then return a reference to the network that was just created:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0/16/default&quot;</span>
+</pre></div>
+</div>
+<p>now use this reference to retrieve the next three available /24 networks in this network
+excluding 10.1.1.0/24 and 10.1.3.0/24:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>curl -k1 -u admin:testpw -X POST \
+https://192.168.1.2/wapi/v2.13.7/network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0\
+/16/default?_function=next_available_network -H &quot;Content-Type: application/json&quot; \
+-d &#39;{&quot;exclude&quot;: [&quot;10.1.1.0/24&quot;, &quot;10.1.3.0/24&quot;], &quot;cidr&quot;: 24, &quot;num&quot;: 3}&#39;
+</pre></div>
+</div>
+<p>The server returns a list of available networks with the above constraints:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;networks&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">&quot;10.1.0.0/24&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;10.1.2.0/24&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;10.1.4.0/24&quot;</span>
+        <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="uploading-a-file-to-the-appliance">
+<span id="samplecode-upload"></span><h3>Uploading a file to the appliance<a class="headerlink" href="sample.html#uploading-a-file-to-the-appliance" title="Permalink to this headline">¶</a></h3>
+<p>To upload a file to the appliance, first tell the appliance so:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> \
+<span class="s1">&#39;https://192.168.1.2/wapi/v2.13.7/fileop?_function=uploadinit&#39;</span>
+</pre></div>
+</div>
+<p>The appliance will return the URL and a token value:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;token&quot;</span><span class="p">:</span> <span class="s2">&quot;eJydkMFOwzAMhu9+k......&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;https://192.168.1.2/....&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The file can then be uploaded to the specified URL:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">F</span> <span class="n">name</span><span class="o">=</span><span class="n">somefile</span><span class="o">.</span><span class="n">txt</span> <span class="o">-</span><span class="n">F</span> <span class="n">filedata</span><span class="o">=</span><span class="nd">@somefile</span><span class="o">.</span><span class="n">txt</span> \
+<span class="s1">&#39;https://192.168.1.2/...&#39;</span>
+</pre></div>
+</div>
+<p>Finally, we need to signal to the appliance that the upload has been
+completed and that it needs to perform the requested action on the
+uploaded file. In this example, we will use setfiledest:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> \
+<span class="s1">&#39;https://192.168.1.2/wapi/v2.13.7/fileop?_function=setfiledest&#39;</span> \
+<span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/json&quot;</span> \
+<span class="o">-</span><span class="n">d</span> <span class="s1">&#39;{ &quot;dest_path&quot;: &quot;/somefile.txt&quot;, &quot;type&quot;: &quot;TFTP_FILE&quot;, &#39;</span>
+ <span class="s1">&#39;&quot;token&quot;: &quot;eJydkMFOwzAMhu9+k...&quot; }&#39;</span>
+</pre></div>
+</div>
+</section>
+<section id="downloading-a-file-from-the-appliance">
+<span id="samplecode-download"></span><h3>Downloading a file from the appliance<a class="headerlink" href="sample.html#downloading-a-file-from-the-appliance" title="Permalink to this headline">¶</a></h3>
+<p>To download a file from the appliance, first select what to download. In
+this example, we will download a backup:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> \
+<span class="s1">&#39;https://192.168.1.2/wapi/v2.13.7/fileop?_function=getgriddata&#39;</span> \
+<span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/json&quot;</span> <span class="o">-</span><span class="n">d</span> <span class="s1">&#39;{&quot;type&quot;: &quot;BACKUP&quot;}&#39;</span>
+</pre></div>
+</div>
+<p>The appliance will return a token and a URL from which the file should
+be downloaded:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;token&quot;</span><span class="p">:</span> <span class="s2">&quot;eJydUMtuwyAQvO....&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;https://192.168.1.2/....&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>We can then download the file:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-type:application/force-download&quot;</span> <span class="o">-</span><span class="n">O</span> \
+<span class="s2">&quot;https://192.168.1.2/....&quot;</span>
+</pre></div>
+</div>
+<p>After the download has been completed, we can signal to the appliance
+that the operation is done by calling downloadcomplete and passing the
+token we have retrieved in the first step:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> \
+<span class="s1">&#39;https://192.168.1.2/wapi/v2.13.7/fileop?_function=downloadcomplete&#39;</span> \
+<span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/json&quot;</span> <span class="o">-</span><span class="n">d</span> <span class="s1">&#39;{ &quot;token&quot;: &quot;eJydUMtuwyAQvO+....&quot;}&#39;</span>
+</pre></div>
+</div>
+</section>
+<section id="executing-a-paging-request">
+<span id="samplecode-paging"></span><h3>Executing a paging request<a class="headerlink" href="sample.html#executing-a-paging-request" title="Permalink to this headline">¶</a></h3>
+<p>First insert a zone and some A records:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">zone_auth</span> \
+<span class="o">-</span><span class="n">d</span> <span class="n">fqdn</span><span class="o">=</span><span class="n">test1</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> \
+<span class="o">-</span><span class="n">d</span> <span class="n">network</span><span class="o">=</span><span class="mf">10.1.0.0</span><span class="o">/</span><span class="mi">16</span>
+<span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">record</span><span class="p">:</span><span class="n">a</span> \
+<span class="o">-</span><span class="n">d</span> <span class="n">ipv4addr</span><span class="o">=</span><span class="mf">10.1.0.1</span> <span class="o">-</span><span class="n">d</span> <span class="n">name</span><span class="o">=</span><span class="n">a1</span><span class="o">.</span><span class="n">test1</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">record</span><span class="p">:</span><span class="n">a</span> \
+<span class="o">-</span><span class="n">d</span> <span class="n">ipv4addr</span><span class="o">=</span><span class="mf">10.1.0.2</span> <span class="o">-</span><span class="n">d</span> <span class="n">name</span><span class="o">=</span><span class="n">a2</span><span class="o">.</span><span class="n">test1</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">record</span><span class="p">:</span><span class="n">a</span> \
+<span class="o">-</span><span class="n">d</span> <span class="n">ipv4addr</span><span class="o">=</span><span class="mf">10.1.0.3</span> <span class="o">-</span><span class="n">d</span> <span class="n">name</span><span class="o">=</span><span class="n">a3</span><span class="o">.</span><span class="n">test1</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">record</span><span class="p">:</span><span class="n">a</span> \
+<span class="o">-</span><span class="n">d</span> <span class="n">ipv4addr</span><span class="o">=</span><span class="mf">10.1.0.4</span> <span class="o">-</span><span class="n">d</span> <span class="n">name</span><span class="o">=</span><span class="n">a4</span><span class="o">.</span><span class="n">test1</span><span class="o">.</span><span class="n">com</span>
+<span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">record</span><span class="p">:</span><span class="n">a</span> \
+<span class="o">-</span><span class="n">d</span> <span class="n">ipv4addr</span><span class="o">=</span><span class="mf">10.1.0.5</span> <span class="o">-</span><span class="n">d</span> <span class="n">name</span><span class="o">=</span><span class="n">a5</span><span class="o">.</span><span class="n">test1</span><span class="o">.</span><span class="n">com</span>
+</pre></div>
+</div>
+<p>Then check that all records have been inserted correctly:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> \
+<span class="s1">&#39;https://127.0.0.1/wapi/v2.13.7/record:a?name~=test1.com&amp;_return_fields=name&#39;</span>
+<span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmJpbmRfYSQuXY29tLn3DEwLjEuMC4x:a1.test1.com/default&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a1.test1.com&quot;</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmJpbmRLnRlc3QxLGE1LDEwLjEuMC41:a5.test1.com/default&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a5.test1.com&quot;</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmJpbmRfYSQc3QxLGE0LDEwLjEuMC40:a4.test1.com/default&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a4.test1.com&quot;</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmuY29tLnRlc3QxLGEzLDEwLjEuMC4z:a3.test1.com/default&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a3.test1.com&quot;</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmJpbmRfYSQuX2RLGEyLDEwLjEuMC4y:a2.test1.com/default&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a2.test1.com&quot;</span>
+    <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Now request two records at a time:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> \
+<span class="s1">&#39;https://127.0.0.1/wapi/v2.13.7/record:a?</span><span class="se">\</span>
+<span class="s1">name~=test1.com&amp;_return_fields=name&amp;_paging=1&amp;_max_results=2&amp;_return_as_object=1&#39;</span>
+<span class="p">{</span>
+    <span class="s2">&quot;next_page_id&quot;</span><span class="p">:</span> <span class="s2">&quot;789c5590...4efc1732&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;result&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmJpbmRfYSQuXY29tLn3DEwLjEuMC4x:a1.test1.com/default&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a1.test1.com&quot;</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmJpbmRLnRlc3QxLGE1LDEwLjEuMC41:a5.test1.com/default&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a5.test1.com&quot;</span>
+        <span class="p">}</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The server has returned the first page of results and a next_page_id to be
+used for the next page request. Note that the actual next_page_id will not
+contain periods (.). The periods are used here to shorten the actual
+ID:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> \
+<span class="s1">&#39;https://127.0.0.1/wapi/v2.13.7/record:a?_page_id=789c5590...4efc1732&#39;</span>
+<span class="p">{</span>
+    <span class="s2">&quot;next_page_id&quot;</span><span class="p">:</span> <span class="s2">&quot;789c5590...3e113c3d4d&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;result&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmJpbmRfYSQc3QxLGE0LDEwLjEuMC40:a4.test1.com/default&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a4.test1.com&quot;</span>
+        <span class="p">},</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmuY29tLnRlc3QxLGEzLDEwLjEuMC4z:a3.test1.com/default&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a3.test1.com&quot;</span>
+        <span class="p">}</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Let’s now fetch the last page of results using the page_id that was just returned:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> \
+<span class="s1">&#39;https://127.0.0.1/wapi/v2.13.7/record:a?_page_id=789c5590...3e113c3d4d&#39;</span>
+<span class="p">{</span>
+    <span class="s2">&quot;result&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+            <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;record:a/ZG5zLmJpbmRfYSQuX2RLGEyLDEwLjEuMC4y:a2.test1.com/default&quot;</span><span class="p">,</span>
+            <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;a2.test1.com&quot;</span>
+        <span class="p">}</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Note that the server has not returned a next_page_id because this was the last page of results.</p>
+</section>
+</section>
+<section id="xml-sample-code">
+<h2>XML Sample code<a class="headerlink" href="sample.html#xml-sample-code" title="Permalink to this headline">¶</a></h2>
+<section id="id1">
+<h3>Create a network<a class="headerlink" href="sample.html#id1" title="Permalink to this headline">¶</a></h3>
+<p>To create networks, use a POST request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>curl -k1 -u admin:testpw -X POST -HContent-Type:text/xml --data-binary \
+    &#39;&lt;value type=&quot;object&quot;&gt;&lt;network&gt;10.1.0.0/16&lt;/network&gt;&lt;/value&gt;&#39; \
+    https://192.168.1.2/wapi/v2.13.7/network?_return_type=xml-pretty
+</pre></div>
+</div>
+<p>The server returns a reference of the created network:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;value&gt;network/ZG5zLm5ldHdvMS4wLjAvMTYvMA:10.1.0.0%2F16&lt;/value&gt;
+</pre></div>
+</div>
+<p>To create another network, send another POST request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>curl -k1 -u admin:testpw -X POST -HAccept:text/xml -HContent-Type:text/xml \
+    --data-binary &#39;&lt;value type=&quot;object&quot;&gt;&lt;network&gt;10.2.0.0/16&lt;/network&gt;&lt;/value&gt;&#39; \
+    https://192.168.1.2/wapi/v2.13.7/network?_return_type=xml-pretty
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3>Read a network<a class="headerlink" href="sample.html#id2" title="Permalink to this headline">¶</a></h3>
+<p>To verify that both networks have been created, send a GET request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>curl -k1 -u admin:testpw -X GET \
+https://192.168.1.2/wapi/v2.13.7/network?_return_type=xml-pretty
+</pre></div>
+</div>
+<p>The server returns a list with both networks:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;list&gt;
+  &lt;value type=&quot;object&quot;&gt;
+    &lt;network_view&gt;default&lt;/network_view&gt;
+    &lt;_ref&gt;network/ZG5zLm5ldHdvMS4wLjAvMTYvMA:10.1.0.0%2F16&lt;/_ref&gt;
+    &lt;network&gt;10.1.0.0/16&lt;/network&gt;
+  &lt;/value&gt;
+  &lt;value type=&quot;object&quot;&gt;
+    &lt;network_view&gt;default&lt;/network_view&gt;
+    &lt;_ref&gt;network/ZG5zLm5ldHduMi4wLjAvMTYvMA:10.2.0.0%2F16&lt;/_ref&gt;
+    &lt;network&gt;10.2.0.0/16&lt;/network&gt;
+  &lt;/value&gt;
+&lt;/list&gt;
+</pre></div>
+</div>
+<p>Note that the returned references could be different in your installation. The sample code
+uses references returned in the above example. Depending on your installation, make sure that you
+use the references your server returns.</p>
+</section>
+<section id="id3">
+<h3>Modify a network<a class="headerlink" href="sample.html#id3" title="Permalink to this headline">¶</a></h3>
+<p>To modify a network, send a PUT request. Send the following to modify its comment:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>curl -k1 -u admin:testpw -X PUT -HAccept:text/xml -HContent-Type:text/xml \
+    --data-binary &#39;&lt;value type=&quot;object&quot;&gt;&lt;comment&gt;Sample comment&lt;/comment&gt;&lt;/value&gt;&#39; \
+    https://192.168.1.2/wapi/v2.13.7/network/ZG5zLm5ldHdvMS4wLjAvMTYvMA:10.1.0.0%2F16?\
+    _return_type=xml-pretty
+</pre></div>
+</div>
+<p>The server still returns the network reference. Note that this could be different from before:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;value&gt;network/ZG5zLm5ldHdvMS4wLjAvMTYvMA:10.1.0.0%2F16&lt;/value&gt;
+</pre></div>
+</div>
+<p>Check that the network was modified, since comment is not a field that is returned by default add _return_fields to the GET request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="o">-</span><span class="n">HAccept</span><span class="p">:</span><span class="n">text</span><span class="o">/</span><span class="n">xml</span> \
+    <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">_return_fields</span><span class="o">=</span><span class="n">network</span><span class="p">,</span><span class="n">network_view</span><span class="p">,</span><span class="n">comment</span> <span class="o">-</span><span class="n">d</span> <span class="n">_return_type</span><span class="o">=</span><span class="n">xml</span><span class="o">-</span><span class="n">pretty</span>
+</pre></div>
+</div>
+<p>Note that the 10.1.0.0/16 network has been modified:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;list&gt;
+  &lt;value type=&quot;object&quot;&gt;
+    &lt;comment&gt;Sample comment&lt;/comment&gt;
+    &lt;network_view&gt;default&lt;/network_view&gt;
+    &lt;_ref&gt;network/ZG5zLm5ldHdvMS4wLjAvMTYvMA:10.1.0.0%2F16&lt;/_ref&gt;
+    &lt;network&gt;10.1.0.0/16&lt;/network&gt;
+  &lt;/value&gt;
+  &lt;value type=&quot;object&quot;&gt;
+    &lt;network_view&gt;default&lt;/network_view&gt;
+    &lt;_ref&gt;network/ZG5zLm5ldHduMi4wLjAvMTYvMA:10.2.0.0%2F16&lt;/_ref&gt;
+    &lt;network&gt;10.2.0.0/16&lt;/network&gt;
+  &lt;/value&gt;
+&lt;/list&gt;
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>Search for a network<a class="headerlink" href="sample.html#id4" title="Permalink to this headline">¶</a></h3>
+<p>To find networks with comments that contain the word sample in a case-insensitive way:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="o">-</span><span class="n">HAccept</span><span class="p">:</span><span class="n">text</span><span class="o">/</span><span class="n">xml</span> \
+    <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> <span class="o">-</span><span class="n">d</span> <span class="n">comment</span><span class="o">~:=</span><span class="n">sample</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">_return_type</span><span class="o">=</span><span class="n">xml</span><span class="o">-</span><span class="n">pretty</span>
+</pre></div>
+</div>
+<p>The server returns the network we just modified:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;list&gt;
+  &lt;value type=&quot;object&quot;&gt;
+    &lt;comment&gt;Sample comment&lt;/comment&gt;
+    &lt;network_view&gt;default&lt;/network_view&gt;
+    &lt;_ref&gt;network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0%2F16&lt;/_ref&gt;
+    &lt;network&gt;10.1.0.0/16&lt;/network&gt;
+  &lt;/value&gt;
+&lt;/list&gt;
+</pre></div>
+</div>
+<p>If there is no match, the server returns an empty list:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="o">-</span><span class="n">HAccept</span><span class="p">:</span><span class="n">text</span><span class="o">/</span><span class="n">xml</span> \
+    <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> <span class="o">-</span><span class="n">d</span> <span class="n">comment</span><span class="o">~:=</span><span class="n">nomatch</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">_return_type</span><span class="o">=</span><span class="n">xml</span><span class="o">-</span><span class="n">pretty</span>
+</pre></div>
+</div>
+<p>The server returns the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;list&gt;
+&lt;/list&gt;
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>Delete a network<a class="headerlink" href="sample.html#id5" title="Permalink to this headline">¶</a></h3>
+<p>To delete a network, send a DELETE request using a reference you have
+retrieved by searching. For example, to delete the networks we created
+above, send the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">DELETE</span> <span class="o">-</span><span class="n">HAccept</span><span class="p">:</span><span class="n">text</span><span class="o">/</span><span class="n">xml</span> \
+    <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span><span class="o">/</span><span class="n">ZG5zLm5ldHdvcmskMLjAvMTYvMA</span><span class="p">:</span><span class="mf">10.1.0.0</span><span class="o">%</span><span class="mi">2</span><span class="n">F16</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">_return_type</span><span class="o">=</span><span class="n">xml</span><span class="o">-</span><span class="n">pretty</span>
+</pre></div>
+</div>
+<p>The server returns the reference of the object it just deleted, if the deletion was successful:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;value&gt;network/ZG5zLm5ldHdvcmskMLjAvMTYvMA:10.1.0.0%2F16&lt;/value&gt;
+</pre></div>
+</div>
+<p>To delete the other network, send the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">DELETE</span> <span class="o">-</span><span class="n">HAccept</span><span class="p">:</span><span class="n">text</span><span class="o">/</span><span class="n">xml</span> \
+    <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span><span class="o">/</span><span class="n">ZG5zLm5ldHdAuMi4wLjAvMTYvMA</span><span class="p">:</span><span class="mf">10.2.0.0</span><span class="o">%</span><span class="mi">2</span><span class="n">F16</span> \
+    <span class="o">-</span><span class="n">d</span> <span class="n">_return_type</span><span class="o">=</span><span class="n">xml</span><span class="o">-</span><span class="n">pretty</span>
+</pre></div>
+</div>
+<p>Note that both networks have been removed:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="o">-</span><span class="n">HAccept</span><span class="p">:</span><span class="n">text</span><span class="o">/</span><span class="n">xml</span> \
+    <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">network</span> <span class="o">-</span><span class="n">d</span> <span class="n">_return_type</span><span class="o">=</span><span class="n">xml</span><span class="o">-</span><span class="n">pretty</span>
+</pre></div>
+</div>
+<p>The server returns the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;list&gt;
+&lt;/list&gt;
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>Create a host record<a class="headerlink" href="sample.html#id6" title="Permalink to this headline">¶</a></h3>
+<p>To create a host record in a specified zone, first send the following request to create the zone:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/xml&quot;</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> \
+<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">zone_auth</span> <span class="o">-</span><span class="n">d</span> \
+<span class="s1">&#39;&lt;?xml version=&quot;1.0&quot;?&gt;&lt;value type=&quot;object&quot;&gt;&lt;fqdn&gt;zone.com&lt;/fqdn&gt;&lt;/value&gt;&#39;</span>
+</pre></div>
+</div>
+<p>Then send the following request to create the host:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/xml&quot;</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> \
+<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.1.2</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">record</span><span class="p">:</span><span class="n">host</span> <span class="o">-</span><span class="n">d</span> \
+<span class="s1">&#39;&lt;?xml version=&quot;1.0&quot;?&gt;&lt;value type=&quot;object&quot;&gt;&lt;name&gt;host.zone.com&lt;/name&gt;&#39;</span>\
+<span class="s1">&#39;&lt;ipv4addrs&gt;&lt;list&gt;&lt;value type=&quot;object&quot;&gt;&lt;ipv4addr&gt;10.222.0.12&lt;/ipv4addr&gt;&#39;</span>\
+<span class="s1">&#39;&lt;/value&gt;&lt;/list&gt;&lt;/ipv4addrs&gt;&lt;/value&gt;&#39;</span>
+</pre></div>
+</div>
+<p>Note that it might be necessary to specify the content type explicitly when using the -d option in curl.</p>
+</section>
+<section id="id7">
+<h3>Schedule an object creation.<a class="headerlink" href="sample.html#id7" title="Permalink to this headline">¶</a></h3>
+<p>To schedule an object creation, use a POST request with the _schedinfo.scheduled_time parameter:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="o">-</span><span class="n">HContent</span><span class="o">-</span><span class="n">Type</span><span class="p">:</span><span class="n">text</span><span class="o">/</span><span class="n">xml</span> <span class="o">--</span><span class="n">data</span><span class="o">-</span><span class="n">binary</span> \
+    <span class="s1">&#39;&lt;value type=&quot;object&quot;&gt;&lt;network&gt;10.1.0.0/16&lt;/network&gt;&lt;/value&gt;&#39;</span> \
+    <span class="s1">&#39;https://192.168.1.2/wapi/v2.13.7/network&#39;</span>\
+    <span class="s1">&#39;?_return_type=xml-pretty&amp;_schedinfo.scheduled_time=1367752903&#39;</span>
+</pre></div>
+</div>
+<p>The server returns a reference of the created scheduled task:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;value&gt;scheduledtask/b25lLnF1ZXVlZF90YXNrJDA:0/PENDING&lt;/value&gt;
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h3>Execute a function call.<a class="headerlink" href="sample.html#id8" title="Permalink to this headline">¶</a></h3>
+<p>To execute a function call, use a POST request with the _function parameter. For example, first
+create a network:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>curl -k1 -u admin:testpw -X POST -HContent-Type:text/xml --data-binary \
+    &#39;&lt;value type=&quot;object&quot;&gt;&lt;network&gt;10.2.0.0/16&lt;/network&gt;&lt;/value&gt;&#39; \
+    https://192.168.1.2/wapi/v2.13.7/network?_return_type=xml-pretty
+</pre></div>
+</div>
+<p>the server will then return a reference to the network that was just created:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;value&gt;network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.1.0.0/16/default&lt;/value&gt;
+</pre></div>
+</div>
+<p>now use this reference to retrieve the next three available /24 networks in this network
+excluding 10.1.1.0/24 and 10.1.3.0/24:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">testpw</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> <span class="o">-</span><span class="n">HContent</span><span class="o">-</span><span class="n">Type</span><span class="p">:</span><span class="n">text</span><span class="o">/</span><span class="n">xml</span> <span class="o">--</span><span class="n">data</span><span class="o">-</span><span class="n">binary</span> \
+<span class="s1">&#39;&lt;value type=&quot;object&quot;&gt;&lt;exclude&gt;&lt;list&gt;&lt;value&gt;10.1.1.0/24&lt;/value&gt;&#39;</span>\
+<span class="s1">&#39;&lt;value&gt;10.1.3.0/24&lt;/value&gt;&lt;/list&gt;&lt;/exclude&gt;&lt;cidr type=&quot;int&quot;&gt;24&lt;/cidr&gt;&#39;</span>\
+<span class="s1">&#39;&lt;num type=&quot;int&quot;&gt;3&lt;/num&gt;&lt;/value&gt;&#39;</span> \
+<span class="s1">&#39;https://192.168.1.2/wapi/v2.13.7/network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:&#39;</span>\
+<span class="s1">&#39;10.1.0.0/16/default?_function=next_available_network&amp;_return_type=xml-pretty&#39;</span>
+</pre></div>
+</div>
+<p>The server returns a list of available networks with the above constraints:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;value type=&quot;object&quot;&gt;
+&lt;networks&gt;  &lt;list&gt;
+    &lt;value&gt;10.1.0.0/24&lt;/value&gt;
+    &lt;value&gt;10.1.2.0/24&lt;/value&gt;
+    &lt;value&gt;10.1.4.0/24&lt;/value&gt;
+  &lt;/list&gt;
+&lt;/networks&gt;&lt;/value&gt;
+</pre></div>
+</div>
+</section>
+</section>
+<section id="certificate-based-authentication">
+<span id="samplecode-certauth"></span><h2>Certificate Based Authentication<a class="headerlink" href="sample.html#certificate-based-authentication" title="Permalink to this headline">¶</a></h2>
+<p>This section includes examples for configuring certificate based authentication.
+To simplify the examples, self-signed certificate is generated for client certificate
+signing.</p>
+<section id="generate-self-signed-ca-certificate">
+<h3>Generate self-signed CA certificate<a class="headerlink" href="sample.html#generate-self-signed-ca-certificate" title="Permalink to this headline">¶</a></h3>
+<p>Generate a self-signed certificate and use it as a Certificate Authority (CA)
+certificate that is treated as a trusted source for signing client certificates <code class="docutils literal notranslate"><span class="pre">*</span></code>.
+To do so, run the openssl <strong>req</strong> command with the <em>-x509</em> argument.</p>
+<p>To generate a private key alongside with a certificate, run the <em>-newkey</em> command
+with the argument that tells openssl that you need a RSA private key of length 4096.
+The <em>-nodes</em> (literally “No-DES”) parameter is used to skip passphrase private key
+protection, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openssl</span> <span class="n">req</span> <span class="o">-</span><span class="n">x509</span> <span class="o">-</span><span class="n">newkey</span> <span class="n">rsa</span><span class="p">:</span><span class="mi">4096</span> <span class="o">-</span><span class="n">nodes</span> <span class="o">-</span><span class="n">keyout</span> <span class="n">ca</span><span class="o">.</span><span class="n">key</span><span class="o">.</span><span class="n">pem</span> \
+<span class="o">-</span><span class="n">out</span> <span class="n">ca</span><span class="o">.</span><span class="n">cert</span><span class="o">.</span><span class="n">pem</span> <span class="o">-</span><span class="n">days</span> <span class="mi">365</span> <span class="o">-</span><span class="n">subj</span> <span class="s1">&#39;/CN=ib-root-ca&#39;</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">*</span></code> - however in a real world using real Certificate Authorities is preferred.</p>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Generating</span> <span class="n">a</span> <span class="mi">4096</span> <span class="n">bit</span> <span class="n">RSA</span> <span class="n">private</span> <span class="n">key</span>
+<span class="o">..........................................................++</span>
+<span class="o">..........................................................++</span>
+<span class="n">writing</span> <span class="n">new</span> <span class="n">private</span> <span class="n">key</span> <span class="n">to</span> <span class="s1">&#39;ca.key.pem&#39;</span>
+<span class="o">-----</span>
+</pre></div>
+</div>
+</section>
+<section id="generate-certificate-signing-request-csr-for-a-client-certificate">
+<h3>Generate Certificate Signing Request (CSR) for a client certificate<a class="headerlink" href="sample.html#generate-certificate-signing-request-csr-for-a-client-certificate" title="Permalink to this headline">¶</a></h3>
+<p>The first step in acquiring client certificate is to create a Certificate Signing
+Request (CSR) that is signed by the Certificate Authority. To generate a CSR, run
+the openssl <strong>req</strong> command with the <em>-new</em> argument. Same as for the CA certificate,
+a client private key is generated using the <em>-newkey</em> option without passphrase
+protection (<em>-nodes</em>). The CSR validity period is determined by the <em>-days</em> argument
+and is equal to 365 days. Note that the Canonical Name (CN) in the subject should
+contain the desired user name, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openssl</span> <span class="n">req</span> <span class="o">-</span><span class="n">new</span> <span class="o">-</span><span class="n">sha256</span> <span class="o">-</span><span class="n">newkey</span> <span class="n">rsa</span><span class="p">:</span><span class="mi">4096</span> <span class="o">-</span><span class="n">nodes</span> \
+<span class="o">-</span><span class="n">keyout</span> <span class="n">client</span><span class="o">.</span><span class="n">key</span><span class="o">.</span><span class="n">pem</span> <span class="o">-</span><span class="n">days</span> <span class="mi">365</span> <span class="o">-</span><span class="n">out</span> <span class="n">client</span><span class="o">.</span><span class="n">req</span><span class="o">.</span><span class="n">pem</span> \
+<span class="o">-</span><span class="n">subj</span> <span class="s1">&#39;/CN=ib-employee&#39;</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Generating</span> <span class="n">a</span> <span class="mi">4096</span> <span class="n">bit</span> <span class="n">RSA</span> <span class="n">private</span> <span class="n">key</span>
+<span class="o">..........................................................++</span>
+<span class="o">.................++</span>
+<span class="n">writing</span> <span class="n">new</span> <span class="n">private</span> <span class="n">key</span> <span class="n">to</span> <span class="s1">&#39;client.key.pem&#39;</span>
+<span class="o">-----</span>
+</pre></div>
+</div>
+</section>
+<section id="sign-the-client-certificate-with-ca-certificate">
+<h3>Sign the client certificate with CA certificate<a class="headerlink" href="sample.html#sign-the-client-certificate-with-ca-certificate" title="Permalink to this headline">¶</a></h3>
+<p>The last step in generating the client certificate is the CSR signing by CA.
+(In this example, we are using a previously generated CA certificate). To sign
+the CSR by a CA, run the openssl <strong>x509</strong> command with the <em>-req</em> argument and
+pass the client CSR (client.req.pem), CA Certificate (ca.cert.pem), CA private
+key (ca.key.pem) and an arbitrary serial number (1209199). To include
+SAN (Subject Alternative Name) e-mail address use <em>-extfile</em> argument (or explicit
+configuration file) with <em>subjectAltName</em> set to a desired e-mail address,
+as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">openssl</span> <span class="n">x509</span> <span class="o">-</span><span class="n">req</span> <span class="o">-</span><span class="n">days</span> <span class="mi">365</span> \
+<span class="o">-</span><span class="n">extfile</span> <span class="o">&lt;</span><span class="p">(</span><span class="n">printf</span> <span class="s2">&quot;subjectAltName=email:employee@infoblox.com&quot;</span><span class="p">)</span> \
+<span class="o">-</span><span class="ow">in</span> <span class="n">client</span><span class="o">.</span><span class="n">req</span><span class="o">.</span><span class="n">pem</span> <span class="o">-</span><span class="n">CA</span> <span class="n">ca</span><span class="o">.</span><span class="n">cert</span><span class="o">.</span><span class="n">pem</span> <span class="o">-</span><span class="n">CAkey</span> <span class="n">ca</span><span class="o">.</span><span class="n">key</span><span class="o">.</span><span class="n">pem</span> <span class="o">-</span><span class="n">set_serial</span> <span class="mi">1209199</span> \
+<span class="o">-</span><span class="n">out</span> <span class="n">client</span><span class="o">.</span><span class="n">cert</span><span class="o">.</span><span class="n">pem</span>
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Signature</span> <span class="n">ok</span>
+<span class="n">subject</span><span class="o">=/</span><span class="n">CN</span><span class="o">=</span><span class="n">ib</span><span class="o">-</span><span class="n">employee</span>
+<span class="n">Getting</span> <span class="n">CA</span> <span class="n">Private</span> <span class="n">Key</span>
+</pre></div>
+</div>
+</section>
+<section id="upload-ca-certificate">
+<h3>Upload CA Certificate<a class="headerlink" href="sample.html#upload-ca-certificate" title="Permalink to this headline">¶</a></h3>
+<p>To upload the CA certificate, you first initialize the data upload procedure.
+To initialize the data upload procedure, call the
+<a class="reference internal" href="../objects/fileop.html"><span class="doc">fileop</span></a> <cite>datauploadinit</cite> function that returns the URL
+of the destination file and the token that will be used in the certificate
+upload operations, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>curl -H &quot;Content-Type:application/json&quot; -k -u admin:infoblox -X POST \
+https://127.0.0.1/wapi/v2.13.7/fileop?_function=uploadinit -d &#39;{}&#39;
+</pre></div>
+</div>
+<p>The server will return URL for direct upload and file token to use in
+fileop function calls:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;token&quot;</span><span class="p">:</span> <span class="s2">&quot;eJydUMtOwzAQvO+...&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;url&quot;</span><span class="p">:</span> <span class="s2">&quot;https://127.0.0.1/http_direct_file_io/...&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Using curl we can upload contents of the CA certificate (ca.cert.pem) to a URL
+returned from <cite>datauploadinit</cite> operation:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">infoblox</span> <span class="o">-</span><span class="n">F</span> <span class="n">file</span><span class="o">=</span><span class="nd">@ca</span><span class="o">.</span><span class="n">cert</span><span class="o">.</span><span class="n">pem</span> \
+<span class="s2">&quot;https://127.0.0.1/http_direct_file_io/...&quot;</span>
+</pre></div>
+</div>
+<p>To upload the CA certificate (<a class="reference internal" href="../objects/cacertificate.html"><span class="doc">cacertificate</span></a>),
+call the fileop <em>uploadcertificate</em> function with the <em>certificate_usage</em> parameter
+set to <strong>EAP_CA</strong>, <em>member</em> set to a desired member hostname, and <em>token</em> set to a
+token value returned by a <a class="reference internal" href="../objects/fileop.html"><span class="doc">fileop</span></a> <cite>datauploadinit</cite> function
+call, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>curl -k1 -u admin:infoblox -X POST -H &quot;Content-Type: application/json&quot; \
+https://127.0.0.1/wapi/v2.13.7/fileop?_function=uploadcertificate -d \
+&#39;{
+    &quot;certificate_usage&quot;: &quot;EAP_CA&quot;,
+    &quot;member&quot;: &quot;infoblox.localdomain&quot;,
+    &quot;token&quot;: &quot;eJydUMtOwzAQvO+...&quot;
+}&#39;
+</pre></div>
+</div>
+<p>The server will return empty dictionary if operation succeeds:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{}</span>
+</pre></div>
+</div>
+<p>Run the GET operation to verify that the cacertificate is now present in the
+database, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">infoblox</span> <span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">cacertificate</span>
+</pre></div>
+</div>
+<p>The server will return cacertificate object:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;cacertificate/b25lLmVhcF9j...&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;distinguished_name&quot;</span><span class="p">:</span> <span class="s2">&quot;CN=</span><span class="se">\&quot;</span><span class="s2">ib-root-ca</span><span class="se">\&quot;</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;issuer&quot;</span><span class="p">:</span> <span class="s2">&quot;CN=</span><span class="se">\&quot;</span><span class="s2">ib-root-ca</span><span class="se">\&quot;</span><span class="s2">&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;serial&quot;</span><span class="p">:</span> <span class="s2">&quot;9f770b9a53359c6b&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;valid_not_after&quot;</span><span class="p">:</span> <span class="mi">1528955885</span><span class="p">,</span>
+        <span class="s2">&quot;valid_not_before&quot;</span><span class="p">:</span> <span class="mi">1497419885</span>
+    <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+</section>
+<section id="create-admin-user">
+<h3>Create Admin User<a class="headerlink" href="sample.html#create-admin-user" title="Permalink to this headline">¶</a></h3>
+<p>Create <a class="reference internal" href="../objects/adminuser.html"><span class="doc">adminuser object</span></a> with <em>name</em> matching the
+client.cert.pem SAN e-mail, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">infoblox</span> <span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/json&quot;</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> \
+<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">adminuser</span> <span class="o">-</span><span class="n">d</span> \
+<span class="s1">&#39;{</span>
+    <span class="s2">&quot;admin_groups&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;admin-group&quot;</span><span class="p">],</span>
+    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;employee@infoblox.com&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;password&quot;</span><span class="p">:</span> <span class="s2">&quot;infoblox&quot;</span>
+<span class="p">}</span><span class="s1">&#39;</span>
+</pre></div>
+</div>
+<p>The server will return a reference to the adminuser that was just created:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;adminuser/b25lLmFkbWluJGVtcGxveWVlQGluZm9ibG94LmNvbQ:employee</span><span class="si">%40i</span><span class="s2">nfoblox.com&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="create-certificate-authentication-service-cas">
+<h3>Create Certificate Authentication Service (CAS)<a class="headerlink" href="sample.html#create-certificate-authentication-service-cas" title="Permalink to this headline">¶</a></h3>
+<p>Create <a class="reference internal" href="../objects/certificate.authservice.html"><span class="doc">certificate:authservice object</span></a>
+with OCSP disabled (for simplicity), and the CA certificate set to a previously
+installed CA certificate (ca.cert.pem). To drop password authentication,
+<em>enable_password_request</em> is set to “false”. The <strong>AUTO_MATCH</strong> match type
+forces NIOS to extract the username from the certificate and searches for
+it in effective authorization policies based on the configured match policies.
+The <em>auto_populate_login</em> setting specifies the match policy, that is, match
+by e-mail address in the SAN, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">infoblox</span> <span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/json&quot;</span> <span class="o">-</span><span class="n">X</span> <span class="n">POST</span> \
+<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">certificate</span><span class="p">:</span><span class="n">authservice</span> <span class="o">-</span><span class="n">d</span> \
+<span class="s1">&#39;{</span>
+    <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;cert-login&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;ocsp_check&quot;</span><span class="p">:</span> <span class="s2">&quot;DISABLED&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;ca_certificates&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">&quot;cacertificate/b25lLmVhcF9j...&quot;</span>
+    <span class="p">],</span>
+    <span class="s2">&quot;enable_password_request&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+    <span class="s2">&quot;client_cert_subject&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;trust_model&quot;</span><span class="p">:</span> <span class="s2">&quot;DIRECT&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;user_match_type&quot;</span><span class="p">:</span> <span class="s2">&quot;AUTO_MATCH&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;auto_populate_login&quot;</span><span class="p">:</span> <span class="s2">&quot;SAN_EMAIL&quot;</span>
+<span class="p">}</span><span class="s1">&#39;</span>
+</pre></div>
+</div>
+<p>The server will return a reference to the certificate:authservice object that was
+just created:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;certificate:authservice/b25lLm9jc3BfYXV0aF9zZXJ2aWNlJGNlcnQtbG9naW4:cert-login&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="include-cas-to-authentication-policy">
+<h3>Include CAS to Authentication Policy<a class="headerlink" href="sample.html#include-cas-to-authentication-policy" title="Permalink to this headline">¶</a></h3>
+<p>You need to include the Certificate Authentication Policy in the list of Grid
+authentication policies. To do so, first perform the GET operation on the
+<a class="reference internal" href="../objects/authpolicy.html"><span class="doc">authpolicy object</span></a> object, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>curl -k1 -u admin:infoblox -X GET \
+https://127.0.0.1/wapi/v2.13.7/authpolicy?_return_fields=auth_services
+</pre></div>
+</div>
+<p>The server will return an authpolicy object:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span>
+    <span class="p">{</span>
+        <span class="s2">&quot;_ref&quot;</span><span class="p">:</span> <span class="s2">&quot;authpolicy/b25lLnJlbW90ZV9hZG1pbl9wb2xpY3kkMA:authpolicy&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;auth_services&quot;</span><span class="p">:</span> <span class="p">[</span>
+            <span class="s2">&quot;localuser:authservice/Li5sb2NhbF91c2VyX2F1dGhfc2VydmljZSQw:Local%20Admin&quot;</span>
+        <span class="p">]</span>
+    <span class="p">}</span>
+<span class="p">]</span>
+</pre></div>
+</div>
+<p>Then, update the authpolicy object. Note that the CAS reference should precede the
+Local User Authentication Service to avoid server performing password authentication,
+as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k1</span> <span class="o">-</span><span class="n">u</span> <span class="n">admin</span><span class="p">:</span><span class="n">infoblox</span> <span class="o">-</span><span class="n">H</span> <span class="s2">&quot;Content-Type: application/json&quot;</span> <span class="o">-</span><span class="n">X</span> <span class="n">PUT</span> \
+<span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">authpolicy</span><span class="o">/</span><span class="n">b25lLnJlbW90ZV9hZG1pbl9wb2xpY3kkMA</span><span class="p">:</span><span class="n">authpolicy</span> <span class="o">-</span><span class="n">d</span> \
+<span class="s1">&#39;{</span>
+    <span class="s2">&quot;auth_services&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">&quot;certificate:authservice/b25lLm9jc3BfYXV0aF9zZXJ2aWNlJGNlcnQtbG9naW4:cert-login&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;localuser:authservice/Li5sb2NhbF91c2VyX2F1dGhfc2VydmljZSQw:Local%20Admin&quot;</span>
+    <span class="p">]</span>
+<span class="p">}</span><span class="s1">&#39;</span>
+</pre></div>
+</div>
+<p>The server will return reference to the authpolicy object if the operation succeeds:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="s2">&quot;authpolicy/b25lLnJlbW90ZV9hZG1pbl9wb2xpY3kkMA:authpolicy&quot;</span>
+</pre></div>
+</div>
+</section>
+<section id="restart-product-and-run-sample-get">
+<h3>Restart product and run sample GET<a class="headerlink" href="sample.html#restart-product-and-run-sample-get" title="Permalink to this headline">¶</a></h3>
+<p>Perform the GET operation on any object (admingroup in our example) using the
+client key and client certificate, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">curl</span> <span class="o">-</span><span class="n">k</span> <span class="o">-</span><span class="n">v</span> <span class="o">-</span><span class="n">s</span> <span class="o">--</span><span class="n">key</span> <span class="n">client</span><span class="o">.</span><span class="n">key</span><span class="o">.</span><span class="n">pem</span> <span class="o">--</span><span class="n">cert</span> <span class="n">client</span><span class="o">.</span><span class="n">cert</span><span class="o">.</span><span class="n">pem</span> \
+<span class="o">-</span><span class="n">X</span> <span class="n">GET</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="mf">127.0.0.1</span><span class="o">/</span><span class="n">wapi</span><span class="o">/</span><span class="n">v2</span><span class="mf">.13.7</span><span class="o">/</span><span class="n">admingroup</span>
+</pre></div>
+</div>
+<p>Verbose (<em>-v</em>) output of the curl command is included to verify the TLS
+connection, as follows:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>*   Trying 127.0.0.1...
+* Connected to 127.0.0.1 (127.0.0.1) port 443 (#0)
+* ALPN, offering http/1.1
+* Cipher selection: ALL:!EXPORT:!EXPORT40:!EXPORT56:!aNULL:!LOW:!RC4:@STRENGTH
+* successfully set certificate verify locations:
+*   CAfile: /etc/pki/tls/certs/ca-bundle.crt
+CApath: none
+* TLSv1.2 (OUT), TLS header, Certificate Status (22):
+* TLSv1.2 (OUT), TLS handshake, Client hello (1):
+* TLSv1.2 (IN), TLS handshake, Server hello (2):
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+* TLSv1.2 (OUT), TLS change cipher, Client hello (1):
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+* TLSv1.2 (IN), TLS change cipher, Client hello (1):
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+* SSL connection using TLSv1.2 / DHE-RSA-AES128-GCM-SHA256
+* ALPN, server did not agree to a protocol
+* Server certificate:
+*        subject: C=US; ST=California; L=Sunnyvale; O=Infoblox; OU=Engineering; CN=www.infoblox.com
+*        start date: 2017-07-13 08:09:23 GMT
+*        expire date: 2018-07-13 08:09:23 GMT
+*        issuer: C=US; ST=California; L=Sunnyvale; O=Infoblox; OU=Engineering; CN=www.infoblox.com
+*        SSL certificate verify result: self signed certificate (18), continuing anyway.
+&gt; GET /wapi/v2.13.7/admingroup HTTP/1.1
+&gt; Host: 127.0.0.1
+&gt; User-Agent: curl/7.43.0
+&gt; Accept: */*
+&gt;
+* TLSv1.2 (IN), TLS handshake, Hello request (0):
+* TLSv1.2 (OUT), TLS handshake, Client hello (1):
+* TLSv1.2 (IN), TLS handshake, Server hello (2):
+* TLSv1.2 (IN), TLS handshake, Certificate (11):
+* TLSv1.2 (IN), TLS handshake, Server key exchange (12):
+* TLSv1.2 (IN), TLS handshake, Request CERT (13):
+* TLSv1.2 (IN), TLS handshake, Server finished (14):
+* TLSv1.2 (OUT), TLS handshake, Certificate (11):
+* TLSv1.2 (OUT), TLS handshake, Client key exchange (16):
+* TLSv1.2 (OUT), TLS handshake, CERT verify (15):
+* TLSv1.2 (OUT), TLS change cipher, Client hello (1):
+* TLSv1.2 (OUT), TLS handshake, Finished (20):
+* TLSv1.2 (IN), TLS change cipher, Client hello (1):
+* TLSv1.2 (IN), TLS handshake, Finished (20):
+&lt; HTTP/1.1 200 OK
+&lt; Date: Thu, 13 Jul 2017 08:25:10 GMT
+&lt; WWW-Authenticate: Basic realm=&quot;InfoBlox ONE Platform&quot;
+&lt; Cache-Control: no-cache, no-store
+&lt; Pragma: no-cache
+&lt; Content-Type: application/json
+&lt; set-cookie: ibapauth=&quot;ip=127.0.0.1,client=API,group=admin-group,ctime=1499934313,timeout=600,mtime=1499934313,su=1,auth=LOCAL,user=employee@infoblox.com,X8E/BVuFP95+srDuipWO5n5xqThqK5XA2F4&quot;; httponly; Path=/; secure
+&lt; Transfer-Encoding: chunked
+&lt;
+
+[
+    {
+        &quot;_ref&quot;: &quot;admingroup/b25lLmFkbWluX2dyb3VwJC5zcGx1bmstcmVwb3J0aW5nLWdyb3Vw:splunk-reporting-group&quot;,
+        &quot;name&quot;: &quot;splunk-reporting-group&quot;
+    },
+    {
+        &quot;_ref&quot;: &quot;admingroup/b25lLmFkbWluX2dyb3VwJC5hZG1pbi1ncm91cA:admin-group&quot;,
+        &quot;name&quot;: &quot;admin-group&quot;
+    },
+    {
+        &quot;_ref&quot;: &quot;admingroup/b25lLmFkbWluX2dyb3VwJC5jbG91ZC1hcGktb25seQ:cloud-api-only&quot;,
+        &quot;comment&quot;: &quot;Admins allowed to perform API request on Cloud API&quot;,
+        &quot;name&quot;: &quot;cloud-api-only&quot;
+    }
+]
+
+* Connection #0 to host 127.0.0.1 left intact
+</pre></div>
+</div>
+<p>Note that you can incorporate the client key in the client certificate (simply concatenate the certificate
+and key files), and then use only the <em>–cert</em> option.</p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="sample.html#">Examples accessing WAPI using Curl</a><ul>
+<li><a class="reference internal" href="sample.html#standard-sample-code">Standard sample code</a><ul>
+<li><a class="reference internal" href="sample.html#create-a-network">Create a network</a></li>
+<li><a class="reference internal" href="sample.html#read-a-network">Read a network</a></li>
+<li><a class="reference internal" href="sample.html#modify-a-network">Modify a network</a></li>
+<li><a class="reference internal" href="sample.html#search-for-a-network">Search for a network</a></li>
+<li><a class="reference internal" href="sample.html#delete-a-network">Delete a network</a></li>
+<li><a class="reference internal" href="sample.html#create-a-host-record">Create a host record</a></li>
+<li><a class="reference internal" href="sample.html#schedule-an-object-creation">Schedule an object creation.</a></li>
+<li><a class="reference internal" href="sample.html#execute-a-function-call">Execute a function call.</a></li>
+<li><a class="reference internal" href="sample.html#uploading-a-file-to-the-appliance">Uploading a file to the appliance</a></li>
+<li><a class="reference internal" href="sample.html#downloading-a-file-from-the-appliance">Downloading a file from the appliance</a></li>
+<li><a class="reference internal" href="sample.html#executing-a-paging-request">Executing a paging request</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="sample.html#xml-sample-code">XML Sample code</a><ul>
+<li><a class="reference internal" href="sample.html#id1">Create a network</a></li>
+<li><a class="reference internal" href="sample.html#id2">Read a network</a></li>
+<li><a class="reference internal" href="sample.html#id3">Modify a network</a></li>
+<li><a class="reference internal" href="sample.html#id4">Search for a network</a></li>
+<li><a class="reference internal" href="sample.html#id5">Delete a network</a></li>
+<li><a class="reference internal" href="sample.html#id6">Create a host record</a></li>
+<li><a class="reference internal" href="sample.html#id7">Schedule an object creation.</a></li>
+<li><a class="reference internal" href="sample.html#id8">Execute a function call.</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="sample.html#certificate-based-authentication">Certificate Based Authentication</a><ul>
+<li><a class="reference internal" href="sample.html#generate-self-signed-ca-certificate">Generate self-signed CA certificate</a></li>
+<li><a class="reference internal" href="sample.html#generate-certificate-signing-request-csr-for-a-client-certificate">Generate Certificate Signing Request (CSR) for a client certificate</a></li>
+<li><a class="reference internal" href="sample.html#sign-the-client-certificate-with-ca-certificate">Sign the client certificate with CA certificate</a></li>
+<li><a class="reference internal" href="sample.html#upload-ca-certificate">Upload CA Certificate</a></li>
+<li><a class="reference internal" href="sample.html#create-admin-user">Create Admin User</a></li>
+<li><a class="reference internal" href="sample.html#create-certificate-authentication-service-cas">Create Certificate Authentication Service (CAS)</a></li>
+<li><a class="reference internal" href="sample.html#include-cas-to-authentication-policy">Include CAS to Authentication Policy</a></li>
+<li><a class="reference internal" href="sample.html#restart-product-and-run-sample-get">Restart product and run sample GET</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="structs.html"
+                        title="previous chapter">ad_auth_server : Active Directory Authentication Server.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="samplebodyrequests.html"
+                        title="next chapter">Examples using object body requests</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="samplebodyrequests.html" title="Examples using object body requests"
+             >next</a> |</li>
+        <li class="right" >
+          <a href="structs.html" title="ad_auth_server : Active Directory Authentication Server."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="sample.html">Examples accessing WAPI using Curl</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

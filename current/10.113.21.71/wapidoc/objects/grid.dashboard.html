@@ -1,0 +1,532 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid:dashboard : Grid Dashboard object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:dhcpproperties : Grid DHCP properties object." href="grid.dhcpproperties.html" />
+    <link rel="prev" title="grid:cloudapi:vmaddress : Grid Cloud API VM address object." href="grid.cloudapi.vmaddress.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.dhcpproperties.html" title="grid:dhcpproperties : Grid DHCP properties object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.vmaddress.html" title="grid:cloudapi:vmaddress : Grid Cloud API VM address object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.dashboard.html">grid:dashboard : Grid Dashboard object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid:dashboard"></span><section id="grid-dashboard-grid-dashboard-object">
+<h1>grid:dashboard : Grid Dashboard object.<a class="headerlink" href="grid.dashboard.html#grid-dashboard-grid-dashboard-object" title="Permalink to this headline">¶</a></h1>
+<p>The Grid Dashboard object provides a configuration interface for threshold
+values that are used to warn about critical ATP, RPZ and Analytics events.
+These threshold values are used to calculate the security status for ATP,
+RPZ, and Analytics.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.dashboard.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid:dashboard are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the object reference is always the “GridDashboard” string.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.dashboard.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.dashboard.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>analytics_tunneling_event_critical_threshold, analytics_tunneling_event_warning_threshold, atp_critical_event_critical_threshold, atp_critical_event_warning_threshold, atp_major_event_critical_threshold, atp_major_event_warning_threshold, atp_warning_event_critical_threshold, atp_warning_event_warning_threshold, rpz_blocked_hit_critical_threshold, rpz_blocked_hit_warning_threshold, rpz_passthru_event_critical_threshold, rpz_passthru_event_warning_threshold, rpz_substituted_hit_critical_threshold, rpz_substituted_hit_warning_threshold</strong>.</p>
+<section id="analytics-tunneling-event-critical-threshold">
+<h3>analytics_tunneling_event_critical_threshold<a class="headerlink" href="grid.dashboard.html#analytics-tunneling-event-critical-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-analytics-tunneling-event-critical-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.analytics_tunneling_event_critical_threshold">
+<span class="sig-name descname"><span class="pre">analytics_tunneling_event_critical_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.analytics_tunneling_event_critical_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard critical threshold for Analytics tunneling events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>5</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The analytics_tunneling_event_critical_threshold is part of the base object.</p>
+</section>
+<section id="analytics-tunneling-event-warning-threshold">
+<h3>analytics_tunneling_event_warning_threshold<a class="headerlink" href="grid.dashboard.html#analytics-tunneling-event-warning-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-analytics-tunneling-event-warning-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.analytics_tunneling_event_warning_threshold">
+<span class="sig-name descname"><span class="pre">analytics_tunneling_event_warning_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.analytics_tunneling_event_warning_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard warning threshold for Analytics tunneling events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The analytics_tunneling_event_warning_threshold is part of the base object.</p>
+</section>
+<section id="atp-critical-event-critical-threshold">
+<h3>atp_critical_event_critical_threshold<a class="headerlink" href="grid.dashboard.html#atp-critical-event-critical-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-atp-critical-event-critical-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.atp_critical_event_critical_threshold">
+<span class="sig-name descname"><span class="pre">atp_critical_event_critical_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.atp_critical_event_critical_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard critical threshold for ATP critical events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>5</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The atp_critical_event_critical_threshold is part of the base object.</p>
+</section>
+<section id="atp-critical-event-warning-threshold">
+<h3>atp_critical_event_warning_threshold<a class="headerlink" href="grid.dashboard.html#atp-critical-event-warning-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-atp-critical-event-warning-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.atp_critical_event_warning_threshold">
+<span class="sig-name descname"><span class="pre">atp_critical_event_warning_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.atp_critical_event_warning_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard warning threshold for ATP critical events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The atp_critical_event_warning_threshold is part of the base object.</p>
+</section>
+<section id="atp-major-event-critical-threshold">
+<h3>atp_major_event_critical_threshold<a class="headerlink" href="grid.dashboard.html#atp-major-event-critical-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-atp-major-event-critical-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.atp_major_event_critical_threshold">
+<span class="sig-name descname"><span class="pre">atp_major_event_critical_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.atp_major_event_critical_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard critical threshold for ATP major events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>100</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The atp_major_event_critical_threshold is part of the base object.</p>
+</section>
+<section id="atp-major-event-warning-threshold">
+<h3>atp_major_event_warning_threshold<a class="headerlink" href="grid.dashboard.html#atp-major-event-warning-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-atp-major-event-warning-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.atp_major_event_warning_threshold">
+<span class="sig-name descname"><span class="pre">atp_major_event_warning_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.atp_major_event_warning_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard warning threshold for ATP major events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>20</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The atp_major_event_warning_threshold is part of the base object.</p>
+</section>
+<section id="atp-warning-event-critical-threshold">
+<h3>atp_warning_event_critical_threshold<a class="headerlink" href="grid.dashboard.html#atp-warning-event-critical-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-atp-warning-event-critical-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.atp_warning_event_critical_threshold">
+<span class="sig-name descname"><span class="pre">atp_warning_event_critical_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.atp_warning_event_critical_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard critical threshold for ATP warning events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The atp_warning_event_critical_threshold is part of the base object.</p>
+</section>
+<section id="atp-warning-event-warning-threshold">
+<h3>atp_warning_event_warning_threshold<a class="headerlink" href="grid.dashboard.html#atp-warning-event-warning-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-atp-warning-event-warning-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.atp_warning_event_warning_threshold">
+<span class="sig-name descname"><span class="pre">atp_warning_event_warning_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.atp_warning_event_warning_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard warning threshold for ATP warning events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>100</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The atp_warning_event_warning_threshold is part of the base object.</p>
+</section>
+<section id="rpz-blocked-hit-critical-threshold">
+<h3>rpz_blocked_hit_critical_threshold<a class="headerlink" href="grid.dashboard.html#rpz-blocked-hit-critical-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-rpz-blocked-hit-critical-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.rpz_blocked_hit_critical_threshold">
+<span class="sig-name descname"><span class="pre">rpz_blocked_hit_critical_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.rpz_blocked_hit_critical_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The critical threshold value for blocked RPZ hits in the Grid
+dashboard.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>100</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_blocked_hit_critical_threshold is part of the base object.</p>
+</section>
+<section id="rpz-blocked-hit-warning-threshold">
+<h3>rpz_blocked_hit_warning_threshold<a class="headerlink" href="grid.dashboard.html#rpz-blocked-hit-warning-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-rpz-blocked-hit-warning-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.rpz_blocked_hit_warning_threshold">
+<span class="sig-name descname"><span class="pre">rpz_blocked_hit_warning_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.rpz_blocked_hit_warning_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The warning threshold value for blocked RPZ hits in the Grid dashboard.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>10</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_blocked_hit_warning_threshold is part of the base object.</p>
+</section>
+<section id="rpz-passthru-event-critical-threshold">
+<h3>rpz_passthru_event_critical_threshold<a class="headerlink" href="grid.dashboard.html#rpz-passthru-event-critical-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-rpz-passthru-event-critical-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.rpz_passthru_event_critical_threshold">
+<span class="sig-name descname"><span class="pre">rpz_passthru_event_critical_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.rpz_passthru_event_critical_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard critical threshold for RPZ passthru events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1000</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_passthru_event_critical_threshold is part of the base object.</p>
+</section>
+<section id="rpz-passthru-event-warning-threshold">
+<h3>rpz_passthru_event_warning_threshold<a class="headerlink" href="grid.dashboard.html#rpz-passthru-event-warning-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-rpz-passthru-event-warning-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.rpz_passthru_event_warning_threshold">
+<span class="sig-name descname"><span class="pre">rpz_passthru_event_warning_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.rpz_passthru_event_warning_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The Grid Dashboard warning threshold for RPZ passthru events.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>100</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_passthru_event_warning_threshold is part of the base object.</p>
+</section>
+<section id="rpz-substituted-hit-critical-threshold">
+<h3>rpz_substituted_hit_critical_threshold<a class="headerlink" href="grid.dashboard.html#rpz-substituted-hit-critical-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-rpz-substituted-hit-critical-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.rpz_substituted_hit_critical_threshold">
+<span class="sig-name descname"><span class="pre">rpz_substituted_hit_critical_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.rpz_substituted_hit_critical_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The critical threshold value for substituted RPZ hits in the Grid
+dashboard.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>10</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_substituted_hit_critical_threshold is part of the base object.</p>
+</section>
+<section id="rpz-substituted-hit-warning-threshold">
+<h3>rpz_substituted_hit_warning_threshold<a class="headerlink" href="grid.dashboard.html#rpz-substituted-hit-warning-threshold" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-dashboard-rpz-substituted-hit-warning-threshold"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:dashboard.rpz_substituted_hit_warning_threshold">
+<span class="sig-name descname"><span class="pre">rpz_substituted_hit_warning_threshold</span></span><a class="headerlink" href="grid.dashboard.html#grid:dashboard.rpz_substituted_hit_warning_threshold" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The warning threshold value for substituted RPZ hits in the Grid
+dashboard.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The rpz_substituted_hit_warning_threshold is part of the base object.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.dashboard.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>analytics_tunneling_event_critical_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>analytics_tunneling_event_warning_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>atp_critical_event_critical_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>atp_critical_event_warning_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>atp_major_event_critical_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>atp_major_event_warning_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>atp_warning_event_critical_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>atp_warning_event_warning_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_blocked_hit_critical_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_blocked_hit_warning_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_passthru_event_critical_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_passthru_event_warning_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>rpz_substituted_hit_critical_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>rpz_substituted_hit_warning_threshold</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.dashboard.html#">grid:dashboard : Grid Dashboard object.</a><ul>
+<li><a class="reference internal" href="grid.dashboard.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.dashboard.html#analytics-tunneling-event-critical-threshold">analytics_tunneling_event_critical_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#analytics-tunneling-event-warning-threshold">analytics_tunneling_event_warning_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#atp-critical-event-critical-threshold">atp_critical_event_critical_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#atp-critical-event-warning-threshold">atp_critical_event_warning_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#atp-major-event-critical-threshold">atp_major_event_critical_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#atp-major-event-warning-threshold">atp_major_event_warning_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#atp-warning-event-critical-threshold">atp_warning_event_critical_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#atp-warning-event-warning-threshold">atp_warning_event_warning_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#rpz-blocked-hit-critical-threshold">rpz_blocked_hit_critical_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#rpz-blocked-hit-warning-threshold">rpz_blocked_hit_warning_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#rpz-passthru-event-critical-threshold">rpz_passthru_event_critical_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#rpz-passthru-event-warning-threshold">rpz_passthru_event_warning_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#rpz-substituted-hit-critical-threshold">rpz_substituted_hit_critical_threshold</a></li>
+<li><a class="reference internal" href="grid.dashboard.html#rpz-substituted-hit-warning-threshold">rpz_substituted_hit_warning_threshold</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.dashboard.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="grid.cloudapi.vmaddress.html"
+                        title="previous chapter">grid:cloudapi:vmaddress : Grid Cloud API VM address object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.dhcpproperties.html"
+                        title="next chapter">grid:dhcpproperties : Grid DHCP properties object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.dhcpproperties.html" title="grid:dhcpproperties : Grid DHCP properties object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grid.cloudapi.vmaddress.html" title="grid:cloudapi:vmaddress : Grid Cloud API VM address object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.dashboard.html">grid:dashboard : Grid Dashboard object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

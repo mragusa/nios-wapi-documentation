@@ -1,0 +1,2362 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>Infoblox WAPI documentation &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="_static/classic.css" />
+    
+    <script data-url_root="./" id="documentation_options" src="_static/documentation_options.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/underscore.js"></script>
+    <script src="_static/doctools.js"></script>
+    <script src="_static/jquery.js"></script>
+    <script src="_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="ad_auth_service : Active Directory Authentication Service object." href="objects/ad_auth_service.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="objects/ad_auth_service.html" title="ad_auth_service : Active Directory Authentication Service object."
+             accesskey="N">next</a> |</li>
+        <li><img src="_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="index.html#">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="index.html">Infoblox WAPI documentation</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <section id="infoblox-wapi-documentation">
+<h1>Infoblox WAPI documentation<a class="headerlink" href="index.html#infoblox-wapi-documentation" title="Permalink to this headline">¶</a></h1>
+<section id="introduction">
+<h2>Introduction<a class="headerlink" href="index.html#introduction" title="Permalink to this headline">¶</a></h2>
+<p>The Infoblox WAPI is an interface based on REST (REpresentational State
+Transfer), also called a RESTful web API. It uses HTTP methods for operations
+and supports input and output in JSON and XML.</p>
+<section id="notation">
+<h3>Notation<a class="headerlink" href="index.html#notation" title="Permalink to this headline">¶</a></h3>
+<p>The following conventions are used to describe syntax for WAPI methods and
+objects:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 16%" />
+<col style="width: 84%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>What</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>objref</p></td>
+<td><p>A reference to an object. This must be a reference returned
+from an earlier call. For more information,
+see <a class="reference internal" href="index.html#object-reference">Object Reference</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>WAPI</p></td>
+<td><p>Used as a generic start in an URL. In real calls, this needs
+to be replaced with <code class="docutils literal notranslate"><span class="pre">/wapi/v2.13.7</span></code> or
+similar syntax.</p></td>
+</tr>
+<tr class="row-even"><td><p>objtype</p></td>
+<td><p>The name of an object type, such as <code class="docutils literal notranslate"><span class="pre">network</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>field</p></td>
+<td><p>The name of a field, such as <code class="docutils literal notranslate"><span class="pre">comment</span></code>.</p></td>
+</tr>
+<tr class="row-even"><td><p>value</p></td>
+<td><p>The value of an item, such as a field. The value must be quoted
+according to where it is used. For information,
+see <a class="reference internal" href="index.html#naming-and-values">Naming and Values</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>[<em>thing</em>]</p></td>
+<td><p>These brackets are used to signify an optional value.</p></td>
+</tr>
+<tr class="row-even"><td><p><em>a</em> | <em>b</em></p></td>
+<td><p>The symbol <code class="docutils literal notranslate"><span class="pre">|</span></code> is used to indicate that either <em>a</em>
+or <em>b</em> can be used.</p></td>
+</tr>
+<tr class="row-odd"><td><p><em>thing</em>…</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">...</span></code> is used at the end of an item to signify that it can
+be repeated multiple times. Items must be separated in
+accordance with where they are used, such as <code class="docutils literal notranslate"><span class="pre">&amp;</span></code> in arguments.</p></td>
+</tr>
+<tr class="row-even"><td><p>{ }</p></td>
+<td><p>These brackets are used to group information in descriptions.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="transport-and-authentication">
+<h3>Transport and Authentication<a class="headerlink" href="index.html#transport-and-authentication" title="Permalink to this headline">¶</a></h3>
+<p>WAPI uses HTTPS (<a class="reference external" href="http://www.ietf.org/rfc/rfc2616.txt">HTTP</a> over
+<a class="reference external" href="http://www.ietf.org/rfc/rfc2246.txt">SSL/TLS</a>) as the transport mechanism.
+The server certificate used for WAPI is the same certificate used by NIOS for
+the GUI and PAPI.</p>
+<p>WAPI supports both HTTP basic authentication and certificate-based
+authentication. For certificate-based authentication, see URL
+<a class="reference internal" href="additional/sample.html#samplecode-certauth"><span class="std std-ref">here</span></a>. It is supported to use the connection for multiple
+requests. In this case, authentication is handled by supplying the cookie
+(<code class="docutils literal notranslate"><span class="pre">ibapauth</span></code>) that was returned after the initial authentication. This
+cookie can be invalidated by sending a POST request to
+<code class="docutils literal notranslate"><span class="pre">/wapi/v2.13.7/logout</span></code></p>
+<p>WAPI supports the same underlying authentication methods that NIOS supports
+for username and password. All WAPI users must have permissions that grant
+them access to the API (same as PAPI).</p>
+</section>
+<section id="backward-compatibility">
+<h3>Backward Compatibility<a class="headerlink" href="index.html#backward-compatibility" title="Permalink to this headline">¶</a></h3>
+<p>The Infoblox WAPI has a versioning scheme that is independent of the NIOS
+versioning scheme. The current WAPI version is 2.13.7.</p>
+<p>A current WAPI version is backward compatible with WAPI releases that have
+the same major WAPI version or with designated earlier major versions.
+Though the protocol itself may not be strictly backward compatible, the server
+emulates the correct behavior, when necessary.</p>
+<p>For example, a client that uses WAPI version <em>X</em> behaves the same way in
+version <em>Y</em> if <em>X</em> is supported by <em>Y</em> (that is <em>X</em> is lower than <em>Y</em> and <em>X</em>
+has the same major version as <em>Y</em> or <em>X</em> uses a major version that is
+supported by <em>Y</em>).</p>
+<p>The WAPI protocol is versioned (see URL in <a class="reference internal" href="index.html#general-syntax-and-options">General Syntax and
+Options</a>) independently from NIOS. Refer to the release notes for information
+about the WAPI version.</p>
+<p>Requirements and exceptions:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Rely on errors returned by HTTP Error Status only, not by text messages or
+other components.</p></li>
+<li><p>New objects and fields may exist in a later WAPI version. Thus, additional
+fields may be returned and must be ignored.</p></li>
+<li><p>New syntaxes and values may be supported. Do not rely on receiving errors
+for illegal usage.</p></li>
+<li><p>In the URL, use the WAPI version that corresponds to the behavior you
+expect. Do not combine requests using different WAPI versions in the same
+session or connection.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="general-syntax-and-options">
+<h3>General Syntax and Options<a class="headerlink" href="index.html#general-syntax-and-options" title="Permalink to this headline">¶</a></h3>
+<p>All WAPI requests consist of three parts; URL, Arguments and Data (body).</p>
+<p><strong>URL</strong></p>
+<blockquote>
+<div><p>The first part of the URL identifies the requests as a WAPI request
+and specifies the expected version of WAPI. The URL syntax is
+<strong>wapi/v</strong> <em>major.minor</em>,
+e.g. wapi/v3.4/. The current version of the API is
+2.13.7.</p>
+<p>The second part of the URL identifies the resource, such as a network, on
+which the request operates.</p>
+</div></blockquote>
+<p><strong>Arguments</strong></p>
+<blockquote>
+<div><p>CGI query arguments (after ?) can be used to specify general options
+and method specific options and data for the request. All options
+start with the character <strong>_</strong> (underscore).</p>
+<p>The general options are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 83%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>_return_type</p></td>
+<td><p>Data format for returned values; defaults to <strong>json</strong>.
+Valid choices: <strong>json</strong>, <strong>json-pretty</strong>, <strong>xml</strong>,
+<strong>xml-pretty</strong>. <strong>-pretty</strong> variants are the same
+except that they are formatted for readability.
+For more information, see <a class="reference internal" href="index.html#data-formats">Data Formats</a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_method</p></td>
+<td><p>An alternative way of specifying HTTP method and overrides
+the method used. The default is to use the actual
+HTTP method. Valid choices: <strong>GET</strong>, <strong>PUT</strong>, <strong>DELETE</strong>
+and <strong>POST</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>Argument <em>key</em> = <em>value</em> pairs must be separated with <strong>&amp;</strong>.
+The values must be quoted using <strong>%</strong> <em>xx</em> notation if they contain the
+following: <em>=</em>, <em>&amp;</em>, <em>+</em>, <em>%</em>, or space.</p>
+<p>You can specify only atomic values as arguments (i.e. booleans, integers,
+or strings). You must use a method that contains a body if lists or
+structures are needed. Example: POST with _method=GET can be used for
+searching.</p>
+<p>In all method descriptions, you can use general options with all requests
+unless specifically noted.</p>
+<p>The methods have additional options as described in their respective sections.</p>
+<p>The following table lists the scheduling and approval specific options. Note
+that you can apply these options only to PUT, POST and DELETE requests.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 36%" />
+<col style="width: 64%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Option</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>_schedinfo.scheduled_time</p></td>
+<td><p>If set, the requested operation will be scheduled
+for later execution at the specified time
+(specified in Epoch seconds). A reference
+to the created <a class="reference internal" href="objects/scheduledtask.html"><span class="doc">scheduledtask
+object</span></a> will be returned.
+Only one of scheduled_time and schedule_now can
+be set in the request.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_schedinfo.schedule_now</p></td>
+<td><p>If set to True, the operation will be scheduled
+for execution at the current time. Note that only
+scheduled_time or schedule_now can be set in the
+request.</p></td>
+</tr>
+<tr class="row-even"><td><p>_schedinfo.predecessor_task</p></td>
+<td><p>Optional reference to a scheduled task that will
+be executed before the submitted task.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_schedinfo.warnlevel</p></td>
+<td><p>Optional warning level for the operation, valid
+values are ‘WARN’ and ‘NONE’. If not specified,
+‘NONE’ will be used.</p></td>
+</tr>
+<tr class="row-even"><td><p>_approvalinfo.comment</p></td>
+<td><p>Comment for the approval operation (this can be
+optional or required depending on the settings
+for the approval workflow).</p></td>
+</tr>
+<tr class="row-odd"><td><p>_approvalinfo.query_mode</p></td>
+<td><p>Optional query mode for the approval operation.
+Valid values are “true” or “false”, if this
+is set to true and the request would have
+required approval, an error message will be
+returned. The default value for this is “false”.</p></td>
+</tr>
+<tr class="row-even"><td><p>_approvalinfo.ticket_number</p></td>
+<td><p>Ticket number for the approval operation (this
+can be optional or required depending on the
+settings for the approval workflow).</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>Data (Body)</strong></p>
+<blockquote>
+<div><p>Contains data that is dependent on the method.
+For information about data format and how to specify it, see <a class="reference internal" href="index.html#data-formats">Data Formats</a>.
+Only, PUT, and POST methods can have a Body on input. All methods have
+Body on output.</p>
+</div></blockquote>
+<p><strong>Example</strong></p>
+<blockquote>
+<div><p>The GET request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v2.13.7/networkview?
+_return_type=xml-pretty&amp;name=default
+</pre></div>
+</div>
+<p>Returns with a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;list&gt;
+  &lt;value type=&quot;object&quot;&gt;
+    &lt;is_default type=&quot;boolean&quot;&gt;true&lt;/is_default&gt;
+    &lt;_ref&gt;networkview/ZG5zLm5ldHdvcmtfdmlldyQw:default/true&lt;/_ref&gt;
+    &lt;name&gt;default&lt;/name&gt;
+  &lt;/value&gt;
+&lt;/list&gt;
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="naming-and-values">
+<h3>Naming and Values<a class="headerlink" href="index.html#naming-and-values" title="Permalink to this headline">¶</a></h3>
+<p>WAPI uses a leading underscore (<strong>_</strong>) for all reserved arguments, fields, and
+items. Example: <strong>_return_type</strong> and <strong>_ref</strong>.</p>
+<p>Fields in objects always start with a letter (a-z) and are followed by a zero
+or more letters, digits, and underscores. No other characters are used in
+field identifiers.</p>
+<p>Field and argument values must be quoted according to where they are used.
+Examples:</p>
+<p>URL/CGI args, x-www-form-urlencoded:</p>
+<blockquote>
+<div><p>Use %xx encoding for “%”, “;”, “/”, “?”, “:”, “&#64;”, “&amp;”, “=”, “+”,
+“$”, “,” and ” ” (a space)</p>
+</div></blockquote>
+<p>JSON Data:</p>
+<blockquote>
+<div><p>Use JSON quoting, as specified at <a class="reference external" href="http://json.org">http://json.org</a></p>
+</div></blockquote>
+<p>XML Data</p>
+<blockquote>
+<div><p>Use XML quoting (&amp;amp; etc.) as needed for XML.</p>
+</div></blockquote>
+<p>Values set in WAPI object fields might differ from the effective value used for
+that particular field during product operation, which could be a value inherited
+from the Grid or the Grid Member depending on the particular object in question
+and the state of the object use flags.</p>
+</section>
+<section id="object-reference">
+<span id="glossary-references"></span><h3>Object Reference<a class="headerlink" href="index.html#object-reference" title="Permalink to this headline">¶</a></h3>
+<p>WAPI Objects are referenced using their Object References. WAPI returns this
+reference when an object is created, modified, deleted or read. This reference
+is used to identify the object for the same operations.</p>
+<p>An object reference is a string with the following format, without spaces:</p>
+<p><em>wapitype</em> <strong>/</strong> <em>refdata</em> [ <strong>:</strong> <em>name1</em> [ { <strong>/</strong> <em>nameN</em> }… ] ]</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 14%" />
+<col style="width: 86%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Component</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>wapitype</p></td>
+<td><p>The object type being referenced. Example: <strong>network</strong>.</p></td>
+</tr>
+<tr class="row-odd"><td><p>refdata</p></td>
+<td><p>Opaque internal object identifier. A sequence of letters,
+digits, “-” (dash) and “_” (underscore).</p></td>
+</tr>
+<tr class="row-even"><td><p>nameN</p></td>
+<td><p>Object type dependent name component <em>N</em>. The component
+describes the object being referenced.
+This is only returned for objects with a defined name format. It
+is always optional on input and never used by the server.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The documentation for each object type describes the format of its <em>name</em>
+components.
+Name components are separated by “/” (or only one component without
+a “/”).
+Each name component uses the URL quoting method (%xx notation) when necessary
+(for example if it contains a “/” character).</p>
+<p>If the name is defined for the object type, it can be used by a client to get
+basic information about an object without retrieving the full object.
+Example: the name of a host. However, an object’s name is not guaranteed
+to uniquely identify an object unless specifically noted in its description.</p>
+<p>The name is not used by the WAPI server on input, and any supplied value is
+disregarded. For example, a client is free to send a previously returned
+reference to the server, with or without the name part, including the
+leading colon (<strong>:</strong>). The result is not affected.</p>
+<p>Note that non-ascii values in name are returned using % notation, and should be
+interpreted as hex-encoded utf-8.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">record</span><span class="p">:</span><span class="n">cname</span><span class="o">/</span><span class="n">ZG5</span> <span class="o">....</span> <span class="n">DE</span><span class="p">:</span><span class="n">t1</span><span class="o">.</span><span class="n">webapi16</span><span class="o">.</span><span class="n">foo</span><span class="o">.</span><span class="n">bar</span><span class="o">/</span><span class="n">default</span>
+</pre></div>
+</div>
+</section>
+<section id="function-calls">
+<h3>Function Calls<a class="headerlink" href="index.html#function-calls" title="Permalink to this headline">¶</a></h3>
+<p>Functions are associated with particular objects. The method specific
+option <strong>_function</strong> should be used to specify the name of function to call.
+Only POST method allows function calls. You can use either CGI argument
+key = value pairs or request’s data(body) to specify values for function
+arguments. Simultaneous use of CGI arguments and data(body) is not supported.</p>
+<p><strong>Example 1</strong></p>
+<blockquote>
+<div><p>The POST request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v2.13.7/network/
+ZG5zLm5ldHdvcmskMTAuMC4wLjAvMjQvMA:10.0.0.0/24/default?
+_function=next_available_ip&amp;num=3
+</pre></div>
+</div>
+<p>Returns with a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;ips&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">&quot;10.0.0.1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;10.0.0.2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;10.0.0.3&quot;</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>Example 2</strong></p>
+<blockquote>
+<div><p>The POST request:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v2.13.7/network/
+ZG5zLm5ldHdvcmskMTAuMC4wLjAvMjQvMA:10.0.0.0/24/default?
+_function=next_available_ip
+</pre></div>
+</div>
+<p>Sent with a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;num&quot;</span><span class="p">:</span> <span class="mi">3</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Returns with a body:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+    <span class="s2">&quot;ips&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">&quot;10.0.0.1&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;10.0.0.2&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;10.0.0.3&quot;</span>
+    <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div></blockquote>
+</section>
+<section id="extensible-attributes">
+<h3>Extensible Attributes<a class="headerlink" href="index.html#extensible-attributes" title="Permalink to this headline">¶</a></h3>
+<p>Object types that allow for extensible attributes have a field called
+extattrs, which can be read by including the name in the
+_return_fields option of the GET method.</p>
+<p>Extensible attributes are sets of name value pairs in which the values
+can be lists, if the attribute allows for  multiple values.</p>
+<p>Searching for extensible attributes requires the use of a special syntax,
+as described under the GET method.</p>
+</section>
+<section id="use-flags">
+<h3>Use Flags<a class="headerlink" href="index.html#use-flags" title="Permalink to this headline">¶</a></h3>
+<p>Some fields are associated with a corresponding boolean flag value that has
+the prefix <strong>use_</strong>. For example, <strong>ttl</strong> is associated with the flag
+<strong>use_ttl</strong>. In an object, the value of this field will only take effect
+when its use flag is true. Otherwise, the value will be inherited from a
+higher level setting.</p>
+<p>Use flags and fields that contain the flags behave mostly like other object
+fields. They are special in the following ways:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>All use flags have names such as “use_*”, where “*” is typically the name
+of the associated field. Multiple fields may share the same use flag.</p></li>
+<li><p>Use flags can be read using <strong>_return_fields</strong>.</p></li>
+<li><p>If a field is part of the default fields returned on read
+(“basic object”), its associated use flag (if any) will also be included
+in the default set.</p></li>
+<li><p>Use flags can be written by PUT or POST requests.</p></li>
+<li><p>Writing a field that has a corresponding use flag will
+automatically set the use flag to true, unless the same request
+also sets the use flag to false.</p></li>
+</ul>
+</div></blockquote>
+</section>
+<section id="data-formats">
+<h3>Data Formats<a class="headerlink" href="index.html#data-formats" title="Permalink to this headline">¶</a></h3>
+<p><strong>Input</strong></p>
+<blockquote>
+<div><p>The body of the HTTP request contains data for the PUT and POST requests
+only. The format of the data defaults to JSON, but it can be changed using
+Content-Type: header. The valid content types are:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 43%" />
+<col style="width: 57%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Content Type</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>application/json</p></td>
+<td><p>JSON format, see <a class="reference external" href="http://json.org">http://json.org</a> for more
+information.</p></td>
+</tr>
+<tr class="row-odd"><td><p>application/xml</p></td>
+<td><p>XML format, see <a class="reference internal" href="index.html#xml-format">XML Format</a> for more
+information.</p></td>
+</tr>
+<tr class="row-even"><td><p>text/xml</p></td>
+<td><p>Alternative way to specify application/xml.</p></td>
+</tr>
+<tr class="row-odd"><td><p>application/x-www-form-urlencoded</p></td>
+<td><p>Arguments to method encoded in body.
+This is the same as specification after
+<strong>?</strong>, but it can handle longer
+sequences and is directly supported by
+HTML forms. If arguments are encoded in
+the body, CGI query arguments won’t be
+allowed.</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>Output</strong></p>
+<blockquote>
+<div><p>Data returned to the client defaults to JSON, but can be changed using
+either Accept: header or <strong>_return_type</strong>. Accept: takes the same values
+as Content-Type, listed above (for exceptions to this, see Error Handling);
+<strong>_return_type</strong> overrides any Accept: header.</p>
+</div></blockquote>
+</section>
+<section id="xml-format">
+<h3>XML Format<a class="headerlink" href="index.html#xml-format" title="Permalink to this headline">¶</a></h3>
+<p>WAPI uses the following XML constructs:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Element</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>&lt;list&gt;</p></td>
+<td><p>Array, child nodes are items in list. Names of child
+elements are not significant (and can be same).</p></td>
+</tr>
+<tr class="row-odd"><td><p>&lt;<em>X</em> type=”object”&gt;</p></td>
+<td><p>Object <em>X</em>, child nodes are members of object. <em>X</em> can
+be any value if used outside an object context</p></td>
+</tr>
+<tr class="row-even"><td><p>&lt;<em>X</em> type=”<em>T</em>”&gt;</p></td>
+<td><p>Field <em>X</em> of object. Its value is the text of
+the element. Allowed types (<em>T</em>) are int, float, boolean
+and string (as in XML Schema Definition). String is the
+default and is not explicitly specified using <em>type=</em> on
+output.</p></td>
+</tr>
+<tr class="row-odd"><td><p>&lt;X null=”true”/&gt;</p></td>
+<td><p>Field X with value null/None.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Field syntax is used for “bare” values in list/array or as single
+values. <em>X</em> is not significant and will always be <strong>value</strong> on
+output.</p>
+<p>No name spaces are used or specified.</p>
+<p>Example: XML (xml-pretty style):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;list&gt;
+  &lt;value type=&quot;object&quot;&gt;
+    &lt;comment null=&quot;true&quot;/&gt;
+    &lt;_ref&gt;network/ZG5zLm5ldHdvcmskMTAuMC4wLjAvOC8w:20.0.0.0/8/default&lt;/_ref&gt;
+    &lt;disable type=&quot;boolean&quot;&gt;false&lt;/disable&gt;
+    &lt;network&gt;20.0.0.0/8&lt;/network&gt;
+    &lt;network_view&gt;default&lt;/network_view&gt;
+  &lt;/value&gt;
+&lt;/list&gt;
+</pre></div>
+</div>
+<p>If <em>X</em> is considered an illegal XML tag name, or if it begins with “tag” and is
+followed by a number it will be renamed to tag0-N and an additional “name”
+property will be added on retrieval and expected on input. For example, the XML
+for an object with extensible attributes that contain spaces in their names
+would look like the following:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>&lt;?xml version=&quot;1.0&quot;?&gt;
+&lt;list&gt;
+  &lt;value type=&quot;object&quot;&gt;
+    &lt;network&gt;8.0.0.0/8&lt;/network&gt;
+    &lt;extattrs type=&quot;object&quot;&gt;
+      &lt;tag0 name=&quot;12345&quot; type=&quot;object&quot;&gt;
+        &lt;value&gt;d&lt;/value&gt;
+      &lt;/tag0&gt;
+      &lt;tag1 name=&quot;tag0&quot; type=&quot;object&quot;&gt;
+        &lt;value&gt;c&lt;/value&gt;
+      &lt;/tag1&gt;
+      &lt;tag2 name=&quot;this is a test&quot; type=&quot;object&quot;&gt;
+        &lt;value&gt;b&lt;/value&gt;
+      &lt;/tag2&gt;
+    &lt;/extattrs&gt;
+    &lt;_ref&gt;network/ZG5zLm5ldHdvcmskOC4wLjAuMC84LzA:8.0.0.0/8/default&lt;/_ref&gt;
+  &lt;/value&gt;
+&lt;/list&gt;
+</pre></div>
+</div>
+</section>
+<section id="error-handling">
+<h3>Error Handling<a class="headerlink" href="index.html#error-handling" title="Permalink to this headline">¶</a></h3>
+<p>All errors return a HTTP status code of 400 or higher.</p>
+<p>All methods use the following generic error status codes. Specific return
+codes used for a method are specified for each method.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 92%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>400</p></td>
+<td><p><strong>Bad Request</strong>. The request from the client is
+incorrect. This could be syntax errors in the request or
+data conflict issues on the server side.
+The request should not be repeated as is unless the error condition
+has been cleared (i.e. either the request syntax corrected or the
+state of the database changed.)</p></td>
+</tr>
+<tr class="row-odd"><td><p>500</p></td>
+<td><p><strong>Server Error</strong>. The error was not caused by any error
+in the request. Depending on the error the request may
+be successfully repeated as is. If not possible to
+resolve, please report to Infoblox (including the full
+error return with the “trace”).</p></td>
+</tr>
+</tbody>
+</table>
+<p>4xx codes refer to errors caused by the request or the data. To some extent,
+all of these are user errors.</p>
+<p>5xx codes refer to server or internal errors. These errors point to deficiency
+in the server code and are not usually possible under normal conditions.</p>
+<p>When the server returns an error with status code &gt;= 400, the body is always
+in JSON format, irrespective of any Accept or _return_types.</p>
+<p>The returned message conforms to JSON, but is formatted to ensure that the
+first line of the body always contains the text “Error,” an error type, and
+an error message.</p>
+<p>A client that only gives a description of the error can simply show the first
+returned line.</p>
+<p>The full returned error data is an object with the following fields (all values
+are strings):</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 7%" />
+<col style="width: 93%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Value</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Error</p></td>
+<td><p>Error type (followed by an explanation after <strong>:</strong>).</p></td>
+</tr>
+<tr class="row-odd"><td><p>code</p></td>
+<td><p>Symbolic error code.</p></td>
+</tr>
+<tr class="row-even"><td><p>text</p></td>
+<td><p>Explanation of the error.</p></td>
+</tr>
+<tr class="row-odd"><td><p>trace</p></td>
+<td><p>Debug trace from the server, only if debug is on.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Example of Error Return (trace shortened):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;Error&quot;</span><span class="p">:</span> <span class="s2">&quot;AdmConProtoError: Unknown argument/field: netwdork&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;code&quot;</span><span class="p">:</span> <span class="s2">&quot;Client.Ibap.Proto&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;text&quot;</span><span class="p">:</span> <span class="s2">&quot;Unknown argument/field: netwdork&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;trace&quot;</span><span class="p">:</span> <span class="s2">&quot;  File &quot;</span><span class="o">/</span><span class="n">infoblox</span><span class="o">/</span><span class="n">common</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">python</span><span class="o">/</span><span class="n">info</span><span class="o">...</span><span class="s2">&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="methods">
+<h2>Methods<a class="headerlink" href="index.html#methods" title="Permalink to this headline">¶</a></h2>
+<section id="get">
+<h3>GET<a class="headerlink" href="index.html#get" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div><p>Search and Read Objects: GET Method</p>
+<p>HTTP GET is used to read a single object or to search for objects.</p>
+<p><strong>Syntax</strong></p>
+<blockquote>
+<div><p><strong>GET</strong> <em>WAPI</em> <strong>/</strong> <em>objref</em> [ <strong>?</strong> <em>option</em>… ]</p>
+<p>or</p>
+<p><strong>GET</strong> <em>WAPI</em> <strong>/</strong> <em>objtype</em> [ <strong>?</strong> { <em>option</em> | <em>condition</em> }… ]</p>
+</div></blockquote>
+<p><strong>Description</strong></p>
+<blockquote>
+<div><p>GET is used to read objects. The objects to read can be specified either
+by using an <a class="reference internal" href="index.html#object-reference">Object Reference</a> (<em>objref</em>) to read one specific object or
+by searching for objects of a specific type (<em>objtype</em>) with the given
+search conditions.</p>
+<p>Arguments to the search (<em>objtype</em>) form are field names and values to
+match. If no arguments are used, all object for the object type <em>objtype</em>
+are returned.</p>
+<p>The number of objects returned is limited by the option _max_results or,
+if _max_results is not specified, 1000 objects. If _max_results is not
+specified, the appliance returns an error when the number of returned
+objects would exceed 1000. Similarly, if _max_results is set to -500
+(maximum of 500 objecs) the appliance returns an error if the number of
+returned objects would exceed 500.</p>
+</div></blockquote>
+<p><strong>Options</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 75%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method Option</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>_max_results</p></td>
+<td><p>Maximum number of objects to be returned. If set to
+a negative number the appliance will return an error
+when the number of returned objects would exceed the
+setting. The default is -1000. If this is set to a
+positive number, the results will be truncated when
+necessary.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_return_fields</p></td>
+<td><p>List of returned fields separated by commas. The use
+of _return_fields repeatedly is the same as listing
+several fields with commas. The default is the basic
+fields of the object.</p></td>
+</tr>
+<tr class="row-even"><td><p>_return_fields+</p></td>
+<td><p>Specified list of fields (comma separated) will be
+returned in addition to the basic fields of the
+object (documented for each object).</p></td>
+</tr>
+<tr class="row-odd"><td><p>_return_as_object</p></td>
+<td><p>If set to 1, a results object will be returned (see
+below for more information). If not specified, it
+defaults to 0.</p></td>
+</tr>
+<tr class="row-even"><td><p>_paging</p></td>
+<td><p>If set to 1, the request is considered a paging
+request (see below for more information). If not
+specified, it defaults to 0. If set, _max_results
+must also be set.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_page_id</p></td>
+<td><p>If set, the specified page of results will be
+returned.</p></td>
+</tr>
+<tr class="row-even"><td><p>_proxy_search</p></td>
+<td><p>If set to ‘GM’, the request is redirected to Grid
+master for processing. If set to ‘LOCAL’, the request
+is processed locally. This option is applicable only
+on vConnector grid members. The default is ‘LOCAL’.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_schema</p></td>
+<td><p>If this option is specified, a WAPI schema will be
+returned (see below for more information).</p></td>
+</tr>
+<tr class="row-even"><td><p>_schema_version</p></td>
+<td><p>If this option is specified, a WAPI schema of
+particular version will be returned. If options is
+omitted, schema version is assumed to be 1.
+For the full list of available versions please refer
+to information below.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_get_doc</p></td>
+<td><p>If this option is specified, a WAPI schema
+with documentation will be returned. Applicable only
+when _schema_version is 2.</p></td>
+</tr>
+<tr class="row-even"><td><p>_schema_searchable</p></td>
+<td><p>If this option is specified, search only
+fields will also be returned. Applicable only when
+_schema_version is 2.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_inheritance</p></td>
+<td><p>If this option is set to True, fields which support
+inheritance, will display data properly.</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>Arguments</strong></p>
+<blockquote>
+<div><p>There can be no arguments to objtype or it can have one or multiple
+conditions in the following format:</p>
+<p>{ field | * attribute [ &lt;space&gt; ] } [ modifiers ] = value</p>
+<p>Where:</p>
+<p>field is a documented field of the object.</p>
+<p>attribute is the name of an extensible attribute. Must be prefixed
+by an asterisk (*) and optionally followed by a single space.</p>
+<p>modifiers is optional and can be one or more search modifiers
+supported by the field or extensible attribute value type.</p>
+<p>value is the value or regular expression to search for.</p>
+<p>When combining multiple conditions, all must be satisified in
+order to match an object (i.e. conditions are combined with AND).</p>
+<p>When a field is a list or an extensible attribute that can have
+multiple values, the condition is true if any value in the list
+matches.</p>
+<p>If no modifiers are used, it is an exact match.</p>
+</div></blockquote>
+<p><strong>Search Modifiers</strong></p>
+<blockquote>
+<div><p>A search argument can use the following modifiers:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 87%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Modifier</p></th>
+<th class="head"><p>Functionality</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>!</p></td>
+<td><p>Negates the condition.</p></td>
+</tr>
+<tr class="row-odd"><td><p>:</p></td>
+<td><p>Makes string matching case insensitive.</p></td>
+</tr>
+<tr class="row-even"><td><p>~</p></td>
+<td><p>Regular expression search. Expressions are unanchored.</p></td>
+</tr>
+<tr class="row-odd"><td><p>&lt;</p></td>
+<td><p>Less than or equal.</p></td>
+</tr>
+<tr class="row-even"><td><p>&gt;</p></td>
+<td><p>Greater than or equal.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Only one of the following can be specified at one time: greater than,
+less than, and regular expressions.</p>
+<p>You can find the modifiers that are supported by each field in the
+respective documentation. Unsupported combinations will result
+in an error.</p>
+<p>Depending on the attribute type, following are modifiers supported by
+extensible attributes:</p>
+<p>integer and date support !, &lt; and &gt;.
+All other types behave like strings and support !, ~ and :.</p>
+</div></blockquote>
+<p><strong>Data Returned</strong></p>
+<blockquote>
+<div><p>In the object reference form (<em>objref</em>) only one object is returned (as
+an object, not a list). In the search form (<em>objtype</em>) the request
+always returns a list of objects (even if zero or one objects is
+returned).</p>
+<p>Objects returned will by default consist of a set of basic
+fields, as listed in the documentation. The option <strong>_return_fields</strong>
+can be used to request a specific set of fields to return.</p>
+<p>Fields that have no value (not set in the NIOS database) or that are
+not allowed to be accessed by the user because of group access rights
+will not be returned (i.e. silently left out of the result).</p>
+<p>Returned objects will also contain a <strong>_ref</strong> field, containing the
+reference of the object. This can be used in subsequent calls that
+require a reference.</p>
+<p>If a search matches no objects, an empty list will be returned.</p>
+<p>If a results object is requested, an object with the following fields
+will be returned:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 17%" />
+<col style="width: 14%" />
+<col style="width: 69%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Present</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>result</p></td>
+<td><p>Always</p></td>
+<td><p>Actual result of the read operation, this is
+a list of objects.</p></td>
+</tr>
+<tr class="row-odd"><td><p>next_page_id</p></td>
+<td><p>Optional</p></td>
+<td><p>If there was a paging request, this is the ID
+for the next page of results.</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</div></blockquote>
+<blockquote id="subreturnfields">
+<div><blockquote>
+<div><p>Some fields refer to other subobjects. Some of these fields also support
+nested return fields (see the field’s ‘Type’ section for more
+information). In the case of nested return fields, you can request
+specific fields of the subobject by concatenating them to the parent field
+using the ‘.’ (period) character.</p>
+<p>For example, during a search for record:host, you can request the return
+of the ‘bootserver’ field in subobject ‘ipv4addrs’ by passing a return
+field in the form of ‘ipv4addrs.bootserver’. You can also specify
+subobject fields as part of a _return_fields+ invocation. In this case,
+the specified return field will be returned in addition to the standard
+fields for the specified subobject.</p>
+<p>If an empty subobject field is passed, and the subobject field is a
+reference-only nest return field, it is equivalent to asking for the
+standard fields of that subobject. This can be useful if the subobject
+field returns only the reference of the subobject by default. For example,
+in the ‘permission’ object, the ‘object’ field normally contains only
+the reference of the object to which the permission applies. To request
+the standard fields for the object, you must explicitly reference the
+field name preceded by the keyword “object” and a period “.” For example,
+_return_fields=object.fqdn</p>
+<p>If a field can support multiple object types, for example ‘record’ inside
+allrecords, only fields common to all the multiple object types should be
+specified as subobject fields. Otherwise if a subobject for which the
+subfield is not valid exists, an error would be returned.</p>
+</div></blockquote>
+<p><strong>Return Status/Errors</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<colgroup>
+<col style="width: 10%" />
+<col style="width: 90%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>Normal return. Referenced object or result of search in
+body.</p></td>
+</tr>
+<tr class="row-odd"><td><p>400</p></td>
+<td><p>Results set would contain more than _max_results objects
+(only generated if _max_results is negative).</p></td>
+</tr>
+<tr class="row-even"><td><p>404</p></td>
+<td><p>Referenced object not found (if <em>objref</em> form is used,
+empty list and 200 is returned for empty search result)</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+<p><strong>Results paging</strong></p>
+<p>For searches that return a large number of results, paging is desirable.</p>
+<p>To start a paging request, the initial search request must have <strong>_paging</strong>
+and <strong>_return_as_object</strong> set to 1, and <strong>_max_results</strong> set to the desired
+page size.</p>
+<p>The server will then return a results object that contains the
+<strong>next_page_id</strong> field and the result field set to the first page of
+results.</p>
+<p>Note that the next_page_id field only contains URL-safe characters so it can
+be used as is and no quotation characters are required for subsequent
+requests.</p>
+<p>To get more results, you should send GET requests to the original object and
+set <strong>_page_id</strong> to the ID string returned in the previous page of results.</p>
+<p>The server does not return a <strong>next_page_id</strong> field in the last page of
+results. Paging requests are considered independent requests, so the set of
+results might change between requests if objects are added or removed from
+the server at the same time when the requests are occurring.</p>
+<p>For an invocation example, see the sample code section in the manual
+<a class="reference internal" href="additional/sample.html#samplecode-paging"><span class="std std-ref">here</span></a>.</p>
+<p><strong>WAPI Schema Fetching</strong></p>
+<blockquote>
+<div><p>If the <strong>_schema</strong> option is passed, the request will execute a schema
+fetch. Other options, such as <strong>_max_results</strong>, <strong>_return_fields</strong>, etc.,
+will be ignored.</p>
+<p>The WAPI schema returned in the format requested using either the Accept:
+header or <strong>_return_type</strong> as specified by WAPI.</p>
+<p>Note that this is not intended to be a schema as defined by JSON or XML
+standards.</p>
+<p>If a WAPI schema is requested using the <strong>_schema</strong> option without
+specifying <strong>objtype</strong>, an object with the following fields will be
+returned:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>requested_version</p></td>
+<td><p>Actual requested version of the WAPI schema.</p></td>
+</tr>
+<tr class="row-odd"><td><p>supported_objects</p></td>
+<td><p>List of supported objects in the requested
+version.</p></td>
+</tr>
+<tr class="row-even"><td><p>supported_versions</p></td>
+<td><p>List of all supported versions.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Example. Use a GET request to get the WAPI schema:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v1.0/?_schema
+</pre></div>
+</div>
+<p>Returns with a body (lists shortened):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;requested_version&quot;</span><span class="p">:</span> <span class="s2">&quot;1.0&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;supported_objects&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ipv4address&quot;</span><span class="p">,</span> <span class="s2">&quot;ipv6address&quot;</span><span class="p">,</span> <span class="s2">&quot;ipv6network&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;ipv6networkcontainer&quot;</span><span class="p">,</span> <span class="s2">&quot;ipv6range&quot;</span><span class="p">,</span>
+                        <span class="s2">&quot;macfilteraddress&quot;</span><span class="p">,</span> <span class="s2">&quot;network&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">],</span>
+  <span class="s2">&quot;supported_versions&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;1.0&quot;</span><span class="p">,</span> <span class="s2">&quot;1.1&quot;</span><span class="p">,</span> <span class="s2">&quot;1.2&quot;</span><span class="p">,</span> <span class="s2">&quot;1.2.1&quot;</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>If the described above is done specifying <strong>_schema_version=2</strong>, then
+following field will be returned additionally:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 37%" />
+<col style="width: 63%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>schema_version</p></td>
+<td><p>The version of schema description requested.</p></td>
+</tr>
+<tr class="row-odd"><td><p>supported_schema_versions</p></td>
+<td><p>List of supported versions for schema
+description.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v2.5/?_schema=1&amp;_schema_version=2
+</pre></div>
+</div>
+<p>Returns with a body (lists shortened):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;requested_version&quot;</span><span class="p">:</span> <span class="s2">&quot;2.5&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;schema_version&quot;</span><span class="p">:</span> <span class="s2">&quot;2&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;supported_schema_versions&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;1&quot;</span><span class="p">,</span> <span class="s2">&quot;2&quot;</span><span class="p">,],</span>
+  <span class="s2">&quot;supported_objects&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;ad_auth_service&quot;</span><span class="p">,</span> <span class="o">...</span> <span class="p">],</span>
+  <span class="s2">&quot;supported_versions&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;2.3&quot;</span><span class="p">,</span><span class="s2">&quot;2.5&quot;</span><span class="p">,</span> <span class="o">...</span> <span class="p">]</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>If the <em>objtype</em> is specified for WAPI schema fetching, an object with
+the following fields will be returned:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>cloud_additional_restrictions</p></td>
+<td><p>List of cloud restrictions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>fields</p></td>
+<td><p>List of fields of the object.</p></td>
+</tr>
+<tr class="row-even"><td><p>restrictions</p></td>
+<td><p>List of object restrictions.</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>Requested <em>objtype</em>.</p></td>
+</tr>
+<tr class="row-even"><td><p>version</p></td>
+<td><p>Actual requested version of the WAPI
+object schema.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The fields specific to schema description #2:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>schema_version</p></td>
+<td><p>The version of schema description
+requested.</p></td>
+</tr>
+<tr class="row-odd"><td><p>wapi_primitive</p></td>
+<td><p>Determines if the requested WAPI primitive
+is object, structure or function call.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The list of object restrictions that contain supported operations
+for the object. Example of operations: “create”, “delete”, “read”,
+“update”, “function call”, “permissions”, “global search”, “scheduling”,
+“csv”.</p>
+<p>The cloud_additional_restrictions field contains the list of additional
+unsupported operations when using Cloud Network Automation. Example of
+operations: “all”, “create”, “delete”, “read”, “update”, “function call”,
+“permissions”, “global search”, “scheduling”, “csv”.</p>
+<p>The returned <strong>fields</strong> list is composed by individual objects each
+describing a field of the API object. These objects have the following
+members:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 77%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>is_array</p></td>
+<td><p>True if this field is an array.</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>Name of this field.</p></td>
+</tr>
+<tr class="row-even"><td><p>searchable_by</p></td>
+<td><p>String with supported search modifiers: “=”,
+“!”, “:”, “~”, “&lt;”, “&gt;”.</p></td>
+</tr>
+<tr class="row-odd"><td><p>standard_field</p></td>
+<td><p>True for fields that are returned by default.</p></td>
+</tr>
+<tr class="row-even"><td><p>supports</p></td>
+<td><p>List of supported operations: “s”, “w”, “u”, “r”.</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>List of supported types.</p></td>
+</tr>
+<tr class="row-even"><td><p>wapi_primitive</p></td>
+<td><p>Determines if the requested WAPI primitive
+is object, structure or function call.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The fields specific to schema description #2:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 41%" />
+<col style="width: 59%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>schema_version</p></td>
+<td><p>The version of schema description
+requested.</p></td>
+</tr>
+<tr class="row-odd"><td><p>wapi_primitive</p></td>
+<td><p>Determines if the requested WAPI primitive
+is object, structure or function call.</p></td>
+</tr>
+<tr class="row-even"><td><p>supports_inline_funccall</p></td>
+<td><p>Determines if the field can be
+initialized by calling an inline
+function.</p></td>
+</tr>
+<tr class="row-odd"><td><p>doc</p></td>
+<td><p>The documentation of this field. It’s
+applicable only when <strong>_get_doc=1</strong>
+is used. The returned documentation
+string might contain ReStructuredText
+directives.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The version #2 delivers all information regarding structures and function
+calls.</p>
+<p>Please keep in mind that <strong>enum_values</strong> is changed in #2. It cannot
+be a dictionary, as it was in #2, but a list.</p>
+<p>Example. Use a GET request to get the ‘networkview’ WAPI object schema
+for WAPI version 1.4:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v1.4/networkview?_schema
+</pre></div>
+</div>
+<p>Returns with a body (lists shortened):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;cloud_additional_restrictions&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;all&quot;</span><span class="p">],</span>
+  <span class="s2">&quot;fields&quot;</span><span class="p">:</span> <span class="p">[{</span>
+      <span class="s2">&quot;is_array&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+      <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;comment&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;searchable_by&quot;</span><span class="p">:</span> <span class="s2">&quot;:=~&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;standard_field&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+      <span class="s2">&quot;supports&quot;</span><span class="p">:</span> <span class="s2">&quot;rwus&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;string&quot;</span><span class="p">]</span>
+  <span class="p">},</span> <span class="p">{</span>
+      <span class="s2">&quot;is_array&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+      <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;name&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;searchable_by&quot;</span><span class="p">:</span> <span class="s2">&quot;:=~&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;standard_field&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+      <span class="s2">&quot;supports&quot;</span><span class="p">:</span> <span class="s2">&quot;rwus&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;string&quot;</span><span class="p">]</span>
+  <span class="p">},</span> <span class="o">...</span><span class="p">],</span>
+  <span class="s2">&quot;restrictions&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;scheduling&quot;</span><span class="p">,</span> <span class="s2">&quot;csv&quot;</span><span class="p">],</span>
+  <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="s2">&quot;networkview&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;version&quot;</span><span class="p">:</span> <span class="s2">&quot;1.4&quot;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>Example of new information for version #2 (the same request as above
+but differt <strong>objtype</strong> and HTTP arguments:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v2.13.7/grid?_schema=1&amp;
+  _schema_version=2&amp;_get_doc=1
+</pre></div>
+</div>
+<p>Returns with a body (lists shortened and cut):</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span> <span class="s2">&quot;doc&quot;</span><span class="p">:</span> <span class="s2">&quot;Test connectivity to the REST API endpoint.&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;is_array&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+  <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;test_connection&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;schema&quot;</span><span class="p">:</span> <span class="p">{</span>
+  <span class="s2">&quot;input_fields&quot;</span><span class="p">:</span> <span class="p">[],</span>
+  <span class="s2">&quot;output_fields&quot;</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span> <span class="s2">&quot;doc&quot;</span><span class="p">:</span> <span class="s2">&quot;The overall status of connectivity test.&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;enum_values&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="s2">&quot;FAILED&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;SUCCESS&quot;</span>
+      <span class="p">],</span>
+      <span class="s2">&quot;is_array&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+      <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;overall_status&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;supports&quot;</span><span class="p">:</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;enum&quot;</span><span class="p">]</span>
+    <span class="p">},</span>
+    <span class="p">{</span> <span class="s2">&quot;doc&quot;</span><span class="p">:</span> <span class="s2">&quot;The test connectivity failed error message.&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;is_array&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+      <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;error_message&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;supports&quot;</span><span class="p">:</span> <span class="s2">&quot;r&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;string&quot;</span><span class="p">]</span>
+    <span class="p">}</span>
+  <span class="p">]</span>
+  <span class="p">},</span>
+  <span class="s2">&quot;standard_field&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+  <span class="s2">&quot;supports&quot;</span><span class="p">:</span> <span class="s2">&quot;rwu&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;testconnectivityparams&quot;</span><span class="p">],</span>
+  <span class="s2">&quot;wapi_primitive&quot;</span><span class="p">:</span> <span class="s2">&quot;funccall&quot;</span>
+<span class="p">},</span>
+<span class="p">{</span> <span class="s2">&quot;doc&quot;</span><span class="p">:</span> <span class="s2">&quot;The notification REST template instance. The parameters of</span>
+          <span class="n">REST</span> <span class="n">API</span> <span class="n">endpoint</span> <span class="n">template</span> <span class="n">instance</span> <span class="n">are</span> <span class="n">prohibited</span> <span class="n">to</span>
+          <span class="n">change</span><span class="o">.</span><span class="s2">&quot;,</span>
+  <span class="s2">&quot;is_array&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+  <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;template_instance&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;schema&quot;</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">&quot;fields&quot;</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span> <span class="s2">&quot;doc&quot;</span><span class="p">:</span> <span class="s2">&quot;The name of REST API template parameter.&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;is_array&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;template&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;supports&quot;</span><span class="p">:</span> <span class="s2">&quot;rwu&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;string&quot;</span><span class="p">]</span>
+      <span class="p">},</span>
+      <span class="p">{</span> <span class="s2">&quot;doc&quot;</span><span class="p">:</span> <span class="s2">&quot;The notification REST template parameters.&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;is_array&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+        <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;parameters&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;supports&quot;</span><span class="p">:</span> <span class="s2">&quot;rwu&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;notification:rest:templateparameter&quot;</span><span class="p">]</span>
+      <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">},</span>
+  <span class="s2">&quot;standard_field&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+  <span class="s2">&quot;supports&quot;</span><span class="p">:</span> <span class="s2">&quot;rwu&quot;</span><span class="p">,</span>
+  <span class="s2">&quot;type&quot;</span><span class="p">:</span> <span class="p">[</span><span class="s2">&quot;notification:rest:templateinstance&quot;</span><span class="p">],</span>
+  <span class="s2">&quot;wapi_primitive&quot;</span><span class="p">:</span> <span class="s2">&quot;struct&quot;</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>WAPI Inheritance Data Fetching</strong></p>
+<blockquote>
+<div><p>If the <strong>_inheritance</strong> option is passed and set to True, the request
+will fetch inheritance data. Inheritance data will only show for fields
+which were queried and support this mode. Inheritance support started
+from version 2.10.2.</p>
+<p>In case of basic inheritance, an object with following fields will be
+returned:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>inherited</p></td>
+<td><p>Flag to display whether value was inherited or not.</p></td>
+</tr>
+<tr class="row-odd"><td><p>multisource</p></td>
+<td><p>Flag to display if value was inherited from
+multiple sources.</p></td>
+</tr>
+<tr class="row-even"><td><p>source</p></td>
+<td><p>String containing WAPI reference to source of
+data. Empty string if data belongs to a queried
+object.</p></td>
+</tr>
+<tr class="row-odd"><td><p>value</p></td>
+<td><p>Actual value.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Example. Use a GET request to get the ‘grid’ object’s
+‘ipam_threshold_settings’ and inheritance info, if needed:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v2.10.3/network?_inheritance=True
+        &amp;_return_fields=ipam_threshold_settings
+</pre></div>
+</div>
+<p>Output when object’s data is shown:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">&quot;ipam_threshold_settings&quot;</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">&quot;inherited&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+    <span class="s2">&quot;multisource&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+    <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">&quot;reset_value&quot;</span><span class="p">:</span> <span class="mi">86</span><span class="p">,</span>
+      <span class="s2">&quot;trigger_value&quot;</span><span class="p">:</span> <span class="mi">96</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>Output when inherited data is shown:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">&quot;ipam_threshold_settings&quot;</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">&quot;inherited&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+    <span class="s2">&quot;multisource&quot;</span><span class="p">:</span> <span class="n">false</span><span class="p">,</span>
+    <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;grid/b25lLmNsdXN0ZXIkMA:Infoblox&quot;</span><span class="p">,</span>
+    <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="p">{</span>
+      <span class="s2">&quot;reset_value&quot;</span><span class="p">:</span> <span class="mi">85</span><span class="p">,</span>
+      <span class="s2">&quot;trigger_value&quot;</span><span class="p">:</span> <span class="mi">95</span>
+    <span class="p">}</span>
+  <span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>In case of multiple inheritance, array of values with their sources will
+be shown. An object with following fields will be returned:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>inherited</p></td>
+<td><p>Flag to display whether value was inherited or not.</p></td>
+</tr>
+<tr class="row-odd"><td><p>multisource</p></td>
+<td><p>Flag to display if value was inherited from
+multiple sources.</p></td>
+</tr>
+<tr class="row-even"><td><p>values</p></td>
+<td><p>List of structs, describing values, inherited from
+multiple source. Structure described below.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Structure of ‘values’ object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 72%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>source</p></td>
+<td><p>String containing WAPI reference to source of
+data. Cannot be empty.</p></td>
+</tr>
+<tr class="row-odd"><td><p>value</p></td>
+<td><p>Actual value.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Example of query:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v2.10.3/network?_inheritance=True
+        &amp;_return_fields=pxe_lease_time
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">&quot;pxe_lease_time&quot;</span><span class="p">:</span> <span class="p">{</span>
+    <span class="s2">&quot;inherited&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+    <span class="s2">&quot;multisource&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+    <span class="s2">&quot;values&quot;</span><span class="p">:</span> <span class="p">[</span>
+      <span class="p">{</span>
+        <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;grid:dhcpproperties/ZG5zLmNX9wZXJ0aWVzJDA:Infoblox&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="mi">43200</span>
+      <span class="p">},</span>
+      <span class="p">{</span>
+        <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;member:dhcpproperties/ZG5zMkMA:infoblox.localdomain&quot;</span><span class="p">,</span>
+        <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="mi">403200</span>
+      <span class="p">}</span>
+    <span class="p">]</span>
+  <span class="p">}</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+<p>In case if the object of inheritance is a list consisting of structs and
+every item of this list is inherited independently, items will be
+grouped by their sources. Some items may appear several times if they
+are inherited from multiple sources.</p>
+<p>Structure of such groups is described below:</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 27%" />
+<col style="width: 73%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>inherited</p></td>
+<td><p>Flag to display whether value was inherited or not.</p></td>
+</tr>
+<tr class="row-odd"><td><p>source</p></td>
+<td><p>String containing WAPI reference to source of
+data. Empty string if data belongs to a queried
+object.</p></td>
+</tr>
+<tr class="row-even"><td><p>value</p></td>
+<td><p>List of structs, inherited from given source.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Example of query:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>https://1.2.3.4/wapi/v2.10.3/network?_inheritance=True
+        &amp;_return_fields=options
+</pre></div>
+</div>
+<p>Output:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+  <span class="s2">&quot;options&quot;</span><span class="p">:</span> <span class="p">[</span>
+    <span class="p">{</span>
+      <span class="s2">&quot;inherited&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+      <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;member:dhcpproperties/ZG5zL1lByb3BlcnRpZXMkMQ:mem.ber&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;values&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+          <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;subnet-mask&quot;</span><span class="p">,</span>
+          <span class="s2">&quot;num&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+          <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;255.255.254.0&quot;</span><span class="p">,</span>
+          <span class="s2">&quot;vendor_class&quot;</span><span class="p">:</span> <span class="s2">&quot;DHCP&quot;</span>
+        <span class="p">}</span>
+      <span class="p">]</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="s2">&quot;inherited&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+      <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;member:dhcpproperties/ZG5zLXMkMA:infoblox.localdomain&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;values&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+          <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;subnet-mask&quot;</span><span class="p">,</span>
+          <span class="s2">&quot;num&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+          <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;255.255.255.0&quot;</span><span class="p">,</span>
+          <span class="s2">&quot;vendor_class&quot;</span><span class="p">:</span> <span class="s2">&quot;DHCP&quot;</span>
+        <span class="p">}</span>
+      <span class="p">]</span>
+    <span class="p">},</span>
+    <span class="p">{</span>
+      <span class="s2">&quot;inherited&quot;</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+      <span class="s2">&quot;source&quot;</span><span class="p">:</span> <span class="s2">&quot;grid:dhcpproperties/ZG5zLmNXN0Z9wZXJ0aWVzJDA:Infoblox&quot;</span><span class="p">,</span>
+      <span class="s2">&quot;values&quot;</span><span class="p">:</span> <span class="p">[</span>
+        <span class="p">{</span>
+          <span class="s2">&quot;name&quot;</span><span class="p">:</span> <span class="s2">&quot;dhcp-lease-time&quot;</span><span class="p">,</span>
+          <span class="s2">&quot;num&quot;</span><span class="p">:</span> <span class="mi">51</span><span class="p">,</span>
+          <span class="s2">&quot;use_option&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+          <span class="s2">&quot;value&quot;</span><span class="p">:</span> <span class="s2">&quot;43200&quot;</span><span class="p">,</span>
+          <span class="s2">&quot;vendor_class&quot;</span><span class="p">:</span> <span class="s2">&quot;DHCP&quot;</span>
+        <span class="p">}</span>
+      <span class="p">]</span>
+    <span class="p">}</span>
+  <span class="p">]</span>
+<span class="p">},</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="post">
+<h3>POST<a class="headerlink" href="index.html#post" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div><p>Create Object: POST Method</p>
+<p>The POST method is used to create a new object. It can also be used for
+all other operations via the <a class="reference internal" href="objects/request.html"><span class="doc">the wapi object</span></a></p>
+<dl>
+<dt><strong>Syntax</strong></dt><dd><p><strong>POST</strong> <em>WAPI</em> <strong>/</strong> <em>objtype</em> [ <strong>?</strong> { <em>options</em> |
+<em>field</em> <strong>=</strong> <em>value</em> }… ]</p>
+</dd>
+<dt><strong>Description</strong></dt><dd><p>The data for the request must contain all required fields of the
+<em>objtype</em>. Data can be given as arguments as shown above or as the
+body of the request (but not both).</p>
+</dd>
+<dt><strong>Options</strong></dt><dd><table class="docutils align-default">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 77%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method Option</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>_return_fields</p></td>
+<td><p>A list of returned fields separated by commas. The use
+of _return_fields repeatedly is the same as listing
+several fields with commas. The default is the basic
+fields of the object.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_return_fields+</p></td>
+<td><p>Specified list of fields (comma separated) will be
+returned in addition to the basic fields of the object
+(documented for each object).</p></td>
+</tr>
+<tr class="row-even"><td><p>_inheritance</p></td>
+<td><p>If this option is set to True, fields which support
+inheritance, will display data properly.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Options can be given only as query arguments as shown above,
+they cannot be included in the body of the request.</p>
+</dd>
+<dt><strong>Arguments</strong></dt><dd><p>Arguments can be used to supply the object instead of using the
+body.</p>
+</dd>
+<dt><strong>Data (Body)</strong></dt><dd><p>Data for object to be created. Can be used as alternative to arguments.
+All fields marked as required for the object must be
+supplied. All fields not supplied will be defaulted as specified
+for the object.
+See <a class="reference internal" href="index.html#use-flags">Use Flags</a> for information about special handling for
+these fields.</p>
+</dd>
+<dt><strong>Data Returned</strong></dt><dd><p><a class="reference internal" href="index.html#object-reference">Object Reference</a> of the object created, returned as a string.</p>
+<p>If required, specify the ‘_return_fields’ option to examine the values of
+fields that were set by the appliance as part of the insertion. It is
+possible for the appliance to return the newly inserted object, instead of
+a reference string.</p>
+<p>Passing an empty value to the ‘_return_fields’ option will cause only the
+object reference to be set inside the returned object. Passing an empty
+value to the ‘_return_fields+’ option will cause the returned object to
+contain its standard fields. Passing any other values will return the
+specified fields.</p>
+</dd>
+</dl>
+<p><strong>Return Status/Errors</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<colgroup>
+<col style="width: 13%" />
+<col style="width: 87%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>201</p></td>
+<td><p>Object created (success)</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="put">
+<h3>PUT<a class="headerlink" href="index.html#put" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div><p>Update Object: PUT Method</p>
+<p>The PUT method is used to update an existing object. The syntax of PUT is:</p>
+<dl>
+<dt><strong>Syntax</strong></dt><dd><p><strong>PUT</strong> <em>WAPI</em> <strong>/</strong> <em>objref</em> [ <strong>?</strong> { <em>option</em> |
+<em>field</em> <strong>=</strong> <em>value</em> }… ]</p>
+</dd>
+<dt><strong>Description</strong></dt><dd><p>PUT is used to update an existing object (given by the
+<a class="reference internal" href="index.html#object-reference">Object Reference</a>, <em>objref</em> in the request).
+Only the fields supplied are updated (except as described for
+<a class="reference internal" href="index.html#use-flags">Use Flags</a>).</p>
+</dd>
+<dt><strong>Options</strong></dt><dd><table class="docutils align-default">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 77%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Method Option</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>_return_fields</p></td>
+<td><p>List of returned fields separated by commas. The use
+of _return_fields repeatedly is the same as listing
+several fields with commas. The default is the basic
+fields of the object.</p></td>
+</tr>
+<tr class="row-odd"><td><p>_return_fields+</p></td>
+<td><p>Specified list of fields (comma separated) will be
+returned in addition to the basic fields of the object
+(documented for each object).</p></td>
+</tr>
+<tr class="row-even"><td><p>_inheritance</p></td>
+<td><p>If this option is set to True, fields which support
+inheritance, will display data properly.</p></td>
+</tr>
+</tbody>
+</table>
+<p>Options can be given only as query arguments as shown above,
+they cannot be included in the body of the request.</p>
+</dd>
+<dt><strong>Arguments</strong></dt><dd><p>The data to be updated can be given as argument as shown in the
+syntax or as the body of the request (but not both).</p>
+</dd>
+<dt><strong>Data (Body)</strong></dt><dd><p>Data for object to be updated. Can be used as alternative to arguments.</p>
+</dd>
+<dt><strong>Data Returned</strong></dt><dd><dl class="simple">
+<dt><a class="reference internal" href="index.html#object-reference">Object Reference</a> of the object modified, returned as a string.</dt><dd><p>The object reference may have been changed by the operation.</p>
+</dd>
+</dl>
+<p>If required, specify the ‘_return_fields’ option to examine the values of
+fields that were set by the appliance as part of the update. It is
+possible for the appliance to return the newly updated object, instead of
+a reference string.</p>
+<p>Passing an empty value to the ‘_return_fields’ option will cause only the
+object reference to be set inside the returned object. Passing an empty
+value to the ‘_return_fields+’ option will cause the returned object to
+contain its standard fields. Passing any other values will return the
+specified fields.</p>
+</dd>
+</dl>
+<p><strong>Return Status/Errors</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 89%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>Object updated (success)</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="delete">
+<h3>DELETE<a class="headerlink" href="index.html#delete" title="Permalink to this headline">¶</a></h3>
+<blockquote>
+<div><p>Delete Object: DELETE Method</p>
+<p>The DELETE method is used to delete an object.</p>
+<dl class="simple">
+<dt><strong>Syntax</strong></dt><dd><p><strong>DELETE</strong> <em>WAPI</em> <strong>/</strong> <em>objref</em> [ <strong>?</strong> <em>option</em>… ]</p>
+</dd>
+<dt><strong>Description</strong></dt><dd><p>DELETE is used to delete an existing object (given by the
+<a class="reference internal" href="index.html#object-reference">Object Reference</a>, <em>objref</em> in the request).</p>
+</dd>
+<dt><strong>Options</strong></dt><dd><p>There are no DELETE specific options.</p>
+</dd>
+<dt><strong>Arguments</strong></dt><dd><p>There are no general DELETE arguments. Some of the objects has
+object-specific DELETE arguments, which are described in the
+‘Delete arguments’ section of their respective documentation.</p>
+</dd>
+<dt><strong>Data Returned</strong></dt><dd><p>Returns the <a class="reference internal" href="index.html#object-reference">Object Reference</a> of the deleted object as a string.</p>
+</dd>
+</dl>
+<p><strong>Return Status/Errors</strong></p>
+<blockquote>
+<div><table class="docutils align-default">
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 89%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Status</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>200</p></td>
+<td><p>Object deleted (success)</p></td>
+</tr>
+</tbody>
+</table>
+</div></blockquote>
+</div></blockquote>
+</section>
+</section>
+<section id="objects">
+<h2>Objects<a class="headerlink" href="index.html#objects" title="Permalink to this headline">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="objects/ad_auth_service.html">ad_auth_service : Active Directory Authentication Service object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/admingroup.html">admingroup : Admin Group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/adminrole.html">adminrole : Admin Role object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/adminuser.html">adminuser : Admin User object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/allendpoints.html">allendpoints : All Endpoints object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/allnsgroup.html">allnsgroup : All NS Group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/allrecords.html">allrecords : AllRecords object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/allrpzrecords.html">allrpzrecords : DNS All RPZ Records object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/approvalworkflow.html">approvalworkflow : The approval workflow object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/authpolicy.html">authpolicy : The authentication policy object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/awsrte53taskgroup.html">awsrte53taskgroup : AWS Route53 task group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/awsuser.html">awsuser : AWS User object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/azurednstaskgroup.html">azurednstaskgroup : Azure DNS task group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/azureuser.html">azureuser : Azure User object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/bfdtemplate.html">bfdtemplate : BFD template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/bulkhost.html">bulkhost : Bulkhost object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/bulkhostnametemplate.html">bulkhostnametemplate : The bulk host name template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/cacertificate.html">cacertificate : CA Certificate object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/capacityreport.html">capacityreport : Grid member capacity report object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/captiveportal.html">captiveportal : Captive portal object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/certificate.authservice.html">certificate:authservice : Certificate authentication service object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/csvimporttask.html">csvimporttask : CSV Import task object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/datacollectioncluster.html">datacollectioncluster : DATA collection cluster object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/db_objects.html">db_objects : The DB Objects object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dbsnapshot.html">dbsnapshot : The DBSnapshot WAPI object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ddns.principalcluster.html">ddns:principalcluster : DDNS Principal Cluster object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ddns.principalcluster.group.html">ddns:principalcluster:group : DDNS Principal Cluster Group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/deleted_objects.html">deleted_objects : The Deleted Objects object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dhcp.statistics.html">dhcp:statistics : DHCP Statistics object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dhcpfailover.html">dhcpfailover : DHCP Failover Association object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dhcpoptiondefinition.html">dhcpoptiondefinition : DHCP option definition object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dhcpoptionspace.html">dhcpoptionspace : DHCP option space object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.html">discovery : Discovery object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.credentialgroup.html">discovery:credentialgroup : The Credential group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.device.html">discovery:device : Discovery Device object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.devicecomponent.html">discovery:devicecomponent : Device Component object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.deviceinterface.html">discovery:deviceinterface : Device Interface object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.deviceneighbor.html">discovery:deviceneighbor : Device Neighbor object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.devicesupportbundle.html">discovery:devicesupportbundle : Device support bundle object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.diagnostictask.html">discovery:diagnostictask : The discovery diagnostic task object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.gridproperties.html">discovery:gridproperties : The Grid discovery properties object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.memberproperties.html">discovery:memberproperties : The Grid discovery member properties object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.sdnnetwork.html">discovery:sdnnetwork : The SDN network object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.status.html">discovery:status : Discovery Status object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discovery.vrf.html">discovery:vrf : The VRF object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/discoverytask.html">discoverytask : The discovery task object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/distributionschedule.html">distributionschedule : Distribution schedule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dns64group.html">dns64group : DNS64 synthesis group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.html">dtc : DTC object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.allrecords.html">dtc:allrecords : DTC AllRecords object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.certificate.html">dtc:certificate : DTC Certificate object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.lbdn.html">dtc:lbdn : DTC LBDN object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.monitor.html">dtc:monitor : DTC monitor object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.monitor.http.html">dtc:monitor:http : DTC HTTP monitor object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.monitor.icmp.html">dtc:monitor:icmp : DTC ICMP monitor object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.monitor.pdp.html">dtc:monitor:pdp : DTC PDP monitor object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.monitor.sip.html">dtc:monitor:sip : DTC SIP monitor object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.monitor.snmp.html">dtc:monitor:snmp : DTC SNMP monitor object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.monitor.tcp.html">dtc:monitor:tcp : DTC TCP monitor object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.object.html">dtc:object : DTC object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.pool.html">dtc:pool : DTC Pool object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.record.a.html">dtc:record:a : DTC A Record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.record.aaaa.html">dtc:record:aaaa : DTC AAAA Record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.record.cname.html">dtc:record:cname : DTC CNAME Record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.record.naptr.html">dtc:record:naptr : DTC NAPTR Record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.record.srv.html">dtc:record:srv : DTC SRV Record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.server.html">dtc:server : DTC Server object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.topology.html">dtc:topology : DTC Topology object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.topology.label.html">dtc:topology:label : DTC Topology Label object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dtc.topology.rule.html">dtc:topology:rule : DTC Topology Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/dxl.endpoint.html">dxl:endpoint : The Data Exchange Layer endpoint object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/extensibleattributedef.html">extensibleattributedef : Extensible Attribute Definition object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/federatedrealms.html">federatedrealms : Federated realms object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/fedipamop.html">fedipamop : Federated IPAM operations object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/fileop.html">fileop : File operations object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/filterfingerprint.html">filterfingerprint : DHCP Fingerprint Filter object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/filtermac.html">filtermac : DHCP MAC Address Filter object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/filternac.html">filternac : DHCP NAC Filter object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/filteroption.html">filteroption : DHCP filter option object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/filterrelayagent.html">filterrelayagent : The filter relay agent object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/fingerprint.html">fingerprint : DHCP Fingerprint object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/fixedaddress.html">fixedaddress : DHCP Fixed Address object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/fixedaddresstemplate.html">fixedaddresstemplate : The fixed address template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ftpuser.html">ftpuser : FTP user object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/gcpdnstaskgroup.html">gcpdnstaskgroup : Gcp DNS task group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/gcpuser.html">gcpuser : GCP User object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/gmcgroup.html">gmcgroup : GMC group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/gmcschedule.html">gmcschedule : GMC schedule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.html">grid : Grid object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.cloudapi.html">grid:cloudapi : Grid Cloud API object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.cloudapi.cloudstatistics.html">grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.cloudapi.tenant.html">grid:cloudapi:tenant : Grid Cloud API Tenant object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.cloudapi.vm.html">grid:cloudapi:vm : Grid Cloud API vm object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.cloudapi.vmaddress.html">grid:cloudapi:vmaddress : Grid Cloud API VM address object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.dashboard.html">grid:dashboard : Grid Dashboard object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.dhcpproperties.html">grid:dhcpproperties : Grid DHCP properties object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.dns.html">grid:dns : Grid DNS properties object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.filedistribution.html">grid:filedistribution : Grid file distribution object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.license_pool.html">grid:license_pool : Grid License Pool object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.license_pool_container.html">grid:license_pool_container : Grid License Pool Container object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.maxminddbinfo.html">grid:maxminddbinfo :  Topology DB Info object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.member.cloudapi.html">grid:member:cloudapi : Member Cloud API object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.servicerestart.group.html">grid:servicerestart:group : Service Restart Group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.servicerestart.group.order.html">grid:servicerestart:group:order : Restart Group Order object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.servicerestart.request.html">grid:servicerestart:request : Restart Request object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.servicerestart.request.changedobject.html">grid:servicerestart:request:changedobject : Grid service restart request changed object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.servicerestart.status.html">grid:servicerestart:status : Restart Status object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.threatinsight.html">grid:threatinsight : Grid threat insight object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.threatprotection.html">grid:threatprotection : The Grid threat protection object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/grid.x509certificate.html">grid:x509certificate : X509Certificate object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/hostnamerewritepolicy.html">hostnamerewritepolicy : Hostname rewrite policy object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/hsm.allgroups.html">hsm:allgroups : All Hardware Security Module groups object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/hsm.entrustnshieldgroup.html">hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/hsm.safenetgroup.html">hsm:safenetgroup : The Hardware Security Module SafeNet group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/hsm.thalesgroup.html">hsm:thalesgroup : The Thales Harware Security Module group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/hsm.thaleslunagroup.html">hsm:thaleslunagroup : The Hardware Security Module Thales Luna group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipam.statistics.html">ipam:statistics : IPAM statistics object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv4address.html">ipv4address : IPAM IPv4Address object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6address.html">ipv6address : IPAM IPv6Address object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6dhcpoptiondefinition.html">ipv6dhcpoptiondefinition : DHCP IPv6 option definition object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6dhcpoptionspace.html">ipv6dhcpoptionspace : DHCP IPv6 option space object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6filteroption.html">ipv6filteroption : DHCP filter option object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6fixedaddress.html">ipv6fixedaddress : DHCP IPv6 Fixed Address object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6fixedaddresstemplate.html">ipv6fixedaddresstemplate : The IPv6 fixed address template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6network.html">ipv6network : DHCP IPv6Network object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6networkcontainer.html">ipv6networkcontainer : DHCP IPv6NetworkContainer object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6networktemplate.html">ipv6networktemplate : DHCP IPv6 network template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6range.html">ipv6range : DHCP IPv6 Range object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6rangetemplate.html">ipv6rangetemplate : IPv6 DHCP Range template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ipv6sharednetwork.html">ipv6sharednetwork : DHCP IPv6 Shared Network object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/kerberoskey.html">kerberoskey : Kerberos key object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ldap_auth_service.html">ldap_auth_service : The LDAP authentication service object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/lease.html">lease : DHCP Lease object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/license.gridwide.html">license:gridwide : Gridwide license object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/localuser.authservice.html">localuser:authservice : Local user authentication service object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/macfilteraddress.html">macfilteraddress : MAC Filter Address object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/mastergrid.html">mastergrid : Master Grid object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/member.html">member : Member object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/member.dhcpproperties.html">member:dhcpproperties : Member DHCP properties object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/member.dns.html">member:dns : Member DNS object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/member.filedistribution.html">member:filedistribution : Grid member file distribution object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/member.license.html">member:license : Member License object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/member.parentalcontrol.html">member:parentalcontrol : Member mobile security properties object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/member.threatinsight.html">member:threatinsight : Grid member threat insight object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/member.threatprotection.html">member:threatprotection : Member threat protection object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/membercloudsync.html">membercloudsync : MemberCloudSync object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/memberdfp.html">memberdfp : Memberdfp object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/msserver.html">msserver : Microsoft Server object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/msserver.adsites.domain.html">msserver:adsites:domain : Active Directory Domain object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/msserver.adsites.site.html">msserver:adsites:site : Active Directory Site object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/msserver.dhcp.html">msserver:dhcp : Microsoft Server DHCP properties object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/msserver.dns.html">msserver:dns : Microsoft Server DNS properties object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/mssuperscope.html">mssuperscope : Microsoft DHCP superscope object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/multiregions.html">multiregions : MultiRegions object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/namedacl.html">namedacl : Named ACL object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/natgroup.html">natgroup : Network Address Translation group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/network.html">network : DHCP Network object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/network_discovery.html">network_discovery : Network discovery object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/networkcontainer.html">networkcontainer : DHCP Network Container object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/networktemplate.html">networktemplate : DHCP Network template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/networkuser.html">networkuser : Network User object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/networkview.html">networkview : DHCP NetworkView object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/notification.rest.endpoint.html">notification:rest:endpoint : The notification RESTful endpoint object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/notification.rest.template.html">notification:rest:template : The notification REST template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/notification.rule.html">notification:rule : Notification rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/nsgroup.html">nsgroup : DNS name server group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/nsgroup.delegation.html">nsgroup:delegation : NS group delegation object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/nsgroup.forwardingmember.html">nsgroup:forwardingmember : Forwarding Member Name Server Group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/nsgroup.forwardstubserver.html">nsgroup:forwardstubserver : Forward Stub Server Name Server Group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/nsgroup.stubmember.html">nsgroup:stubmember : Stub Member Name Server Group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/orderedranges.html">orderedranges : Ordered DHCP ranges object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/orderedresponsepolicyzones.html">orderedresponsepolicyzones : Ordered Response Policy Zones object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/outbound.cloudclient.html">outbound:cloudclient : OutBoundCloudClient object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/parentalcontrol.avp.html">parentalcontrol:avp : The parental control AVP object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/parentalcontrol.blockingpolicy.html">parentalcontrol:blockingpolicy : Parental control blocking policy object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/parentalcontrol.subscriber.html">parentalcontrol:subscriber : The parental control subscriber object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/parentalcontrol.subscriberrecord.html">parentalcontrol:subscriberrecord : Parental control subscriber record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/parentalcontrol.subscribersite.html">parentalcontrol:subscribersite : Subscriber site parental control properties object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/permission.html">permission : Permissions object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/pxgrid.endpoint.html">pxgrid:endpoint : The PXGrid endpoint object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/radius.authservice.html">radius:authservice : The RADIUS authentication service object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/range.html">range : DHCP Range object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/rangetemplate.html">rangetemplate : DHCP Range template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.a.html">record:a : DNS A record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.aaaa.html">record:aaaa : DNS AAAA record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.alias.html">record:alias : DNS Alias record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.caa.html">record:caa : DNS CAA record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.cname.html">record:cname : DNS CNAME record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.dhcid.html">record:dhcid : DNS DHCID record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.dname.html">record:dname : DNS DNAME record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.dnskey.html">record:dnskey : DNS DNSKEY record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.ds.html">record:ds : DNS DS record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.dtclbdn.html">record:dtclbdn : DTC LBDN object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.host.html">record:host : DNS Host record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.host_ipv4addr.html">record:host_ipv4addr : IPv4 Host address object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.host_ipv6addr.html">record:host_ipv6addr : IPv6 Host address object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.https.html">record:https : DNS HTTPS record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.mx.html">record:mx : DNS MX record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.naptr.html">record:naptr : DNS NAPTR record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.ns.html">record:ns : DNS NS record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.nsec.html">record:nsec : DNS NSEC record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.nsec3.html">record:nsec3 : DNS NSEC3 record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.nsec3param.html">record:nsec3param : DNS NSEC3 record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.ptr.html">record:ptr : DNS PTR record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.a.html">record:rpz:a : Response Policy Zone Substitute A Record Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.a.ipaddress.html">record:rpz:a:ipaddress : Response Policy Zone Substitute IPv4 Address Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.aaaa.html">record:rpz:aaaa : Response Policy Zone Substitute AAAA Record Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.aaaa.ipaddress.html">record:rpz:aaaa:ipaddress : Response Policy Zone Substitute IPv6 Address Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.cname.html">record:rpz:cname : DNS Response Policy Zone CNAME record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.cname.clientipaddress.html">record:rpz:cname:clientipaddress : DNS RPZ CNAMEClientIpAddress record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.cname.clientipaddressdn.html">record:rpz:cname:clientipaddressdn : Substitute Domain Name Based on Client IP Address rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.cname.ipaddress.html">record:rpz:cname:ipaddress : DNS RPZ CNAMEIpAddress record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.cname.ipaddressdn.html">record:rpz:cname:ipaddressdn : Substitute Domain Name Based on IP Address rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.https.html">record:rpz:https : Response Policy Zone Substitute HTTPS Record Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.mx.html">record:rpz:mx : Response Policy Zone Substitute MX Record Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.naptr.html">record:rpz:naptr : Response Policy Zone Substitute NAPTR Record Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.ptr.html">record:rpz:ptr : Response Policy Zone Substitute PTR Record Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.srv.html">record:rpz:srv : Response Policy Zone Substitute SRV Record Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.svcb.html">record:rpz:svcb : Response Policy Zone Substitute SVCB Record Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rpz.txt.html">record:rpz:txt : Response Policy Zone Substitute TXT Record Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.rrsig.html">record:rrsig : DNS RRSIG record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.srv.html">record:srv : DNS SRV record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.svcb.html">record:svcb : DNS SVCB record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.tlsa.html">record:tlsa : DNS TLSA record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.txt.html">record:txt : DNS TXT record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/record.unknown.html">record:unknown : DNS UNKNOWN record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/recordnamepolicy.html">recordnamepolicy : Record name policy object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/request.html">request : WAPI handler object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/restartservicestatus.html">restartservicestatus : Restart service status object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/rir.html">rir : Regional Internet Registry object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/rir.organization.html">rir:organization : Regional Internet Registry organization object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/roaminghost.html">roaminghost : DHCP Roaming Host object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/ruleset.html">ruleset : DNS Ruleset object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/saml.authservice.html">saml:authservice : SAML authentication service object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/scavengingtask.html">scavengingtask : DNS scavenging task object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/scheduledtask.html">scheduledtask : Scheduled Task object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/search.html">search : Search object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/sharednetwork.html">sharednetwork : DHCP Shared Network object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/sharedrecord.a.html">sharedrecord:a : DNS Shared A record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/sharedrecord.aaaa.html">sharedrecord:aaaa : DNS Shared AAAA record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/sharedrecord.cname.html">sharedrecord:cname : DNS Shared CNAME record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/sharedrecord.mx.html">sharedrecord:mx : DNS Shared MX record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/sharedrecord.srv.html">sharedrecord:srv : DNS Shared SRV record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/sharedrecord.txt.html">sharedrecord:txt : DNS Shared TXT record object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/sharedrecordgroup.html">sharedrecordgroup : DNS Shared Record Group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/smartfolder.children.html">smartfolder:children : Smart Folder children object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/smartfolder.global.html">smartfolder:global : Global Smart Folder object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/smartfolder.personal.html">smartfolder:personal : Personal Smart Folder object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/snmpuser.html">snmpuser : SNMP user object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/superhost.html">superhost : SuperHost object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/superhostchild.html">superhostchild : Super Host Child object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/syslog.endpoint.html">syslog:endpoint : The syslog endpoint object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/tacacsplus.authservice.html">tacacsplus:authservice : The TACACS+ authentication service object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/taxii.html">taxii : Taxii Member object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/tftpfiledir.html">tftpfiledir : TFTP file or directory object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatinsight.allowlist.html">threatinsight:allowlist : Threat insight allowlist object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatinsight.cloudclient.html">threatinsight:cloudclient : Threat Insight Cloud Client object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatinsight.insight_allowlist.html">threatinsight:insight_allowlist : Threat insight allowlist object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatinsight.moduleset.html">threatinsight:moduleset : Threat insight module set object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatprotection.grid.rule.html">threatprotection:grid:rule : Threat protection custom rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatprotection.profile.html">threatprotection:profile : The Threat Protection profile object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatprotection.profile.rule.html">threatprotection:profile:rule : Threat Protection Profile Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatprotection.rule.html">threatprotection:rule : Member Threat Protection Rule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatprotection.rulecategory.html">threatprotection:rulecategory : Threat protection rule category object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatprotection.ruleset.html">threatprotection:ruleset : The Grid threat protection ruleset object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatprotection.ruletemplate.html">threatprotection:ruletemplate : Threat protection rule template object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/threatprotection.statistics.html">threatprotection:statistics : Threat protection statistics object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/upgradegroup.html">upgradegroup : Upgrade group object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/upgradeschedule.html">upgradeschedule : Upgrade schedule object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/upgradestatus.html">upgradestatus : The upgrade status object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/userprofile.html">userprofile : User profile object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/vdiscoverytask.html">vdiscoverytask : Discovery task object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/view.html">view : DNS View object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/vlan.html">vlan : VLAN object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/vlanrange.html">vlanrange : VLAN Range object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/vlanview.html">vlanview : VLAN View object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/zone_auth.html">zone_auth : DNS Authoritative Zone object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/zone_auth_discrepancy.html">zone_auth_discrepancy : Zone discrepancy information object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/zone_delegated.html">zone_delegated : DNS Delegated Zone object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/zone_forward.html">zone_forward : DNS Forward Zone object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/zone_rp.html">zone_rp : DNS Response Policy Zone object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="objects/zone_stub.html">zone_stub : DNS Stub Zone object.</a></li>
+</ul>
+</div>
+</section>
+<section id="structs">
+<h2>Structs<a class="headerlink" href="index.html#structs" title="Permalink to this headline">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html">ad_auth_server : Active Directory Authentication Server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#addressac-address-ac">addressac : Address ac.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-adminsetcommands-set-commands">admingroup:adminsetcommands : Set commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-adminshowcommands-show-commands">admingroup:adminshowcommands : Show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-admintoplevelcommands-toplevel-commands">admingroup:admintoplevelcommands : Toplevel commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-cloudsetcommands-set-commands">admingroup:cloudsetcommands : Set commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-cloudshowcommands-show-commands">admingroup:cloudshowcommands : Show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-databasesetcommands-set-commands">admingroup:databasesetcommands : Set commands</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-databaseshowcommands-show-commands">admingroup:databaseshowcommands : Show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-dhcpsetcommands-set-commands">admingroup:dhcpsetcommands : Set commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-dhcpshowcommands-show-commands">admingroup:dhcpshowcommands : show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-dnssetcommands-set-commands">admingroup:dnssetcommands : Set commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-dnsshowcommands-show-commands">admingroup:dnsshowcommands : Show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-dnstoplevelcommands-toplevel-commands">admingroup:dnstoplevelcommands : Toplevel commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-dockersetcommands-set-commands">admingroup:dockersetcommands : Set commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-dockershowcommands-show-commands">admingroup:dockershowcommands : Show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-gridsetcommands-set-commands">admingroup:gridsetcommands : Set commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-gridshowcommands-show-commands">admingroup:gridshowcommands : Show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-licensingsetcommands-set-commands">admingroup:licensingsetcommands : Set commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-licensingshowcommands-show-commands">admingroup:licensingshowcommands : Show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-lockoutsetting-lockout-setting">admingroup:lockoutsetting :  lockout_setting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-machinecontroltoplevelcommands-toplevel-commands">admingroup:machinecontroltoplevelcommands : Toplevel commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-networkingsetcommands-set-commands">admingroup:networkingsetcommands : Set commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-networkingshowcommands-show-commands">admingroup:networkingshowcommands : Show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-passwordsetting-password-settings">admingroup:passwordsetting : Password settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-samlsetting-saml-settings">admingroup:samlsetting :  SAML settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-securitysetcommands-set-commands">admingroup:securitysetcommands : Set commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-securityshowcommands-show-commands">admingroup:securityshowcommands : Show commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#admingroup-troubleshootingtoplevelcommands-toplevel-commands">admingroup:troubleshootingtoplevelcommands : Toplevel commands.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#adsites-microsoft-server-ad-sites">adsites : Microsoft Server AD Sites.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#awsrte53recordinfo-aws-rte53-record-info">awsrte53recordinfo : ‘Aws Rte53 Record Info.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#awsrte53task-aws-route53-task">awsrte53task : AWS Route53 task.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#awsrte53zoneinfo-aws-rte53-zone-info">awsrte53zoneinfo : ‘Aws Rte53 Zone Info.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#azurednstask-azure-dns-task">azurednstask : Azure DNS task.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#bgpas-bgp-border-gateway-protocol-autonomous-system-as">bgpas : BGP (Border Gateway Protocol) Autonomous System (AS)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#bgpneighbor-bgp-border-gateway-protocol-neighbor">bgpneighbor : BGP (Border Gateway Protocol) Neighbor.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#capacityreport-objectcount-type-count-struct">capacityreport:objectcount : Type count struct.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#captiveportal-file-captive-portal-file">captiveportal:file : Captive portal file.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#changedobject-changed-object-information">changedobject : Changed object information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ciscoise-eaassociation-cisco-ise-extensible-attribute-association-struct">ciscoise:eaassociation : Cisco ISE extensible attribute association struct.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ciscoise-publishsetting-cisco-ise-publish-settings-struct">ciscoise:publishsetting : Cisco ISE publish settings struct.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ciscoise-subscribesetting-cisco-ise-subscribe-settings-struct">ciscoise:subscribesetting : Cisco ISE subscribe settings struct.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#clientsubnetdomain-the-client-subnet-domain-structure">clientsubnetdomain : The client subnet domain structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dhcpddns-ddns-zone-primary">dhcpddns :  Ddns Zone Primary.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dhcpmember-grid-member-serving-dhcp">dhcpmember : Grid member serving DHCP.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dhcpoption-dhcp-option">dhcpoption : DHCP option.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dhcpserver-microsoft-server-dhcp-properties-struct-for-msserver-object">dhcpserver :  Microsoft Server DHCP Properties struct for MsServer Object</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-advancedpollsetting-the-advanced-polling-settings-structure">discovery:advancedpollsetting : The advanced polling settings structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-advancedsdnpollsettings-the-advanced-sdn-polling-settings-structure">discovery:advancedsdnpollsettings : The advanced SDN polling settings structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-advisorsetting-advisor-settings-structure">discovery:advisorsetting :  Advisor Settings structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-autoconversionsetting-this-struct-contains-settings-for-automatic-conversion">discovery:autoconversionsetting : This struct contains settings for automatic conversion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-basicpollsettings-basic-poll-settings">discovery:basicpollsettings : Basic Poll Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-basicsdnpollsettings-basic-sdn-poll-settings">discovery:basicsdnpollsettings : Basic SDN Poll Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-clicredential-cli-credential">discovery:clicredential : CLI credential.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-conversion-attributes-discovery-data-conversion-attributes">discovery:conversion_attributes : Discovery Data Conversion attributes.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-device-portstatistics-port-statistics">discovery:device:portstatistics : Port statistics.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-devicedatacollectionstatus-device-data-collection-status-struct">discovery:devicedatacollectionstatus : Device Data Collection Status struct.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-devicehint-this-struct-contains-device-hint">discovery:devicehint : This struct contains Device Hint.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-devicesupportinfo-device-support-info-struct">discovery:devicesupportinfo : Device Support Info struct.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-discoverydataconversionresult-discovery-data-conversion-result">discovery:discoverydataconversionresult : Discovery Data Conversion result.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-ifaddrinfo-ifaddr-information">discovery:ifaddrinfo : IfAddr information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-jobprocessdetails-discovery-job-process-details">discovery:jobprocessdetails : Discovery Job Process Details.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-networkdeprovisioninfo-network-deprovision-info">discovery:networkdeprovisioninfo : Network Deprovision Info.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-networkinfo-network-info">discovery:networkinfo : Network info.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-port-the-discovery-port-structure">discovery:port : The discovery port structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-port-config-adminstatus-port-config-admin-status">discovery:port:config:adminstatus : Port Config Admin Status.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-port-config-description-port-config-descrition">discovery:port:config:description : Port Config Descrition.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-port-config-vlaninfo-port-config-vlan-info">discovery:port:config:vlaninfo : Port Config VLAN info.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-port-control-info-port-control-info">discovery:port:control:info : Port Control info.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-port-control-taskdetails-port-control-task-details">discovery:port:control:taskdetails : Port Control Task Details.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-scaninterface-the-discovery-scan-interface-structure">discovery:scaninterface : The discovery scan interface structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-sdnconfig-the-sdn-sdwan-configuration-structure">discovery:sdnconfig : The SDN/SDWAN configuration structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-seedrouter-the-seed-router-structure">discovery:seedrouter : The seed router structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-snmp3credential-snmp-v3-credential">discovery:snmp3credential : SNMP v3 Credential.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-snmpcredential-snmp-credential">discovery:snmpcredential : SNMP Credential.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-statusinfo-status-information">discovery:statusinfo : Status information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-vlaninfo-vlan-information">discovery:vlaninfo : VLAN information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discovery-vrfmappingrule-this-struct-contains-vrf-mapping-rule">discovery:vrfmappingrule : This struct contains VRF Mapping Rule.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discoverydata-discovered-data">discoverydata : Discovered data.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discoverytaskport-the-network-discovery-tcp-port">discoverytaskport : The network discovery TCP port.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#discoverytaskvserver-vmware-discovery-server">discoverytaskvserver : VMWare discovery server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dnsseckey-dnssec-key">dnsseckey : DNSSEC Key.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dnsseckeyalgorithm-dnssec-key-algorithm">dnsseckeyalgorithm : DNSSEC Key Algorithm.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dnsseckeyparams-dnssec-key-parameters">dnsseckeyparams : DNSSEC Key parameters.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dnssectrustedkey-dnssec-trusted-key">dnssectrustedkey : DNSSEC Trusted Key.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dnsserver-microsoft-server-dns">dnsserver :  Microsoft server  DNS.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dnstapsetting-dnstap-setting">dnstapsetting : DNSTAP Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dtc-health-health-information">dtc:health : Health information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dtc-monitor-snmp-oid-dtc-snmp-monitor-oid">dtc:monitor:snmp:oid : DTC SNMP Monitor OID.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dtc-pool-consolidated-monitor-health-consolidated-monitor-health-structure">dtc:pool:consolidated_monitor_health : Consolidated monitor health structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dtc-pool-link-dtc-pool-link">dtc:pool:link : DTC Pool link.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dtc-query-result-query-records">dtc:query:result : Query records.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dtc-server-link-dtc-server-link">dtc:server:link : DTC Server link.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dtc-server-monitor-dtc-server-monitor">dtc:server:monitor : DTC Server Monitor.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dtc-topology-rule-source-dtc-topology-rule-source">dtc:topology:rule:source : DTC topology rule source.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#dxl-endpoint-broker-the-data-exchange-layer-endpoint-broker-structure">dxl:endpoint:broker : The Data Exchange Layer endpoint broker structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#eaexpressionop-extensible-attribute-expression-operand">eaexpressionop : Extensible attribute expression operand.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#exclusionrange-exclusion-range">exclusionrange : Exclusion range.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#exclusionrangetemplate-exclusion-range-template">exclusionrangetemplate : Exclusion range template.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#expressionop-expression-operand">expressionop : Expression operand.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#extensibleattributedef-descendants-descendants">extensibleattributedef:descendants : Descendants.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#extensibleattributedef-listvalues-list-of-values">extensibleattributedef:listvalues : List of values.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#extserver-external-server">extserver : External Server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#extsyslogbackupserver-external-syslog-backup-server">extsyslogbackupserver : External syslog backup server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#federatedrealm-federated-realms">federatedrealm : Federated Realms</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#filetransfersetting-file-transfer-setting">filetransfersetting : File Transfer Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#filterrule-filter-rule">filterrule : Filter rule.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#fireeye-alertmap-fireeye-alert-map">fireeye:alertmap : FireEye Alert Map.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#fireeye-rulemapping-fireeye-rule-mapping">fireeye:rulemapping : Fireeye Rule Mapping.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#forwardingmemberserver-forwarding-member-server">forwardingmemberserver : Forwarding Member Server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#gcpdnstask-gcp-dns-task">gcpdnstask : Gcp DNS task.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#gmcgroup-member-gmcgroup-member-structure">gmcgroup:member :  gmcgroup member structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-attackdetect-dns-attack-detection-settings">grid:attackdetect : DNS attack detection settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-attackmitigation-dns-attack-mitigation-object">grid:attackmitigation : DNS Attack Mitigation object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-autoblackhole-dns-auto-blackhole-settings">grid:autoblackhole : DNS Auto Blackhole settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-certverificationresult-openssl-verification-result-for-one-certificate">grid:certverificationresult : Openssl verification result for one certificate.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-cloudapi-gateway-config-gateway-config">grid:cloudapi:gateway:config : Gateway config.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-cloudapi-gateway-endpointmapping-endpoint-mapping">grid:cloudapi:gateway:endpointmapping : Endpoint mapping.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-cloudapi-info-cloud-information">grid:cloudapi:info : Cloud Information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-cloudapi-user-cloud-user">grid:cloudapi:user : Cloud user.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-consentbannersetting-consent-banner-setting">grid:consentbannersetting : Consent banner setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-cspapiconfig-csp-api-config">grid:cspapiconfig : Csp Api config.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-cspgridsetting-csp-grid-setting">grid:cspgridsetting :  CSP Grid setting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-dns-fixedrrsetorderfqdn-fixed-rrset-order-fqdn">grid:dns:fixedrrsetorderfqdn : Fixed RRset order FQDN.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-informationalbannersetting-informational-level-banner-setting">grid:informationalbannersetting : Informational level banner setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-licensesubpool-licese-sub-pool-settings">grid:licensesubpool : Licese sub-pool settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-lockoutsetting-lockout-security-setting">grid:lockoutsetting :  Lockout Security Setting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-loggingcategories-grid-logging-setting-information">grid:loggingcategories : Grid logging setting information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-ntp-the-grid-network-time-protocol-ntp-settings-structure">grid:ntp : The Grid Network Time Protocol (NTP) settings structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-responseratelimiting-dns-response-rate-limiting">grid:responseratelimiting : DNS Response Rate Limiting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-restartbannersetting-restart-banner-setting">grid:restartbannersetting : Restart Banner Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-servicerestart-restart-setting">grid:servicerestart : Restart Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#grid-servicerestart-group-schedule-restart-group-schedule">grid:servicerestart:group:schedule : Restart Group Schedule.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#gridmember-soamname-per-master-soa-mname-information">gridmember_soamname : Per-master SOA MNAME Information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#gridmember-soaserial-per-master-soa-serial-information">gridmember_soaserial : Per-master SOA Serial Information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#hotfix-upgrade-process-hotfix">hotfix : Upgrade process hotfix.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#hsm-entrustnshield-entrust-nshield-hardware-security-module">hsm:entrustnshield : Entrust nShield Hardware Security Module.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#hsm-safenet-safenet-hardware-security-module">hsm:safenet : SafeNet Hardware Security Module.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#hsm-thales-thales-hardware-security-module">hsm:thales : Thales Hardware Security Module.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#hsm-thalesluna-thales-luna-hardware-security-module">hsm:thalesluna : Thales Luna Hardware Security Module.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#interface-ipv6-ipv4-interfaces-settings">interface : IPv6/IPv4 interfaces settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ipv6networksetting-ipv6-network-settings">ipv6networksetting : IPv6 Network Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ipv6setting-ipv6-settings">ipv6setting : IPv6 Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#lan2portsetting-lan2-port-setting">lan2portsetting : LAN2 Port Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#lanhaportsetting-lan-ha-port-settings">lanhaportsetting : LAN/HA Port Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ldap-eamapping-the-ldap-extensible-attribute-mapping">ldap_eamapping : The LDAP extensible attribute mapping.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ldap-server-the-ldap-server-structure">ldap_server : The LDAP server structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#logicfilterrule-logic-filter-rule">logicfilterrule : Logic Filter rule.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#lomnetworkconfig-the-lom-network-configuration-structure">lomnetworkconfig : The LOM network configuration structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#lomuser-the-lights-out-management-lom-user">lomuser : The Lights Out Management (LOM) user.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#member-cspmembersetting-csp-member-setting">member:cspmembersetting :  CSP Member setting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#member-dnsgluerecordaddr-member-dns-glue-record-address">member:dnsgluerecordaddr : ‘Member DNS glue record address.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#member-dnsip-member-dns-additional-ip-structure">member:dnsip : Member DNS additional IP structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#member-ntp-the-member-network-time-protocol-ntp-settings-structure">member:ntp : The member Network Time Protocol (NTP) settings structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#member-pnodetoken-pysical-node-token">member:pnodetoken : Pysical Node Token.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#memberserver-member-server">memberserver : Member Server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#memberservicecommunication-member-service-communication">memberservicecommunication : Member Service Communication.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#memberservicestatus-member-service-status">memberservicestatus : Member Service Status.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#mgmtportsetting-mgmt-port-setting">mgmtportsetting : MGMT Port Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#monitoreddomains-monitored-domains">monitoreddomains : Monitored domains.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#msdhcpoption-microsoft-dhcp-options">msdhcpoption : Microsoft DHCP Options.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#msdhcpserver-ms-dhcp-server">msdhcpserver : MS DHCP server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#msdnsserver-msserver-server">msdnsserver : Msserver Server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#msserver-aduser-microsoft-server-ad-user">msserver:aduser : Microsoft Server AD user.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#msserver-aduser-data-active-directory-user-data">msserver:aduser:data : Active Directory User Data.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#msserver-dcnsrecordcreation-an-infoblox-active-directory-domain-controller-object">msserver:dcnsrecordcreation : An Infoblox Active Directory Domain Controller object.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#natsetting-nat-settings">natsetting : NAT Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#networkview-assocmember-network-view-associated-members-structure">networkview:assocmember : Network View Associated Members structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#nodeinfo-node-info">nodeinfo : Node Info.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#notification-rest-templateinstance-notification-rest-template-instance">notification:rest:templateinstance : Notification REST template instance.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#notification-rest-templateparameter-notification-rest-template-parameter">notification:rest:templateparameter : Notification REST template parameter.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#notification-ruleexpressionop-notification-rule-expression-operand">notification:ruleexpressionop : Notification rule expression operand.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ntpac-the-network-time-protocol-ntp-access-control-item-structure">ntpac : The Network Time Protocol (NTP) access control item structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ntpaccess-the-network-time-protocol-ntp-access-control-setting">ntpaccess : The Network Time Protocol (NTP) access control setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ntpkey-the-network-time-protocol-ntp-authentication-key-structure">ntpkey : The Network Time Protocol (NTP) authentication key structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ntpserver-the-network-time-protocol-ntp-server-structure">ntpserver : The Network Time Protocol (NTP) server structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#nxdomainrule-rule-of-ruleset">nxdomainrule : Rule of Ruleset.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#objectschangestrackingsetting-objects-changes-tracking-setting">objectschangestrackingsetting : Objects changes tracking setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ocsp-responder-ocsp-responder">ocsp_responder : OCSP Responder.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#option60matchrule-option-60-match-rule">option60matchrule : Option 60 Match Rule.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ospf-ospf-settings">ospf : OSPF Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#outbound-cloudclient-event-outbound-cloudclient-event-type">outbound:cloudclient:event : Outbound cloudclient event type</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#parentalcontrol-abs-parental-control-additional-blocking-server-abs">parentalcontrol:abs : Parental control additional blocking server(ABS).</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#parentalcontrol-msp-parental-control-managed-service-provider-msp-service">parentalcontrol:msp : Parental control managed service provider (MSP) service.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#parentalcontrol-nasgateway-nas-gateway-mobile-security-settings">parentalcontrol:nasgateway : NAS gateway mobile security settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#parentalcontrol-siteapimember-site-member-parental-control-settings">parentalcontrol:siteapimember : Site member parental control settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#parentalcontrol-sitemember-site-member-parental-control-settings">parentalcontrol:sitemember : Site member parental control settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#parentalcontrol-spm-parental-control-policy-management-service-spm">parentalcontrol:spm : Parental control policy management service (SPM).</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#physicalportsetting-physical-port-settings">physicalportsetting : Physical Port Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#preprovision-pre-provisioning-settings">preprovision : Pre-provisioning Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#preprovisionhardware-pre-provisioning-hardware-settings">preprovisionhardware : Pre-provisioning Hardware Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#properties-blackoutsetting-blackout-setting">properties:blackoutsetting : Blackout Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#queriesuser-queries-user">queriesuser : Queries user.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#radius-server-the-radius-authentication-server-structure">radius:server : The RADIUS authentication server structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#rdatasubfield-unknown-record-rdata-subfield-value">rdatasubfield : Unknown Record Rdata subfield value.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#remoteddnszone-remote-ddns-zone-structure">remoteddnszone : Remote DDNS Zone structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#saml-idp-the-saml-identity-provider-structure">saml:idp : The SAML Identity Provider structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#scheduledbackup-scheduled-backup-settings">scheduledbackup : Scheduled backup settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#servicestatus-node-service-status">servicestatus : Node Service Status.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-atpoutbound-outbound-settings-for-atp-events">setting:atpoutbound : Outbound settings for ATP events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-automatedtrafficcapture-automated-traffic-capture">setting:automatedtrafficcapture : Automated Traffic Capture.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-dnsresolver-dns-resolver-setting">setting:dnsresolver : DNS resolver Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-dynamicratio-dynamic-ratio-setting-for-dtc-pool">setting:dynamicratio : Dynamic Ratio Setting for DTC Pool.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-email-the-email-settings-for-the-grid-member">setting:email : The email settings for the Grid member.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-httpproxyserver-http-proxy-server-setting">setting:httpproxyserver : HTTP Proxy Server Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-inactivelockout-inactivity-lockout-settings">setting:inactivelockout : Inactivity Lockout settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-ipam-threshold-ipam-threshold-settings">setting:ipam:threshold : IPAM Threshold Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-ipam-trap-ipam-trap-settings">setting:ipam:trap : IPAM Trap Settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-msserver-microsoft-server-settings-structure">setting:msserver : Microsoft server settings structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-network-network-settings">setting:network : Network settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-password-password-settings">setting:password : Password settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-scavenging-dns-scavenging-settings">setting:scavenging : DNS scavenging settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-schedule-schedule-setting">setting:schedule : Schedule Setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-security-security-settings">setting:security : Security settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-securitybanner-security-banner-settings">setting:securitybanner : Security banner settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-snmp-snmp-setting">setting:snmp : SNMP setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-syslogproxy-syslog-proxy-settings">setting:syslogproxy : Syslog proxy settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-trafficcapturechr-grid-level-traffic-capture-chr-setting">setting:trafficcapturechr :  Grid level Traffic capture chr setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-trafficcaptureqps-grid-level-traffic-capture-qps-setting">setting:trafficcaptureqps : Grid level traffic capture QPS setting.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-triggerrecdnslatency-grid-level-settings-for-traffic-capture-based-on-recursive">setting:triggerrecdnslatency : Grid level settings for traffic capture based on recursive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-triggerrecqueries-grid-level-settings-for-traffic-capture-based-on-recursive">setting:triggerrecqueries : Grid level settings for traffic capture based on recursive</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-triggeruthdnslatency-member-level-settings-for-traffic-based-on-authoritative-dns">setting:triggeruthdnslatency :  Member level settings for traffic based on authoritative DNS</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#setting-viewaddress-notify-and-query-source-settings">setting:viewaddress : Notify and query source settings.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#smartfolder-groupby-smart-folder-group-by-structure">smartfolder:groupby : Smart Folder group by structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#smartfolder-groupbyvalue-smart-folder-group-by-value-structure">smartfolder:groupbyvalue : Smart Folder group by value structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#smartfolder-queryitem-smart-folder-query-item-structure">smartfolder:queryitem : Smart Folder query item structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#smartfolder-queryitemvalue-smart-folder-query-item-value-structure">smartfolder:queryitemvalue : Smart Folder query item value structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#sortlist-dns-sortlist">sortlist : DNS Sortlist.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#ssh-key-list-of-ssh-keys-for-a-particular-user">ssh_key : ‘List of ssh keys for a particular user.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#subjectalternativename-subject-alternative-name-structure">subjectalternativename : Subject alternative name structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#svcparams-svc-params-structure">svcparams : Svc Params structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#syslog-endpoint-servers-syslog-server-structure">syslog:endpoint:servers : Syslog server structure</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#syslogserver-syslog-server">syslogserver : Syslog server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#tacacsplus-server-the-tacacs-server-structure">tacacsplus:server : The TACACS+ server structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#taxii-rpzconfig-taxii-member-rpz-configuration">taxii:rpzconfig : Taxii Member RPZ Configuration.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#threatprotection-natport-nat-threat-protection-port">threatprotection:natport : NAT Threat Protection Port.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#threatprotection-natrule-nat-threat-protection-rule">threatprotection:natrule : NAT Threat Protection Rule.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#threatprotection-ruleconfig-threat-protection-rule-configuration">threatprotection:ruleconfig : Threat protection rule configuration.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#threatprotection-ruleparam-threat-protection-rule-parameter">threatprotection:ruleparam : Threat protection rule parameter.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#threatprotection-statinfo-threat-protection-statistical-information">threatprotection:statinfo : Threat protection statistical information.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#thresholdtrap-the-grid-snmp-threshold-trap-structure">thresholdtrap : The Grid SNMP threshold trap structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#trapnotification-the-grid-snmp-trap-notification-structure">trapnotification : The Grid SNMP trap notification structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#trapreceiver-trap-receiver">trapreceiver : Trap receiver.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#tsigac-tsig-ac">tsigac : TSIG ac.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#updatesdownloadmemberconfig-updates-download-member-configuration">updatesdownloadmemberconfig : Updates Download Member Configuration.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#upgradegroup-member-upgrade-group-member-structure">upgradegroup:member : Upgrade group member structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#upgradegroup-schedule-upgrade-schedule-group-structure">upgradegroup:schedule : Upgrade schedule group structure.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#upgradestep-upgrade-process-step">upgradestep : Upgrade process step.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#vlanlink-vlan-link">vlanlink : VLAN link.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#vtftpdirmember-virtual-tftp-directory-member">vtftpdirmember : Virtual TFTP directory member.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#zoneassociation-zone-association">zoneassociation : Zone association.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#zoneassociations-zone-associations">zoneassociations : Zone associations.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#zonenameserver-zone-name-server">zonenameserver : Zone Name Server.</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/structs.html#zonerolloverinfo-the-zone-rollover-information-structure">zonerolloverinfo : The zone rollover information structure.</a></li>
+</ul>
+</div>
+</section>
+<section id="additional-information-and-examples">
+<h2>Additional Information and Examples<a class="headerlink" href="index.html#additional-information-and-examples" title="Permalink to this headline">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference external" href="http://www.infoblox.com/community">Infoblox Developer community</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/sample.html">Examples accessing WAPI using Curl</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/samplebodyrequests.html">Examples using object body requests</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/extattrsearch.html">Valid values for extensible attributes</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/extattrsearch.html#extensible-attributes-inheritance">Extensible attributes inheritance</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/extattrsearch.html#extensible-attributes-search">Extensible attributes search</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/extattrsearch.html#extensible-attributes-update">Extensible attributes update</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/glossary.html">Glossary</a></li>
+<li class="toctree-l1"><a class="reference internal" href="additional/restrictions.html">Object restrictions</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="index.html#">
+              <img class="logo" src="_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="index.html#">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="index.html#">Infoblox WAPI documentation</a><ul>
+<li><a class="reference internal" href="index.html#introduction">Introduction</a><ul>
+<li><a class="reference internal" href="index.html#notation">Notation</a></li>
+<li><a class="reference internal" href="index.html#transport-and-authentication">Transport and Authentication</a></li>
+<li><a class="reference internal" href="index.html#backward-compatibility">Backward Compatibility</a></li>
+<li><a class="reference internal" href="index.html#general-syntax-and-options">General Syntax and Options</a></li>
+<li><a class="reference internal" href="index.html#naming-and-values">Naming and Values</a></li>
+<li><a class="reference internal" href="index.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="index.html#function-calls">Function Calls</a></li>
+<li><a class="reference internal" href="index.html#extensible-attributes">Extensible Attributes</a></li>
+<li><a class="reference internal" href="index.html#use-flags">Use Flags</a></li>
+<li><a class="reference internal" href="index.html#data-formats">Data Formats</a></li>
+<li><a class="reference internal" href="index.html#xml-format">XML Format</a></li>
+<li><a class="reference internal" href="index.html#error-handling">Error Handling</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="index.html#methods">Methods</a><ul>
+<li><a class="reference internal" href="index.html#get">GET</a></li>
+<li><a class="reference internal" href="index.html#post">POST</a></li>
+<li><a class="reference internal" href="index.html#put">PUT</a></li>
+<li><a class="reference internal" href="index.html#delete">DELETE</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="index.html#objects">Objects</a></li>
+<li><a class="reference internal" href="index.html#structs">Structs</a></li>
+<li><a class="reference internal" href="index.html#additional-information-and-examples">Additional Information and Examples</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Next topic</h4>
+  <p class="topless"><a href="objects/ad_auth_service.html"
+                        title="next chapter">ad_auth_service : Active Directory Authentication Service object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="objects/ad_auth_service.html" title="ad_auth_service : Active Directory Authentication Service object."
+             >next</a> |</li>
+        <li><img src="_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="index.html#">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="index.html">Infoblox WAPI documentation</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

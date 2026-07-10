@@ -1,0 +1,498 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>grid:servicerestart:status : Restart Status object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="grid:threatinsight : Grid threat insight object." href="grid.threatinsight.html" />
+    <link rel="prev" title="grid:servicerestart:request:changedobject : Grid service restart request changed object." href="grid.servicerestart.request.changedobject.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.threatinsight.html" title="grid:threatinsight : Grid threat insight object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="grid.servicerestart.request.changedobject.html" title="grid:servicerestart:request:changedobject : Grid service restart request changed object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.servicerestart.status.html">grid:servicerestart:status : Restart Status object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-grid:servicerestart:status"></span><section id="grid-servicerestart-status-restart-status-object">
+<h1>grid:servicerestart:status : Restart Status object.<a class="headerlink" href="grid.servicerestart.status.html#grid-servicerestart-status-restart-status-object" title="Permalink to this headline">¶</a></h1>
+<p>The Restart Status object provides information and statistics about service
+restart routine for the Grid or Service Restart Group.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="grid.servicerestart.status.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to grid:servicerestart:status are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.</p>
+<p>The <em>name</em> part of the name server group status object reference has the
+following components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>Name of the Grid or Service Restart Group</p></li>
+</ul>
+</div></blockquote>
+<p>Example: grid:servicerestart:status/ZG5zLmJpbmRfY25h:restartgroup1</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="grid.servicerestart.status.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="grid.servicerestart.status.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>failures, finished, grouped, needed_restart, no_restart, parent, pending, pending_restart, processing, restarting, success, timeouts</strong>.</p>
+<section id="failures">
+<h3>failures<a class="headerlink" href="grid.servicerestart.status.html#failures" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-failures"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.failures">
+<span class="sig-name descname"><span class="pre">failures</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.failures" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of failed requests.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The failures is part of the base object.</p>
+<p>The failures cannot be updated.</p>
+<p>failures cannot be written.</p>
+</section>
+<section id="finished">
+<h3>finished<a class="headerlink" href="grid.servicerestart.status.html#finished" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-finished"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.finished">
+<span class="sig-name descname"><span class="pre">finished</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.finished" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of finished requests.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The finished is part of the base object.</p>
+<p>The finished cannot be updated.</p>
+<p>finished cannot be written.</p>
+</section>
+<section id="grouped">
+<h3>grouped<a class="headerlink" href="grid.servicerestart.status.html#grouped" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-grouped"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.grouped">
+<span class="sig-name descname"><span class="pre">grouped</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.grouped" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The type of grouping.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>GRID</p></li>
+<li><p>GROUP</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The grouped is part of the base object.</p>
+<p>The grouped cannot be updated.</p>
+<p>grouped cannot be written.</p>
+</section>
+<section id="needed-restart">
+<h3>needed_restart<a class="headerlink" href="grid.servicerestart.status.html#needed-restart" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-needed-restart"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.needed_restart">
+<span class="sig-name descname"><span class="pre">needed_restart</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.needed_restart" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of created yet unprocessed requests for restart.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The needed_restart is part of the base object.</p>
+<p>The needed_restart cannot be updated.</p>
+<p>needed_restart cannot be written.</p>
+</section>
+<section id="no-restart">
+<h3>no_restart<a class="headerlink" href="grid.servicerestart.status.html#no-restart" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-no-restart"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.no_restart">
+<span class="sig-name descname"><span class="pre">no_restart</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.no_restart" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of requests that did not require a restart.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The no_restart is part of the base object.</p>
+<p>The no_restart cannot be updated.</p>
+<p>no_restart cannot be written.</p>
+</section>
+<section id="parent">
+<h3>parent<a class="headerlink" href="grid.servicerestart.status.html#parent" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-parent"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.parent">
+<span class="sig-name descname"><span class="pre">parent</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.parent" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>A reference to the grid or grid:servicerestart:group object associated
+with the request.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The parent is part of the base object.</p>
+<p>The parent cannot be updated.</p>
+<p>parent cannot be written.</p>
+</section>
+<section id="pending">
+<h3>pending<a class="headerlink" href="grid.servicerestart.status.html#pending" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-pending"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.pending">
+<span class="sig-name descname"><span class="pre">pending</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.pending" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of requests that are pending a restart.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The pending is part of the base object.</p>
+<p>The pending cannot be updated.</p>
+<p>pending cannot be written.</p>
+</section>
+<section id="pending-restart">
+<h3>pending_restart<a class="headerlink" href="grid.servicerestart.status.html#pending-restart" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-pending-restart"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.pending_restart">
+<span class="sig-name descname"><span class="pre">pending_restart</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.pending_restart" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of forced or needed requests pending for restart.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The pending_restart is part of the base object.</p>
+<p>The pending_restart cannot be updated.</p>
+<p>pending_restart cannot be written.</p>
+</section>
+<section id="processing">
+<h3>processing<a class="headerlink" href="grid.servicerestart.status.html#processing" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-processing"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.processing">
+<span class="sig-name descname"><span class="pre">processing</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.processing" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of not forced and not needed requests pending for restart.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The processing is part of the base object.</p>
+<p>The processing cannot be updated.</p>
+<p>processing cannot be written.</p>
+</section>
+<section id="restarting">
+<h3>restarting<a class="headerlink" href="grid.servicerestart.status.html#restarting" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-restarting"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.restarting">
+<span class="sig-name descname"><span class="pre">restarting</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.restarting" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of service restarts for corresponding members.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The restarting is part of the base object.</p>
+<p>The restarting cannot be updated.</p>
+<p>restarting cannot be written.</p>
+</section>
+<section id="success">
+<h3>success<a class="headerlink" href="grid.servicerestart.status.html#success" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-success"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.success">
+<span class="sig-name descname"><span class="pre">success</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.success" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of requests associated with successful restarts.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The success is part of the base object.</p>
+<p>The success cannot be updated.</p>
+<p>success cannot be written.</p>
+</section>
+<section id="timeouts">
+<h3>timeouts<a class="headerlink" href="grid.servicerestart.status.html#timeouts" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="grid-servicerestart-status-timeouts"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="grid:servicerestart:status.timeouts">
+<span class="sig-name descname"><span class="pre">timeouts</span></span><a class="headerlink" href="grid.servicerestart.status.html#grid:servicerestart:status.timeouts" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The number of timeout requests.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The timeouts is part of the base object.</p>
+<p>The timeouts cannot be updated.</p>
+<p>timeouts cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="grid.servicerestart.status.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>failures</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>finished</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>grouped</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>needed_restart</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>no_restart</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>parent</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>pending</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>pending_restart</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>processing</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>restarting</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>success</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>timeouts</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="grid.servicerestart.status.html#">grid:servicerestart:status : Restart Status object.</a><ul>
+<li><a class="reference internal" href="grid.servicerestart.status.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="grid.servicerestart.status.html#failures">failures</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#finished">finished</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#grouped">grouped</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#needed-restart">needed_restart</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#no-restart">no_restart</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#parent">parent</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#pending">pending</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#pending-restart">pending_restart</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#processing">processing</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#restarting">restarting</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#success">success</a></li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#timeouts">timeouts</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="grid.servicerestart.status.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="grid.servicerestart.request.changedobject.html"
+                        title="previous chapter">grid:servicerestart:request:changedobject : Grid service restart request changed object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="grid.threatinsight.html"
+                        title="next chapter">grid:threatinsight : Grid threat insight object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="grid.threatinsight.html" title="grid:threatinsight : Grid threat insight object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="grid.servicerestart.request.changedobject.html" title="grid:servicerestart:request:changedobject : Grid service restart request changed object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="grid.servicerestart.status.html">grid:servicerestart:status : Restart Status object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

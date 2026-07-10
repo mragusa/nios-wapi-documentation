@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>dtc : DTC object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="dtc:allrecords : DTC AllRecords object." href="dtc.allrecords.html" />
+    <link rel="prev" title="dns64group : DNS64 synthesis group object." href="dns64group.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.allrecords.html" title="dtc:allrecords : DTC AllRecords object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="dns64group.html" title="dns64group : DNS64 synthesis group object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.html">dtc : DTC object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-dtc"></span><section id="dtc-dtc-object">
+<h1>dtc : DTC object.<a class="headerlink" href="dtc.html#dtc-dtc-object" title="Permalink to this headline">¶</a></h1>
+<p>This object can be used to control the DTC functionality of the appliance.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="dtc.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="dtc.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="dtc.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support any fields.</p>
+</section>
+<section id="function-calls">
+<h2>Function Calls<a class="headerlink" href="dtc.html#function-calls" title="Permalink to this headline">¶</a></h2>
+<section id="add-certificate">
+<span id="dtc-add-certificate"></span><h3>add_certificate<a class="headerlink" href="dtc.html#add-certificate" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload a DTC certificate.
+See the file uploading sample code in the manual
+<a class="reference internal" href="../additional/sample.html#samplecode-upload"><span class="std std-ref">here</span></a> and <a class="reference internal" href="fileop.html"><span class="doc">the fileop object</span></a> for more information.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by <a class="reference internal" href="fileop.html#fileop-uploadinit"><span class="std std-ref">the uploadinit function call in object fileop</span></a>.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="dtc-get-object-grid-state">
+<span id="dtc-dtc-get-object-grid-state"></span><h3>dtc_get_object_grid_state<a class="headerlink" href="dtc.html#dtc-get-object-grid-state" title="Permalink to this headline">¶</a></h3>
+<p>As we need to get the information about availability status
+per DTC grid members this function helps to get such data
+by DTC object reference link.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>dtc_object</strong> ( String. ). This parameter is mandatory.
+Displays the list of enabled/disabled grid members for specified object.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>disabled_on</strong> ( String array. )
+List of DTC grid members where specified DTC object is disabled.
+The default value is “[]”.</p>
+<p><strong>enabled_on</strong> ( String array. )
+List of DTC grid members where specified DTC object is enabled.
+The default value is “[]”.</p>
+</section>
+<section id="dtc-object-disable">
+<span id="dtc-dtc-object-disable"></span><h3>dtc_object_disable<a class="headerlink" href="dtc.html#dtc-object-disable" title="Permalink to this headline">¶</a></h3>
+<p>Handles the Disable button action separately instead of
+updating the DTC object</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>delayed_disable</strong> ( Bool. ). This parameter is mandatory.
+Flag for postponing disable action after some time.</p>
+<p><strong>delayed_disable_time</strong> ( Unsigned integer. ). This parameter is mandatory.
+Time delay in seconds which will disable for given/specified time.</p>
+<p><strong>disable_health_monitoring</strong> ( Bool. ). This parameter is mandatory.
+Flag for disabling health monitoring activities for
+DTC object related health checks during the disable action</p>
+<p><strong>disable_on</strong> ( String array. ). This parameter is mandatory.
+List of DTC grid members where to perform the
+disable action for specified DTC object
+The default value is “[]”.</p>
+<p><strong>disable_timeframe</strong> ( String. Valid values are: “UNTIL_MANUAL_ENABLING”, “UNTIL_DNS_RESTART”, “FOR_SPECIFIED_TIME” ). This parameter is mandatory.
+Options for how to perform disable action/operation.</p>
+<p><strong>dtc_object</strong> ( String. ). This parameter is mandatory.
+The specified LBDN or DTC pool or DTC server for disabling</p>
+<p><strong>specific_time_disable</strong> ( Unsigned integer. ). This parameter is mandatory.
+Time value to disable for specific period and get the object
+back online after it</p>
+<p><strong>Output fields</strong></p>
+<p><strong>failback_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
+The overall status</p>
+</section>
+<section id="dtc-object-enable">
+<span id="dtc-dtc-object-enable"></span><h3>dtc_object_enable<a class="headerlink" href="dtc.html#dtc-object-enable" title="Permalink to this headline">¶</a></h3>
+<p>Handles the Enable button action separately instead of
+updating the DTC object</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>dtc_object</strong> ( String. ). This parameter is mandatory.
+The specified LBDN or DTC pool or DTC server for enabling.</p>
+<p><strong>enable_on</strong> ( String array. ). This parameter is mandatory.
+List of DTC grid members where to perform the enable action
+for specified DTC object.
+The default value is “[]”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>failback_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
+The overall status</p>
+</section>
+<section id="generate-ea-topology-db">
+<span id="dtc-generate-ea-topology-db"></span><h3>generate_ea_topology_db<a class="headerlink" href="dtc.html#generate-ea-topology-db" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to generate Topology database
+using Infoblox extensible attributes attached to DHCP
+object (Network Container, Network, Range).</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="import-maxminddb">
+<span id="dtc-import-maxminddb"></span><h3>import_maxminddb<a class="headerlink" href="dtc.html#import-maxminddb" title="Permalink to this headline">¶</a></h3>
+<p>This function is used to upload a new Topology DB to Grid Master.
+See the file uploading sample code in the manual
+<a class="reference internal" href="../additional/sample.html#samplecode-upload"><span class="std std-ref">here</span></a> and <a class="reference internal" href="fileop.html"><span class="doc">the fileop object</span></a> for more information.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by <a class="reference internal" href="fileop.html#fileop-uploadinit"><span class="std std-ref">the uploadinit function call in object fileop</span></a>.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="query">
+<span id="dtc-query"></span><h3>query<a class="headerlink" href="dtc.html#query" title="Permalink to this headline">¶</a></h3>
+<p>Performs a DTC query on a member as though it had come in through DNS
+and returns the results. DNS service must be running on the target
+member for this function to succeed.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>address</strong> ( String. ). This parameter is mandatory.
+An ostensible source address, IPv4 or IPv6.</p>
+<p><strong>lbdn</strong> ( String. ). This parameter is mandatory.
+The specific LBDN to query.</p>
+<p><strong>member</strong> ( String. ). This parameter is mandatory.
+The member to query on.</p>
+<p><strong>qname</strong> ( String. ). This parameter is mandatory.
+Fully-qualified DNS query name..</p>
+<p><strong>type</strong> ( String. Valid values are: “A”, “AAAA”, “NAPTR”, “CNAME”, “SRV” ). This parameter is mandatory.
+The type of desired results.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>records</strong> ( A/An <a class="reference internal" href="../additional/structs.html#struct-dtc-query-result"><span class="std std-ref">Query records</span></a> struct array. )
+The records array with result of a query call.</p>
+</section>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="dtc.html#">dtc : DTC object.</a><ul>
+<li><a class="reference internal" href="dtc.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="dtc.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="dtc.html#fields">Fields</a></li>
+<li><a class="reference internal" href="dtc.html#function-calls">Function Calls</a><ul>
+<li><a class="reference internal" href="dtc.html#add-certificate">add_certificate</a></li>
+<li><a class="reference internal" href="dtc.html#dtc-get-object-grid-state">dtc_get_object_grid_state</a></li>
+<li><a class="reference internal" href="dtc.html#dtc-object-disable">dtc_object_disable</a></li>
+<li><a class="reference internal" href="dtc.html#dtc-object-enable">dtc_object_enable</a></li>
+<li><a class="reference internal" href="dtc.html#generate-ea-topology-db">generate_ea_topology_db</a></li>
+<li><a class="reference internal" href="dtc.html#import-maxminddb">import_maxminddb</a></li>
+<li><a class="reference internal" href="dtc.html#query">query</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="dns64group.html"
+                        title="previous chapter">dns64group : DNS64 synthesis group object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="dtc.allrecords.html"
+                        title="next chapter">dtc:allrecords : DTC AllRecords object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="dtc.allrecords.html" title="dtc:allrecords : DTC AllRecords object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="dns64group.html" title="dns64group : DNS64 synthesis group object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="dtc.html">dtc : DTC object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>

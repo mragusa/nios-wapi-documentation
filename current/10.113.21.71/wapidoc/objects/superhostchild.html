@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="generator" content="Docutils 0.17.1: http://docutils.sourceforge.net/" />
+
+    <title>superhostchild : Super Host Child object. &#8212; Infoblox WAPI 2.13.7 documentation</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/classic.css" />
+    
+    <script data-url_root="../" id="documentation_options" src="../_static/documentation_options.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/underscore.js"></script>
+    <script src="../_static/doctools.js"></script>
+    <script src="../_static/jquery.js"></script>
+    <script src="../_static/jquery-migrate.js"></script>
+    
+    <link rel="shortcut icon" href="../_static/infoblox.ico"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="syslog:endpoint : The syslog endpoint object." href="syslog.endpoint.html" />
+    <link rel="prev" title="superhost : SuperHost object." href="superhost.html" /> 
+  </head><body>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             accesskey="I">index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="syslog.endpoint.html" title="syslog:endpoint : The syslog endpoint object."
+             accesskey="N">next</a> |</li>
+        <li class="right" >
+          <a href="superhost.html" title="superhost : SuperHost object."
+             accesskey="P">previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="superhostchild.html">superhostchild : Super Host Child object.</a></li> 
+      </ul>
+    </div>  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          <div class="body" role="main">
+            
+  <span class="target" id="module-superhostchild"></span><section id="superhostchild-super-host-child-object">
+<h1>superhostchild : Super Host Child object.<a class="headerlink" href="superhostchild.html#superhostchild-super-host-child-object" title="Permalink to this headline">¶</a></h1>
+<p>The superhostchild object is a read-only synthetic object used to retrieve
+records assigned to superhost.</p>
+<p>Since this is a synthetic object, it supports reading only by specifying
+search parameters, not by reference.</p>
+<section id="object-reference">
+<h2>Object Reference<a class="headerlink" href="superhostchild.html#object-reference" title="Permalink to this headline">¶</a></h2>
+<p>References to superhostchild are <a class="reference internal" href="../index.html#glossary-references"><span class="std std-ref">object references</span></a>.
+The <em>name</em> part of an superhostchild object reference has the following
+components:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p>The name of the record contained in the superhostchild object.</p></li>
+</ul>
+</div></blockquote>
+<p>Example: superhostchild/Li5zdXBlcl9ob3N0fZGVmYXV:SUPERHOST1/arecord/1.1.1.1</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions<a class="headerlink" href="superhostchild.html#restrictions" title="Permalink to this headline">¶</a></h2>
+<p>The object does not support the following operations:</p>
+<ul class="simple">
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a class="reference internal" href="search.html"><span class="doc">the search object</span></a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields<a class="headerlink" href="superhostchild.html#fields" title="Permalink to this headline">¶</a></h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>comment, data, name, network_view, parent, record_parent, type, view</strong>.</p>
+<section id="associated-object">
+<h3>associated_object<a class="headerlink" href="superhostchild.html#associated-object" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-associated-object"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.associated_object">
+<span class="sig-name descname"><span class="pre">associated_object</span></span><a class="headerlink" href="superhostchild.html#superhostchild.associated_object" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The record object, if supported by the WAPI. Otherwise, the value is
+“None”.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a class="reference internal" href="../index.html#subreturnfields"><span class="std std-ref">here</span></a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The associated_object cannot be updated.</p>
+<p>associated_object cannot be written.</p>
+</section>
+<section id="comment">
+<h3>comment<a class="headerlink" href="superhostchild.html#comment" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-comment"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.comment">
+<span class="sig-name descname"><span class="pre">comment</span></span><a class="headerlink" href="superhostchild.html#superhostchild.comment" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The record comment.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The comment is part of the base object.</p>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p>
+</section>
+<section id="creation-timestamp">
+<h3>creation_timestamp<a class="headerlink" href="superhostchild.html#creation-timestamp" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-creation-timestamp"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.creation_timestamp">
+<span class="sig-name descname"><span class="pre">creation_timestamp</span></span><a class="headerlink" href="superhostchild.html#superhostchild.creation_timestamp" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Time at which DNS RR was created.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The creation_timestamp cannot be updated.</p>
+<p>creation_timestamp cannot be written.</p>
+</section>
+<section id="data">
+<h3>data<a class="headerlink" href="superhostchild.html#data" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-data"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.data">
+<span class="sig-name descname"><span class="pre">data</span></span><a class="headerlink" href="superhostchild.html#superhostchild.data" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Specific data of DNS/DHCP records.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The data is part of the base object.</p>
+<p>The data cannot be updated.</p>
+<p>data cannot be written.</p>
+</section>
+<section id="disabled">
+<h3>disabled<a class="headerlink" href="superhostchild.html#disabled" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-disabled"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.disabled">
+<span class="sig-name descname"><span class="pre">disabled</span></span><a class="headerlink" href="superhostchild.html#superhostchild.disabled" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>True if the child DNS/DHCP object is disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The disabled cannot be updated.</p>
+<p>disabled cannot be written.</p>
+</section>
+<section id="name">
+<h3>name<a class="headerlink" href="superhostchild.html#name" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-name"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="superhostchild.html#superhostchild.name" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the associated DNS/DHCP object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="network-view">
+<h3>network_view<a class="headerlink" href="superhostchild.html#network-view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-network-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.network_view">
+<span class="sig-name descname"><span class="pre">network_view</span></span><a class="headerlink" href="superhostchild.html#superhostchild.network_view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The name of the network view in which this network record resides.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p>
+</section>
+<section id="parent">
+<h3>parent<a class="headerlink" href="superhostchild.html#parent" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-parent"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.parent">
+<span class="sig-name descname"><span class="pre">parent</span></span><a class="headerlink" href="superhostchild.html#superhostchild.parent" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the Super Host object in which record resides.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The parent is part of the base object.</p>
+<p>The parent cannot be updated.</p>
+<p>parent cannot be written.</p>
+</section>
+<section id="record-parent">
+<h3>record_parent<a class="headerlink" href="superhostchild.html#record-parent" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-record-parent"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.record_parent">
+<span class="sig-name descname"><span class="pre">record_parent</span></span><a class="headerlink" href="superhostchild.html#superhostchild.record_parent" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of a parent zone/network.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The record_parent is part of the base object.</p>
+<p>The record_parent cannot be updated.</p>
+<p>record_parent cannot be written.</p>
+</section>
+<section id="type">
+<h3>type<a class="headerlink" href="superhostchild.html#type" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-type"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.type">
+<span class="sig-name descname"><span class="pre">type</span></span><a class="headerlink" href="superhostchild.html#superhostchild.type" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>The record type. When searching for an unspecified record type, the
+search is performed for all records.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl class="simple">
+<dt>Valid values are:</dt><dd><ul class="simple">
+<li><p>ARecord</p></li>
+<li><p>AaaaRecord</p></li>
+<li><p>FixedAddress</p></li>
+<li><p>HostRecord</p></li>
+<li><p>IPv6FixedAddress</p></li>
+<li><p>PtrRecord</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p>
+</section>
+<section id="view">
+<h3>view<a class="headerlink" href="superhostchild.html#view" title="Permalink to this headline">¶</a></h3>
+<span class="target" id="superhostchild-view"></span><dl class="wapi attribute">
+<dt class="sig sig-object wapi" id="superhostchild.view">
+<span class="sig-name descname"><span class="pre">view</span></span><a class="headerlink" href="superhostchild.html#superhostchild.view" title="Permalink to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<p>Name of the DNS View in which the record resides.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul class="simple">
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The view is part of the base object.</p>
+<p>The view cannot be updated.</p>
+<p>view cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List<a class="headerlink" href="superhostchild.html#fields-list" title="Permalink to this headline">¶</a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 55%" />
+<col style="width: 15%" />
+<col style="width: 7%" />
+<col style="width: 5%" />
+<col style="width: 6%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>associated_object</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>creation_timestamp</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>&lt; = &gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>data</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>disabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>parent</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>record_parent</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+            <div class="clearer"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="main navigation">
+        <div class="sphinxsidebarwrapper">
+            <p class="logo"><a href="../index.html">
+              <img class="logo" src="../_static/infoblox.png" alt="Logo"/>
+            </a></p>
+  <h3><a href="../index.html">Table of Contents</a></h3>
+  <ul>
+<li><a class="reference internal" href="superhostchild.html#">superhostchild : Super Host Child object.</a><ul>
+<li><a class="reference internal" href="superhostchild.html#object-reference">Object Reference</a></li>
+<li><a class="reference internal" href="superhostchild.html#restrictions">Restrictions</a></li>
+<li><a class="reference internal" href="superhostchild.html#fields">Fields</a><ul>
+<li><a class="reference internal" href="superhostchild.html#associated-object">associated_object</a></li>
+<li><a class="reference internal" href="superhostchild.html#comment">comment</a></li>
+<li><a class="reference internal" href="superhostchild.html#creation-timestamp">creation_timestamp</a></li>
+<li><a class="reference internal" href="superhostchild.html#data">data</a></li>
+<li><a class="reference internal" href="superhostchild.html#disabled">disabled</a></li>
+<li><a class="reference internal" href="superhostchild.html#name">name</a></li>
+<li><a class="reference internal" href="superhostchild.html#network-view">network_view</a></li>
+<li><a class="reference internal" href="superhostchild.html#parent">parent</a></li>
+<li><a class="reference internal" href="superhostchild.html#record-parent">record_parent</a></li>
+<li><a class="reference internal" href="superhostchild.html#type">type</a></li>
+<li><a class="reference internal" href="superhostchild.html#view">view</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="superhostchild.html#fields-list">Fields List</a></li>
+</ul>
+</li>
+</ul>
+
+  <h4>Previous topic</h4>
+  <p class="topless"><a href="superhost.html"
+                        title="previous chapter">superhost : SuperHost object.</a></p>
+  <h4>Next topic</h4>
+  <p class="topless"><a href="syslog.endpoint.html"
+                        title="next chapter">syslog:endpoint : The syslog endpoint object.</a></p>
+<div id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">Quick search</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="Go" />
+    </form>
+    </div>
+</div>
+<script>$('#searchbox').show(0);</script>
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="related" role="navigation" aria-label="related navigation">
+      <h3>Navigation</h3>
+      <ul>
+        <li class="right" style="margin-right: 10px">
+          <a href="../genindex.html" title="General Index"
+             >index</a></li>
+        <li class="right" >
+          <a href="../wapi-modindex.html" title="WAPI Objects Index"
+             >objects</a> |</li>
+        <li class="right" >
+          <a href="syslog.endpoint.html" title="syslog:endpoint : The syslog endpoint object."
+             >next</a> |</li>
+        <li class="right" >
+          <a href="superhost.html" title="superhost : SuperHost object."
+             >previous</a> |</li>
+        <li><img src="../_static/infoblox_square.png" alt=""
+                 style="vertical-align: middle; margin-top: -1px"/></li>
+        <li><a href="../index.html">Infoblox WAPI 2.13.7 documentation</a> &#187;</li>
+
+        <li class="nav-item nav-item-this"><a href="superhostchild.html">superhostchild : Super Host Child object.</a></li> 
+      </ul>
+    </div>
+    <div class="footer" role="contentinfo">
+        &#169; Copyright 2025, Infoblox.
+    </div>
+  </body>
+</html>
