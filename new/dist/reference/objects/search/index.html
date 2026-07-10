@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>search : Search object. | Infoblox WAPI Docs</title>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Guides</p>
+          <a href="/getting-started/overview/">Overview</a>
+          <a href="/getting-started/authentication/">Authentication</a>
+          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+          <a href="/getting-started/errors/">Errors</a>
+          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
+          <a href="/getting-started/object-references/">Object References</a>
+          <p class="nav-heading">Workflows</p>
+          <a href="/workflows/networks/">Networks</a>
+          <a href="/workflows/dns-records/">DNS Records</a>
+          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <p class="nav-heading">Reference</p>
+          <a href="/reference/objects/">Object Index</a>
+          <a href="/reference/glossary/">Glossary</a>
+          <a href="/reference/restrictions/">Restrictions</a>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page object-page" data-pagefind-body>
+  <header class="page-header endpoint-header">
+    <p class="eyebrow">Object Reference</p>
+    <h1>search: Search object</h1>
+    <p class="lead">The search object is used to perform global searches for multiple object types in the database. This object contains only search parameters and returns objects that match the search criteria. The returned objects are base objects for the respective object types.</p>
+    <dl class="endpoint-summary">
+      <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/search</code></dd></div>
+      <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
+      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/search.html</code></dd></div>
+    </dl>
+  </header>
+  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+<p>The search object is used to perform global searches for multiple object types in the database. This object contains only search parameters and returns objects that match the search criteria. The returned objects are base objects for the respective object types.</p>
+<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/search</code></td>
+<td>Search or list objects of this type.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Read one object returned by a previous search.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/wapi/v2.13.7/search</code></td>
+<td>Not supported for this object.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Not supported for this object.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Not supported for this object.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
+<p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
+<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-380-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-380-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-380-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-380-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-380-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-380-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-380-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-380-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-380-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/search?_return_fields%2B=comment&amp;_max_results=25"</span>
+</code></pre></div>
+<div id="tabs-380-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-python-tab" data-language="python" hidden>
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
+username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
+password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+
+url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/search"</span></span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
+    url<span class="token punctuation">,</span>
+    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-380-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-bash-tab" data-language="bash" hidden>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/search?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+
+<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+</code></pre></div>
+<div id="tabs-380-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-powershell-tab" data-language="powershell" hidden>
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/search?_return_fields%2B=comment&amp;_max_results=25"</span>
+
+<span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">catch</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
+    <span class="token keyword">throw</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</div>
+<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
+<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"search/&lt;object-reference>"</span><span class="token punctuation">,</span>
+    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Common Cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Invalid field, invalid search modifier, malformed JSON, or unsupported operation.</td>
+<td>Check field names, required fields, and object restrictions.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Missing or incorrect credentials.</td>
+<td>Verify authentication variables and account status.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>User lacks permission for this object or operation.</td>
+<td>Review WAPI user permissions.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Object reference was not found.</td>
+<td>Search again and use the returned <code>_ref</code>.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Appliance-side failure.</td>
+<td>Retry if safe and collect the returned error body for troubleshooting.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
+<p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
+<h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
+<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
+<section id="search-search-object">
+<p>The <strong>search</strong> object is used to perform global searches for multiple object
+types in the database. This object contains only search parameters and
+returns objects that match the search criteria. The returned objects are
+base objects for the respective object types.</p>
+<p>Search is the only allowed operation for <strong>search</strong> objects.</p>
+<p>NOTE:
+Only one of the following can be used each time: ‘address’, ‘mac_address’,
+‘duid’ or ‘fqdn’.</p>
+<section id="object-reference">
+<h2>Object Reference</h2>
+<p><strong>search</strong> objects are search only and will not be returned.
+They can not be referenced.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions</h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link-#">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="search-only-fields">
+<h2>Search-only Fields</h2>
+<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
+<section id="address">
+<h3>address</h3>
+<dl class="wapi attribute">
+<dt id="search.address">
+address</dt>
+<dd></dd></dl>
+<p>IP address is used as the search criterion.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>address is a search-only field.</p>
+</section>
+<section id="duid">
+<h3>duid</h3>
+<dl class="wapi attribute">
+<dt id="search.duid">
+duid</dt>
+<dd></dd></dl>
+<p>DUID is used as the search criterion.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>duid is a search-only field.</p>
+</section>
+<section id="fqdn">
+<h3>fqdn</h3>
+<dl class="wapi attribute">
+<dt id="search.fqdn">
+fqdn</dt>
+<dd></dd></dl>
+<p>FQDN is used as the search criterion. Note that the following special characters
+‘{}’, ‘[]’, ‘()’, and ‘+’ are not supported in the regular expression
+for an FQDN pattern search.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>fqdn is a search-only field.</p>
+</section>
+<section id="mac-address">
+<h3>mac_address</h3>
+<dl class="wapi attribute">
+<dt id="search.mac_address">
+mac_address</dt>
+<dd></dd></dl>
+<p>MAC address is used as the search criterion.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>mac_address is a search-only field.</p>
+</section>
+<section id="objtype">
+<h3>objtype</h3>
+<dl class="wapi attribute">
+<dt id="search.objtype">
+objtype</dt>
+<dd></dd></dl>
+<p>Type of object to search for. If not specified, all object
+types will be searched.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>All</p></li>
+<li><p>AllNetwork</p></li>
+<li><p>AllZone</p></li>
+<li><p>IPAMObjects</p></li>
+<li><p>ad_auth_service</p></li>
+<li><p>admingroup</p></li>
+<li><p>adminrole</p></li>
+<li><p>adminuser</p></li>
+<li><p>allendpoints</p></li>
+<li><p>allnsgroup</p></li>
+<li><p>approvalworkflow</p></li>
+<li><p>awsrte53taskgroup</p></li>
+<li><p>awsuser</p></li>
+<li><p>azurednstaskgroup</p></li>
+<li><p>azureuser</p></li>
+<li><p>bulkhost</p></li>
+<li><p>certificate:authservice</p></li>
+<li><p>ciscoise:notificationrule</p></li>
+<li><p>datacollectioncluster</p></li>
+<li><p>dhcpfailover</p></li>
+<li><p>dhcpoptionspace</p></li>
+<li><p>discovery:device</p></li>
+<li><p>discovery:deviceinterface</p></li>
+<li><p>discovery:memberproperties</p></li>
+<li><p>dns64group</p></li>
+<li><p>dtc:lbdn</p></li>
+<li><p>dtc:monitor:http</p></li>
+<li><p>dtc:monitor:icmp</p></li>
+<li><p>dtc:monitor:pdp</p></li>
+<li><p>dtc:monitor:sip</p></li>
+<li><p>dtc:monitor:snmp</p></li>
+<li><p>dtc:monitor:tcp</p></li>
+<li><p>dtc:pool</p></li>
+<li><p>dtc:server</p></li>
+<li><p>dtc:topology</p></li>
+<li><p>filterfingerprint</p></li>
+<li><p>filtermac</p></li>
+<li><p>filternac</p></li>
+<li><p>filteroption</p></li>
+<li><p>filterrelayagent</p></li>
+<li><p>fingerprint</p></li>
+<li><p>fixedaddress</p></li>
+<li><p>fixedaddresstemplate</p></li>
+<li><p>ftpuser</p></li>
+<li><p>gcpdnstaskgroup</p></li>
+<li><p>gcpuser</p></li>
+<li><p>gmcschedule</p></li>
+<li><p>grid:dhcpproperties</p></li>
+<li><p>grid:dns</p></li>
+<li><p>grid:filedistribution</p></li>
+<li><p>grid:servicerestart:group</p></li>
+<li><p>grid:threatinsight</p></li>
+<li><p>ipv6dhcpoptionspace</p></li>
+<li><p>ipv6filteroption</p></li>
+<li><p>ipv6fixedaddress</p></li>
+<li><p>ipv6fixedaddresstemplate</p></li>
+<li><p>ipv6network</p></li>
+<li><p>ipv6networkcontainer</p></li>
+<li><p>ipv6networktemplate</p></li>
+<li><p>ipv6range</p></li>
+<li><p>ipv6rangetemplate</p></li>
+<li><p>ipv6sharednetwork</p></li>
+<li><p>kerberoskey</p></li>
+<li><p>ldap_auth_service</p></li>
+<li><p>lease</p></li>
+<li><p>macfilteraddress</p></li>
+<li><p>mastergrid</p></li>
+<li><p>member</p></li>
+<li><p>member:dhcpproperties</p></li>
+<li><p>member:dns</p></li>
+<li><p>member:filedistribution</p></li>
+<li><p>member:threatprotection</p></li>
+<li><p>mgm:allrecords</p></li>
+<li><p>mgm:dhcpobjects</p></li>
+<li><p>mgm:discovery_data</p></li>
+<li><p>mgm:dnsview</p></li>
+<li><p>mgm:exclude</p></li>
+<li><p>mgm:grid</p></li>
+<li><p>mgm:host</p></li>
+<li><p>mgm:lease</p></li>
+<li><p>mgm:member</p></li>
+<li><p>mgm:network</p></li>
+<li><p>mgm:networkview</p></li>
+<li><p>mgm:zone</p></li>
+<li><p>msserver</p></li>
+<li><p>msserver:adsites:domain</p></li>
+<li><p>msserver:adsites:site</p></li>
+<li><p>msserver:dhcp</p></li>
+<li><p>msserver:dns</p></li>
+<li><p>mssuperscope</p></li>
+<li><p>multiregions</p></li>
+<li><p>namedacl</p></li>
+<li><p>natgroup</p></li>
+<li><p>network</p></li>
+<li><p>networkcontainer</p></li>
+<li><p>networktemplate</p></li>
+<li><p>networkuser</p></li>
+<li><p>networkview</p></li>
+<li><p>notification:rule</p></li>
+<li><p>nsgroup</p></li>
+<li><p>nsgroup:delegation</p></li>
+<li><p>nsgroup:forwardingmember</p></li>
+<li><p>nsgroup:forwardstubserver</p></li>
+<li><p>nsgroup:stubmember</p></li>
+<li><p>parentalcontrol:avp</p></li>
+<li><p>parentalcontrol:subscribersite</p></li>
+<li><p>radius:authservice</p></li>
+<li><p>range</p></li>
+<li><p>rangetemplate</p></li>
+<li><p>record:a</p></li>
+<li><p>record:aaaa</p></li>
+<li><p>record:alias</p></li>
+<li><p>record:caa</p></li>
+<li><p>record:cname</p></li>
+<li><p>record:dhcid</p></li>
+<li><p>record:dname</p></li>
+<li><p>record:dnskey</p></li>
+<li><p>record:ds</p></li>
+<li><p>record:host</p></li>
+<li><p>record:host_ipv4addr</p></li>
+<li><p>record:host_ipv6addr</p></li>
+<li><p>record:https</p></li>
+<li><p>record:mx</p></li>
+<li><p>record:naptr</p></li>
+<li><p>record:ns</p></li>
+<li><p>record:nsec</p></li>
+<li><p>record:nsec3param</p></li>
+<li><p>record:ptr</p></li>
+<li><p>record:rpz:a</p></li>
+<li><p>record:rpz:a:ipaddress</p></li>
+<li><p>record:rpz:aaaa</p></li>
+<li><p>record:rpz:aaaa:ipaddress</p></li>
+<li><p>record:rpz:cname</p></li>
+<li><p>record:rpz:cname:clientipaddress</p></li>
+<li><p>record:rpz:cname:clientipaddressdn</p></li>
+<li><p>record:rpz:cname:ipaddress</p></li>
+<li><p>record:rpz:cname:ipaddressdn</p></li>
+<li><p>record:rpz:https</p></li>
+<li><p>record:rpz:mx</p></li>
+<li><p>record:rpz:naptr</p></li>
+<li><p>record:rpz:ptr</p></li>
+<li><p>record:rpz:srv</p></li>
+<li><p>record:rpz:svcb</p></li>
+<li><p>record:rpz:txt</p></li>
+<li><p>record:rrsig</p></li>
+<li><p>record:srv</p></li>
+<li><p>record:svcb</p></li>
+<li><p>record:tlsa</p></li>
+<li><p>record:txt</p></li>
+<li><p>record:unknown</p></li>
+<li><p>rir:organization</p></li>
+<li><p>roaminghost</p></li>
+<li><p>ruleset</p></li>
+<li><p>saml:authservice</p></li>
+<li><p>sharednetwork</p></li>
+<li><p>sharedrecord:a</p></li>
+<li><p>sharedrecord:aaaa</p></li>
+<li><p>sharedrecord:cname</p></li>
+<li><p>sharedrecord:mx</p></li>
+<li><p>sharedrecord:srv</p></li>
+<li><p>sharedrecord:txt</p></li>
+<li><p>sharedrecordgroup</p></li>
+<li><p>snmpuser</p></li>
+<li><p>superhost</p></li>
+<li><p>tacacsplus:authservice</p></li>
+<li><p>tftpfiledir</p></li>
+<li><p>threatinsight:insight_allowlist</p></li>
+<li><p>threatinsight:moduleset</p></li>
+<li><p>threatprotection:profile</p></li>
+<li><p>upgradegroup</p></li>
+<li><p>vdiscoverytask</p></li>
+<li><p>view</p></li>
+<li><p>vlan</p></li>
+<li><p>vlanrange</p></li>
+<li><p>vlanview</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>objtype is a search-only field.</p>
+</section>
+<section id="search-string">
+<h3>search_string</h3>
+<dl class="wapi attribute">
+<dt id="search.search_string">
+search_string</dt>
+<dd></dd></dl>
+<p>Pattern to search for. In most cases, using regular expression (~=)
+will be the preferred method. Using equal match (=) matches only
+complete, not partial, fields.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>search_string is a search-only field.</p>
+</section>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>duid</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>fqdn</p></td>
+<td><p>String</p></td>
+<td><p>: ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>mac_address</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>objtype</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>search_string</p></td>
+<td><p>String</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <script src="/pagefind/pagefind-ui.js" defer></script>
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/tabs.js" defer></script>
+    <script src="/assets/js/copy-code.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

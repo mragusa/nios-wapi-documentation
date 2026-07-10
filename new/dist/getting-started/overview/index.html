@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>WAPI Overview | Infoblox WAPI Docs</title>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Guides</p>
+          <a href="/getting-started/overview/">Overview</a>
+          <a href="/getting-started/authentication/">Authentication</a>
+          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+          <a href="/getting-started/errors/">Errors</a>
+          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
+          <a href="/getting-started/object-references/">Object References</a>
+          <p class="nav-heading">Workflows</p>
+          <a href="/workflows/networks/">Networks</a>
+          <a href="/workflows/dns-records/">DNS Records</a>
+          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <p class="nav-heading">Reference</p>
+          <a href="/reference/objects/">Object Index</a>
+          <a href="/reference/glossary/">Glossary</a>
+          <a href="/reference/restrictions/">Restrictions</a>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page" data-pagefind-body>
+  <header class="page-header">
+    <p class="eyebrow">Guide</p>
+    <h1>WAPI Overview</h1>
+    <p class="lead">How WAPI requests are structured and versioned.</p>
+  </header>
+  <p>WAPI is a REST-style API exposed over HTTPS. The versioned base path for this documentation set is <code>/wapi/v2.13.7</code>.</p>
+<p>Typical requests combine an HTTP method, an object type or object reference, optional query parameters, and optionally a JSON request body.</p>
+<h2 id="common-methods" tabindex="-1"><a class="header-anchor" href="#common-methods"><span>Common Methods</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td>Read one object by reference or search an object type.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td>Create an object or execute a function call.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>Update an object by reference.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td>Delete an object by reference.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="general-headers" tabindex="-1"><a class="header-anchor" href="#general-headers"><span>General Headers</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Recommended Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Accept</td>
+<td><code>application/json</code></td>
+</tr>
+<tr>
+<td>Content-Type</td>
+<td><code>application/json</code> for requests with a body</td>
+</tr>
+</tbody>
+</table>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <script src="/pagefind/pagefind-ui.js" defer></script>
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/tabs.js" defer></script>
+    <script src="/assets/js/copy-code.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

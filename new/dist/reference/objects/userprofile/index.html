@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>userprofile : User profile object. | Infoblox WAPI Docs</title>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Guides</p>
+          <a href="/getting-started/overview/">Overview</a>
+          <a href="/getting-started/authentication/">Authentication</a>
+          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+          <a href="/getting-started/errors/">Errors</a>
+          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
+          <a href="/getting-started/object-references/">Object References</a>
+          <p class="nav-heading">Workflows</p>
+          <a href="/workflows/networks/">Networks</a>
+          <a href="/workflows/dns-records/">DNS Records</a>
+          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <p class="nav-heading">Reference</p>
+          <a href="/reference/objects/">Object Index</a>
+          <a href="/reference/glossary/">Glossary</a>
+          <a href="/reference/restrictions/">Restrictions</a>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page object-page" data-pagefind-body>
+  <header class="page-header endpoint-header">
+    <p class="eyebrow">Object Reference</p>
+    <h1>userprofile: User profile object</h1>
+    <p class="lead">The user profile of the admin who has logged in.</p>
+    <dl class="endpoint-summary">
+      <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/userprofile</code></dd></div>
+      <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
+      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/userprofile.html</code></dd></div>
+    </dl>
+  </header>
+  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+<p>The user profile of the admin who has logged in.</p>
+<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/userprofile</code></td>
+<td>Search or list objects of this type.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Read one object returned by a previous search.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/wapi/v2.13.7/userprofile</code></td>
+<td>Not supported for this object.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Update fields on an existing object reference.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Not supported for this object.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
+<p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
+<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-433-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-433-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-433-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-433-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-433-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-433-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-433-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-433-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-433-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/userprofile?_return_fields%2B=comment&amp;_max_results=25"</span>
+</code></pre></div>
+<div id="tabs-433-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-python-tab" data-language="python" hidden>
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
+username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
+password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+
+url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/userprofile"</span></span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
+    url<span class="token punctuation">,</span>
+    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-433-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-bash-tab" data-language="bash" hidden>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/userprofile?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+
+<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+</code></pre></div>
+<div id="tabs-433-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-powershell-tab" data-language="powershell" hidden>
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/userprofile?_return_fields%2B=comment&amp;_max_results=25"</span>
+
+<span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">catch</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
+    <span class="token keyword">throw</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</div>
+<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
+<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"userprofile/&lt;object-reference>"</span><span class="token punctuation">,</span>
+    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Common Cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Invalid field, invalid search modifier, malformed JSON, or unsupported operation.</td>
+<td>Check field names, required fields, and object restrictions.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Missing or incorrect credentials.</td>
+<td>Verify authentication variables and account status.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>User lacks permission for this object or operation.</td>
+<td>Review WAPI user permissions.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Object reference was not found.</td>
+<td>Search again and use the returned <code>_ref</code>.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Appliance-side failure.</td>
+<td>Retry if safe and collect the returned error body for troubleshooting.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
+<p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
+<h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
+<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
+<section id="userprofile-user-profile-object">
+<p>The user profile of the admin who has logged in.</p>
+<section id="object-reference">
+<h2>Object Reference</h2>
+<p>References to userprofile are <a href="/getting-started/overview/">object references</a>.</p>
+<p>The <em>name</em> part of the userprofile object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the user who has logged in.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>userprofile/Li51c2VyX3Byb2ZpbGUkMjI:admin</p>
+</dd>
+</dl>
+</section>
+<section id="restrictions">
+<h2>Restrictions</h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields</h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>name</strong>.</p>
+<section id="active-dashboard-type">
+<h3>active_dashboard_type</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.active_dashboard_type">
+active_dashboard_type</dt>
+<dd></dd></dl>
+<p>Determines the active dashboard type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>INFO</p></li>
+<li><p>TASK</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="admin-group">
+<h3>admin_group</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.admin_group">
+admin_group</dt>
+<dd></dd></dl>
+<p>The Admin Group object to which the admin belongs.
+An admin user can belong to only one admin group at a time.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The admin_group cannot be updated.</p>
+<p>admin_group cannot be written.</p>
+</section>
+<section id="days-to-expire">
+<h3>days_to_expire</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.days_to_expire">
+days_to_expire</dt>
+<dd></dd></dl>
+<p>The number of days left before the admin’s password expires.</p>
+<p><strong>Type</strong></p>
+<p>Integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The days_to_expire cannot be updated.</p>
+<p>days_to_expire cannot be written.</p>
+</section>
+<section id="email">
+<h3>email</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.email">
+email</dt>
+<dd></dd></dl>
+<p>The email address of the admin.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="global-search-on-ea">
+<h3>global_search_on_ea</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.global_search_on_ea">
+global_search_on_ea</dt>
+<dd></dd></dl>
+<p>Determines if extensible attribute values will be returned by
+global search or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="global-search-on-ni-data">
+<h3>global_search_on_ni_data</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.global_search_on_ni_data">
+global_search_on_ni_data</dt>
+<dd></dd></dl>
+<p>Determines if global search will search for network insight
+devices and interfaces or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="grid-admin-groups">
+<h3>grid_admin_groups</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.grid_admin_groups">
+grid_admin_groups</dt>
+<dd></dd></dl>
+<p>List of Admin Group objects that the current user is mapped to.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The grid_admin_groups cannot be updated.</p>
+<p>grid_admin_groups cannot be written.</p>
+</section>
+<section id="last-login">
+<h3>last_login</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.last_login">
+last_login</dt>
+<dd></dd></dl>
+<p>The timestamp when the admin last logged in.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_login cannot be updated.</p>
+<p>last_login cannot be written.</p>
+</section>
+<section id="lb-tree-nodes-at-gen-level">
+<h3>lb_tree_nodes_at_gen_level</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.lb_tree_nodes_at_gen_level">
+lb_tree_nodes_at_gen_level</dt>
+<dd></dd></dl>
+<p>Determines how many nodes are displayed at generation levels.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="lb-tree-nodes-at-last-level">
+<h3>lb_tree_nodes_at_last_level</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.lb_tree_nodes_at_last_level">
+lb_tree_nodes_at_last_level</dt>
+<dd></dd></dl>
+<p>Determines how many nodes are displayed at the last level.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="max-count-widgets">
+<h3>max_count_widgets</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.max_count_widgets">
+max_count_widgets</dt>
+<dd></dd></dl>
+<p>The maximum count of widgets that can be added to one dashboard.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="name">
+<h3>name</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.name">
+name</dt>
+<dd></dd></dl>
+<p>The admin name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p>
+</section>
+<section id="old-password">
+<h3>old_password</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.old_password">
+old_password</dt>
+<dd></dd></dl>
+<p>The current password that will be replaced by a new password.
+To change a password in the database, you must provide both the
+current and new password values. This is a write-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>old_password is not readable.</p>
+</section>
+<section id="password">
+<h3>password</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.password">
+password</dt>
+<dd></dd></dl>
+<p>The new password of the admin. To change a password in the database,
+you must provide both the current and new password values.
+This is a write-only attribute.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>password is not readable.</p>
+</section>
+<section id="table-size">
+<h3>table_size</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.table_size">
+table_size</dt>
+<dd></dd></dl>
+<p>The number of lines of data a table or a single list view can contain.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="time-zone">
+<h3>time_zone</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.time_zone">
+time_zone</dt>
+<dd></dd></dl>
+<p>The time zone of the admin user.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>Empty value</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>time_zone is associated with the field <a href="#legacy-link-#userprofile-use-time-zone">use_time_zone</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+</section>
+<section id="use-time-zone">
+<h3>use_time_zone</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.use_time_zone">
+use_time_zone</dt>
+<dd></dd></dl>
+<p>Use flag for: time_zone</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="user-type">
+<h3>user_type</h3>
+<dl class="wapi attribute">
+<dt id="userprofile.user_type">
+user_type</dt>
+<dd></dd></dl>
+<p>The admin type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>LOCAL</p></li>
+<li><p>REMOTE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The user_type cannot be updated.</p>
+<p>user_type cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>active_dashboard_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>admin_group</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>days_to_expire</p></td>
+<td><p>Integer</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>email</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>global_search_on_ea</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>global_search_on_ni_data</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>grid_admin_groups</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_login</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>lb_tree_nodes_at_gen_level</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>lb_tree_nodes_at_last_level</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>max_count_widgets</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>old_password</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>password</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>table_size</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>time_zone</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>use_time_zone</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>user_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <script src="/pagefind/pagefind-ui.js" defer></script>
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/tabs.js" defer></script>
+    <script src="/assets/js/copy-code.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

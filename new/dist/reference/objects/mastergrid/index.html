@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>mastergrid : Master Grid object. | Infoblox WAPI Docs</title>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Guides</p>
+          <a href="/getting-started/overview/">Overview</a>
+          <a href="/getting-started/authentication/">Authentication</a>
+          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+          <a href="/getting-started/errors/">Errors</a>
+          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
+          <a href="/getting-started/object-references/">Object References</a>
+          <p class="nav-heading">Workflows</p>
+          <a href="/workflows/networks/">Networks</a>
+          <a href="/workflows/dns-records/">DNS Records</a>
+          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <p class="nav-heading">Reference</p>
+          <a href="/reference/objects/">Object Index</a>
+          <a href="/reference/glossary/">Glossary</a>
+          <a href="/reference/restrictions/">Restrictions</a>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page object-page" data-pagefind-body>
+  <header class="page-header endpoint-header">
+    <p class="eyebrow">Object Reference</p>
+    <h1>mastergrid: Master Grid object</h1>
+    <p class="lead">This object represents the Master Grid. The Master Grid object is automatically generated when a Grid successfully joins the Master Grid.</p>
+    <dl class="endpoint-summary">
+      <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/mastergrid</code></dd></div>
+      <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
+      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/mastergrid.html</code></dd></div>
+    </dl>
+  </header>
+  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+<p>This object represents the Master Grid. The Master Grid object is automatically generated when a Grid successfully joins the Master Grid.</p>
+<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/mastergrid</code></td>
+<td>Search or list objects of this type.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Read one object returned by a previous search.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/wapi/v2.13.7/mastergrid</code></td>
+<td>Not supported for this object.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Update fields on an existing object reference.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Not supported for this object.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
+<p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
+<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-211-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-211-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-211-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-211-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-211-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-211-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-211-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-211-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-211-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/mastergrid?_return_fields%2B=comment&amp;_max_results=25"</span>
+</code></pre></div>
+<div id="tabs-211-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-python-tab" data-language="python" hidden>
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
+username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
+password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+
+url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/mastergrid"</span></span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
+    url<span class="token punctuation">,</span>
+    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-211-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-bash-tab" data-language="bash" hidden>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/mastergrid?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+
+<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+</code></pre></div>
+<div id="tabs-211-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-powershell-tab" data-language="powershell" hidden>
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/mastergrid?_return_fields%2B=comment&amp;_max_results=25"</span>
+
+<span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">catch</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
+    <span class="token keyword">throw</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</div>
+<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
+<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"mastergrid/&lt;object-reference>"</span><span class="token punctuation">,</span>
+    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Common Cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Invalid field, invalid search modifier, malformed JSON, or unsupported operation.</td>
+<td>Check field names, required fields, and object restrictions.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Missing or incorrect credentials.</td>
+<td>Verify authentication variables and account status.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>User lacks permission for this object or operation.</td>
+<td>Review WAPI user permissions.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Object reference was not found.</td>
+<td>Search again and use the returned <code>_ref</code>.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Appliance-side failure.</td>
+<td>Retry if safe and collect the returned error body for troubleshooting.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
+<p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
+<h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
+<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
+<section id="mastergrid-master-grid-object">
+<p>This object represents the Master Grid. The Master Grid object is automatically
+generated when a Grid successfully joins the Master Grid.</p>
+<section id="object-reference">
+<h2>Object Reference</h2>
+<p>References to mastergrid are <a href="/getting-started/overview/">object references</a>.
+The <em>name</em> part of a Master Grid object reference has the following components:</p>
+<blockquote><ul>
+<li><p>The address of the Master Grid.</p></li>
+</ul>
+</blockquote>
+<p>Example: mastergrid/ZG5zLm5ldHdvcmtfdmlldyQxMTk:10.0.0.1</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions</h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Permissions</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields</h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>address, discovery_sync_disabled, enable, joined, port</strong>.</p>
+<section id="address">
+<h3>address</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.address">
+address</dt>
+<dd></dd></dl>
+<p>IP Address or FQDN to use to contact the SGM</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The address is part of the base object.</p>
+</section>
+<section id="connection-disabled">
+<h3>connection_disabled</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.connection_disabled">
+connection_disabled</dt>
+<dd></dd></dl>
+<p>Indicates whether the sub-grid is currently
+disabled (true) or not (false).</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="connection-timestamp">
+<h3>connection_timestamp</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.connection_timestamp">
+connection_timestamp</dt>
+<dd></dd></dl>
+<p>Timestamp of the beginning of the current VPN connection with the SGM.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The connection_timestamp cannot be updated.</p>
+<p>connection_timestamp cannot be written.</p>
+</section>
+<section id="detached">
+<h3>detached</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.detached">
+detached</dt>
+<dd></dd></dl>
+<p>Indicate detached state of subgrid with MGM.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The detached cannot be updated.</p>
+<p>detached cannot be written.</p>
+</section>
+<section id="discovery-sync-disabled">
+<h3>discovery_sync_disabled</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.discovery_sync_disabled">
+discovery_sync_disabled</dt>
+<dd></dd></dl>
+<p>Enable/Disable discovery service.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The discovery_sync_disabled is part of the base object.</p>
+</section>
+<section id="enable">
+<h3>enable</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.enable">
+enable</dt>
+<dd></dd></dl>
+<p>Enable/Disable SuperGrid membership feature</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The enable is part of the base object.</p>
+</section>
+<section id="join-status">
+<h3>join_status</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.join_status">
+join_status</dt>
+<dd></dd></dl>
+<p>Gives the overall status of the Super Grid connectivity</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>FAILED</p></li>
+<li><p>INACTIVE</p></li>
+<li><p>WARNING</p></li>
+<li><p>WORKING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The join_status cannot be updated.</p>
+<p>join_status cannot be written.</p>
+</section>
+<section id="join-token">
+<h3>join_token</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.join_token">
+join_token</dt>
+<dd></dd></dl>
+<p>Sub grid join token value.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The join_token cannot be updated.</p>
+<p>join_token cannot be written.</p>
+</section>
+<section id="join-token-expiration">
+<h3>join_token_expiration</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.join_token_expiration">
+join_token_expiration</dt>
+<dd></dd></dl>
+<p>Timestamp when the sub grid join token expires.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The join_token_expiration cannot be updated.</p>
+<p>join_token_expiration cannot be written.</p>
+</section>
+<section id="joined">
+<h3>joined</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.joined">
+joined</dt>
+<dd></dd></dl>
+<p>Indicates whether the sub-grid is currently joined or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The joined is part of the base object.</p>
+<p>The joined cannot be updated.</p>
+<p>joined cannot be written.</p>
+</section>
+<section id="last-event">
+<h3>last_event</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.last_event">
+last_event</dt>
+<dd></dd></dl>
+<p>Last event notified by the Super Grid Master.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>ATTACH</p></li>
+<li><p>DETACH</p></li>
+<li><p>DISABLE</p></li>
+<li><p>EVICT</p></li>
+<li><p>MESSAGE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The last_event cannot be updated.</p>
+<p>last_event cannot be written.</p>
+</section>
+<section id="last-event-details">
+<h3>last_event_details</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.last_event_details">
+last_event_details</dt>
+<dd></dd></dl>
+<p>additional details on the event.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The last_event_details cannot be updated.</p>
+<p>last_event_details cannot be written.</p>
+</section>
+<section id="last-sync-timestamp">
+<h3>last_sync_timestamp</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.last_sync_timestamp">
+last_sync_timestamp</dt>
+<dd></dd></dl>
+<p>Timestamp of the last synchronization with the SGM.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The last_sync_timestamp cannot be updated.</p>
+<p>last_sync_timestamp cannot be written.</p>
+</section>
+<section id="mgm-communication-mode">
+<h3>mgm_communication_mode</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.mgm_communication_mode">
+mgm_communication_mode</dt>
+<dd></dd></dl>
+<p>MGM Communication Mode.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>MODE1</p></li>
+<li><p>MODE2</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The mgm_communication_mode cannot be updated.</p>
+<p>mgm_communication_mode cannot be written.</p>
+</section>
+<section id="port">
+<h3>port</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.port">
+port</dt>
+<dd></dd></dl>
+<p>Alternate port number to use when connecting
+to the VPN endpoint.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>1194</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The port is part of the base object.</p>
+</section>
+<section id="use-mgmt-port">
+<h3>use_mgmt_port</h3>
+<dl class="wapi attribute">
+<dt id="mastergrid.use_mgmt_port">
+use_mgmt_port</dt>
+<dd></dd></dl>
+<p>Indicates whether to use the management port
+to connect to the SGM.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The use_mgmt_port cannot be updated.</p>
+<p>use_mgmt_port cannot be written.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>address</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>connection_disabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>connection_timestamp</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>detached</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>discovery_sync_disabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>join_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>join_token</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>join_token_expiration</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>joined</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>last_event</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>last_event_details</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>last_sync_timestamp</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>mgm_communication_mode</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_mgmt_port</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <script src="/pagefind/pagefind-ui.js" defer></script>
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/tabs.js" defer></script>
+    <script src="/assets/js/copy-code.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Request Body Samples | Infoblox WAPI Docs</title>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Guides</p>
+          <a href="/getting-started/overview/">Overview</a>
+          <a href="/getting-started/authentication/">Authentication</a>
+          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+          <a href="/getting-started/errors/">Errors</a>
+          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
+          <a href="/getting-started/object-references/">Object References</a>
+          <p class="nav-heading">Workflows</p>
+          <a href="/workflows/networks/">Networks</a>
+          <a href="/workflows/dns-records/">DNS Records</a>
+          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <p class="nav-heading">Reference</p>
+          <a href="/reference/objects/">Object Index</a>
+          <a href="/reference/glossary/">Glossary</a>
+          <a href="/reference/restrictions/">Restrictions</a>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page" data-pagefind-body>
+  <header class="page-header">
+    <p class="eyebrow">Reference</p>
+    <h1>Request Body Samples</h1>
+    <p class="lead">Migrated reference material from samplebodyrequests.html.</p>
+  </header>
+  <div class="callout warning"><strong>Legacy source:</strong> This section preserves migrated reference material from the original generated documentation. New workflow pages use placeholder credentials and modern example standards.</div>
+<section id="examples-using-object-body-requests">
+<h1>Examples using object body requests</h1>
+<p>The following sections demonstrate how to interact with WAPI via a single entry
+point.</p>
+<section id="single-object-body-request-example">
+<h2>Single object body request example</h2>
+<p>Use a POST request to get the Host record with the name “test.somewhere.com”:</p>
+<pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
+</code></pre>
+<p>With a body:</p>
+<pre class="code-block"><code>{
+    &quot;data&quot;: {
+        &quot;name&quot;: &quot;test.somewhere.com&quot;
+    },
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;object&quot;: &quot;record:host&quot;
+}
+</code></pre>
+</section>
+<section id="multiple-object-body-request-example">
+<h2>Multiple object body request example</h2>
+<p>Use a POST request to get the Host record with the name “test.somewhere.com”,
+save its reference to the state object and use it for an update operation:</p>
+<pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
+</code></pre>
+<p>With a body:</p>
+<pre class="code-block"><code>[{
+    &quot;method&quot;: &quot;STATE:ASSIGN&quot;,
+    &quot;data&quot;: {
+            &quot;host_name&quot;: &quot;test.somewhere.com&quot;
+    }
+},
+{
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;object&quot;: &quot;record:host&quot;,
+    &quot;data&quot;: {
+            &quot;name&quot;: &quot;##STATE:host_name:##&quot;
+    },
+    &quot;assign_state&quot;: {
+                    &quot;host_ref&quot;: &quot;_ref&quot;
+    },
+    &quot;enable_substitution&quot;: true,
+    &quot;discard&quot;: true
+ },
+ {
+    &quot;method&quot;: &quot;PUT&quot;,
+    &quot;object&quot;: &quot;##STATE:host_ref:##&quot;,
+    &quot;enable_substitution&quot;: true,
+    &quot;data&quot;: {
+            &quot;comment&quot;: &quot;new comment&quot;
+    },
+    &quot;args&quot;: {
+        &quot;_return_fields&quot;: &quot;comment&quot;
+    },
+    &quot;assign_state&quot;: {
+                    &quot;updated_comment&quot;: &quot;comment&quot;
+    },
+    &quot;discard&quot;: true
+ },
+ {
+    &quot;method&quot;: &quot;STATE:DISPLAY&quot;
+ }
+]
+</code></pre>
+<p>Returns with a body:</p>
+<pre class="code-block"><code>{
+     &quot;host_name&quot;: &quot;test.somewhere.com&quot;,
+     &quot;host_ref&quot;: &quot;record:host/ZG5...zdA:test.somewhere.com/default&quot;,
+     &quot;updated_comment&quot;: &quot;new comment&quot;
+}
+</code></pre>
+<p>Use a POST request to get the Host record with the name “host.test.com”,
+save array index “ipv4addrs[1]” to the state object and use it for an update
+operation:</p>
+<pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
+</code></pre>
+<p>With a body:</p>
+<pre class="code-block"><code>[{
+    &quot;method&quot;: &quot;STATE:ASSIGN&quot;,
+    &quot;data&quot;: {
+            &quot;host_name&quot;: &quot;host.test.com&quot;
+    }
+},
+{
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;object&quot;: &quot;record:host&quot;,
+    &quot;data&quot;: {
+            &quot;name&quot;: &quot;##STATE:host_name:##&quot;
+    },
+    &quot;args&quot;: {
+            &quot;_return_fields&quot;: &quot;ipv4addrs.ipv4addr&quot;
+    },
+    &quot;assign_state&quot;: {
+                    &quot;host_ref&quot;: &quot;_ref&quot;,
+                    &quot;subobject&quot;: &quot;ipv4addrs[1]&quot;
+    },
+    &quot;enable_substitution&quot;: true
+ },
+ {
+    &quot;method&quot;: &quot;PUT&quot;,
+    &quot;object&quot;: &quot;##STATE:host_ref:##&quot;,
+    &quot;enable_substitution&quot;: true,
+    &quot;data&quot;: {
+            &quot;comment&quot;: &quot;Requested IP is ##STATE:subobject:##&quot;
+    },
+    &quot;args&quot;: {
+            &quot;_return_fields&quot;: &quot;comment&quot;
+    },
+    &quot;assign_state&quot;: {
+                    &quot;updated_comment&quot;: &quot;comment&quot;
+    },
+    &quot;discard&quot;: true
+ },
+ {
+    &quot;method&quot;: &quot;STATE:DISPLAY&quot;
+ }
+]
+</code></pre>
+<p>Returns with a body:</p>
+<pre class="code-block"><code>[{
+    &quot;result&quot;: [{
+                  &quot;_ref&quot;: &quot;record:host/ZG5...c3Q:host.test.com/default&quot;,
+                  &quot;ipv4addrs&quot;: [{
+                      &quot;_ref&quot;: &quot;record:host_ipv4addr/ZG5z...xLg:1.1.1.1/host.test.com/default&quot;,
+                      &quot;ipv4addr&quot;: &quot;1.1.1.1&quot;
+                    },
+                    {
+                      &quot;_ref&quot;: &quot;record:host_ipv4addr/ZG5...yLg:2.2.2.2/host.test.com/default&quot;,
+                      &quot;ipv4addr&quot;: &quot;2.2.2.2&quot;
+                    }
+                   ]
+      }
+     ]
+ },
+ {
+    &quot;host_name&quot;: &quot;host.test.com&quot;,
+    &quot;host_ref&quot;: &quot;record:host/ZG5...c3Q:host.test.com/default&quot;,
+    &quot;subobject&quot;: {
+        &quot;_ref&quot;: &quot;record:host_ipv4addr/ZG5...yLg:2.2.2.2/host.test.com/default&quot;,
+        &quot;ipv4addr&quot;: &quot;2.2.2.2&quot;
+    }
+    &quot;updated_comment&quot;: &quot;Requested IP is {&#39;_ref&#39;: &#39;record:host_ipv4addr/ZG5...yLg:2.2.2.2/host.test.com/default&#39;,
+                        &#39;ipv4addr&#39;: &#39;2.2.2.2&#39;}&quot;
+ }
+]
+</code></pre>
+</section>
+<section id="extensible-attribute-example">
+<h2>Extensible attribute example</h2>
+<p>Use a POST request to copy extensible attribute “Building” from an existing
+network to a new one using “assign_state” to save the value in the state
+object:</p>
+<pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
+</code></pre>
+<p>With a body:</p>
+<pre class="code-block"><code>[{
+    &quot;method&quot;: &quot;GET&quot;,
+    &quot;object&quot;: &quot;network&quot;,
+    &quot;data&quot;: {
+            &quot;network&quot;: &quot;10.1.0.0/16&quot;
+    },
+    &quot;args&quot;: {
+            &quot;_return_fields+&quot;: &quot;extattrs&quot;
+        },
+    &quot;assign_state&quot;: {
+        &quot;ea_value&quot;: &quot;*Building&quot;
+    },
+    &quot;discard&quot;: true
+ },
+ {
+    &quot;method&quot;: &quot;POST&quot;,
+    &quot;object&quot;: &quot;network&quot;,
+    &quot;data&quot;: {
+            &quot;network&quot;: &quot;20.1.0.0/16&quot;,
+            &quot;extattrs&quot;: {
+                        &quot;Building&quot;: {
+                                    &quot;value&quot;: &quot;##STATE:ea_value:##&quot;
+                        }
+            }
+    },
+    &quot;enable_substitution&quot;: true
+ }
+]
+</code></pre>
+</section>
+</section>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <script src="/pagefind/pagefind-ui.js" defer></script>
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/tabs.js" defer></script>
+    <script src="/assets/js/copy-code.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

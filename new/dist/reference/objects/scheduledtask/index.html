@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>scheduledtask : Scheduled Task object. | Infoblox WAPI Docs</title>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Guides</p>
+          <a href="/getting-started/overview/">Overview</a>
+          <a href="/getting-started/authentication/">Authentication</a>
+          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+          <a href="/getting-started/errors/">Errors</a>
+          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
+          <a href="/getting-started/object-references/">Object References</a>
+          <p class="nav-heading">Workflows</p>
+          <a href="/workflows/networks/">Networks</a>
+          <a href="/workflows/dns-records/">DNS Records</a>
+          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <p class="nav-heading">Reference</p>
+          <a href="/reference/objects/">Object Index</a>
+          <a href="/reference/glossary/">Glossary</a>
+          <a href="/reference/restrictions/">Restrictions</a>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page object-page" data-pagefind-body>
+  <header class="page-header endpoint-header">
+    <p class="eyebrow">Object Reference</p>
+    <h1>scheduledtask: Scheduled Task object</h1>
+    <p class="lead">This object represents a scheduled task.</p>
+    <dl class="endpoint-summary">
+      <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/scheduledtask</code></dd></div>
+      <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
+      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/scheduledtask.html</code></dd></div>
+    </dl>
+  </header>
+  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+<p>This object represents a scheduled task.</p>
+<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/scheduledtask</code></td>
+<td>Search or list objects of this type.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Read one object returned by a previous search.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/wapi/v2.13.7/scheduledtask</code></td>
+<td>Not supported for this object.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Update fields on an existing object reference.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Delete an existing object reference.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
+<p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
+<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-379-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-379-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-379-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-379-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-379-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-379-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-379-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-379-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-379-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-379-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scheduledtask?_return_fields%2B=comment&amp;_max_results=25"</span>
+</code></pre></div>
+<div id="tabs-379-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-379-python-tab" data-language="python" hidden>
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
+username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
+password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+
+url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/scheduledtask"</span></span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
+    url<span class="token punctuation">,</span>
+    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-379-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-379-bash-tab" data-language="bash" hidden>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scheduledtask?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+
+<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+</code></pre></div>
+<div id="tabs-379-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-379-powershell-tab" data-language="powershell" hidden>
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/scheduledtask?_return_fields%2B=comment&amp;_max_results=25"</span>
+
+<span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">catch</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
+    <span class="token keyword">throw</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</div>
+<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
+<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Common Cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Invalid field, invalid search modifier, malformed JSON, or unsupported operation.</td>
+<td>Check field names, required fields, and object restrictions.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Missing or incorrect credentials.</td>
+<td>Verify authentication variables and account status.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>User lacks permission for this object or operation.</td>
+<td>Review WAPI user permissions.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Object reference was not found.</td>
+<td>Search again and use the returned <code>_ref</code>.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Appliance-side failure.</td>
+<td>Retry if safe and collect the returned error body for troubleshooting.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
+<p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
+<h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
+<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
+<section id="scheduledtask-scheduled-task-object">
+<p>This object represents a scheduled task.</p>
+<section id="object-reference">
+<h2>Object Reference</h2>
+<p>References to scheduledtask are <a href="/getting-started/overview/">object references</a>.
+The <em>name</em> part of a scheduled task object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The Task ID of the task</p></li>
+<li><p>Execution status of the task</p></li>
+</ul>
+</blockquote>
+<p>Example: scheduledtask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:12/PENDING</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions</h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields</h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>approval_status, execution_status, task_id</strong>.</p>
+<section id="approval-status">
+<h3>approval_status</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.approval_status">
+approval_status</dt>
+<dd></dd></dl>
+<p>The approval status of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>APPROVED</p></li>
+<li><p>NONE</p></li>
+<li><p>PENDING</p></li>
+<li><p>REJECTED</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The approval_status is part of the base object.</p>
+</section>
+<section id="approver">
+<h3>approver</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.approver">
+approver</dt>
+<dd></dd></dl>
+<p>The approver of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The approver cannot be updated.</p>
+<p>approver cannot be written.</p>
+</section>
+<section id="approver-comment">
+<h3>approver_comment</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.approver_comment">
+approver_comment</dt>
+<dd></dd></dl>
+<p>The comment specified by the approver of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="automatic-restart">
+<h3>automatic_restart</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.automatic_restart">
+automatic_restart</dt>
+<dd></dd></dl>
+<p>Indicates whether there will be an automatic restart when the
+appliance executes the task.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="changed-objects">
+<h3>changed_objects</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.changed_objects">
+changed_objects</dt>
+<dd></dd></dl>
+<p>A list of objects that are affected by the task.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a href="/reference/structs/">Changed object information</a> struct array.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The changed_objects cannot be updated.</p>
+<p>changed_objects cannot be written.</p>
+</section>
+<section id="dependent-tasks">
+<h3>dependent_tasks</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.dependent_tasks">
+dependent_tasks</dt>
+<dd></dd></dl>
+<p>If this scheduled task has dependent tasks, their references will be
+returned in this field.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a href="#legacy-link-#">scheduledtask</a> object array.</p>
+<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The dependent_tasks cannot be updated.</p>
+<p>dependent_tasks cannot be written.</p>
+</section>
+<section id="execute-now">
+<h3>execute_now</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.execute_now">
+execute_now</dt>
+<dd></dd></dl>
+<p>If this field is set to True the specified task will be
+executed immediately.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>execute_now is not readable.</p>
+</section>
+<section id="execution-details">
+<h3>execution_details</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.execution_details">
+execution_details</dt>
+<dd></dd></dl>
+<p>Messages generated by the execution of the scheduled task
+after its completion.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The execution_details cannot be updated.</p>
+<p>execution_details cannot be written.</p>
+</section>
+<section id="execution-details-type">
+<h3>execution_details_type</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.execution_details_type">
+execution_details_type</dt>
+<dd></dd></dl>
+<p>The type of details generated by the execution of the scheduled task
+after its completion.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>NONE</p></li>
+<li><p>WARNING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The execution_details_type cannot be updated.</p>
+<p>execution_details_type cannot be written.</p>
+</section>
+<section id="execution-status">
+<h3>execution_status</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.execution_status">
+execution_status</dt>
+<dd></dd></dl>
+<p>The execution status of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>COMPLETED</p></li>
+<li><p>FAILED</p></li>
+<li><p>PENDING</p></li>
+<li><p>WAITING_EXECUTION</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The execution_status is part of the base object.</p>
+<p>The execution_status cannot be updated.</p>
+<p>execution_status cannot be written.</p>
+</section>
+<section id="execution-time">
+<h3>execution_time</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.execution_time">
+execution_time</dt>
+<dd></dd></dl>
+<p>The time when the appliance executed the task.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The execution_time cannot be updated.</p>
+<p>execution_time cannot be written.</p>
+</section>
+<section id="is-network-insight-task">
+<h3>is_network_insight_task</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.is_network_insight_task">
+is_network_insight_task</dt>
+<dd></dd></dl>
+<p>Indicates whether this is a Network Insight scheduled task.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The is_network_insight_task cannot be updated.</p>
+<p>is_network_insight_task cannot be written.</p>
+</section>
+<section id="member">
+<h3>member</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.member">
+member</dt>
+<dd></dd></dl>
+<p>The member where this task was created.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The member cannot be updated.</p>
+<p>member cannot be written.</p>
+</section>
+<section id="predecessor-task">
+<h3>predecessor_task</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.predecessor_task">
+predecessor_task</dt>
+<dd></dd></dl>
+<p>If this scheduled task has a predecessor task set, its reference
+will be returned in this field.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The predecessor_task cannot be updated.</p>
+<p>predecessor_task cannot be written.</p>
+</section>
+<section id="re-execute-task">
+<h3>re_execute_task</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.re_execute_task">
+re_execute_task</dt>
+<dd></dd></dl>
+<p>If set to True, if the scheduled task is a Network Insight task
+and it failed, a new task will be cloned from this task and re-executed.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="scheduled-time">
+<h3>scheduled_time</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.scheduled_time">
+scheduled_time</dt>
+<dd></dd></dl>
+<p>The time when the task is scheduled to occur.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>The scheduled time</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+</section>
+<section id="submit-time">
+<h3>submit_time</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.submit_time">
+submit_time</dt>
+<dd></dd></dl>
+<p>The time when the task was submitted.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The submit_time cannot be updated.</p>
+<p>submit_time cannot be written.</p>
+</section>
+<section id="submitter">
+<h3>submitter</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.submitter">
+submitter</dt>
+<dd></dd></dl>
+<p>The submitter of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The submitter cannot be updated.</p>
+<p>submitter cannot be written.</p>
+</section>
+<section id="submitter-comment">
+<h3>submitter_comment</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.submitter_comment">
+submitter_comment</dt>
+<dd></dd></dl>
+<p>The comment specified by the submitter of the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="task-id">
+<h3>task_id</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.task_id">
+task_id</dt>
+<dd></dd></dl>
+<p>The task ID.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The task_id is part of the base object.</p>
+<p>The task_id cannot be updated.</p>
+<p>task_id cannot be written.</p>
+</section>
+<section id="task-type">
+<h3>task_type</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.task_type">
+task_type</dt>
+<dd></dd></dl>
+<p>The task type.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>OBJECT_CHANGE</p></li>
+<li><p>PORT_CONTROL</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The task_type cannot be updated.</p>
+<p>task_type cannot be written.</p>
+</section>
+<section id="ticket-number">
+<h3>ticket_number</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.ticket_number">
+ticket_number</dt>
+<dd></dd></dl>
+<p>The task ticket number.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The ticket_number cannot be updated.</p>
+<p>ticket_number cannot be written.</p>
+</section>
+</section>
+<section id="search-only-fields">
+<h2>Search-only Fields</h2>
+<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
+<section id="changed-objects-action">
+<h3>changed_objects.action</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.changed_objects.action">
+changed_objects.action</dt>
+<dd></dd></dl>
+<p>The action to search for, valid values are:</p>
+<ul>
+<li><p>Convert IPv4 Lease</p></li>
+<li><p>Delete</p></li>
+<li><p>Restart Services</p></li>
+<li><p>Add</p></li>
+<li><p>Convert IPv6 Lease</p></li>
+<li><p>Lock/Unlock Zone</p></li>
+<li><p>Reset Grid</p></li>
+<li><p>Configure Grid</p></li>
+<li><p>Restart Services</p></li>
+<li><p>Network Discovery</p></li>
+<li><p>Upgrade Grid</p></li>
+<li><p>Modify</p></li>
+</ul>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>changed_objects.action is a search-only field.</p>
+</section>
+<section id="changed-objects-name">
+<h3>changed_objects.name</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.changed_objects.name">
+changed_objects.name</dt>
+<dd></dd></dl>
+<p>The name of the changed object</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>changed_objects.name is a search-only field.</p>
+</section>
+<section id="changed-objects-object-type">
+<h3>changed_objects.object_type</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.changed_objects.object_type">
+changed_objects.object_type</dt>
+<dd></dd></dl>
+<p>The WAPI object type of the specified object.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>changed_objects.object_type is a search-only field.</p>
+</section>
+<section id="changed-objects-type">
+<h3>changed_objects.type</h3>
+<dl class="wapi attribute">
+<dt id="scheduledtask.changed_objects.type">
+changed_objects.type</dt>
+<dd></dd></dl>
+<p>The object type. Following are samples of valid type values:</p>
+<ul>
+<li><p>A Record</p></li>
+<li><p>AAAA Record</p></li>
+<li><p>Authoritative Zone</p></li>
+<li><p>Bulk Host</p></li>
+<li><p>CNAME Record</p></li>
+<li><p>Delegated Zone</p></li>
+<li><p>DHCP Range</p></li>
+<li><p>DNAME Record</p></li>
+<li><p>DNS View</p></li>
+<li><p>Fixed Address</p></li>
+<li><p>Forward Zone</p></li>
+<li><p>Host Record</p></li>
+<li><p>IPv4 Network</p></li>
+<li><p>IPv4 Network Container</p></li>
+<li><p>IPv6 Network</p></li>
+<li><p>IPv6 Network Container</p></li>
+<li><p>MX Record</p></li>
+<li><p>NS Record</p></li>
+<li><p>PTR Record</p></li>
+<li><p>Reservation</p></li>
+<li><p>Roaming Host</p></li>
+<li><p>Shared A Record</p></li>
+<li><p>Shared AAAA Record</p></li>
+<li><p>Shared MX Record</p></li>
+<li><p>Shared Network</p></li>
+<li><p>Shared Record Group</p></li>
+<li><p>Shared SRV Record</p></li>
+<li><p>Shared TXT Record</p></li>
+<li><p>SRV Record</p></li>
+<li><p>Stub Zone</p></li>
+<li><p>TXT Record</p></li>
+</ul>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>changed_objects.type is a search-only field.</p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>approval_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>approver</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>approver_comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>automatic_restart</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>changed_objects</p></td>
+<td><p>[struct]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dependent_tasks</p></td>
+<td><p>[obj]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>execute_now</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>execution_details</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>execution_details_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>execution_status</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>execution_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>&lt; = &gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>is_network_insight_task</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>member</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>predecessor_task</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>re_execute_task</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>scheduled_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>&lt; = &gt;</p></td>
+</tr>
+<tr class="row-even"><td><p>submit_time</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>&lt; = &gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>submitter</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>submitter_comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>task_id</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>task_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>ticket_number</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="search-only-fields-list">
+<h2>Search-only Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>changed_objects.action</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>changed_objects.name</p></td>
+<td><p>String</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>changed_objects.object_type</p></td>
+<td><p>String</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>changed_objects.type</p></td>
+<td><p>String</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <script src="/pagefind/pagefind-ui.js" defer></script>
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/tabs.js" defer></script>
+    <script src="/assets/js/copy-code.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

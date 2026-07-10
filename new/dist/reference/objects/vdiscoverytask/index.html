@@ -1,0 +1,1711 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>vdiscoverytask : Discovery task object. | Infoblox WAPI Docs</title>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Guides</p>
+          <a href="/getting-started/overview/">Overview</a>
+          <a href="/getting-started/authentication/">Authentication</a>
+          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+          <a href="/getting-started/errors/">Errors</a>
+          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
+          <a href="/getting-started/object-references/">Object References</a>
+          <p class="nav-heading">Workflows</p>
+          <a href="/workflows/networks/">Networks</a>
+          <a href="/workflows/dns-records/">DNS Records</a>
+          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <p class="nav-heading">Reference</p>
+          <a href="/reference/objects/">Object Index</a>
+          <a href="/reference/glossary/">Glossary</a>
+          <a href="/reference/restrictions/">Restrictions</a>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page object-page" data-pagefind-body>
+  <header class="page-header endpoint-header">
+    <p class="eyebrow">Object Reference</p>
+    <h1>vdiscoverytask: Discovery task object</h1>
+    <p class="lead">This object represents vDiscovery Task.</p>
+    <dl class="endpoint-summary">
+      <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/vdiscoverytask</code></dd></div>
+      <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
+      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/vdiscoverytask.html</code></dd></div>
+    </dl>
+  </header>
+  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+<p>This object represents vDiscovery Task.</p>
+<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/vdiscoverytask</code></td>
+<td>Search or list objects of this type.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Read one object returned by a previous search.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/wapi/v2.13.7/vdiscoverytask</code></td>
+<td>Create an object when required fields are supplied.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Update fields on an existing object reference.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Delete an existing object reference.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
+<p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<ul>
+<li><code>auto_consolidate_cloud_ea</code></li>
+<li><code>auto_consolidate_managed_tenant</code></li>
+<li><code>auto_consolidate_managed_vm</code></li>
+<li><code>auto_create_dns_hostname_template</code></li>
+<li><code>auto_create_dns_record_type</code></li>
+<li><code>cdiscovery_file_token</code></li>
+<li><code>dns_view_private_ip</code></li>
+<li><code>dns_view_public_ip</code></li>
+<li><code>domain_name</code></li>
+<li><code>driver_type</code></li>
+<li><code>identity_version</code></li>
+<li><code>member</code></li>
+<li><code>merge_data</code></li>
+<li><code>name</code></li>
+<li><code>password</code></li>
+<li><code>private_network_view_mapping_policy</code></li>
+<li><code>public_network_view_mapping_policy</code></li>
+<li><code>selected_regions</code></li>
+<li><code>service_account_file_token</code></li>
+<li><code>update_metadata</code></li>
+<li><code>use_identity</code></li>
+<li><code>username</code></li>
+</ul>
+<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-434-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-434-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-434-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-434-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-434-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-434-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-434-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-434-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-434-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/vdiscoverytask?_return_fields%2B=comment&amp;_max_results=25"</span>
+</code></pre></div>
+<div id="tabs-434-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-python-tab" data-language="python" hidden>
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
+username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
+password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+
+url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/vdiscoverytask"</span></span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
+    url<span class="token punctuation">,</span>
+    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-434-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-bash-tab" data-language="bash" hidden>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/vdiscoverytask?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+
+<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+</code></pre></div>
+<div id="tabs-434-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-powershell-tab" data-language="powershell" hidden>
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/vdiscoverytask?_return_fields%2B=comment&amp;_max_results=25"</span>
+
+<span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">catch</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
+    <span class="token keyword">throw</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</div>
+<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-435-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-435-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-435-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-435-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-435-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-435-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-435-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-435-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-435-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--request</span> POST <span class="token punctuation">\</span>
+  <span class="token parameter variable">--data</span> <span class="token string">'{   "auto_consolidate_cloud_ea": "&lt;auto_consolidate_cloud_ea>",   "auto_consolidate_managed_tenant": "&lt;auto_consolidate_managed_tenant>",   "auto_consolidate_managed_vm": "&lt;auto_consolidate_managed_vm>",   "auto_create_dns_hostname_template": "&lt;auto_create_dns_hostname_template>",   "auto_create_dns_record_type": "&lt;auto_create_dns_record_type>",   "cdiscovery_file_token": "&lt;cdiscovery_file_token>",   "dns_view_private_ip": "&lt;dns_view_private_ip>",   "dns_view_public_ip": "&lt;dns_view_public_ip>" }'</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/vdiscoverytask"</span>
+</code></pre></div>
+<div id="tabs-435-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-python-tab" data-language="python" hidden>
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"auto_consolidate_cloud_ea"</span><span class="token punctuation">:</span> <span class="token string">"&lt;auto_consolidate_cloud_ea>"</span><span class="token punctuation">,</span>
+  <span class="token string">"auto_consolidate_managed_tenant"</span><span class="token punctuation">:</span> <span class="token string">"&lt;auto_consolidate_managed_tenant>"</span><span class="token punctuation">,</span>
+  <span class="token string">"auto_consolidate_managed_vm"</span><span class="token punctuation">:</span> <span class="token string">"&lt;auto_consolidate_managed_vm>"</span><span class="token punctuation">,</span>
+  <span class="token string">"auto_create_dns_hostname_template"</span><span class="token punctuation">:</span> <span class="token string">"&lt;auto_create_dns_hostname_template>"</span><span class="token punctuation">,</span>
+  <span class="token string">"auto_create_dns_record_type"</span><span class="token punctuation">:</span> <span class="token string">"&lt;auto_create_dns_record_type>"</span><span class="token punctuation">,</span>
+  <span class="token string">"cdiscovery_file_token"</span><span class="token punctuation">:</span> <span class="token string">"&lt;cdiscovery_file_token>"</span><span class="token punctuation">,</span>
+  <span class="token string">"dns_view_private_ip"</span><span class="token punctuation">:</span> <span class="token string">"&lt;dns_view_private_ip>"</span><span class="token punctuation">,</span>
+  <span class="token string">"dns_view_public_ip"</span><span class="token punctuation">:</span> <span class="token string">"&lt;dns_view_public_ip>"</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/vdiscoverytask"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-435-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-bash-tab" data-language="bash" hidden>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "auto_consolidate_cloud_ea": "&lt;auto_consolidate_cloud_ea>",   "auto_consolidate_managed_tenant": "&lt;auto_consolidate_managed_tenant>",   "auto_consolidate_managed_vm": "&lt;auto_consolidate_managed_vm>",   "auto_create_dns_hostname_template": "&lt;auto_create_dns_hostname_template>",   "auto_create_dns_record_type": "&lt;auto_create_dns_record_type>",   "cdiscovery_file_token": "&lt;cdiscovery_file_token>",   "dns_view_private_ip": "&lt;dns_view_private_ip>",   "dns_view_public_ip": "&lt;dns_view_public_ip>" }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--request</span> POST <span class="token punctuation">\</span>
+  <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/vdiscoverytask"</span>
+</code></pre></div>
+<div id="tabs-435-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-powershell-tab" data-language="powershell" hidden>
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "auto_consolidate_cloud_ea": "&lt;auto_consolidate_cloud_ea>",
+  "auto_consolidate_managed_tenant": "&lt;auto_consolidate_managed_tenant>",
+  "auto_consolidate_managed_vm": "&lt;auto_consolidate_managed_vm>",
+  "auto_create_dns_hostname_template": "&lt;auto_create_dns_hostname_template>",
+  "auto_create_dns_record_type": "&lt;auto_create_dns_record_type>",
+  "cdiscovery_file_token": "&lt;cdiscovery_file_token>",
+  "dns_view_private_ip": "&lt;dns_view_private_ip>",
+  "dns_view_public_ip": "&lt;dns_view_public_ip>"
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/vdiscoverytask"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
+<h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
+<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"vdiscoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Common Cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Invalid field, invalid search modifier, malformed JSON, or unsupported operation.</td>
+<td>Check field names, required fields, and object restrictions.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Missing or incorrect credentials.</td>
+<td>Verify authentication variables and account status.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>User lacks permission for this object or operation.</td>
+<td>Review WAPI user permissions.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Object reference was not found.</td>
+<td>Search again and use the returned <code>_ref</code>.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Appliance-side failure.</td>
+<td>Retry if safe and collect the returned error body for troubleshooting.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
+<p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
+<h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
+<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
+<section id="vdiscoverytask-discovery-task-object">
+<p>This object represents vDiscovery Task.</p>
+<section id="object-reference">
+<h2>Object Reference</h2>
+<p>References to vdiscoverytask are <a href="/getting-started/overview/">object references</a>.</p>
+<p>The <em>name</em> part of a vDiscovery Task  object reference has the following
+components:</p>
+<ul>
+<li><p>The name of the Task.</p></li>
+</ul>
+<p>Example: vdiscoverytask/ZG5zLmNkaXNjb3ZlcnlfdGFzayR0YXNrMTA:task10</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions</h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields</h2>
+<p>These fields are actual members of the object;
+thus, they can be requested by using _return_fields,
+if the fields are readable.</p>
+<p>The basic version of the object contains the field(s): <strong>govcloud_enabled, name, state, sync_child_accounts</strong>.</p>
+<p>The following fields are required to create this object:</p>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Notes</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>auto_consolidate_cloud_ea</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>auto_consolidate_managed_tenant</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>auto_consolidate_managed_vm</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>auto_create_dns_hostname_template</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_create_dns_record_type</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>cdiscovery_file_token</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_view_private_ip</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_view_public_ip</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>domain_name</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>driver_type</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>identity_version</p></td>
+<td><p>The field is required when driver_type is OPENSTACK.</p></td>
+</tr>
+<tr class="row-odd"><td><p>member</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>merge_data</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>name</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>password</p></td>
+<td><p>The field is required when credentials_type is DIRECT.</p></td>
+</tr>
+<tr class="row-odd"><td><p>private_network_view_mapping_policy</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>public_network_view_mapping_policy</p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>selected_regions</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-even"><td><p>service_account_file_token</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>update_metadata</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>use_identity</p></td>
+<td><p>See the field description for more information</p></td>
+</tr>
+<tr class="row-odd"><td><p>username</p></td>
+<td><p>The field is required when credentials_type is DIRECT.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="accounts-list">
+<h3>accounts_list</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.accounts_list">
+accounts_list</dt>
+<dd></dd></dl>
+<p>The AWS Account IDs or GCP Project IDs list associated with this task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The accounts_list cannot be updated.</p>
+<p>accounts_list cannot be written.</p>
+</section>
+<section id="allow-unsecured-connection">
+<h3>allow_unsecured_connection</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.allow_unsecured_connection">
+allow_unsecured_connection</dt>
+<dd></dd></dl>
+<p>Allow unsecured connection over HTTPS and bypass validation
+of the remote SSL certificate.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-consolidate-cloud-ea">
+<h3>auto_consolidate_cloud_ea</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.auto_consolidate_cloud_ea">
+auto_consolidate_cloud_ea</dt>
+<dd></dd></dl>
+<p>Whether to insert or update cloud EAs with discovery data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-consolidate-managed-tenant">
+<h3>auto_consolidate_managed_tenant</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.auto_consolidate_managed_tenant">
+auto_consolidate_managed_tenant</dt>
+<dd></dd></dl>
+<p>Whether to replace managed tenant with discovery tenant
+data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-consolidate-managed-vm">
+<h3>auto_consolidate_managed_vm</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.auto_consolidate_managed_vm">
+auto_consolidate_managed_vm</dt>
+<dd></dd></dl>
+<p>Whether to replace managed virtual machine with discovery vm
+data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-create-dns-hostname-template">
+<h3>auto_create_dns_hostname_template</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.auto_create_dns_hostname_template">
+auto_create_dns_hostname_template</dt>
+<dd></dd></dl>
+<p>Template string used to generate host name.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when auto_create_dns_record is set.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-create-dns-record">
+<h3>auto_create_dns_record</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.auto_create_dns_record">
+auto_create_dns_record</dt>
+<dd></dd></dl>
+<p>Control whether to create or update DNS record using
+discovered data.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="auto-create-dns-record-type">
+<h3>auto_create_dns_record_type</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.auto_create_dns_record_type">
+auto_create_dns_record_type</dt>
+<dd></dd></dl>
+<p>Indicates the type of record to create if the auto create
+DNS record is enabled.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>A_PTR_RECORD</p></li>
+<li><p>HOST_RECORD</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required when auto_create_dns_record is set.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="cdiscovery-file-token">
+<h3>cdiscovery_file_token</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.cdiscovery_file_token">
+cdiscovery_file_token</dt>
+<dd></dd></dl>
+<p>The AWS account IDs or GCP Project IDs file’s token.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The cdiscovery_file_token is required if multiple_accounts_sync_policy is set to UPLOAD</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="comment">
+<h3>comment</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.comment">
+comment</dt>
+<dd></dd></dl>
+<p>Comment on the task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="credentials-type">
+<h3>credentials_type</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.credentials_type">
+credentials_type</dt>
+<dd></dd></dl>
+<p>Credentials type used for connecting to the cloud management
+platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>DIRECT</p></li>
+<li><p>INDIRECT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="dns-view-private-ip">
+<h3>dns_view_private_ip</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.dns_view_private_ip">
+dns_view_private_ip</dt>
+<dd></dd></dl>
+<p>The DNS view name for private IPs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>If you configure this option, you must also set update_dns_view_private_ip to True. Otherwise, set update_dns_view_private_ip to False.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="dns-view-public-ip">
+<h3>dns_view_public_ip</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.dns_view_public_ip">
+dns_view_public_ip</dt>
+<dd></dd></dl>
+<p>The DNS view name for public IPs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>If you configure this option, you must also set update_dns_view_public_ip to True. Otherwise, set update_dns_view_public_ip to False.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="domain-name">
+<h3>domain_name</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.domain_name">
+domain_name</dt>
+<dd></dd></dl>
+<p>The name of the domain to use with keystone v3.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when identity_version is KEYSTONE_V3.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="driver-type">
+<h3>driver_type</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.driver_type">
+driver_type</dt>
+<dd></dd></dl>
+<p>Type of discovery driver.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>AWS</p></li>
+<li><p>AZURE</p></li>
+<li><p>GCP</p></li>
+<li><p>OPENSTACK</p></li>
+<li><p>VMWARE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="enable-filter">
+<h3>enable_filter</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.enable_filter">
+enable_filter</dt>
+<dd></dd></dl>
+<p>Enable filter for cloud discovery task</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="enabled">
+<h3>enabled</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.enabled">
+enabled</dt>
+<dd></dd></dl>
+<p>Whether to enabled the cloud discovery or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>True</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="fqdn-or-ip">
+<h3>fqdn_or_ip</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.fqdn_or_ip">
+fqdn_or_ip</dt>
+<dd></dd></dl>
+<p>FQDN or IP of the cloud management platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="govcloud-enabled">
+<h3>govcloud_enabled</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.govcloud_enabled">
+govcloud_enabled</dt>
+<dd></dd></dl>
+<p>Indicates if gov cloud is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The govcloud_enabled is part of the base object.</p>
+</section>
+<section id="identity-version">
+<h3>identity_version</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.identity_version">
+identity_version</dt>
+<dd></dd></dl>
+<p>Identity service version.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>KEYSTONE_V2</p></li>
+<li><p>KEYSTONE_V3</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required when driver_type is OPENSTACK.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="last-run">
+<h3>last_run</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.last_run">
+last_run</dt>
+<dd></dd></dl>
+<p>Timestamp of last run.</p>
+<p><strong>Type</strong></p>
+<p>Timestamp.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The last_run cannot be updated.</p>
+<p>last_run cannot be written.</p>
+</section>
+<section id="member">
+<h3>member</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.member">
+member</dt>
+<dd></dd></dl>
+<p>Member on which cloud discovery will be run.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="merge-data">
+<h3>merge_data</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.merge_data">
+merge_data</dt>
+<dd></dd></dl>
+<p>Whether to replace the old data with new or not.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="multiple-accounts-sync-policy">
+<h3>multiple_accounts_sync_policy</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.multiple_accounts_sync_policy">
+multiple_accounts_sync_policy</dt>
+<dd></dd></dl>
+<p>Discover all child accounts or Upload child account ids to discover..</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>DISCOVER</p></li>
+<li><p>UPLOAD</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>DISCOVER</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="name">
+<h3>name</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.name">
+name</dt>
+<dd></dd></dl>
+<p>Name of this cloud discovery task. Uniquely identify a task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The name is part of the base object.</p>
+</section>
+<section id="network-filter">
+<h3>network_filter</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.network_filter">
+network_filter</dt>
+<dd></dd></dl>
+<p>Options to filter the networks in cdiscovery task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>EXCLUDE</p></li>
+<li><p>INCLUDE</p></li>
+<li><p>NONE</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>NONE</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="network-list">
+<h3>network_list</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.network_list">
+network_list</dt>
+<dd></dd></dl>
+<p>List of networks to filter in cdiscovery task.</p>
+<p><strong>Type</strong></p>
+<p>String array.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="password">
+<h3>password</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.password">
+password</dt>
+<dd></dd></dl>
+<p>Password used for connecting to the cloud management platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when credentials_type is DIRECT.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>password is not readable.</p>
+</section>
+<section id="port">
+<h3>port</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.port">
+port</dt>
+<dd></dd></dl>
+<p>Connection port used for connecting to the cloud management
+platform.</p>
+<p><strong>Type</strong></p>
+<p>Unsigned integer.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>443</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul>
+</section>
+<section id="private-network-view">
+<h3>private_network_view</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.private_network_view">
+private_network_view</dt>
+<dd></dd></dl>
+<p>Network view for private IPs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="private-network-view-mapping-policy">
+<h3>private_network_view_mapping_policy</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.private_network_view_mapping_policy">
+private_network_view_mapping_policy</dt>
+<dd></dd></dl>
+<p>Mapping policy for the network view for private IPs in
+discovery data.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>AUTO_CREATE</p></li>
+<li><p>DIRECT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="protocol">
+<h3>protocol</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.protocol">
+protocol</dt>
+<dd></dd></dl>
+<p>Connection protocol used for connecting to the cloud
+management platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>HTTP</p></li>
+<li><p>HTTPS</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The default value is <em>HTTPS</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="public-network-view">
+<h3>public_network_view</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.public_network_view">
+public_network_view</dt>
+<dd></dd></dl>
+<p>Network view for public IPs.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="public-network-view-mapping-policy">
+<h3>public_network_view_mapping_policy</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.public_network_view_mapping_policy">
+public_network_view_mapping_policy</dt>
+<dd></dd></dl>
+<p>Mapping policy for the network view for public IPs in
+discovery data.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>AUTO_CREATE</p></li>
+<li><p>DIRECT</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="role-arn">
+<h3>role_arn</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.role_arn">
+role_arn</dt>
+<dd></dd></dl>
+<p>Role ARN for syncing child accounts; maximum 128 characters.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>empty</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="scheduled-run">
+<h3>scheduled_run</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.scheduled_run">
+scheduled_run</dt>
+<dd></dd></dl>
+<p>Schedule setting for cloud discovery task.</p>
+<p><strong>Type</strong></p>
+<p>A/An <a href="/reference/structs/">Schedule Setting</a> struct.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="selected-regions">
+<h3>selected_regions</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.selected_regions">
+selected_regions</dt>
+<dd></dd></dl>
+<p>String containing selected regions for discovery in comma separated format.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p>Values with leading or trailing white space are not valid for this field.</p>
+<p><strong>Create</strong></p>
+<p>selected_regions is required when the driver_type is AWS.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="service-account-file">
+<h3>service_account_file</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.service_account_file">
+service_account_file</dt>
+<dd></dd></dl>
+<p>The service_account_file for GCP.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+<section id="service-account-file-token">
+<h3>service_account_file_token</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.service_account_file_token">
+service_account_file_token</dt>
+<dd></dd></dl>
+<p>Service account file’s token.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The service_account_file token is required for GCP vdiscovery jobs</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="state">
+<h3>state</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.state">
+state</dt>
+<dd></dd></dl>
+<p>Current state of this task.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<dl>
+<dt>Valid values are:</dt><dd><ul>
+<li><p>CANCEL_COMPLETE</p></li>
+<li><p>CANCEL_PENDING</p></li>
+<li><p>COMPLETE</p></li>
+<li><p>ERROR</p></li>
+<li><p>IDLE</p></li>
+<li><p>READY</p></li>
+<li><p>RUNNING</p></li>
+<li><p>WARNING</p></li>
+</ul>
+</dd>
+</dl>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The state is part of the base object.</p>
+<p>The state cannot be updated.</p>
+<p>state cannot be written.</p>
+</section>
+<section id="state-msg">
+<h3>state_msg</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.state_msg">
+state_msg</dt>
+<dd></dd></dl>
+<p>State message of the complete discovery process.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+<p><strong>Notes</strong></p>
+<p>The state_msg cannot be updated.</p>
+<p>state_msg cannot be written.</p>
+</section>
+<section id="sync-child-accounts">
+<h3>sync_child_accounts</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.sync_child_accounts">
+sync_child_accounts</dt>
+<dd></dd></dl>
+<p>Synchronizing child accounts is enabled or disabled.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>False</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+<p><strong>Notes</strong></p>
+<p>The sync_child_accounts is part of the base object.</p>
+</section>
+<section id="update-dns-view-private-ip">
+<h3>update_dns_view_private_ip</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.update_dns_view_private_ip">
+update_dns_view_private_ip</dt>
+<dd></dd></dl>
+<p>If set to true, the appliance uses a specific DNS view for
+private IPs.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="update-dns-view-public-ip">
+<h3>update_dns_view_public_ip</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.update_dns_view_public_ip">
+update_dns_view_public_ip</dt>
+<dd></dd></dl>
+<p>If set to true, the appliance uses a specific DNS view for
+public IPs.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The default value is <em>undefined</em>.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="update-metadata">
+<h3>update_metadata</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.update_metadata">
+update_metadata</dt>
+<dd></dd></dl>
+<p>Whether to update metadata as a result of this network
+discovery.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required on creation.</p>
+<p><strong>Search</strong></p>
+<p>The field is not available for search.</p>
+</section>
+<section id="use-identity">
+<h3>use_identity</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.use_identity">
+use_identity</dt>
+<dd></dd></dl>
+<p>If set true, all keystone connection will use “/identity”
+endpoint and port value will be ignored.</p>
+<p><strong>Type</strong></p>
+<p>Bool.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when driver_type is OPENSTACK. The default value is False</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul>
+</section>
+<section id="username">
+<h3>username</h3>
+<dl class="wapi attribute">
+<dt id="vdiscoverytask.username">
+username</dt>
+<dd></dd></dl>
+<p>Username used for connecting to the cloud management platform.</p>
+<p><strong>Type</strong></p>
+<p>String.</p>
+<p><strong>Create</strong></p>
+<p>The field is required when credentials_type is DIRECT.</p>
+<p><strong>Search</strong></p>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul>
+</section>
+</section>
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="vdiscovery-control">
+<h3>vdiscovery_control</h3>
+<p>This function provides the following control to a cloud
+discovery task : start a task and cancel a task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “START”, “CANCEL” )
+Action being requested.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+<section id="fields-list">
+<h2>Fields List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+<col />
+<col />
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Req</p></th>
+<th class="head"><p>R/O</p></th>
+<th class="head"><p>Base</p></th>
+<th class="head"><p>Search</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>accounts_list</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>allow_unsecured_connection</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_consolidate_cloud_ea</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>auto_consolidate_managed_tenant</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_consolidate_managed_vm</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>auto_create_dns_hostname_template</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>auto_create_dns_record</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>auto_create_dns_record_type</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>cdiscovery_file_token</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>comment</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>credentials_type</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>dns_view_private_ip</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>dns_view_public_ip</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>domain_name</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>driver_type</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>enable_filter</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>fqdn_or_ip</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>govcloud_enabled</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>identity_version</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>last_run</p></td>
+<td><p>Timestamp</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>member</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>merge_data</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>multiple_accounts_sync_policy</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>name</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>network_filter</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>network_list</p></td>
+<td><p>[String]</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>password</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>port</p></td>
+<td><p>Unsigned int</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>! &lt; = &gt;</p></td>
+</tr>
+<tr class="row-odd"><td><p>private_network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>private_network_view_mapping_policy</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>protocol</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>public_network_view</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>public_network_view_mapping_policy</p></td>
+<td><p>String</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>role_arn</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-odd"><td><p>scheduled_run</p></td>
+<td><p>struct</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-even"><td><p>selected_regions</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>service_account_file</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+<tr class="row-even"><td><p>service_account_file_token</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>state</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>state_msg</p></td>
+<td><p>String</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>sync_child_accounts</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>Y</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>update_dns_view_private_ip</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-odd"><td><p>update_dns_view_public_ip</p></td>
+<td><p>Bool</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>update_metadata</p></td>
+<td><p>Bool</p></td>
+<td><p>Y</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>N/A</p></td>
+</tr>
+<tr class="row-odd"><td><p>use_identity</p></td>
+<td><p>Bool</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>=</p></td>
+</tr>
+<tr class="row-even"><td><p>username</p></td>
+<td><p>String</p></td>
+<td><p>Y*</p></td>
+<td><p>N</p></td>
+<td><p>N</p></td>
+<td><p>: = ~</p></td>
+</tr>
+</tbody>
+</table>
+<p>* Required in some cases, see detailed field description above.</p>
+</section>
+</section>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <script src="/pagefind/pagefind-ui.js" defer></script>
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/tabs.js" defer></script>
+    <script src="/assets/js/copy-code.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>

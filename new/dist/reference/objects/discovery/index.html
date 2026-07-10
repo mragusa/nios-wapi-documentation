@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>discovery : Discovery object. | Infoblox WAPI Docs</title>
+    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/assets/css/tokens.css">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/docs.css">
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Guides</p>
+          <a href="/getting-started/overview/">Overview</a>
+          <a href="/getting-started/authentication/">Authentication</a>
+          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+          <a href="/getting-started/errors/">Errors</a>
+          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
+          <a href="/getting-started/object-references/">Object References</a>
+          <p class="nav-heading">Workflows</p>
+          <a href="/workflows/networks/">Networks</a>
+          <a href="/workflows/dns-records/">DNS Records</a>
+          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <p class="nav-heading">Reference</p>
+          <a href="/reference/objects/">Object Index</a>
+          <a href="/reference/glossary/">Glossary</a>
+          <a href="/reference/restrictions/">Restrictions</a>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page object-page" data-pagefind-body>
+  <header class="page-header endpoint-header">
+    <p class="eyebrow">Object Reference</p>
+    <h1>discovery: Discovery object</h1>
+    <p class="lead">This object can be used to control the Network Insight functionality of the appliance.</p>
+    <dl class="endpoint-summary">
+      <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/discovery</code></dd></div>
+      <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
+      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/discovery.html</code></dd></div>
+    </dl>
+  </header>
+  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+<p>This object can be used to control the Network Insight functionality of the appliance.</p>
+<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/discovery</code></td>
+<td>Search or list objects of this type.</td>
+</tr>
+<tr>
+<td>GET</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Read one object returned by a previous search.</td>
+</tr>
+<tr>
+<td>POST</td>
+<td><code>/wapi/v2.13.7/discovery</code></td>
+<td>Not supported for this object.</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Not supported for this object.</td>
+</tr>
+<tr>
+<td>DELETE</td>
+<td><code>/wapi/v2.13.7/{object-reference}</code></td>
+<td>Not supported for this object.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
+<p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+<h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
+<p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
+<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-66-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-66-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-66-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-66-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-66-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-66-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-66-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-66-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-66-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery?_return_fields%2B=comment&amp;_max_results=25"</span>
+</code></pre></div>
+<div id="tabs-66-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-python-tab" data-language="python" hidden>
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
+username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
+password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+
+url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/discovery"</span></span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
+    url<span class="token punctuation">,</span>
+    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-66-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-bash-tab" data-language="bash" hidden>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+
+<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+</code></pre></div>
+<div id="tabs-66-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-powershell-tab" data-language="powershell" hidden>
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/discovery?_return_fields%2B=comment&amp;_max_results=25"</span>
+
+<span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">catch</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
+    <span class="token keyword">throw</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</div>
+<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
+<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery/&lt;object-reference>"</span><span class="token punctuation">,</span>
+    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Common Cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Invalid field, invalid search modifier, malformed JSON, or unsupported operation.</td>
+<td>Check field names, required fields, and object restrictions.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Missing or incorrect credentials.</td>
+<td>Verify authentication variables and account status.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>User lacks permission for this object or operation.</td>
+<td>Review WAPI user permissions.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Object reference was not found.</td>
+<td>Search again and use the returned <code>_ref</code>.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Appliance-side failure.</td>
+<td>Retry if safe and collect the returned error body for troubleshooting.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
+<p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
+<h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
+<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
+<section id="discovery-discovery-object">
+<p>This object can be used to control the Network Insight functionality of the
+appliance.</p>
+<section id="object-reference">
+<h2>Object Reference</h2>
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
+</section>
+<section id="restrictions">
+<h2>Restrictions</h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+</section>
+<section id="fields">
+<h2>Fields</h2>
+<p>The object does not support any fields.</p>
+</section>
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="clear-network-port-assignment">
+<h3>clear_network_port_assignment</h3>
+<p>This function is used to clear a network port assignment on a device.</p>
+<p>This function must always be executed as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>network_deprovision_info</strong> ( A/An <a href="/reference/structs/">Network Deprovision Info</a> struct array. ). This parameter is mandatory.
+The list of Network Deprovision Info structs, which contains
+information about interface and network for de-provisioning.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="control-switch-port">
+<h3>control_switch_port</h3>
+<p>This function is used to configure the interface of a given switch
+device.</p>
+<p>This function is used for both the Port Configuration and Device
+Interface Port Control for the IPAM IP Address object.</p>
+<p>This function must always be executed as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>port_configs</strong> ( A/An <a href="/reference/structs/">Port Control info</a> struct array. ). This parameter is mandatory.
+The list of port control configuration information.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="discovery-data-conversion">
+<h3>discovery_data_conversion</h3>
+<p>Use this function to convert multiple unmanaged objects into
+managed objects.</p>
+<p>You can execute this function as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>addresses</strong> ( An array of the following objects: <a href="#legacy-link-">ipv4address</a>, <a href="#legacy-link-">ipv6address</a>. ). This parameter is mandatory.
+The list of IPv4 and IPv6 addresses, referring to the
+unmanaged Discovery Data.</p>
+<p><strong>attributes</strong> ( A/An <a href="/reference/structs/">Discovery Data Conversion attributes</a> struct. )
+The set of attributes that will override the
+default values of the target objects.
+The default value is “{}”.</p>
+<p><strong>extensible_attributes</strong> ( String. )
+The set of extensible attributes that will be associated
+with the target objects.
+The default value is “{}”.</p>
+<p><strong>type</strong> ( String. Valid values are: “HOST_RECORD”, “FIXED_ADDRESS”, “IPV6_FIXED_ADDRESS”, “A_AND_PTR_RECORD”, “AAAA_AND_PTR_RECORD” ). This parameter is mandatory.
+The record type of the target objects.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>results</strong> ( A/An <a href="/reference/structs/">Discovery Data Conversion result</a> struct array. )
+The list of Discovery Data conversion results for each
+processed object.</p>
+</section>
+<section id="get-device-support-info">
+<h3>get_device_support_info</h3>
+<p>Use this function to get such information about device as device
+support statuses and device support info.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>device</strong> ( String. ). This parameter is mandatory.
+A reference of the device for which device support information
+should be retrieved.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>device_data_collection_status</strong> ( A/An <a href="/reference/structs/">Device Data Collection Status struct</a> struct array. )
+Array of device data statuses.</p>
+<p><strong>device_support_info</strong> ( A/An <a href="/reference/structs/">Device Support Info struct</a> struct array. )
+Array of device support info.</p>
+</section>
+<section id="get-job-devices">
+<h3>get_job_devices</h3>
+<p>This function is used to get the list of devices on which the Network
+Insight job is being processed.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>task</strong> ( String. ). This parameter is mandatory.
+The scheduled task reference of the Network Insight job.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>devices</strong> ( A/An <a href="#legacy-link-">discovery:device</a> object array. )
+The list of the devices on which jobs are executing.</p>
+</section>
+<section id="get-job-process-details">
+<h3>get_job_process_details</h3>
+<p>This function is used to get Network Insight job proecssing logs for a
+given task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>device</strong> ( String. ). This parameter is mandatory.
+A reference to a RESTful API Device object.</p>
+<p><strong>start_line</strong> ( Unsigned integer. ). This parameter is mandatory.
+The start line of the stream.</p>
+<p><strong>task</strong> ( String. ). This parameter is mandatory.
+The scheduled task reference of the Network Insight job.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>details</strong> ( A/An <a href="/reference/structs/">Discovery Job Process Details</a> struct. )
+The job process details.</p>
+</section>
+<section id="import-device-support-bundle">
+<h3>import_device_support_bundle</h3>
+<p>Use this function to import the device support file to the Infoblox
+appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>filename</strong> ( String. ). This parameter is mandatory.
+Name of the file as displayed to the user.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="modify-sdn-assignment">
+<h3>modify_sdn_assignment</h3>
+<p>Use this function to assign a list of SDN networks to the network view.
+Can be called only if networks_mapping_policy parameter
+of advanced_sdn_polling_settings structure in discovery:gridproperties
+object is RULE_BASED</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>mode</strong> ( String. Valid values are: “ASSIGN”, “UNASSIGN” ). This parameter is mandatory.
+SDN network membership modification mode.</p>
+<p><strong>network_view</strong> ( String. ). This parameter is mandatory.
+The name of the network view to which a list of the
+SDN networks should be assign (unassign).</p>
+<p><strong>sdn_networks</strong> ( A/An <a href="#legacy-link-">discovery:sdnnetwork</a> object array. ). This parameter is mandatory.
+The list of SDN networks that will be assigned/unassigned
+to the network view.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="modify-vrf-assignment">
+<h3>modify_vrf_assignment</h3>
+<p>Use this function to assign a list of VRFs to the network view.</p>
+<p>You can execute this function as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>mode</strong> ( String. Valid values are: “ASSIGN”, “UNASSIGN” ). This parameter is mandatory.
+VRF membership modification mode.</p>
+<p><strong>network_view</strong> ( String. ). This parameter is mandatory.
+The name of the network view to which a list of the virtual
+networks (VRFs) should be assign (unassign).</p>
+<p><strong>vrfs</strong> ( A/An <a href="#legacy-link-">discovery:vrf</a> object array. ). This parameter is mandatory.
+The list of VRFs that will be assigned/unassigned
+to the network view.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="provision-network-dhcp-relay">
+<h3>provision_network_dhcp_relay</h3>
+<p>This function is used to provision the network with an interface and to
+assign a default router IP address on a device.</p>
+<p>This function must always be executed as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>enable_dhcp_relay</strong> ( Bool. ). This parameter is mandatory.
+If set to True, the IP address of the DHCP member that was assigned to
+this network will be configured on the device. If set to False, the IP
+address will be removed.</p>
+<p><strong>interfaces</strong> ( A/An <a href="#legacy-link-">discovery:deviceinterface</a> object array. ). This parameter is mandatory.
+A list of references to a RESTful API Inteface object of the device to
+which the DHCP forwarding information is pushed.</p>
+<p><strong>parent</strong> ( String. ). This parameter is mandatory.
+A reference to the RESTful API Network object on which the port is
+provisioned.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="provision-network-port">
+<h3>provision_network_port</h3>
+<p>This function is used to provision the network with an interface and to
+assign default a router ip address on a device.</p>
+<p>This function must always be executed as a scheduled task.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>device</strong> ( String. )
+A reference to the RESTful API Device object on which the port is
+configured.</p>
+<p><strong>enable_dhcp_relay</strong> ( Bool. )
+Determines whether DHCP member’s IP address assigned to this network
+will be configured on device.</p>
+<p><strong>interface</strong> ( String. )
+A reference to the RESTful API Interface object of the given device.</p>
+<p><strong>network</strong> ( String. ). This parameter is mandatory.
+The network address, in <a href="/reference/glossary/">IPv4 Address</a>/<a href="/reference/glossary/">CIDR</a> or
+<a href="/reference/glossary/">IPv6 Address</a>/<a href="/reference/glossary/">CIDR</a> format.</p>
+<p><strong>network_view</strong> ( String. ). This parameter is mandatory.
+The name of the network view in which this network resides.</p>
+<p><strong>router_ip</strong> ( String. ). This parameter is mandatory.
+The <a href="/reference/glossary/">IPv4 Address</a> or <a href="/reference/glossary/">IPv6 Address</a> of the router
+to be configured.</p>
+<p><strong>vlan_info</strong> ( A/An <a href="/reference/structs/">VLAN information</a> struct. )
+The VLAN information if the interface object reference is not provided.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+</section>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <script src="/pagefind/pagefind-ui.js" defer></script>
+    <script src="/assets/js/theme.js" defer></script>
+    <script src="/assets/js/tabs.js" defer></script>
+    <script src="/assets/js/copy-code.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+    <script src="/assets/js/main.js" defer></script>
+  </body>
+</html>
