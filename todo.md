@@ -54,6 +54,8 @@
 - [x] Add language tabs for cURL, Python, Bash, and PowerShell.
 - [x] Add copy-to-clipboard controls.
 - [x] Add keyboard support for tabs and navigation controls.
+- [x] Add `file://` search fallback messaging and local-server Pagefind loading from bundle-relative paths.
+- [x] Make code examples readable without JavaScript by hiding inactive tabs only after JavaScript initializes.
 
 ## Testing
 
@@ -65,6 +67,9 @@
 - [x] Run accessibility smoke checks.
 - [x] Run JavaScript interaction smoke checks.
 - [x] Run secret scan over source and generated output.
+- [x] Validate direct filesystem entry points and nested page asset resolution.
+- [x] Validate serving the portable `new/` directory with a simple local static server.
+- [x] Add offline portability checks for root-relative URLs, external runtime links, hard-coded lab IPs, and broken same-page anchors.
 - [ ] Optionally run live read-only schema validation with environment variables.
 
 ## Documentation
@@ -72,6 +77,7 @@
 - [x] Add `new/README.md` with build, preview, and validation commands.
 - [x] Document content conventions and example standards.
 - [x] Document live validation safety model.
+- [x] Document direct-file fallback behavior and portable local-server preview.
 - [x] Keep `changelog.md` current.
 
 ## Git Review

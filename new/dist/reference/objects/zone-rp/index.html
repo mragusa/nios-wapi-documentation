@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>zone_rp : DNS Response Policy Zone object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/zone_rp</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/zone_rp.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/zone_rp.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -135,7 +137,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_rp?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-450-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-python-tab" data-language="python" hidden>
+<div id="tabs-450-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -156,7 +158,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-450-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-bash-tab" data-language="bash" hidden>
+<div id="tabs-450-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -171,7 +173,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-450-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-450-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -205,7 +207,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "fqdn": "&lt;fqdn>",   "substitute_name": "&lt;substitute_name>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_rp"</span>
 </code></pre></div>
-<div id="tabs-451-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-python-tab" data-language="python" hidden>
+<div id="tabs-451-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -223,7 +225,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-451-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-bash-tab" data-language="bash" hidden>
+<div id="tabs-451-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -236,7 +238,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_rp"</span>
 </code></pre></div>
-<div id="tabs-451-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-451-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "fqdn": "&lt;fqdn>",
@@ -315,7 +317,7 @@ updates to other Grid members.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
 <dl>
-<dt>References to zone_rp are <a href="/getting-started/overview/">object references</a>.</dt><dd><p>The <em>name</em> part of a DNS Response Policy Zone object reference has
+<dt>References to zone_rp are <a href="../../../getting-started/overview/index.html">object references</a>.</dt><dd><p>The <em>name</em> part of a DNS Response Policy Zone object reference has
 the following components:</p>
 <blockquote><ul>
 <li><p>FQDN of the zone</p></li>
@@ -330,7 +332,7 @@ the following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 </section>
@@ -449,14 +451,14 @@ extattrs</dt>
 <dd></dd></dl>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Type</strong></p>
 <p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 </section>
 <section id="external-primaries">
 <h3>external_primaries</h3>
@@ -466,7 +468,7 @@ external_primaries</dt>
 <dd></dd></dl>
 <p>The list of external primary servers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">External Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -482,7 +484,7 @@ external_secondaries</dt>
 <dd></dd></dl>
 <p>The list of external secondary servers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">External Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -498,7 +500,7 @@ fireeye_rule_mapping</dt>
 <dd></dd></dl>
 <p>Rules to map fireeye alerts.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Fireeye Rule Mapping</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Fireeye Rule Mapping</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Search</strong></p>
@@ -510,7 +512,7 @@ fireeye_rule_mapping</dt>
 <dt id="zone_rp.fqdn">
 fqdn</dt>
 <dd></dd></dl>
-<p>The name of this DNS zone in <a href="/reference/glossary/">FQDN</a>
+<p>The name of this DNS zone in <a href="../../glossary/index.html">FQDN</a>
 format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -535,7 +537,7 @@ grid_primary</dt>
 <dd></dd></dl>
 <p>The grid primary servers for this zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Member Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Member Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -552,7 +554,7 @@ grid_secondaries</dt>
 <p>The list with Grid members that
 are secondary servers for this zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Member Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Member Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -608,7 +610,7 @@ When this is set to False, the logging is disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>log_rpz is associated with the field <a href="#legacy-link-#zone-rp-use-log-rpz">use_log_rpz</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>log_rpz is associated with the field <a href="#migrated-reference">use_log_rpz</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="mask-prefix">
 <h3>mask_prefix</h3>
@@ -634,7 +636,7 @@ member_soa_mnames</dt>
 <dd></dd></dl>
 <p>The list of per-member SOA MNAME information.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Per-master SOA MNAME Information</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Per-master SOA MNAME Information</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -650,7 +652,7 @@ member_soa_serials</dt>
 <dd></dd></dl>
 <p>The list of per-member SOA serial information.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Per-master SOA Serial Information</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Per-master SOA Serial Information</a> struct array.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -764,7 +766,7 @@ record_name_policy</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>record_name_policy is associated with the field <a href="#legacy-link-#zone-rp-use-record-name-policy">use_record_name_policy</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>record_name_policy is associated with the field <a href="#migrated-reference">use_record_name_policy</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="rpz-drop-ip-rule-enabled">
 <h3>rpz_drop_ip_rule_enabled</h3>
@@ -781,7 +783,7 @@ less than the specified minimum prefix length.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_enabled is associated with the field <a href="#legacy-link-#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_drop_ip_rule_enabled is associated with the field <a href="#migrated-reference">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="rpz-drop-ip-rule-min-prefix-length-ipv4">
 <h3>rpz_drop_ip_rule_min_prefix_length_ipv4</h3>
@@ -799,7 +801,7 @@ minimum IPv4 prefix length.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="#legacy-link-#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="#migrated-reference">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="rpz-drop-ip-rule-min-prefix-length-ipv6">
 <h3>rpz_drop_ip_rule_min_prefix_length_ipv6</h3>
@@ -817,7 +819,7 @@ minimum IPv6 prefix length.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="#legacy-link-#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="#migrated-reference">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="rpz-last-updated-time">
 <h3>rpz_last_updated_time</h3>
@@ -974,7 +976,7 @@ This value is the number of seconds that data is cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_default_ttl is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_default_ttl is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-email">
 <h3>soa_email</h3>
@@ -992,7 +994,7 @@ This value can be in unicode format.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_email is associated with the field <a href="#legacy-link-#zone-rp-use-soa-email">use_soa_email</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_email is associated with the field <a href="#migrated-reference">use_soa_email</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-expire">
 <h3>soa_expire</h3>
@@ -1011,7 +1013,7 @@ one week.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_expire is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_expire is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-negative-ttl">
 <h3>soa_negative_ttl</h3>
@@ -1029,7 +1031,7 @@ Not Respond” responses.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_negative_ttl is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_negative_ttl is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-refresh">
 <h3>soa_refresh</h3>
@@ -1047,7 +1049,7 @@ is current, and retrieve fresh data if it is not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_refresh is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_refresh is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-retry">
 <h3>soa_retry</h3>
@@ -1065,7 +1067,7 @@ failure between the two servers occurs.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_retry is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_retry is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-serial-number">
 <h3>soa_serial_number</h3>
@@ -1629,11 +1631,19 @@ The operation to perform.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

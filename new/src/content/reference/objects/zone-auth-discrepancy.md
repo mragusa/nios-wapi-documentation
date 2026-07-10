@@ -4,7 +4,7 @@ title: "zone_auth_discrepancy : Zone discrepancy information object."
 objectName: "zone_auth_discrepancy"
 objectTitle: "Zone discrepancy information object"
 description: "This object contains information about discrepancies found when performing a DNS integrity check for a zone."
-sourcePath: "current/10.113.21.71/wapidoc/objects/zone_auth_discrepancy.html"
+sourcePath: "objects/zone_auth_discrepancy.html"
 permalink: "/reference/objects/zone-auth-discrepancy/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-445-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-445-python-tab" data-language="python" hidden>
+<div id="tabs-445-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-445-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-445-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-445-bash-tab" data-language="bash" hidden>
+<div id="tabs-445-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-445-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-445-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-445-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-445-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-445-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -182,7 +182,7 @@ following components:</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

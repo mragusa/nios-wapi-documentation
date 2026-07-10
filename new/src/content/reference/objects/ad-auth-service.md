@@ -4,7 +4,7 @@ title: "ad_auth_service : Active Directory Authentication Service object."
 objectName: "ad_auth_service"
 objectTitle: "Active Directory Authentication Service object"
 description: "This object allows you to specify an Active Directory (AD) authentication method and the AD authentication servers that Infoblox uses to authenticate administrators."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ad_auth_service.html"
+sourcePath: "objects/ad_auth_service.html"
 permalink: "/reference/objects/ad-auth-service/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-6-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-python-tab" data-language="python" hidden>
+<div id="tabs-6-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-6-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-bash-tab" data-language="bash" hidden>
+<div id="tabs-6-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-6-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-6-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-7-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-7-python-tab" data-language="python" hidden>
+<div id="tabs-7-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-7-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-7-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-7-bash-tab" data-language="bash" hidden>
+<div id="tabs-7-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-7-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-7-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-7-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-7-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-7-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

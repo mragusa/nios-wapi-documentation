@@ -4,7 +4,7 @@ title: "record:caa : DNS CAA record object."
 objectName: "record:caa"
 objectTitle: "DNS CAA record object"
 description: "The Certification Authority Authorization (CAA) DNS resource record (RR) is used to specify which certificate authorities (CAs) are allowed to issue certificates for a domain. For further details see RFC-6844."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.caa.html"
+sourcePath: "objects/record.caa.html"
 permalink: "/reference/objects/record-caa/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-294-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-294-python-tab" data-language="python" hidden>
+<div id="tabs-294-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-294-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-294-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-294-bash-tab" data-language="bash" hidden>
+<div id="tabs-294-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-294-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-294-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-294-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-294-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-294-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-295-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-295-python-tab" data-language="python" hidden>
+<div id="tabs-295-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-295-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-295-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-295-bash-tab" data-language="bash" hidden>
+<div id="tabs-295-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-295-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-295-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-295-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-295-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-295-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -615,7 +615,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-caa-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

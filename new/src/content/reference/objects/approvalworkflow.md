@@ -4,7 +4,7 @@ title: "approvalworkflow : The approval workflow object."
 objectName: "approvalworkflow"
 objectTitle: "The approval workflow object"
 description: "The approval workflow object supports routing certain core network service tasks submitted by an admin group to another approval. You can add an admin group to an approval workflow and define the group as a submitter or an approver group. You can also define when and to whom e-mail notifications must be sent, and configure options such as whether the submitters or approvers must enter a comment or a ticket number when they submit tasks for approval. Approval workflows are useful when you want to control tasks that require reviews."
-sourcePath: "current/10.113.21.71/wapidoc/objects/approvalworkflow.html"
+sourcePath: "objects/approvalworkflow.html"
 permalink: "/reference/objects/approvalworkflow/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-18-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-python-tab" data-language="python" hidden>
+<div id="tabs-18-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-18-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-bash-tab" data-language="bash" hidden>
+<div id="tabs-18-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-18-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-18-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-19-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-python-tab" data-language="python" hidden>
+<div id="tabs-19-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-19-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-bash-tab" data-language="bash" hidden>
+<div id="tabs-19-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-19-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-19-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

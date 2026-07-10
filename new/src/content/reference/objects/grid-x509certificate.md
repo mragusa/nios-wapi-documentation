@@ -4,7 +4,7 @@ title: "grid:x509certificate : X509Certificate object."
 objectName: "grid:x509certificate"
 objectTitle: "X509Certificate object"
 description: "In the X.509 system, a certification authority issues a certificate binding a public key to a particular distinguished name in the X.500 tradition, or to an alternative name such as an e-mail address or a DNS entry."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.x509certificate.html"
+sourcePath: "objects/grid.x509certificate.html"
 permalink: "/reference/objects/grid-x509certificate/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-167-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-python-tab" data-language="python" hidden>
+<div id="tabs-167-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-167-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-bash-tab" data-language="bash" hidden>
+<div id="tabs-167-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-167-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-167-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -182,7 +182,7 @@ following components:</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

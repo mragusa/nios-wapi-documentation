@@ -4,7 +4,7 @@ title: "upgradegroup : Upgrade group object."
 objectName: "upgradegroup"
 objectTitle: "Upgrade group object"
 description: "To minimize the impact of Grid upgrades on system operations, you can organize members into upgrade groups and schedule their software distributions. The upgrade group object provides configuration of upgrade and software distribution for members included in the upgrade group."
-sourcePath: "current/10.113.21.71/wapidoc/objects/upgradegroup.html"
+sourcePath: "objects/upgradegroup.html"
 permalink: "/reference/objects/upgradegroup/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-429-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-429-python-tab" data-language="python" hidden>
+<div id="tabs-429-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-429-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-429-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-429-bash-tab" data-language="bash" hidden>
+<div id="tabs-429-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-429-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-429-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-429-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-429-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-429-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-430-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-430-python-tab" data-language="python" hidden>
+<div id="tabs-430-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-430-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-430-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-430-bash-tab" data-language="bash" hidden>
+<div id="tabs-430-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-430-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-430-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-430-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-430-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-430-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

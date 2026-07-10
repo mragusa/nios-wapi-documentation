@@ -4,7 +4,7 @@ title: "dtc:monitor:tcp : DTC TCP monitor object."
 objectName: "dtc:monitor:tcp"
 objectTitle: "DTC TCP monitor object"
 description: "The DTC TCP monitor object is used to determine the health of a server by evaluating the response to a TCP request."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.monitor.tcp.html"
+sourcePath: "objects/dtc.monitor.tcp.html"
 permalink: "/reference/objects/dtc-monitor-tcp/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-91-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-python-tab" data-language="python" hidden>
+<div id="tabs-91-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-91-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-bash-tab" data-language="bash" hidden>
+<div id="tabs-91-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-91-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-91-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-92-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-92-python-tab" data-language="python" hidden>
+<div id="tabs-92-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-92-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-92-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-92-bash-tab" data-language="bash" hidden>
+<div id="tabs-92-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-92-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-92-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-92-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-92-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-92-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

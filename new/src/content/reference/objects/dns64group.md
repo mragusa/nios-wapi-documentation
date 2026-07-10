@@ -4,7 +4,7 @@ title: "dns64group : DNS64 synthesis group object."
 objectName: "dns64group"
 objectTitle: "DNS64 synthesis group object"
 description: "To support the increasing number of IPv6 and dual-stack networks, Infoblox DNS servers now support DNS64, a mechanism that synthesizes AAAA records from A records when no AAAA records exist."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dns64group.html"
+sourcePath: "objects/dns64group.html"
 permalink: "/reference/objects/dns64group/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-73-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-73-python-tab" data-language="python" hidden>
+<div id="tabs-73-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-73-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-73-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-73-bash-tab" data-language="bash" hidden>
+<div id="tabs-73-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-73-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-73-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-73-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-73-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-73-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-74-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-74-python-tab" data-language="python" hidden>
+<div id="tabs-74-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-74-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-74-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-74-bash-tab" data-language="bash" hidden>
+<div id="tabs-74-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-74-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-74-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-74-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-74-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-74-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

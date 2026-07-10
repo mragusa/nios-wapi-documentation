@@ -4,7 +4,7 @@ title: "sharedrecord:aaaa : DNS Shared AAAA record object."
 objectName: "sharedrecord:aaaa"
 objectTitle: "DNS Shared AAAA record object"
 description: "A shared AAAA (address) record is similar to a regular AAAA record. It maps a domain name to an IPv6 address. The difference is that a shared AAAA record should be added to a shared record group. If the shared record group is associated with other zones, the shared AAAA record is shared among these zones."
-sourcePath: "current/10.113.21.71/wapidoc/objects/sharedrecord.aaaa.html"
+sourcePath: "objects/sharedrecord.aaaa.html"
 permalink: "/reference/objects/sharedrecord-aaaa/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-385-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-385-python-tab" data-language="python" hidden>
+<div id="tabs-385-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-385-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-385-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-385-bash-tab" data-language="bash" hidden>
+<div id="tabs-385-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-385-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-385-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-385-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-385-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-385-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-386-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-386-python-tab" data-language="python" hidden>
+<div id="tabs-386-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-386-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-386-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-386-bash-tab" data-language="bash" hidden>
+<div id="tabs-386-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-386-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-386-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-386-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-386-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-386-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -447,7 +447,7 @@ cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#sharedrecord-aaaa-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

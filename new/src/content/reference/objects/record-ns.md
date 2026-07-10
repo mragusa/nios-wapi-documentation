@@ -4,7 +4,7 @@ title: "record:ns : DNS NS record object."
 objectName: "record:ns"
 objectTitle: "DNS NS record object"
 description: "A DNS NS record identifies an authoritative DNS server for a domain. Each authoritative DNS server must have an NS record. The appliance automatically creates an NS record when you assign a grid member as the primary server for a zone. You can manually create NS records for other zones."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.ns.html"
+sourcePath: "objects/record.ns.html"
 permalink: "/reference/objects/record-ns/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-314-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-314-python-tab" data-language="python" hidden>
+<div id="tabs-314-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-314-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-314-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-314-bash-tab" data-language="bash" hidden>
+<div id="tabs-314-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-314-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-314-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-314-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-314-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-314-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-315-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-315-python-tab" data-language="python" hidden>
+<div id="tabs-315-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-315-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-315-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-315-bash-tab" data-language="bash" hidden>
+<div id="tabs-315-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-315-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-315-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-315-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-315-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-315-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

@@ -4,7 +4,7 @@ title: "notification:rest:endpoint : The notification RESTful endpoint object."
 objectName: "notification:rest:endpoint"
 objectTitle: "The notification RESTful endpoint object"
 description: "The notification REST endpoint object represents settings of particular REST API endpoint."
-sourcePath: "current/10.113.21.71/wapidoc/objects/notification.rest.endpoint.html"
+sourcePath: "objects/notification.rest.endpoint.html"
 permalink: "/reference/objects/notification-rest-endpoint/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-251-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-python-tab" data-language="python" hidden>
+<div id="tabs-251-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-251-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-bash-tab" data-language="bash" hidden>
+<div id="tabs-251-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-251-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-251-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-252-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-python-tab" data-language="python" hidden>
+<div id="tabs-252-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-252-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-bash-tab" data-language="bash" hidden>
+<div id="tabs-252-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-252-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-252-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -261,7 +261,7 @@ following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -319,7 +319,7 @@ client_certificate_subject</dt>
 client_certificate_token</dt>
 <dd></dd></dl>
 
-<p>The token returned by <a href="#legacy-link-#fileop-uploadinit">the uploadinit function call in object fileop</a>
+<p>The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>
 for a notification REST endpoit client certificate.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>

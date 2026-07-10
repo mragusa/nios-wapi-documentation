@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>zone_auth : DNS Authoritative Zone object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/zone_auth</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/zone_auth.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/zone_auth.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -134,7 +136,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_auth?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-443-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-python-tab" data-language="python" hidden>
+<div id="tabs-443-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -155,7 +157,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-443-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-bash-tab" data-language="bash" hidden>
+<div id="tabs-443-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -170,7 +172,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-443-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-443-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -204,7 +206,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "fqdn": "&lt;fqdn>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_auth"</span>
 </code></pre></div>
-<div id="tabs-444-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-python-tab" data-language="python" hidden>
+<div id="tabs-444-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -221,7 +223,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-444-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-bash-tab" data-language="bash" hidden>
+<div id="tabs-444-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -234,7 +236,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_auth"</span>
 </code></pre></div>
-<div id="tabs-444-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-444-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "fqdn": "&lt;fqdn>"
@@ -316,7 +318,7 @@ address-to-name queries.</p></li>
 </ul>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to zone_auth are <a href="/getting-started/overview/">object references</a>.
+<p>References to zone_auth are <a href="../../../getting-started/overview/index.html">object references</a>.
 The <em>name</em> part of a DNS Auth Zone object reference has the following
 components:</p>
 <blockquote><ul>
@@ -330,7 +332,7 @@ components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
 </ul>
 <p>In addition the object does not support the following operations when managed on Cloud Platform members:</p>
 <ul>
@@ -395,7 +397,7 @@ servers in an AD domain.</p>
 the permission set in the struct which will be
 set to ‘ALLOW’.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -403,7 +405,7 @@ set to ‘ALLOW’.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_active_dir is associated with the field <a href="#legacy-link-#zone-auth-use-allow-active-dir">use_allow_active_dir</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_active_dir is associated with the field <a href="#migrated-reference">use_allow_active_dir</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="allow-fixed-rrset-order">
 <h3>allow_fixed_rrset_order</h3>
@@ -460,7 +462,7 @@ allow_query</dt>
 named ACL, or from a list of IPv4/IPv6 addresses,
 networks, and TSIG keys for the hosts.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -468,7 +470,7 @@ networks, and TSIG keys for the hosts.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_query is associated with the field <a href="#legacy-link-#zone-auth-use-allow-query">use_allow_query</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_query is associated with the field <a href="#migrated-reference">use_allow_query</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="allow-transfer">
 <h3>allow_transfer</h3>
@@ -480,7 +482,7 @@ allow_transfer</dt>
 a named ACL, or from a list of IPv4/IPv6 addresses,
 networks, and TSIG keys for the hosts.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -488,7 +490,7 @@ networks, and TSIG keys for the hosts.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_transfer is associated with the field <a href="#legacy-link-#zone-auth-use-allow-transfer">use_allow_transfer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_transfer is associated with the field <a href="#migrated-reference">use_allow_transfer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="allow-update">
 <h3>allow_update</h3>
@@ -500,7 +502,7 @@ allow_update</dt>
 from a named ACL, or from a list of IPv4/IPv6
 addresses, networks, and TSIG keys for the hosts.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -508,7 +510,7 @@ addresses, networks, and TSIG keys for the hosts.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_update is associated with the field <a href="#legacy-link-#zone-auth-use-allow-update">use_allow_update</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_update is associated with the field <a href="#migrated-reference">use_allow_update</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="allow-update-forwarding">
 <h3>allow_update_forwarding</h3>
@@ -525,7 +527,7 @@ from which forwarded dynamic updates are allowed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_update_forwarding is associated with the field <a href="#legacy-link-#zone-auth-use-allow-update-forwarding">use_allow_update_forwarding</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_update_forwarding is associated with the field <a href="#migrated-reference">use_allow_update_forwarding</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="aws-rte53-zone-info">
 <h3>aws_rte53_zone_info</h3>
@@ -535,7 +537,7 @@ aws_rte53_zone_info</dt>
 <dd></dd></dl>
 <p>Additional information for Route53 zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">‘Aws Rte53 Zone Info</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">‘Aws Rte53 Zone Info</a> struct.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -550,7 +552,7 @@ cloud_info</dt>
 <dd></dd></dl>
 <p>Structure containing all cloud API related information for this object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud Information</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Cloud Information</a> struct.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -592,7 +594,7 @@ Allow Transfer to Also Notify.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>copy_xfer_to_notify is associated with the field <a href="#legacy-link-#zone-auth-use-copy-xfer-to-notify">use_copy_xfer_to_notify</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>copy_xfer_to_notify is associated with the field <a href="#migrated-reference">use_copy_xfer_to_notify</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="create-ptr-for-bulk-hosts">
 <h3>create_ptr_for_bulk_hosts</h3>
@@ -661,7 +663,7 @@ the RR.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_force_creation_timestamp_update is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-force-creation-timestamp-update">use_ddns_force_creation_timestamp_update</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_force_creation_timestamp_update is associated with the field <a href="#migrated-reference">use_ddns_force_creation_timestamp_update</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-principal-group">
 <h3>ddns_principal_group</h3>
@@ -677,7 +679,7 @@ ddns_principal_group</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_principal_group is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_principal_group is associated with the field <a href="#migrated-reference">use_ddns_principal_security</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-principal-tracking">
 <h3>ddns_principal_tracking</h3>
@@ -694,7 +696,7 @@ or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_principal_tracking is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_principal_tracking is associated with the field <a href="#migrated-reference">use_ddns_principal_security</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-patterns">
 <h3>ddns_restrict_patterns</h3>
@@ -711,7 +713,7 @@ request based on FQDN patterns is enabled or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_patterns is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_patterns is associated with the field <a href="#migrated-reference">use_ddns_patterns_restriction</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-patterns-list">
 <h3>ddns_restrict_patterns_list</h3>
@@ -728,7 +730,7 @@ restrict DDNS updates based on FQDN patterns.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_patterns_list is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_patterns_list is associated with the field <a href="#migrated-reference">use_ddns_patterns_restriction</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-protected">
 <h3>ddns_restrict_protected</h3>
@@ -745,7 +747,7 @@ request to protected resource records is enabled or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_protected is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-restrict-protected">use_ddns_restrict_protected</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_protected is associated with the field <a href="#migrated-reference">use_ddns_restrict_protected</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-secure">
 <h3>ddns_restrict_secure</h3>
@@ -762,7 +764,7 @@ than target resource record’s principal is restricted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_secure is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_secure is associated with the field <a href="#migrated-reference">use_ddns_principal_security</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-static">
 <h3>ddns_restrict_static</h3>
@@ -780,7 +782,7 @@ or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_static is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-restrict-static">use_ddns_restrict_static</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_static is associated with the field <a href="#migrated-reference">use_ddns_restrict_static</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="disable">
 <h3>disable</h3>
@@ -836,7 +838,7 @@ dns_fqdn</dt>
 <dd></dd></dl>
 <p>The name of this DNS zone in punycode format.
 For a reverse zone, this is in “address/cidr” format. For other
-zones, this is in <a href="/reference/glossary/">FQDN</a> format in punycode format.</p>
+zones, this is in <a href="../../glossary/index.html">FQDN</a> format in punycode format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Search</strong></p>
@@ -927,7 +929,7 @@ dnssec_key_params</dt>
 <p>This structure contains the DNSSEC key parameters for
 this zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNSSEC Key parameters</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNSSEC Key parameters</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_ksk_auto_rollover&#39;: False,
@@ -952,7 +954,7 @@ this zone.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>dnssec_key_params is associated with the field <a href="#legacy-link-#zone-auth-use-dnssec-key-params">use_dnssec_key_params</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dnssec_key_params is associated with the field <a href="#migrated-reference">use_dnssec_key_params</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="dnssec-keys">
 <h3>dnssec_keys</h3>
@@ -962,7 +964,7 @@ dnssec_keys</dt>
 <dd></dd></dl>
 <p>A list of DNSSEC keys for the zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNSSEC Key</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">DNSSEC Key</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1077,14 +1079,14 @@ extattrs</dt>
 <dd></dd></dl>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Type</strong></p>
 <p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 </section>
 <section id="external-primaries">
 <h3>external_primaries</h3>
@@ -1094,7 +1096,7 @@ external_primaries</dt>
 <dd></dd></dl>
 <p>The list of external primary servers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">External Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1110,7 +1112,7 @@ external_secondaries</dt>
 <dd></dd></dl>
 <p>The list of external secondary servers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">External Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1125,7 +1127,7 @@ external_secondaries</dt>
 fqdn</dt>
 <dd></dd></dl>
 <p>The name of this DNS zone. For a reverse zone, this is in
-“address/cidr” format. For other zones, this is in <a href="/reference/glossary/">FQDN</a>
+“address/cidr” format. For other zones, this is in <a href="../../glossary/index.html">FQDN</a>
 format.
 This value can be in unicode format.</p>
 <p>Note that for a reverse zone, the corresponding zone_format value
@@ -1153,7 +1155,7 @@ grid_primary</dt>
 <dd></dd></dl>
 <p>The grid primary servers for this zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Member Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Member Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1185,7 +1187,7 @@ grid_secondaries</dt>
 <p>The list with Grid members that
 are secondary servers for this zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Member Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Member Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1210,7 +1212,7 @@ records in this zone without importing zone data.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>import_from is associated with the field <a href="#legacy-link-#zone-auth-use-import-from">use_import_from</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>import_from is associated with the field <a href="#migrated-reference">use_import_from</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 <p>import_from is not readable.</p>
 </section>
 <section id="is-dnssec-enabled">
@@ -1282,7 +1284,7 @@ last_queried_acl</dt>
 <p>Determines last queried ACL for the specified IPv4 or
 IPv6 addresses and networks in scavenging settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1290,7 +1292,7 @@ IPv6 addresses and networks in scavenging settings.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>last_queried_acl is associated with the field <a href="#legacy-link-#zone-auth-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>last_queried_acl is associated with the field <a href="#migrated-reference">use_scavenging_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="locked">
 <h3>locked</h3>
@@ -1349,7 +1351,7 @@ member_soa_mnames</dt>
 <dd></dd></dl>
 <p>The list of per-member SOA MNAME information.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Per-master SOA MNAME Information</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Per-master SOA MNAME Information</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1365,7 +1367,7 @@ member_soa_serials</dt>
 <dd></dd></dl>
 <p>The list of per-member SOA serial information.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Per-master SOA Serial Information</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Per-master SOA Serial Information</a> struct array.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -1439,7 +1441,7 @@ Use the allow_transfer field to control which DNS
 clients are allowed to perform zone transfers
 on Grid members.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1488,7 +1490,7 @@ ms_dc_ns_record_creation</dt>
 <p>The list of domain controllers that are allowed to create NS
 records for authoritative zones.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">An Infoblox Active Directory Domain Controller object</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">An Infoblox Active Directory Domain Controller object</a> struct array.</p>
 <blockquote><p>The field also supports automatic selection of the
 domain controllers list based on the specified Auth Zone or MS
 Server. You can specify the source object in the following ways:</p>
@@ -1601,7 +1603,7 @@ typically has just one primary name server, you
 can specify up to ten independent servers for a
 single zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Msserver Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Msserver Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1638,7 +1640,7 @@ ms_secondaries</dt>
 <p>The list with the Microsoft DNS servers that are
 secondary servers for the zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Msserver Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Msserver Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1686,8 +1688,8 @@ network_associations</dt>
 <p>The list with the associated network/network container
 information.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">network</a>, <a href="#legacy-link-">networkcontainer</a>, <a href="#legacy-link-">ipv6network</a>, <a href="#legacy-link-">ipv6networkcontainer</a>.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p>An array of the following objects: <a href="#migrated-reference">network</a>, <a href="#migrated-reference">networkcontainer</a>, <a href="#migrated-reference">ipv6network</a>, <a href="#migrated-reference">ipv6networkcontainer</a>.</p>
+<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -1725,7 +1727,7 @@ sent to secondaries.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>notify_delay is associated with the field <a href="#legacy-link-#zone-auth-use-notify-delay">use_notify_delay</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>notify_delay is associated with the field <a href="#migrated-reference">use_notify_delay</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ns-group">
 <h3>ns_group</h3>
@@ -1819,7 +1821,7 @@ record_name_policy</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>record_name_policy is associated with the field <a href="#legacy-link-#zone-auth-use-record-name-policy">use_record_name_policy</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>record_name_policy is associated with the field <a href="#migrated-reference">use_record_name_policy</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="records-monitored">
 <h3>records_monitored</h3>
@@ -1876,7 +1878,7 @@ scavenging_settings</dt>
 <dd></dd></dl>
 <p>The scavenging settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS scavenging settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNS scavenging settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;ea_expression_list&#39;: [],
@@ -1891,7 +1893,7 @@ scavenging_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>scavenging_settings is associated with the field <a href="#legacy-link-#zone-auth-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>scavenging_settings is associated with the field <a href="#migrated-reference">use_scavenging_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="set-soa-serial-number">
 <h3>set_soa_serial_number</h3>
@@ -1930,7 +1932,7 @@ This value is the number of seconds that data is cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_default_ttl is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_default_ttl is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-email">
 <h3>soa_email</h3>
@@ -1948,7 +1950,7 @@ This value can be in unicode format.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_email is associated with the field <a href="#legacy-link-#zone-auth-use-soa-email">use_soa_email</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_email is associated with the field <a href="#migrated-reference">use_soa_email</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-expire">
 <h3>soa_expire</h3>
@@ -1967,7 +1969,7 @@ one week.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_expire is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_expire is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-negative-ttl">
 <h3>soa_negative_ttl</h3>
@@ -1985,7 +1987,7 @@ Not Respond” responses.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_negative_ttl is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_negative_ttl is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-refresh">
 <h3>soa_refresh</h3>
@@ -2003,7 +2005,7 @@ is current, and retrieve fresh data if it is not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_refresh is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_refresh is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-retry">
 <h3>soa_retry</h3>
@@ -2021,7 +2023,7 @@ failure between the two servers occurs.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_retry is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_retry is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="soa-serial-number">
 <h3>soa_serial_number</h3>
@@ -2073,7 +2075,7 @@ provide TSIG keys for clients that are allowed or
 denied to perform zone updates. This setting
 overrides the member-level setting.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -2546,7 +2548,7 @@ The number of days since the warning has been sent and before the
 rollover period expires.
 The default value is “7”.</p>
 <p><strong>Output fields</strong></p>
-<p><strong>zones</strong> ( A/An <a href="/reference/structs/">The zone rollover information structure</a> struct array. )
+<p><strong>zones</strong> ( A/An <a href="../../structs/index.html">The zone rollover information structure</a> struct array. )
 The list of rollover information per zone.</p>
 </section>
 <section id="execute-dns-parent-check">
@@ -3474,11 +3476,19 @@ child objects are deleted with the parent zone.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

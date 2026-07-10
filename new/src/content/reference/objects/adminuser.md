@@ -4,7 +4,7 @@ title: "adminuser : Admin User object."
 objectName: "adminuser"
 objectTitle: "Admin User object"
 description: "An admin account provides access to the Infoblox appliance. An admin account inherits the privileges and properties of the group to which it belongs."
-sourcePath: "current/10.113.21.71/wapidoc/objects/adminuser.html"
+sourcePath: "objects/adminuser.html"
 permalink: "/reference/objects/adminuser/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-12-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-12-python-tab" data-language="python" hidden>
+<div id="tabs-12-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-12-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-12-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-12-bash-tab" data-language="bash" hidden>
+<div id="tabs-12-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-12-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-12-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-12-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-12-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-12-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-13-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-13-python-tab" data-language="python" hidden>
+<div id="tabs-13-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-13-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-13-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-13-bash-tab" data-language="bash" hidden>
+<div id="tabs-13-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-13-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-13-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-13-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-13-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-13-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -588,7 +588,7 @@ time_zone</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>time_zone is associated with the field <a href="#legacy-link-#adminuser-use-time-zone">use_time_zone</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>time_zone is associated with the field <a href="#legacy-link">use_time_zone</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ssh-keys">
 <h3>use_ssh_keys</h3>

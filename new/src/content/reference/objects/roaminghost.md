@@ -4,7 +4,7 @@ title: "roaminghost : DHCP Roaming Host object."
 objectName: "roaminghost"
 objectTitle: "DHCP Roaming Host object"
 description: "A roaming host is a specific host that a DHCP server always assigns when a lease request comes from a particular MAC address of the client."
-sourcePath: "current/10.113.21.71/wapidoc/objects/roaminghost.html"
+sourcePath: "objects/roaminghost.html"
 permalink: "/reference/objects/roaminghost/index.html"
 ---
 
@@ -60,7 +60,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-372-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-372-python-tab" data-language="python" hidden>
+<div id="tabs-372-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-372-python-tab" data-language="python">
 
 ```python
 import os
@@ -85,7 +85,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-372-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-372-bash-tab" data-language="bash" hidden>
+<div id="tabs-372-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-372-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -104,7 +104,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-372-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-372-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-372-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-372-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -148,7 +148,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-373-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-python-tab" data-language="python" hidden>
+<div id="tabs-373-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-python-tab" data-language="python">
 
 ```python
 import os
@@ -174,7 +174,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-373-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-bash-tab" data-language="bash" hidden>
+<div id="tabs-373-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -191,7 +191,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-373-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-373-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-373-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -355,7 +355,7 @@ DHCPREQUEST messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#roaminghost-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#legacy-link">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -374,7 +374,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#roaminghost-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#legacy-link">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="client-identifier-prepend-zero">
 <h3>client_identifier_prepend_zero</h3>
@@ -429,7 +429,7 @@ ddns_domainname</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#roaminghost-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-hostname">
 <h3>ddns_hostname</h3>
@@ -463,7 +463,7 @@ denied.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#roaminghost-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#legacy-link">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="dhcp-client-identifier">
 <h3>dhcp_client_identifier</h3>
@@ -519,7 +519,7 @@ Grid, and to external DNS servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#roaminghost-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-pxe-lease-time">
 <h3>enable_pxe_lease_time</h3>
@@ -587,7 +587,7 @@ options the client has requested.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link-#roaminghost-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-client-hostname">
 <h3>ipv6_client_hostname</h3>
@@ -624,7 +624,7 @@ ipv6_ddns_domainname</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_ddns_domainname is associated with the field <a href="#legacy-link-#roaminghost-use-ipv6-ddns-domainname">use_ipv6_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_ddns_domainname is associated with the field <a href="#legacy-link">use_ipv6_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-ddns-hostname">
 <h3>ipv6_ddns_hostname</h3>
@@ -658,7 +658,7 @@ ipv6_domain_name</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_domain_name is associated with the field <a href="#legacy-link-#roaminghost-use-ipv6-domain-name">use_ipv6_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_domain_name is associated with the field <a href="#legacy-link">use_ipv6_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-domain-name-servers">
 <h3>ipv6_domain_name_servers</h3>
@@ -678,7 +678,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_domain_name_servers is associated with the field <a href="#legacy-link-#roaminghost-use-ipv6-domain-name-servers">use_ipv6_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_domain_name_servers is associated with the field <a href="#legacy-link">use_ipv6_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-duid">
 <h3>ipv6_duid</h3>
@@ -717,7 +717,7 @@ ipv6_enable_ddns</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_enable_ddns is associated with the field <a href="#legacy-link-#roaminghost-use-ipv6-enable-ddns">use_ipv6_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_enable_ddns is associated with the field <a href="#legacy-link">use_ipv6_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-force-roaming-hostname">
 <h3>ipv6_force_roaming_hostname</h3>
@@ -804,7 +804,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_options is associated with the field <a href="#legacy-link-#roaminghost-use-ipv6-options">use_ipv6_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_options is associated with the field <a href="#legacy-link">use_ipv6_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-template">
 <h3>ipv6_template</h3>
@@ -935,7 +935,7 @@ server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#roaminghost-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#legacy-link">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="options">
 <h3>options</h3>
@@ -959,7 +959,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#roaminghost-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="preferred-lifetime">
 <h3>preferred_lifetime</h3>
@@ -976,7 +976,7 @@ preferred_lifetime</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link-#roaminghost-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>preferred_lifetime is associated with the field <a href="#legacy-link">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -1000,7 +1000,7 @@ the update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#roaminghost-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#legacy-link">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="template">
 <h3>template</h3>
@@ -1276,7 +1276,7 @@ valid_lifetime</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link-#roaminghost-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>valid_lifetime is associated with the field <a href="#legacy-link">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 </section>
 <section id="fields-list">

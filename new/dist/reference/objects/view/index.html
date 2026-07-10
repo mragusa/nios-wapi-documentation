@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>view : DNS View object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/view</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/view.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/view.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -134,7 +136,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/view?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-436-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-python-tab" data-language="python" hidden>
+<div id="tabs-436-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -155,7 +157,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-436-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-bash-tab" data-language="bash" hidden>
+<div id="tabs-436-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -170,7 +172,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-436-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-436-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -246,7 +248,7 @@ the appliance can provide a different answer to the same query, depending
 on the source of the query.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to view are <a href="/getting-started/overview/">object references</a>.
+<p>References to view are <a href="../../../getting-started/overview/index.html">object references</a>.
 The <em>name</em> part of a view object reference has the following components:</p>
 <blockquote><ul>
 <li><p>Name of DNS view</p></li>
@@ -324,7 +326,7 @@ Valid values are “REDIRECT” or “REFUSE”. The default value is “REFUSE�
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>blacklist_action is associated with the field <a href="#legacy-link-#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>blacklist_action is associated with the field <a href="#migrated-reference">use_blacklist</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="blacklist-log-query">
 <h3>blacklist_log_query</h3>
@@ -345,7 +347,7 @@ The default value is “false”.</p>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>blacklist_log_query is associated with the field <a href="#legacy-link-#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>blacklist_log_query is associated with the field <a href="#migrated-reference">use_blacklist</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="blacklist-redirect-addresses">
 <h3>blacklist_redirect_addresses</h3>
@@ -362,7 +364,7 @@ it sends in place of a blacklisted IP address.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>blacklist_redirect_addresses is associated with the field <a href="#legacy-link-#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>blacklist_redirect_addresses is associated with the field <a href="#migrated-reference">use_blacklist</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="blacklist-redirect-ttl">
 <h3>blacklist_redirect_ttl</h3>
@@ -371,7 +373,7 @@ it sends in place of a blacklisted IP address.</p>
 blacklist_redirect_ttl</dt>
 <dd></dd></dl>
 <p>The Time To Live (TTL) value of the synthetic DNS responses
-resulted from blacklist redirection. The TTL value is a <a href="/reference/glossary/">32-bit unsigned integer</a>
+resulted from blacklist redirection. The TTL value is a <a href="../../glossary/index.html">32-bit unsigned integer</a>
 that represents the TTL in seconds.</p>
 <p><strong>Type</strong></p>
 <p>Unsigned integer.</p>
@@ -380,7 +382,7 @@ that represents the TTL in seconds.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>blacklist_redirect_ttl is associated with the field <a href="#legacy-link-#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>blacklist_redirect_ttl is associated with the field <a href="#migrated-reference">use_blacklist</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="blacklist-rulesets">
 <h3>blacklist_rulesets</h3>
@@ -397,7 +399,7 @@ redirection.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>blacklist_rulesets is associated with the field <a href="#legacy-link-#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>blacklist_rulesets is associated with the field <a href="#migrated-reference">use_blacklist</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="cloud-info">
 <h3>cloud_info</h3>
@@ -407,7 +409,7 @@ cloud_info</dt>
 <dd></dd></dl>
 <p>Structure containing all cloud API related information for this object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud Information</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Cloud Information</a> struct.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -448,7 +450,7 @@ providing a host name and IP address to which the Infoblox appliance
 can send queries. Include the specified parameter to set the attribute
 value. Omit the parameter to retrieve the attribute value.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">External Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -456,7 +458,7 @@ value. Omit the parameter to retrieve the attribute value.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>custom_root_name_servers is associated with the field <a href="#legacy-link-#view-use-root-name-server">use_root_name_server</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>custom_root_name_servers is associated with the field <a href="#migrated-reference">use_root_name_server</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-force-creation-timestamp-update">
 <h3>ddns_force_creation_timestamp_update</h3>
@@ -474,7 +476,7 @@ the RR.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_force_creation_timestamp_update is associated with the field <a href="#legacy-link-#view-use-ddns-force-creation-timestamp-update">use_ddns_force_creation_timestamp_update</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_force_creation_timestamp_update is associated with the field <a href="#migrated-reference">use_ddns_force_creation_timestamp_update</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-principal-group">
 <h3>ddns_principal_group</h3>
@@ -490,7 +492,7 @@ ddns_principal_group</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_principal_group is associated with the field <a href="#legacy-link-#view-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_principal_group is associated with the field <a href="#migrated-reference">use_ddns_principal_security</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-principal-tracking">
 <h3>ddns_principal_tracking</h3>
@@ -507,7 +509,7 @@ or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_principal_tracking is associated with the field <a href="#legacy-link-#view-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_principal_tracking is associated with the field <a href="#migrated-reference">use_ddns_principal_security</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-patterns">
 <h3>ddns_restrict_patterns</h3>
@@ -524,7 +526,7 @@ request based on FQDN patterns is enabled or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_patterns is associated with the field <a href="#legacy-link-#view-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_patterns is associated with the field <a href="#migrated-reference">use_ddns_patterns_restriction</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-patterns-list">
 <h3>ddns_restrict_patterns_list</h3>
@@ -541,7 +543,7 @@ restrict DDNS updates based on FQDN patterns.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_patterns_list is associated with the field <a href="#legacy-link-#view-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_patterns_list is associated with the field <a href="#migrated-reference">use_ddns_patterns_restriction</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-protected">
 <h3>ddns_restrict_protected</h3>
@@ -558,7 +560,7 @@ request to protected resource records is enabled or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_protected is associated with the field <a href="#legacy-link-#view-use-ddns-restrict-protected">use_ddns_restrict_protected</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_protected is associated with the field <a href="#migrated-reference">use_ddns_restrict_protected</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-secure">
 <h3>ddns_restrict_secure</h3>
@@ -575,7 +577,7 @@ than target resource record’s principal is restricted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_secure is associated with the field <a href="#legacy-link-#view-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_secure is associated with the field <a href="#migrated-reference">use_ddns_principal_security</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-static">
 <h3>ddns_restrict_static</h3>
@@ -593,7 +595,7 @@ or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_static is associated with the field <a href="#legacy-link-#view-use-ddns-restrict-static">use_ddns_restrict_static</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_static is associated with the field <a href="#migrated-reference">use_ddns_restrict_static</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="disable">
 <h3>disable</h3>
@@ -627,7 +629,7 @@ dns64_enabled</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>dns64_enabled is associated with the field <a href="#legacy-link-#view-use-dns64">use_dns64</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dns64_enabled is associated with the field <a href="#migrated-reference">use_dns64</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="dns64-groups">
 <h3>dns64_groups</h3>
@@ -643,7 +645,7 @@ dns64_groups</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>dns64_groups is associated with the field <a href="#legacy-link-#view-use-dns64">use_dns64</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dns64_groups is associated with the field <a href="#migrated-reference">use_dns64</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="dnssec-enabled">
 <h3>dnssec_enabled</h3>
@@ -662,7 +664,7 @@ dnssec_enabled</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>dnssec_enabled is associated with the field <a href="#legacy-link-#view-use-dnssec">use_dnssec</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dnssec_enabled is associated with the field <a href="#migrated-reference">use_dnssec</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="dnssec-expired-signatures-enabled">
 <h3>dnssec_expired_signatures_enabled</h3>
@@ -682,7 +684,7 @@ or not.</p>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>dnssec_expired_signatures_enabled is associated with the field <a href="#legacy-link-#view-use-dnssec">use_dnssec</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dnssec_expired_signatures_enabled is associated with the field <a href="#migrated-reference">use_dnssec</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="dnssec-negative-trust-anchors">
 <h3>dnssec_negative_trust_anchors</h3>
@@ -706,7 +708,7 @@ dnssec_trusted_keys</dt>
 <dd></dd></dl>
 <p>The list of trusted keys for the DNS security extension.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNSSEC Trusted Key</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">DNSSEC Trusted Key</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -714,7 +716,7 @@ dnssec_trusted_keys</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>dnssec_trusted_keys is associated with the field <a href="#legacy-link-#view-use-dnssec">use_dnssec</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dnssec_trusted_keys is associated with the field <a href="#migrated-reference">use_dnssec</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="dnssec-validation-enabled">
 <h3>dnssec_validation_enabled</h3>
@@ -733,7 +735,7 @@ dnssec_validation_enabled</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>dnssec_validation_enabled is associated with the field <a href="#legacy-link-#view-use-dnssec">use_dnssec</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dnssec_validation_enabled is associated with the field <a href="#migrated-reference">use_dnssec</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="edns-udp-size">
 <h3>edns_udp_size</h3>
@@ -751,7 +753,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>edns_udp_size is associated with the field <a href="#legacy-link-#view-use-edns-udp-size">use_edns_udp_size</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>edns_udp_size is associated with the field <a href="#migrated-reference">use_edns_udp_size</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-blacklist">
 <h3>enable_blacklist</h3>
@@ -770,7 +772,7 @@ enable_blacklist</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>enable_blacklist is associated with the field <a href="#legacy-link-#view-use-blacklist">use_blacklist</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_blacklist is associated with the field <a href="#migrated-reference">use_blacklist</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-fixed-rrset-order-fqdns">
 <h3>enable_fixed_rrset_order_fqdns</h3>
@@ -786,7 +788,7 @@ enable_fixed_rrset_order_fqdns</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_fixed_rrset_order_fqdns is associated with the field <a href="#legacy-link-#view-use-fixed-rrset-order-fqdns">use_fixed_rrset_order_fqdns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_fixed_rrset_order_fqdns is associated with the field <a href="#migrated-reference">use_fixed_rrset_order_fqdns</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-match-recursive-only">
 <h3>enable_match_recursive_only</h3>
@@ -811,14 +813,14 @@ extattrs</dt>
 <dd></dd></dl>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Type</strong></p>
 <p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 </section>
 <section id="filter-aaaa">
 <h3>filter_aaaa</h3>
@@ -845,7 +847,7 @@ filter_aaaa</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>filter_aaaa is associated with the field <a href="#legacy-link-#view-use-filter-aaaa">use_filter_aaaa</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>filter_aaaa is associated with the field <a href="#migrated-reference">use_filter_aaaa</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="filter-aaaa-list">
 <h3>filter_aaaa_list</h3>
@@ -857,7 +859,7 @@ filter_aaaa_list</dt>
 addresses and networks from which queries are received. This field does
 not allow TSIG keys.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -865,7 +867,7 @@ not allow TSIG keys.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>filter_aaaa_list is associated with the field <a href="#legacy-link-#view-use-filter-aaaa">use_filter_aaaa</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>filter_aaaa_list is associated with the field <a href="#migrated-reference">use_filter_aaaa</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="fixed-rrset-order-fqdns">
 <h3>fixed_rrset_order_fqdns</h3>
@@ -878,7 +880,7 @@ If this field does not contain an empty value, the appliance will
 automatically set the enable_fixed_rrset_order_fqdns field to ‘true’,
 unless the same request sets the enable field to ‘false’.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Fixed RRset order FQDN</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Fixed RRset order FQDN</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -886,7 +888,7 @@ unless the same request sets the enable field to ‘false’.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>fixed_rrset_order_fqdns is associated with the field <a href="#legacy-link-#view-use-fixed-rrset-order-fqdns">use_fixed_rrset_order_fqdns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>fixed_rrset_order_fqdns is associated with the field <a href="#migrated-reference">use_fixed_rrset_order_fqdns</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="forward-only">
 <h3>forward_only</h3>
@@ -907,7 +909,7 @@ to other internal or Internet root servers.</p>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>forward_only is associated with the field <a href="#legacy-link-#view-use-forwarders">use_forwarders</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>forward_only is associated with the field <a href="#migrated-reference">use_forwarders</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="forwarders">
 <h3>forwarders</h3>
@@ -926,7 +928,7 @@ avoiding the need for other name servers to send queries off-site.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>forwarders is associated with the field <a href="#legacy-link-#view-use-forwarders">use_forwarders</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>forwarders is associated with the field <a href="#migrated-reference">use_forwarders</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="is-default">
 <h3>is_default</h3>
@@ -958,7 +960,7 @@ last_queried_acl</dt>
 <p>Determines last queried ACL for the specified IPv4 or
 IPv6 addresses and networks in scavenging settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -966,7 +968,7 @@ IPv6 addresses and networks in scavenging settings.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>last_queried_acl is associated with the field <a href="#legacy-link-#view-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>last_queried_acl is associated with the field <a href="#migrated-reference">use_scavenging_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="match-clients">
 <h3>match_clients</h3>
@@ -978,7 +980,7 @@ match_clients</dt>
 ACL, or a list of IPv4/IPv6 addresses, networks, TSIG keys of clients
 that are allowed or denied access to the DNS view.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -996,7 +998,7 @@ match_destinations</dt>
 name ACL, or a list of IPv4/IPv6 addresses, networks, TSIG keys of
 clients that are allowed or denied access to the DNS view.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1018,7 +1020,7 @@ max_cache_ttl</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>max_cache_ttl is associated with the field <a href="#legacy-link-#view-use-max-cache-ttl">use_max_cache_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>max_cache_ttl is associated with the field <a href="#migrated-reference">use_max_cache_ttl</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="max-ncache-ttl">
 <h3>max_ncache_ttl</h3>
@@ -1034,7 +1036,7 @@ max_ncache_ttl</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>max_ncache_ttl is associated with the field <a href="#legacy-link-#view-use-max-ncache-ttl">use_max_ncache_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>max_ncache_ttl is associated with the field <a href="#migrated-reference">use_max_ncache_ttl</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="max-udp-size">
 <h3>max_udp_size</h3>
@@ -1053,7 +1055,7 @@ The recommended value is between 512 and 1220 bytes.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>max_udp_size is associated with the field <a href="#legacy-link-#view-use-max-udp-size">use_max_udp_size</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>max_udp_size is associated with the field <a href="#migrated-reference">use_max_udp_size</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="mgm-private">
 <h3>mgm_private</h3>
@@ -1144,7 +1146,7 @@ The default value is “false”.</p>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>nxdomain_log_query is associated with the field <a href="#legacy-link-#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nxdomain_log_query is associated with the field <a href="#migrated-reference">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="nxdomain-redirect">
 <h3>nxdomain_redirect</h3>
@@ -1164,7 +1166,7 @@ or not.</p>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>nxdomain_redirect is associated with the field <a href="#legacy-link-#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nxdomain_redirect is associated with the field <a href="#migrated-reference">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="nxdomain-redirect-addresses">
 <h3>nxdomain_redirect_addresses</h3>
@@ -1181,7 +1183,7 @@ sends in place of an NXDOMAIN response.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nxdomain_redirect_addresses is associated with the field <a href="#legacy-link-#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nxdomain_redirect_addresses is associated with the field <a href="#migrated-reference">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="nxdomain-redirect-addresses-v6">
 <h3>nxdomain_redirect_addresses_v6</h3>
@@ -1198,7 +1200,7 @@ sends in place of an NXDOMAIN response.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nxdomain_redirect_addresses_v6 is associated with the field <a href="#legacy-link-#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nxdomain_redirect_addresses_v6 is associated with the field <a href="#migrated-reference">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="nxdomain-redirect-ttl">
 <h3>nxdomain_redirect_ttl</h3>
@@ -1207,7 +1209,7 @@ sends in place of an NXDOMAIN response.</p>
 nxdomain_redirect_ttl</dt>
 <dd></dd></dl>
 <p>The Time To Live (TTL) value of the synthetic DNS responses
-resulted from NXDOMAIN redirection. The TTL value is a <a href="/reference/glossary/">32-bit unsigned integer</a>
+resulted from NXDOMAIN redirection. The TTL value is a <a href="../../glossary/index.html">32-bit unsigned integer</a>
 that represents the TTL in seconds.</p>
 <p><strong>Type</strong></p>
 <p>Unsigned integer.</p>
@@ -1216,7 +1218,7 @@ that represents the TTL in seconds.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nxdomain_redirect_ttl is associated with the field <a href="#legacy-link-#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nxdomain_redirect_ttl is associated with the field <a href="#migrated-reference">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="nxdomain-rulesets">
 <h3>nxdomain_rulesets</h3>
@@ -1233,7 +1235,7 @@ redirection.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nxdomain_rulesets is associated with the field <a href="#legacy-link-#view-use-nxdomain-redirect">use_nxdomain_redirect</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nxdomain_rulesets is associated with the field <a href="#migrated-reference">use_nxdomain_redirect</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="recursion">
 <h3>recursion</h3>
@@ -1252,7 +1254,7 @@ recursion</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>recursion is associated with the field <a href="#legacy-link-#view-use-recursion">use_recursion</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recursion is associated with the field <a href="#migrated-reference">use_recursion</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="response-rate-limiting">
 <h3>response_rate_limiting</h3>
@@ -1262,7 +1264,7 @@ response_rate_limiting</dt>
 <dd></dd></dl>
 <p>The response rate limiting settings for the DNS View.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Response Rate Limiting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNS Response Rate Limiting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_rrl&#39;: False,
@@ -1274,7 +1276,7 @@ response_rate_limiting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>response_rate_limiting is associated with the field <a href="#legacy-link-#view-use-response-rate-limiting">use_response_rate_limiting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>response_rate_limiting is associated with the field <a href="#migrated-reference">use_response_rate_limiting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="root-name-server-type">
 <h3>root_name_server_type</h3>
@@ -1300,7 +1302,7 @@ root_name_server_type</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>root_name_server_type is associated with the field <a href="#legacy-link-#view-use-root-name-server">use_root_name_server</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>root_name_server_type is associated with the field <a href="#migrated-reference">use_root_name_server</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="rpz-drop-ip-rule-enabled">
 <h3>rpz_drop_ip_rule_enabled</h3>
@@ -1317,7 +1319,7 @@ less than the specified minimum prefix length.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_enabled is associated with the field <a href="#legacy-link-#view-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_drop_ip_rule_enabled is associated with the field <a href="#migrated-reference">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="rpz-drop-ip-rule-min-prefix-length-ipv4">
 <h3>rpz_drop_ip_rule_min_prefix_length_ipv4</h3>
@@ -1335,7 +1337,7 @@ minimum IPv4 prefix length.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="#legacy-link-#view-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="#migrated-reference">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="rpz-drop-ip-rule-min-prefix-length-ipv6">
 <h3>rpz_drop_ip_rule_min_prefix_length_ipv6</h3>
@@ -1353,7 +1355,7 @@ minimum IPv6 prefix length.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="#legacy-link-#view-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="#migrated-reference">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="rpz-qname-wait-recurse">
 <h3>rpz_qname_wait_recurse</h3>
@@ -1369,7 +1371,7 @@ rpz_qname_wait_recurse</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_qname_wait_recurse is associated with the field <a href="#legacy-link-#view-use-rpz-qname-wait-recurse">use_rpz_qname_wait_recurse</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_qname_wait_recurse is associated with the field <a href="#migrated-reference">use_rpz_qname_wait_recurse</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="scavenging-settings">
 <h3>scavenging_settings</h3>
@@ -1379,7 +1381,7 @@ scavenging_settings</dt>
 <dd></dd></dl>
 <p>The scavenging settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS scavenging settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNS scavenging settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;ea_expression_list&#39;: [],
@@ -1394,7 +1396,7 @@ scavenging_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>scavenging_settings is associated with the field <a href="#legacy-link-#view-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>scavenging_settings is associated with the field <a href="#migrated-reference">use_scavenging_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="sortlist">
 <h3>sortlist</h3>
@@ -1405,7 +1407,7 @@ sortlist</dt>
 <p>A sort list that determines the order of IP addresses in responses sent
 to DNS queries.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Sortlist</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">DNS Sortlist</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1413,7 +1415,7 @@ to DNS queries.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>sortlist is associated with the field <a href="#legacy-link-#view-use-sortlist">use_sortlist</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>sortlist is associated with the field <a href="#migrated-reference">use_sortlist</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="use-blacklist">
 <h3>use_blacklist</h3>
@@ -2380,11 +2382,19 @@ The scavenging action to perform.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

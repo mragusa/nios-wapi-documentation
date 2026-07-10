@@ -4,7 +4,7 @@ title: "request : WAPI handler object."
 objectName: "request"
 objectTitle: "WAPI handler object"
 description: "This object allows the control of WAPI through a single entry point. The object supports only the POST method and does not support URI arguments."
-sourcePath: "current/10.113.21.71/wapidoc/objects/request.html"
+sourcePath: "objects/request.html"
 permalink: "/reference/objects/request/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-366-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-python-tab" data-language="python" hidden>
+<div id="tabs-366-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-366-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-bash-tab" data-language="bash" hidden>
+<div id="tabs-366-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-366-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-366-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-367-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-python-tab" data-language="python" hidden>
+<div id="tabs-367-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-python-tab" data-language="python">
 
 ```python
 import os
@@ -162,7 +162,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-367-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-bash-tab" data-language="bash" hidden>
+<div id="tabs-367-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -179,7 +179,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-367-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-367-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -354,7 +354,7 @@ See <a href="/reference/request-body-samples/">an example in the manual</a>.</p>
 <li><p>Modify (update)</p></li>
 <li><p>Function calls</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

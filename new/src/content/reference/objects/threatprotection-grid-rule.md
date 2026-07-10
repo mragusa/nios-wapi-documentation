@@ -4,7 +4,7 @@ title: "threatprotection:grid:rule : Threat protection custom rule object."
 objectName: "threatprotection:grid:rule"
 objectTitle: "Threat protection custom rule object"
 description: "This object provides information about the threat protection custom rule settings."
-sourcePath: "current/10.113.21.71/wapidoc/objects/threatprotection.grid.rule.html"
+sourcePath: "objects/threatprotection.grid.rule.html"
 permalink: "/reference/objects/threatprotection-grid-rule/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-419-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-python-tab" data-language="python" hidden>
+<div id="tabs-419-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-419-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-bash-tab" data-language="bash" hidden>
+<div id="tabs-419-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-419-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-419-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-420-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-python-tab" data-language="python" hidden>
+<div id="tabs-420-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-420-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-bash-tab" data-language="bash" hidden>
+<div id="tabs-420-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-420-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-420-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -259,7 +259,7 @@ UDPAttackCounterMeasures:DDOSPrevention%3A:4916</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

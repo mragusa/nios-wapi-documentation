@@ -4,7 +4,7 @@ title: "record:dtclbdn : DTC LBDN object."
 objectName: "record:dtclbdn"
 objectTitle: "DTC LBDN object"
 description: "Load Balanced Domain Name (LBDN) is a Load balanced domain name record type, which is served by Infoblox Name Servers. LBDN is a qualified domain name associated with a specific service such as ftp.abc.com or www.abc.com. A LBDN record must be associated to a zone for which Infoblox is authoritative for. User may assign multiple “Resource Pools” to a LBDN record. User may also assign one or more DNS Distribution (Load balancing) methods an LBDN record. User must not be able to create multiple LBDNs for the same name."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.dtclbdn.html"
+sourcePath: "objects/record.dtclbdn.html"
 permalink: "/reference/objects/record-dtclbdn/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-303-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-303-python-tab" data-language="python" hidden>
+<div id="tabs-303-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-303-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-303-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-303-bash-tab" data-language="bash" hidden>
+<div id="tabs-303-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-303-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-303-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-303-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-303-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-303-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -187,7 +187,7 @@ components:</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

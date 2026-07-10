@@ -4,7 +4,7 @@ title: "snmpuser : SNMP user object."
 objectName: "snmpuser"
 objectTitle: "SNMP user object"
 description: "This object contains information related to SNMPv3 users."
-sourcePath: "current/10.113.21.71/wapidoc/objects/snmpuser.html"
+sourcePath: "objects/snmpuser.html"
 permalink: "/reference/objects/snmpuser/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-402-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-python-tab" data-language="python" hidden>
+<div id="tabs-402-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-402-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-bash-tab" data-language="bash" hidden>
+<div id="tabs-402-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-402-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-402-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-403-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-python-tab" data-language="python" hidden>
+<div id="tabs-403-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-403-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-bash-tab" data-language="bash" hidden>
+<div id="tabs-403-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-403-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-403-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

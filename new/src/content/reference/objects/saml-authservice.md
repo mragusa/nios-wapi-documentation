@@ -4,7 +4,7 @@ title: "saml:authservice : SAML authentication service object."
 objectName: "saml:authservice"
 objectTitle: "SAML authentication service object"
 description: "This object represents SAML authentication service."
-sourcePath: "current/10.113.21.71/wapidoc/objects/saml.authservice.html"
+sourcePath: "objects/saml.authservice.html"
 permalink: "/reference/objects/saml-authservice/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-376-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-python-tab" data-language="python" hidden>
+<div id="tabs-376-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-376-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-bash-tab" data-language="bash" hidden>
+<div id="tabs-376-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-376-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-376-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-377-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-python-tab" data-language="python" hidden>
+<div id="tabs-377-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-377-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-bash-tab" data-language="bash" hidden>
+<div id="tabs-377-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-377-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-377-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

@@ -4,7 +4,7 @@ title: "record:unknown : DNS UNKNOWN record object."
 objectName: "record:unknown"
 objectTitle: "DNS UNKNOWN record object"
 description: "An “RR of unknown type” is an RR whose RDATA format is not known to the DNS implementation at hand, and whose type is not an assigned QTYPE or Meta-TYPE as specified in 2929] nor within the range reserved in that section for assignment only to QTYPEs and Meta-TYPEs. The purpose of the Unknown resource record is to allow future DNS implementations to handle new RR types transparently. For further details see RFC-3597."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.unknown.html"
+sourcePath: "objects/record.unknown.html"
 permalink: "/reference/objects/record-unknown/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-362-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-python-tab" data-language="python" hidden>
+<div id="tabs-362-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-362-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-bash-tab" data-language="bash" hidden>
+<div id="tabs-362-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-362-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-362-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-363-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-python-tab" data-language="python" hidden>
+<div id="tabs-363-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-363-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-bash-tab" data-language="bash" hidden>
+<div id="tabs-363-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-363-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-363-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -547,7 +547,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-unknown-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

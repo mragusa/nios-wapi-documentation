@@ -4,7 +4,7 @@ title: "dhcp:statistics : DHCP Statistics object."
 objectName: "dhcp:statistics"
 objectTitle: "DHCP Statistics object"
 description: "DHCP Statistics object is used to display information about DHCP utilization status, number of static and dynamic hosts, overall DHCP utilization in percentage. DHCP Statistics object supports references on following objects: network, range, sharednetwork, msserver:dhcp, member:dhcpproperties."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dhcp.statistics.html"
+sourcePath: "objects/dhcp.statistics.html"
 permalink: "/reference/objects/dhcp-statistics/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-50-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-python-tab" data-language="python" hidden>
+<div id="tabs-50-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-50-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-bash-tab" data-language="bash" hidden>
+<div id="tabs-50-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-50-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-50-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ There is no <em>name</em> part in a DHCP statistics object reference.</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

@@ -4,7 +4,7 @@ title: "record:dnskey : DNS DNSKEY record object."
 objectName: "record:dnskey"
 objectTitle: "DNS DNSKEY record object"
 description: "The DNSKEY resource record stores public keys for the DNSSEC authentication process. The DNSKEY records are generated automatically when the corresponding authoritative zone is signed. The DNSKEY resource record object is read-only."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.dnskey.html"
+sourcePath: "objects/record.dnskey.html"
 permalink: "/reference/objects/record-dnskey/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-301-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-python-tab" data-language="python" hidden>
+<div id="tabs-301-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-301-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-bash-tab" data-language="bash" hidden>
+<div id="tabs-301-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-301-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-301-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -427,7 +427,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-dnskey-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>The ttl cannot be updated.</p>
 <p>ttl cannot be written.</p>
 </section>

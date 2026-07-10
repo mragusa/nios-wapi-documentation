@@ -4,7 +4,7 @@ title: "superhost : SuperHost object."
 objectName: "superhost"
 objectTitle: "SuperHost object"
 description: "The collection of correlated IPAM records which is related to single device."
-sourcePath: "current/10.113.21.71/wapidoc/objects/superhost.html"
+sourcePath: "objects/superhost.html"
 permalink: "/reference/objects/superhost/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-404-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-python-tab" data-language="python" hidden>
+<div id="tabs-404-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-404-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-bash-tab" data-language="bash" hidden>
+<div id="tabs-404-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-404-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-404-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-405-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-405-python-tab" data-language="python" hidden>
+<div id="tabs-405-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-405-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-405-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-405-bash-tab" data-language="bash" hidden>
+<div id="tabs-405-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-405-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-405-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-405-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-405-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-405-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -327,7 +327,7 @@ dhcp_associated_objects</dt>
 
 <p>A list of DHCP objects refs which are associated with Super Host.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">fixedaddress</a>, <a href="#legacy-link-">ipv6fixedaddress</a>, <a href="#legacy-link-">record:host</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">fixedaddress</a>, <a href="#legacy-link">ipv6fixedaddress</a>, <a href="#legacy-link">record:host</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
@@ -363,7 +363,7 @@ dns_associated_objects</dt>
 <p>A list of object refs of the DNS resource records which are associated
 with Super Host.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">record:a</a>, <a href="#legacy-link-">record:aaaa</a>, <a href="#legacy-link-">record:ptr</a>, <a href="#legacy-link-">record:host</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">record:a</a>, <a href="#legacy-link">record:aaaa</a>, <a href="#legacy-link">record:ptr</a>, <a href="#legacy-link">record:host</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>

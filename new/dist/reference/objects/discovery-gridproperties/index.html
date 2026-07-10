@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>discovery:gridproperties : The Grid discovery properties object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/discovery:gridproperties</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/discovery.gridproperties.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/discovery.gridproperties.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -132,7 +134,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery:gridproperties?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-65-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-python-tab" data-language="python" hidden>
+<div id="tabs-65-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -153,7 +155,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-65-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-bash-tab" data-language="bash" hidden>
+<div id="tabs-65-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -168,7 +170,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-65-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-65-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -241,7 +243,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <p>The object provides information about the Grid discovery properties.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to discovery:gridproperties are <a href="/getting-started/overview/">object references</a>.</p>
+<p>References to discovery:gridproperties are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
 <p>The <em>name</em> part of the discovery:gridproperties object reference has the
 following components:</p>
 <blockquote><ul>
@@ -260,7 +262,7 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -280,7 +282,7 @@ advanced_polling_settings</dt>
 <dd></dd></dl>
 <p>Discovery advanced polling settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The advanced polling settings structure</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">The advanced polling settings structure</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;arp_aggregate_limit&#39;: 30,
@@ -310,7 +312,7 @@ advanced_sdn_polling_settings</dt>
 <dd></dd></dl>
 <p>Discovery advanced polling settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The advanced SDN polling settings structure</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">The advanced SDN polling settings structure</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;disable_sdn_discovery_outside_ipam&#39;: False,
@@ -327,7 +329,7 @@ advisor_settings</dt>
 <dd></dd></dl>
 <p>Advisor settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Advisor Settings structure</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Advisor Settings structure</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;auth_type&#39;: &#39;TOKEN&#39;,
@@ -348,7 +350,7 @@ auto_conversion_settings</dt>
 <dd></dd></dl>
 <p>Automatic conversion settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">This struct contains settings for automatic conversion</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">This struct contains settings for automatic conversion</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -364,7 +366,7 @@ basic_polling_settings</dt>
 <dd></dd></dl>
 <p>Discovery basic polling settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Basic Poll Settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Basic Poll Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;auto_arp_refresh_before_switch_port_polling&#39;: True,
@@ -392,7 +394,7 @@ basic_sdn_polling_settings</dt>
 <dd></dd></dl>
 <p>Discovery basic polling settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Basic SDN Poll Settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Basic SDN Poll Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;end_host_polling&#39;: &#39;PERIODIC&#39;,
@@ -410,7 +412,7 @@ cli_credentials</dt>
 <dd></dd></dl>
 <p>Discovery CLI credentials.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">CLI credential</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">CLI credential</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -426,7 +428,7 @@ device_hints</dt>
 <dd></dd></dl>
 <p>Device Hints.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">This struct contains Device Hint</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">This struct contains Device Hint</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -442,7 +444,7 @@ discovery_blackout_setting</dt>
 <dd></dd></dl>
 <p>Discovery blackout setting.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Blackout Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
@@ -568,7 +570,7 @@ port_control_blackout_setting</dt>
 <dd></dd></dl>
 <p>Port control blackout setting.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Blackout Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
@@ -584,7 +586,7 @@ ports</dt>
 <dd></dd></dl>
 <p>Ports to scan.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The discovery port structure</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">The discovery port structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  [ {&#39;comment&#39;: &#39;tcpmux&#39;, &#39;port&#39;: 1, &#39;type&#39;: &#39;TCP&#39;},
@@ -657,7 +659,7 @@ snmpv1v2_credentials</dt>
 <dd></dd></dl>
 <p>Discovery SNMP v1 and v2 credentials.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP Credential</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">SNMP Credential</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -673,7 +675,7 @@ snmpv3_credentials</dt>
 <dd></dd></dl>
 <p>Discovery SNMP v3 credentials.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP v3 Credential</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">SNMP v3 Credential</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -743,7 +745,7 @@ vrf_mapping_rules</dt>
 <dd></dd></dl>
 <p>VRF mapping rules.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">This struct contains VRF Mapping Rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">This struct contains VRF Mapping Rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1079,11 +1081,19 @@ The resulting text string.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

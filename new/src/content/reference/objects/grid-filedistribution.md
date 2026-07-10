@@ -4,7 +4,7 @@ title: "grid:filedistribution : Grid file distribution object."
 objectName: "grid:filedistribution"
 objectTitle: "Grid file distribution object"
 description: "The Grid file distribution object represents the file distribution storage limit configuration and global file distribution statistics."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.filedistribution.html"
+sourcePath: "objects/grid.filedistribution.html"
 permalink: "/reference/objects/grid-filedistribution/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-152-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-python-tab" data-language="python" hidden>
+<div id="tabs-152-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-152-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-bash-tab" data-language="bash" hidden>
+<div id="tabs-152-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-152-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-152-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST

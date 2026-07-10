@@ -4,7 +4,7 @@ title: "authpolicy : The authentication policy object."
 objectName: "authpolicy"
 objectTitle: "The authentication policy object"
 description: "The authentication policy defines which authentication server groups the appliance uses to authenticate admins and lists the local admin groups that map to the remote admin groups."
-sourcePath: "current/10.113.21.71/wapidoc/objects/authpolicy.html"
+sourcePath: "objects/authpolicy.html"
 permalink: "/reference/objects/authpolicy/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-20-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-20-python-tab" data-language="python" hidden>
+<div id="tabs-20-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-20-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-20-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-20-bash-tab" data-language="bash" hidden>
+<div id="tabs-20-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-20-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-20-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-20-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-20-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-20-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -180,7 +180,7 @@ components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -216,15 +216,15 @@ auth_services</dt>
 <dd></dd></dl>
 
 <p>The array that contains an ordered list of refs to
-<a href="#legacy-link-">localuser:authservice object</a>,
-<a href="#legacy-link-">ldap_auth_service object</a>,
-<a href="#legacy-link-">radius:authservice object</a>,
-<a href="#legacy-link-">tacacsplus:authservice object</a>,
-<a href="#legacy-link-">ad_auth_service object</a>,
-<a href="#legacy-link-">certificate:authservice object</a>.
-<a href="#legacy-link-">saml:authservice object</a>,</p>
+<a href="#legacy-link">localuser:authservice object</a>,
+<a href="#legacy-link">ldap_auth_service object</a>,
+<a href="#legacy-link">radius:authservice object</a>,
+<a href="#legacy-link">tacacsplus:authservice object</a>,
+<a href="#legacy-link">ad_auth_service object</a>,
+<a href="#legacy-link">certificate:authservice object</a>.
+<a href="#legacy-link">saml:authservice object</a>,</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">localuser:authservice</a>, <a href="#legacy-link-">ldap_auth_service</a>, <a href="#legacy-link-">radius:authservice</a>, <a href="#legacy-link-">tacacsplus:authservice</a>, <a href="#legacy-link-">ad_auth_service</a>, <a href="#legacy-link-">certificate:authservice</a>, <a href="#legacy-link-">saml:authservice</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">localuser:authservice</a>, <a href="#legacy-link">ldap_auth_service</a>, <a href="#legacy-link">radius:authservice</a>, <a href="#legacy-link">tacacsplus:authservice</a>, <a href="#legacy-link">ad_auth_service</a>, <a href="#legacy-link">certificate:authservice</a>, <a href="#legacy-link">saml:authservice</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>The default is a list that                               contains the reference to                               localuser:authservice object</em>.</p>

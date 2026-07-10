@@ -4,7 +4,7 @@ title: "discovery:memberproperties : The Grid discovery member properties object
 objectName: "discovery:memberproperties"
 objectTitle: "The Grid discovery member properties object"
 description: "The object provides information about the Grid member discovery properties."
-sourcePath: "current/10.113.21.71/wapidoc/objects/discovery.memberproperties.html"
+sourcePath: "objects/discovery.memberproperties.html"
 permalink: "/reference/objects/discovery-memberproperties/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-67-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-python-tab" data-language="python" hidden>
+<div id="tabs-67-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-67-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-bash-tab" data-language="bash" hidden>
+<div id="tabs-67-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-67-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-67-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -225,7 +225,7 @@ cli_credentials</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>cli_credentials is associated with the field <a href="#legacy-link-#discovery-memberproperties-use-cli-credentials">use_cli_credentials</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>cli_credentials is associated with the field <a href="#legacy-link">use_cli_credentials</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="default-seed-routers">
 <h3>default_seed_routers</h3>
@@ -408,7 +408,7 @@ snmpv1v2_credentials</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>snmpv1v2_credentials is associated with the field <a href="#legacy-link-#discovery-memberproperties-use-snmpv1v2-credentials">use_snmpv1v2_credentials</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>snmpv1v2_credentials is associated with the field <a href="#legacy-link">use_snmpv1v2_credentials</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="snmpv3-credentials">
 <h3>snmpv3_credentials</h3>
@@ -425,7 +425,7 @@ snmpv3_credentials</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>snmpv3_credentials is associated with the field <a href="#legacy-link-#discovery-memberproperties-use-snmpv3-credentials">use_snmpv3_credentials</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>snmpv3_credentials is associated with the field <a href="#legacy-link">use_snmpv3_credentials</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-cli-credentials">
 <h3>use_cli_credentials</h3>

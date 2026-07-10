@@ -4,7 +4,7 @@ title: "grid:dashboard : Grid Dashboard object."
 objectName: "grid:dashboard"
 objectTitle: "Grid Dashboard object"
 description: "The Grid Dashboard object provides a configuration interface for threshold values that are used to warn about critical ATP, RPZ and Analytics events. These threshold values are used to calculate the security status for ATP, RPZ, and Analytics."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.dashboard.html"
+sourcePath: "objects/grid.dashboard.html"
 permalink: "/reference/objects/grid-dashboard/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-149-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-python-tab" data-language="python" hidden>
+<div id="tabs-149-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-149-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-bash-tab" data-language="bash" hidden>
+<div id="tabs-149-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-149-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-149-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -175,7 +175,7 @@ RPZ, and Analytics.</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

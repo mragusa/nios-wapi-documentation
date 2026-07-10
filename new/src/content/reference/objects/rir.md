@@ -4,7 +4,7 @@ title: "rir : Regional Internet Registry object."
 objectName: "rir"
 objectTitle: "Regional Internet Registry object"
 description: "An RIR is an entity that manages the Internet number resources, which include IP addresses and autonomous system numbers, within a specific region of the world. RIRs use SWIP (Shared WHOIS Project) or RWhois (Referral WHOIS) servers to provide address allocation information for IP address blocks. Typically, an RIR determines the address blocks to be allocated for specific organizations (typically ISPs), while an ISP manages the allocated address blocks, associated organizations and corresponding RIR registrations. An organization can determine when to request for more address data with their RIRs every few months."
-sourcePath: "current/10.113.21.71/wapidoc/objects/rir.html"
+sourcePath: "objects/rir.html"
 permalink: "/reference/objects/rir/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-369-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-python-tab" data-language="python" hidden>
+<div id="tabs-369-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-369-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-bash-tab" data-language="bash" hidden>
+<div id="tabs-369-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-369-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-369-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -192,7 +192,7 @@ components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
@@ -244,7 +244,7 @@ email</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>email is associated with the field <a href="#legacy-link-#rir-use-email">use_email</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>email is associated with the field <a href="#legacy-link">use_email</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>The email is part of the base object.</p>
 </section>
 <section id="name">
@@ -289,7 +289,7 @@ url</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>url is associated with the field <a href="#legacy-link-#rir-use-url">use_url</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>url is associated with the field <a href="#legacy-link">use_url</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>The url is part of the base object.</p>
 </section>
 <section id="use-email">

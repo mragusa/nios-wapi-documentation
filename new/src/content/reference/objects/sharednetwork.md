@@ -4,7 +4,7 @@ title: "sharednetwork : DHCP Shared Network object."
 objectName: "sharednetwork"
 objectTitle: "DHCP Shared Network object"
 description: "A shared network is a network segment to which you assign two or more subnets. When subnets in a shared network contain IP addresses that are available for dynamic allocation, the addresses are put into a common pool for allocation when client requests arise. When you create a shared network, the DHCP server can assign IP addresses to client requests from any subnet (that resides on the same network interface) in the shared network."
-sourcePath: "current/10.113.21.71/wapidoc/objects/sharednetwork.html"
+sourcePath: "objects/sharednetwork.html"
 permalink: "/reference/objects/sharednetwork/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-381-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-381-python-tab" data-language="python" hidden>
+<div id="tabs-381-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-381-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-381-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-381-bash-tab" data-language="bash" hidden>
+<div id="tabs-381-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-381-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-381-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-381-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-381-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-381-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-382-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-python-tab" data-language="python" hidden>
+<div id="tabs-382-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-382-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-bash-tab" data-language="bash" hidden>
+<div id="tabs-382-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-382-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-382-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -299,7 +299,7 @@ authority</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>authority is associated with the field <a href="#legacy-link-#sharednetwork-use-authority">use_authority</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>authority is associated with the field <a href="#legacy-link">use_authority</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootfile">
 <h3>bootfile</h3>
@@ -318,7 +318,7 @@ DHCPREQUEST messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#sharednetwork-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#legacy-link">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -337,7 +337,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#sharednetwork-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#legacy-link">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="comment">
 <h3>comment</h3>
@@ -379,7 +379,7 @@ hostname.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link-#sharednetwork-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_generate_hostname is associated with the field <a href="#legacy-link">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-server-always-updates">
 <h3>ddns_server_always_updates</h3>
@@ -417,7 +417,7 @@ cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#legacy-link-#sharednetwork-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_ttl is associated with the field <a href="#legacy-link">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-update-fixed-addresses">
 <h3>ddns_update_fixed_addresses</h3>
@@ -438,7 +438,7 @@ fixed address, the DHCP server never discards the records.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_update_fixed_addresses is associated with the field <a href="#legacy-link-#sharednetwork-use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_update_fixed_addresses is associated with the field <a href="#legacy-link">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-use-option81">
 <h3>ddns_use_option81</h3>
@@ -455,7 +455,7 @@ ddns_use_option81</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_use_option81 is associated with the field <a href="#legacy-link-#sharednetwork-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_use_option81 is associated with the field <a href="#legacy-link">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="deny-bootp">
 <h3>deny_bootp</h3>
@@ -473,7 +473,7 @@ denied.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#sharednetwork-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#legacy-link">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="dhcp-utilization">
 <h3>dhcp_utilization</h3>
@@ -569,7 +569,7 @@ to external DNS servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#sharednetwork-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-pxe-lease-time">
 <h3>enable_pxe_lease_time</h3>
@@ -620,7 +620,7 @@ ignore_client_identifier</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_client_identifier is associated with the field <a href="#legacy-link-#sharednetwork-use-ignore-client-identifier">use_ignore_client_identifier</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_client_identifier is associated with the field <a href="#legacy-link">use_ignore_client_identifier</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ignore-dhcp-option-list-request">
 <h3>ignore_dhcp_option_list_request</h3>
@@ -639,7 +639,7 @@ the client has requested.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link-#sharednetwork-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ignore-id">
 <h3>ignore_id</h3>
@@ -666,7 +666,7 @@ The default is “NONE”.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_id is associated with the field <a href="#legacy-link-#sharednetwork-use-ignore-id">use_ignore_id</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_id is associated with the field <a href="#legacy-link">use_ignore_id</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ignore-mac-addresses">
 <h3>ignore_mac_addresses</h3>
@@ -701,7 +701,7 @@ minimum positive value must be greater than 86400 seconds (1 day).</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>lease_scavenge_time is associated with the field <a href="#legacy-link-#sharednetwork-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>lease_scavenge_time is associated with the field <a href="#legacy-link">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="logic-filter-rules">
 <h3>logic_filter_rules</h3>
@@ -723,7 +723,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#sharednetwork-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ms-ad-user-data">
 <h3>ms_ad_user_data</h3>
@@ -812,7 +812,7 @@ way:</p>
 <p>note that in this case the search must match exactly one network
 for the assignment to be successful.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">network</a> object array.</p>
+<p>A/An <a href="#legacy-link">network</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The field is required on creation.</p>
@@ -837,7 +837,7 @@ server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#sharednetwork-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#legacy-link">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="options">
 <h3>options</h3>
@@ -861,7 +861,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#sharednetwork-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -885,7 +885,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#sharednetwork-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#legacy-link">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="static-hosts">
 <h3>static_hosts</h3>
@@ -935,7 +935,7 @@ lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#sharednetwork-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-authority">
 <h3>use_authority</h3>

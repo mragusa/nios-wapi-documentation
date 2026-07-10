@@ -4,7 +4,7 @@ title: "record:rpz:cname:ipaddress : DNS RPZ CNAMEIpAddress record object."
 objectName: "record:rpz:cname:ipaddress"
 objectTitle: "DNS RPZ CNAMEIpAddress record object"
 description: "A DNS RPZ CNAMEIpAddress record represents different RPZ rules, depending on the value of the canonical name. This record represents Passthru IP Address Rule, Block IP Address (No Such Domain) Rule, Block IP Address (No Data) Rule."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.rpz.cname.ipaddress.html"
+sourcePath: "objects/record.rpz.cname.ipaddress.html"
 permalink: "/reference/objects/record-rpz-cname-ipaddress/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-335-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-335-python-tab" data-language="python" hidden>
+<div id="tabs-335-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-335-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-335-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-335-bash-tab" data-language="bash" hidden>
+<div id="tabs-335-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-335-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-335-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-335-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-335-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-335-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-336-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-336-python-tab" data-language="python" hidden>
+<div id="tabs-336-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-336-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-336-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-336-bash-tab" data-language="bash" hidden>
+<div id="tabs-336-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-336-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-336-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-336-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-336-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-336-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -455,7 +455,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-rpz-cname-ipaddress-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

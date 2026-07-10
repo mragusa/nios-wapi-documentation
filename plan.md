@@ -21,6 +21,8 @@
 - Use generated data files for object inventory, navigation, endpoint summaries, and search metadata.
 - Use reusable templates and components for endpoint pages, object references, code tabs, parameter tables, status-code tables, and response examples.
 - Use Pagefind for offline client-side search.
+- Generate page-relative links and asset references so `new/dist/` works from `file://`, from a copied directory, and when served below `/dist/`.
+- Include a top-level `new/index.html` launcher for direct filesystem access and for serving the whole `new/` directory.
 - Use PrismJS for syntax highlighting during build.
 - Use vanilla JavaScript for theme selection, copy buttons, language tabs, sidebar behavior, and search wiring.
 
@@ -101,7 +103,10 @@
 
 - Run a local build and confirm `new/dist/` is generated.
 - Run local preview against generated files.
+- Validate direct filesystem mode by checking `new/index.html`, `new/dist/index.html`, and nested generated pages for portable relative assets and visible API content.
+- Validate local-server mode with both `new/dist/` as the server root and `new/` as the portable bundle root.
 - Check internal links and local assets.
+- Fail validation on root-relative generated URLs, external runtime assets, broken same-page anchors, hard-coded lab IP addresses in generated output, and non-portable dynamic imports.
 - Check Markdown formatting.
 - Validate representative generated HTML.
 - Run accessibility smoke tests.

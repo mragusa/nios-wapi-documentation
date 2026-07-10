@@ -4,7 +4,7 @@ title: "record:nsec3param : DNS NSEC3 record object."
 objectName: "record:nsec3param"
 objectTitle: "DNS NSEC3 record object"
 description: "An authoritative DNS server uses NSEC3PARAM RRs to determine which NSEC3 records it includes in its negative responses. An NSEC3PARAM RR contains the parameters that an authoritative server needs to calculate hashed owner names. As stated in RFC 5155, the presence of an NSEC3PARAM RR at a zone apex indicates that the specified parameters may be used by authoritative servers to choose an appropriate set of NSEC3 RRs for negative responses."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.nsec3param.html"
+sourcePath: "objects/record.nsec3param.html"
 permalink: "/reference/objects/record-nsec3param/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-318-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-python-tab" data-language="python" hidden>
+<div id="tabs-318-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-318-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-bash-tab" data-language="bash" hidden>
+<div id="tabs-318-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-318-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-318-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -426,7 +426,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-nsec3param-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>The ttl cannot be updated.</p>
 <p>ttl cannot be written.</p>
 </section>

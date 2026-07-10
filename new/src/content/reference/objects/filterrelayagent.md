@@ -4,7 +4,7 @@ title: "filterrelayagent : The filter relay agent object."
 objectName: "filterrelayagent"
 objectTitle: "The filter relay agent object"
 description: "The Infoblox appliance can screen address requests through relay agent filters (DHCP option 82) that assist the agents in forwarding address assignments across the proper circuit. When a relay agent receives the DHCPDISCOVER message, it can add one or two agent IDs in the DHCP option 82 suboption fields to the message. If the agent ID strings match those defined in a relay agent filter applied to a DHCP address range, the Infoblox appliance either assigns addresses from that range or denies the request (based on previously configured parameters; that is, the Grant lease and Deny lease parameters)."
-sourcePath: "current/10.113.21.71/wapidoc/objects/filterrelayagent.html"
+sourcePath: "objects/filterrelayagent.html"
 permalink: "/reference/objects/filterrelayagent/index.html"
 ---
 
@@ -65,7 +65,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-127-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-python-tab" data-language="python" hidden>
+<div id="tabs-127-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-python-tab" data-language="python">
 
 ```python
 import os
@@ -90,7 +90,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-127-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-bash-tab" data-language="bash" hidden>
+<div id="tabs-127-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -109,7 +109,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-127-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-127-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -153,7 +153,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-128-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-python-tab" data-language="python" hidden>
+<div id="tabs-128-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-python-tab" data-language="python">
 
 ```python
 import os
@@ -181,7 +181,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-128-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-bash-tab" data-language="bash" hidden>
+<div id="tabs-128-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -198,7 +198,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-128-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-128-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

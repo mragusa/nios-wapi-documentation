@@ -4,7 +4,7 @@ title: "record:nsec3 : DNS NSEC3 record object."
 objectName: "record:nsec3"
 objectTitle: "DNS NSEC3 record object"
 description: "When a name server receives a request for a domain name that does not exist in a zone, the name server sends an authenticated negative response in the form of an NSEC or NSEC3 RR. NSEC and NSEC3 records contain the next secure domain name in a zone and list the RR types present at the NSEC or NSEC3 RR’s owner name. The difference between an NSEC and NSEC3 RRs is that the owner name in an NSEC3 RR is a cryptographic hash of the original owner name prepended to the name of the zone. NSEC3 RRs protect against zone enumeration."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.nsec3.html"
+sourcePath: "objects/record.nsec3.html"
 permalink: "/reference/objects/record-nsec3/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-317-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-python-tab" data-language="python" hidden>
+<div id="tabs-317-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-317-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-bash-tab" data-language="bash" hidden>
+<div id="tabs-317-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-317-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-317-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -189,7 +189,7 @@ zone.</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
@@ -459,7 +459,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-nsec3-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>The ttl cannot be updated.</p>
 <p>ttl cannot be written.</p>
 </section>

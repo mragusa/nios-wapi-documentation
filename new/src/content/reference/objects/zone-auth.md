@@ -4,7 +4,7 @@ title: "zone_auth : DNS Authoritative Zone object."
 objectName: "zone_auth"
 objectTitle: "DNS Authoritative Zone object"
 description: "An authoritative zone is a zone for which the local (primary or secondary) server references its own data when responding to queries. The local server is authoritative for the data in this zone and responds to queries for this data without referencing another server."
-sourcePath: "current/10.113.21.71/wapidoc/objects/zone_auth.html"
+sourcePath: "objects/zone_auth.html"
 permalink: "/reference/objects/zone-auth/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-443-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-python-tab" data-language="python" hidden>
+<div id="tabs-443-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-443-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-bash-tab" data-language="bash" hidden>
+<div id="tabs-443-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-443-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-443-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-443-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-444-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-python-tab" data-language="python" hidden>
+<div id="tabs-444-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-444-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-bash-tab" data-language="bash" hidden>
+<div id="tabs-444-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-444-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-444-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-444-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -266,7 +266,7 @@ components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 </ul>
 <p>In addition the object does not support the following operations when managed on Cloud Platform members:</p>
 <ul>
@@ -341,7 +341,7 @@ set to ‘ALLOW’.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_active_dir is associated with the field <a href="#legacy-link-#zone-auth-use-allow-active-dir">use_allow_active_dir</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_active_dir is associated with the field <a href="#legacy-link">use_allow_active_dir</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="allow-fixed-rrset-order">
 <h3>allow_fixed_rrset_order</h3>
@@ -410,7 +410,7 @@ networks, and TSIG keys for the hosts.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_query is associated with the field <a href="#legacy-link-#zone-auth-use-allow-query">use_allow_query</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_query is associated with the field <a href="#legacy-link">use_allow_query</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="allow-transfer">
 <h3>allow_transfer</h3>
@@ -431,7 +431,7 @@ networks, and TSIG keys for the hosts.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_transfer is associated with the field <a href="#legacy-link-#zone-auth-use-allow-transfer">use_allow_transfer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_transfer is associated with the field <a href="#legacy-link">use_allow_transfer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="allow-update">
 <h3>allow_update</h3>
@@ -452,7 +452,7 @@ addresses, networks, and TSIG keys for the hosts.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_update is associated with the field <a href="#legacy-link-#zone-auth-use-allow-update">use_allow_update</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_update is associated with the field <a href="#legacy-link">use_allow_update</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="allow-update-forwarding">
 <h3>allow_update_forwarding</h3>
@@ -470,7 +470,7 @@ from which forwarded dynamic updates are allowed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_update_forwarding is associated with the field <a href="#legacy-link-#zone-auth-use-allow-update-forwarding">use_allow_update_forwarding</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_update_forwarding is associated with the field <a href="#legacy-link">use_allow_update_forwarding</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="aws-rte53-zone-info">
 <h3>aws_rte53_zone_info</h3>
@@ -541,7 +541,7 @@ Allow Transfer to Also Notify.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>copy_xfer_to_notify is associated with the field <a href="#legacy-link-#zone-auth-use-copy-xfer-to-notify">use_copy_xfer_to_notify</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>copy_xfer_to_notify is associated with the field <a href="#legacy-link">use_copy_xfer_to_notify</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="create-ptr-for-bulk-hosts">
 <h3>create_ptr_for_bulk_hosts</h3>
@@ -614,7 +614,7 @@ the RR.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_force_creation_timestamp_update is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-force-creation-timestamp-update">use_ddns_force_creation_timestamp_update</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_force_creation_timestamp_update is associated with the field <a href="#legacy-link">use_ddns_force_creation_timestamp_update</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-principal-group">
 <h3>ddns_principal_group</h3>
@@ -631,7 +631,7 @@ ddns_principal_group</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_principal_group is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_principal_group is associated with the field <a href="#legacy-link">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-principal-tracking">
 <h3>ddns_principal_tracking</h3>
@@ -649,7 +649,7 @@ or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_principal_tracking is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_principal_tracking is associated with the field <a href="#legacy-link">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-patterns">
 <h3>ddns_restrict_patterns</h3>
@@ -667,7 +667,7 @@ request based on FQDN patterns is enabled or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_patterns is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_patterns is associated with the field <a href="#legacy-link">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-patterns-list">
 <h3>ddns_restrict_patterns_list</h3>
@@ -685,7 +685,7 @@ restrict DDNS updates based on FQDN patterns.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_patterns_list is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-patterns-restriction">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_patterns_list is associated with the field <a href="#legacy-link">use_ddns_patterns_restriction</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-protected">
 <h3>ddns_restrict_protected</h3>
@@ -703,7 +703,7 @@ request to protected resource records is enabled or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_protected is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-restrict-protected">use_ddns_restrict_protected</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_protected is associated with the field <a href="#legacy-link">use_ddns_restrict_protected</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-secure">
 <h3>ddns_restrict_secure</h3>
@@ -721,7 +721,7 @@ than target resource record’s principal is restricted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_secure is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-principal-security">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_secure is associated with the field <a href="#legacy-link">use_ddns_principal_security</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-restrict-static">
 <h3>ddns_restrict_static</h3>
@@ -740,7 +740,7 @@ or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_restrict_static is associated with the field <a href="#legacy-link-#zone-auth-use-ddns-restrict-static">use_ddns_restrict_static</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_restrict_static is associated with the field <a href="#legacy-link">use_ddns_restrict_static</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="disable">
 <h3>disable</h3>
@@ -922,7 +922,7 @@ this zone.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>dnssec_key_params is associated with the field <a href="#legacy-link-#zone-auth-use-dnssec-key-params">use_dnssec_key_params</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dnssec_key_params is associated with the field <a href="#legacy-link">use_dnssec_key_params</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="dnssec-keys">
 <h3>dnssec_keys</h3>
@@ -1194,7 +1194,7 @@ records in this zone without importing zone data.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>import_from is associated with the field <a href="#legacy-link-#zone-auth-use-import-from">use_import_from</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>import_from is associated with the field <a href="#legacy-link">use_import_from</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>import_from is not readable.</p>
 </section>
 <section id="is-dnssec-enabled">
@@ -1279,7 +1279,7 @@ IPv6 addresses and networks in scavenging settings.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>last_queried_acl is associated with the field <a href="#legacy-link-#zone-auth-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>last_queried_acl is associated with the field <a href="#legacy-link">use_scavenging_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="locked">
 <h3>locked</h3>
@@ -1694,7 +1694,7 @@ network_associations</dt>
 <p>The list with the associated network/network container
 information.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">network</a>, <a href="#legacy-link-">networkcontainer</a>, <a href="#legacy-link-">ipv6network</a>, <a href="#legacy-link-">ipv6networkcontainer</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">network</a>, <a href="#legacy-link">networkcontainer</a>, <a href="#legacy-link">ipv6network</a>, <a href="#legacy-link">ipv6networkcontainer</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
@@ -1735,7 +1735,7 @@ sent to secondaries.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>notify_delay is associated with the field <a href="#legacy-link-#zone-auth-use-notify-delay">use_notify_delay</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>notify_delay is associated with the field <a href="#legacy-link">use_notify_delay</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ns-group">
 <h3>ns_group</h3>
@@ -1834,7 +1834,7 @@ record_name_policy</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>record_name_policy is associated with the field <a href="#legacy-link-#zone-auth-use-record-name-policy">use_record_name_policy</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>record_name_policy is associated with the field <a href="#legacy-link">use_record_name_policy</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="records-monitored">
 <h3>records_monitored</h3>
@@ -1910,7 +1910,7 @@ scavenging_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>scavenging_settings is associated with the field <a href="#legacy-link-#zone-auth-use-scavenging-settings">use_scavenging_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>scavenging_settings is associated with the field <a href="#legacy-link">use_scavenging_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="set-soa-serial-number">
 <h3>set_soa_serial_number</h3>
@@ -1951,7 +1951,7 @@ This value is the number of seconds that data is cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_default_ttl is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_default_ttl is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-email">
 <h3>soa_email</h3>
@@ -1970,7 +1970,7 @@ This value can be in unicode format.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_email is associated with the field <a href="#legacy-link-#zone-auth-use-soa-email">use_soa_email</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_email is associated with the field <a href="#legacy-link">use_soa_email</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-expire">
 <h3>soa_expire</h3>
@@ -1990,7 +1990,7 @@ one week.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_expire is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_expire is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-negative-ttl">
 <h3>soa_negative_ttl</h3>
@@ -2009,7 +2009,7 @@ Not Respond” responses.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_negative_ttl is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_negative_ttl is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-refresh">
 <h3>soa_refresh</h3>
@@ -2028,7 +2028,7 @@ is current, and retrieve fresh data if it is not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_refresh is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_refresh is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-retry">
 <h3>soa_retry</h3>
@@ -2047,7 +2047,7 @@ failure between the two servers occurs.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_retry is associated with the field <a href="#legacy-link-#zone-auth-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_retry is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-serial-number">
 <h3>soa_serial_number</h3>

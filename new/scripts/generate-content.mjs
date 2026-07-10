@@ -4,10 +4,22 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, "../..");
-const currentRoot = path.join(repoRoot, "current/10.113.21.71/wapidoc");
 const srcRoot = path.join(repoRoot, "new/src");
 const contentRoot = path.join(srcRoot, "content");
 const dataRoot = path.join(srcRoot, "data");
+
+function findCurrentRoot() {
+  if (process.env.LEGACY_WAPI_DOCS_DIR) return path.resolve(process.env.LEGACY_WAPI_DOCS_DIR);
+  const currentDir = path.join(repoRoot, "current");
+  for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue;
+    const candidate = path.join(currentDir, entry.name, "wapidoc");
+    if (fs.existsSync(path.join(candidate, "index.html"))) return candidate;
+  }
+  throw new Error("Unable to find legacy WAPI docs. Set LEGACY_WAPI_DOCS_DIR to the wapidoc directory.");
+}
+
+const currentRoot = findCurrentRoot();
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -49,7 +61,8 @@ function cleanHtml(html) {
     .replace(/href="\.\.\/additional\/sample\.html(?:#[^"]*)?/g, 'href="/reference/legacy-curl-samples/')
     .replace(/href="\.\.\/additional\/samplebodyrequests\.html(?:#[^"]*)?/g, 'href="/reference/request-body-samples/')
     .replace(/href="\.\.\/objects\/([^"#]+)\.html(?:#[^"]*)?/g, (_match, name) => `href="/reference/objects/${slugFromFilename(name)}/`)
-    .replace(/href="([^"]+)\.html/g, "href=\"#legacy-link-")
+    .replace(/<a[^>]+href="https?:\/\/curl\.haxx\.se\/?"[^>]*>([\s\S]*?)<\/a>/gi, "$1")
+    .replace(/href="([^"]+)\.html(?:#[^"]*)?/g, "href=\"#legacy-link")
     .replace(/<code><span>(.*?)<\/span><\/code>/g, "<code>$1</code>")
     .replace(/<span[^>]*>/g, "")
     .replace(/<\/span>/g, "")
@@ -140,7 +153,7 @@ function codeTabs(blocks) {
   const labels = { curl: "cURL", python: "Python", bash: "Bash", powershell: "PowerShell" };
   const tabId = `tabs-${++tabCounter}`;
   const tabs = Object.keys(blocks).map((lang, index) => `<button id="${tabId}-${lang}-tab" role="tab" type="button" aria-selected="${index === 0 ? "true" : "false"}" aria-controls="${tabId}-${lang}" data-language="${lang}" tabindex="${index === 0 ? "0" : "-1"}">${labels[lang]}</button>`).join("\n");
-  const panels = Object.entries(blocks).map(([lang, code], index) => `<div id="${tabId}-${lang}" class="tab-panel" role="tabpanel" aria-labelledby="${tabId}-${lang}-tab" data-language="${lang}"${index === 0 ? "" : " hidden"}>\n\n\`\`\`${lang === "curl" ? "bash" : lang}\n${code.trim()}\n\`\`\`\n\n</div>`).join("\n");
+  const panels = Object.entries(blocks).map(([lang, code]) => `<div id="${tabId}-${lang}" class="tab-panel" role="tabpanel" aria-labelledby="${tabId}-${lang}-tab" data-language="${lang}">\n\n\`\`\`${lang === "curl" ? "bash" : lang}\n${code.trim()}\n\`\`\`\n\n</div>`).join("\n");
   return `<div class="code-tabs">\n<div class="tab-list" role="tablist" aria-label="Language examples">\n${tabs}\n</div>\n${panels}\n</div>`;
 }
 
@@ -442,7 +455,7 @@ function generateObjectPages() {
       objectName,
       objectTitle,
       description,
-      sourcePath: `current/10.113.21.71/wapidoc/objects/${file}`,
+      sourcePath: `objects/${file}`,
       permalink: `/reference/objects/${slug}/index.html`
     })}
 ## Purpose

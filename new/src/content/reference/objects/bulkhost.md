@@ -4,7 +4,7 @@ title: "bulkhost : Bulkhost object."
 objectName: "bulkhost"
 objectTitle: "Bulkhost object"
 description: "If you need to add a large number of hosts, you can have the Infoblox appliance add them as a group and automatically assign host names based on a range of IP addresses and name format applied to it. This group of hosts is referred to as a BulkHost. The Infoblox appliance uses the name space bulk-xx-xx-xx-xx for bulk host, so this name should not be used for CNAMEs and host aliases because doing so causes conflicts. Before adding a bulk host, make sure that no CNAMEs or host aliases uses this name."
-sourcePath: "current/10.113.21.71/wapidoc/objects/bulkhost.html"
+sourcePath: "objects/bulkhost.html"
 permalink: "/reference/objects/bulkhost/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-31-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-python-tab" data-language="python" hidden>
+<div id="tabs-31-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-31-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-bash-tab" data-language="bash" hidden>
+<div id="tabs-31-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-31-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-31-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-32-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-python-tab" data-language="python" hidden>
+<div id="tabs-32-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-32-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-bash-tab" data-language="bash" hidden>
+<div id="tabs-32-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-32-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-32-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -449,7 +449,7 @@ name_template</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>name_template is associated with the field <a href="#legacy-link-#bulkhost-use-name-template">use_name_template</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>name_template is associated with the field <a href="#legacy-link">use_name_template</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="network-view">
 <h3>network_view</h3>
@@ -576,7 +576,7 @@ ttl</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#bulkhost-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-name-template">
 <h3>use_name_template</h3>

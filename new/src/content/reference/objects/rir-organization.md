@@ -4,7 +4,7 @@ title: "rir:organization : Regional Internet Registry organization object."
 objectName: "rir:organization"
 objectTitle: "Regional Internet Registry organization object"
 description: "An RIR organization provides information about an entity that has registered a network resource in the RIPE database. This entity can be a company (such as an ISP), a nonprofit group, or an individual. You can add RIR organizations defined in the RIPE database and start managing their data through NIOS."
-sourcePath: "current/10.113.21.71/wapidoc/objects/rir.organization.html"
+sourcePath: "objects/rir.organization.html"
 permalink: "/reference/objects/rir-organization/index.html"
 ---
 
@@ -61,7 +61,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-370-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-python-tab" data-language="python" hidden>
+<div id="tabs-370-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-python-tab" data-language="python">
 
 ```python
 import os
@@ -86,7 +86,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-370-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-bash-tab" data-language="bash" hidden>
+<div id="tabs-370-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -105,7 +105,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-370-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-370-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -149,7 +149,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-371-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-python-tab" data-language="python" hidden>
+<div id="tabs-371-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-python-tab" data-language="python">
 
 ```python
 import os
@@ -176,7 +176,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-371-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-bash-tab" data-language="bash" hidden>
+<div id="tabs-371-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -193,7 +193,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-371-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-371-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

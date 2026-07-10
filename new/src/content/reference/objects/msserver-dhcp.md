@@ -4,7 +4,7 @@ title: "msserver:dhcp : Microsoft Server DHCP properties object."
 objectName: "msserver:dhcp"
 objectTitle: "Microsoft Server DHCP properties object"
 description: "This object represents a subset of the Microsoft Server DHCP properties."
-sourcePath: "current/10.113.21.71/wapidoc/objects/msserver.dhcp.html"
+sourcePath: "objects/msserver.dhcp.html"
 permalink: "/reference/objects/msserver-dhcp/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-227-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-python-tab" data-language="python" hidden>
+<div id="tabs-227-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-227-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-bash-tab" data-language="bash" hidden>
+<div id="tabs-227-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-227-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-227-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-228-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-python-tab" data-language="python" hidden>
+<div id="tabs-228-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-python-tab" data-language="python">
 
 ```python
 import os
@@ -162,7 +162,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-228-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-bash-tab" data-language="bash" hidden>
+<div id="tabs-228-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -179,7 +179,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-228-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-228-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -390,7 +390,7 @@ login_name</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>login_name is associated with the field <a href="#legacy-link-#msserver-dhcp-use-login">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>login_name is associated with the field <a href="#legacy-link">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="login-password">
 <h3>login_password</h3>
@@ -407,7 +407,7 @@ login_password</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>login_password is associated with the field <a href="#legacy-link-#msserver-dhcp-use-login">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>login_password is associated with the field <a href="#legacy-link">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>login_password is not readable.</p>
 </section>
 <section id="network-view">
@@ -587,7 +587,7 @@ synchronization_interval</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>synchronization_interval is associated with the field <a href="#legacy-link-#msserver-dhcp-use-synchronization-interval">use_synchronization_interval</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>synchronization_interval is associated with the field <a href="#legacy-link">use_synchronization_interval</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="total-hosts">
 <h3>total_hosts</h3>

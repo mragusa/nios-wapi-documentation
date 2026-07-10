@@ -4,7 +4,7 @@ title: "namedacl : Named ACL object."
 objectName: "namedacl"
 objectTitle: "Named ACL object"
 description: "A named ACL (Access Control List) is a list of IPv4/IPv6 addresses, networks, TSIG-based anonymous access controls, and other named ACLs, to which you can grant or deny permission for operations such as dynamic DNS updates or zone transfers."
-sourcePath: "current/10.113.21.71/wapidoc/objects/namedacl.html"
+sourcePath: "objects/namedacl.html"
 permalink: "/reference/objects/namedacl/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-236-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-236-python-tab" data-language="python" hidden>
+<div id="tabs-236-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-236-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-236-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-236-bash-tab" data-language="bash" hidden>
+<div id="tabs-236-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-236-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-236-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-236-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-236-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-236-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-237-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-237-python-tab" data-language="python" hidden>
+<div id="tabs-237-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-237-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-237-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-237-bash-tab" data-language="bash" hidden>
+<div id="tabs-237-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-237-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-237-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-237-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-237-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-237-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

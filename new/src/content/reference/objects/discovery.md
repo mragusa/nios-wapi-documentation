@@ -4,7 +4,7 @@ title: "discovery : Discovery object."
 objectName: "discovery"
 objectTitle: "Discovery object"
 description: "This object can be used to control the Network Insight functionality of the appliance."
-sourcePath: "current/10.113.21.71/wapidoc/objects/discovery.html"
+sourcePath: "objects/discovery.html"
 permalink: "/reference/objects/discovery/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-66-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-python-tab" data-language="python" hidden>
+<div id="tabs-66-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-66-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-bash-tab" data-language="bash" hidden>
+<div id="tabs-66-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-66-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-66-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-66-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -176,7 +176,7 @@ support references.</p>
 <li><p>Read (retrieve)</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -221,7 +221,7 @@ managed objects.</p>
 <p>You can execute this function as a scheduled task.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
-<p><strong>addresses</strong> ( An array of the following objects: <a href="#legacy-link-">ipv4address</a>, <a href="#legacy-link-">ipv6address</a>. ). This parameter is mandatory.
+<p><strong>addresses</strong> ( An array of the following objects: <a href="#legacy-link">ipv4address</a>, <a href="#legacy-link">ipv6address</a>. ). This parameter is mandatory.
 The list of IPv4 and IPv6 addresses, referring to the
 unmanaged Discovery Data.</p>
 <p><strong>attributes</strong> ( A/An <a href="/reference/structs/">Discovery Data Conversion attributes</a> struct. )
@@ -263,7 +263,7 @@ Insight job is being processed.</p>
 <p><strong>task</strong> ( String. ). This parameter is mandatory.
 The scheduled task reference of the Network Insight job.</p>
 <p><strong>Output fields</strong></p>
-<p><strong>devices</strong> ( A/An <a href="#legacy-link-">discovery:device</a> object array. )
+<p><strong>devices</strong> ( A/An <a href="#legacy-link">discovery:device</a> object array. )
 The list of the devices on which jobs are executing.</p>
 </section>
 <section id="get-job-process-details">
@@ -308,7 +308,7 @@ SDN network membership modification mode.</p>
 <p><strong>network_view</strong> ( String. ). This parameter is mandatory.
 The name of the network view to which a list of the
 SDN networks should be assign (unassign).</p>
-<p><strong>sdn_networks</strong> ( A/An <a href="#legacy-link-">discovery:sdnnetwork</a> object array. ). This parameter is mandatory.
+<p><strong>sdn_networks</strong> ( A/An <a href="#legacy-link">discovery:sdnnetwork</a> object array. ). This parameter is mandatory.
 The list of SDN networks that will be assigned/unassigned
 to the network view.</p>
 <p><strong>Output fields</strong></p>
@@ -325,7 +325,7 @@ VRF membership modification mode.</p>
 <p><strong>network_view</strong> ( String. ). This parameter is mandatory.
 The name of the network view to which a list of the virtual
 networks (VRFs) should be assign (unassign).</p>
-<p><strong>vrfs</strong> ( A/An <a href="#legacy-link-">discovery:vrf</a> object array. ). This parameter is mandatory.
+<p><strong>vrfs</strong> ( A/An <a href="#legacy-link">discovery:vrf</a> object array. ). This parameter is mandatory.
 The list of VRFs that will be assigned/unassigned
 to the network view.</p>
 <p><strong>Output fields</strong></p>
@@ -342,7 +342,7 @@ assign a default router IP address on a device.</p>
 If set to True, the IP address of the DHCP member that was assigned to
 this network will be configured on the device. If set to False, the IP
 address will be removed.</p>
-<p><strong>interfaces</strong> ( A/An <a href="#legacy-link-">discovery:deviceinterface</a> object array. ). This parameter is mandatory.
+<p><strong>interfaces</strong> ( A/An <a href="#legacy-link">discovery:deviceinterface</a> object array. ). This parameter is mandatory.
 A list of references to a RESTful API Inteface object of the device to
 which the DHCP forwarding information is pushed.</p>
 <p><strong>parent</strong> ( String. ). This parameter is mandatory.

@@ -4,7 +4,7 @@ title: "nsgroup:delegation : NS group delegation object."
 objectName: "nsgroup:delegation"
 objectTitle: "NS group delegation object"
 description: "The NS group delegation object provides delegation servers configuration for delegated zones. When you configure a name server group, you can now create a set of external name servers as a delegation name server group and assign it to delegated zones. Specifying a single delegation name server group instead of configuring multiple name servers individually for each delegated zones can significantly reduce configuration efforts."
-sourcePath: "current/10.113.21.71/wapidoc/objects/nsgroup.delegation.html"
+sourcePath: "objects/nsgroup.delegation.html"
 permalink: "/reference/objects/nsgroup-delegation/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-256-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-256-python-tab" data-language="python" hidden>
+<div id="tabs-256-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-256-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-256-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-256-bash-tab" data-language="bash" hidden>
+<div id="tabs-256-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-256-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-256-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-256-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-256-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-256-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-257-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-257-python-tab" data-language="python" hidden>
+<div id="tabs-257-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-257-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-257-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-257-bash-tab" data-language="bash" hidden>
+<div id="tabs-257-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-257-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-257-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-257-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-257-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-257-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>range : DHCP Range object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/range</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/range.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/range.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -135,7 +137,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/range?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-284-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-python-tab" data-language="python" hidden>
+<div id="tabs-284-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -156,7 +158,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-284-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-bash-tab" data-language="bash" hidden>
+<div id="tabs-284-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -171,7 +173,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-284-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-284-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -205,7 +207,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "end_addr": "&lt;end_addr>",   "start_addr": "&lt;start_addr>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/range"</span>
 </code></pre></div>
-<div id="tabs-285-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-285-python-tab" data-language="python" hidden>
+<div id="tabs-285-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-285-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -223,7 +225,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-285-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-285-bash-tab" data-language="bash" hidden>
+<div id="tabs-285-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-285-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -236,7 +238,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/range"</span>
 </code></pre></div>
-<div id="tabs-285-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-285-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-285-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-285-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "end_addr": "&lt;end_addr>",
@@ -314,7 +316,7 @@ independent device, this device must be specified as the member that serves
 the DHCP range.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to range are <a href="/getting-started/overview/">object references</a>.
+<p>References to range are <a href="../../../getting-started/overview/index.html">object references</a>.
 The <em>name</em> part of a DHCP Range object reference has the following
 components:</p>
 <blockquote><ul>
@@ -381,7 +383,7 @@ clients that use the boot file name option in their DHCPREQUEST messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#range-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#migrated-reference">use_bootfile</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -392,7 +394,7 @@ bootserver</dt>
 <p>The bootserver address for the range. You can
 specify the name and/or IP address of the boot server that the host needs to
 boot.</p>
-<p>The boot server <a href="/reference/glossary/">IPv4 Address</a> or name in <a href="/reference/glossary/">FQDN</a>
+<p>The boot server <a href="../../glossary/index.html">IPv4 Address</a> or name in <a href="../../glossary/index.html">FQDN</a>
 format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -401,7 +403,7 @@ format.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#range-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#migrated-reference">use_bootserver</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="cloud-info">
 <h3>cloud_info</h3>
@@ -411,7 +413,7 @@ cloud_info</dt>
 <dd></dd></dl>
 <p>Structure containing all cloud API related information for this object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud Information</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Cloud Information</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -455,7 +457,7 @@ DDNS updates for this range.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#range-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#migrated-reference">use_ddns_domainname</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-generate-hostname">
 <h3>ddns_generate_hostname</h3>
@@ -472,7 +474,7 @@ DNS with it when the DHCP client request does not contain a hostname.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link-#range-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_generate_hostname is associated with the field <a href="#migrated-reference">use_ddns_generate_hostname</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="deny-all-clients">
 <h3>deny_all_clients</h3>
@@ -502,7 +504,7 @@ deny_bootp</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#range-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#migrated-reference">use_deny_bootp</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="dhcp-utilization">
 <h3>dhcp_utilization</h3>
@@ -594,7 +596,7 @@ discovery_basic_poll_settings</dt>
 <dd></dd></dl>
 <p>The discovery basic poll settings for this range.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Basic Poll Settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Basic Poll Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;auto_arp_refresh_before_switch_port_polling&#39;: True,
@@ -614,7 +616,7 @@ discovery_basic_poll_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_basic_poll_settings is associated with the field <a href="#legacy-link-#range-use-discovery-basic-polling-settings">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_basic_poll_settings is associated with the field <a href="#migrated-reference">use_discovery_basic_polling_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="discovery-blackout-setting">
 <h3>discovery_blackout_setting</h3>
@@ -624,7 +626,7 @@ discovery_blackout_setting</dt>
 <dd></dd></dl>
 <p>The discovery blackout setting for this range.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Blackout Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
@@ -632,7 +634,7 @@ discovery_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_blackout_setting is associated with the field <a href="#legacy-link-#range-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_blackout_setting is associated with the field <a href="#migrated-reference">use_blackout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="discovery-member">
 <h3>discovery_member</h3>
@@ -648,7 +650,7 @@ discovery_member</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_member is associated with the field <a href="#legacy-link-#range-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_member is associated with the field <a href="#migrated-reference">use_enable_discovery</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="dynamic-hosts">
 <h3>dynamic_hosts</h3>
@@ -680,7 +682,7 @@ e-mail messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>email_list is associated with the field <a href="#legacy-link-#range-use-email-list">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>email_list is associated with the field <a href="#migrated-reference">use_email_list</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-ddns">
 <h3>enable_ddns</h3>
@@ -698,7 +700,7 @@ servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#range-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#migrated-reference">use_enable_ddns</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-dhcp-thresholds">
 <h3>enable_dhcp_thresholds</h3>
@@ -714,7 +716,7 @@ enable_dhcp_thresholds</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link-#range-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_dhcp_thresholds is associated with the field <a href="#migrated-reference">use_enable_dhcp_thresholds</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-discovery">
 <h3>enable_discovery</h3>
@@ -731,7 +733,7 @@ set to False, the discovery for this range is disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_discovery is associated with the field <a href="#legacy-link-#range-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_discovery is associated with the field <a href="#migrated-reference">use_enable_discovery</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-email-warnings">
 <h3>enable_email_warnings</h3>
@@ -761,7 +763,7 @@ enable_ifmap_publishing</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ifmap_publishing is associated with the field <a href="#legacy-link-#range-use-enable-ifmap-publishing">use_enable_ifmap_publishing</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ifmap_publishing is associated with the field <a href="#migrated-reference">use_enable_ifmap_publishing</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-immediate-discovery">
 <h3>enable_immediate_discovery</h3>
@@ -814,7 +816,7 @@ enable_snmp_warnings</dt>
 <dt id="range.end_addr">
 end_addr</dt>
 <dd></dd></dl>
-<p>The <a href="/reference/glossary/">IPv4 Address</a> end address of the range.</p>
+<p>The <a href="../../glossary/index.html">IPv4 Address</a> end address of the range.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -836,8 +838,8 @@ endpoint_sources</dt>
 <dd></dd></dl>
 <p>The endpoints that provides data for the DHCP Range object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">pxgrid:endpoint</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p>A/An <a href="#migrated-reference">pxgrid:endpoint</a> object array.</p>
+<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -855,7 +857,7 @@ clients. You can use these exclusion addresses as static IP addresses.
 They contain the start and end addresses of the exclusion range, and
 optionally, information about this exclusion range.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Exclusion range</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Exclusion range</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -871,14 +873,14 @@ extattrs</dt>
 <dd></dd></dl>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Type</strong></p>
 <p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 </section>
 <section id="failover-association">
 <h3>failover_association</h3>
@@ -888,7 +890,7 @@ failover_association</dt>
 <dd></dd></dl>
 <p>The name of the failover association: the server in this failover association
 will serve the IPv4 range in case the main server is out of service.</p>
-<p><a href="#legacy-link-#range-server-association-type">server_association_type</a> must be set to ‘FAILOVER’ or ‘FAILOVER_MS’
+<p><a href="#migrated-reference">server_association_type</a> must be set to ‘FAILOVER’ or ‘FAILOVER_MS’
 if you want the failover association specified here to serve the range.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -910,7 +912,7 @@ fingerprint_filter_rules</dt>
 <p>The appliance uses matching rules in these filters to select the address range
 from which it assigns a lease.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -970,7 +972,7 @@ requested.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link-#range-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_dhcp_option_list_request is associated with the field <a href="#migrated-reference">use_ignore_dhcp_option_list_request</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ignore-id">
 <h3>ignore_id</h3>
@@ -996,7 +998,7 @@ The default is “NONE”.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_id is associated with the field <a href="#legacy-link-#range-use-ignore-id">use_ignore_id</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_id is associated with the field <a href="#migrated-reference">use_ignore_id</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ignore-mac-addresses">
 <h3>ignore_mac_addresses</h3>
@@ -1045,7 +1047,7 @@ clients that do not have fixed addresses or DHCP host entries.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>known_clients is associated with the field <a href="#legacy-link-#range-use-known-clients">use_known_clients</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>known_clients is associated with the field <a href="#migrated-reference">use_known_clients</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="lease-scavenge-time">
 <h3>lease_scavenge_time</h3>
@@ -1064,7 +1066,7 @@ must be greater than 86400 seconds (1 day).</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>lease_scavenge_time is associated with the field <a href="#legacy-link-#range-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>lease_scavenge_time is associated with the field <a href="#migrated-reference">use_lease_scavenge_time</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="logic-filter-rules">
 <h3>logic_filter_rules</h3>
@@ -1076,7 +1078,7 @@ logic_filter_rules</dt>
 <p>This list corresponds to the match rules that are written to the dhcpd
 configuration file.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Logic Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Logic Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1084,7 +1086,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#range-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#migrated-reference">use_logic_filter_rules</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="low-water-mark">
 <h3>low_water_mark</h3>
@@ -1133,7 +1135,7 @@ mac_filter_rules</dt>
 <p>The appliance uses the matching rules of these filters to select the
 address range from which it assigns a lease.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1148,13 +1150,13 @@ address range from which it assigns a lease.</p>
 member</dt>
 <dd></dd></dl>
 <p>The member that will provide service for this range.</p>
-<p><a href="#legacy-link-#range-server-association-type">server_association_type</a> needs to be set to ‘MEMBER’ if you want
+<p><a href="#migrated-reference">server_association_type</a> needs to be set to ‘MEMBER’ if you want
 the server specified here to serve the range.
 For searching by this field you should use a HTTP method that contains a body
-(POST or PUT) with <a href="/reference/structs/">Dhcp Member structure</a>
+(POST or PUT) with <a href="../../structs/index.html">Dhcp Member structure</a>
 and the request should have option _method=GET.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid member serving DHCP</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid member serving DHCP</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -1171,7 +1173,7 @@ ms_ad_user_data</dt>
 <dd></dd></dl>
 <p>The Microsoft Active Directory user related information.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Active Directory User Data</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Active Directory User Data</a> struct.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -1186,7 +1188,7 @@ ms_options</dt>
 <dd></dd></dl>
 <p>This field contains the Microsoft DHCP options for this range.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Microsoft DHCP Options</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Microsoft DHCP Options</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1194,7 +1196,7 @@ ms_options</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ms_options is associated with the field <a href="#legacy-link-#range-use-ms-options">use_ms_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ms_options is associated with the field <a href="#migrated-reference">use_ms_options</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ms-server">
 <h3>ms_server</h3>
@@ -1203,13 +1205,13 @@ ms_options</dt>
 ms_server</dt>
 <dd></dd></dl>
 <p>The Microsoft server that will provide service for this range.</p>
-<p><a href="#legacy-link-#range-server-association-type">server_association_type</a> needs to be set to ‘MS_SERVER’ if you want
+<p><a href="#migrated-reference">server_association_type</a> needs to be set to ‘MS_SERVER’ if you want
 the server specified here to serve the range.
 For searching by this field you should use a HTTP method that contains a body
-(POST or PUT) with <a href="/reference/structs/">MS DHCP server structure</a>
+(POST or PUT) with <a href="../../structs/index.html">MS DHCP server structure</a>
 and the request should have option _method=GET.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">MS DHCP server</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">MS DHCP server</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -1228,7 +1230,7 @@ nac_filter_rules</dt>
 <p>The appliance uses the matching rules of these filters to select the
 address range from which it assigns a lease.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1257,7 +1259,7 @@ name</dt>
 <dt id="range.network">
 network</dt>
 <dd></dd></dl>
-<p>The network to which this range belongs, in <a href="/reference/glossary/">IPv4 Address</a>/<a href="/reference/glossary/">CIDR</a>
+<p>The network to which this range belongs, in <a href="../../glossary/index.html">IPv4 Address</a>/<a href="../../glossary/index.html">CIDR</a>
 format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -1297,7 +1299,7 @@ network_view</dt>
 <dt id="range.nextserver">
 nextserver</dt>
 <dd></dd></dl>
-<p>The name in <a href="/reference/glossary/">FQDN</a> and/or <a href="/reference/glossary/">IPv4 Address</a> of the next
+<p>The name in <a href="../../glossary/index.html">FQDN</a> and/or <a href="../../glossary/index.html">IPv4 Address</a> of the next
 server that the host needs to boot.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -1306,7 +1308,7 @@ server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#range-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#migrated-reference">use_nextserver</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="option-filter-rules">
 <h3>option_filter_rules</h3>
@@ -1318,7 +1320,7 @@ option_filter_rules</dt>
 <p>The appliance uses the matching rules of these filters to select the
 address range from which it assigns a lease.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1332,10 +1334,10 @@ address range from which it assigns a lease.</p>
 <dt id="range.options">
 options</dt>
 <dd></dd></dl>
-<p>An array of <a href="/reference/structs/">DHCP option</a> structs
+<p>An array of <a href="../../structs/index.html">DHCP option</a> structs
 that lists the DHCP options associated with the object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DHCP option</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">DHCP option</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
@@ -1347,7 +1349,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#range-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#migrated-reference">use_options</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="port-control-blackout-setting">
 <h3>port_control_blackout_setting</h3>
@@ -1357,7 +1359,7 @@ port_control_blackout_setting</dt>
 <dd></dd></dl>
 <p>The port control blackout setting for this range.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Blackout Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
@@ -1365,7 +1367,7 @@ port_control_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>port_control_blackout_setting is associated with the field <a href="#legacy-link-#range-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>port_control_blackout_setting is associated with the field <a href="#migrated-reference">use_blackout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -1379,7 +1381,7 @@ better manage your IP resources, set a different lease time for PXE
 boot requests. You can configure the DHCP server to allocate an IP
 address with a shorter lease time to hosts that send PXE boot
 requests, so IP addresses are not leased longer than necessary.</p>
-<p>A <a href="/reference/glossary/">32-bit unsigned integer</a> that represents the duration, in seconds, for which the
+<p>A <a href="../../glossary/index.html">32-bit unsigned integer</a> that represents the duration, in seconds, for which the
 update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Type</strong></p>
 <p>Unsigned integer.</p>
@@ -1388,7 +1390,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#range-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#migrated-reference">use_pxe_lease_time</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="recycle-leases">
 <h3>recycle_leases</h3>
@@ -1405,7 +1407,7 @@ week after expiration. Otherwise, the leases are permanently deleted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link-#range-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recycle_leases is associated with the field <a href="#migrated-reference">use_recycle_leases</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="relay-agent-filter-rules">
 <h3>relay_agent_filter_rules</h3>
@@ -1417,7 +1419,7 @@ relay_agent_filter_rules</dt>
 <p>The appliance uses the matching rules of these filters to select the
 address range from which it assigns a lease.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1456,7 +1458,7 @@ used for port control blackout setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>same_port_control_discovery_blackout is associated with the field <a href="#legacy-link-#range-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>same_port_control_discovery_blackout is associated with the field <a href="#migrated-reference">use_blackout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="server-association-type">
 <h3>server_association_type</h3>
@@ -1492,9 +1494,9 @@ server_association_type</dt>
 split_member</dt>
 <dd></dd></dl>
 <p>The Microsoft member to which the split scope is assigned. See
-<a href="#legacy-link-#range-split-scope-exclusion-percent">split_scope_exclusion_percent</a> for more information</p>
+<a href="#migrated-reference">split_scope_exclusion_percent</a> for more information</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">MS DHCP server</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">MS DHCP server</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -1512,8 +1514,8 @@ split_scope_exclusion_percent</dt>
 <p>This field controls the percentage used when creating a split scope.</p>
 <p>Valid values are numbers between 1 and 99. If the value is 40, it means that the
 top 40% of the exclusion will be created on the DHCP range assigned to
-<a href="#legacy-link-#range-ms-server">ms_server</a> and the lower 60% of the range will be assigned to DHCP range
-assigned to <a href="#legacy-link-#range-split-member">split_member</a></p>
+<a href="#migrated-reference">ms_server</a> and the lower 60% of the range will be assigned to DHCP range
+assigned to <a href="#migrated-reference">split_member</a></p>
 <p><strong>Type</strong></p>
 <p>Unsigned integer.</p>
 <p><strong>Create</strong></p>
@@ -1530,7 +1532,7 @@ assigned to <a href="#legacy-link-#range-split-member">split_member</a></p>
 <dt id="range.start_addr">
 start_addr</dt>
 <dd></dd></dl>
-<p>The <a href="/reference/glossary/">IPv4 Address</a> starting address of the range.</p>
+<p>The <a href="../../glossary/index.html">IPv4 Address</a> starting address of the range.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -1567,13 +1569,13 @@ subscribe_settings</dt>
 <dd></dd></dl>
 <p>The DHCP Range Cisco ISE subscribe settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cisco ISE subscribe settings struct</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Cisco ISE subscribe settings struct</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>subscribe_settings is associated with the field <a href="#legacy-link-#range-use-subscribe-settings">use_subscribe_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>subscribe_settings is associated with the field <a href="#migrated-reference">use_subscribe_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="template">
 <h3>template</h3>
@@ -1626,7 +1628,7 @@ clients that do not have fixed addresses or DHCP host entries.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>unknown_clients is associated with the field <a href="#legacy-link-#range-use-unknown-clients">use_unknown_clients</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>unknown_clients is associated with the field <a href="#migrated-reference">use_unknown_clients</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="update-dns-on-lease-renewal">
 <h3>update_dns_on_lease_renewal</h3>
@@ -1643,7 +1645,7 @@ lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#range-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>update_dns_on_lease_renewal is associated with the field <a href="#migrated-reference">use_update_dns_on_lease_renewal</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="use-blackout-setting">
 <h3>use_blackout_setting</h3>
@@ -2722,11 +2724,19 @@ The requested IP addresses.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

@@ -4,7 +4,7 @@ title: "ipv6dhcpoptionspace : DHCP IPv6 option space object."
 objectName: "ipv6dhcpoptionspace"
 objectTitle: "DHCP IPv6 option space object"
 description: "An IPv6 option space defines a namespace in which vendor IPv6 options can be defined. To define a specific vendor IPv6 option space, add an IPv6 option space to DHCP."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ipv6dhcpoptionspace.html"
+sourcePath: "objects/ipv6dhcpoptionspace.html"
 permalink: "/reference/objects/ipv6dhcpoptionspace/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-183-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-python-tab" data-language="python" hidden>
+<div id="tabs-183-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-183-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-bash-tab" data-language="bash" hidden>
+<div id="tabs-183-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-183-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-183-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-183-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-184-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-python-tab" data-language="python" hidden>
+<div id="tabs-184-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-184-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-bash-tab" data-language="bash" hidden>
+<div id="tabs-184-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-184-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-184-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-184-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

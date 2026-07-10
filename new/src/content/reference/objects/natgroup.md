@@ -4,7 +4,7 @@ title: "natgroup : Network Address Translation group object."
 objectName: "natgroup"
 objectTitle: "Network Address Translation group object"
 description: "NAT groups are necessary if the Grid master is behind a NAT device and there are members behind both side of the NAT device. Any member on the same side as the master goes into the same NAT group as the master and uses its interface address for Grid communication. Grid members on the other side of that NAT device do not go into the same NAT group as the master and use the master’s NAT address for Grid communication."
-sourcePath: "current/10.113.21.71/wapidoc/objects/natgroup.html"
+sourcePath: "objects/natgroup.html"
 permalink: "/reference/objects/natgroup/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-238-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-238-python-tab" data-language="python" hidden>
+<div id="tabs-238-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-238-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-238-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-238-bash-tab" data-language="bash" hidden>
+<div id="tabs-238-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-238-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-238-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-238-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-238-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-238-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-239-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-python-tab" data-language="python" hidden>
+<div id="tabs-239-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-239-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-bash-tab" data-language="bash" hidden>
+<div id="tabs-239-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-239-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-239-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

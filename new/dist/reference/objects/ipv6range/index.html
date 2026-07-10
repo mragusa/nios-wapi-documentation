@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>ipv6range : DHCP IPv6 Range object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/ipv6range</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/ipv6range.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/ipv6range.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -139,7 +141,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6range?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-197-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-python-tab" data-language="python" hidden>
+<div id="tabs-197-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -160,7 +162,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-197-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-bash-tab" data-language="bash" hidden>
+<div id="tabs-197-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -175,7 +177,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-197-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-197-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -209,7 +211,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "end_addr": "&lt;end_addr>",   "ipv6_end_prefix": "&lt;ipv6_end_prefix>",   "ipv6_prefix_bits": "&lt;ipv6_prefix_bits>",   "ipv6_start_prefix": "&lt;ipv6_start_prefix>",   "network": "&lt;network>",   "start_addr": "&lt;start_addr>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6range"</span>
 </code></pre></div>
-<div id="tabs-198-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-python-tab" data-language="python" hidden>
+<div id="tabs-198-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -231,7 +233,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-198-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-bash-tab" data-language="bash" hidden>
+<div id="tabs-198-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -244,7 +246,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6range"</span>
 </code></pre></div>
-<div id="tabs-198-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-198-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "end_addr": "&lt;end_addr>",
@@ -327,7 +329,7 @@ device, this device must be specified as the member that serves the DHCP
 IPv6 range.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to ipv6range are <a href="/getting-started/overview/">object references</a>.
+<p>References to ipv6range are <a href="../../../getting-started/overview/index.html">object references</a>.
 The <em>name</em> part of a DHCP IPv6 Range object reference has the following
 components:</p>
 <blockquote><ul>
@@ -408,7 +410,7 @@ cloud_info</dt>
 <dd></dd></dl>
 <p>Structure containing all cloud API related information for this object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud Information</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Cloud Information</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -484,7 +486,7 @@ discovery_basic_poll_settings</dt>
 <dd></dd></dl>
 <p>The discovery basic poll settings for this range.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Basic Poll Settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Basic Poll Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;auto_arp_refresh_before_switch_port_polling&#39;: True,
@@ -504,7 +506,7 @@ discovery_basic_poll_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_basic_poll_settings is associated with the field <a href="#legacy-link-#ipv6range-use-discovery-basic-polling-settings">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_basic_poll_settings is associated with the field <a href="#migrated-reference">use_discovery_basic_polling_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="discovery-blackout-setting">
 <h3>discovery_blackout_setting</h3>
@@ -514,7 +516,7 @@ discovery_blackout_setting</dt>
 <dd></dd></dl>
 <p>The discovery blackout setting for this range.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Blackout Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
@@ -522,7 +524,7 @@ discovery_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_blackout_setting is associated with the field <a href="#legacy-link-#ipv6range-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_blackout_setting is associated with the field <a href="#migrated-reference">use_blackout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="discovery-member">
 <h3>discovery_member</h3>
@@ -538,7 +540,7 @@ discovery_member</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_member is associated with the field <a href="#legacy-link-#ipv6range-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_member is associated with the field <a href="#migrated-reference">use_enable_discovery</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-discovery">
 <h3>enable_discovery</h3>
@@ -555,7 +557,7 @@ When this is set to False, the discovery for this range is disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_discovery is associated with the field <a href="#legacy-link-#ipv6range-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_discovery is associated with the field <a href="#migrated-reference">use_enable_discovery</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-immediate-discovery">
 <h3>enable_immediate_discovery</h3>
@@ -580,7 +582,7 @@ enabled.</p>
 <dt id="ipv6range.end_addr">
 end_addr</dt>
 <dd></dd></dl>
-<p>The <a href="/reference/glossary/">IPv6 Address</a> end address of the DHCP IPv6 range.</p>
+<p>The <a href="../../glossary/index.html">IPv6 Address</a> end address of the DHCP IPv6 range.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -602,8 +604,8 @@ endpoint_sources</dt>
 <dd></dd></dl>
 <p>The endpoints that provides data for the DHCP IPv6 Range object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">pxgrid:endpoint</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p>A/An <a href="#migrated-reference">pxgrid:endpoint</a> object array.</p>
+<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -621,7 +623,7 @@ to assign to clients. You can use these exclusion addresses as static
 IP addresses. They contain the start and end addresses of the exclusion
 range, and optionally,information about this exclusion range.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Exclusion range</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Exclusion range</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -637,14 +639,14 @@ extattrs</dt>
 <dd></dd></dl>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Type</strong></p>
 <p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 </section>
 <section id="ipv6-end-prefix">
 <h3>ipv6_end_prefix</h3>
@@ -652,7 +654,7 @@ see <a href="/workflows/extensible-attributes/">the following information</a>.</
 <dt id="ipv6range.ipv6_end_prefix">
 ipv6_end_prefix</dt>
 <dd></dd></dl>
-<p>The <a href="/reference/glossary/">IPv6 Address</a> end prefix of the DHCP IPv6 range.</p>
+<p>The <a href="../../glossary/index.html">IPv6 Address</a> end prefix of the DHCP IPv6 range.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -687,7 +689,7 @@ ipv6_prefix_bits</dt>
 <dt id="ipv6range.ipv6_start_prefix">
 ipv6_start_prefix</dt>
 <dd></dd></dl>
-<p>The <a href="/reference/glossary/">IPv6 Address</a> starting prefix of the DHCP IPv6 range.</p>
+<p>The <a href="../../glossary/index.html">IPv6 Address</a> starting prefix of the DHCP IPv6 range.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -709,7 +711,7 @@ logic_filter_rules</dt>
 This list corresponds to the match rules that are written to the DHCPv6
 configuration file.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Logic Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Logic Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -717,7 +719,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#ipv6range-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#migrated-reference">use_logic_filter_rules</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="member">
 <h3>member</h3>
@@ -726,14 +728,14 @@ configuration file.</p>
 member</dt>
 <dd></dd></dl>
 <p>The member that will provide service for this range.</p>
-<p><a href="#legacy-link-#ipv6range-server-association-type">server_association_type</a> needs to be set to ‘MEMBER’ if you want
+<p><a href="#migrated-reference">server_association_type</a> needs to be set to ‘MEMBER’ if you want
 the server specified here to serve the range.
 For searching by this field you should use a HTTP method that
 contains a body (POST or PUT) with :ref:
 <cite>Dhcp Member structure&lt;struct:dhcpmember&gt;</cite>
 and the request should have option _method=GET.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid member serving DHCP</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid member serving DHCP</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -768,7 +770,7 @@ name</dt>
 network</dt>
 <dd></dd></dl>
 <p>The network this range belongs to,
-in <a href="/reference/glossary/">IPv6 Address</a>/<a href="/reference/glossary/">CIDR</a> format.</p>
+in <a href="../../glossary/index.html">IPv6 Address</a>/<a href="../../glossary/index.html">CIDR</a> format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -811,7 +813,7 @@ option_filter_rules</dt>
 The appliance uses the matching rules of these filters to select the
 address range from which it assigns a lease.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -827,7 +829,7 @@ port_control_blackout_setting</dt>
 <dd></dd></dl>
 <p>The port control blackout setting for this range.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Blackout Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
@@ -835,7 +837,7 @@ port_control_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>port_control_blackout_setting is associated with the field <a href="#legacy-link-#ipv6range-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>port_control_blackout_setting is associated with the field <a href="#migrated-reference">use_blackout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="recycle-leases">
 <h3>recycle_leases</h3>
@@ -853,7 +855,7 @@ permanently deleted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link-#ipv6range-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recycle_leases is associated with the field <a href="#migrated-reference">use_recycle_leases</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="restart-if-needed">
 <h3>restart_if_needed</h3>
@@ -886,7 +888,7 @@ used for port control blackout setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>same_port_control_discovery_blackout is associated with the field <a href="#legacy-link-#ipv6range-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>same_port_control_discovery_blackout is associated with the field <a href="#migrated-reference">use_blackout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="server-association-type">
 <h3>server_association_type</h3>
@@ -916,7 +918,7 @@ server_association_type</dt>
 <dt id="ipv6range.start_addr">
 start_addr</dt>
 <dd></dd></dl>
-<p>The <a href="/reference/glossary/">IPv6 Address</a> starting address of the DHCP IPv6 range.</p>
+<p>The <a href="../../glossary/index.html">IPv6 Address</a> starting address of the DHCP IPv6 range.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -938,13 +940,13 @@ subscribe_settings</dt>
 <dd></dd></dl>
 <p>The DHCP IPv6 Range Cisco ISE subscribe settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cisco ISE subscribe settings struct</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Cisco ISE subscribe settings struct</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>subscribe_settings is associated with the field <a href="#legacy-link-#ipv6range-use-subscribe-settings">use_subscribe_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>subscribe_settings is associated with the field <a href="#migrated-reference">use_subscribe_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="template">
 <h3>template</h3>
@@ -1363,11 +1365,19 @@ The requested IP addresses.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

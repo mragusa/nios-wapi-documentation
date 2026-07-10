@@ -4,7 +4,7 @@ title: "lease : DHCP Lease object."
 objectName: "lease"
 objectTitle: "DHCP Lease object"
 description: "A DHCP lease is an IP address that the Infoblox appliance assigns to a DHCP client for a certain amount of time. When the appliance assigns a lease, it also assignes other information, such as the time when the appliance issued or freed an IP address, the MAC address and host name of the client that received the IP address, and the Grid member that supplied the lease. The DHCP Lease object allows the appliance to store and correlate DHCP lease information over the lifetime of a lease."
-sourcePath: "current/10.113.21.71/wapidoc/objects/lease.html"
+sourcePath: "objects/lease.html"
 permalink: "/reference/objects/lease/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-206-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-python-tab" data-language="python" hidden>
+<div id="tabs-206-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-206-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-bash-tab" data-language="bash" hidden>
+<div id="tabs-206-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-206-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-206-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST

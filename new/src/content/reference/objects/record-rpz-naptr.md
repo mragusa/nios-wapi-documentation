@@ -4,7 +4,7 @@ title: "record:rpz:naptr : Response Policy Zone Substitute NAPTR Record Rule obj
 objectName: "record:rpz:naptr"
 objectTitle: "Response Policy Zone Substitute NAPTR Record Rule object"
 description: "An RPZ Substitute (NAPTR Record) Rule object represents the substitution rule for DNS Naming Authority Pointer (NAPTR) records. This rule specifies a regular expression-based rewrite rule that, when applied to an existing string, produces a new domain name or URI."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.rpz.naptr.html"
+sourcePath: "objects/record.rpz.naptr.html"
 permalink: "/reference/objects/record-rpz-naptr/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-343-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-343-python-tab" data-language="python" hidden>
+<div id="tabs-343-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-343-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-343-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-343-bash-tab" data-language="bash" hidden>
+<div id="tabs-343-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-343-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-343-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-343-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-343-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-343-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-344-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-344-python-tab" data-language="python" hidden>
+<div id="tabs-344-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-344-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-344-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-344-bash-tab" data-language="bash" hidden>
+<div id="tabs-344-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-344-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-344-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-344-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-344-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-344-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -576,7 +576,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-rpz-naptr-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

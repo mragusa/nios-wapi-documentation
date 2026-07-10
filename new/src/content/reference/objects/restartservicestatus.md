@@ -4,7 +4,7 @@ title: "restartservicestatus : Restart service status object."
 objectName: "restartservicestatus"
 objectTitle: "Restart service status object"
 description: "This object represents the service status. Use the the requestrestartservicestatus function call in object grid or the requestrestartservicestatus function call in object member to refresh the status."
-sourcePath: "current/10.113.21.71/wapidoc/objects/restartservicestatus.html"
+sourcePath: "objects/restartservicestatus.html"
 permalink: "/reference/objects/restartservicestatus/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-368-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-python-tab" data-language="python" hidden>
+<div id="tabs-368-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-368-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-bash-tab" data-language="bash" hidden>
+<div id="tabs-368-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-368-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-368-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -161,8 +161,8 @@ Object references are installation-specific. Search first, store the returned `_
 <section id="restartservicestatus-restart-service-status-object">
 
 <p>This object represents the service status. Use the
-<a href="#legacy-link-#grid-requestrestartservicestatus">the requestrestartservicestatus function call in object grid</a> or
-<a href="#legacy-link-#member-requestrestartservicestatus">the requestrestartservicestatus function call in object member</a> to refresh the status.</p>
+<a href="#legacy-link">the requestrestartservicestatus function call in object grid</a> or
+<a href="#legacy-link">the requestrestartservicestatus function call in object member</a> to refresh the status.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
 <p>This object does not support references.</p>
@@ -175,7 +175,7 @@ Object references are installation-specific. Search first, store the returned `_
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

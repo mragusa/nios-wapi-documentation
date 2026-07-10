@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>fixedaddresstemplate : The fixed address template object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/fixedaddresstemplate</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/fixedaddresstemplate.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/fixedaddresstemplate.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -134,7 +136,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/fixedaddresstemplate?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-133-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-python-tab" data-language="python" hidden>
+<div id="tabs-133-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -155,7 +157,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-133-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-bash-tab" data-language="bash" hidden>
+<div id="tabs-133-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -170,7 +172,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-133-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-133-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -204,7 +206,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "name": "&lt;name>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/fixedaddresstemplate"</span>
 </code></pre></div>
-<div id="tabs-134-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-python-tab" data-language="python" hidden>
+<div id="tabs-134-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -221,7 +223,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-134-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-bash-tab" data-language="bash" hidden>
+<div id="tabs-134-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -234,7 +236,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/fixedaddresstemplate"</span>
 </code></pre></div>
-<div id="tabs-134-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-134-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "name": "&lt;name>"
@@ -306,7 +308,7 @@ template object so most of the fixed address template properties are
 the same as the fixed address object properties.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to fixedaddresstemplate are <a href="/getting-started/overview/">object references</a>.</p>
+<p>References to fixedaddresstemplate are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
 <p>The <em>name</em> part of a DHCP Fixed Address template object reference has
 the following components:</p>
 <blockquote><ul>
@@ -363,7 +365,7 @@ in their DHCPREQUEST messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#migrated-reference">use_bootfile</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -373,7 +375,7 @@ bootserver</dt>
 <dd></dd></dl>
 <p>The boot server address for the fixed address. You can specify the name
 and/or IP address of the boot server that the host needs to boot.</p>
-<p>The boot server <a href="/reference/glossary/">IPv4 Address</a> or name in <a href="/reference/glossary/">FQDN</a> format.</p>
+<p>The boot server <a href="../../glossary/index.html">IPv4 Address</a> or name in <a href="../../glossary/index.html">FQDN</a> format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -381,7 +383,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#migrated-reference">use_bootserver</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="comment">
 <h3>comment</h3>
@@ -420,7 +422,7 @@ DDNS updates for this fixed address.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#migrated-reference">use_ddns_domainname</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-hostname">
 <h3>ddns_hostname</h3>
@@ -452,7 +454,7 @@ requests will be denied.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#migrated-reference">use_deny_bootp</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-ddns">
 <h3>enable_ddns</h3>
@@ -469,7 +471,7 @@ in the same Grid, and to external DNS servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#migrated-reference">use_enable_ddns</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-pxe-lease-time">
 <h3>enable_pxe_lease_time</h3>
@@ -494,14 +496,14 @@ extattrs</dt>
 <dd></dd></dl>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Type</strong></p>
 <p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 </section>
 <section id="ignore-dhcp-option-list-request">
 <h3>ignore_dhcp_option_list_request</h3>
@@ -519,7 +521,7 @@ the list of options the client has requested.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_dhcp_option_list_request is associated with the field <a href="#migrated-reference">use_ignore_dhcp_option_list_request</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="logic-filter-rules">
 <h3>logic_filter_rules</h3>
@@ -532,7 +534,7 @@ this fixed address.</p>
 <p>This list corresponds to the match rules
 that are written to the dhcpd configuration file.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Logic Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Logic Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -540,7 +542,7 @@ that are written to the dhcpd configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#migrated-reference">use_logic_filter_rules</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="name">
 <h3>name</h3>
@@ -570,7 +572,7 @@ name</dt>
 <dt id="fixedaddresstemplate.nextserver">
 nextserver</dt>
 <dd></dd></dl>
-<p>The name in <a href="/reference/glossary/">FQDN</a> and/or <a href="/reference/glossary/">IPv4 Address</a> format
+<p>The name in <a href="../../glossary/index.html">FQDN</a> and/or <a href="../../glossary/index.html">IPv4 Address</a> format
 of the next server that the host needs to boot.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -579,7 +581,7 @@ of the next server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#migrated-reference">use_nextserver</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="number-of-addresses">
 <h3>number_of_addresses</h3>
@@ -615,10 +617,10 @@ offset</dt>
 <dt id="fixedaddresstemplate.options">
 options</dt>
 <dd></dd></dl>
-<p>An array of <a href="/reference/structs/">DHCP option</a> structs
+<p>An array of <a href="../../structs/index.html">DHCP option</a> structs
 that lists the DHCP options associated with the object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DHCP option</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">DHCP option</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
@@ -630,7 +632,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#migrated-reference">use_options</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -644,7 +646,7 @@ To better manage your IP resources, set a different lease time for PXE
 boot requests. You can configure the DHCP server to allocate an IP
 address with a shorter lease time to hosts that send PXE boot requests,
 so IP addresses are not leased longer than necessary.</p>
-<p>A <a href="/reference/glossary/">32-bit unsigned integer</a> that represents the duration, in seconds, for which
+<p>A <a href="../../glossary/index.html">32-bit unsigned integer</a> that represents the duration, in seconds, for which
 the update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Type</strong></p>
 <p>Unsigned integer.</p>
@@ -653,7 +655,7 @@ the update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#fixedaddresstemplate-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#migrated-reference">use_pxe_lease_time</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="use-bootfile">
 <h3>use_bootfile</h3>
@@ -1021,11 +1023,19 @@ use_pxe_lease_time</dt>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

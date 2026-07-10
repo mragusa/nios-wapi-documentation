@@ -4,7 +4,7 @@ title: "parentalcontrol:avp : The parental control AVP object."
 objectName: "parentalcontrol:avp"
 objectTitle: "The parental control AVP object"
 description: "The accounting attribute value pair object is used to extract accounting information from accounting protocols logs."
-sourcePath: "current/10.113.21.71/wapidoc/objects/parentalcontrol.avp.html"
+sourcePath: "objects/parentalcontrol.avp.html"
 permalink: "/reference/objects/parentalcontrol-avp/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-269-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-python-tab" data-language="python" hidden>
+<div id="tabs-269-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-269-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-bash-tab" data-language="bash" hidden>
+<div id="tabs-269-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-269-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-269-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-270-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-python-tab" data-language="python" hidden>
+<div id="tabs-270-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-270-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-bash-tab" data-language="bash" hidden>
+<div id="tabs-270-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-270-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-270-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

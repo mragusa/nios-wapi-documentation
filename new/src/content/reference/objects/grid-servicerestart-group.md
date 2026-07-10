@@ -4,7 +4,7 @@ title: "grid:servicerestart:group : Service Restart Group object."
 objectName: "grid:servicerestart:group"
 objectTitle: "Service Restart Group object"
 description: "The Grid Service Restart Group object provides the following information about the restart: applicable services, members, restart order, and periodicity."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.servicerestart.group.html"
+sourcePath: "objects/grid.servicerestart.group.html"
 permalink: "/reference/objects/grid-servicerestart-group/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-158-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-python-tab" data-language="python" hidden>
+<div id="tabs-158-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-158-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-bash-tab" data-language="bash" hidden>
+<div id="tabs-158-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-158-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-158-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-159-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-python-tab" data-language="python" hidden>
+<div id="tabs-159-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-159-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-bash-tab" data-language="bash" hidden>
+<div id="tabs-159-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-159-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-159-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -463,7 +463,7 @@ requests</dt>
 
 <p>The list of requests associated with a restart group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">grid:servicerestart:request</a> object array.</p>
+<p>A/An <a href="#legacy-link">grid:servicerestart:request</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>

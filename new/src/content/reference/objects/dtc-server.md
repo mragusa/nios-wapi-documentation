@@ -4,7 +4,7 @@ title: "dtc:server : DTC Server object."
 objectName: "dtc:server"
 objectTitle: "DTC Server object"
 description: "This is a DTC Server. Aka resource, virtual server or pool member."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.server.html"
+sourcePath: "objects/dtc.server.html"
 permalink: "/reference/objects/dtc-server/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-106-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-python-tab" data-language="python" hidden>
+<div id="tabs-106-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-106-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-bash-tab" data-language="bash" hidden>
+<div id="tabs-106-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-106-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-106-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-107-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-python-tab" data-language="python" hidden>
+<div id="tabs-107-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-107-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-bash-tab" data-language="bash" hidden>
+<div id="tabs-107-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-107-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-107-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -456,7 +456,7 @@ sni_hostname</dt>
 <li><p>‘:=’ (case insensitive search)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>sni_hostname is associated with the field <a href="#legacy-link-#dtc-server-use-sni-hostname">use_sni_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>sni_hostname is associated with the field <a href="#legacy-link">use_sni_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-sni-hostname">
 <h3>use_sni_hostname</h3>

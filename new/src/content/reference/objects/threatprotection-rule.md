@@ -4,7 +4,7 @@ title: "threatprotection:rule : Member Threat Protection Rule object."
 objectName: "threatprotection:rule"
 objectTitle: "Member Threat Protection Rule object"
 description: "This object provides information about the member Threat protection rule settings."
-sourcePath: "current/10.113.21.71/wapidoc/objects/threatprotection.rule.html"
+sourcePath: "objects/threatprotection.rule.html"
 permalink: "/reference/objects/threatprotection-rule/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-424-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-424-python-tab" data-language="python" hidden>
+<div id="tabs-424-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-424-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-424-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-424-bash-tab" data-language="bash" hidden>
+<div id="tabs-424-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-424-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-424-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-424-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-424-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-424-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -179,7 +179,7 @@ following components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -206,7 +206,7 @@ config</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>config is associated with the field <a href="#legacy-link-#threatprotection-rule-use-config">use_config</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>config is associated with the field <a href="#legacy-link">use_config</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="disable">
 <h3>disable</h3>
@@ -223,7 +223,7 @@ disable</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>disable is associated with the field <a href="#legacy-link-#threatprotection-rule-use-disable">use_disable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>disable is associated with the field <a href="#legacy-link">use_disable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="member">
 <h3>member</h3>

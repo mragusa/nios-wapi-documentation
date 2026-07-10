@@ -4,7 +4,7 @@ title: "zone_delegated : DNS Delegated Zone object."
 objectName: "zone_delegated"
 objectTitle: "DNS Delegated Zone object"
 description: "Instead of a local name server, remote name servers (which the local server knows) maintain delegated zone data. When the local name server receives a query for a delegated zone, it either responds with the NS record for the delegated zone server (if recursion is disabled on the local server) or it queries the delegated zone server on behalf of the resolver (if recursion is enabled)."
-sourcePath: "current/10.113.21.71/wapidoc/objects/zone_delegated.html"
+sourcePath: "objects/zone_delegated.html"
 permalink: "/reference/objects/zone-delegated/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-446-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-446-python-tab" data-language="python" hidden>
+<div id="tabs-446-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-446-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-446-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-446-bash-tab" data-language="bash" hidden>
+<div id="tabs-446-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-446-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-446-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-446-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-446-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-446-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-447-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-447-python-tab" data-language="python" hidden>
+<div id="tabs-447-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-447-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-447-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-447-bash-tab" data-language="bash" hidden>
+<div id="tabs-447-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-447-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-447-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-447-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-447-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-447-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -261,7 +261,7 @@ components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
@@ -363,7 +363,7 @@ number of seconds that data is cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>delegated_ttl is associated with the field <a href="#legacy-link-#zone-delegated-use-delegated-ttl">use_delegated_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>delegated_ttl is associated with the field <a href="#legacy-link">use_delegated_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="disable">
 <h3>disable</h3>

@@ -4,7 +4,7 @@ title: "threatinsight:cloudclient : Threat Insight Cloud Client object."
 objectName: "threatinsight:cloudclient"
 objectTitle: "Threat Insight Cloud Client object"
 description: "You can use the Threat Insight Cloud Client object to configure the detection and authentication of domains in the Cloud, and then apply them to on-premises DNS firewall RPZ zones within a configurable time frame."
-sourcePath: "current/10.113.21.71/wapidoc/objects/threatinsight.cloudclient.html"
+sourcePath: "objects/threatinsight.cloudclient.html"
 permalink: "/reference/objects/threatinsight-cloudclient/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-416-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-416-python-tab" data-language="python" hidden>
+<div id="tabs-416-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-416-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-416-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-416-bash-tab" data-language="bash" hidden>
+<div id="tabs-416-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-416-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-416-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-416-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-416-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-416-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -185,7 +185,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:cloudclient</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
@@ -206,7 +206,7 @@ blacklist_rpz_list</dt>
 <p>The RPZs to which you apply newly detected domains through the
 Infoblox Threat Insight Cloud Client.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">zone_rp</a> object array.</p>
+<p>A/An <a href="#legacy-link">zone_rp</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>

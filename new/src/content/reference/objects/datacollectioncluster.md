@@ -4,7 +4,7 @@ title: "datacollectioncluster : DATA collection cluster object."
 objectName: "datacollectioncluster"
 objectTitle: "DATA collection cluster object"
 description: "This object represents data collection cluster"
-sourcePath: "current/10.113.21.71/wapidoc/objects/datacollectioncluster.html"
+sourcePath: "objects/datacollectioncluster.html"
 permalink: "/reference/objects/datacollectioncluster/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-41-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-41-python-tab" data-language="python" hidden>
+<div id="tabs-41-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-41-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-41-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-41-bash-tab" data-language="bash" hidden>
+<div id="tabs-41-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-41-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-41-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-41-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-41-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-41-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-42-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-python-tab" data-language="python" hidden>
+<div id="tabs-42-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-python-tab" data-language="python">
 
 ```python
 import os
@@ -162,7 +162,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-42-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-bash-tab" data-language="bash" hidden>
+<div id="tabs-42-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -179,7 +179,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-42-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-42-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

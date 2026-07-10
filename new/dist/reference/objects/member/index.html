@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>member : Member object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/member</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/member.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/member.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -136,7 +138,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/member?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-215-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-python-tab" data-language="python" hidden>
+<div id="tabs-215-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -157,7 +159,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-215-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-bash-tab" data-language="bash" hidden>
+<div id="tabs-215-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -172,7 +174,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-215-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-215-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -206,7 +208,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "host_name": "&lt;host_name>",   "ipv6_setting": "&lt;ipv6_setting>",   "vip_setting": "&lt;vip_setting>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/member"</span>
 </code></pre></div>
-<div id="tabs-216-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-python-tab" data-language="python" hidden>
+<div id="tabs-216-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -225,7 +227,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-216-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-bash-tab" data-language="bash" hidden>
+<div id="tabs-216-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -238,7 +240,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/member"</span>
 </code></pre></div>
-<div id="tabs-216-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-216-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "host_name": "&lt;host_name>",
@@ -309,7 +311,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 Support for the Liquid Crystal Display (LCD) fields lcd_input and use_lcd_input has been deprecated from NIOS 9.0.4 onwards.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to member are <a href="/getting-started/overview/">object references</a>.
+<p>References to member are <a href="../../../getting-started/overview/index.html">object references</a>.
 The <em>name</em> part of a member object reference has the following
 components:</p>
 <blockquote><ul>
@@ -382,7 +384,7 @@ at the member level.</p>
 <p>Note that interface structure(s) with interface type set
 to ‘MGMT’ are not supported.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">IPv6/IPv4 interfaces settings</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">IPv6/IPv4 interfaces settings</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -398,7 +400,7 @@ automated_traffic_capture_setting</dt>
 <dd></dd></dl>
 <p>Member level settings for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Automated Traffic Capture</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Automated Traffic Capture</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;destination&#39;: &#39;NONE&#39;,
@@ -409,7 +411,7 @@ automated_traffic_capture_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>automated_traffic_capture_setting is associated with the field <a href="#legacy-link-#member-use-automated-traffic-capture">use_automated_traffic_capture</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>automated_traffic_capture_setting is associated with the field <a href="#migrated-reference">use_automated_traffic_capture</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="bgp-as">
 <h3>bgp_as</h3>
@@ -419,7 +421,7 @@ bgp_as</dt>
 <dd></dd></dl>
 <p>The BGP configuration for anycast for a Grid member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">BGP (Border Gateway Protocol) Autonomous System (AS)</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">BGP (Border Gateway Protocol) Autonomous System (AS)</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -495,7 +497,7 @@ csp_member_setting</dt>
 <dd></dd></dl>
 <p>csp setting at member level. Test Setting will be performed for any change under CSP_member_setting.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">CSP Member setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">CSP Member setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{}
@@ -511,13 +513,13 @@ dns_resolver_setting</dt>
 <dd></dd></dl>
 <p>DNS resolver setting for member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS resolver Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNS resolver Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>See the dns resolver setting struct for default values</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>dns_resolver_setting is associated with the field <a href="#legacy-link-#member-use-dns-resolver-setting">use_dns_resolver_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dns_resolver_setting is associated with the field <a href="#migrated-reference">use_dns_resolver_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="dscp">
 <h3>dscp</h3>
@@ -533,7 +535,7 @@ dscp</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>dscp is associated with the field <a href="#legacy-link-#member-use-dscp">use_dscp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dscp is associated with the field <a href="#migrated-reference">use_dscp</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="email-setting">
 <h3>email_setting</h3>
@@ -543,7 +545,7 @@ email_setting</dt>
 <dd></dd></dl>
 <p>The email setting for member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The email settings for the Grid member</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">The email settings for the Grid member</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enabled&#39;: False,
@@ -555,7 +557,7 @@ email_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>email_setting is associated with the field <a href="#legacy-link-#member-use-email-setting">use_email_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>email_setting is associated with the field <a href="#migrated-reference">use_email_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-ha">
 <h3>enable_ha</h3>
@@ -588,7 +590,7 @@ enable_lom</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_lom is associated with the field <a href="#legacy-link-#member-use-enable-lom">use_enable_lom</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_lom is associated with the field <a href="#migrated-reference">use_enable_lom</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-member-redirect">
 <h3>enable_member_redirect</h3>
@@ -605,7 +607,7 @@ Grid Master or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_member_redirect is associated with the field <a href="#legacy-link-#member-use-enable-member-redirect">use_enable_member_redirect</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_member_redirect is associated with the field <a href="#migrated-reference">use_enable_member_redirect</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-ro-api-access">
 <h3>enable_ro_api_access</h3>
@@ -633,14 +635,14 @@ extattrs</dt>
 <dd></dd></dl>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Type</strong></p>
 <p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 </section>
 <section id="external-syslog-backup-servers">
 <h3>external_syslog_backup_servers</h3>
@@ -650,7 +652,7 @@ external_syslog_backup_servers</dt>
 <dd></dd></dl>
 <p>The list of external syslog backup servers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External syslog backup server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">External syslog backup server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -658,7 +660,7 @@ external_syslog_backup_servers</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>external_syslog_backup_servers is associated with the field <a href="#legacy-link-#member-use-external-syslog-backup-servers">use_external_syslog_backup_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>external_syslog_backup_servers is associated with the field <a href="#migrated-reference">use_external_syslog_backup_servers</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="external-syslog-server-enable">
 <h3>external_syslog_server_enable</h3>
@@ -674,7 +676,7 @@ external_syslog_server_enable</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>external_syslog_server_enable is associated with the field <a href="#legacy-link-#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>external_syslog_server_enable is associated with the field <a href="#migrated-reference">use_syslog_proxy_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ha-cloud-platform">
 <h3>ha_cloud_platform</h3>
@@ -742,7 +744,7 @@ ipv6_setting</dt>
 <dd></dd></dl>
 <p>IPV6 setting for member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">IPv6 Settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">IPv6 Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>At least one of vip_setting and ipv6_setting is required.</p>
 <p><strong>Search</strong></p>
@@ -756,7 +758,7 @@ ipv6_static_routes</dt>
 <dd></dd></dl>
 <p>List of IPv6 static routes.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">IPv6 Network Settings</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">IPv6 Network Settings</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -804,7 +806,7 @@ lan2_port_setting</dt>
 <p>Settings for the Grid member LAN2 port
 if ‘lan2_enabled’ is set to “true”.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">LAN2 Port Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">LAN2 Port Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Search</strong></p>
@@ -818,7 +820,7 @@ lom_network_config</dt>
 <dd></dd></dl>
 <p>The Network configurations for LOM.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The LOM network configuration structure</a> struct array. The array supports a maximum of 2 element(s).</p>
+<p>A/An <a href="../../structs/index.html">The LOM network configuration structure</a> struct array. The array supports a maximum of 2 element(s).</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>[{&#39;is_lom_capable&#39;: False}, {&#39;is_lom_capable&#39;: False}]
@@ -834,7 +836,7 @@ lom_users</dt>
 <dd></dd></dl>
 <p>The list of LOM users.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Lights Out Management (LOM) user</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">The Lights Out Management (LOM) user</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -869,7 +871,7 @@ member_service_communication</dt>
 <dd></dd></dl>
 <p>Configure communication type for various services.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Member Service Communication</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Member Service Communication</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Search</strong></p>
@@ -883,7 +885,7 @@ mgmt_port_setting</dt>
 <dd></dd></dl>
 <p>Settings for the member MGMT port.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">MGMT Port Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">MGMT Port Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Search</strong></p>
@@ -927,7 +929,7 @@ nat_setting</dt>
 <dd></dd></dl>
 <p>NAT settings for the member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">NAT Settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">NAT Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Search</strong></p>
@@ -944,7 +946,7 @@ report on the operations of the Grid Member,
 mgmt_port_setting must be enabled when configuring
 the MGMT Port using the node_info field.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Node Info</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Node Info</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>[{}]
@@ -960,7 +962,7 @@ ntp_setting</dt>
 <dd></dd></dl>
 <p>The member Network Time Protocol (NTP) settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The member Network Time Protocol (NTP) settings structure</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">The member Network Time Protocol (NTP) settings structure</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_external_ntp_servers&#39;: False,
@@ -990,7 +992,7 @@ ospf_list</dt>
 <p>The OSPF area configuration (for anycast)
 list for a Grid member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">OSPF Settings</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">OSPF Settings</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1052,7 +1054,7 @@ pre_provisioning</dt>
 <dd></dd></dl>
 <p>Pre-provisioning information.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Pre-provisioning Settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Pre-provisioning Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -1091,7 +1093,7 @@ remote location using an SSH (Secure Shell) v2 client.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>remote_console_access_enable is associated with the field <a href="#legacy-link-#member-use-remote-console-access-enable">use_remote_console_access_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>remote_console_access_enable is associated with the field <a href="#migrated-reference">use_remote_console_access_enable</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="router-id">
 <h3>router_id</h3>
@@ -1120,7 +1122,7 @@ service_status</dt>
 <dd></dd></dl>
 <p>The service status list of a grid member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Member Service Status</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Member Service Status</a> struct array.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -1162,13 +1164,13 @@ snmp_setting</dt>
 <dd></dd></dl>
 <p>The Grid Member SNMP settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">SNMP setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>See the SNMP settings struct for default values</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>snmp_setting is associated with the field <a href="#legacy-link-#member-use-snmp-setting">use_snmp_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>snmp_setting is associated with the field <a href="#migrated-reference">use_snmp_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="static-routes">
 <h3>static_routes</h3>
@@ -1178,7 +1180,7 @@ static_routes</dt>
 <dd></dd></dl>
 <p>List of static routes.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Network settings</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Network settings</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1200,7 +1202,7 @@ support_access_enable</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>support_access_enable is associated with the field <a href="#legacy-link-#member-use-support-access-enable">use_support_access_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>support_access_enable is associated with the field <a href="#migrated-reference">use_support_access_enable</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="support-access-info">
 <h3>support_access_info</h3>
@@ -1225,13 +1227,13 @@ syslog_proxy_setting</dt>
 <dd></dd></dl>
 <p>The Grid Member syslog proxy settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Syslog proxy settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Syslog proxy settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>See the syslog proxy settings struct for default values</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>syslog_proxy_setting is associated with the field <a href="#legacy-link-#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>syslog_proxy_setting is associated with the field <a href="#migrated-reference">use_syslog_proxy_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="syslog-servers">
 <h3>syslog_servers</h3>
@@ -1241,7 +1243,7 @@ syslog_servers</dt>
 <dd></dd></dl>
 <p>The list of external syslog servers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Syslog server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Syslog server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1249,7 +1251,7 @@ syslog_servers</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>syslog_servers is associated with the field <a href="#legacy-link-#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>syslog_servers is associated with the field <a href="#migrated-reference">use_syslog_proxy_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="syslog-size">
 <h3>syslog_size</h3>
@@ -1265,7 +1267,7 @@ syslog_size</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>syslog_size is associated with the field <a href="#legacy-link-#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>syslog_size is associated with the field <a href="#migrated-reference">use_syslog_proxy_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="threshold-traps">
 <h3>threshold_traps</h3>
@@ -1276,13 +1278,13 @@ threshold_traps</dt>
 <p>Determines the list of threshold traps.
 The user can only change the values for each trap or remove traps.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Grid SNMP threshold trap structure</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">The Grid SNMP threshold trap structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>All threshold traps</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>threshold_traps is associated with the field <a href="#legacy-link-#member-use-threshold-traps">use_threshold_traps</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>threshold_traps is associated with the field <a href="#migrated-reference">use_threshold_traps</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="time-zone">
 <h3>time_zone</h3>
@@ -1299,7 +1301,7 @@ the time zone, such as “Asia/Kolkata”.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>time_zone is associated with the field <a href="#legacy-link-#member-use-time-zone">use_time_zone</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>time_zone is associated with the field <a href="#migrated-reference">use_time_zone</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="traffic-capture-auth-dns-setting">
 <h3>traffic_capture_auth_dns_setting</h3>
@@ -1310,7 +1312,7 @@ traffic_capture_auth_dns_setting</dt>
 <p>Grid level settings for enabling authoritative DNS latency
 thresholds for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Member level settings for traffic based on authoritative DNS</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Member level settings for traffic based on authoritative DNS</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;auth_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
@@ -1319,7 +1321,7 @@ thresholds for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_auth_dns_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-auth-dns">use_traffic_capture_auth_dns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_auth_dns_setting is associated with the field <a href="#migrated-reference">use_traffic_capture_auth_dns</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="traffic-capture-chr-setting">
 <h3>traffic_capture_chr_setting</h3>
@@ -1330,7 +1332,7 @@ traffic_capture_chr_setting</dt>
 <p>Member level settings for enabling DNS cache hit ratio threshold
 for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level Traffic capture chr setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid level Traffic capture chr setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;chr_trigger_enable&#39;: False}
@@ -1338,7 +1340,7 @@ for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_chr_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-chr">use_traffic_capture_chr</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_chr_setting is associated with the field <a href="#migrated-reference">use_traffic_capture_chr</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="traffic-capture-qps-setting">
 <h3>traffic_capture_qps_setting</h3>
@@ -1349,7 +1351,7 @@ traffic_capture_qps_setting</dt>
 <p>Member level settings for enabling DNS query per second threshold
 for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level traffic capture QPS setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid level traffic capture QPS setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;qps_trigger_enable&#39;: False}
@@ -1357,7 +1359,7 @@ for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_qps_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-qps">use_traffic_capture_qps</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_qps_setting is associated with the field <a href="#migrated-reference">use_traffic_capture_qps</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="traffic-capture-rec-dns-setting">
 <h3>traffic_capture_rec_dns_setting</h3>
@@ -1368,7 +1370,7 @@ traffic_capture_rec_dns_setting</dt>
 <p>Grid level settings for enabling recursive DNS latency thresholds
 for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level settings for traffic capture based on recursive</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid level settings for traffic capture based on recursive</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;kpi_monitored_domains&#39;: [],
@@ -1378,7 +1380,7 @@ for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_rec_dns_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-rec-dns">use_traffic_capture_rec_dns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_rec_dns_setting is associated with the field <a href="#migrated-reference">use_traffic_capture_rec_dns</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="traffic-capture-rec-queries-setting">
 <h3>traffic_capture_rec_queries_setting</h3>
@@ -1389,7 +1391,7 @@ traffic_capture_rec_queries_setting</dt>
 <p>Grid level settings for enabling count for concurrent outgoing
 recursive queries for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level settings for traffic capture based on recursive</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid level settings for traffic capture based on recursive</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;recursive_clients_count_trigger_enable&#39;: False}
@@ -1397,7 +1399,7 @@ recursive queries for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_rec_queries_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-rec-queries">use_traffic_capture_rec_queries</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_rec_queries_setting is associated with the field <a href="#migrated-reference">use_traffic_capture_rec_queries</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="trap-notifications">
 <h3>trap_notifications</h3>
@@ -1407,13 +1409,13 @@ trap_notifications</dt>
 <dd></dd></dl>
 <p>Determines configuration of the trap notifications.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Grid SNMP trap notification structure</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">The Grid SNMP trap notification structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>All trap notifications</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>trap_notifications is associated with the field <a href="#legacy-link-#member-use-trap-notifications">use_trap_notifications</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>trap_notifications is associated with the field <a href="#migrated-reference">use_trap_notifications</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="upgrade-group">
 <h3>upgrade_group</h3>
@@ -1725,7 +1727,7 @@ vip_setting</dt>
 <dd></dd></dl>
 <p>The network settings for the Grid member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Network settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Network settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>At least one of vip_setting and ipv6_setting is required.</p>
 <p><strong>Search</strong></p>
@@ -1788,7 +1790,7 @@ and token_exp_date).</p>
 <p><strong>Input fields</strong></p>
 <p><strong>None</strong></p>
 <p><strong>Output fields</strong></p>
-<p><strong>pnode_tokens</strong> ( A/An <a href="/reference/structs/">Pysical Node Token</a> struct array. )
+<p><strong>pnode_tokens</strong> ( A/An <a href="../../structs/index.html">Pysical Node Token</a> struct array. )
 An array of tokens. One token for each physical node of
 the Grid member.</p>
 </section>
@@ -1810,14 +1812,14 @@ on the member (virtual_node).</p>
 <p><strong>Input fields</strong></p>
 <p><strong>None</strong></p>
 <p><strong>Output fields</strong></p>
-<p><strong>pnode_tokens</strong> ( A/An <a href="/reference/structs/">Pysical Node Token</a> struct array. )
+<p><strong>pnode_tokens</strong> ( A/An <a href="../../structs/index.html">Pysical Node Token</a> struct array. )
 An array of tokens. One token for each physical node of
 the Grid member.</p>
 </section>
 <section id="requestrestartservicestatus">
 <h3>requestrestartservicestatus</h3>
 <p>Use this function to request the Member service status.
-This function will refresh <a href="#legacy-link-">the restartservicestatus object</a>.</p>
+This function will refresh <a href="#migrated-reference">the restartservicestatus object</a>.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” )
@@ -1851,7 +1853,7 @@ restarts.</p>
 <dt id="member.ipv4_address">
 ipv4_address</dt>
 <dd></dd></dl>
-<p>The member’s <a href="/reference/glossary/">IPv4 Address</a>.</p>
+<p>The member’s <a href="../../glossary/index.html">IPv4 Address</a>.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Search</strong></p>
@@ -1868,7 +1870,7 @@ ipv4_address</dt>
 <dt id="member.ipv6_address">
 ipv6_address</dt>
 <dd></dd></dl>
-<p>The member’s <a href="/reference/glossary/">IPv6 Address</a>.</p>
+<p>The member’s <a href="../../glossary/index.html">IPv6 Address</a>.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Search</strong></p>
@@ -2524,11 +2526,19 @@ ipv6_address</dt>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

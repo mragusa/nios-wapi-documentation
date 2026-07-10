@@ -4,7 +4,7 @@ title: "admingroup : Admin Group object."
 objectName: "admingroup"
 objectTitle: "Admin Group object"
 description: "An Admin Group object creates and manages a local admin group on the Infoblox appliance. The privileges and properties that are set for the group apply to all the admin accounts that are assigned to the group."
-sourcePath: "current/10.113.21.71/wapidoc/objects/admingroup.html"
+sourcePath: "objects/admingroup.html"
 permalink: "/reference/objects/admingroup/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-8-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-python-tab" data-language="python" hidden>
+<div id="tabs-8-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-8-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-bash-tab" data-language="bash" hidden>
+<div id="tabs-8-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-8-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-8-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-9-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-python-tab" data-language="python" hidden>
+<div id="tabs-9-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-9-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-bash-tab" data-language="bash" hidden>
+<div id="tabs-9-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -846,7 +846,7 @@ inactivity_lockout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>inactivity_lockout_setting is associated with the field <a href="#legacy-link-#admingroup-use-account-inactivity-lockout-enable">use_account_inactivity_lockout_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>inactivity_lockout_setting is associated with the field <a href="#legacy-link">use_account_inactivity_lockout_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="licensing-set-commands">
 <h3>licensing_set_commands</h3>
@@ -907,7 +907,7 @@ in admin group.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>lockout_setting is associated with the field <a href="#legacy-link-#admingroup-use-lockout-setting">use_lockout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>lockout_setting is associated with the field <a href="#legacy-link">use_lockout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="machine-control-toplevel-commands">
 <h3>machine_control_toplevel_commands</h3>
@@ -1045,7 +1045,7 @@ password_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>password_setting is associated with the field <a href="#legacy-link-#admingroup-use-password-setting">use_password_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>password_setting is associated with the field <a href="#legacy-link">use_password_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="roles">
 <h3>roles</h3>

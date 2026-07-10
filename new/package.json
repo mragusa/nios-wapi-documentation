@@ -6,15 +6,17 @@
   "scripts": {
     "generate": "node scripts/generate-content.mjs",
     "build:site": "eleventy",
-    "build:search": "pagefind --site dist --output-path dist/pagefind",
+    "build:search": "node scripts/clean-pagefind.mjs && pagefind --site dist --output-path dist/pagefind",
     "build": "npm run generate && npm run build:site && npm run build:search",
     "preview": "python3 -m http.server 8080 --directory dist",
+    "preview:portable": "python3 -m http.server 8000 --directory .",
     "lint:md": "markdownlint-cli2 \"src/**/*.md\" \"README.md\"",
     "check:links": "node scripts/validate-links.mjs",
     "check:html": "node scripts/check-html.mjs",
+    "check:offline": "node scripts/check-offline.mjs",
     "check:a11y": "node scripts/check-a11y-smoke.mjs",
     "check:secrets": "node scripts/scan-secrets.mjs",
-    "validate": "npm run lint:md && npm run check:links && npm run check:html && npm run check:a11y && npm run check:secrets",
+    "validate": "npm run lint:md && npm run check:links && npm run check:html && npm run check:offline && npm run check:a11y && npm run check:secrets",
     "live:validate:schema": "node scripts/live-validate-schema.mjs"
   },
   "devDependencies": {

@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>grid:dns : Grid DNS properties object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/grid:dns</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/grid.dns.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/grid.dns.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -132,7 +134,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:dns?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-151-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-python-tab" data-language="python" hidden>
+<div id="tabs-151-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -153,7 +155,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-151-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-bash-tab" data-language="bash" hidden>
+<div id="tabs-151-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -168,7 +170,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-151-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-151-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -248,7 +250,7 @@ it is recommended that you configure services at the grid level before
 configuring member, zone and network services.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to grid:dns are <a href="/getting-started/overview/">object references</a>.
+<p>References to grid:dns are <a href="../../../getting-started/overview/index.html">object references</a>.
 The <em>name</em> part of a Grid DNS properties object reference has the following
 components:</p>
 <ul>
@@ -333,7 +335,7 @@ allow_query</dt>
 networks are allowed or not. The appliance can also use Transaction
 Signature (TSIG) keys to authenticate the queries.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -365,7 +367,7 @@ allow_transfer</dt>
 and networks or transfers from hosts authenticated by Transaction
 signature (TSIG) key are allowed or not.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -383,7 +385,7 @@ allow_update</dt>
 addresses, networks or from host authenticated by TSIG key are allowed
 or not.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -414,7 +416,7 @@ attack_mitigation</dt>
 <dd></dd></dl>
 <p>Mitigation settings for DNS attacks.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Attack Mitigation object</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNS Attack Mitigation object</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;detect_chr&#39;: { &#39;enable&#39;: True,
@@ -448,7 +450,7 @@ auto_blackhole</dt>
 <dd></dd></dl>
 <p>The auto blackhole settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Auto Blackhole settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNS Auto Blackhole settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_fetches_per_server&#39;: False,
@@ -518,7 +520,7 @@ blackhole_list</dt>
 <p>The list of IPv4 or IPv6 addresses and networks from which DNS
 queries are blocked.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="../../structs/index.html">Address ac</a> struct, <a href="../../structs/index.html">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -621,8 +623,8 @@ Template Name Template Format
 “Two Octets” -$3-$4
 “One Octet” -$4</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">bulkhostnametemplate</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p>A/An <a href="#migrated-reference">bulkhostnametemplate</a> object array.</p>
+<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>[{‘template_name’: ‘Four Octets’, ‘template_format’: ‘-$1-$2-$3-$4’, ‘is_grid_default’: True}, {‘template_name’: ‘Three Octets’, ‘template_format’: ‘-$2-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘Two Octets’, ‘template_format’: ‘-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘One Octet’, ‘template_format’: ‘-$4’, ‘is_grid_default’: False}]</em>.</p>
 <p><strong>Search</strong></p>
@@ -667,7 +669,7 @@ client_subnet_domains</dt>
 <p>The list of zone domain names that are allowed or forbidden for EDNS
 client subnet (ECS) recursion.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The client subnet domain structure</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">The client subnet domain structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -745,7 +747,7 @@ custom_root_name_servers</dt>
 You can use Internet root name servers or specify
 host names and IP addresses of custom root name servers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">External Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1116,7 +1118,7 @@ dnssec_key_params</dt>
 <p>This structure contains the DNSSEC key parameters for
 this zone.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNSSEC Key parameters</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNSSEC Key parameters</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_ksk_auto_rollover&#39;: True,
@@ -1194,7 +1196,7 @@ dnssec_trusted_keys</dt>
 <dd></dd></dl>
 <p>The list of trusted keys for the DNSSEC feature.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNSSEC Trusted Key</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">DNSSEC Trusted Key</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1224,7 +1226,7 @@ dnstap_setting</dt>
 <dd></dd></dl>
 <p>The DNSTAP settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNSTAP Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNSTAP Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;dnstap_identity&#39;: &#39;Infoblox&#39;,
@@ -1315,7 +1317,7 @@ dtc_scheduled_backup</dt>
 <dd></dd></dl>
 <p>The scheduled backup configuration.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Scheduled backup settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Scheduled backup settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;backup_frequency&#39;: &#39;WEEKLY&#39;,
@@ -1740,7 +1742,7 @@ file_transfer_setting</dt>
 specified parameter to set the attribute value. Omit
 the parameter to retrieve the attribute value.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">File Transfer Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">File Transfer Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;type&#39;: &#39;FTP&#39;}
@@ -1779,7 +1781,7 @@ filter_aaaa_list</dt>
 <p>The list of IPv4 addresses and networks from which queries
 are received. AAAA filtering is applied to these addresses.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1798,7 +1800,7 @@ If this field does not contain an empty value, the appliance will
 automatically set the enable_fixed_rrset_order_fqdns field to ‘true’,
 unless the same request sets the enable field to ‘false’.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Fixed RRset order FQDN</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Fixed RRset order FQDN</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1953,8 +1955,8 @@ gss_tsig_keys</dt>
 <dd></dd></dl>
 <p>The list of GSS-TSIG keys for a Grid DNS object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">kerberoskey</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p>A/An <a href="#migrated-reference">kerberoskey</a> object array.</p>
+<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -1969,7 +1971,7 @@ last_queried_acl</dt>
 <p>Determines last queried ACL for the specified IPv4 or
 IPv6 addresses and networks in scavenging settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1985,7 +1987,7 @@ logging_categories</dt>
 <dd></dd></dl>
 <p>The logging categories.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid logging setting information</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid logging setting information</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;log_client&#39;: True,
@@ -2279,8 +2281,8 @@ protocol_record_name_policies</dt>
 <dd></dd></dl>
 <p>The list of record name policies.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">recordnamepolicy</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p>A/An <a href="#migrated-reference">recordnamepolicy</a> object array.</p>
+<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>[{‘name’: ‘Strict Hostname Checking’, ‘regex’: ‘^[a-zA-Z0-9]$|^[a-zA-Z0-9][-a-zA-Z0-9.]*[a-zA-Z0-9]$’, ‘is_default’: False}, {‘name’: ‘Allow Underscore’, ‘regex’: ‘^[-a-zA-Z0-9_.]+$’, ‘is_default’: True}, {‘name’: ‘Allow Any’, ‘regex’: ‘.+’, ‘is_default’: False}]</em>.</p>
 <p><strong>Search</strong></p>
@@ -2340,7 +2342,7 @@ recursive_query_list</dt>
 by Transaction signature (TSIG) key from which recursive queries
 are allowed or denied.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -2386,7 +2388,7 @@ response_rate_limiting</dt>
 <dd></dd></dl>
 <p>The response rate limiting settings for the member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Response Rate Limiting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNS Response Rate Limiting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_rrl&#39;: False,
@@ -2406,7 +2408,7 @@ restart_setting</dt>
 <dd></dd></dl>
 <p>The restart setting.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Restart Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Restart Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;delay&#39;: 10, &#39;restart_offline&#39;: True, &#39;timeout&#39;: 60}
@@ -2535,7 +2537,7 @@ scavenging_settings</dt>
 <dd></dd></dl>
 <p>The Grid level scavenging settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS scavenging settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNS scavenging settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;ea_expression_list&#39;: [],
@@ -2595,7 +2597,7 @@ sortlist</dt>
 <p>A sort list determines the order of addresses in responses made to
 DNS queries.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Sortlist</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">DNS Sortlist</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -3844,11 +3846,19 @@ The scavenging action to perform.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

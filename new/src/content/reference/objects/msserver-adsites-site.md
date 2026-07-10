@@ -4,7 +4,7 @@ title: "msserver:adsites:site : Active Directory Site object."
 objectName: "msserver:adsites:site"
 objectTitle: "Active Directory Site object"
 description: "This object provides information about the Active Directory Site."
-sourcePath: "current/10.113.21.71/wapidoc/objects/msserver.adsites.site.html"
+sourcePath: "objects/msserver.adsites.site.html"
 permalink: "/reference/objects/msserver-adsites-site/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-225-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-225-python-tab" data-language="python" hidden>
+<div id="tabs-225-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-225-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-225-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-225-bash-tab" data-language="bash" hidden>
+<div id="tabs-225-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-225-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-225-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-225-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-225-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-225-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-226-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-python-tab" data-language="python" hidden>
+<div id="tabs-226-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-226-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-bash-tab" data-language="bash" hidden>
+<div id="tabs-226-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-226-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-226-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -341,7 +341,7 @@ networks</dt>
 
 <p>The list of networks to which the device interfaces belong.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">network</a>, <a href="#legacy-link-">networkcontainer</a>, <a href="#legacy-link-">ipv6network</a>, <a href="#legacy-link-">ipv6networkcontainer</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">network</a>, <a href="#legacy-link">networkcontainer</a>, <a href="#legacy-link">ipv6network</a>, <a href="#legacy-link">ipv6networkcontainer</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
@@ -357,7 +357,7 @@ networks</dt>
 Active Directory Sites.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
-<p><strong>networks</strong> ( An array of the following objects: <a href="#legacy-link-">network</a>, <a href="#legacy-link-">networkcontainer</a>, <a href="#legacy-link-">ipv6network</a>, <a href="#legacy-link-">ipv6networkcontainer</a>. ). This parameter is mandatory.
+<p><strong>networks</strong> ( An array of the following objects: <a href="#legacy-link">network</a>, <a href="#legacy-link">networkcontainer</a>, <a href="#legacy-link">ipv6network</a>, <a href="#legacy-link">ipv6networkcontainer</a>. ). This parameter is mandatory.
 The list of networks associated to this site.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>None</strong></p>

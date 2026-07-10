@@ -4,7 +4,7 @@ title: "record:host_ipv4addr : IPv4 Host address object."
 objectName: "record:host_ipv4addr"
 objectTitle: "IPv4 Host address object"
 description: "A Host Address is an object used to specify addresses in the record.host object ."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.host_ipv4addr.html"
+sourcePath: "objects/record.host_ipv4addr.html"
 permalink: "/reference/objects/record-host-ipv4addr/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-306-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-python-tab" data-language="python" hidden>
+<div id="tabs-306-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-306-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-bash-tab" data-language="bash" hidden>
+<div id="tabs-306-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-306-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-306-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-306-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -160,7 +160,7 @@ Object references are installation-specific. Search first, store the returned `_
 
 <section id="record-host-ipv4addr-ipv4-host-address-object">
 
-<p>A Host Address is an object used to specify addresses in <a href="#legacy-link-">the record.host object</a>.</p>
+<p>A Host Address is an object used to specify addresses in <a href="#legacy-link">the record.host object</a>.</p>
 <p>Fields other than ipv4addr, host and configure_for_dhcp are returned only
 when configure_for_dhcp is true.</p>
 <section id="object-reference">
@@ -226,7 +226,7 @@ bootfile</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#record-host-ipv4addr-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#legacy-link">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -245,7 +245,7 @@ stored.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#record-host-ipv4addr-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#legacy-link">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="configure-for-dhcp">
 <h3>configure_for_dhcp</h3>
@@ -279,7 +279,7 @@ deny_bootp</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#record-host-ipv4addr-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#legacy-link">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="discover-now-status">
 <h3>discover_now_status</h3>
@@ -380,7 +380,7 @@ requested.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_client_requested_options is associated with the field <a href="#legacy-link-#record-host-ipv4addr-use-ignore-client-requested-options">use_ignore_client_requested_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_client_requested_options is associated with the field <a href="#legacy-link">use_ignore_client_requested_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv4addr">
 <h3>ipv4addr</h3>
@@ -429,8 +429,8 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#network-next-available-ip">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link-#range-next-available-ip">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -570,7 +570,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#record-host-ipv4addr-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="mac">
 <h3>mac</h3>
@@ -683,7 +683,7 @@ server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#record-host-ipv4addr-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#legacy-link">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="options">
 <h3>options</h3>
@@ -707,7 +707,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#record-host-ipv4addr-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -725,7 +725,7 @@ information.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#record-host-ipv4addr-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#legacy-link">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="reserved-interface">
 <h3>reserved_interface</h3>

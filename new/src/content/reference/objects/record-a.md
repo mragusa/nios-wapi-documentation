@@ -4,7 +4,7 @@ title: "record:a : DNS A record object."
 objectName: "record:a"
 objectTitle: "DNS A record object"
 description: "An A (address) record maps a domain name to an IPv4 address. To define a specific name-to-address mapping, add an A record to a previously defined authoritative forward-mapping zone."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.a.html"
+sourcePath: "objects/record.a.html"
 permalink: "/reference/objects/record-a/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-288-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-288-python-tab" data-language="python" hidden>
+<div id="tabs-288-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-288-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-288-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-288-bash-tab" data-language="bash" hidden>
+<div id="tabs-288-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-288-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-288-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-288-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-288-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-288-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-289-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-python-tab" data-language="python" hidden>
+<div id="tabs-289-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-289-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-bash-tab" data-language="bash" hidden>
+<div id="tabs-289-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-289-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-289-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -542,8 +542,8 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#network-next-available-ip">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link-#range-next-available-ip">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -739,7 +739,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-a-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

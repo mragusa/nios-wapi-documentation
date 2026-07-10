@@ -9,7 +9,7 @@ section: "Reference"
 <section id="examples-accessing-wapi-using-curl">
 <h1>Examples accessing WAPI using Curl</h1>
 <p>The following sections demonstrate how to interact with WAPI through
-<strong>curl</strong> ( see <a class="reference external" href="http://curl.haxx.se/">http://curl.haxx.se/</a> for more information). This sample
+<strong>curl</strong> ( see http://curl.haxx.se/ for more information). This sample
 code shows you how to create an object, modify it, search for it, and
 delete it. The sample code uses the network object and assumes
 that no other networks exist on the appliance.</p>

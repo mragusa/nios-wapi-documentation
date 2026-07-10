@@ -4,7 +4,7 @@ title: "member:dhcpproperties : Member DHCP properties object."
 objectName: "member:dhcpproperties"
 objectTitle: "Member DHCP properties object"
 description: "This object represents a subset of the Infoblox Member DHCP properties."
-sourcePath: "current/10.113.21.71/wapidoc/objects/member.dhcpproperties.html"
+sourcePath: "objects/member.dhcpproperties.html"
 permalink: "/reference/objects/member-dhcpproperties/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-212-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-python-tab" data-language="python" hidden>
+<div id="tabs-212-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-212-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-bash-tab" data-language="bash" hidden>
+<div id="tabs-212-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-212-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-212-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-212-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -303,7 +303,7 @@ DHCP server is authoritative for a domain.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>authority is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-authority">use_authority</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>authority is associated with the field <a href="#legacy-link">use_authority</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootfile">
 <h3>bootfile</h3>
@@ -321,7 +321,7 @@ This setting overrides the Grid level setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#legacy-link">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -339,7 +339,7 @@ This setting overrides the Grid level setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#legacy-link">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-domainname">
 <h3>ddns_domainname</h3>
@@ -357,7 +357,7 @@ ddns_domainname</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-generate-hostname">
 <h3>ddns_generate_hostname</h3>
@@ -377,7 +377,7 @@ that does not include a host name.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_generate_hostname is associated with the field <a href="#legacy-link">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-retry-interval">
 <h3>ddns_retry_interval</h3>
@@ -395,7 +395,7 @@ repeated attempts to send DDNS updates to a DNS server.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_retry_interval is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-retry-ddns-updates">use_retry_ddns_updates</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_retry_interval is associated with the field <a href="#legacy-link">use_retry_ddns_updates</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-server-always-updates">
 <h3>ddns_server_always_updates</h3>
@@ -430,7 +430,7 @@ the number of seconds an IP address for the name is cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_ttl is associated with the field <a href="#legacy-link">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-update-fixed-addresses">
 <h3>ddns_update_fixed_addresses</h3>
@@ -448,7 +448,7 @@ A and PTR records with a fixed address is enabled or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_update_fixed_addresses is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_update_fixed_addresses is associated with the field <a href="#legacy-link">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-use-option81">
 <h3>ddns_use_option81</h3>
@@ -465,7 +465,7 @@ ddns_use_option81</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_use_option81 is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_use_option81 is associated with the field <a href="#legacy-link">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-zone-primaries">
 <h3>ddns_zone_primaries</h3>
@@ -501,7 +501,7 @@ This setting overrides the Grid level setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#legacy-link">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="dhcp-utilization">
 <h3>dhcp_utilization</h3>
@@ -571,7 +571,7 @@ dns_update_style</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>dns_update_style is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-dns-update-style">use_dns_update_style</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dns_update_style is associated with the field <a href="#legacy-link">use_dns_update_style</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="dynamic-hosts">
 <h3>dynamic_hosts</h3>
@@ -605,7 +605,7 @@ email_list</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>email_list is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-email-list">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>email_list is associated with the field <a href="#legacy-link">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-ddns">
 <h3>enable_ddns</h3>
@@ -623,7 +623,7 @@ updates is enabled or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-dhcp">
 <h3>enable_dhcp</h3>
@@ -689,7 +689,7 @@ This setting overrides the Grid level setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-dhcpv6-service">
 <h3>enable_dhcpv6_service</h3>
@@ -741,7 +741,7 @@ fingerprint for incoming lease requests.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_fingerprint is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-fingerprint">use_enable_fingerprint</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_fingerprint is associated with the field <a href="#legacy-link">use_enable_fingerprint</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-gss-tsig">
 <h3>enable_gss_tsig</h3>
@@ -759,7 +759,7 @@ authenticated updates from DHCP clients.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_gss_tsig is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-gss-tsig">use_enable_gss_tsig</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_gss_tsig is associated with the field <a href="#legacy-link">use_enable_gss_tsig</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-hostname-rewrite">
 <h3>enable_hostname_rewrite</h3>
@@ -777,7 +777,7 @@ is enabled or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_hostname_rewrite is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-hostname-rewrite">use_enable_hostname_rewrite</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_hostname_rewrite is associated with the field <a href="#legacy-link">use_enable_hostname_rewrite</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-leasequery">
 <h3>enable_leasequery</h3>
@@ -795,7 +795,7 @@ the Grid-level setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_leasequery is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-leasequery">use_enable_leasequery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_leasequery is associated with the field <a href="#legacy-link">use_enable_leasequery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-snmp-warnings">
 <h3>enable_snmp_warnings</h3>
@@ -843,14 +843,14 @@ gss_tsig_keys</dt>
 
 <p>The list of GSS-TSIG keys for a member DHCP object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">kerberoskey</a> object array.</p>
+<p>A/An <a href="#legacy-link">kerberoskey</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>gss_tsig_keys is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-gss-tsig-keys">use_gss_tsig_keys</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>gss_tsig_keys is associated with the field <a href="#legacy-link">use_gss_tsig_keys</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="high-water-mark">
 <h3>high_water_mark</h3>
@@ -872,7 +872,7 @@ The range is from 1 to 100.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>high_water_mark is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>high_water_mark is associated with the field <a href="#legacy-link">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="high-water-mark-reset">
 <h3>high_water_mark_reset</h3>
@@ -894,7 +894,7 @@ lower than the high watermark value.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>high_water_mark_reset is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>high_water_mark_reset is associated with the field <a href="#legacy-link">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="host-name">
 <h3>host_name</h3>
@@ -936,7 +936,7 @@ is “true”.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>hostname_rewrite_policy is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-hostname-rewrite">use_enable_hostname_rewrite</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>hostname_rewrite_policy is associated with the field <a href="#legacy-link">use_enable_hostname_rewrite</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ignore-dhcp-option-list-request">
 <h3>ignore_dhcp_option_list_request</h3>
@@ -956,7 +956,7 @@ be returned to the client.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ignore-id">
 <h3>ignore_id</h3>
@@ -983,7 +983,7 @@ The default is “NONE”.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_id is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ignore-id">use_ignore_id</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_id is associated with the field <a href="#legacy-link">use_ignore_id</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ignore-mac-addresses">
 <h3>ignore_mac_addresses</h3>
@@ -1017,7 +1017,7 @@ is enabled or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>immediate_fa_configuration is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-immediate-fa-configuration">use_immediate_fa_configuration</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>immediate_fa_configuration is associated with the field <a href="#legacy-link">use_immediate_fa_configuration</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv4addr">
 <h3>ipv4addr</h3>
@@ -1056,7 +1056,7 @@ ipv6_ddns_domainname</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_ddns_domainname is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-ddns-domainname">use_ipv6_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_ddns_domainname is associated with the field <a href="#legacy-link">use_ipv6_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-ddns-enable-option-fqdn">
 <h3>ipv6_ddns_enable_option_fqdn</h3>
@@ -1075,7 +1075,7 @@ automatically generate the FQDN.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_ddns_enable_option_fqdn is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-ddns-enable-option-fqdn">use_ipv6_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_ddns_enable_option_fqdn is associated with the field <a href="#legacy-link">use_ipv6_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-ddns-hostname">
 <h3>ipv6_ddns_hostname</h3>
@@ -1093,7 +1093,7 @@ ipv6_ddns_hostname</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_ddns_hostname is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-ddns-hostname">use_ipv6_ddns_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_ddns_hostname is associated with the field <a href="#legacy-link">use_ipv6_ddns_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-ddns-server-always-updates">
 <h3>ipv6_ddns_server_always_updates</h3>
@@ -1126,7 +1126,7 @@ ipv6_ddns_ttl</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_ddns_ttl is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-ddns-ttl">use_ipv6_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_ddns_ttl is associated with the field <a href="#legacy-link">use_ipv6_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-dns-update-style">
 <h3>ipv6_dns_update_style</h3>
@@ -1150,7 +1150,7 @@ ipv6_dns_update_style</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_dns_update_style is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-dns-update-style">use_ipv6_dns_update_style</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_dns_update_style is associated with the field <a href="#legacy-link">use_ipv6_dns_update_style</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-domain-name">
 <h3>ipv6_domain_name</h3>
@@ -1168,7 +1168,7 @@ ipv6_domain_name</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_domain_name is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-domain-name">use_ipv6_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_domain_name is associated with the field <a href="#legacy-link">use_ipv6_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-domain-name-servers">
 <h3>ipv6_domain_name_servers</h3>
@@ -1186,7 +1186,7 @@ addresses in IPv6 address format.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_domain_name_servers is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-domain-name-servers">use_ipv6_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_domain_name_servers is associated with the field <a href="#legacy-link">use_ipv6_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-enable-ddns">
 <h3>ipv6_enable_ddns</h3>
@@ -1204,7 +1204,7 @@ is enabled or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_enable_ddns is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-enable-ddns">use_ipv6_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_enable_ddns is associated with the field <a href="#legacy-link">use_ipv6_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-enable-gss-tsig">
 <h3>ipv6_enable_gss_tsig</h3>
@@ -1222,7 +1222,7 @@ authenticated updates from DHCPv6 clients.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_enable_gss_tsig is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-enable-gss-tsig">use_ipv6_enable_gss_tsig</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_enable_gss_tsig is associated with the field <a href="#legacy-link">use_ipv6_enable_gss_tsig</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-enable-lease-scavenging">
 <h3>ipv6_enable_lease_scavenging</h3>
@@ -1240,7 +1240,7 @@ enabled or disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_enable_lease_scavenging is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-lease-scavenging">use_ipv6_lease_scavenging</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_enable_lease_scavenging is associated with the field <a href="#legacy-link">use_ipv6_lease_scavenging</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-enable-retry-updates">
 <h3>ipv6_enable_retry_updates</h3>
@@ -1258,7 +1258,7 @@ failed dynamic DNS updates or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_enable_retry_updates is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-enable-retry-updates">use_ipv6_enable_retry_updates</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_enable_retry_updates is associated with the field <a href="#legacy-link">use_ipv6_enable_retry_updates</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-generate-hostname">
 <h3>ipv6_generate_hostname</h3>
@@ -1276,7 +1276,7 @@ it is not sent by the client.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_generate_hostname is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-generate-hostname">use_ipv6_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_generate_hostname is associated with the field <a href="#legacy-link">use_ipv6_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-gss-tsig-keys">
 <h3>ipv6_gss_tsig_keys</h3>
@@ -1287,14 +1287,14 @@ ipv6_gss_tsig_keys</dt>
 
 <p>The list of GSS-TSIG keys for a member DHCPv6 object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">kerberoskey</a> object array.</p>
+<p>A/An <a href="#legacy-link">kerberoskey</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_gss_tsig_keys is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-gss-tsig-keys">use_ipv6_gss_tsig_keys</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_gss_tsig_keys is associated with the field <a href="#legacy-link">use_ipv6_gss_tsig_keys</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-kdc-server">
 <h3>ipv6_kdc_server</h3>
@@ -1314,7 +1314,7 @@ authentication. This setting overrides the Grid level setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_kdc_server is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-enable-gss-tsig">use_ipv6_enable_gss_tsig</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_kdc_server is associated with the field <a href="#legacy-link">use_ipv6_enable_gss_tsig</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-lease-scavenging-time">
 <h3>ipv6_lease_scavenging_time</h3>
@@ -1333,7 +1333,7 @@ scavenging process.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_lease_scavenging_time is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-lease-scavenging">use_ipv6_lease_scavenging</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_lease_scavenging_time is associated with the field <a href="#legacy-link">use_ipv6_lease_scavenging</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-microsoft-code-page">
 <h3>ipv6_microsoft_code_page</h3>
@@ -1392,7 +1392,7 @@ Microsoft DHCP IPv6 client code page.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_microsoft_code_page is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-microsoft-code-page">use_ipv6_microsoft_code_page</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_microsoft_code_page is associated with the field <a href="#legacy-link">use_ipv6_microsoft_code_page</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-options">
 <h3>ipv6_options</h3>
@@ -1412,7 +1412,7 @@ that lists the DHCPv6 options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_options is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-options">use_ipv6_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_options is associated with the field <a href="#legacy-link">use_ipv6_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-recycle-leases">
 <h3>ipv6_recycle_leases</h3>
@@ -1432,7 +1432,7 @@ feature is disabled, the leases are irrecoverably deleted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_recycle_leases is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-recycle-leases">use_ipv6_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_recycle_leases is associated with the field <a href="#legacy-link">use_ipv6_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-remember-expired-client-association">
 <h3>ipv6_remember_expired_client_association</h3>
@@ -1449,7 +1449,7 @@ ipv6_remember_expired_client_association</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_remember_expired_client_association is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-lease-scavenging">use_ipv6_lease_scavenging</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_remember_expired_client_association is associated with the field <a href="#legacy-link">use_ipv6_lease_scavenging</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-retry-updates-interval">
 <h3>ipv6_retry_updates_interval</h3>
@@ -1467,7 +1467,7 @@ makes repeated attempts to send DDNS updates to a DNS server.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_retry_updates_interval is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-enable-retry-updates">use_ipv6_enable_retry_updates</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_retry_updates_interval is associated with the field <a href="#legacy-link">use_ipv6_enable_retry_updates</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6-server-duid">
 <h3>ipv6_server_duid</h3>
@@ -1501,7 +1501,7 @@ IPv6 DHCP lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipv6_update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ipv6-update-dns-on-lease-renewal">use_ipv6_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipv6_update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_ipv6_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv6addr">
 <h3>ipv6addr</h3>
@@ -1542,7 +1542,7 @@ This setting overrides the Grid level setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>kdc_server is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-gss-tsig">use_enable_gss_tsig</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>kdc_server is associated with the field <a href="#legacy-link">use_enable_gss_tsig</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="lease-per-client-settings">
 <h3>lease_per_client_settings</h3>
@@ -1570,7 +1570,7 @@ The default is “RELEASE_MATCHING_ID”.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>lease_per_client_settings is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-lease-per-client-settings">use_lease_per_client_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>lease_per_client_settings is associated with the field <a href="#legacy-link">use_lease_per_client_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="lease-scavenge-time">
 <h3>lease_scavenge_time</h3>
@@ -1593,7 +1593,7 @@ must be greater than 86400 seconds (1 day).</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>lease_scavenge_time is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>lease_scavenge_time is associated with the field <a href="#legacy-link">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="log-lease-events">
 <h3>log_lease_events</h3>
@@ -1611,7 +1611,7 @@ lease events. This setting overrides the Grid level setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>log_lease_events is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-log-lease-events">use_log_lease_events</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>log_lease_events is associated with the field <a href="#legacy-link">use_log_lease_events</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="logic-filter-rules">
 <h3>logic_filter_rules</h3>
@@ -1632,7 +1632,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="low-water-mark">
 <h3>low_water_mark</h3>
@@ -1652,7 +1652,7 @@ makes a syslog entry and sends an e-mail notification
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>low_water_mark is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>low_water_mark is associated with the field <a href="#legacy-link">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="low-water-mark-reset">
 <h3>low_water_mark_reset</h3>
@@ -1674,7 +1674,7 @@ reset value must be higher than the low watermark value.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>low_water_mark_reset is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>low_water_mark_reset is associated with the field <a href="#legacy-link">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="microsoft-code-page">
 <h3>microsoft_code_page</h3>
@@ -1733,7 +1733,7 @@ the Grid level Microsoft DHCP IPv4 client code page.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>microsoft_code_page is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-microsoft-code-page">use_microsoft_code_page</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>microsoft_code_page is associated with the field <a href="#legacy-link">use_microsoft_code_page</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="nextserver">
 <h3>nextserver</h3>
@@ -1752,7 +1752,7 @@ the boot file is stored.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#legacy-link">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="option60-match-rules">
 <h3>option60_match_rules</h3>
@@ -1793,7 +1793,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ping-count">
 <h3>ping_count</h3>
@@ -1812,7 +1812,7 @@ Values are from 0 to 10, where 0 disables pings.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ping_count is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ping-count">use_ping_count</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ping_count is associated with the field <a href="#legacy-link">use_ping_count</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ping-timeout">
 <h3>ping_timeout</h3>
@@ -1832,7 +1832,7 @@ and 5000 milliseconds.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ping_timeout is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-ping-timeout">use_ping_timeout</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ping_timeout is associated with the field <a href="#legacy-link">use_ping_timeout</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="preferred-lifetime">
 <h3>preferred_lifetime</h3>
@@ -1849,7 +1849,7 @@ preferred_lifetime</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>preferred_lifetime is associated with the field <a href="#legacy-link">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="prefix-length-mode">
 <h3>prefix_length_mode</h3>
@@ -1876,7 +1876,7 @@ prefix_length_mode</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>prefix_length_mode is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-prefix-length-mode">use_prefix_length_mode</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>prefix_length_mode is associated with the field <a href="#legacy-link">use_prefix_length_mode</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -1898,7 +1898,7 @@ update is not cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#legacy-link">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="recycle-leases">
 <h3>recycle_leases</h3>
@@ -1918,7 +1918,7 @@ one week after the leases expires.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="retry-ddns-updates">
 <h3>retry_ddns_updates</h3>
@@ -1936,7 +1936,7 @@ attempts to send DDNS updates to a DNS server.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>retry_ddns_updates is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-retry-ddns-updates">use_retry_ddns_updates</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>retry_ddns_updates is associated with the field <a href="#legacy-link">use_retry_ddns_updates</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="static-hosts">
 <h3>static_hosts</h3>
@@ -1985,7 +1985,7 @@ to which you want to sort the syslog messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>syslog_facility is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-syslog-facility">use_syslog_facility</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>syslog_facility is associated with the field <a href="#legacy-link">use_syslog_facility</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="total-hosts">
 <h3>total_hosts</h3>
@@ -2020,7 +2020,7 @@ when a DHCP lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-authority">
 <h3>use_authority</h3>
@@ -2886,7 +2886,7 @@ to DHCPv6 clients remain in the valid state.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link-#member-dhcpproperties-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>valid_lifetime is associated with the field <a href="#legacy-link">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 </section>
 <section id="function-calls">

@@ -4,7 +4,7 @@ title: "radius:authservice : The RADIUS authentication service object."
 objectName: "radius:authservice"
 objectTitle: "The RADIUS authentication service object"
 description: "RADIUS provides authentication, accounting, and authorization functions."
-sourcePath: "current/10.113.21.71/wapidoc/objects/radius.authservice.html"
+sourcePath: "objects/radius.authservice.html"
 permalink: "/reference/objects/radius-authservice/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-282-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-python-tab" data-language="python" hidden>
+<div id="tabs-282-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-282-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-bash-tab" data-language="bash" hidden>
+<div id="tabs-282-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-282-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-282-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-283-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-python-tab" data-language="python" hidden>
+<div id="tabs-283-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-283-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-bash-tab" data-language="bash" hidden>
+<div id="tabs-283-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-283-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-283-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

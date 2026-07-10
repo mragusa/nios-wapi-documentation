@@ -4,7 +4,7 @@ title: "awsuser : AWS User object."
 objectName: "awsuser"
 objectTitle: "AWS User object"
 description: "An AWS user object represents a specific access key and secret key pair credentials of an AWS user."
-sourcePath: "current/10.113.21.71/wapidoc/objects/awsuser.html"
+sourcePath: "objects/awsuser.html"
 permalink: "/reference/objects/awsuser/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-23-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-python-tab" data-language="python" hidden>
+<div id="tabs-23-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-23-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-bash-tab" data-language="bash" hidden>
+<div id="tabs-23-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-23-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-23-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-24-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-python-tab" data-language="python" hidden>
+<div id="tabs-24-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-24-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-bash-tab" data-language="bash" hidden>
+<div id="tabs-24-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-24-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-24-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

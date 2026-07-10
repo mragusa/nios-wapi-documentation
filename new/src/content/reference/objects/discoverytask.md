@@ -4,7 +4,7 @@ title: "discoverytask : The discovery task object."
 objectName: "discoverytask"
 objectTitle: "The discovery task object"
 description: "Represents the configuration of network discovery jobs. Configuration parameters have control over the behavior of network discovery jobs."
-sourcePath: "current/10.113.21.71/wapidoc/objects/discoverytask.html"
+sourcePath: "objects/discoverytask.html"
 permalink: "/reference/objects/discoverytask/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-71-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-python-tab" data-language="python" hidden>
+<div id="tabs-71-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-71-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-bash-tab" data-language="bash" hidden>
+<div id="tabs-71-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-71-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-71-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -179,7 +179,7 @@ following components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
@@ -340,7 +340,7 @@ networks</dt>
 <p>The list of the networks on which the network discovery will be
 invoked.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">network</a> object array.</p>
+<p>A/An <a href="#legacy-link">network</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>

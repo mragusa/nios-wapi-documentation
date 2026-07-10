@@ -4,7 +4,7 @@ title: "upgradeschedule : Upgrade schedule object."
 objectName: "upgradeschedule"
 objectTitle: "Upgrade schedule object"
 description: "You can schedule lite and full upgrades for certain NIOS versions. When you schedule an upgrade, you schedule the upgrade for the Grid Master and the upgrade groups, including the Default group. The Grid Master must always upgrade before the upgrade groups."
-sourcePath: "current/10.113.21.71/wapidoc/objects/upgradeschedule.html"
+sourcePath: "objects/upgradeschedule.html"
 permalink: "/reference/objects/upgradeschedule/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-431-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-431-python-tab" data-language="python" hidden>
+<div id="tabs-431-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-431-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-431-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-431-bash-tab" data-language="bash" hidden>
+<div id="tabs-431-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-431-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-431-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-431-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-431-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-431-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -188,7 +188,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:upgrade</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

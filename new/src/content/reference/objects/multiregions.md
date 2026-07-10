@@ -4,7 +4,7 @@ title: "multiregions : MultiRegions object."
 objectName: "multiregions"
 objectTitle: "MultiRegions object"
 description: "The MultiRegions object is used to store supported regions for different cloud platforms."
-sourcePath: "current/10.113.21.71/wapidoc/objects/multiregions.html"
+sourcePath: "objects/multiregions.html"
 permalink: "/reference/objects/multiregions/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-235-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-235-python-tab" data-language="python" hidden>
+<div id="tabs-235-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-235-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-235-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-235-bash-tab" data-language="bash" hidden>
+<div id="tabs-235-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-235-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-235-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-235-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-235-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-235-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST

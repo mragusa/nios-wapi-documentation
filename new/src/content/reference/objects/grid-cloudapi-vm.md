@@ -4,7 +4,7 @@ title: "grid:cloudapi:vm : Grid Cloud API vm object."
 objectName: "grid:cloudapi:vm"
 objectTitle: "Grid Cloud API vm object"
 description: "A vm object represents a virtual machine which encompasses network elements such as IP addresses (fixed and floating, private and public), DNS names and all related extensive attributes."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.cloudapi.vm.html"
+sourcePath: "objects/grid.cloudapi.vm.html"
 permalink: "/reference/objects/grid-cloudapi-vm/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-147-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-python-tab" data-language="python" hidden>
+<div id="tabs-147-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-147-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-bash-tab" data-language="bash" hidden>
+<div id="tabs-147-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-147-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-147-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -182,7 +182,7 @@ components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

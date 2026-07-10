@@ -4,7 +4,7 @@ title: "ipv6sharednetwork : DHCP IPv6 Shared Network object."
 objectName: "ipv6sharednetwork"
 objectTitle: "DHCP IPv6 Shared Network object"
 description: "A shared network is a network segment to which you assign two or more subnets. When subnets in a shared network contain IP addresses that are available for dynamic allocation, the addresses are put into a common pool for allocation when client requests arise. When you create a shared network, the DHCP server can assign IP addresses to client requests from any subnet (that resides on the same network interface) in the shared network."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ipv6sharednetwork.html"
+sourcePath: "objects/ipv6sharednetwork.html"
 permalink: "/reference/objects/ipv6sharednetwork/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-201-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-python-tab" data-language="python" hidden>
+<div id="tabs-201-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-201-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-bash-tab" data-language="bash" hidden>
+<div id="tabs-201-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-201-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-201-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-201-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-202-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-python-tab" data-language="python" hidden>
+<div id="tabs-202-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-202-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-bash-tab" data-language="bash" hidden>
+<div id="tabs-202-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-202-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-202-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-202-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -324,7 +324,7 @@ DDNS updates for this network.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-generate-hostname">
 <h3>ddns_generate_hostname</h3>
@@ -343,7 +343,7 @@ hostname.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_generate_hostname is associated with the field <a href="#legacy-link">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-server-always-updates">
 <h3>ddns_server_always_updates</h3>
@@ -382,7 +382,7 @@ cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_ttl is associated with the field <a href="#legacy-link">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-use-option81">
 <h3>ddns_use_option81</h3>
@@ -399,7 +399,7 @@ ddns_use_option81</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_use_option81 is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_use_option81 is associated with the field <a href="#legacy-link">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="disable">
 <h3>disable</h3>
@@ -434,7 +434,7 @@ value of a DHCP IPv6 Shared Network object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-domain-name">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name is associated with the field <a href="#legacy-link">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="domain-name-servers">
 <h3>domain_name_servers</h3>
@@ -455,7 +455,7 @@ This setting overrides the member level settings.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name_servers is associated with the field <a href="#legacy-link">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-ddns">
 <h3>enable_ddns</h3>
@@ -474,7 +474,7 @@ Grid, and to external DNS servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="extattrs">
 <h3>extattrs</h3>
@@ -514,7 +514,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="name">
 <h3>name</h3>
@@ -587,7 +587,7 @@ way:</p>
 <p>note that in this case the search must match exactly one network
 for the assignment to be successful.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">ipv6network</a> object array.</p>
+<p>A/An <a href="#legacy-link">ipv6network</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The field is required on creation.</p>
@@ -618,7 +618,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="preferred-lifetime">
 <h3>preferred_lifetime</h3>
@@ -636,7 +636,7 @@ value of a DHCP IPv6 Shared Network object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>preferred_lifetime is associated with the field <a href="#legacy-link">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="update-dns-on-lease-renewal">
 <h3>update_dns_on_lease_renewal</h3>
@@ -654,7 +654,7 @@ lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ddns-domainname">
 <h3>use_ddns_domainname</h3>
@@ -852,7 +852,7 @@ value of a DHCP IPv6 Shared Network object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link-#ipv6sharednetwork-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>valid_lifetime is associated with the field <a href="#legacy-link">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 </section>
 <section id="fields-list">

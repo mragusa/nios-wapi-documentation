@@ -4,7 +4,7 @@ title: "record:https : DNS HTTPS record object."
 objectName: "record:https"
 objectTitle: "DNS HTTPS record object"
 description: "The HTTPS DNS RR type (RR type 65) is a variation of SVCB for use with HTTP. For further details see RFC-9460."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.https.html"
+sourcePath: "objects/record.https.html"
 permalink: "/reference/objects/record-https/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-308-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-python-tab" data-language="python" hidden>
+<div id="tabs-308-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-308-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-bash-tab" data-language="bash" hidden>
+<div id="tabs-308-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-308-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-308-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-309-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-python-tab" data-language="python" hidden>
+<div id="tabs-309-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-309-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-bash-tab" data-language="bash" hidden>
+<div id="tabs-309-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-309-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-309-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -607,7 +607,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-https-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

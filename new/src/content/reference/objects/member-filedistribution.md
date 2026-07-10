@@ -4,7 +4,7 @@ title: "member:filedistribution : Grid member file distribution object."
 objectName: "member:filedistribution"
 objectTitle: "Grid member file distribution object"
 description: "The Grid member file distribution object is used to configure file distribution services such as TFTP, FTP and HTTP, and access control lists (ACL) that determine which clients are granted access to the service (TFTP, FTP, HTTP), and which clients are denied access to the service."
-sourcePath: "current/10.113.21.71/wapidoc/objects/member.filedistribution.html"
+sourcePath: "objects/member.filedistribution.html"
 permalink: "/reference/objects/member-filedistribution/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-214-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-python-tab" data-language="python" hidden>
+<div id="tabs-214-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-214-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-bash-tab" data-language="bash" hidden>
+<div id="tabs-214-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-214-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-214-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -211,7 +211,7 @@ allow_uploads</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>allow_uploads is associated with the field <a href="#legacy-link-#member-filedistribution-use-allow-uploads">use_allow_uploads</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>allow_uploads is associated with the field <a href="#legacy-link">use_allow_uploads</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="comment">
 <h3>comment</h3>

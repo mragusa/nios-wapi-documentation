@@ -4,7 +4,7 @@ title: "bfdtemplate : BFD template object."
 objectName: "bfdtemplate"
 objectTitle: "BFD template object"
 description: "The Bidirectional Forwarding Detection (BFD) template contains a configuration of advanced BFD settings such as authentication and timer intervals."
-sourcePath: "current/10.113.21.71/wapidoc/objects/bfdtemplate.html"
+sourcePath: "objects/bfdtemplate.html"
 permalink: "/reference/objects/bfdtemplate/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-29-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-python-tab" data-language="python" hidden>
+<div id="tabs-29-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-29-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-bash-tab" data-language="bash" hidden>
+<div id="tabs-29-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-29-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-29-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-30-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-30-python-tab" data-language="python" hidden>
+<div id="tabs-30-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-30-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-30-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-30-bash-tab" data-language="bash" hidden>
+<div id="tabs-30-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-30-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-30-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-30-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-30-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-30-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -253,7 +253,7 @@ the following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

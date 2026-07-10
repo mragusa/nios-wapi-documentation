@@ -4,7 +4,7 @@ title: "bulkhostnametemplate : The bulk host name template object."
 objectName: "bulkhostnametemplate"
 objectTitle: "The bulk host name template object"
 description: "The object manages the DNS bulk host name formats defined at the Grid level."
-sourcePath: "current/10.113.21.71/wapidoc/objects/bulkhostnametemplate.html"
+sourcePath: "objects/bulkhostnametemplate.html"
 permalink: "/reference/objects/bulkhostnametemplate/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-33-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-33-python-tab" data-language="python" hidden>
+<div id="tabs-33-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-33-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-33-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-33-bash-tab" data-language="bash" hidden>
+<div id="tabs-33-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-33-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-33-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-33-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-33-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-33-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-34-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-34-python-tab" data-language="python" hidden>
+<div id="tabs-34-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-34-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-34-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-34-bash-tab" data-language="bash" hidden>
+<div id="tabs-34-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-34-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-34-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-34-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-34-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-34-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -247,7 +247,7 @@ Object references are installation-specific. Search first, store the returned `_
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

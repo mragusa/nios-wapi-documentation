@@ -4,7 +4,7 @@ title: "tftpfiledir : TFTP file or directory object."
 objectName: "tftpfiledir"
 objectTitle: "TFTP file or directory object"
 description: "The TFTP file/directory object provides facilities for creating a directory structure for file distribution, modifying the directory name and permission, creating virtual TFTP root directories, and browsing the contents of the directories."
-sourcePath: "current/10.113.21.71/wapidoc/objects/tftpfiledir.html"
+sourcePath: "objects/tftpfiledir.html"
 permalink: "/reference/objects/tftpfiledir/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-412-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-412-python-tab" data-language="python" hidden>
+<div id="tabs-412-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-412-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-412-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-412-bash-tab" data-language="bash" hidden>
+<div id="tabs-412-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-412-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-412-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-412-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-412-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-412-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-413-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-413-python-tab" data-language="python" hidden>
+<div id="tabs-413-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-413-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-413-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-413-bash-tab" data-language="bash" hidden>
+<div id="tabs-413-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-413-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-413-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-413-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-413-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-413-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

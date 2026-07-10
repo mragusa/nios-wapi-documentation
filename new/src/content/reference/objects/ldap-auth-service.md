@@ -4,7 +4,7 @@ title: "ldap_auth_service : The LDAP authentication service object."
 objectName: "ldap_auth_service"
 objectTitle: "The LDAP authentication service object"
 description: "LDAP (Lightweight Directory Access Protocol) is an internet protocol for accessing distributed directory services. The appliance can authenticate admin accounts by verifying user names and passwords against LDAP. This object is used to configure the LDAP authentication service."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ldap_auth_service.html"
+sourcePath: "objects/ldap_auth_service.html"
 permalink: "/reference/objects/ldap-auth-service/index.html"
 ---
 
@@ -60,7 +60,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-204-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-python-tab" data-language="python" hidden>
+<div id="tabs-204-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-python-tab" data-language="python">
 
 ```python
 import os
@@ -85,7 +85,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-204-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-bash-tab" data-language="bash" hidden>
+<div id="tabs-204-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -104,7 +104,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-204-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-204-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -148,7 +148,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-205-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-python-tab" data-language="python" hidden>
+<div id="tabs-205-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-python-tab" data-language="python">
 
 ```python
 import os
@@ -174,7 +174,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-205-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-bash-tab" data-language="bash" hidden>
+<div id="tabs-205-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -191,7 +191,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-205-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-205-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

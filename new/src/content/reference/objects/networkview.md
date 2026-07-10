@@ -4,7 +4,7 @@ title: "networkview : DHCP NetworkView object."
 objectName: "networkview"
 objectTitle: "DHCP NetworkView object"
 description: "A network view is a single routing domain with its own networks and shared networks. A network view can contain both IPv4 and IPv6 networks. All networks must belong to a network view."
-sourcePath: "current/10.113.21.71/wapidoc/objects/networkview.html"
+sourcePath: "objects/networkview.html"
 permalink: "/reference/objects/networkview/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-249-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-python-tab" data-language="python" hidden>
+<div id="tabs-249-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-249-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-bash-tab" data-language="bash" hidden>
+<div id="tabs-249-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-249-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-249-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-250-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-python-tab" data-language="python" hidden>
+<div id="tabs-250-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-250-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-bash-tab" data-language="bash" hidden>
+<div id="tabs-250-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-250-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-250-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -435,7 +435,7 @@ internal_forward_zones</dt>
 
 <p>The list of linked authoritative DNS zones.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">zone_auth</a> object array.</p>
+<p>A/An <a href="#legacy-link">zone_auth</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>

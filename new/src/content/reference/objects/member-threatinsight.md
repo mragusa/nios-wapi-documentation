@@ -4,7 +4,7 @@ title: "member:threatinsight : Grid member threat insight object."
 objectName: "member:threatinsight"
 objectTitle: "Grid member threat insight object"
 description: "To mitigate DNS data exfiltration, Infoblox DNS threat insight employs analytics algorithms that analyze incoming DNS queries and responses to detect DNS tunneling traffic."
-sourcePath: "current/10.113.21.71/wapidoc/objects/member.threatinsight.html"
+sourcePath: "objects/member.threatinsight.html"
 permalink: "/reference/objects/member-threatinsight/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-219-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-python-tab" data-language="python" hidden>
+<div id="tabs-219-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-219-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-bash-tab" data-language="bash" hidden>
+<div id="tabs-219-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-219-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-219-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -187,7 +187,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:hostname.com</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

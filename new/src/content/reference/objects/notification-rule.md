@@ -4,7 +4,7 @@ title: "notification:rule : Notification rule object."
 objectName: "notification:rule"
 objectTitle: "Notification rule object"
 description: "Notification rule specifies the server to which this rule is applicable, certain conditions (i.e. triggers), and the action to be taken when the rule is hit. It also specifies where this rule engine is configured to be run."
-sourcePath: "current/10.113.21.71/wapidoc/objects/notification.rule.html"
+sourcePath: "objects/notification.rule.html"
 permalink: "/reference/objects/notification-rule/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-254-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-python-tab" data-language="python" hidden>
+<div id="tabs-254-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-254-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-bash-tab" data-language="bash" hidden>
+<div id="tabs-254-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-254-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-254-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-254-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-255-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-255-python-tab" data-language="python" hidden>
+<div id="tabs-255-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-255-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-255-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-255-bash-tab" data-language="bash" hidden>
+<div id="tabs-255-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-255-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-255-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-255-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-255-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-255-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -613,7 +613,7 @@ publish_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>publish_settings is associated with the field <a href="#legacy-link-#notification-rule-use-publish-settings">use_publish_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>publish_settings is associated with the field <a href="#legacy-link">use_publish_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="scheduled-event">
 <h3>scheduled_event</h3>

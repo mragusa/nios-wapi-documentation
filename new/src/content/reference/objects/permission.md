@@ -4,7 +4,7 @@ title: "permission : Permissions object."
 objectName: "permission"
 objectTitle: "Permissions object"
 description: "Limited-access admin groups can access certain DHCP resources only if their administrative permissions are defined. By default, the appliance denies access when a limited-access admin group does not have defined permissions. You can grant admin groups read-only or read/write permission, or deny access by using this object."
-sourcePath: "current/10.113.21.71/wapidoc/objects/permission.html"
+sourcePath: "objects/permission.html"
 permalink: "/reference/objects/permission/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-278-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-python-tab" data-language="python" hidden>
+<div id="tabs-278-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-278-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-bash-tab" data-language="bash" hidden>
+<div id="tabs-278-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-278-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-278-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-279-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-python-tab" data-language="python" hidden>
+<div id="tabs-279-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-279-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-bash-tab" data-language="bash" hidden>
+<div id="tabs-279-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-279-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-279-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -310,7 +310,7 @@ components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

@@ -4,7 +4,7 @@ title: "record:ptr : DNS PTR record object."
 objectName: "record:ptr"
 objectTitle: "DNS PTR record object"
 description: "In a forward-mapping zone, a PTR (pointer) record maps a domain name to another domain name. In a reverse-mapping zone, a PTR (pointer) record maps an address to a domain name. To define a specific address-to-name mapping, add a PTR record to a previously defined authoritative reverse-mapping zone."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.ptr.html"
+sourcePath: "objects/record.ptr.html"
 permalink: "/reference/objects/record-ptr/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-319-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-python-tab" data-language="python" hidden>
+<div id="tabs-319-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-319-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-bash-tab" data-language="bash" hidden>
+<div id="tabs-319-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-319-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-319-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-320-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-320-python-tab" data-language="python" hidden>
+<div id="tabs-320-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-320-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-320-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-320-bash-tab" data-language="bash" hidden>
+<div id="tabs-320-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-320-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-320-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-320-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-320-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-320-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -568,8 +568,8 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#network-next-available-ip">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link-#range-next-available-ip">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -701,8 +701,8 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#ipv6network-next-available-ip">the next_available_ip function call in object ipv6network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link-#ipv6range-next-available-ip">the next_available_ip function call in object ipv6range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object ipv6network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object ipv6range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -916,7 +916,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-ptr-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

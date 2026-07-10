@@ -4,7 +4,7 @@ title: "dtc:topology:rule : DTC Topology Rule object."
 objectName: "dtc:topology:rule"
 objectTitle: "DTC Topology Rule object"
 description: "Topology rules map client IPs to pools or resources. They require the Topology DB and named labels refer to it. Can be created only as part of topology."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.topology.rule.html"
+sourcePath: "objects/dtc.topology.rule.html"
 permalink: "/reference/objects/dtc-topology-rule/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-111-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-python-tab" data-language="python" hidden>
+<div id="tabs-111-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-111-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-bash-tab" data-language="bash" hidden>
+<div id="tabs-111-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-111-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-111-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

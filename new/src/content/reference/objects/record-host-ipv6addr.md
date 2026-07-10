@@ -4,7 +4,7 @@ title: "record:host_ipv6addr : IPv6 Host address object."
 objectName: "record:host_ipv6addr"
 objectTitle: "IPv6 Host address object"
 description: "An IPv6 host address is an object used to specify addresses in the record.host object ."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.host_ipv6addr.html"
+sourcePath: "objects/record.host_ipv6addr.html"
 permalink: "/reference/objects/record-host-ipv6addr/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-307-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-python-tab" data-language="python" hidden>
+<div id="tabs-307-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-307-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-bash-tab" data-language="bash" hidden>
+<div id="tabs-307-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-307-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-307-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -164,7 +164,7 @@ Object references are installation-specific. Search first, store the returned `_
 <section id="record-host-ipv6addr-ipv6-host-address-object">
 
 <p>An IPv6 host address is an object used to specify addresses
-in <a href="#legacy-link-">the record.host object</a>.</p>
+in <a href="#legacy-link">the record.host object</a>.</p>
 <p>Fields other than ipv6addr, host and configure_for_dhcp are returned only
 when configure_for_dhcp is set to True.</p>
 <section id="object-reference">
@@ -323,7 +323,7 @@ value of the DHCP IPv6 Host Address object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-domain-name">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name is associated with the field <a href="#legacy-link">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="domain-name-servers">
 <h3>domain_name_servers</h3>
@@ -343,7 +343,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name_servers is associated with the field <a href="#legacy-link">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="duid">
 <h3>duid</h3>
@@ -434,8 +434,8 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#ipv6network-next-available-ip">the next_available_ip function call in object ipv6network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link-#ipv6range-next-available-ip">the next_available_ip function call in object ipv6range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object ipv6network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object ipv6range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -597,7 +597,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="mac">
 <h3>mac</h3>
@@ -725,7 +725,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="preferred-lifetime">
 <h3>preferred_lifetime</h3>
@@ -743,7 +743,7 @@ value of the DHCP IPv6 Host Address object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>preferred_lifetime is associated with the field <a href="#legacy-link">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="reserved-interface">
 <h3>reserved_interface</h3>
@@ -883,7 +883,7 @@ value of the DHCP IPv6 Host Address object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>valid_lifetime is associated with the field <a href="#legacy-link">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 </section>
 <section id="search-only-fields">

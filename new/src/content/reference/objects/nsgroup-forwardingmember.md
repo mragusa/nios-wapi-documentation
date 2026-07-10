@@ -4,7 +4,7 @@ title: "nsgroup:forwardingmember : Forwarding Member Name Server Group object."
 objectName: "nsgroup:forwardingmember"
 objectTitle: "Forwarding Member Name Server Group object"
 description: "The Forwarding Member Name Server Group provides forwarding servers configuration for forward zones."
-sourcePath: "current/10.113.21.71/wapidoc/objects/nsgroup.forwardingmember.html"
+sourcePath: "objects/nsgroup.forwardingmember.html"
 permalink: "/reference/objects/nsgroup-forwardingmember/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-258-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-258-python-tab" data-language="python" hidden>
+<div id="tabs-258-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-258-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-258-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-258-bash-tab" data-language="bash" hidden>
+<div id="tabs-258-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-258-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-258-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-258-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-258-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-258-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-259-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-259-python-tab" data-language="python" hidden>
+<div id="tabs-259-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-259-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-259-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-259-bash-tab" data-language="bash" hidden>
+<div id="tabs-259-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-259-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-259-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-259-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-259-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-259-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

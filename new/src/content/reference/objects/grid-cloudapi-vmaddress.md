@@ -4,7 +4,7 @@ title: "grid:cloudapi:vmaddress : Grid Cloud API VM address object."
 objectName: "grid:cloudapi:vmaddress"
 objectTitle: "Grid Cloud API VM address object"
 description: "VM address is an abstract object that represents a virtual machine running on the Cloud Management Platform."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.cloudapi.vmaddress.html"
+sourcePath: "objects/grid.cloudapi.vmaddress.html"
 permalink: "/reference/objects/grid-cloudapi-vmaddress/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-148-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-python-tab" data-language="python" hidden>
+<div id="tabs-148-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-148-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-bash-tab" data-language="bash" hidden>
+<div id="tabs-148-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-148-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-148-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -180,7 +180,7 @@ following components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -275,7 +275,7 @@ associated_objects</dt>
 <p>The list of references to the object (Host, Fixed Address, RR, …)
 that defines this IP.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">fixedaddress</a>, <a href="#legacy-link-">ipv6fixedaddress</a>, <a href="#legacy-link-">ipv6range</a>, <a href="#legacy-link-">lease</a>, <a href="#legacy-link-">range</a>, <a href="#legacy-link-">record:a</a>, <a href="#legacy-link-">record:aaaa</a>, <a href="#legacy-link-">record:host</a>, <a href="#legacy-link-">record:host_ipv4addr</a>, <a href="#legacy-link-">record:host_ipv6addr</a>, <a href="#legacy-link-">record:ptr</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">fixedaddress</a>, <a href="#legacy-link">ipv6fixedaddress</a>, <a href="#legacy-link">ipv6range</a>, <a href="#legacy-link">lease</a>, <a href="#legacy-link">range</a>, <a href="#legacy-link">record:a</a>, <a href="#legacy-link">record:aaaa</a>, <a href="#legacy-link">record:host</a>, <a href="#legacy-link">record:host_ipv4addr</a>, <a href="#legacy-link">record:host_ipv6addr</a>, <a href="#legacy-link">record:ptr</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>

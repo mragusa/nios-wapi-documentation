@@ -4,7 +4,7 @@ title: "scavengingtask : DNS scavenging task object."
 objectName: "scavengingtask"
 objectTitle: "DNS scavenging task object"
 description: "The DNS scavenging task object provides information on scavenging process state."
-sourcePath: "current/10.113.21.71/wapidoc/objects/scavengingtask.html"
+sourcePath: "objects/scavengingtask.html"
 permalink: "/reference/objects/scavengingtask/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-378-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-python-tab" data-language="python" hidden>
+<div id="tabs-378-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-378-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-bash-tab" data-language="bash" hidden>
+<div id="tabs-378-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-378-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-378-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ following components:</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

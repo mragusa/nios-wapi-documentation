@@ -4,7 +4,7 @@ title: "grid:threatprotection : The Grid threat protection object."
 objectName: "grid:threatprotection"
 objectTitle: "The Grid threat protection object"
 description: "The Grid threat protection settings."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.threatprotection.html"
+sourcePath: "objects/grid.threatprotection.html"
 permalink: "/reference/objects/grid-threatprotection/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-166-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-python-tab" data-language="python" hidden>
+<div id="tabs-166-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-166-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-bash-tab" data-language="bash" hidden>
+<div id="tabs-166-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-166-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-166-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -182,7 +182,7 @@ following components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

@@ -4,7 +4,7 @@ title: "tacacsplus:authservice : The TACACS+ authentication service object."
 objectName: "tacacsplus:authservice"
 objectTitle: "The TACACS+ authentication service object"
 description: "This object is used to supply configuration for TACACS+ authentication service."
-sourcePath: "current/10.113.21.71/wapidoc/objects/tacacsplus.authservice.html"
+sourcePath: "objects/tacacsplus.authservice.html"
 permalink: "/reference/objects/tacacsplus-authservice/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-409-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-409-python-tab" data-language="python" hidden>
+<div id="tabs-409-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-409-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-409-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-409-bash-tab" data-language="bash" hidden>
+<div id="tabs-409-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-409-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-409-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-409-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-409-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-409-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-410-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-410-python-tab" data-language="python" hidden>
+<div id="tabs-410-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-410-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-410-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-410-bash-tab" data-language="bash" hidden>
+<div id="tabs-410-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-410-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-410-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-410-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-410-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-410-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

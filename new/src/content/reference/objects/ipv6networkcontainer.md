@@ -4,7 +4,7 @@ title: "ipv6networkcontainer : DHCP IPv6NetworkContainer object."
 objectName: "ipv6networkcontainer"
 objectTitle: "DHCP IPv6NetworkContainer object"
 description: "A network can contain child networks. The network that contains child networks is called a network container. This object encapsulates an IPv6 network container object."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ipv6networkcontainer.html"
+sourcePath: "objects/ipv6networkcontainer.html"
 permalink: "/reference/objects/ipv6networkcontainer/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-193-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-python-tab" data-language="python" hidden>
+<div id="tabs-193-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-193-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-bash-tab" data-language="bash" hidden>
+<div id="tabs-193-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-193-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-193-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-194-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-python-tab" data-language="python" hidden>
+<div id="tabs-194-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-194-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-bash-tab" data-language="bash" hidden>
+<div id="tabs-194-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-194-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-194-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -354,7 +354,7 @@ DDNS updates for this network container.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-enable-option-fqdn">
 <h3>ddns_enable_option_fqdn</h3>
@@ -375,7 +375,7 @@ This setting overrides the upper-level settings.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_enable_option_fqdn is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-ddns-enable-option-fqdn">use_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_enable_option_fqdn is associated with the field <a href="#legacy-link">use_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-generate-hostname">
 <h3>ddns_generate_hostname</h3>
@@ -394,7 +394,7 @@ does not contain a hostname.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_generate_hostname is associated with the field <a href="#legacy-link">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-server-always-updates">
 <h3>ddns_server_always_updates</h3>
@@ -433,7 +433,7 @@ cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_ttl is associated with the field <a href="#legacy-link">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="delete-reason">
 <h3>delete_reason</h3>
@@ -507,7 +507,7 @@ discovery_basic_poll_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_basic_poll_settings is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-discovery-basic-polling-settings">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_basic_poll_settings is associated with the field <a href="#legacy-link">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="discovery-blackout-setting">
 <h3>discovery_blackout_setting</h3>
@@ -526,7 +526,7 @@ discovery_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_blackout_setting is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_blackout_setting is associated with the field <a href="#legacy-link">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="discovery-engine-type">
 <h3>discovery_engine_type</h3>
@@ -573,7 +573,7 @@ container.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_member is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_member is associated with the field <a href="#legacy-link">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="domain-name-servers">
 <h3>domain_name_servers</h3>
@@ -594,7 +594,7 @@ This setting overrides the member level settings.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name_servers is associated with the field <a href="#legacy-link">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-ddns">
 <h3>enable_ddns</h3>
@@ -613,7 +613,7 @@ the same Grid, and to external DNS servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-discovery">
 <h3>enable_discovery</h3>
@@ -632,7 +632,7 @@ is disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_discovery is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_discovery is associated with the field <a href="#legacy-link">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-immediate-discovery">
 <h3>enable_immediate_discovery</h3>
@@ -661,7 +661,7 @@ endpoint_sources</dt>
 
 <p>The endpoints that provides data for the DHCP IPv6 Network Container.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">pxgrid:endpoint</a> object array.</p>
+<p>A/An <a href="#legacy-link">pxgrid:endpoint</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
@@ -756,7 +756,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="mgm-private">
 <h3>mgm_private</h3>
@@ -775,7 +775,7 @@ synchronized.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>mgm_private is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-mgm-private">use_mgm_private</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>mgm_private is associated with the field <a href="#legacy-link">use_mgm_private</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="mgm-private-overridable">
 <h3>mgm_private_overridable</h3>
@@ -863,7 +863,7 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#ipv6networkcontainer-next-available-network">the next_available_network function call in object ipv6networkcontainer</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_network function call in object ipv6networkcontainer</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -1012,7 +1012,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="port-control-blackout-setting">
 <h3>port_control_blackout_setting</h3>
@@ -1031,7 +1031,7 @@ port_control_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>port_control_blackout_setting is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>port_control_blackout_setting is associated with the field <a href="#legacy-link">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="preferred-lifetime">
 <h3>preferred_lifetime</h3>
@@ -1049,7 +1049,7 @@ value of a DHCP IPv6 Network Container object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>preferred_lifetime is associated with the field <a href="#legacy-link">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="restart-if-needed">
 <h3>restart_if_needed</h3>
@@ -1178,7 +1178,7 @@ used for port control blackout setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>same_port_control_discovery_blackout is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>same_port_control_discovery_blackout is associated with the field <a href="#legacy-link">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="send-rir-request">
 <h3>send_rir_request</h3>
@@ -1212,7 +1212,7 @@ subscribe_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>subscribe_settings is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-subscribe-settings">use_subscribe_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>subscribe_settings is associated with the field <a href="#legacy-link">use_subscribe_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="unmanaged">
 <h3>unmanaged</h3>
@@ -1248,7 +1248,7 @@ lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-blackout-setting">
 <h3>use_blackout_setting</h3>
@@ -1539,7 +1539,7 @@ value of a DHCP IPv6 Network Container object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>valid_lifetime is associated with the field <a href="#legacy-link">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="zone-associations">
 <h3>zone_associations</h3>
@@ -1558,7 +1558,7 @@ zone_associations</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>zone_associations is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-zone-associations">use_zone_associations</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>zone_associations is associated with the field <a href="#legacy-link">use_zone_associations</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 </section>
 <section id="function-calls">

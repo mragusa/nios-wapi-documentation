@@ -4,7 +4,7 @@ title: "upgradestatus : The upgrade status object."
 objectName: "upgradestatus"
 objectTitle: "The upgrade status object"
 description: "The Upgrade Status object is used to view the upgrade status of Infoblox Grid elements."
-sourcePath: "current/10.113.21.71/wapidoc/objects/upgradestatus.html"
+sourcePath: "objects/upgradestatus.html"
 permalink: "/reference/objects/upgradestatus/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-432-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-python-tab" data-language="python" hidden>
+<div id="tabs-432-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-432-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-bash-tab" data-language="bash" hidden>
+<div id="tabs-432-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-432-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-432-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -189,7 +189,7 @@ following components:</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -915,7 +915,7 @@ subelements_status</dt>
 
 <p>The upgrade process information of subelements.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#">upgradestatus</a> object array.</p>
+<p>A/An <a href="#legacy-link">upgradestatus</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>

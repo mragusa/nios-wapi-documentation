@@ -4,7 +4,7 @@ title: "parentalcontrol:subscriber : The parental control subscriber object."
 objectName: "parentalcontrol:subscriber"
 objectTitle: "The parental control subscriber object"
 description: "The parental control subscriber properties contains user defined RADIUS subscriber information which will be used by DNS/RPZ for reporting and logging violations."
-sourcePath: "current/10.113.21.71/wapidoc/objects/parentalcontrol.subscriber.html"
+sourcePath: "objects/parentalcontrol.subscriber.html"
 permalink: "/reference/objects/parentalcontrol-subscriber/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-273-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-python-tab" data-language="python" hidden>
+<div id="tabs-273-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-273-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-bash-tab" data-language="bash" hidden>
+<div id="tabs-273-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-273-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-273-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -184,7 +184,7 @@ b25lLmltY19zdWJzY3JpYmVyX3NlY3VyZV9wcm9wZXJ0aWVzJDA:IMSI</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

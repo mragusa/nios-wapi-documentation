@@ -4,7 +4,7 @@ title: "grid : Grid object."
 objectName: "grid"
 objectTitle: "Grid object"
 description: "This object represents the Infoblox Grid."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.html"
+sourcePath: "objects/grid.html"
 permalink: "/reference/objects/grid/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-153-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-python-tab" data-language="python" hidden>
+<div id="tabs-153-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-153-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-bash-tab" data-language="bash" hidden>
+<div id="tabs-153-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-153-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-153-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -180,7 +180,7 @@ components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -1307,7 +1307,7 @@ The name of the network view in which this IP addresses resides.</p>
 <h3>download_join_file</h3>
 <p>This function retrieves join file for the grid.
 See the file downloading sample code in the manual
-<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link-">the fileop object</a> for more information.</p>
+<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link">the fileop object</a> for more information.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>None</strong></p>
@@ -1443,7 +1443,7 @@ Indicates whether the sub-grid is currently disabled (true) or not (false)</p>
 <p><strong>discovery_sync_disabled</strong> ( Bool. )
 Indicates if this subgrid have discovery service enabled.</p>
 <p><strong>file_token</strong> ( String. ). This parameter is mandatory.
-The token returned by <a href="#legacy-link-#fileop-uploadinit">the uploadinit function call in object fileop</a>.</p>
+The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>.</p>
 <p><strong>grid_name</strong> ( String. )
 The name of the managed Grid cluster.</p>
 <p><strong>join_token</strong> ( String. ). This parameter is mandatory.
@@ -1588,7 +1588,7 @@ The source IP address of the query.         If the ‘source_ip’ field is not 
 <section id="requestrestartservicestatus">
 <h3>requestrestartservicestatus</h3>
 <p>Use this function to request the Grid service status.
-This function will refresh <a href="#legacy-link-">the restartservicestatus object</a>.</p>
+This function will refresh <a href="#legacy-link">the restartservicestatus object</a>.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” )
@@ -1693,7 +1693,7 @@ The result of connection testing to the syslog server.</p>
 <p>This function provides control over the Grid upgrade.
 The upgrade process normally is as follows:
 1) Upload the upgrade file
-using <a href="#legacy-link-#fileop-set-upgrade-file">the set_upgrade_file function call in object fileop</a>
+using <a href="#legacy-link">the set_upgrade_file function call in object fileop</a>
 2) call this function with ‘action’ set to ‘UPLOAD’,
 this will prepare the uploaded file for deployment
 3) call this function with ‘action’ set to
@@ -1729,7 +1729,7 @@ the server that is not assigning the keys.</p>
 <p><strong>token</strong> ( String. ). This parameter is mandatory.
 The token returned by the uploadinit function call.</p>
 <p><strong>Output fields</strong></p>
-<p><strong>keys</strong> ( A/An <a href="#legacy-link-">kerberoskey</a> object array. )
+<p><strong>keys</strong> ( A/An <a href="#legacy-link">kerberoskey</a> object array. )
 The list of GSS-TSIG keys uploaded to the appliance.</p>
 </section>
 <section id="validatecertificates">

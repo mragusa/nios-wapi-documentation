@@ -4,7 +4,7 @@ title: "dtc:monitor:sip : DTC SIP monitor object."
 objectName: "dtc:monitor:sip"
 objectTitle: "DTC SIP monitor object"
 description: "The DTC SIP monitor object is used to determine the health of a SIP server such as SIP Proxies and Session Border Controllers, and SIP gateways by issuing SIP options to a server and examining the response provided by the server. The service is considered available If the received response matches the expected response."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.monitor.sip.html"
+sourcePath: "objects/dtc.monitor.sip.html"
 permalink: "/reference/objects/dtc-monitor-sip/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-87-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-python-tab" data-language="python" hidden>
+<div id="tabs-87-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-87-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-bash-tab" data-language="bash" hidden>
+<div id="tabs-87-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-87-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-87-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-88-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-python-tab" data-language="python" hidden>
+<div id="tabs-88-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-88-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-bash-tab" data-language="bash" hidden>
+<div id="tabs-88-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-88-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-88-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

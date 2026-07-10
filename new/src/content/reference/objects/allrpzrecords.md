@@ -4,7 +4,7 @@ title: "allrpzrecords : DNS All RPZ Records object."
 objectName: "allrpzrecords"
 objectTitle: "DNS All RPZ Records object"
 description: "A synthetic object used to return record object types that belong to a Response Policy Zone."
-sourcePath: "current/10.113.21.71/wapidoc/objects/allrpzrecords.html"
+sourcePath: "objects/allrpzrecords.html"
 permalink: "/reference/objects/allrpzrecords/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-17-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-python-tab" data-language="python" hidden>
+<div id="tabs-17-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-17-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-bash-tab" data-language="bash" hidden>
+<div id="tabs-17-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-17-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-17-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -182,7 +182,7 @@ following components:</p>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

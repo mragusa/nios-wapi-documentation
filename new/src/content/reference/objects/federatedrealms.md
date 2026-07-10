@@ -4,7 +4,7 @@ title: "federatedrealms : Federated realms object."
 objectName: "federatedrealms"
 objectTitle: "Federated realms object"
 description: "The federatedrealms is a read-only synthetic object used to retrieve federated realms that are available in the federation. It does not support reading a specific federated realm by reference."
-sourcePath: "current/10.113.21.71/wapidoc/objects/federatedrealms.html"
+sourcePath: "objects/federatedrealms.html"
 permalink: "/reference/objects/federatedrealms/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-116-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-116-python-tab" data-language="python" hidden>
+<div id="tabs-116-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-116-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-116-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-116-bash-tab" data-language="bash" hidden>
+<div id="tabs-116-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-116-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-116-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-116-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-116-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-116-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -175,7 +175,7 @@ are available in the federation. It does not support reading a specific federate
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

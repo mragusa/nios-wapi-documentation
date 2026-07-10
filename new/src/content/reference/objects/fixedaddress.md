@@ -4,7 +4,7 @@ title: "fixedaddress : DHCP Fixed Address object."
 objectName: "fixedaddress"
 objectTitle: "DHCP Fixed Address object"
 description: "A fixed address is a specific IP address that a DHCP server always assigns when a lease request comes from a particular MAC address of the client."
-sourcePath: "current/10.113.21.71/wapidoc/objects/fixedaddress.html"
+sourcePath: "objects/fixedaddress.html"
 permalink: "/reference/objects/fixedaddress/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-131-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-python-tab" data-language="python" hidden>
+<div id="tabs-131-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-131-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-bash-tab" data-language="bash" hidden>
+<div id="tabs-131-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-131-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-131-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-132-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-python-tab" data-language="python" hidden>
+<div id="tabs-132-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-132-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-bash-tab" data-language="bash" hidden>
+<div id="tabs-132-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-132-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-132-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -378,7 +378,7 @@ DHCPREQUEST messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#fixedaddress-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#legacy-link">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -397,7 +397,7 @@ and/or IP address of the boot server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#fixedaddress-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#legacy-link">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="cli-credentials">
 <h3>cli_credentials</h3>
@@ -484,7 +484,7 @@ updates for this fixed address.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#fixedaddress-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-hostname">
 <h3>ddns_hostname</h3>
@@ -518,7 +518,7 @@ denied.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#fixedaddress-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#legacy-link">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="device-description">
 <h3>device_description</h3>
@@ -711,7 +711,7 @@ Grid, and to external DNS servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#fixedaddress-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-immediate-discovery">
 <h3>enable_immediate_discovery</h3>
@@ -782,7 +782,7 @@ the client has requested.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link-#fixedaddress-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipv4addr">
 <h3>ipv4addr</h3>
@@ -831,8 +831,8 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#network-next-available-ip">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link-#range-next-available-ip">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -956,7 +956,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#fixedaddress-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="mac">
 <h3>mac</h3>
@@ -1053,7 +1053,7 @@ ms_options</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ms_options is associated with the field <a href="#legacy-link-#fixedaddress-use-ms-options">use_ms_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ms_options is associated with the field <a href="#legacy-link">use_ms_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ms-server">
 <h3>ms_server</h3>
@@ -1145,7 +1145,7 @@ server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#fixedaddress-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#legacy-link">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="options">
 <h3>options</h3>
@@ -1169,7 +1169,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#fixedaddress-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -1193,7 +1193,7 @@ the update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#fixedaddress-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#legacy-link">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="reserved-interface">
 <h3>reserved_interface</h3>

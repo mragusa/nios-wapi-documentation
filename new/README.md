@@ -13,11 +13,21 @@ The build writes static offline documentation to `new/dist/`.
 
 ## Preview
 
+The generated bundle can be opened directly at `new/index.html` or `new/dist/index.html`. Search works best through a local static server because browsers commonly block Pagefind index loading from `file://` URLs.
+
 ```bash
 npm run preview
 ```
 
 Open `http://localhost:8080/`.
+
+To preview the whole portable `new/` directory exactly as it can be copied elsewhere:
+
+```bash
+python3 -m http.server 8000 --directory new
+```
+
+Open `http://localhost:8000/`.
 
 ## Validate
 
@@ -32,7 +42,7 @@ Validation checks generated internal links, basic HTML structure, accessibility 
 Live validation is read-only by default and requires environment variables. Do not write credentials into files or shell scripts.
 
 ```bash
-export WAPI_HOST="10.113.21.71"
+export WAPI_HOST="<nios-grid-hostname-or-ip>"
 export WAPI_USERNAME="admin"
 export WAPI_PASSWORD="<password>"
 npm run live:validate:schema

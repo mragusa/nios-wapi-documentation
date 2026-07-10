@@ -4,7 +4,7 @@ title: "record:naptr : DNS NAPTR record object."
 objectName: "record:naptr"
 objectTitle: "DNS NAPTR record object"
 description: "A DNS NAPTR object represents a Naming Authority Pointer (NAPTR) resource record. This resource record specifies a regular expression-based rewrite rule that, when applied to an existing string, produces a new domain name or URI."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.naptr.html"
+sourcePath: "objects/record.naptr.html"
 permalink: "/reference/objects/record-naptr/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-312-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-312-python-tab" data-language="python" hidden>
+<div id="tabs-312-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-312-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-312-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-312-bash-tab" data-language="bash" hidden>
+<div id="tabs-312-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-312-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-312-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-312-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-312-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-312-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-313-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-313-python-tab" data-language="python" hidden>
+<div id="tabs-313-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-313-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-313-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-313-bash-tab" data-language="bash" hidden>
+<div id="tabs-313-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-313-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-313-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-313-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-313-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-313-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -712,7 +712,7 @@ Zero indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-naptr-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

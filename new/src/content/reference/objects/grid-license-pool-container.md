@@ -4,7 +4,7 @@ title: "grid:license_pool_container : Grid License Pool Container object."
 objectName: "grid:license_pool_container"
 objectTitle: "Grid License Pool Container object"
 description: "This object represents the Grid license pool container."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.license_pool_container.html"
+sourcePath: "objects/grid.license_pool_container.html"
 permalink: "/reference/objects/grid-license-pool-container/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-155-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-python-tab" data-language="python" hidden>
+<div id="tabs-155-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-155-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-bash-tab" data-language="bash" hidden>
+<div id="tabs-155-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-155-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-155-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -179,7 +179,7 @@ following components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -233,7 +233,7 @@ lpc_uid</dt>
 <p><strong>hwid</strong> ( String. ). This parameter is mandatory.
 The hardware ID of a physical node on which dynamic
 licenses will be installed.</p>
-<p><strong>license_pools</strong> ( A/An <a href="#legacy-link-">grid:license_pool</a> object array. ). This parameter is mandatory.
+<p><strong>license_pools</strong> ( A/An <a href="#legacy-link">grid:license_pool</a> object array. ). This parameter is mandatory.
 The license pools from which you allocate dynamic licenses.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>None</strong></p>

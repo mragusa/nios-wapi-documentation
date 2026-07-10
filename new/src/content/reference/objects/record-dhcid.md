@@ -4,7 +4,7 @@ title: "record:dhcid : DNS DHCID record object."
 objectName: "record:dhcid"
 objectTitle: "DNS DHCID record object"
 description: "The DHCID DNS resource record (RR) is used to associate the DNS domain names with the DHCP clients using the domain names."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.dhcid.html"
+sourcePath: "objects/record.dhcid.html"
 permalink: "/reference/objects/record-dhcid/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-298-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-python-tab" data-language="python" hidden>
+<div id="tabs-298-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-298-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-bash-tab" data-language="bash" hidden>
+<div id="tabs-298-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-298-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-298-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -307,7 +307,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-dhcid-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>The ttl cannot be updated.</p>
 <p>ttl cannot be written.</p>
 </section>

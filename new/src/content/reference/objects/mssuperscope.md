@@ -4,7 +4,7 @@ title: "mssuperscope : Microsoft DHCP superscope object."
 objectName: "mssuperscope"
 objectTitle: "Microsoft DHCP superscope object"
 description: "This object represents a superscope feature of Microsoft DHCP server. You can use a superscope to group and activate multiple ranges via a single object."
-sourcePath: "current/10.113.21.71/wapidoc/objects/mssuperscope.html"
+sourcePath: "objects/mssuperscope.html"
 permalink: "/reference/objects/mssuperscope/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-233-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-233-python-tab" data-language="python" hidden>
+<div id="tabs-233-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-233-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-233-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-233-bash-tab" data-language="bash" hidden>
+<div id="tabs-233-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-233-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-233-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-233-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-233-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-233-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-234-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-234-python-tab" data-language="python" hidden>
+<div id="tabs-234-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-234-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-234-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-234-bash-tab" data-language="bash" hidden>
+<div id="tabs-234-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-234-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-234-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-234-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-234-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-234-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -526,7 +526,7 @@ ranges</dt>
 
 <p>The list of DHCP ranges that are associated with the superscope.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">range</a> object array.</p>
+<p>A/An <a href="#legacy-link">range</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The field is required on creation.</p>

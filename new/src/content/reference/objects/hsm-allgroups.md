@@ -4,7 +4,7 @@ title: "hsm:allgroups : All Hardware Security Module groups object."
 objectName: "hsm:allgroups"
 objectTitle: "All Hardware Security Module groups object"
 description: "The All Hardware Security Module (HSM) groups object is used to retrieve all HSM groups configured on the appliance."
-sourcePath: "current/10.113.21.71/wapidoc/objects/hsm.allgroups.html"
+sourcePath: "objects/hsm.allgroups.html"
 permalink: "/reference/objects/hsm-allgroups/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-169-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-python-tab" data-language="python" hidden>
+<div id="tabs-169-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-169-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-bash-tab" data-language="bash" hidden>
+<div id="tabs-169-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-169-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-169-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ components:</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -202,7 +202,7 @@ groups</dt>
 
 <p>The list of HSM groups configured on the appliance.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">hsm:thaleslunagroup</a>, <a href="#legacy-link-">hsm:entrustnshieldgroup</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">hsm:thaleslunagroup</a>, <a href="#legacy-link">hsm:entrustnshieldgroup</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>The default is a list that contains all HSM groups configured on the appliance</em>.</p>

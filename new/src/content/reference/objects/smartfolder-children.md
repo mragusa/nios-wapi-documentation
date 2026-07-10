@@ -4,7 +4,7 @@ title: "smartfolder:children : Smart Folder children object."
 objectName: "smartfolder:children"
 objectTitle: "Smart Folder children object"
 description: "The Smart Folder children object is used to read the objects that are associated with either a Smart Folder (global or personal) or a set of queries that users can make without saving a Smart Folder object on the appliance."
-sourcePath: "current/10.113.21.71/wapidoc/objects/smartfolder.children.html"
+sourcePath: "objects/smartfolder.children.html"
 permalink: "/reference/objects/smartfolder-children/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-397-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-python-tab" data-language="python" hidden>
+<div id="tabs-397-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-397-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-bash-tab" data-language="bash" hidden>
+<div id="tabs-397-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-397-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-397-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -189,7 +189,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:children</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

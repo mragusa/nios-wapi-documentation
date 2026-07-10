@@ -4,7 +4,7 @@ title: "grid:servicerestart:group:order : Restart Group Order object."
 objectName: "grid:servicerestart:group:order"
 objectTitle: "Restart Group Order object"
 description: "The Grid Service Restart Group Order Setting is used to set the restart order for particular services and members."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.servicerestart.group.order.html"
+sourcePath: "objects/grid.servicerestart.group.order.html"
 permalink: "/reference/objects/grid-servicerestart-group-order/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-160-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-python-tab" data-language="python" hidden>
+<div id="tabs-160-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-160-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-bash-tab" data-language="bash" hidden>
+<div id="tabs-160-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-160-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-160-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-161-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-python-tab" data-language="python" hidden>
+<div id="tabs-161-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-161-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-bash-tab" data-language="bash" hidden>
+<div id="tabs-161-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-161-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-161-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -256,7 +256,7 @@ reference has the following components:</p>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

@@ -39,6 +39,7 @@ new/
     index.html
     assets/
     pagefind/
+  index.html
 ```
 
 ## Markdown-To-HTML Processing Flow
@@ -48,12 +49,14 @@ new/
 3. Object metadata, field tables, restrictions, search-only fields, and existing descriptions are extracted into Markdown and JSON data.
 4. Eleventy renders Markdown with layouts and reusable components into `new/dist/`.
 5. Static assets are copied into `new/dist/assets/`.
-6. Pagefind indexes `new/dist/` for offline search.
-7. Validation scripts scan generated HTML, internal links, assets, and secrets.
+6. An Eleventy transform rewrites local root-relative links and assets to page-relative paths for portable offline use.
+7. Pagefind indexes `new/dist/` for offline search when served through HTTP.
+8. Validation scripts scan generated HTML, internal links, assets, same-page anchors, offline portability, and secrets.
 
 ## Templates And Reusable Components
 
 - `base.njk`: HTML shell, metadata, header, sidebar, footer, scripts, and theme bootstrap.
+- `new/index.html`: Portable launcher that sends direct filesystem and `--directory new` users to `dist/index.html`.
 - `page.njk`: General guide layout.
 - `endpoint.njk`: Endpoint/workflow layout with method, path, auth, parameters, examples, responses, and related links.
 - `object.njk`: Object reference layout with generated object metadata, CRUD guidance, examples, and field tables.
@@ -71,14 +74,17 @@ new/
 - `tabs.js`: Keyboard-accessible language tabs and language preference persistence.
 - `copy-code.js`: Copy buttons for code blocks.
 - `search.js`: Pagefind search integration.
+- `check-offline.mjs`: Generated-output portability checks for local links, runtime assets, dynamic imports, and hard-coded lab paths.
 - `main.js`: Navigation, mobile sidebar, TOC behavior, and progressive enhancement.
 
 ## Search Implementation
 
 - Pagefind indexes generated static HTML after Eleventy builds `new/dist/`.
-- Search runs entirely client-side and works offline from committed files.
+- Search runs entirely client-side from committed files when served through a local static server.
+- Direct `file://` mode displays a search fallback because browsers commonly block Pagefind index and WebAssembly loading from filesystem URLs.
 - Search UI appears in the header/sidebar.
 - Search results include title, excerpt, section URL, and content type.
+- Search result links are normalized by `search.js` relative to the copied bundle location.
 
 ## Theme Implementation
 
@@ -94,6 +100,7 @@ new/
 - Arrow keys move between tabs.
 - Selected language preference is stored in `localStorage` and applied across pages.
 - Code blocks remain visible and readable if JavaScript is disabled.
+- Inactive panels are hidden only after JavaScript initializes so all examples remain visible in no-JavaScript mode.
 
 ## Build And Preview Workflow
 
@@ -102,8 +109,11 @@ cd new
 npm install
 npm run build
 npm run preview
+npm run preview:portable
 npm run validate
 ```
+
+`npm run preview` serves `new/dist/` as the web root. `npm run preview:portable` serves the whole `new/` directory, matching the copied-directory launch mode. The generated docs can also be opened directly with `file://.../new/index.html` or `file://.../new/dist/index.html`; search requires HTTP serving.
 
 ## Dependency Choices And Rationale
 

@@ -4,7 +4,7 @@ title: "nsgroup : DNS name server group object."
 objectName: "nsgroup"
 objectTitle: "DNS name server group object"
 description: "A name server group is a collection of one or more primary DNS servers and one or more secondary DNS servers. Grouping a commonly used set of primary and secondary DNS servers together simplifies zone creation, allowing you to specify a single name server group instead of specifying multiple name servers individually."
-sourcePath: "current/10.113.21.71/wapidoc/objects/nsgroup.html"
+sourcePath: "objects/nsgroup.html"
 permalink: "/reference/objects/nsgroup/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-262-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-python-tab" data-language="python" hidden>
+<div id="tabs-262-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-262-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-bash-tab" data-language="bash" hidden>
+<div id="tabs-262-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-262-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-262-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-263-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-python-tab" data-language="python" hidden>
+<div id="tabs-263-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-263-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-bash-tab" data-language="bash" hidden>
+<div id="tabs-263-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-263-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-263-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

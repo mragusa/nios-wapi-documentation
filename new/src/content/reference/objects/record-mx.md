@@ -4,7 +4,7 @@ title: "record:mx : DNS MX record object."
 objectName: "record:mx"
 objectTitle: "DNS MX record object"
 description: "An MX (mail exchanger) record maps a domain name to a mail exchanger. A mail exchanger is a server that either delivers or forwards mail. You can specify one or more mail exchangers for a zone, as well as the preference for using each mail exchanger. A standard MX record applies to a particular domain or subdomain."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.mx.html"
+sourcePath: "objects/record.mx.html"
 permalink: "/reference/objects/record-mx/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-310-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-python-tab" data-language="python" hidden>
+<div id="tabs-310-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-310-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-bash-tab" data-language="bash" hidden>
+<div id="tabs-310-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-310-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-310-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-311-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-311-python-tab" data-language="python" hidden>
+<div id="tabs-311-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-311-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-311-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-311-bash-tab" data-language="bash" hidden>
+<div id="tabs-311-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-311-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-311-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-311-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-311-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-311-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -646,7 +646,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-mx-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

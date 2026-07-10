@@ -4,7 +4,7 @@ title: "ipv6range : DHCP IPv6 Range object."
 objectName: "ipv6range"
 objectTitle: "DHCP IPv6 Range object"
 description: "A DHCP IPv6 range defines the specified range of IP addresses in an IPv6 network. A DHCP IPv6 range should be added for an IPv6 network so the Infoblox appliance can assign IP addresses within that specified range to DHCP clients. If the client is on an IPv6 network that is assigned a DHCP IPv6 range, the device distributes an available IP address from that range to the DHCP client, or to a DHCP relay agent if the request came through an agent. The DHCP IPv6 range should also be assigned with a device. If devices are in a grid, the particular member serving DHCP for the DHCP IPv6 range must be specified. If the server is an independent device, this device must be specified as the member that serves the DHCP IPv6 range."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ipv6range.html"
+sourcePath: "objects/ipv6range.html"
 permalink: "/reference/objects/ipv6range/index.html"
 ---
 
@@ -60,7 +60,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-197-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-python-tab" data-language="python" hidden>
+<div id="tabs-197-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-python-tab" data-language="python">
 
 ```python
 import os
@@ -85,7 +85,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-197-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-bash-tab" data-language="bash" hidden>
+<div id="tabs-197-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -104,7 +104,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-197-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-197-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-197-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -148,7 +148,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-198-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-python-tab" data-language="python" hidden>
+<div id="tabs-198-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-python-tab" data-language="python">
 
 ```python
 import os
@@ -174,7 +174,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-198-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-bash-tab" data-language="bash" hidden>
+<div id="tabs-198-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -191,7 +191,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-198-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-198-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-198-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -446,7 +446,7 @@ discovery_basic_poll_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_basic_poll_settings is associated with the field <a href="#legacy-link-#ipv6range-use-discovery-basic-polling-settings">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_basic_poll_settings is associated with the field <a href="#legacy-link">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="discovery-blackout-setting">
 <h3>discovery_blackout_setting</h3>
@@ -465,7 +465,7 @@ discovery_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_blackout_setting is associated with the field <a href="#legacy-link-#ipv6range-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_blackout_setting is associated with the field <a href="#legacy-link">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="discovery-member">
 <h3>discovery_member</h3>
@@ -482,7 +482,7 @@ discovery_member</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_member is associated with the field <a href="#legacy-link-#ipv6range-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_member is associated with the field <a href="#legacy-link">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-discovery">
 <h3>enable_discovery</h3>
@@ -500,7 +500,7 @@ When this is set to False, the discovery for this range is disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_discovery is associated with the field <a href="#legacy-link-#ipv6range-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_discovery is associated with the field <a href="#legacy-link">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-immediate-discovery">
 <h3>enable_immediate_discovery</h3>
@@ -550,7 +550,7 @@ endpoint_sources</dt>
 
 <p>The endpoints that provides data for the DHCP IPv6 Range object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">pxgrid:endpoint</a> object array.</p>
+<p>A/An <a href="#legacy-link">pxgrid:endpoint</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
@@ -671,7 +671,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#ipv6range-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="member">
 <h3>member</h3>
@@ -681,7 +681,7 @@ member</dt>
 <dd></dd></dl>
 
 <p>The member that will provide service for this range.</p>
-<p><a href="#legacy-link-#ipv6range-server-association-type">server_association_type</a> needs to be set to ‘MEMBER’ if you want
+<p><a href="#legacy-link">server_association_type</a> needs to be set to ‘MEMBER’ if you want
 the server specified here to serve the range.
 For searching by this field you should use a HTTP method that
 contains a body (POST or PUT) with :ref:
@@ -795,7 +795,7 @@ port_control_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>port_control_blackout_setting is associated with the field <a href="#legacy-link-#ipv6range-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>port_control_blackout_setting is associated with the field <a href="#legacy-link">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="recycle-leases">
 <h3>recycle_leases</h3>
@@ -814,7 +814,7 @@ permanently deleted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link-#ipv6range-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="restart-if-needed">
 <h3>restart_if_needed</h3>
@@ -849,7 +849,7 @@ used for port control blackout setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>same_port_control_discovery_blackout is associated with the field <a href="#legacy-link-#ipv6range-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>same_port_control_discovery_blackout is associated with the field <a href="#legacy-link">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="server-association-type">
 <h3>server_association_type</h3>
@@ -910,7 +910,7 @@ subscribe_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>subscribe_settings is associated with the field <a href="#legacy-link-#ipv6range-use-subscribe-settings">use_subscribe_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>subscribe_settings is associated with the field <a href="#legacy-link">use_subscribe_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="template">
 <h3>template</h3>

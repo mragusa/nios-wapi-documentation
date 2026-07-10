@@ -4,7 +4,7 @@ title: "dtc:record:cname : DTC CNAME Record object."
 objectName: "dtc:record:cname"
 objectTitle: "DTC CNAME Record object"
 description: "A DTC CNAME object represents a DNS Traffic Control Canonical name (DTC CNAME) resource record. DTC CNAME record maps domain name alias to its canonical domain name."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.record.cname.html"
+sourcePath: "objects/dtc.record.cname.html"
 permalink: "/reference/objects/dtc-record-cname/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-100-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-100-python-tab" data-language="python" hidden>
+<div id="tabs-100-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-100-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-100-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-100-bash-tab" data-language="bash" hidden>
+<div id="tabs-100-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-100-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-100-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-100-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-100-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-100-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-101-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-101-python-tab" data-language="python" hidden>
+<div id="tabs-101-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-101-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-101-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-101-bash-tab" data-language="bash" hidden>
+<div id="tabs-101-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-101-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-101-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-101-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-101-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-101-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -261,7 +261,7 @@ following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -422,7 +422,7 @@ ttl</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#dtc-record-cname-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

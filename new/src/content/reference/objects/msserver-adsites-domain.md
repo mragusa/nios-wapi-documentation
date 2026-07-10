@@ -4,7 +4,7 @@ title: "msserver:adsites:domain : Active Directory Domain object."
 objectName: "msserver:adsites:domain"
 objectTitle: "Active Directory Domain object"
 description: "The object provides information about the Active Directory Domain."
-sourcePath: "current/10.113.21.71/wapidoc/objects/msserver.adsites.domain.html"
+sourcePath: "objects/msserver.adsites.domain.html"
 permalink: "/reference/objects/msserver-adsites-domain/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-224-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-224-python-tab" data-language="python" hidden>
+<div id="tabs-224-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-224-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-224-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-224-bash-tab" data-language="bash" hidden>
+<div id="tabs-224-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-224-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-224-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-224-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-224-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-224-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST

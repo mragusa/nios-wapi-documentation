@@ -4,7 +4,7 @@ title: "search : Search object."
 objectName: "search"
 objectTitle: "Search object"
 description: "The search object is used to perform global searches for multiple object types in the database. This object contains only search parameters and returns objects that match the search criteria. The returned objects are base objects for the respective object types."
-sourcePath: "current/10.113.21.71/wapidoc/objects/search.html"
+sourcePath: "objects/search.html"
 permalink: "/reference/objects/search/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-380-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-python-tab" data-language="python" hidden>
+<div id="tabs-380-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-380-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-bash-tab" data-language="bash" hidden>
+<div id="tabs-380-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-380-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-380-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ They can not be referenced.</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-#">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

@@ -4,7 +4,7 @@ title: "record:host : DNS Host record object."
 objectName: "record:host"
 objectTitle: "DNS Host record object"
 description: "A host record defines attributes for a node, such as the name-to-address and address-to-name mapping. This alleviates having to specify an A record and a PTR record separately for the same node. A host can also define aliases and DHCP fixed address nodes. The zone must be created first before adding a host record for the zone."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.host.html"
+sourcePath: "objects/record.host.html"
 permalink: "/reference/objects/record-host/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-304-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-304-python-tab" data-language="python" hidden>
+<div id="tabs-304-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-304-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-304-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-304-bash-tab" data-language="bash" hidden>
+<div id="tabs-304-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-304-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-304-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-304-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-304-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-304-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-305-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-python-tab" data-language="python" hidden>
+<div id="tabs-305-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-305-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-bash-tab" data-language="bash" hidden>
+<div id="tabs-305-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-305-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-305-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-305-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -618,7 +618,7 @@ ipv4addrs</dt>
 
 <p>This is a list of <a href="/reference/glossary/">IPv4 Addresses</a> for the host.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">record:host_ipv4addr</a> object array.</p>
+<p>A/An <a href="#legacy-link">record:host_ipv4addr</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p>This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is  supported only if you use JSON to access the WAPI.</p>
 <p><strong>Create</strong></p>
@@ -637,7 +637,7 @@ ipv6addrs</dt>
 
 <p>This is a list of <a href="/reference/glossary/">IPv6 Addresses</a> for the host.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">record:host_ipv6addr</a> object array.</p>
+<p>A/An <a href="#legacy-link">record:host_ipv6addr</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p>This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is  supported only if you use JSON to access the WAPI.</p>
 <p><strong>Create</strong></p>
@@ -806,7 +806,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-host-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-cli-credentials">
 <h3>use_cli_credentials</h3>

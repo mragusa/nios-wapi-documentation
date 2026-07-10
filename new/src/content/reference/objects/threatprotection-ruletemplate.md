@@ -4,7 +4,7 @@ title: "threatprotection:ruletemplate : Threat protection rule template object."
 objectName: "threatprotection:ruletemplate"
 objectTitle: "Threat protection rule template object"
 description: "This object provides information about the threat protection rule template settings."
-sourcePath: "current/10.113.21.71/wapidoc/objects/threatprotection.ruletemplate.html"
+sourcePath: "objects/threatprotection.ruletemplate.html"
 permalink: "/reference/objects/threatprotection-ruletemplate/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-427-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-427-python-tab" data-language="python" hidden>
+<div id="tabs-427-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-427-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-427-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-427-bash-tab" data-language="bash" hidden>
+<div id="tabs-427-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-427-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-427-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-427-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-427-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-427-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -187,7 +187,7 @@ UDPAttackCounterMeasures:DDOSPrevention:4916</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

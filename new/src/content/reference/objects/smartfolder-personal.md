@@ -4,7 +4,7 @@ title: "smartfolder:personal : Personal Smart Folder object."
 objectName: "smartfolder:personal"
 objectTitle: "Personal Smart Folder object"
 description: "Smart Folders are used to organize your core network services data. Depending on your administrative roles and business needs, you can filter your data object types, names, extensible attributes and discovered data and then place the filtered results in a Smart Folder."
-sourcePath: "current/10.113.21.71/wapidoc/objects/smartfolder.personal.html"
+sourcePath: "objects/smartfolder.personal.html"
 permalink: "/reference/objects/smartfolder-personal/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-400-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-python-tab" data-language="python" hidden>
+<div id="tabs-400-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-400-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-bash-tab" data-language="bash" hidden>
+<div id="tabs-400-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-400-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-400-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-401-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-python-tab" data-language="python" hidden>
+<div id="tabs-401-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-401-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-bash-tab" data-language="bash" hidden>
+<div id="tabs-401-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-401-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-401-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -261,7 +261,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:SF1/false</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

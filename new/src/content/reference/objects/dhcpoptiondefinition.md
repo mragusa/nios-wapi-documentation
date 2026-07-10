@@ -4,7 +4,7 @@ title: "dhcpoptiondefinition : DHCP option definition object."
 objectName: "dhcpoptiondefinition"
 objectTitle: "DHCP option definition object"
 description: "An option definition defines a DHCP option within a specific option space. A custom option can be defined in the predefined DHCP option space or in the user-defined vendor option space. To define an option, add the option definition to the required option space."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dhcpoptiondefinition.html"
+sourcePath: "objects/dhcpoptiondefinition.html"
 permalink: "/reference/objects/dhcpoptiondefinition/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-53-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-python-tab" data-language="python" hidden>
+<div id="tabs-53-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-53-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-bash-tab" data-language="bash" hidden>
+<div id="tabs-53-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-53-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-53-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-54-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-python-tab" data-language="python" hidden>
+<div id="tabs-54-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-54-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-bash-tab" data-language="bash" hidden>
+<div id="tabs-54-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-54-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-54-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -264,7 +264,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:first</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

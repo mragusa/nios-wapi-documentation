@@ -4,7 +4,7 @@ title: "gcpdnstaskgroup : Gcp DNS task group object."
 objectName: "gcpdnstaskgroup"
 objectTitle: "Gcp DNS task group object"
 description: "An Gcp DNS task group is a collection of one or more tasks allowing you to specify various zone filters to retrieve DNS zone data from Gcp DNS service using specified Gcp user credentials. Grouping these tasks together helps organize related groups of sync data, enable/disable these and manage the grid member these run on."
-sourcePath: "current/10.113.21.71/wapidoc/objects/gcpdnstaskgroup.html"
+sourcePath: "objects/gcpdnstaskgroup.html"
 permalink: "/reference/objects/gcpdnstaskgroup/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-137-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-137-python-tab" data-language="python" hidden>
+<div id="tabs-137-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-137-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-137-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-137-bash-tab" data-language="bash" hidden>
+<div id="tabs-137-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-137-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-137-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-137-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-137-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-137-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-138-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-138-python-tab" data-language="python" hidden>
+<div id="tabs-138-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-138-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-138-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-138-bash-tab" data-language="bash" hidden>
+<div id="tabs-138-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-138-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-138-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-138-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-138-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-138-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

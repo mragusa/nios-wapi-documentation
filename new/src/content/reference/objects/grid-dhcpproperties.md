@@ -4,7 +4,7 @@ title: "grid:dhcpproperties : Grid DHCP properties object."
 objectName: "grid:dhcpproperties"
 objectTitle: "Grid DHCP properties object"
 description: "This object represents a subset of the Infoblox Grid DHCP properties."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.dhcpproperties.html"
+sourcePath: "objects/grid.dhcpproperties.html"
 permalink: "/reference/objects/grid-dhcpproperties/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-150-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-python-tab" data-language="python" hidden>
+<div id="tabs-150-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-150-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-bash-tab" data-language="bash" hidden>
+<div id="tabs-150-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-150-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-150-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -642,7 +642,7 @@ gss_tsig_keys</dt>
 
 <p>The list of GSS-TSIG keys for a Grid DHCP object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">kerberoskey</a> object array.</p>
+<p>A/An <a href="#legacy-link">kerberoskey</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
@@ -1016,7 +1016,7 @@ ipv6_gss_tsig_keys</dt>
 
 <p>The list of GSS-TSIG keys for a Grid DHCPv6 object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">kerberoskey</a> object array.</p>
+<p>A/An <a href="#legacy-link">kerberoskey</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
@@ -1586,7 +1586,7 @@ protocol_hostname_rewrite_policies</dt>
 
 <p>The list of hostname rewrite policies.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">hostnamerewritepolicy</a> object array.</p>
+<p>A/An <a href="#legacy-link">hostnamerewritepolicy</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>[{‘name’: ‘Default’, ‘replacement_character’: ‘-’, ‘valid_characters’: ‘a-z0-9_’}]</em>.</p>

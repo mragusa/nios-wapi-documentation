@@ -4,7 +4,7 @@ title: "networkcontainer : DHCP Network Container object."
 objectName: "networkcontainer"
 objectTitle: "DHCP Network Container object"
 description: "A network can contain child networks. The network that contains child networks is called a network container. This object encapsulates an IPv4 network container object."
-sourcePath: "current/10.113.21.71/wapidoc/objects/networkcontainer.html"
+sourcePath: "objects/networkcontainer.html"
 permalink: "/reference/objects/networkcontainer/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-243-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-python-tab" data-language="python" hidden>
+<div id="tabs-243-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-243-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-bash-tab" data-language="bash" hidden>
+<div id="tabs-243-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-243-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-243-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-244-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-python-tab" data-language="python" hidden>
+<div id="tabs-244-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-244-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-bash-tab" data-language="bash" hidden>
+<div id="tabs-244-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-244-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-244-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -295,7 +295,7 @@ authority</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>authority is associated with the field <a href="#legacy-link-#networkcontainer-use-authority">use_authority</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>authority is associated with the field <a href="#legacy-link">use_authority</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="auto-create-reversezone">
 <h3>auto_create_reversezone</h3>
@@ -333,7 +333,7 @@ boot server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#networkcontainer-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#legacy-link">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -353,7 +353,7 @@ format.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#networkcontainer-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#legacy-link">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="cloud-info">
 <h3>cloud_info</h3>
@@ -410,7 +410,7 @@ DDNS updates for this network container.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#networkcontainer-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-generate-hostname">
 <h3>ddns_generate_hostname</h3>
@@ -429,7 +429,7 @@ a hostname.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link-#networkcontainer-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_generate_hostname is associated with the field <a href="#legacy-link">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-server-always-updates">
 <h3>ddns_server_always_updates</h3>
@@ -468,7 +468,7 @@ cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#legacy-link-#networkcontainer-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_ttl is associated with the field <a href="#legacy-link">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-update-fixed-addresses">
 <h3>ddns_update_fixed_addresses</h3>
@@ -490,7 +490,7 @@ DHCP server never discards the records.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_update_fixed_addresses is associated with the field <a href="#legacy-link-#networkcontainer-use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_update_fixed_addresses is associated with the field <a href="#legacy-link">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-use-option81">
 <h3>ddns_use_option81</h3>
@@ -507,7 +507,7 @@ ddns_use_option81</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_use_option81 is associated with the field <a href="#legacy-link-#networkcontainer-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_use_option81 is associated with the field <a href="#legacy-link">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="delete-reason">
 <h3>delete_reason</h3>
@@ -542,7 +542,7 @@ will be denied.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#networkcontainer-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#legacy-link">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="discover-now-status">
 <h3>discover_now_status</h3>
@@ -599,7 +599,7 @@ discovery_basic_poll_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_basic_poll_settings is associated with the field <a href="#legacy-link-#networkcontainer-use-discovery-basic-polling-settings">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_basic_poll_settings is associated with the field <a href="#legacy-link">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="discovery-blackout-setting">
 <h3>discovery_blackout_setting</h3>
@@ -618,7 +618,7 @@ discovery_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_blackout_setting is associated with the field <a href="#legacy-link-#networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_blackout_setting is associated with the field <a href="#legacy-link">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="discovery-engine-type">
 <h3>discovery_engine_type</h3>
@@ -665,7 +665,7 @@ container.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_member is associated with the field <a href="#legacy-link-#networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_member is associated with the field <a href="#legacy-link">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="email-list">
 <h3>email_list</h3>
@@ -683,7 +683,7 @@ e-mail messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>email_list is associated with the field <a href="#legacy-link-#networkcontainer-use-email-list">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>email_list is associated with the field <a href="#legacy-link">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-ddns">
 <h3>enable_ddns</h3>
@@ -702,7 +702,7 @@ in the same Grid, and to external DNS servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#networkcontainer-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-dhcp-thresholds">
 <h3>enable_dhcp_thresholds</h3>
@@ -719,7 +719,7 @@ enable_dhcp_thresholds</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link-#networkcontainer-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-discovery">
 <h3>enable_discovery</h3>
@@ -738,7 +738,7 @@ is disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_discovery is associated with the field <a href="#legacy-link-#networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_discovery is associated with the field <a href="#legacy-link">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-email-warnings">
 <h3>enable_email_warnings</h3>
@@ -814,7 +814,7 @@ endpoint_sources</dt>
 <p>The endpoints that provides data for the DHCP
 Network Container object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">pxgrid:endpoint</a> object array.</p>
+<p>A/An <a href="#legacy-link">pxgrid:endpoint</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
@@ -913,7 +913,7 @@ options the client has requested.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link-#networkcontainer-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ignore-id">
 <h3>ignore_id</h3>
@@ -939,7 +939,7 @@ MAC addresses.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_id is associated with the field <a href="#legacy-link-#networkcontainer-use-ignore-id">use_ignore_id</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_id is associated with the field <a href="#legacy-link">use_ignore_id</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ignore-mac-addresses">
 <h3>ignore_mac_addresses</h3>
@@ -972,7 +972,7 @@ e-mail messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipam_email_addresses is associated with the field <a href="#legacy-link-#networkcontainer-use-ipam-email-addresses">use_ipam_email_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipam_email_addresses is associated with the field <a href="#legacy-link">use_ipam_email_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipam-threshold-settings">
 <h3>ipam_threshold_settings</h3>
@@ -991,7 +991,7 @@ ipam_threshold_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipam_threshold_settings is associated with the field <a href="#legacy-link-#networkcontainer-use-ipam-threshold-settings">use_ipam_threshold_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipam_threshold_settings is associated with the field <a href="#legacy-link">use_ipam_threshold_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipam-trap-settings">
 <h3>ipam_trap_settings</h3>
@@ -1010,7 +1010,7 @@ ipam_trap_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipam_trap_settings is associated with the field <a href="#legacy-link-#networkcontainer-use-ipam-trap-settings">use_ipam_trap_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipam_trap_settings is associated with the field <a href="#legacy-link">use_ipam_trap_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="last-rir-registration-update-sent">
 <h3>last_rir_registration_update_sent</h3>
@@ -1063,7 +1063,7 @@ to -1. The minimum positive value must be greater than 86400 seconds
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>lease_scavenge_time is associated with the field <a href="#legacy-link-#networkcontainer-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>lease_scavenge_time is associated with the field <a href="#legacy-link">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="logic-filter-rules">
 <h3>logic_filter_rules</h3>
@@ -1085,7 +1085,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#networkcontainer-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="low-water-mark">
 <h3>low_water_mark</h3>
@@ -1144,7 +1144,7 @@ synchronized.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>mgm_private is associated with the field <a href="#legacy-link-#networkcontainer-use-mgm-private">use_mgm_private</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>mgm_private is associated with the field <a href="#legacy-link">use_mgm_private</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="mgm-private-overridable">
 <h3>mgm_private_overridable</h3>
@@ -1232,7 +1232,7 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#networkcontainer-next-available-network">the next_available_network function call in object networkcontainer</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_network function call in object networkcontainer</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -1376,7 +1376,7 @@ server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#networkcontainer-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#legacy-link">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="options">
 <h3>options</h3>
@@ -1400,7 +1400,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#networkcontainer-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="port-control-blackout-setting">
 <h3>port_control_blackout_setting</h3>
@@ -1419,7 +1419,7 @@ port_control_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>port_control_blackout_setting is associated with the field <a href="#legacy-link-#networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>port_control_blackout_setting is associated with the field <a href="#legacy-link">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -1443,7 +1443,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#networkcontainer-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#legacy-link">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="recycle-leases">
 <h3>recycle_leases</h3>
@@ -1462,7 +1462,7 @@ deleted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link-#networkcontainer-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="restart-if-needed">
 <h3>restart_if_needed</h3>
@@ -1590,7 +1590,7 @@ used for port control blackout setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>same_port_control_discovery_blackout is associated with the field <a href="#legacy-link-#networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>same_port_control_discovery_blackout is associated with the field <a href="#legacy-link">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="send-rir-request">
 <h3>send_rir_request</h3>
@@ -1624,7 +1624,7 @@ subscribe_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>subscribe_settings is associated with the field <a href="#legacy-link-#networkcontainer-use-subscribe-settings">use_subscribe_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>subscribe_settings is associated with the field <a href="#legacy-link">use_subscribe_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="unmanaged">
 <h3>unmanaged</h3>
@@ -1660,7 +1660,7 @@ lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#networkcontainer-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-authority">
 <h3>use_authority</h3>
@@ -2147,7 +2147,7 @@ zone_associations</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>zone_associations is associated with the field <a href="#legacy-link-#networkcontainer-use-zone-associations">use_zone_associations</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>zone_associations is associated with the field <a href="#legacy-link">use_zone_associations</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 </section>
 <section id="function-calls">

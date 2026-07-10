@@ -4,7 +4,7 @@ title: "grid:dns : Grid DNS properties object."
 objectName: "grid:dns"
 objectTitle: "Grid DNS properties object"
 description: "This object supports DNS service management and configuration such as time-to-live (TTL) settings, zone transfers, queries, root name servers, dynamic updates, sort lists, Transaction Signatures (TSIG) for DNS and others, all at the grid level. The service configurations of a grid are inherited by all members, zones, and networks unless you specifically override them for selected members, zones, and networks. For this reason, it is recommended that you configure services at the grid level before configuring member, zone and network services."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.dns.html"
+sourcePath: "objects/grid.dns.html"
 permalink: "/reference/objects/grid-dns/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-151-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-python-tab" data-language="python" hidden>
+<div id="tabs-151-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-151-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-bash-tab" data-language="bash" hidden>
+<div id="tabs-151-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-151-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-151-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -562,7 +562,7 @@ Template Name Template Format
 “Two Octets” -$3-$4
 “One Octet” -$4</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">bulkhostnametemplate</a> object array.</p>
+<p>A/An <a href="#legacy-link">bulkhostnametemplate</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>[{‘template_name’: ‘Four Octets’, ‘template_format’: ‘-$1-$2-$3-$4’, ‘is_grid_default’: True}, {‘template_name’: ‘Three Octets’, ‘template_format’: ‘-$2-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘Two Octets’, ‘template_format’: ‘-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘One Octet’, ‘template_format’: ‘-$4’, ‘is_grid_default’: False}]</em>.</p>
@@ -1978,7 +1978,7 @@ gss_tsig_keys</dt>
 
 <p>The list of GSS-TSIG keys for a Grid DNS object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">kerberoskey</a> object array.</p>
+<p>A/An <a href="#legacy-link">kerberoskey</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
@@ -2324,7 +2324,7 @@ protocol_record_name_policies</dt>
 
 <p>The list of record name policies.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">recordnamepolicy</a> object array.</p>
+<p>A/An <a href="#legacy-link">recordnamepolicy</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>[{‘name’: ‘Strict Hostname Checking’, ‘regex’: ‘^[a-zA-Z0-9]$|^[a-zA-Z0-9][-a-zA-Z0-9.]*[a-zA-Z0-9]$’, ‘is_default’: False}, {‘name’: ‘Allow Underscore’, ‘regex’: ‘^[-a-zA-Z0-9_.]+$’, ‘is_default’: True}, {‘name’: ‘Allow Any’, ‘regex’: ‘.+’, ‘is_default’: False}]</em>.</p>

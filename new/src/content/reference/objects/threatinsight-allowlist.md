@@ -4,7 +4,7 @@ title: "threatinsight:allowlist : Threat insight allowlist object."
 objectName: "threatinsight:allowlist"
 objectTitle: "Threat insight allowlist object"
 description: "The threat insight allowlist object contains trusted domains on which NIOS allows DNS traffic."
-sourcePath: "current/10.113.21.71/wapidoc/objects/threatinsight.allowlist.html"
+sourcePath: "objects/threatinsight.allowlist.html"
 permalink: "/reference/objects/threatinsight-allowlist/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-414-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-414-python-tab" data-language="python" hidden>
+<div id="tabs-414-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-414-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-414-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-414-bash-tab" data-language="bash" hidden>
+<div id="tabs-414-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-414-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-414-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-414-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-414-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-414-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-415-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-415-python-tab" data-language="python" hidden>
+<div id="tabs-415-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-415-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-415-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-415-bash-tab" data-language="bash" hidden>
+<div id="tabs-415-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-415-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-415-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-415-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-415-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-415-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -255,7 +255,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:allowlist.com</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

@@ -4,7 +4,7 @@ title: "record:alias : DNS Alias record object."
 objectName: "record:alias"
 objectTitle: "DNS Alias record object"
 description: "Alias resource record allows you to create typed aliases for standard DNS resource records which are resolved dynamically by an authoritative server. Unlike CNAME Alias can be created in the zone apex."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.alias.html"
+sourcePath: "objects/record.alias.html"
 permalink: "/reference/objects/record-alias/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-292-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-292-python-tab" data-language="python" hidden>
+<div id="tabs-292-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-292-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-292-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-292-bash-tab" data-language="bash" hidden>
+<div id="tabs-292-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-292-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-292-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-292-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-292-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-292-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-293-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-293-python-tab" data-language="python" hidden>
+<div id="tabs-293-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-293-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-293-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-293-bash-tab" data-language="bash" hidden>
+<div id="tabs-293-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-293-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-293-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-293-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-293-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-293-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -543,7 +543,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-alias-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

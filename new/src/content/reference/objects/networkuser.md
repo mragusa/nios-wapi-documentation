@@ -4,7 +4,7 @@ title: "networkuser : Network User object."
 objectName: "networkuser"
 objectTitle: "Network User object"
 description: "The DHCP Network User object provides information about Active Directory users such as user session for a specific IP address, domain, login and logout timestamps."
-sourcePath: "current/10.113.21.71/wapidoc/objects/networkuser.html"
+sourcePath: "objects/networkuser.html"
 permalink: "/reference/objects/networkuser/index.html"
 ---
 
@@ -61,7 +61,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-247-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-247-python-tab" data-language="python" hidden>
+<div id="tabs-247-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-247-python-tab" data-language="python">
 
 ```python
 import os
@@ -86,7 +86,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-247-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-247-bash-tab" data-language="bash" hidden>
+<div id="tabs-247-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-247-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -105,7 +105,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-247-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-247-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-247-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-247-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -149,7 +149,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-248-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-248-python-tab" data-language="python" hidden>
+<div id="tabs-248-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-248-python-tab" data-language="python">
 
 ```python
 import os
@@ -176,7 +176,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-248-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-248-bash-tab" data-language="bash" hidden>
+<div id="tabs-248-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-248-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -193,7 +193,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-248-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-248-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-248-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-248-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

@@ -4,7 +4,7 @@ title: "dtc:topology : DTC Topology object."
 objectName: "dtc:topology"
 objectTitle: "DTC Topology object"
 description: "A topology is a named list of ordered topology rules. Topology rules map client IPs to pools or resources. They require the Topology DB and named labels refer to it."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.topology.html"
+sourcePath: "objects/dtc.topology.html"
 permalink: "/reference/objects/dtc-topology/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-108-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-python-tab" data-language="python" hidden>
+<div id="tabs-108-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-108-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-bash-tab" data-language="bash" hidden>
+<div id="tabs-108-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-108-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-108-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-109-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-python-tab" data-language="python" hidden>
+<div id="tabs-109-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-109-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-bash-tab" data-language="bash" hidden>
+<div id="tabs-109-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-109-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-109-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -353,7 +353,7 @@ rules</dt>
 
 <p>Topology rules.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">dtc:topology:rule</a> object array.</p>
+<p>A/An <a href="#legacy-link">dtc:topology:rule</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>

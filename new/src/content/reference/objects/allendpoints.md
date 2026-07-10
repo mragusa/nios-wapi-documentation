@@ -4,7 +4,7 @@ title: "allendpoints : All Endpoints object."
 objectName: "allendpoints"
 objectTitle: "All Endpoints object"
 description: "The object provides information about all thrid-party servers configured on the Grid."
-sourcePath: "current/10.113.21.71/wapidoc/objects/allendpoints.html"
+sourcePath: "objects/allendpoints.html"
 permalink: "/reference/objects/allendpoints/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-14-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-14-python-tab" data-language="python" hidden>
+<div id="tabs-14-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-14-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-14-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-14-bash-tab" data-language="bash" hidden>
+<div id="tabs-14-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-14-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-14-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-14-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-14-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-14-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST

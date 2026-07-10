@@ -4,7 +4,7 @@ title: "zone_forward : DNS Forward Zone object."
 objectName: "zone_forward"
 objectTitle: "DNS Forward Zone object"
 description: "When you want to forward queries for data in a particular zone, define the zone as a forward zone and specify one or more name servers that can resolve queries for the zone. For example, define a forward zone so that the NIOS appliance forwards queries about a partners internal site to a name server, which the partner hosts, configured just for other partners to access."
-sourcePath: "current/10.113.21.71/wapidoc/objects/zone_forward.html"
+sourcePath: "objects/zone_forward.html"
 permalink: "/reference/objects/zone-forward/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-448-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-python-tab" data-language="python" hidden>
+<div id="tabs-448-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-448-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-bash-tab" data-language="bash" hidden>
+<div id="tabs-448-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-448-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-448-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-449-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-python-tab" data-language="python" hidden>
+<div id="tabs-449-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-449-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-bash-tab" data-language="bash" hidden>
+<div id="tabs-449-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-449-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-449-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -257,7 +257,7 @@ components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

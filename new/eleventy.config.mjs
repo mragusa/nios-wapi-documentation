@@ -1,4 +1,5 @@
 import markdownItAnchor from "markdown-it-anchor";
+import path from "node:path";
 import Prism from "prismjs";
 import "prismjs/components/prism-bash.js";
 import "prismjs/components/prism-json.js";
@@ -16,8 +17,33 @@ const languageMap = {
   ps1: "powershell"
 };
 
+const outputDir = path.resolve("dist");
+
+function relativeUrlForPage(pageOutputPath, rootRelativeUrl) {
+  const [pathAndQuery, hash = ""] = rootRelativeUrl.split("#");
+  const [pathname, query = ""] = pathAndQuery.split("?");
+  const targetPath = pathname === "/" ? "/index.html" : pathname.endsWith("/") ? `${pathname}index.html` : pathname;
+  const absoluteTarget = path.join(outputDir, targetPath.replace(/^\//, ""));
+  const fromDir = path.dirname(path.resolve(pageOutputPath));
+  let relative = path.relative(fromDir, absoluteTarget).replace(/\\/g, "/");
+  if (!relative.startsWith(".")) relative = `./${relative}`;
+  return `${relative}${query ? `?${query}` : ""}${hash ? `#${hash}` : ""}`;
+}
+
+function rewritePortableLinks(content, pageOutputPath) {
+  if (!pageOutputPath || !pageOutputPath.endsWith(".html")) return content;
+  const hasMigratedReference = /id="migrated-reference"/.test(content);
+  return content
+    .replace(/\s(?:href|src)="#[^"]*legacy-link[^"]*"/g, (match) => match.replace(/"[^"]*"$/, `"#${hasMigratedReference ? "migrated-reference" : "main-content"}"`))
+    .replace(/\s(href|src)="\/(?!\/)([^"]*)"/g, (match, attribute, url) => ` ${attribute}="${relativeUrlForPage(pageOutputPath, `/${url}`)}"`);
+}
+
 export default function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+
+  eleventyConfig.addTransform("portable-offline-links", function(content) {
+    return rewritePortableLinks(content, this.page.outputPath);
+  });
 
   eleventyConfig.amendLibrary("md", (md) => {
     md.use(markdownItAnchor, {

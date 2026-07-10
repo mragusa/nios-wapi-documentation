@@ -4,7 +4,7 @@ title: "record:ds : DNS DS record object."
 objectName: "record:ds"
 objectTitle: "DNS DS record object"
 description: "The DS key record is a part of the DNS security extension records. The DS RR contains a hash of a child zone’s KSK and can be used as a trust anchor in some security-aware resolvers and to create a secure delegation point for a signed subzone in DNS servers. It is used to authorize the DNSKEY records of the child zone and thus to establish the DNSSEC chain of trust."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.ds.html"
+sourcePath: "objects/record.ds.html"
 permalink: "/reference/objects/record-ds/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-302-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-302-python-tab" data-language="python" hidden>
+<div id="tabs-302-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-302-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-302-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-302-bash-tab" data-language="bash" hidden>
+<div id="tabs-302-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-302-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-302-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-302-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-302-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-302-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -443,7 +443,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-ds-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>The ttl cannot be updated.</p>
 <p>ttl cannot be written.</p>
 </section>

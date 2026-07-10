@@ -4,7 +4,7 @@ title: "parentalcontrol:blockingpolicy : Parental control blocking policy object
 objectName: "parentalcontrol:blockingpolicy"
 objectTitle: "Parental control blocking policy object"
 description: "This object represents a set of parental control properties for blocking policy."
-sourcePath: "current/10.113.21.71/wapidoc/objects/parentalcontrol.blockingpolicy.html"
+sourcePath: "objects/parentalcontrol.blockingpolicy.html"
 permalink: "/reference/objects/parentalcontrol-blockingpolicy/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-271-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-271-python-tab" data-language="python" hidden>
+<div id="tabs-271-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-271-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-271-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-271-bash-tab" data-language="bash" hidden>
+<div id="tabs-271-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-271-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-271-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-271-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-271-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-271-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-272-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-272-python-tab" data-language="python" hidden>
+<div id="tabs-272-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-272-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-272-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-272-bash-tab" data-language="bash" hidden>
+<div id="tabs-272-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-272-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-272-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-272-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-272-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-272-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -261,7 +261,7 @@ reference has the following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

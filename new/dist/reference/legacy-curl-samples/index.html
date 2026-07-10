@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>Legacy cURL Samples | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../getting-started/overview/index.html">Overview</a>
+          <a href="../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../getting-started/errors/index.html">Errors</a>
+          <a href="../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../workflows/networks/index.html">Networks</a>
+          <a href="../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../objects/index.html">Object Index</a>
+          <a href="../glossary/index.html">Glossary</a>
+          <a href="../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -69,7 +71,7 @@
 <section id="examples-accessing-wapi-using-curl">
 <h1>Examples accessing WAPI using Curl</h1>
 <p>The following sections demonstrate how to interact with WAPI through
-<strong>curl</strong> ( see <a class="reference external" href="http://curl.haxx.se/">http://curl.haxx.se/</a> for more information). This sample
+<strong>curl</strong> ( see http://curl.haxx.se/ for more information). This sample
 code shows you how to create an object, modify it, search for it, and
 delete it. The sample code uses the network object and assumes
 that no other networks exist on the appliance.</p>
@@ -670,7 +672,7 @@ Getting CA Private Key
 <h3>Upload CA Certificate</h3>
 <p>To upload the CA certificate, you first initialize the data upload procedure.
 To initialize the data upload procedure, call the
-<a href="/reference/objects/fileop/">fileop</a> <cite>datauploadinit</cite> function that returns the URL
+<a href="../objects/fileop/index.html">fileop</a> <cite>datauploadinit</cite> function that returns the URL
 of the destination file and the token that will be used in the certificate
 upload operations, as follows:</p>
 <pre class="code-block"><code>curl -H &quot;Content-Type:application/json&quot; -k -u ${WAPI_USERNAME}:${WAPI_PASSWORD} -X POST \
@@ -688,10 +690,10 @@ returned from <cite>datauploadinit</cite> operation:</p>
 <pre class="code-block"><code>curl --cacert <ca-bundle.pem> -u ${WAPI_USERNAME}:${WAPI_PASSWORD} -F file=@ca.cert.pem \
 &quot;https://${WAPI_HOST}/http_direct_file_io/...&quot;
 </code></pre>
-<p>To upload the CA certificate (<a href="/reference/objects/cacertificate/">cacertificate</a>),
+<p>To upload the CA certificate (<a href="../objects/cacertificate/index.html">cacertificate</a>),
 call the fileop <em>uploadcertificate</em> function with the <em>certificate_usage</em> parameter
 set to <strong>EAP_CA</strong>, <em>member</em> set to a desired member hostname, and <em>token</em> set to a
-token value returned by a <a href="/reference/objects/fileop/">fileop</a> <cite>datauploadinit</cite> function
+token value returned by a <a href="../objects/fileop/index.html">fileop</a> <cite>datauploadinit</cite> function
 call, as follows:</p>
 <pre class="code-block"><code>curl --cacert <ca-bundle.pem> -u ${WAPI_USERNAME}:${WAPI_PASSWORD} -X POST -H &quot;Content-Type: application/json&quot; \
 https://${WAPI_HOST}/wapi/v2.13.7/fileop?_function=uploadcertificate -d \
@@ -723,7 +725,7 @@ database, as follows:</p>
 </section>
 <section id="create-admin-user">
 <h3>Create Admin User</h3>
-<p>Create <a href="/reference/objects/adminuser/">adminuser object</a> with <em>name</em> matching the
+<p>Create <a href="../objects/adminuser/index.html">adminuser object</a> with <em>name</em> matching the
 client.cert.pem SAN e-mail, as follows:</p>
 <pre class="code-block"><code>curl --cacert <ca-bundle.pem> -u ${WAPI_USERNAME}:${WAPI_PASSWORD} -H &quot;Content-Type: application/json&quot; -X POST \
 https://${WAPI_HOST}/wapi/v2.13.7/adminuser -d \
@@ -739,7 +741,7 @@ https://${WAPI_HOST}/wapi/v2.13.7/adminuser -d \
 </section>
 <section id="create-certificate-authentication-service-cas">
 <h3>Create Certificate Authentication Service (CAS)</h3>
-<p>Create <a href="/reference/objects/certificate-authservice/">certificate:authservice object</a>
+<p>Create <a href="../objects/certificate-authservice/index.html">certificate:authservice object</a>
 with OCSP disabled (for simplicity), and the CA certificate set to a previously
 installed CA certificate (ca.cert.pem). To drop password authentication,
 <em>enable_password_request</em> is set to “false”. The <strong>AUTO_MATCH</strong> match type
@@ -771,7 +773,7 @@ just created:</p>
 <h3>Include CAS to Authentication Policy</h3>
 <p>You need to include the Certificate Authentication Policy in the list of Grid
 authentication policies. To do so, first perform the GET operation on the
-<a href="/reference/objects/authpolicy/">authpolicy object</a> object, as follows:</p>
+<a href="../objects/authpolicy/index.html">authpolicy object</a> object, as follows:</p>
 <pre class="code-block"><code>curl --cacert <ca-bundle.pem> -u ${WAPI_USERNAME}:${WAPI_PASSWORD} -X GET \
 https://${WAPI_HOST}/wapi/v2.13.7/authpolicy?_return_fields=auth_services
 </code></pre>
@@ -899,11 +901,19 @@ and key files), and then use only the <em>–cert</em> option.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../assets/js/theme.js" defer></script>
+    <script src="../../assets/js/tabs.js" defer></script>
+    <script src="../../assets/js/copy-code.js" defer></script>
+    <script src="../../assets/js/search.js" defer></script>
+    <script src="../../assets/js/main.js" defer></script>
   </body>
 </html>

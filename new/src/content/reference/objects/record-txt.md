@@ -4,7 +4,7 @@ title: "record:txt : DNS TXT record object."
 objectName: "record:txt"
 objectTitle: "DNS TXT record object"
 description: "A TXT (text record) record contains supplemental information for a host. For example, if you have a sales server that serves only North America, you can create a text record stating this fact. You can create more than one text record for a domain name."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.txt.html"
+sourcePath: "objects/record.txt.html"
 permalink: "/reference/objects/record-txt/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-360-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-python-tab" data-language="python" hidden>
+<div id="tabs-360-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-360-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-bash-tab" data-language="bash" hidden>
+<div id="tabs-360-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-360-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-360-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-361-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-python-tab" data-language="python" hidden>
+<div id="tabs-361-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-361-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-bash-tab" data-language="bash" hidden>
+<div id="tabs-361-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-361-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-361-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -602,7 +602,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-txt-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

@@ -4,7 +4,7 @@ title: "dhcpfailover : DHCP Failover Association object."
 objectName: "dhcpfailover"
 objectTitle: "DHCP Failover Association object"
 description: "DHCP failover is a protocol designed to allow a backup DHCP server to take over for a main server if the main server is taken off the network for any reason. DHCP failover can be used to configure two DHCP servers to operate as a redundant pair."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dhcpfailover.html"
+sourcePath: "objects/dhcpfailover.html"
 permalink: "/reference/objects/dhcpfailover/index.html"
 ---
 
@@ -61,7 +61,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-51-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-python-tab" data-language="python" hidden>
+<div id="tabs-51-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-python-tab" data-language="python">
 
 ```python
 import os
@@ -86,7 +86,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-51-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-bash-tab" data-language="bash" hidden>
+<div id="tabs-51-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -105,7 +105,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-51-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-51-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -149,7 +149,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-52-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-python-tab" data-language="python" hidden>
+<div id="tabs-52-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-python-tab" data-language="python">
 
 ```python
 import os
@@ -176,7 +176,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-52-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-bash-tab" data-language="bash" hidden>
+<div id="tabs-52-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -193,7 +193,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-52-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-52-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -398,7 +398,7 @@ connections from its failover peer. Valid values are between 1 and
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>failover_port is associated with the field <a href="#legacy-link-#dhcpfailover-use-failover-port">use_failover_port</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>failover_port is associated with the field <a href="#legacy-link">use_failover_port</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="load-balance-split">
 <h3>load_balance_split</h3>
@@ -741,7 +741,7 @@ the server from the COMMUNICATION-INT state to PARTNER-DOWN state.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ms_switchover_interval is associated with the field <a href="#legacy-link-#dhcpfailover-use-ms-switchover-interval">use_ms_switchover_interval</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ms_switchover_interval is associated with the field <a href="#legacy-link">use_ms_switchover_interval</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="name">
 <h3>name</h3>
@@ -851,7 +851,7 @@ expiration or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link-#dhcpfailover-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="secondary">
 <h3>secondary</h3>

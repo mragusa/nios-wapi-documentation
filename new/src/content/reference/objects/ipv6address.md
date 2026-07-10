@@ -4,7 +4,7 @@ title: "ipv6address : IPAM IPv6Address object."
 objectName: "ipv6address"
 objectTitle: "IPAM IPv6Address object"
 description: "This object is created only as part of the record.host object , it cannot be created directly."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ipv6address.html"
+sourcePath: "objects/ipv6address.html"
 permalink: "/reference/objects/ipv6address/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-180-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-python-tab" data-language="python" hidden>
+<div id="tabs-180-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-180-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-bash-tab" data-language="bash" hidden>
+<div id="tabs-180-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-180-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-180-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -160,7 +160,7 @@ Object references are installation-specific. Search first, store the returned `_
 
 <section id="ipv6address-ipam-ipv6address-object">
 
-<p>This object is created only as part of <a href="#legacy-link-">the record.host object</a>,
+<p>This object is created only as part of <a href="#legacy-link">the record.host object</a>,
 it cannot be created directly.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
@@ -180,7 +180,7 @@ The <em>name</em> part of an ipv6address object reference has the following comp
 <li><p>Create (insert)</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

@@ -4,7 +4,7 @@ title: "dtc:record:naptr : DTC NAPTR Record object."
 objectName: "dtc:record:naptr"
 objectTitle: "DTC NAPTR Record object"
 description: "A DTC NAPTR object represents a DNS Traffic Control Naming Authority Pointer (DTC NAPTR) resource record. This resource record specifies a regular expression-based rewrite rule that, when applied to an existing string, produces a new domain name or URI."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.record.naptr.html"
+sourcePath: "objects/dtc.record.naptr.html"
 permalink: "/reference/objects/dtc-record-naptr/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-102-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-102-python-tab" data-language="python" hidden>
+<div id="tabs-102-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-102-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-102-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-102-bash-tab" data-language="bash" hidden>
+<div id="tabs-102-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-102-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-102-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-102-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-102-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-102-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-103-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-103-python-tab" data-language="python" hidden>
+<div id="tabs-103-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-103-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-103-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-103-bash-tab" data-language="bash" hidden>
+<div id="tabs-103-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-103-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-103-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-103-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-103-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-103-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -270,7 +270,7 @@ following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -525,7 +525,7 @@ ttl</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#dtc-record-naptr-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

@@ -4,7 +4,7 @@ title: "threatinsight:moduleset : Threat insight module set object."
 objectName: "threatinsight:moduleset"
 objectTitle: "Threat insight module set object"
 description: "The threat insight module set represents the installation or update of module information."
-sourcePath: "current/10.113.21.71/wapidoc/objects/threatinsight.moduleset.html"
+sourcePath: "objects/threatinsight.moduleset.html"
 permalink: "/reference/objects/threatinsight-moduleset/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-418-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-418-python-tab" data-language="python" hidden>
+<div id="tabs-418-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-418-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-418-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-418-bash-tab" data-language="bash" hidden>
+<div id="tabs-418-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-418-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-418-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-418-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-418-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-418-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST

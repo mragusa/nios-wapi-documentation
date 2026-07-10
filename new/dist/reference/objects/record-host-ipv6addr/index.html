@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>record:host_ipv6addr : IPv6 Host address object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/record:host_ipv6addr</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/record.host_ipv6addr.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/record.host_ipv6addr.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -137,7 +139,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/record:host_ipv6addr?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-307-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-python-tab" data-language="python" hidden>
+<div id="tabs-307-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -158,7 +160,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-307-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-bash-tab" data-language="bash" hidden>
+<div id="tabs-307-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -173,7 +175,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-307-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-307-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-307-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -244,12 +246,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
 <section id="record-host-ipv6addr-ipv6-host-address-object">
 <p>An IPv6 host address is an object used to specify addresses
-in <a href="#legacy-link-">the record.host object</a>.</p>
+in <a href="#migrated-reference">the record.host object</a>.</p>
 <p>Fields other than ipv6addr, host and configure_for_dhcp are returned only
 when configure_for_dhcp is set to True.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to record:host_ipv6addr are <a href="/getting-started/overview/">object references</a>.
+<p>References to record:host_ipv6addr are <a href="../../../getting-started/overview/index.html">object references</a>.
 The <em>name</em> part of an IPv6 Host Address object reference has the following
 components:</p>
 <blockquote><ul>
@@ -375,7 +377,7 @@ discovered_data</dt>
 <dd></dd></dl>
 <p>The discovered data for this host address.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Discovered data</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Discovered data</a> struct.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -398,7 +400,7 @@ value of the DHCP IPv6 Host Address object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-domain-name">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name is associated with the field <a href="#migrated-reference">use_domain_name</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="domain-name-servers">
 <h3>domain_name_servers</h3>
@@ -417,7 +419,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name_servers is associated with the field <a href="#migrated-reference">use_domain_name_servers</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="duid">
 <h3>duid</h3>
@@ -447,7 +449,7 @@ duid</dt>
 <dt id="record:host_ipv6addr.host">
 host</dt>
 <dd></dd></dl>
-<p>The host to which the IPv6 host address belongs, in <a href="/reference/glossary/">FQDN</a>
+<p>The host to which the IPv6 host address belongs, in <a href="../../glossary/index.html">FQDN</a>
 format. It is only present when the host address object is not returned
 as part of a host.</p>
 <p><strong>Type</strong></p>
@@ -465,7 +467,7 @@ as part of a host.</p>
 <dt id="record:host_ipv6addr.ipv6addr">
 ipv6addr</dt>
 <dd></dd></dl>
-<p>The <a href="/reference/glossary/">IPv6 Address</a> prefix of the DHCP IPv6 Host Address object.</p>
+<p>The <a href="../../glossary/index.html">IPv6 Address</a> prefix of the DHCP IPv6 Host Address object.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <blockquote><blockquote><p>The field also supports automatic selection of the next available
@@ -505,8 +507,8 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#ipv6network-next-available-ip">the next_available_ip function call in object ipv6network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link-#ipv6range-next-available-ip">the next_available_ip function call in object ipv6range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#migrated-reference">the next_available_ip function call in object ipv6network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#migrated-reference">the next_available_ip function call in object ipv6range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -599,7 +601,7 @@ field, this is just an example.</p>
 <dt id="record:host_ipv6addr.ipv6prefix">
 ipv6prefix</dt>
 <dd></dd></dl>
-<p>The <a href="/reference/glossary/">IPv6 Address</a> prefix of the DHCP IPv6 Host Address object.</p>
+<p>The <a href="../../glossary/index.html">IPv6 Address</a> prefix of the DHCP IPv6 Host Address object.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -636,7 +638,7 @@ ipv6prefix_bits</dt>
 <dt id="record:host_ipv6addr.last_queried">
 last_queried</dt>
 <dd></dd></dl>
-<p>The time of the last DNS query in <a href="/reference/glossary/">Epoch seconds</a> format.</p>
+<p>The time of the last DNS query in <a href="../../glossary/index.html">Epoch seconds</a> format.</p>
 <p><strong>Type</strong></p>
 <p>Timestamp.</p>
 <p><strong>Search</strong></p>
@@ -656,7 +658,7 @@ address.</p>
 <p>This list corresponds to the match rules that are written to the dhcpd
 configuration file.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Logic Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Logic Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -664,7 +666,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#migrated-reference">use_logic_filter_rules</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="mac">
 <h3>mac</h3>
@@ -723,7 +725,7 @@ ms_ad_user_data</dt>
 <dd></dd></dl>
 <p>The Microsoft Active Directory user related information.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Active Directory User Data</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Active Directory User Data</a> struct.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -736,7 +738,7 @@ ms_ad_user_data</dt>
 <dt id="record:host_ipv6addr.network">
 network</dt>
 <dd></dd></dl>
-<p>The network of the host address, in <a href="/reference/glossary/">FQDN</a>/<a href="/reference/glossary/">CIDR</a>
+<p>The network of the host address, in <a href="../../glossary/index.html">FQDN</a>/<a href="../../glossary/index.html">CIDR</a>
 format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -771,10 +773,10 @@ network_view</dt>
 <dt id="record:host_ipv6addr.options">
 options</dt>
 <dd></dd></dl>
-<p>An array of <a href="/reference/structs/">DHCP option</a> structs
+<p>An array of <a href="../../structs/index.html">DHCP option</a> structs
 that lists the DHCP options associated with the object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DHCP option</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">DHCP option</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
@@ -786,7 +788,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#migrated-reference">use_options</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="preferred-lifetime">
 <h3>preferred_lifetime</h3>
@@ -803,7 +805,7 @@ value of the DHCP IPv6 Host Address object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>preferred_lifetime is associated with the field <a href="#migrated-reference">use_preferred_lifetime</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="reserved-interface">
 <h3>reserved_interface</h3>
@@ -815,7 +817,7 @@ reserved_interface</dt>
 belongs.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -934,7 +936,7 @@ value of the DHCP IPv6 Host Address object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link-#record-host-ipv6addr-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>valid_lifetime is associated with the field <a href="#migrated-reference">use_valid_lifetime</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 </section>
 <section id="search-only-fields">
@@ -1361,7 +1363,7 @@ discovered_data.endpoint_groups</dt>
 <dt id="record:host_ipv6addr.discovered_data.first_discovered">
 discovered_data.first_discovered</dt>
 <dd></dd></dl>
-<p>The date and time the IP address was first discovered in <a href="/reference/glossary/">Epoch seconds</a>
+<p>The date and time the IP address was first discovered in <a href="../../glossary/index.html">Epoch seconds</a>
 format.</p>
 <p><strong>Type</strong></p>
 <p>Timestamp.</p>
@@ -1436,7 +1438,7 @@ discovered_data.iprg_type</dt>
 <dt id="record:host_ipv6addr.discovered_data.last_discovered">
 discovered_data.last_discovered</dt>
 <dd></dd></dl>
-<p>The date and time the IP address was last discovered in <a href="/reference/glossary/">Epoch seconds</a>
+<p>The date and time the IP address was last discovered in <a href="../../glossary/index.html">Epoch seconds</a>
 format.</p>
 <p><strong>Type</strong></p>
 <p>Timestamp.</p>
@@ -1558,7 +1560,7 @@ discovered_data.network_component_description</dt>
 <dt id="record:host_ipv6addr.discovered_data.network_component_ip">
 discovered_data.network_component_ip</dt>
 <dd></dd></dl>
-<p>The <a href="/reference/glossary/">IPv4 Address</a> or <a href="/reference/glossary/">IPv6 Address</a> of the switch that is connected
+<p>The <a href="../../glossary/index.html">IPv4 Address</a> or <a href="../../glossary/index.html">IPv6 Address</a> of the switch that is connected
 to the end device.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -3517,11 +3519,19 @@ discovered_data.vswitch_type</dt>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

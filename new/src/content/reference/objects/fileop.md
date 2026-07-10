@@ -4,7 +4,7 @@ title: "fileop : File operations object."
 objectName: "fileop"
 objectTitle: "File operations object"
 description: "This object controls uploading and downloading data from the appliance."
-sourcePath: "current/10.113.21.71/wapidoc/objects/fileop.html"
+sourcePath: "objects/fileop.html"
 permalink: "/reference/objects/fileop/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-118-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-python-tab" data-language="python" hidden>
+<div id="tabs-118-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-118-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-bash-tab" data-language="bash" hidden>
+<div id="tabs-118-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-118-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-118-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-118-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -201,7 +201,7 @@ don’t; ‘csv_export’ supports scheduling only if exporting to a file.</p>
 <li><p>Read (retrieve)</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
@@ -306,7 +306,7 @@ The update method to be used for the operation.
 The default value is “OVERRIDE”.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>csv_import_task</strong> ( String. )
-The <a href="#legacy-link-">the csvimporttask object</a> that can be used to control
+The <a href="#legacy-link">the csvimporttask object</a> that can be used to control
 this import task.</p>
 </section>
 <section id="upload-restapi-template-import">

@@ -4,7 +4,7 @@ title: "discovery:devicesupportbundle : Device support bundle object."
 objectName: "discovery:devicesupportbundle"
 objectTitle: "Device support bundle object"
 description: "Infoblox frequently provides support files for additional network devices that may not have previously been supported by discovery, and updates to support new operating system versions of existing devices."
-sourcePath: "current/10.113.21.71/wapidoc/objects/discovery.devicesupportbundle.html"
+sourcePath: "objects/discovery.devicesupportbundle.html"
 permalink: "/reference/objects/discovery-devicesupportbundle/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-63-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-python-tab" data-language="python" hidden>
+<div id="tabs-63-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-63-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-bash-tab" data-language="bash" hidden>
+<div id="tabs-63-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-63-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-63-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -182,7 +182,7 @@ following components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

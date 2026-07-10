@@ -4,7 +4,7 @@ title: "record:tlsa : DNS TLSA record object."
 objectName: "record:tlsa"
 objectTitle: "DNS TLSA record object"
 description: "The TLSA DNS resource record (RR) is used to associate a TLS server certificate or public key with the domain name where the record is found, thus forming a ‘TLSA certificate association’. For further details see RFC-6698. Note that you must specify only one view for the attribute ‘views’."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.tlsa.html"
+sourcePath: "objects/record.tlsa.html"
 permalink: "/reference/objects/record-tlsa/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-358-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-python-tab" data-language="python" hidden>
+<div id="tabs-358-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-358-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-bash-tab" data-language="bash" hidden>
+<div id="tabs-358-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-358-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-358-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-359-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-python-tab" data-language="python" hidden>
+<div id="tabs-359-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-359-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-bash-tab" data-language="bash" hidden>
+<div id="tabs-359-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-359-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-359-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -533,7 +533,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-tlsa-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

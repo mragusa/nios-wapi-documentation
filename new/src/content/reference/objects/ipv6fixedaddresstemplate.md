@@ -4,7 +4,7 @@ title: "ipv6fixedaddresstemplate : The IPv6 fixed address template object."
 objectName: "ipv6fixedaddresstemplate"
 objectTitle: "The IPv6 fixed address template object"
 description: "The IPv6 fixed address template used to create IPv6 fixed address objects in a quick and consistent way. An IPv6 fixed address object created from an IPv6 fixed address template will inherit most properties defined in the IPv6 fixed address template object; therefor, most of the IPv6 fixed address template properties are the same as the fixed address object properties."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ipv6fixedaddresstemplate.html"
+sourcePath: "objects/ipv6fixedaddresstemplate.html"
 permalink: "/reference/objects/ipv6fixedaddresstemplate/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-189-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-python-tab" data-language="python" hidden>
+<div id="tabs-189-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-189-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-bash-tab" data-language="bash" hidden>
+<div id="tabs-189-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-189-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-189-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-190-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-python-tab" data-language="python" hidden>
+<div id="tabs-190-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-190-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-bash-tab" data-language="bash" hidden>
+<div id="tabs-190-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-190-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-190-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -321,7 +321,7 @@ domain_name</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name is associated with the field <a href="#legacy-link-#ipv6fixedaddresstemplate-use-domain-name">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name is associated with the field <a href="#legacy-link">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="domain-name-servers">
 <h3>domain_name_servers</h3>
@@ -342,7 +342,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#legacy-link-#ipv6fixedaddresstemplate-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name_servers is associated with the field <a href="#legacy-link">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="extattrs">
 <h3>extattrs</h3>
@@ -382,7 +382,7 @@ that are written to the DHCPv6 configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#ipv6fixedaddresstemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="name">
 <h3>name</h3>
@@ -459,7 +459,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#ipv6fixedaddresstemplate-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="preferred-lifetime">
 <h3>preferred_lifetime</h3>
@@ -477,7 +477,7 @@ DHCP IPv6 fixed address template object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link-#ipv6fixedaddresstemplate-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>preferred_lifetime is associated with the field <a href="#legacy-link">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-domain-name">
 <h3>use_domain_name</h3>
@@ -585,7 +585,7 @@ DHCP IPv6 fixed address template object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link-#ipv6fixedaddresstemplate-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>valid_lifetime is associated with the field <a href="#legacy-link">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 </section>
 <section id="fields-list">

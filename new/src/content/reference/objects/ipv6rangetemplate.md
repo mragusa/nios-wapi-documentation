@@ -4,7 +4,7 @@ title: "ipv6rangetemplate : IPv6 DHCP Range template object."
 objectName: "ipv6rangetemplate"
 objectTitle: "IPv6 DHCP Range template object"
 description: "The IPv6 range template used to create an IPv6 range object in a quick and consistent way. The DHCP IPv6 range created from the DHCP IPv6 range template will inherit the properties defined in this template."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ipv6rangetemplate.html"
+sourcePath: "objects/ipv6rangetemplate.html"
 permalink: "/reference/objects/ipv6rangetemplate/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-199-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-python-tab" data-language="python" hidden>
+<div id="tabs-199-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-199-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-bash-tab" data-language="bash" hidden>
+<div id="tabs-199-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-199-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-199-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-200-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-python-tab" data-language="python" hidden>
+<div id="tabs-200-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-200-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-bash-tab" data-language="bash" hidden>
+<div id="tabs-200-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-200-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-200-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -388,7 +388,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#ipv6rangetemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="member">
 <h3>member</h3>
@@ -398,7 +398,7 @@ member</dt>
 <dd></dd></dl>
 
 <p>The member that will provide service for the IPv6 DHCP range.</p>
-<p>Set <a href="#legacy-link-#ipv6rangetemplate-server-association-type">server_association_type</a> to ‘MEMBER’ if you want the
+<p>Set <a href="#legacy-link">server_association_type</a> to ‘MEMBER’ if you want the
 server specified here to serve the range. For searching by this
 field, use an HTTP method that contains a body (POST or
 PUT) with <a href="/reference/structs/">MS DHCP server structure</a> and the
@@ -506,7 +506,7 @@ deleted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link-#ipv6rangetemplate-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="server-association-type">
 <h3>server_association_type</h3>

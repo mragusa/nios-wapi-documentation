@@ -4,7 +4,7 @@ title: "pxgrid:endpoint : The PXGrid endpoint object."
 objectName: "pxgrid:endpoint"
 objectTitle: "The PXGrid endpoint object"
 description: "The pxgrid endpoint object represents the settings of a particular PXGRID endpoint."
-sourcePath: "current/10.113.21.71/wapidoc/objects/pxgrid.endpoint.html"
+sourcePath: "objects/pxgrid.endpoint.html"
 permalink: "/reference/objects/pxgrid-endpoint/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-280-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-280-python-tab" data-language="python" hidden>
+<div id="tabs-280-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-280-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-280-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-280-bash-tab" data-language="bash" hidden>
+<div id="tabs-280-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-280-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-280-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-280-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-280-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-280-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-281-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-281-python-tab" data-language="python" hidden>
+<div id="tabs-281-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-281-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-281-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-281-bash-tab" data-language="bash" hidden>
+<div id="tabs-281-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-281-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-281-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-281-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-281-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-281-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -264,7 +264,7 @@ following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -352,7 +352,7 @@ client_certificate_subject</dt>
 client_certificate_token</dt>
 <dd></dd></dl>
 
-<p>The token returned by <a href="#legacy-link-#fileop-uploadinit">the uploadinit function call in object fileop</a>
+<p>The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>
 for Cisco ISE client certificate.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>

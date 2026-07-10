@@ -4,7 +4,7 @@ title: "dtc:pool : DTC Pool object."
 objectName: "dtc:pool"
 objectTitle: "DTC Pool object"
 description: "The collection of IDNS resources (virtual servers)."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.pool.html"
+sourcePath: "objects/dtc.pool.html"
 permalink: "/reference/objects/dtc-pool/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-94-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-python-tab" data-language="python" hidden>
+<div id="tabs-94-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-94-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-bash-tab" data-language="bash" hidden>
+<div id="tabs-94-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-94-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-94-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-95-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-python-tab" data-language="python" hidden>
+<div id="tabs-95-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-95-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-bash-tab" data-language="bash" hidden>
+<div id="tabs-95-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-95-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-95-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -559,7 +559,7 @@ monitors</dt>
 
 <p>The monitors related to pool.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">dtc:monitor:http</a>, <a href="#legacy-link-">dtc:monitor:icmp</a>, <a href="#legacy-link-">dtc:monitor:tcp</a>, <a href="#legacy-link-">dtc:monitor:pdp</a>, <a href="#legacy-link-">dtc:monitor:sip</a>, <a href="#legacy-link-">dtc:monitor:snmp</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">dtc:monitor:http</a>, <a href="#legacy-link">dtc:monitor:icmp</a>, <a href="#legacy-link">dtc:monitor:tcp</a>, <a href="#legacy-link">dtc:monitor:pdp</a>, <a href="#legacy-link">dtc:monitor:sip</a>, <a href="#legacy-link">dtc:monitor:snmp</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
@@ -638,7 +638,7 @@ Zero indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#dtc-pool-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

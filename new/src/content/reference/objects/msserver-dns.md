@@ -4,7 +4,7 @@ title: "msserver:dns : Microsoft Server DNS properties object."
 objectName: "msserver:dns"
 objectTitle: "Microsoft Server DNS properties object"
 description: "This object represents a subset of the Microsoft Server DNS properties."
-sourcePath: "current/10.113.21.71/wapidoc/objects/msserver.dns.html"
+sourcePath: "objects/msserver.dns.html"
 permalink: "/reference/objects/msserver-dns/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-229-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-python-tab" data-language="python" hidden>
+<div id="tabs-229-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-229-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-bash-tab" data-language="bash" hidden>
+<div id="tabs-229-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-229-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-229-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-230-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-python-tab" data-language="python" hidden>
+<div id="tabs-230-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-python-tab" data-language="python">
 
 ```python
 import os
@@ -162,7 +162,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-230-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-bash-tab" data-language="bash" hidden>
+<div id="tabs-230-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -179,7 +179,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-230-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-230-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -296,7 +296,7 @@ Microsoft server is enabled or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_dns_reports_sync is associated with the field <a href="#legacy-link-#msserver-dns-use-enable-dns-reports-sync">use_enable_dns_reports_sync</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_dns_reports_sync is associated with the field <a href="#legacy-link">use_enable_dns_reports_sync</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="login-name">
 <h3>login_name</h3>
@@ -313,7 +313,7 @@ login_name</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>login_name is associated with the field <a href="#legacy-link-#msserver-dns-use-login">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>login_name is associated with the field <a href="#legacy-link">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="login-password">
 <h3>login_password</h3>
@@ -330,7 +330,7 @@ login_password</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>login_password is associated with the field <a href="#legacy-link-#msserver-dns-use-login">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>login_password is associated with the field <a href="#legacy-link">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>login_password is not readable.</p>
 </section>
 <section id="synchronization-interval">
@@ -348,7 +348,7 @@ synchronization_interval</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>synchronization_interval is associated with the field <a href="#legacy-link-#msserver-dns-use-synchronization-interval">use_synchronization_interval</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>synchronization_interval is associated with the field <a href="#legacy-link">use_synchronization_interval</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-enable-dns-reports-sync">
 <h3>use_enable_dns_reports_sync</h3>

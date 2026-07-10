@@ -4,7 +4,7 @@ title: "ddns:principalcluster:group : DDNS Principal Cluster Group object."
 objectName: "ddns:principalcluster:group"
 objectTitle: "DDNS Principal Cluster Group object"
 description: "The DDNS Principal Cluster Group object represents a set of DDNS Principal Clusters. A single group can be active at any time."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ddns.principalcluster.group.html"
+sourcePath: "objects/ddns.principalcluster.group.html"
 permalink: "/reference/objects/ddns-principalcluster-group/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-45-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-45-python-tab" data-language="python" hidden>
+<div id="tabs-45-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-45-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-45-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-45-bash-tab" data-language="bash" hidden>
+<div id="tabs-45-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-45-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-45-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-45-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-45-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-45-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-46-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-46-python-tab" data-language="python" hidden>
+<div id="tabs-46-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-46-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-46-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-46-bash-tab" data-language="bash" hidden>
+<div id="tabs-46-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-46-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-46-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-46-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-46-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-46-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -252,7 +252,7 @@ following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -290,7 +290,7 @@ clusters</dt>
 
 <p>The list of equivalent DDNS principal clusters.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">ddns:principalcluster</a> object array.</p>
+<p>A/An <a href="#legacy-link">ddns:principalcluster</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>

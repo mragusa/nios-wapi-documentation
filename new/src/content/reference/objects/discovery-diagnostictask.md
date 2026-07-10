@@ -4,7 +4,7 @@ title: "discovery:diagnostictask : The discovery diagnostic task object."
 objectName: "discovery:diagnostictask"
 objectTitle: "The discovery diagnostic task object"
 description: "The object provides information about the discovery diagnostic task."
-sourcePath: "current/10.113.21.71/wapidoc/objects/discovery.diagnostictask.html"
+sourcePath: "objects/discovery.diagnostictask.html"
 permalink: "/reference/objects/discovery-diagnostictask/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-64-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-64-python-tab" data-language="python" hidden>
+<div id="tabs-64-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-64-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-64-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-64-bash-tab" data-language="bash" hidden>
+<div id="tabs-64-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-64-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-64-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-64-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-64-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-64-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -180,7 +180,7 @@ the following components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

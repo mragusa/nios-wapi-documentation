@@ -4,7 +4,7 @@ title: "hsm:thaleslunagroup : The Hardware Security Module Thales Luna group obj
 objectName: "hsm:thaleslunagroup"
 objectTitle: "The Hardware Security Module Thales Luna group object"
 description: "You can integrate a Grid with a third-party, network-attached Hardware Security Modules (HSMs) for secure private key storage and generation, and zone-signing offloading. Infoblox appliances support integration with either Thales Luna HSMs or Entrust nShield HSMs. When using a network-attached HSM, you can provide tight physical access control, allowing only selected security personnel to physically access the HSM that stores the DNSSEC keys."
-sourcePath: "current/10.113.21.71/wapidoc/objects/hsm.thaleslunagroup.html"
+sourcePath: "objects/hsm.thaleslunagroup.html"
 permalink: "/reference/objects/hsm-thaleslunagroup/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-176-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-176-python-tab" data-language="python" hidden>
+<div id="tabs-176-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-176-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-176-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-176-bash-tab" data-language="bash" hidden>
+<div id="tabs-176-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-176-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-176-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-176-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-176-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-176-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-177-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-177-python-tab" data-language="python" hidden>
+<div id="tabs-177-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-177-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-177-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-177-bash-tab" data-language="bash" hidden>
+<div id="tabs-177-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-177-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-177-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-177-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-177-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-177-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -273,7 +273,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group1</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

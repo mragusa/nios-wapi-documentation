@@ -4,7 +4,7 @@ title: "discovery:deviceinterface : Device Interface object."
 objectName: "discovery:deviceinterface"
 objectTitle: "Device Interface object"
 description: "Interfaces on devices discovered by Network Automation"
-sourcePath: "current/10.113.21.71/wapidoc/objects/discovery.deviceinterface.html"
+sourcePath: "objects/discovery.deviceinterface.html"
 permalink: "/reference/objects/discovery-deviceinterface/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-61-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-python-tab" data-language="python" hidden>
+<div id="tabs-61-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-61-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-bash-tab" data-language="bash" hidden>
+<div id="tabs-61-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-61-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-61-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST

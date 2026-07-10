@@ -4,7 +4,7 @@ title: "membercloudsync : MemberCloudSync object."
 objectName: "membercloudsync"
 objectTitle: "MemberCloudSync object"
 description: "This object represents Cloud Sync fields at member level which supports DNS and vDiscovery. The object memberclouddnssync has been deprecated from NIOS-9.0.4 onwards, and the same will be supported via the object membercloudsync."
-sourcePath: "current/10.113.21.71/wapidoc/objects/membercloudsync.html"
+sourcePath: "objects/membercloudsync.html"
 permalink: "/reference/objects/membercloudsync/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-221-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-python-tab" data-language="python" hidden>
+<div id="tabs-221-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-221-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-bash-tab" data-language="bash" hidden>
+<div id="tabs-221-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-221-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-221-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

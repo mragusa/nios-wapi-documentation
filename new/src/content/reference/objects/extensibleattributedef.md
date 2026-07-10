@@ -4,7 +4,7 @@ title: "extensibleattributedef : Extensible Attribute Definition object."
 objectName: "extensibleattributedef"
 objectTitle: "Extensible Attribute Definition object"
 description: "The Extensible Attribute Definition object is used to retrieve the definition of an extensible attribute."
-sourcePath: "current/10.113.21.71/wapidoc/objects/extensibleattributedef.html"
+sourcePath: "objects/extensibleattributedef.html"
 permalink: "/reference/objects/extensibleattributedef/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-114-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-114-python-tab" data-language="python" hidden>
+<div id="tabs-114-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-114-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-114-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-114-bash-tab" data-language="bash" hidden>
+<div id="tabs-114-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-114-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-114-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-114-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-114-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-114-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-115-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-115-python-tab" data-language="python" hidden>
+<div id="tabs-115-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-115-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-115-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-115-bash-tab" data-language="bash" hidden>
+<div id="tabs-115-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-115-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-115-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-115-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-115-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-115-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -252,7 +252,7 @@ objects that support extensible attributes</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

@@ -4,7 +4,7 @@ title: "discovery:vrf : The VRF object."
 objectName: "discovery:vrf"
 objectTitle: "The VRF object"
 description: "This object provides information about the virtual network membership (VRF)."
-sourcePath: "current/10.113.21.71/wapidoc/objects/discovery.vrf.html"
+sourcePath: "objects/discovery.vrf.html"
 permalink: "/reference/objects/discovery-vrf/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-70-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-python-tab" data-language="python" hidden>
+<div id="tabs-70-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-70-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-bash-tab" data-language="bash" hidden>
+<div id="tabs-70-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-70-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-70-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ following components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

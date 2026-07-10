@@ -4,7 +4,7 @@ title: "member:threatprotection : Member threat protection object."
 objectName: "member:threatprotection"
 objectTitle: "Member threat protection object"
 description: "This object provides information about the member threat protection settings."
-sourcePath: "current/10.113.21.71/wapidoc/objects/member.threatprotection.html"
+sourcePath: "objects/member.threatprotection.html"
 permalink: "/reference/objects/member-threatprotection/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-220-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-python-tab" data-language="python" hidden>
+<div id="tabs-220-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-220-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-bash-tab" data-language="bash" hidden>
+<div id="tabs-220-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-220-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-220-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -232,7 +232,7 @@ current_ruleset</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>current_ruleset is associated with the field <a href="#legacy-link-#member-threatprotection-use-current-ruleset">use_current_ruleset</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>current_ruleset is associated with the field <a href="#legacy-link">use_current_ruleset</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="disable-multiple-dns-tcp-request">
 <h3>disable_multiple_dns_tcp_request</h3>
@@ -250,7 +250,7 @@ is enabled or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>disable_multiple_dns_tcp_request is associated with the field <a href="#legacy-link-#member-threatprotection-use-disable-multiple-dns-tcp-request">use_disable_multiple_dns_tcp_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>disable_multiple_dns_tcp_request is associated with the field <a href="#legacy-link">use_disable_multiple_dns_tcp_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-accel-resp-before-threat-protection">
 <h3>enable_accel_resp_before_threat_protection</h3>
@@ -269,7 +269,7 @@ when using DNS Cache Acceleration.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_accel_resp_before_threat_protection is associated with the field <a href="#legacy-link-#member-threatprotection-use-enable-accel-resp-before-threat-protection">use_enable_accel_resp_before_threat_protection</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_accel_resp_before_threat_protection is associated with the field <a href="#legacy-link">use_enable_accel_resp_before_threat_protection</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-nat-rules">
 <h3>enable_nat_rules</h3>
@@ -287,7 +287,7 @@ threat protection is enabled or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_nat_rules is associated with the field <a href="#legacy-link-#member-threatprotection-use-enable-nat-rules">use_enable_nat_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_nat_rules is associated with the field <a href="#legacy-link">use_enable_nat_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-service">
 <h3>enable_service</h3>
@@ -319,7 +319,7 @@ events_per_second_per_rule</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>events_per_second_per_rule is associated with the field <a href="#legacy-link-#member-threatprotection-use-events-per-second-per-rule">use_events_per_second_per_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>events_per_second_per_rule is associated with the field <a href="#legacy-link">use_events_per_second_per_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="hardware-model">
 <h3>hardware_model</h3>
@@ -454,7 +454,7 @@ outbound_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>outbound_settings is associated with the field <a href="#legacy-link-#member-threatprotection-use-outbound-settings">use_outbound_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>outbound_settings is associated with the field <a href="#legacy-link">use_outbound_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="profile">
 <h3>profile</h3>

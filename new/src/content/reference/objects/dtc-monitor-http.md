@@ -4,7 +4,7 @@ title: "dtc:monitor:http : DTC HTTP monitor object."
 objectName: "dtc:monitor:http"
 objectTitle: "DTC HTTP monitor object"
 description: "The DTC HTTP monitor object is used to determine the health of a HTTP service by first sending a specific http message to a server and then examining the response received from the server. The validation is successful if the received response matches the expected message."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.monitor.http.html"
+sourcePath: "objects/dtc.monitor.http.html"
 permalink: "/reference/objects/dtc-monitor-http/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-81-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-81-python-tab" data-language="python" hidden>
+<div id="tabs-81-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-81-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-81-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-81-bash-tab" data-language="bash" hidden>
+<div id="tabs-81-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-81-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-81-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-81-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-81-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-81-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-82-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-python-tab" data-language="python" hidden>
+<div id="tabs-82-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-82-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-bash-tab" data-language="bash" hidden>
+<div id="tabs-82-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-82-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-82-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

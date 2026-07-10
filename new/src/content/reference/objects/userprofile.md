@@ -4,7 +4,7 @@ title: "userprofile : User profile object."
 objectName: "userprofile"
 objectTitle: "User profile object"
 description: "The user profile of the admin who has logged in."
-sourcePath: "current/10.113.21.71/wapidoc/objects/userprofile.html"
+sourcePath: "objects/userprofile.html"
 permalink: "/reference/objects/userprofile/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-433-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-python-tab" data-language="python" hidden>
+<div id="tabs-433-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-433-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-bash-tab" data-language="bash" hidden>
+<div id="tabs-433-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-433-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-433-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ following components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -458,7 +458,7 @@ time_zone</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>time_zone is associated with the field <a href="#legacy-link-#userprofile-use-time-zone">use_time_zone</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>time_zone is associated with the field <a href="#legacy-link">use_time_zone</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-time-zone">
 <h3>use_time_zone</h3>

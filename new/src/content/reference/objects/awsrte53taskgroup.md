@@ -4,7 +4,7 @@ title: "awsrte53taskgroup : AWS Route53 task group object."
 objectName: "awsrte53taskgroup"
 objectTitle: "AWS Route53 task group object"
 description: "An AWS Route53 task group is a collection of one or more tasks allowing you to specify various zone filters to retrieve DNS zone data from AWS Route53 service using specified AWS user credentials. Grouping these tasks together helps organize related groups of sync data, enable/disable these and manage the grid member these run on."
-sourcePath: "current/10.113.21.71/wapidoc/objects/awsrte53taskgroup.html"
+sourcePath: "objects/awsrte53taskgroup.html"
 permalink: "/reference/objects/awsrte53taskgroup/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-21-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-python-tab" data-language="python" hidden>
+<div id="tabs-21-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-21-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-bash-tab" data-language="bash" hidden>
+<div id="tabs-21-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-21-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-21-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-22-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-python-tab" data-language="python" hidden>
+<div id="tabs-22-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-22-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-bash-tab" data-language="bash" hidden>
+<div id="tabs-22-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-22-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-22-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

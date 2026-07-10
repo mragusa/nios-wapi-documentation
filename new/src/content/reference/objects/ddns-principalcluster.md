@@ -4,7 +4,7 @@ title: "ddns:principalcluster : DDNS Principal Cluster object."
 objectName: "ddns:principalcluster"
 objectTitle: "DDNS Principal Cluster object"
 description: "The DDNS Principal Cluster object represents a set of principals such that any principal in a DDNS Principal Cluster can update records created by any other principal in the same cluster."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ddns.principalcluster.html"
+sourcePath: "objects/ddns.principalcluster.html"
 permalink: "/reference/objects/ddns-principalcluster/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-47-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-47-python-tab" data-language="python" hidden>
+<div id="tabs-47-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-47-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-47-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-47-bash-tab" data-language="bash" hidden>
+<div id="tabs-47-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-47-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-47-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-47-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-47-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-47-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-48-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-48-python-tab" data-language="python" hidden>
+<div id="tabs-48-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-48-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-48-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-48-bash-tab" data-language="bash" hidden>
+<div id="tabs-48-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-48-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-48-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-48-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-48-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-48-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -257,7 +257,7 @@ following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

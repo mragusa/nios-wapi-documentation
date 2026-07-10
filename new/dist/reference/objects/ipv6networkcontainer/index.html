@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>ipv6networkcontainer : DHCP IPv6NetworkContainer object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/ipv6networkcontainer</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/ipv6networkcontainer.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/ipv6networkcontainer.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -134,7 +136,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networkcontainer?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-193-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-python-tab" data-language="python" hidden>
+<div id="tabs-193-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -155,7 +157,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-193-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-bash-tab" data-language="bash" hidden>
+<div id="tabs-193-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -170,7 +172,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-193-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-193-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-193-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -204,7 +206,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "network": "&lt;network>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networkcontainer"</span>
 </code></pre></div>
-<div id="tabs-194-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-python-tab" data-language="python" hidden>
+<div id="tabs-194-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -221,7 +223,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-194-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-bash-tab" data-language="bash" hidden>
+<div id="tabs-194-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -234,7 +236,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networkcontainer"</span>
 </code></pre></div>
-<div id="tabs-194-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-194-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-194-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "network": "&lt;network>"
@@ -304,7 +306,7 @@ networks is called a network container. This object encapsulates an IPv6 network
 container object.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to ipv6networkcontainer are <a href="/getting-started/overview/">object references</a>.
+<p>References to ipv6networkcontainer are <a href="../../../getting-started/overview/index.html">object references</a>.
 The <em>name</em> part of a nc object reference has the following components:</p>
 <blockquote><ul>
 <li><p>Address of the network container</p></li>
@@ -370,7 +372,7 @@ cloud_info</dt>
 <dd></dd></dl>
 <p>Structure containing all cloud API related information for this object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud Information</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Cloud Information</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -414,7 +416,7 @@ DDNS updates for this network container.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#migrated-reference">use_ddns_domainname</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-enable-option-fqdn">
 <h3>ddns_enable_option_fqdn</h3>
@@ -434,7 +436,7 @@ This setting overrides the upper-level settings.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_enable_option_fqdn is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-ddns-enable-option-fqdn">use_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_enable_option_fqdn is associated with the field <a href="#migrated-reference">use_ddns_enable_option_fqdn</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-generate-hostname">
 <h3>ddns_generate_hostname</h3>
@@ -452,7 +454,7 @@ does not contain a hostname.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_generate_hostname is associated with the field <a href="#migrated-reference">use_ddns_generate_hostname</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="ddns-server-always-updates">
 <h3>ddns_server_always_updates</h3>
@@ -479,7 +481,7 @@ ddns_ttl</dt>
 <dd></dd></dl>
 <p>The DNS update Time to Live (TTL) value of a DHCP network container
 object.</p>
-<p>The TTL is a <a href="/reference/glossary/">32-bit unsigned integer</a> that represents the duration, in seconds,
+<p>The TTL is a <a href="../../glossary/index.html">32-bit unsigned integer</a> that represents the duration, in seconds,
 for which the update is cached. Zero indicates that the update is not
 cached.</p>
 <p><strong>Type</strong></p>
@@ -489,7 +491,7 @@ cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_ttl is associated with the field <a href="#migrated-reference">use_ddns_ttl</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="delete-reason">
 <h3>delete_reason</h3>
@@ -540,7 +542,7 @@ discovery_basic_poll_settings</dt>
 <dd></dd></dl>
 <p>The discovery basic poll settings for this network container.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Basic Poll Settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Basic Poll Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;auto_arp_refresh_before_switch_port_polling&#39;: True,
@@ -560,7 +562,7 @@ discovery_basic_poll_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_basic_poll_settings is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-discovery-basic-polling-settings">use_discovery_basic_polling_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_basic_poll_settings is associated with the field <a href="#migrated-reference">use_discovery_basic_polling_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="discovery-blackout-setting">
 <h3>discovery_blackout_setting</h3>
@@ -570,7 +572,7 @@ discovery_blackout_setting</dt>
 <dd></dd></dl>
 <p>The discovery blackout setting for this network container.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Blackout Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
@@ -578,7 +580,7 @@ discovery_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_blackout_setting is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_blackout_setting is associated with the field <a href="#migrated-reference">use_blackout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="discovery-engine-type">
 <h3>discovery_engine_type</h3>
@@ -623,7 +625,7 @@ container.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>discovery_member is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>discovery_member is associated with the field <a href="#migrated-reference">use_enable_discovery</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="domain-name-servers">
 <h3>domain_name_servers</h3>
@@ -643,7 +645,7 @@ This setting overrides the member level settings.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name_servers is associated with the field <a href="#migrated-reference">use_domain_name_servers</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-ddns">
 <h3>enable_ddns</h3>
@@ -661,7 +663,7 @@ the same Grid, and to external DNS servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#migrated-reference">use_enable_ddns</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-discovery">
 <h3>enable_discovery</h3>
@@ -679,7 +681,7 @@ is disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_discovery is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-enable-discovery">use_enable_discovery</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_discovery is associated with the field <a href="#migrated-reference">use_enable_discovery</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="enable-immediate-discovery">
 <h3>enable_immediate_discovery</h3>
@@ -706,8 +708,8 @@ endpoint_sources</dt>
 <dd></dd></dl>
 <p>The endpoints that provides data for the DHCP IPv6 Network Container.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">pxgrid:endpoint</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p>A/An <a href="#migrated-reference">pxgrid:endpoint</a> object array.</p>
+<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -722,14 +724,14 @@ extattrs</dt>
 <dd></dd></dl>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Type</strong></p>
 <p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 </section>
 <section id="federated-realms">
 <h3>federated_realms</h3>
@@ -739,7 +741,7 @@ federated_realms</dt>
 <dd></dd></dl>
 <p>This field contains the federated realms associated to this network container.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Federated Realms</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Federated Realms</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -788,7 +790,7 @@ container.</p>
 <p>This list corresponds to the match rules that are written to the dhcpd
 configuration file.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Logic Filter rule</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Logic Filter rule</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -796,7 +798,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#migrated-reference">use_logic_filter_rules</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="mgm-private">
 <h3>mgm_private</h3>
@@ -814,7 +816,7 @@ synchronized.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>mgm_private is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-mgm-private">use_mgm_private</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>mgm_private is associated with the field <a href="#migrated-reference">use_mgm_private</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="mgm-private-overridable">
 <h3>mgm_private_overridable</h3>
@@ -842,7 +844,7 @@ ms_ad_user_data</dt>
 <dd></dd></dl>
 <p>The Microsoft Active Directory user related information.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Active Directory User Data</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Active Directory User Data</a> struct.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -855,9 +857,9 @@ ms_ad_user_data</dt>
 <dt id="ipv6networkcontainer.network">
 network</dt>
 <dd></dd></dl>
-<p>The network address in <a href="/reference/glossary/">IPv6 Address</a>/<a href="/reference/glossary/">CIDR</a> format. For
-regular expression searches, only the <a href="/reference/glossary/">IPv6 Address</a> portion
-is supported. Searches for the <a href="/reference/glossary/">CIDR</a> portion is always an
+<p>The network address in <a href="../../glossary/index.html">IPv6 Address</a>/<a href="../../glossary/index.html">CIDR</a> format. For
+regular expression searches, only the <a href="../../glossary/index.html">IPv6 Address</a> portion
+is supported. Searches for the <a href="../../glossary/index.html">CIDR</a> portion is always an
 exact match.</p>
 <p>For example, both network containers 16::0/28 and 26::0/24 are matched
 by expression ‘.6’ and only 26::0/24 is matched by ‘.6/24’.</p>
@@ -899,7 +901,7 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#ipv6networkcontainer-next-available-network">the next_available_network function call in object ipv6networkcontainer</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#migrated-reference">the next_available_network function call in object ipv6networkcontainer</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -1030,10 +1032,10 @@ network_view</dt>
 <dt id="ipv6networkcontainer.options">
 options</dt>
 <dd></dd></dl>
-<p>An array of <a href="/reference/structs/">DHCP option</a> structs
+<p>An array of <a href="../../structs/index.html">DHCP option</a> structs
 that lists the DHCP options associated with the object.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DHCP option</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">DHCP option</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
@@ -1045,7 +1047,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#migrated-reference">use_options</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="port-control-blackout-setting">
 <h3>port_control_blackout_setting</h3>
@@ -1055,7 +1057,7 @@ port_control_blackout_setting</dt>
 <dd></dd></dl>
 <p>The port control blackout setting for this network container.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Blackout Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
@@ -1063,7 +1065,7 @@ port_control_blackout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>port_control_blackout_setting is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>port_control_blackout_setting is associated with the field <a href="#migrated-reference">use_blackout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="preferred-lifetime">
 <h3>preferred_lifetime</h3>
@@ -1080,7 +1082,7 @@ value of a DHCP IPv6 Network Container object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>preferred_lifetime is associated with the field <a href="#migrated-reference">use_preferred_lifetime</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="restart-if-needed">
 <h3>restart_if_needed</h3>
@@ -1203,7 +1205,7 @@ used for port control blackout setting.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>same_port_control_discovery_blackout is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-blackout-setting">use_blackout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>same_port_control_discovery_blackout is associated with the field <a href="#migrated-reference">use_blackout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="send-rir-request">
 <h3>send_rir_request</h3>
@@ -1229,13 +1231,13 @@ subscribe_settings</dt>
 <dd></dd></dl>
 <p>The DHCP IPv6 Network Container Cisco ISE subscribe settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cisco ISE subscribe settings struct</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Cisco ISE subscribe settings struct</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>subscribe_settings is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-subscribe-settings">use_subscribe_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>subscribe_settings is associated with the field <a href="#migrated-reference">use_subscribe_settings</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="unmanaged">
 <h3>unmanaged</h3>
@@ -1269,7 +1271,7 @@ lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>update_dns_on_lease_renewal is associated with the field <a href="#migrated-reference">use_update_dns_on_lease_renewal</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="use-blackout-setting">
 <h3>use_blackout_setting</h3>
@@ -1541,7 +1543,7 @@ value of a DHCP IPv6 Network Container object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>valid_lifetime is associated with the field <a href="#migrated-reference">use_valid_lifetime</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="zone-associations">
 <h3>zone_associations</h3>
@@ -1551,7 +1553,7 @@ zone_associations</dt>
 <dd></dd></dl>
 <p>The list of zones associated with this network container.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Zone association</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Zone association</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1559,7 +1561,7 @@ zone_associations</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>zone_associations is associated with the field <a href="#legacy-link-#ipv6networkcontainer-use-zone-associations">use_zone_associations</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>zone_associations is associated with the field <a href="#migrated-reference">use_zone_associations</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 </section>
 <section id="function-calls">
@@ -1571,7 +1573,7 @@ in the network container.</p>
 <p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>cidr</strong> ( Unsigned integer. )
-The <a href="/reference/glossary/">CIDR</a> of the requested network(s). This is a required
+The <a href="../../glossary/index.html">CIDR</a> of the requested network(s). This is a required
 parameter.</p>
 <p><strong>exclude</strong> ( String array. )
 An array of networks you want to exclude from the results.</p>
@@ -2097,11 +2099,19 @@ By default child objects are deleted with this network container.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

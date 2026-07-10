@@ -97,7 +97,7 @@ mgmt_port</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>False</em>.</p>
 <p><strong>Notes</strong></p>
-<p>mgmt_port is associated with the field <a href="#legacy-link-#ad-auth-server-use-mgmt-port">use_mgmt_port</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>mgmt_port is associated with the field <a href="#legacy-link">use_mgmt_port</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="use-mgmt-port">
 <h2>use_mgmt_port</h2>
@@ -4857,7 +4857,7 @@ default_ip_site_link</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>default_ip_site_link is associated with the field <a href="#legacy-link-#adsites-use-default-ip-site-link">use_default_ip_site_link</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>default_ip_site_link is associated with the field <a href="#legacy-link">use_default_ip_site_link</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="last-sync-detail">
 <h2>last_sync_detail</h2>
@@ -4955,7 +4955,7 @@ ldap_timeout</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>ldap_timeout is associated with the field <a href="#legacy-link-#adsites-use-ldap-timeout">use_ldap_timeout</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>ldap_timeout is associated with the field <a href="#legacy-link">use_ldap_timeout</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="login-name">
 <h2>login_name</h2>
@@ -4970,7 +4970,7 @@ login_name</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>login_name is associated with the field <a href="#legacy-link-#adsites-use-login">use_login</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>login_name is associated with the field <a href="#legacy-link">use_login</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="login-password">
 <h2>login_password</h2>
@@ -4985,7 +4985,7 @@ login_password</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>login_password is associated with the field <a href="#legacy-link-#adsites-use-login">use_login</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>login_password is associated with the field <a href="#legacy-link">use_login</a> (see <a href="#legacy-link">use flag</a>).</p>
 <p>login_password is not readable.</p>
 </section>
 <section id="managed">
@@ -5043,7 +5043,7 @@ synchronization_min_delay</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>synchronization_min_delay is associated with the field <a href="#legacy-link-#adsites-use-synchronization-min-delay">use_synchronization_min_delay</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>synchronization_min_delay is associated with the field <a href="#legacy-link">use_synchronization_min_delay</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="use-default-ip-site-link">
 <h2>use_default_ip_site_link</h2>
@@ -5920,7 +5920,7 @@ neighbors</dt>
 
 <p>The BGP neighbors for this AS.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-bgpneighbor">BGP (Border Gateway Protocol) Neighbor</a> struct array.</p>
+<p>A/An <a href="#legacy-link">BGP (Border Gateway Protocol) Neighbor</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -6386,7 +6386,7 @@ mapped_ea_attributes</dt>
 <p>The list of NIOS extensible attributes to
 Cisco ISE attributes mappings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ciscoise-eaassociation">Cisco ISE extensible attribute association struct</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Cisco ISE extensible attribute association struct</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -6456,7 +6456,7 @@ dns_ext_primary</dt>
 dns_ext_zone</dt>
 <dd></dd></dl>
 
-<p>The name of external zone in <a href="#legacy-link-#glossary-fqdn">FQDN</a> format.</p>
+<p>The name of external zone in <a href="#legacy-link">FQDN</a> format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -6522,7 +6522,7 @@ DHCP.</p>
 ipv4addr</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> of the Grid Member.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> of the Grid Member.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -6535,7 +6535,7 @@ ipv4addr</dt>
 ipv6addr</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv6addr">IPv6 Address</a> of the Grid Member.</p>
+<p>The <a href="#legacy-link">IPv6 Address</a> of the Grid Member.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -6661,7 +6661,7 @@ enable_invalid_mac</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>enable_invalid_mac is associated with the field <a href="#legacy-link-#dhcpserver-use-enable-invalid-mac">use_enable_invalid_mac</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>enable_invalid_mac is associated with the field <a href="#legacy-link">use_enable_invalid_mac</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="enable-monitoring">
 <h2>enable_monitoring</h2>
@@ -6676,7 +6676,7 @@ enable_monitoring</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>enable_monitoring is associated with the field <a href="#legacy-link-#dhcpserver-use-enable-monitoring">use_enable_monitoring</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>enable_monitoring is associated with the field <a href="#legacy-link">use_enable_monitoring</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id72">
 <h2>login_name</h2>
@@ -6691,7 +6691,7 @@ login_name</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Notes</strong></p>
-<p>login_name is associated with the field <a href="#legacy-link-#dhcpserver-use-login">use_login</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>login_name is associated with the field <a href="#legacy-link">use_login</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id73">
 <h2>login_password</h2>
@@ -6706,7 +6706,7 @@ login_password</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>login_password is associated with the field <a href="#legacy-link-#dhcpserver-use-login">use_login</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>login_password is associated with the field <a href="#legacy-link">use_login</a> (see <a href="#legacy-link">use flag</a>).</p>
 <p>login_password is not readable.</p>
 </section>
 <section id="id74">
@@ -6805,7 +6805,7 @@ synchronization_min_delay</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>18</em>.</p>
 <p><strong>Notes</strong></p>
-<p>synchronization_min_delay is associated with the field <a href="#legacy-link-#dhcpserver-use-synchronization-min-delay">use_synchronization_min_delay</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>synchronization_min_delay is associated with the field <a href="#legacy-link">use_synchronization_min_delay</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="use-enable-invalid-mac">
 <h2>use_enable_invalid_mac</h2>
@@ -7708,7 +7708,7 @@ switch_port_data_collection_polling_schedule</dt>
 <p>A Schedule Setting struct that determines switch port data
 collection polling schedule.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-setting-schedule">Schedule Setting</a> struct.</p>
+<p>A/An <a href="#legacy-link">Schedule Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -7787,7 +7787,7 @@ end_host_polling_schedule</dt>
 <p>A Schedule Setting struct that determines
 SDN end host polling schedule.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-setting-schedule">Schedule Setting</a> struct.</p>
+<p>A/An <a href="#legacy-link">Schedule Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>Schedule Setting should be provided when SDN end host polling mode is SCHEDULED</p>
 </section>
@@ -8294,7 +8294,7 @@ status</dt>
 address</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> or <a href="#legacy-link-#glossary-ipv6addr">IPv6 Address</a> of the device.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> or <a href="#legacy-link">IPv6 Address</a> of the device.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Notes</strong></p>
@@ -8324,7 +8324,7 @@ network</dt>
 <dd></dd></dl>
 
 <p>The network to which this device belongs, in
-<a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a>/<a href="#legacy-link-#glossary-cidr">CIDR</a> format.</p>
+<a href="#legacy-link">IPv4 Address</a>/<a href="#legacy-link">CIDR</a> format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Notes</strong></p>
@@ -8416,8 +8416,8 @@ the network is to be de-provisioned.</p>
 network</dt>
 <dd></dd></dl>
 
-<p>The network address, in <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a>/<a href="#legacy-link-#glossary-cidr">CIDR</a> or
-<a href="#legacy-link-#glossary-ipv6addr">IPv6 Address</a>/<a href="#legacy-link-#glossary-cidr">CIDR</a> format.</p>
+<p>The network address, in <a href="#legacy-link">IPv4 Address</a>/<a href="#legacy-link">CIDR</a> or
+<a href="#legacy-link">IPv6 Address</a>/<a href="#legacy-link">CIDR</a> format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <blockquote><p>The field also supports automatic selection of the next available
@@ -8571,7 +8571,7 @@ details</dt>
 
 <p>The associated port control task details.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-discovery-port-control-taskdetails">Port Control Task Details</a> struct.</p>
+<p>A/An <a href="#legacy-link">Port Control Task Details</a> struct.</p>
 <p><strong>Notes</strong></p>
 <p>The details cannot be updated.</p>
 <p>details cannot be written.</p>
@@ -8624,7 +8624,7 @@ details</dt>
 
 <p>The associated port control task details.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-discovery-port-control-taskdetails">Port Control Task Details</a> struct.</p>
+<p>A/An <a href="#legacy-link">Port Control Task Details</a> struct.</p>
 <p><strong>Notes</strong></p>
 <p>The details cannot be updated.</p>
 <p>details cannot be written.</p>
@@ -8642,7 +8642,7 @@ data_vlan_info</dt>
 
 <p>The configured data VLAN ID and the name of the interface.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-discovery-vlaninfo">VLAN information</a> struct.</p>
+<p>A/An <a href="#legacy-link">VLAN information</a> struct.</p>
 <p><strong>Notes</strong></p>
 <p>The data_vlan_info cannot be updated.</p>
 <p>data_vlan_info cannot be written.</p>
@@ -8656,7 +8656,7 @@ details</dt>
 
 <p>The associated port control task details.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-discovery-port-control-taskdetails">Port Control Task Details</a> struct.</p>
+<p>A/An <a href="#legacy-link">Port Control Task Details</a> struct.</p>
 <p><strong>Notes</strong></p>
 <p>The details cannot be updated.</p>
 <p>details cannot be written.</p>
@@ -8670,7 +8670,7 @@ voice_vlan_info</dt>
 
 <p>The configured voice VLAN id and name of interface.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-discovery-vlaninfo">VLAN information</a> struct.</p>
+<p>A/An <a href="#legacy-link">VLAN information</a> struct.</p>
 <p><strong>Notes</strong></p>
 <p>The voice_vlan_info cannot be updated.</p>
 <p>voice_vlan_info cannot be written.</p>
@@ -8711,7 +8711,7 @@ data_vlan_info</dt>
 
 <p>The Configured data VLAN id and name of interface.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-discovery-vlaninfo">VLAN information</a> struct.</p>
+<p>A/An <a href="#legacy-link">VLAN information</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
@@ -8797,7 +8797,7 @@ voice_vlan_info</dt>
 
 <p>The configured voice VLAN ID and the name of the interface.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-discovery-vlaninfo">VLAN information</a> struct.</p>
+<p>A/An <a href="#legacy-link">VLAN information</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
@@ -9808,7 +9808,7 @@ endpoint_groups</dt>
 first_discovered</dt>
 <dd></dd></dl>
 
-<p>The date and time the IP address was first discovered in <a href="#legacy-link-#glossary-epoch">Epoch seconds</a>
+<p>The date and time the IP address was first discovered in <a href="#legacy-link">Epoch seconds</a>
 format.</p>
 <p><strong>Type</strong></p>
 <p>Timestamp.</p>
@@ -9881,7 +9881,7 @@ iprg_type</dt>
 last_discovered</dt>
 <dd></dd></dl>
 
-<p>The date and time the IP address was last discovered in <a href="#legacy-link-#glossary-epoch">Epoch seconds</a>
+<p>The date and time the IP address was last discovered in <a href="#legacy-link">Epoch seconds</a>
 format.</p>
 <p><strong>Type</strong></p>
 <p>Timestamp.</p>
@@ -9972,7 +9972,7 @@ network_component_description</dt>
 network_component_ip</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> or <a href="#legacy-link-#glossary-ipv6addr">IPv6 Address</a> of the switch that is connected
+<p>The <a href="#legacy-link">IPv4 Address</a> or <a href="#legacy-link">IPv6 Address</a> of the switch that is connected
 to the end device.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -11330,7 +11330,7 @@ ksk_algorithms</dt>
 
 <p>A list of Key Signing Key Algorithms.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-dnsseckeyalgorithm">DNSSEC Key Algorithm</a> struct array.</p>
+<p>A/An <a href="#legacy-link">DNSSEC Key Algorithm</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>[{&#39;algorithm&#39;: &#39;RSASHA256&#39;, &#39;size&#39;: 2048}]
@@ -11514,7 +11514,7 @@ zsk_algorithms</dt>
 
 <p>A list of Zone Signing Key Algorithms.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-dnsseckeyalgorithm">DNSSEC Key Algorithm</a> struct array.</p>
+<p>A/An <a href="#legacy-link">DNSSEC Key Algorithm</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>[{&#39;algorithm&#39;: &#39;RSASHA256&#39;, &#39;size&#39;: 1024}]
@@ -11605,7 +11605,7 @@ dnssec_must_be_secure</dt>
 fqdn</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-fqdn">FQDN</a> of the domain for which the member validates
+<p>The <a href="#legacy-link">FQDN</a> of the domain for which the member validates
 responses to recursive queries.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -11672,7 +11672,7 @@ enable_dns_reports_sync</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>enable_dns_reports_sync is associated with the field <a href="#legacy-link-#dnsserver-use-enable-dns-reports-sync">use_enable_dns_reports_sync</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>enable_dns_reports_sync is associated with the field <a href="#legacy-link">use_enable_dns_reports_sync</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id142">
 <h2>enable_monitoring</h2>
@@ -11687,7 +11687,7 @@ enable_monitoring</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>enable_monitoring is associated with the field <a href="#legacy-link-#dnsserver-use-enable-monitoring">use_enable_monitoring</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>enable_monitoring is associated with the field <a href="#legacy-link">use_enable_monitoring</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="forwarders">
 <h2>forwarders</h2>
@@ -11766,7 +11766,7 @@ login_name</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Notes</strong></p>
-<p>login_name is associated with the field <a href="#legacy-link-#dnsserver-use-login">use_login</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>login_name is associated with the field <a href="#legacy-link">use_login</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id147">
 <h2>login_password</h2>
@@ -11781,7 +11781,7 @@ login_password</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>login_password is associated with the field <a href="#legacy-link-#dnsserver-use-login">use_login</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>login_password is associated with the field <a href="#legacy-link">use_login</a> (see <a href="#legacy-link">use flag</a>).</p>
 <p>login_password is not readable.</p>
 </section>
 <section id="id148">
@@ -11964,7 +11964,7 @@ synchronization_min_delay</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>12</em>.</p>
 <p><strong>Notes</strong></p>
-<p>synchronization_min_delay is associated with the field <a href="#legacy-link-#dnsserver-use-synchronization-min-delay">use_synchronization_min_delay</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>synchronization_min_delay is associated with the field <a href="#legacy-link">use_synchronization_min_delay</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="use-enable-dns-reports-sync">
 <h2>use_enable_dns_reports_sync</h2>
@@ -12380,7 +12380,7 @@ ttl</dt>
 <dd></dd></dl>
 
 <p>The Time To Live (TTL) value for which the zone is valid or being
-cached. The <a href="#legacy-link-#glossary-uint">32-bit unsigned integer</a> represents the duration in seconds. Zero
+cached. The <a href="#legacy-link">32-bit unsigned integer</a> represents the duration in seconds. Zero
 indicates that the zone should not be cached.</p>
 <p><strong>Type</strong></p>
 <p>Unsigned integer.</p>
@@ -12569,7 +12569,7 @@ settings for a particular DXL endpoint.</p>
 address</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> or <a href="#legacy-link-#glossary-ipv6addr">IPv6 Address</a> for the DXL endpoint
+<p>The <a href="#legacy-link">IPv4 Address</a> or <a href="#legacy-link">IPv6 Address</a> for the DXL endpoint
 broker.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
@@ -12583,7 +12583,7 @@ broker.</p>
 host_name</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-fqdn">FQDN</a> for the DXL endpoint broker.</p>
+<p>The <a href="#legacy-link">FQDN</a> for the DXL endpoint broker.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -12751,7 +12751,7 @@ comment</dt>
 end_address</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> ending address of the exclusion range.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> ending address of the exclusion range.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -12764,7 +12764,7 @@ end_address</dt>
 start_address</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> starting address of the exclusion range.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> starting address of the exclusion range.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -13044,7 +13044,7 @@ value</dt>
 address</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> or <a href="#legacy-link-#glossary-ipv6addr">IPv6 Address</a> of the server.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> or <a href="#legacy-link">IPv6 Address</a> of the server.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p>Values with leading or trailing white space are not valid for this field.</p>
@@ -13146,7 +13146,7 @@ tsig_key_name</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Notes</strong></p>
-<p>tsig_key_name is associated with the field <a href="#legacy-link-#extserver-use-tsig-key-name">use_tsig_key_name</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>tsig_key_name is associated with the field <a href="#legacy-link">use_tsig_key_name</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="use-tsig-key-name">
 <h2>use_tsig_key_name</h2>
@@ -13463,7 +13463,7 @@ lifetime</dt>
 <dd></dd></dl>
 
 <p>The expiration Lifetime of alert type.
-The <a href="#legacy-link-#glossary-uint">32-bit unsigned integer</a> represents the amount of seconds this alert
+The <a href="#legacy-link">32-bit unsigned integer</a> represents the amount of seconds this alert
 type will live for. 0 means the alert will never expire.</p>
 <p><strong>Type</strong></p>
 <p>Unsigned integer.</p>
@@ -13530,7 +13530,7 @@ fireeye_alert_mapping</dt>
 
 <p>The FireEye alert mapping.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-fireeye-alertmap">FireEye Alert Map</a> struct array.</p>
+<p>A/An <a href="#legacy-link">FireEye Alert Map</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -13563,13 +13563,13 @@ forward_to</dt>
 you want the Infoblox appliance to forward queries
 for a specified domain name.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-extserver">External Server</a> struct array.</p>
+<p>A/An <a href="#legacy-link">External Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
 </code></pre>
 <p><strong>Notes</strong></p>
-<p>forward_to is associated with the field <a href="#legacy-link-#forwardingmemberserver-use-override-forwarders">use_override_forwarders</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>forward_to is associated with the field <a href="#legacy-link">use_override_forwarders</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="forwarders-only">
 <h2>forwarders_only</h2>
@@ -13593,7 +13593,7 @@ name</dt>
 <dd></dd></dl>
 
 <p>The name of this Grid member in
-<a href="#legacy-link-#glossary-fqdn">FQDN</a> format.</p>
+<a href="#legacy-link">FQDN</a> format.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -14100,7 +14100,7 @@ detect_chr</dt>
 <p>Configuration for detecting changes for the Cache Hit Ratio (CHR)
 of recursive queries.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-grid-attackdetect">DNS attack detection settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">DNS attack detection settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable&#39;: True,
@@ -14135,7 +14135,7 @@ detect_nxdomain_responses</dt>
 <p>Configuration for detecting NXDOMAIN responses from up-stream
 servers to all incoming recursive responses.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-grid-attackdetect">DNS attack detection settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">DNS attack detection settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable&#39;: True,
@@ -14155,7 +14155,7 @@ detect_udp_drop</dt>
 
 <p>Configuration for detecting the UDP packet drop rate.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-grid-attackdetect">DNS attack detection settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">DNS attack detection settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable&#39;: True,
@@ -14371,7 +14371,7 @@ endpoint_mapping</dt>
 
 <p>List of Gateway FQDN to AWS Endpoint Mapping.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-grid-cloudapi-gateway-endpointmapping">Endpoint mapping</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Endpoint mapping</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -14454,7 +14454,7 @@ delegated_member</dt>
 <p>The Cloud Platform Appliance to which authority of the object is
 delegated.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-dhcpmember">Grid member serving DHCP</a> struct.</p>
+<p>A/An <a href="#legacy-link">Grid member serving DHCP</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
@@ -14758,7 +14758,7 @@ configuration items.</p>
 fqdn</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-fqdn">FQDN</a> of the fixed RRset configuration item.</p>
+<p>The <a href="#legacy-link">FQDN</a> of the fixed RRset configuration item.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p>Values with leading or trailing white space are not valid for this field.</p>
@@ -15309,7 +15309,7 @@ ntp_acl</dt>
 
 <p>The NTP access control settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ntpaccess">The Network Time Protocol (NTP) access control setting</a> struct.</p>
+<p>A/An <a href="#legacy-link">The Network Time Protocol (NTP) access control setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;ac_list&#39;: [], &#39;acl_type&#39;: &#39;NONE&#39;, &#39;service&#39;: &#39;TIME&#39;}
@@ -15324,7 +15324,7 @@ ntp_keys</dt>
 
 <p>The list of NTP authentication keys used to authenticate NTP clients.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ntpkey">The Network Time Protocol (NTP) authentication key structure</a> struct array.</p>
+<p>A/An <a href="#legacy-link">The Network Time Protocol (NTP) authentication key structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -15352,7 +15352,7 @@ ntp_servers</dt>
 
 <p>The list of NTP servers configured on a Grid.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ntpserver">The Network Time Protocol (NTP) server structure</a> struct array.</p>
+<p>A/An <a href="#legacy-link">The Network Time Protocol (NTP) server structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -15567,7 +15567,7 @@ schedule</dt>
 <p>The Schedule Setting struct that determines the schedule for the
 restart.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-setting-schedule">Schedule Setting</a> struct.</p>
+<p>A/An <a href="#legacy-link">Schedule Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The field is required on creation.</p>
 </section>
@@ -15798,7 +15798,7 @@ remote_esn</dt>
 remote_ip</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> of the Entrust nShield HSM device.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> of the Entrust nShield HSM device.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -15878,7 +15878,7 @@ is_fips_compliant</dt>
 name</dt>
 <dd></dd></dl>
 
-<p>The HSM SafeNet device <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> or <a href="#legacy-link-#glossary-fqdn">FQDN</a>.</p>
+<p>The HSM SafeNet device <a href="#legacy-link">IPv4 Address</a> or <a href="#legacy-link">FQDN</a>.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -16016,7 +16016,7 @@ remote_esn</dt>
 remote_ip</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> of the Thales HSM device.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> of the Thales HSM device.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -16095,7 +16095,7 @@ is_fips_compliant</dt>
 name</dt>
 <dd></dd></dl>
 
-<p>The HSM Thales Luna device <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> or <a href="#legacy-link-#glossary-fqdn">FQDN</a>.</p>
+<p>The HSM Thales Luna device <a href="#legacy-link">IPv4 Address</a> or <a href="#legacy-link">FQDN</a>.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -16271,7 +16271,7 @@ ipv4_network_setting</dt>
 
 <p>The IPv4 network settings of the Grid Member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-setting-network">Network settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">Network settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>You must create the IPv4 settings field if the IPv6 settings are missing.</p>
 </section>
@@ -16284,7 +16284,7 @@ ipv6_network_setting</dt>
 
 <p>The IPv6 network settings of the Grid Member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ipv6setting">IPv6 Settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">IPv6 Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>You must create the IPv6 settings field if the IPv4 settings are missing.</p>
 </section>
@@ -16377,7 +16377,7 @@ on this configuration. Valid values are from 0 to 63.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>0</em>.</p>
 <p><strong>Notes</strong></p>
-<p>dscp is associated with the field <a href="#legacy-link-#ipv6setting-use-dscp">use_dscp</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>dscp is associated with the field <a href="#legacy-link">use_dscp</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id244">
 <h2>enabled</h2>
@@ -16500,7 +16500,7 @@ network_setting</dt>
 <p>If the ‘enable’ field is set to True,
 this defines IPv4 network settings for LAN2.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-setting-network">Network settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">Network settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{}
@@ -16542,7 +16542,7 @@ v6_network_setting</dt>
 <p>If the ‘enable’ field is set to True,
 this defines IPv6 network settings for the LAN2 port.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ipv6setting">IPv6 Settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">IPv6 Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{}
@@ -16601,7 +16601,7 @@ ha_port_setting</dt>
 
 <p>Physical port settings for the HA interface.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-physicalportsetting">Physical Port Settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">Physical Port Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -16614,7 +16614,7 @@ lan_port_setting</dt>
 
 <p>Physical port settings for the LAN interface.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-physicalportsetting">Physical Port Settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">Physical Port Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -16896,7 +16896,7 @@ structure is used to configure IPMI interface for the remote access.</p>
 address</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> of the Grid member.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> of the Grid member.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -17044,7 +17044,7 @@ csp_dns_resolver</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>csp_dns_resolver is associated with the field <a href="#legacy-link-#member-cspmembersetting-use-csp-dns-resolver">use_csp_dns_resolver</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>csp_dns_resolver is associated with the field <a href="#legacy-link">use_csp_dns_resolver</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id264">
 <h2>csp_https_proxy</h2>
@@ -17059,7 +17059,7 @@ csp_https_proxy</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>csp_https_proxy is associated with the field <a href="#legacy-link-#member-cspmembersetting-use-csp-https-proxy">use_csp_https_proxy</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>csp_https_proxy is associated with the field <a href="#legacy-link">use_csp_https_proxy</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id265">
 <h2>csp_join_token</h2>
@@ -17074,7 +17074,7 @@ csp_join_token</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Notes</strong></p>
-<p>csp_join_token is associated with the field <a href="#legacy-link-#member-cspmembersetting-use-csp-join-token">use_csp_join_token</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>csp_join_token is associated with the field <a href="#legacy-link">use_csp_join_token</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="use-csp-dns-resolver">
 <h2>use_csp_dns_resolver</h2>
@@ -17267,13 +17267,13 @@ ntp_acl</dt>
 
 <p>The NTP access control settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ntpaccess">The Network Time Protocol (NTP) access control setting</a> struct.</p>
+<p>A/An <a href="#legacy-link">The Network Time Protocol (NTP) access control setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;ac_list&#39;: [], &#39;acl_type&#39;: &#39;NONE&#39;, &#39;service&#39;: &#39;TIME&#39;}
 </code></pre>
 <p><strong>Notes</strong></p>
-<p>ntp_acl is associated with the field <a href="#legacy-link-#member-ntp-use-ntp-acl">use_ntp_acl</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>ntp_acl is associated with the field <a href="#legacy-link">use_ntp_acl</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id269">
 <h2>ntp_keys</h2>
@@ -17284,13 +17284,13 @@ ntp_keys</dt>
 
 <p>The list of NTP authentication keys used to authenticate NTP clients.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ntpkey">The Network Time Protocol (NTP) authentication key structure</a> struct array.</p>
+<p>A/An <a href="#legacy-link">The Network Time Protocol (NTP) authentication key structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
 </code></pre>
 <p><strong>Notes</strong></p>
-<p>ntp_keys is associated with the field <a href="#legacy-link-#member-ntp-use-ntp-keys">use_ntp_keys</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>ntp_keys is associated with the field <a href="#legacy-link">use_ntp_keys</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id270">
 <h2>ntp_kod</h2>
@@ -17305,7 +17305,7 @@ ntp_kod</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>False</em>.</p>
 <p><strong>Notes</strong></p>
-<p>ntp_kod is associated with the field <a href="#legacy-link-#member-ntp-use-ntp-kod">use_ntp_kod</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>ntp_kod is associated with the field <a href="#legacy-link">use_ntp_kod</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id271">
 <h2>ntp_servers</h2>
@@ -17316,13 +17316,13 @@ ntp_servers</dt>
 
 <p>The list of NTP servers configured on a member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ntpserver">The Network Time Protocol (NTP) server structure</a> struct array.</p>
+<p>A/An <a href="#legacy-link">The Network Time Protocol (NTP) server structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
 </code></pre>
 <p><strong>Notes</strong></p>
-<p>ntp_servers is associated with the field <a href="#legacy-link-#member-ntp-use-ntp-servers">use_ntp_servers</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>ntp_servers is associated with the field <a href="#legacy-link">use_ntp_servers</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id272">
 <h2>use_default_stratum</h2>
@@ -17522,10 +17522,10 @@ preferred_primaries</dt>
 <dd></dd></dl>
 
 <p>The primary preference list with Grid member names andor
-<a href="#legacy-link-#struct-extserver">External Server</a> structs for this
+<a href="#legacy-link">External Server</a> structs for this
 member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-extserver">External Server</a> struct array.</p>
+<p>A/An <a href="#legacy-link">External Server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>False
@@ -17910,7 +17910,7 @@ associated.</p>
 ipv4addr</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> or <a href="#legacy-link-#glossary-fqdn">FQDN</a> of the Microsoft server.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> or <a href="#legacy-link">FQDN</a> of the Microsoft server.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -18029,7 +18029,7 @@ is enabled or not.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>False</em>.</p>
 <p><strong>Notes</strong></p>
-<p>enable_user_sync is associated with the field <a href="#legacy-link-#msserver-aduser-use-enable-user-sync">use_enable_user_sync</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>enable_user_sync is associated with the field <a href="#legacy-link">use_enable_user_sync</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="last-success-sync-time">
 <h2>last_success_sync_time</h2>
@@ -18100,7 +18100,7 @@ login_name</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>login_name is associated with the field <a href="#legacy-link-#msserver-aduser-use-login">use_login</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>login_name is associated with the field <a href="#legacy-link">use_login</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id293">
 <h2>login_password</h2>
@@ -18115,7 +18115,7 @@ login_password</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Notes</strong></p>
-<p>login_password is associated with the field <a href="#legacy-link-#msserver-aduser-use-login">use_login</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>login_password is associated with the field <a href="#legacy-link">use_login</a> (see <a href="#legacy-link">use flag</a>).</p>
 <p>login_password is not readable.</p>
 </section>
 <section id="synchronization-interval">
@@ -18131,7 +18131,7 @@ synchronization_interval</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>2</em>.</p>
 <p><strong>Notes</strong></p>
-<p>synchronization_interval is associated with the field <a href="#legacy-link-#msserver-aduser-use-synchronization-interval">use_synchronization_interval</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>synchronization_interval is associated with the field <a href="#legacy-link">use_synchronization_interval</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="use-enable-ad-user-sync">
 <h2>use_enable_ad_user_sync</h2>
@@ -18433,7 +18433,7 @@ lan2_physical_setting</dt>
 
 <p>Physical port settings for the LAN2 interface.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-physicalportsetting">Physical Port Settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">Physical Port Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -18446,7 +18446,7 @@ lan_ha_port_setting</dt>
 
 <p>LAN/HA port settings for the node.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-lanhaportsetting">LAN/HA Port Settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">LAN/HA Port Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -18459,7 +18459,7 @@ mgmt_network_setting</dt>
 
 <p>Network settings for the MGMT port of the node.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-setting-network">Network settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">Network settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -18472,7 +18472,7 @@ mgmt_physical_setting</dt>
 
 <p>Physical port settings for the MGMT interface.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-physicalportsetting">Physical Port Settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">Physical Port Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -18526,7 +18526,7 @@ service_status</dt>
 
 <p>The service status list of the Grid Member.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-servicestatus">Node Service Status</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Node Service Status</a> struct array.</p>
 <p><strong>Notes</strong></p>
 <p>The service_status cannot be updated.</p>
 <p>service_status cannot be written.</p>
@@ -18540,7 +18540,7 @@ v6_mgmt_network_setting</dt>
 
 <p>The network settings for the IPv6 MGMT port of the node.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ipv6setting">IPv6 Settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">IPv6 Settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -18558,7 +18558,7 @@ parameters</dt>
 
 <p>The notification REST template parameters.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-notification-rest-templateparameter">Notification REST template parameter</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Notification REST template parameter</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -18818,7 +18818,7 @@ address_ac</dt>
 
 <p>The client address/network with access control.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-addressac">Address ac</a> struct.</p>
+<p>A/An <a href="#legacy-link">Address ac</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The field is required on creation.</p>
 </section>
@@ -18856,7 +18856,7 @@ ac_list</dt>
 
 <p>The list of NTP access control items.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-ntpac">The Network Time Protocol (NTP) access control item structure</a> struct array.</p>
+<p>A/An <a href="#legacy-link">The Network Time Protocol (NTP) access control item structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -19944,7 +19944,7 @@ hardware_info</dt>
 <p>An array of structures that describe
 the hardware being pre-provisioned.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-preprovisionhardware">Pre-provisioning Hardware Settings</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Pre-provisioning Hardware Settings</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The field is required on creation.</p>
 </section>
@@ -20059,7 +20059,7 @@ blackout_schedule</dt>
 
 <p>A Schedule Setting struct that determines blackout schedule.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-setting-schedule">Schedule Setting</a> struct.</p>
+<p>A/An <a href="#legacy-link">Schedule Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -21963,7 +21963,7 @@ Microsoft servers.</p>
 address</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-ipv4addr">IPv4 Address</a> of the Grid Member.</p>
+<p>The <a href="#legacy-link">IPv4 Address</a> of the Grid Member.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p><strong>Create</strong></p>
@@ -21985,7 +21985,7 @@ on this configuration. Valid values are from 0 to 63.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>0</em>.</p>
 <p><strong>Notes</strong></p>
-<p>dscp is associated with the field <a href="#legacy-link-#setting-network-use-dscp">use_dscp</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>dscp is associated with the field <a href="#legacy-link">use_dscp</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id380">
 <h2>gateway</h2>
@@ -22277,7 +22277,7 @@ attributes expression condition evaluates to ‘true’ for given
 record if scavenging hasn’t been manually disabled on a given
 resource record.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-eaexpressionop">Extensible attribute expression operand</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Extensible attribute expression operand</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 </section>
@@ -22363,7 +22363,7 @@ expression_list</dt>
 condition evaluates to ‘true’ for given record if scavenging
 hasn’t been manually disabled on a given resource record.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-expressionop">Expression operand</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Expression operand</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 </section>
@@ -22390,7 +22390,7 @@ scavenging_schedule</dt>
 
 <p>Schedule setting for cloud discovery task.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-setting-schedule">Schedule Setting</a> struct.</p>
+<p>A/An <a href="#legacy-link">Schedule Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 </section>
@@ -22505,7 +22505,7 @@ month</dt>
 recurring_time</dt>
 <dd></dd></dl>
 
-<p>The recurring time for the schedule in <a href="#legacy-link-#glossary-epoch">Epoch seconds</a> format.
+<p>The recurring time for the schedule in <a href="#legacy-link">Epoch seconds</a> format.
 This field is obsolete and is preserved only for backward
 compatibility purposes. Please use other applicable fields to define
 the recurring schedule. DO NOT use recurring_time together with these
@@ -22605,7 +22605,7 @@ admin_access_items</dt>
 
 <p>A list of access control settings used for security access.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="#legacy-link-#struct-addressac">Address ac</a> struct, <a href="#legacy-link-#struct-tsigac">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="#legacy-link">Address ac</a> struct, <a href="#legacy-link">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -22659,7 +22659,7 @@ inactivity_lockout_setting</dt>
 
 <p>The Admin Group security settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-setting-inactivelockout">Inactivity Lockout settings</a> struct.</p>
+<p>A/An <a href="#legacy-link">Inactivity Lockout settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;account_inactivity_lockout_enable&#39;: False,
@@ -22939,7 +22939,7 @@ snmpv3_queries_users</dt>
 
 <p>A list of SNMPv3 queries users.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-queriesuser">Queries user</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Queries user</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 </section>
@@ -23025,7 +23025,7 @@ trap_receivers</dt>
 
 <p>A list of trap receivers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-trapreceiver">Trap receiver</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Trap receiver</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 </section>
@@ -23073,7 +23073,7 @@ client_acls</dt>
 <p>This list controls the IP addresses and networks that are allowed to
 access the syslog proxy.</p>
 <p><strong>Type</strong></p>
-<p>One of the following: <a href="#legacy-link-#struct-addressac">Address ac</a> struct, <a href="#legacy-link-#struct-tsigac">TSIG ac</a> struct array.</p>
+<p>One of the following: <a href="#legacy-link">Address ac</a> struct, <a href="#legacy-link">TSIG ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -23269,7 +23269,7 @@ kpi_monitored_domains</dt>
 
 <p>List of domains monitored by ‘Recursive DNS Latency Threshold’ trigger.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-monitoreddomains">Monitored domains</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Monitored domains</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 </section>
@@ -23575,7 +23575,7 @@ enable_notify_source_port</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>False</em>.</p>
 <p><strong>Notes</strong></p>
-<p>enable_notify_source_port is associated with the field <a href="#legacy-link-#setting-viewaddress-use-source-ports">use_source_ports</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>enable_notify_source_port is associated with the field <a href="#legacy-link">use_source_ports</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="enable-query-source-port">
 <h2>enable_query_source_port</h2>
@@ -23590,7 +23590,7 @@ enable_query_source_port</dt>
 <p><strong>Create</strong></p>
 <p>The default value is <em>False</em>.</p>
 <p><strong>Notes</strong></p>
-<p>enable_query_source_port is associated with the field <a href="#legacy-link-#setting-viewaddress-use-source-ports">use_source_ports</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>enable_query_source_port is associated with the field <a href="#legacy-link">use_source_ports</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="notify-delay">
 <h2>notify_delay</h2>
@@ -23606,7 +23606,7 @@ sent to secondaries.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>5</em>.</p>
 <p><strong>Notes</strong></p>
-<p>notify_delay is associated with the field <a href="#legacy-link-#setting-viewaddress-use-notify-delay">use_notify_delay</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>notify_delay is associated with the field <a href="#legacy-link">use_notify_delay</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="notify-source-port">
 <h2>notify_source_port</h2>
@@ -23626,7 +23626,7 @@ overrides Grid static source port settings.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Notes</strong></p>
-<p>notify_source_port is associated with the field <a href="#legacy-link-#setting-viewaddress-use-source-ports">use_source_ports</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>notify_source_port is associated with the field <a href="#legacy-link">use_source_ports</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="query-source-port">
 <h2>query_source_port</h2>
@@ -23643,7 +23643,7 @@ recursive queries ensures that a firewall will allow the response.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Notes</strong></p>
-<p>query_source_port is associated with the field <a href="#legacy-link-#setting-viewaddress-use-source-ports">use_source_ports</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>query_source_port is associated with the field <a href="#legacy-link">use_source_ports</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="use-notify-delay">
 <h2>use_notify_delay</h2>
@@ -23864,7 +23864,7 @@ value</dt>
 
 <p>The Smart Folder query value.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-smartfolder-queryitemvalue">Smart Folder query item value structure</a> struct.</p>
+<p>A/An <a href="#legacy-link">Smart Folder query item value structure</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -24801,7 +24801,7 @@ nat_ports</dt>
 
 <p>The NAT port configuration for the threat protection NAT mapping rule.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-threatprotection-natport">NAT Threat Protection Port</a> struct array.</p>
+<p>A/An <a href="#legacy-link">NAT Threat Protection Port</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The field is required on creation.</p>
 </section>
@@ -24910,7 +24910,7 @@ params</dt>
 
 <p>The threat protection rule parameters.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-#struct-threatprotection-ruleparam">Threat protection rule parameter</a> struct array.</p>
+<p>A/An <a href="#legacy-link">Threat protection rule parameter</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 </section>
@@ -25403,7 +25403,7 @@ insert or update.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Notes</strong></p>
-<p>tsig_key_name is associated with the field <a href="#legacy-link-#tsigac-use-tsig-key-name">use_tsig_key_name</a> (see <a href="#legacy-link-#glossary-use">use flag</a>).</p>
+<p>tsig_key_name is associated with the field <a href="#legacy-link">use_tsig_key_name</a> (see <a href="#legacy-link">use flag</a>).</p>
 </section>
 <section id="id445">
 <h2>use_tsig_key_name</h2>
@@ -25935,7 +25935,7 @@ address is not in an associated network.</p>
 fqdn</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-fqdn">FQDN</a> of the authoritative forward zone.</p>
+<p>The <a href="#legacy-link">FQDN</a> of the authoritative forward zone.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p>Values with leading or trailing white space are not valid for this field.</p>
@@ -25983,7 +25983,7 @@ zones within the shared record group.</p>
 fqdn</dt>
 <dd></dd></dl>
 
-<p>The <a href="#legacy-link-#glossary-fqdn">FQDN</a> of the authoritative forward zone.</p>
+<p>The <a href="#legacy-link">FQDN</a> of the authoritative forward zone.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
 <p>Values with leading or trailing white space are not valid for this field.</p>

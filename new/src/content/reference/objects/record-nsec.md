@@ -4,7 +4,7 @@ title: "record:nsec : DNS NSEC record object."
 objectName: "record:nsec"
 objectTitle: "DNS NSEC record object"
 description: "NSEC resource record is one of the resource records included in the DNS security extension mechanism (DNSSEC). This record is used to provide authenticated denial of existence of a resource record in response to a resolver query."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.nsec.html"
+sourcePath: "objects/record.nsec.html"
 permalink: "/reference/objects/record-nsec/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-316-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-316-python-tab" data-language="python" hidden>
+<div id="tabs-316-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-316-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-316-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-316-bash-tab" data-language="bash" hidden>
+<div id="tabs-316-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-316-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-316-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-316-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-316-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-316-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -378,7 +378,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-nsec-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 <p>The ttl cannot be updated.</p>
 <p>ttl cannot be written.</p>
 </section>

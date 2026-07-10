@@ -4,7 +4,7 @@ title: "grid:threatinsight : Grid threat insight object."
 objectName: "grid:threatinsight"
 objectTitle: "Grid threat insight object"
 description: "To mitigate DNS data exfiltration, Infoblox DNS threat insight employs analytics algorithms that analyze incoming DNS queries and responses to detect DNS tunneling traffic."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.threatinsight.html"
+sourcePath: "objects/grid.threatinsight.html"
 permalink: "/reference/objects/grid-threatinsight/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-165-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-python-tab" data-language="python" hidden>
+<div id="tabs-165-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-165-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-bash-tab" data-language="bash" hidden>
+<div id="tabs-165-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-165-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-165-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -277,7 +277,7 @@ dns_tunnel_block_list_rpz_zones</dt>
 
 <p>The list of response policy zones for DNS tunnelling requests.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">zone_rp</a> object array.</p>
+<p>A/An <a href="#legacy-link">zone_rp</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
@@ -598,7 +598,7 @@ moduleset.</p>
 <p>Use this function to replace blocklist RPZ with threat insight Allow lists.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
-<p><strong>rpz_cnames</strong> ( A/An <a href="#legacy-link-">record:rpz:cname</a> object array. ). This parameter is mandatory.
+<p><strong>rpz_cnames</strong> ( A/An <a href="#legacy-link">record:rpz:cname</a> object array. ). This parameter is mandatory.
 The list of RPZ CNAME records to be replaced with threat insight
 allowlists.</p>
 <p><strong>Output fields</strong></p>
@@ -611,7 +611,7 @@ and allowlist.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>moduleset_token</strong> ( String. ). This parameter is mandatory.
-The token returned by <a href="#legacy-link-#fileop-uploadinit">the uploadinit function call in object fileop</a>.</p>
+The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>None</strong></p>
 </section>

@@ -4,7 +4,7 @@ title: "threatprotection:statistics : Threat protection statistics object."
 objectName: "threatprotection:statistics"
 objectTitle: "Threat protection statistics object"
 description: "This object provides information about the threat protection statistics."
-sourcePath: "current/10.113.21.71/wapidoc/objects/threatprotection.statistics.html"
+sourcePath: "objects/threatprotection.statistics.html"
 permalink: "/reference/objects/threatprotection-statistics/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-428-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-428-python-tab" data-language="python" hidden>
+<div id="tabs-428-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-428-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-428-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-428-bash-tab" data-language="bash" hidden>
+<div id="tabs-428-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-428-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-428-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-428-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-428-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-428-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -184,7 +184,7 @@ following components:</p>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

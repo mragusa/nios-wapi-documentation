@@ -19,6 +19,17 @@ function ids(html) {
   return new Set([...html.matchAll(/\s(?:id|name)="([^"]+)"/g)].map((match) => match[1]));
 }
 
+function stripQueryAndHash(raw) {
+  return raw.split("#")[0].split("?")[0];
+}
+
+function normalizeTarget(file, raw) {
+  const targetRaw = stripQueryAndHash(raw);
+  if (!targetRaw) return null;
+  const target = path.resolve(path.dirname(file), targetRaw);
+  return fs.existsSync(target) && fs.statSync(target).isDirectory() ? path.join(target, "index.html") : target;
+}
+
 if (!fs.existsSync(dist)) {
   console.error("dist directory does not exist. Run npm run build first.");
   process.exit(1);
@@ -30,12 +41,23 @@ const idCache = new Map();
 for (const file of htmlFiles) {
   const html = fs.readFileSync(file, "utf8");
   const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
+  const currentIds = ids(html);
   for (const raw of links) {
-    if (/^(https?:|mailto:|tel:|#|data:)/.test(raw)) continue;
+    if (/^(mailto:|tel:|data:)/.test(raw)) continue;
+    if (/^https?:/.test(raw)) {
+      failures.push(`${path.relative(dist, file)} -> external URL ${raw}`);
+      continue;
+    }
+    if (raw.startsWith("/")) {
+      failures.push(`${path.relative(dist, file)} -> root-relative URL ${raw}`);
+      continue;
+    }
     const [targetRaw, hash] = raw.split("#");
-    if (!targetRaw) continue;
-    const target = targetRaw.startsWith("/") ? path.join(dist, targetRaw) : path.resolve(path.dirname(file), targetRaw);
-    const normalized = fs.existsSync(target) && fs.statSync(target).isDirectory() ? path.join(target, "index.html") : target;
+    if (!targetRaw) {
+      if (hash && !currentIds.has(decodeURIComponent(hash))) failures.push(`${path.relative(dist, file)} -> missing same-page anchor ${raw}`);
+      continue;
+    }
+    const normalized = normalizeTarget(file, raw);
     if (!fs.existsSync(normalized)) {
       failures.push(`${path.relative(dist, file)} -> ${raw}`);
       continue;

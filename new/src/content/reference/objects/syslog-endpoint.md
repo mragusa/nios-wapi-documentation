@@ -4,7 +4,7 @@ title: "syslog:endpoint : The syslog endpoint object."
 objectName: "syslog:endpoint"
 objectTitle: "The syslog endpoint object"
 description: "The name part of the syslog:endpoint object reference has the following components:"
-sourcePath: "current/10.113.21.71/wapidoc/objects/syslog.endpoint.html"
+sourcePath: "objects/syslog.endpoint.html"
 permalink: "/reference/objects/syslog-endpoint/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-407-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-407-python-tab" data-language="python" hidden>
+<div id="tabs-407-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-407-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-407-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-407-bash-tab" data-language="bash" hidden>
+<div id="tabs-407-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-407-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-407-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-407-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-407-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-407-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-408-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-408-python-tab" data-language="python" hidden>
+<div id="tabs-408-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-408-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-408-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-408-bash-tab" data-language="bash" hidden>
+<div id="tabs-408-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-408-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-408-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-408-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-408-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-408-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -253,7 +253,7 @@ following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

@@ -4,7 +4,7 @@ title: "threatprotection:profile : The Threat Protection profile object."
 objectName: "threatprotection:profile"
 objectTitle: "The Threat Protection profile object"
 description: "The Threat Protection profile object facilitates configuring groups of Threat Protection members that have similar traffic properties. A member can be either associated with a Threat Protection profile or inherit the ruleset from the Grid or override the ruleset individually at the member level."
-sourcePath: "current/10.113.21.71/wapidoc/objects/threatprotection.profile.html"
+sourcePath: "objects/threatprotection.profile.html"
 permalink: "/reference/objects/threatprotection-profile/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-421-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-421-python-tab" data-language="python" hidden>
+<div id="tabs-421-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-421-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-421-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-421-bash-tab" data-language="bash" hidden>
+<div id="tabs-421-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-421-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-421-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-421-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-421-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-421-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-422-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-422-python-tab" data-language="python" hidden>
+<div id="tabs-422-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-422-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-422-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-422-bash-tab" data-language="bash" hidden>
+<div id="tabs-422-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-422-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-422-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-422-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-422-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-422-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -325,7 +325,7 @@ current_ruleset</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>current_ruleset is associated with the field <a href="#legacy-link-#threatprotection-profile-use-current-ruleset">use_current_ruleset</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>current_ruleset is associated with the field <a href="#legacy-link">use_current_ruleset</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="disable-multiple-dns-tcp-request">
 <h3>disable_multiple_dns_tcp_request</h3>
@@ -345,7 +345,7 @@ disable_multiple_dns_tcp_request</dt>
 <li><p>‘=’ (exact equality)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>disable_multiple_dns_tcp_request is associated with the field <a href="#legacy-link-#threatprotection-profile-use-disable-multiple-dns-tcp-request">use_disable_multiple_dns_tcp_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>disable_multiple_dns_tcp_request is associated with the field <a href="#legacy-link">use_disable_multiple_dns_tcp_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="events-per-second-per-rule">
 <h3>events_per_second_per_rule</h3>
@@ -367,7 +367,7 @@ events_per_second_per_rule</dt>
 <li><p>‘&lt;=’ (less than search)</p></li>
 </ul>
 <p><strong>Notes</strong></p>
-<p>events_per_second_per_rule is associated with the field <a href="#legacy-link-#threatprotection-profile-use-events-per-second-per-rule">use_events_per_second_per_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>events_per_second_per_rule is associated with the field <a href="#legacy-link">use_events_per_second_per_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="extattrs">
 <h3>extattrs</h3>

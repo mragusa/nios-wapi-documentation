@@ -4,7 +4,7 @@ title: "grid:cloudapi:tenant : Grid Cloud API Tenant object."
 objectName: "grid:cloudapi:tenant"
 objectTitle: "Grid Cloud API Tenant object"
 description: "A Tenant object represents an abstract administrative concept in Cloud Management Platforms, which encompasses all network elements such as networks, zones, VMs, IP addresses (fixed and floating), network views, default DNS view, and all related extensive attributes."
-sourcePath: "current/10.113.21.71/wapidoc/objects/grid.cloudapi.tenant.html"
+sourcePath: "objects/grid.cloudapi.tenant.html"
 permalink: "/reference/objects/grid-cloudapi-tenant/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-146-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-python-tab" data-language="python" hidden>
+<div id="tabs-146-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-146-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-bash-tab" data-language="bash" hidden>
+<div id="tabs-146-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-146-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-146-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -182,7 +182,7 @@ components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

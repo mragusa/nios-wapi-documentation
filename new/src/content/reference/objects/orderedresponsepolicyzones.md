@@ -4,7 +4,7 @@ title: "orderedresponsepolicyzones : Ordered Response Policy Zones object."
 objectName: "orderedresponsepolicyzones"
 objectTitle: "Ordered Response Policy Zones object"
 description: "An ordered list of Response Policy Zones in a DNS view. Server will reject zones that are disabled or zones without primary name server assigned."
-sourcePath: "current/10.113.21.71/wapidoc/objects/orderedresponsepolicyzones.html"
+sourcePath: "objects/orderedresponsepolicyzones.html"
 permalink: "/reference/objects/orderedresponsepolicyzones/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-267-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-python-tab" data-language="python" hidden>
+<div id="tabs-267-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-267-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-bash-tab" data-language="bash" hidden>
+<div id="tabs-267-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-267-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-267-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -180,7 +180,7 @@ reference has the following components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

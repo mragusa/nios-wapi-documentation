@@ -4,7 +4,7 @@ title: "dtc : DTC object."
 objectName: "dtc"
 objectTitle: "DTC object"
 description: "This object can be used to control the DTC functionality of the appliance."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.html"
+sourcePath: "objects/dtc.html"
 permalink: "/reference/objects/dtc/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-77-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-python-tab" data-language="python" hidden>
+<div id="tabs-77-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-77-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-bash-tab" data-language="bash" hidden>
+<div id="tabs-77-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-77-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-77-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -175,7 +175,7 @@ support references.</p>
 <li><p>Read (retrieve)</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -191,11 +191,11 @@ support references.</p>
 <h3>add_certificate</h3>
 <p>This function is used to upload a DTC certificate.
 See the file uploading sample code in the manual
-<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link-">the fileop object</a> for more information.</p>
+<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link">the fileop object</a> for more information.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>token</strong> ( String. ). This parameter is mandatory.
-The token returned by <a href="#legacy-link-#fileop-uploadinit">the uploadinit function call in object fileop</a>.</p>
+The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>None</strong></p>
 </section>
@@ -275,11 +275,11 @@ object (Network Container, Network, Range).</p>
 <h3>import_maxminddb</h3>
 <p>This function is used to upload a new Topology DB to Grid Master.
 See the file uploading sample code in the manual
-<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link-">the fileop object</a> for more information.</p>
+<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link">the fileop object</a> for more information.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>token</strong> ( String. ). This parameter is mandatory.
-The token returned by <a href="#legacy-link-#fileop-uploadinit">the uploadinit function call in object fileop</a>.</p>
+The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>None</strong></p>
 </section>

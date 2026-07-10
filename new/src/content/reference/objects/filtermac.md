@@ -4,7 +4,7 @@ title: "filtermac : DHCP MAC Address Filter object."
 objectName: "filtermac"
 objectTitle: "DHCP MAC Address Filter object"
 description: "An Infoblox appliance can filter address requests by the MAC address and/or vendor prefix (i.e., the first 6 hexadecimal characters of the MAC address) of a requesting host. The filter instructs the appliance to either grant or deny an address request if the requesting host matches the filter."
-sourcePath: "current/10.113.21.71/wapidoc/objects/filtermac.html"
+sourcePath: "objects/filtermac.html"
 permalink: "/reference/objects/filtermac/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-121-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-121-python-tab" data-language="python" hidden>
+<div id="tabs-121-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-121-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-121-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-121-bash-tab" data-language="bash" hidden>
+<div id="tabs-121-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-121-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-121-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-121-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-121-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-121-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-122-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-122-python-tab" data-language="python" hidden>
+<div id="tabs-122-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-122-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-122-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-122-bash-tab" data-language="bash" hidden>
+<div id="tabs-122-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-122-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-122-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-122-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-122-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-122-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

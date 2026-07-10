@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>grid : Grid object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/grid</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/grid.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/grid.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -132,7 +134,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-153-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-python-tab" data-language="python" hidden>
+<div id="tabs-153-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -153,7 +155,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-153-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-bash-tab" data-language="bash" hidden>
+<div id="tabs-153-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -168,7 +170,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-153-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-153-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -241,7 +243,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <p>This object represents the Infoblox Grid.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to grid are <a href="/getting-started/overview/">object references</a>.
+<p>References to grid are <a href="../../../getting-started/overview/index.html">object references</a>.
 The <em>name</em> part of a Grid object reference has the following
 components:</p>
 <blockquote><ul>
@@ -258,7 +260,7 @@ components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -340,7 +342,7 @@ automated_traffic_capture_setting</dt>
 <dd></dd></dl>
 <p>The grid level settings for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Automated Traffic Capture</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Automated Traffic Capture</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;destination&#39;: &#39;NONE&#39;,
@@ -359,7 +361,7 @@ consent_banner_setting</dt>
 <dd></dd></dl>
 <p>The Grid consent banner settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Consent banner setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Consent banner setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable&#39;: False}
@@ -375,7 +377,7 @@ csp_api_config</dt>
 <dd></dd></dl>
 <p>The Grid csp api config settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Csp Api config</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Csp Api config</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;url&#39;: &#39;https://csp.<WAPI_PASSWORD>.com&#39;}
@@ -393,7 +395,7 @@ csp_grid_setting</dt>
 The default resolver is now set to 52.119.41.100. If this resolver is not reachable,
 we can use the previous resolver 52.119.40.100 as a fallback.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">CSP Grid setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">CSP Grid setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;csp_dns_resolver&#39;: &#39;52.119.41.100&#39;}
@@ -425,7 +427,7 @@ descendants_action</dt>
 <p>The default actions for extensbile attributes that exist on
 descendants.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Descendants</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Descendants</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;option_delete_ea&#39;: &#39;RETAIN&#39;,
@@ -443,7 +445,7 @@ dns_resolver_setting</dt>
 <dd></dd></dl>
 <p>The DNS resolver setting.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS resolver Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">DNS resolver Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;resolvers&#39;: [], &#39;search_domains&#39;: []}
@@ -474,7 +476,7 @@ email_setting</dt>
 <dd></dd></dl>
 <p>The e-mail settings for the Grid.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The email settings for the Grid member</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">The email settings for the Grid member</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enabled&#39;: False,
@@ -593,7 +595,7 @@ external_syslog_backup_servers</dt>
 <dd></dd></dl>
 <p>The list of external backup syslog servers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External syslog backup server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">External syslog backup server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -623,7 +625,7 @@ http_proxy_server_setting</dt>
 <dd></dd></dl>
 <p>The Grid HTTP proxy server settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">HTTP Proxy Server Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">HTTP Proxy Server Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
@@ -637,7 +639,7 @@ informational_banner_setting</dt>
 <dd></dd></dl>
 <p>The Grid informational level banner settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Informational level banner setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Informational level banner setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False}
@@ -667,7 +669,7 @@ lockout_setting</dt>
 <dd></dd></dl>
 <p>Security Setting for Account lockout.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Lockout Security Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Lockout Security Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
@@ -686,7 +688,7 @@ lom_users</dt>
 <dd></dd></dl>
 <p>The list of LOM users.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Lights Out Management (LOM) user</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">The Lights Out Management (LOM) user</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -717,7 +719,7 @@ ms_setting</dt>
 <dd></dd></dl>
 <p>The settings for all Microsoft servers in the Grid.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Microsoft server settings structure</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Microsoft server settings structure</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;ad_user_default_timeout&#39;: 7200,
@@ -776,7 +778,7 @@ ntp_setting</dt>
 <dd></dd></dl>
 <p>The Grid Network Time Protocol (NTP) settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Grid Network Time Protocol (NTP) settings structure</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">The Grid Network Time Protocol (NTP) settings structure</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_ntp&#39;: False,
@@ -799,7 +801,7 @@ objects_changes_tracking_setting</dt>
 <dd></dd></dl>
 <p>Determines the object changes tracking settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Objects changes tracking setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Objects changes tracking setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>undefined</em>.</p>
 <p><strong>Search</strong></p>
@@ -813,7 +815,7 @@ password_setting</dt>
 <dd></dd></dl>
 <p>The Grid password settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Password settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Password settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;chars_to_change&#39;: 0,
@@ -841,7 +843,7 @@ restart_banner_setting</dt>
 <dd></dd></dl>
 <p>The setting for the Restart Banner.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Restart Banner Setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Restart Banner Setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_double_confirmation&#39;: False, &#39;enabled&#39;: True}
@@ -858,7 +860,7 @@ restart_status</dt>
 <p>The restart status for the Grid.</p>
 <p><strong>Type</strong></p>
 <p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
+<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
@@ -916,7 +918,7 @@ scheduled_backup</dt>
 <dd></dd></dl>
 <p>The scheduled backup configuration.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Scheduled backup settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Scheduled backup settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;backup_frequency&#39;: &#39;WEEKLY&#39;,
@@ -964,7 +966,7 @@ security_banner_setting</dt>
 <dd></dd></dl>
 <p>The Grid security banner settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Security banner settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Security banner settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False, &#39;level&#39;: &#39;UNCLASSIFIED&#39;}
@@ -983,7 +985,7 @@ To update or modify a value in security_setting through WAPI,it is
 mandatory to specify all writable fields and parameters in the WAPI command.
 Else the ACL field [admin_access_items] will be removed.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Security settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Security settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;admin_access_items&#39;: [],
@@ -1037,7 +1039,7 @@ snmp_setting</dt>
 <dd></dd></dl>
 <p>The Grid SNMP settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">SNMP setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;queries_enable&#39;: False,
@@ -1105,7 +1107,7 @@ syslog_servers</dt>
 <dd></dd></dl>
 <p>The list of external syslog servers.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Syslog server</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Syslog server</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1136,7 +1138,7 @@ threshold_traps</dt>
 <p>Determines the list of threshold traps.
 The user can only change the values for each trap or remove traps.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Grid SNMP threshold trap structure</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">The Grid SNMP threshold trap structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>All threshold traps</em>.</p>
 <p><strong>Search</strong></p>
@@ -1180,7 +1182,7 @@ traffic_capture_auth_dns_setting</dt>
 <p>Grid level settings for enabling authoritative DNS latency
 thresholds for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level settings for traffic capture based on authoritative DNS</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid level settings for traffic capture based on authoritative DNS</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;auth_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
@@ -1198,7 +1200,7 @@ traffic_capture_chr_setting</dt>
 <p>Grid level settings for enabling DNS cache hit ratio threshold
 for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level Traffic capture chr setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid level Traffic capture chr setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;chr_trigger_enable&#39;: False}
@@ -1215,7 +1217,7 @@ traffic_capture_qps_setting</dt>
 <p>Grid level settings for enabling DNS query per second threshold
 for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level traffic capture QPS setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid level traffic capture QPS setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;qps_trigger_enable&#39;: False}
@@ -1232,7 +1234,7 @@ traffic_capture_rec_dns_setting</dt>
 <p>Grid level settings for enabling recursive DNS latency thresholds
 for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level settings for traffic capture based on recursive</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid level settings for traffic capture based on recursive</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;kpi_monitored_domains&#39;: [],
@@ -1251,7 +1253,7 @@ traffic_capture_rec_queries_setting</dt>
 <p>Grid level settings for enabling count for concurrent outgoing
 recursive queries for automated traffic capture.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level settings for traffic capture based on recursive</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Grid level settings for traffic capture based on recursive</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;recursive_clients_count_trigger_enable&#39;: False}
@@ -1267,7 +1269,7 @@ trap_notifications</dt>
 <dd></dd></dl>
 <p>Determines configuration of the trap notifications.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Grid SNMP trap notification structure</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">The Grid SNMP trap notification structure</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>All trap notifications</em>.</p>
 <p><strong>Search</strong></p>
@@ -1283,7 +1285,7 @@ updates_download_member_config</dt>
 information and settings for configuring the member that is
 responsible for downloading updates.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Updates Download Member Configuration</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Updates Download Member Configuration</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>[{&#39;interface&#39;: &#39;ANY&#39;, &#39;is_online&#39;: True, &#39;member&#39;: None}]
@@ -1326,7 +1328,7 @@ The name of the network view in which this IP addresses resides.</p>
 <h3>download_join_file</h3>
 <p>This function retrieves join file for the grid.
 See the file downloading sample code in the manual
-<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link-">the fileop object</a> for more information.</p>
+<a href="../../legacy-curl-samples/index.html">here</a> and <a href="#migrated-reference">the fileop object</a> for more information.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>None</strong></p>
@@ -1462,7 +1464,7 @@ Indicates whether the sub-grid is currently disabled (true) or not (false)</p>
 <p><strong>discovery_sync_disabled</strong> ( Bool. )
 Indicates if this subgrid have discovery service enabled.</p>
 <p><strong>file_token</strong> ( String. ). This parameter is mandatory.
-The token returned by <a href="#legacy-link-#fileop-uploadinit">the uploadinit function call in object fileop</a>.</p>
+The token returned by <a href="#migrated-reference">the uploadinit function call in object fileop</a>.</p>
 <p><strong>grid_name</strong> ( String. )
 The name of the managed Grid cluster.</p>
 <p><strong>join_token</strong> ( String. ). This parameter is mandatory.
@@ -1607,7 +1609,7 @@ The source IP address of the query.         If the ‘source_ip’ field is not 
 <section id="requestrestartservicestatus">
 <h3>requestrestartservicestatus</h3>
 <p>Use this function to request the Grid service status.
-This function will refresh <a href="#legacy-link-">the restartservicestatus object</a>.</p>
+This function will refresh <a href="#migrated-reference">the restartservicestatus object</a>.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” )
@@ -1690,7 +1692,7 @@ external backup syslog server.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>member</strong> ( String. )
 The member for testing the connection.</p>
-<p><strong>syslog_backup_server</strong> ( A/An <a href="/reference/structs/">External syslog backup server</a> struct. ). This parameter is mandatory.
+<p><strong>syslog_backup_server</strong> ( A/An <a href="../../structs/index.html">External syslog backup server</a> struct. ). This parameter is mandatory.
 The syslog backup server for testing the connection.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>result</strong> ( String. Valid values are: “CANNOT_CONNECT”, “TEST_OK” )
@@ -1701,7 +1703,7 @@ The result of connection testing to the syslog server.</p>
 <p>Use this function to test a connection to the syslog server.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
-<p><strong>syslog_server</strong> ( A/An <a href="/reference/structs/">Syslog server</a> struct. ). This parameter is mandatory.
+<p><strong>syslog_server</strong> ( A/An <a href="../../structs/index.html">Syslog server</a> struct. ). This parameter is mandatory.
 The syslog server for testing the connection.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>result</strong> ( String. Valid values are: “CANNOT_CONNECT”, “TEST_OK”, “CERTIFICATE_IS_NOT_VALID” )
@@ -1712,7 +1714,7 @@ The result of connection testing to the syslog server.</p>
 <p>This function provides control over the Grid upgrade.
 The upgrade process normally is as follows:
 1) Upload the upgrade file
-using <a href="#legacy-link-#fileop-set-upgrade-file">the set_upgrade_file function call in object fileop</a>
+using <a href="#migrated-reference">the set_upgrade_file function call in object fileop</a>
 2) call this function with ‘action’ set to ‘UPLOAD’,
 this will prepare the uploaded file for deployment
 3) call this function with ‘action’ set to
@@ -1748,7 +1750,7 @@ the server that is not assigning the keys.</p>
 <p><strong>token</strong> ( String. ). This parameter is mandatory.
 The token returned by the uploadinit function call.</p>
 <p><strong>Output fields</strong></p>
-<p><strong>keys</strong> ( A/An <a href="#legacy-link-">kerberoskey</a> object array. )
+<p><strong>keys</strong> ( A/An <a href="#migrated-reference">kerberoskey</a> object array. )
 The list of GSS-TSIG keys uploaded to the appliance.</p>
 </section>
 <section id="validatecertificates">
@@ -1759,7 +1761,7 @@ from /<WAPI_PASSWORD>/security/certs with openssl</p>
 <p><strong>Input fields</strong></p>
 <p><strong>None</strong></p>
 <p><strong>Output fields</strong></p>
-<p><strong>complete_verification_result</strong> ( A/An <a href="/reference/structs/">Openssl verification result for one certificate</a> struct array. )
+<p><strong>complete_verification_result</strong> ( A/An <a href="../../structs/index.html">Openssl verification result for one certificate</a> struct array. )
 An array for storing certificates serials/filenames
 and openssl messages.</p>
 </section>
@@ -2213,11 +2215,19 @@ and openssl messages.</p>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

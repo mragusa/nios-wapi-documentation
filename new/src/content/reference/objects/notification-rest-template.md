@@ -4,7 +4,7 @@ title: "notification:rest:template : The notification REST template object."
 objectName: "notification:rest:template"
 objectTitle: "The notification REST template object"
 description: "The notification REST template object represents settings of particular REST API template."
-sourcePath: "current/10.113.21.71/wapidoc/objects/notification.rest.template.html"
+sourcePath: "objects/notification.rest.template.html"
 permalink: "/reference/objects/notification-rest-template/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-253-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-python-tab" data-language="python" hidden>
+<div id="tabs-253-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-253-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-bash-tab" data-language="bash" hidden>
+<div id="tabs-253-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-253-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-253-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -182,7 +182,7 @@ b25lLnRlbXBsYXRlX3Jlc3RhcGkkc2V0dmVjdG9y:setvector</p>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

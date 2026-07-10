@@ -4,7 +4,7 @@ title: "distributionschedule : Distribution schedule object."
 objectName: "distributionschedule"
 objectTitle: "Distribution schedule object"
 description: "Distributing the software upgrade files involves unpacking the software files and loading the new software. When you distribute the files, the NIOS appliance loads the new software code into an alternative disk partition that overwrites any previously saved version of existing code. Therefore, starting the distribution disables the appliance from reverting to a release prior to the current version. The Grid Master distributes the software upgrade to each member in the Grid including itself."
-sourcePath: "current/10.113.21.71/wapidoc/objects/distributionschedule.html"
+sourcePath: "objects/distributionschedule.html"
 permalink: "/reference/objects/distributionschedule/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-72-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-python-tab" data-language="python" hidden>
+<div id="tabs-72-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-72-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-bash-tab" data-language="bash" hidden>
+<div id="tabs-72-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-72-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-72-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -195,7 +195,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:distribution</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

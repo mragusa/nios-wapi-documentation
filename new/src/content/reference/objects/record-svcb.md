@@ -4,7 +4,7 @@ title: "record:svcb : DNS SVCB record object."
 objectName: "record:svcb"
 objectTitle: "DNS SVCB record object"
 description: "The SVCB DNS RR type (RR type 64) is used to locate alternative endpoints for a service. For further details see RFC-9460."
-sourcePath: "current/10.113.21.71/wapidoc/objects/record.svcb.html"
+sourcePath: "objects/record.svcb.html"
 permalink: "/reference/objects/record-svcb/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-356-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-python-tab" data-language="python" hidden>
+<div id="tabs-356-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-356-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-bash-tab" data-language="bash" hidden>
+<div id="tabs-356-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-356-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-356-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-357-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-python-tab" data-language="python" hidden>
+<div id="tabs-357-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-357-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-bash-tab" data-language="bash" hidden>
+<div id="tabs-357-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-357-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-357-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -608,7 +608,7 @@ indicates that the record should not be cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#record-svcb-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

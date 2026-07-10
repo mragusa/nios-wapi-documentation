@@ -4,7 +4,7 @@ title: "nsgroup:stubmember : Stub Member Name Server Group object."
 objectName: "nsgroup:stubmember"
 objectTitle: "Stub Member Name Server Group object"
 description: "The Stub Member Name Server Group provides stub servers configuration for stub zones."
-sourcePath: "current/10.113.21.71/wapidoc/objects/nsgroup.stubmember.html"
+sourcePath: "objects/nsgroup.stubmember.html"
 permalink: "/reference/objects/nsgroup-stubmember/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-264-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-python-tab" data-language="python" hidden>
+<div id="tabs-264-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-264-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-bash-tab" data-language="bash" hidden>
+<div id="tabs-264-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-264-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-264-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-265-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-python-tab" data-language="python" hidden>
+<div id="tabs-265-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-265-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-bash-tab" data-language="bash" hidden>
+<div id="tabs-265-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-265-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-265-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

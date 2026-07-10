@@ -4,7 +4,7 @@ title: "dtc:monitor:snmp : DTC SNMP monitor object."
 objectName: "dtc:monitor:snmp"
 objectTitle: "DTC SNMP monitor object"
 description: "The DTC SNMP Health Monitor determines the health of SNMP servers, such as SNMP Proxies and Session Border Controllers, and SNMP gateways by issuing SNMP options to a server and examining the response sent by the server. The service is considered available if the returned response matches the expected response."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.monitor.snmp.html"
+sourcePath: "objects/dtc.monitor.snmp.html"
 permalink: "/reference/objects/dtc-monitor-snmp/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-89-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-python-tab" data-language="python" hidden>
+<div id="tabs-89-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-89-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-bash-tab" data-language="bash" hidden>
+<div id="tabs-89-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-89-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-89-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-90-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-python-tab" data-language="python" hidden>
+<div id="tabs-90-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-90-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-bash-tab" data-language="bash" hidden>
+<div id="tabs-90-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-90-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-90-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

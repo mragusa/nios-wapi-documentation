@@ -4,7 +4,7 @@ title: "recordnamepolicy : Record name policy object."
 objectName: "recordnamepolicy"
 objectTitle: "Record name policy object"
 description: "You can enforce naming policy for the hostnames of A, AAAA, Host, MX, NS and bulk host records based on user-defined or default patterns. For MX and NS records, the hostname restrictions apply to the text in the RDATA field of the resource record name. Records that you created before you enabled the hostname checking policy need not to comply with the hostname restriction that you specify."
-sourcePath: "current/10.113.21.71/wapidoc/objects/recordnamepolicy.html"
+sourcePath: "objects/recordnamepolicy.html"
 permalink: "/reference/objects/recordnamepolicy/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-364-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-python-tab" data-language="python" hidden>
+<div id="tabs-364-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-364-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-bash-tab" data-language="bash" hidden>
+<div id="tabs-364-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-364-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-364-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-364-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-365-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-python-tab" data-language="python" hidden>
+<div id="tabs-365-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-365-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-bash-tab" data-language="bash" hidden>
+<div id="tabs-365-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-365-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-365-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-365-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -265,7 +265,7 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:Default</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>

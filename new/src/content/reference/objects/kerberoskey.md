@@ -4,7 +4,7 @@ title: "kerberoskey : Kerberos key object."
 objectName: "kerberoskey"
 objectTitle: "Kerberos key object"
 description: "GSS-TSIG (Generic Security Service Algorithm for Secret Key Transaction) is used to authenticate DDNS updates. It is a modified form of TSIG authentication that uses Kerberos v5 authentication system."
-sourcePath: "current/10.113.21.71/wapidoc/objects/kerberoskey.html"
+sourcePath: "objects/kerberoskey.html"
 permalink: "/reference/objects/kerberoskey/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-203-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-203-python-tab" data-language="python" hidden>
+<div id="tabs-203-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-203-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-203-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-203-bash-tab" data-language="bash" hidden>
+<div id="tabs-203-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-203-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-203-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-203-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-203-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-203-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST

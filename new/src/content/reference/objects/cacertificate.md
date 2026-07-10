@@ -4,7 +4,7 @@ title: "cacertificate : CA Certificate object."
 objectName: "cacertificate"
 objectTitle: "CA Certificate object"
 description: "An CA Certificate object represents a CA certificate description."
-sourcePath: "current/10.113.21.71/wapidoc/objects/cacertificate.html"
+sourcePath: "objects/cacertificate.html"
 permalink: "/reference/objects/cacertificate/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-35-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-35-python-tab" data-language="python" hidden>
+<div id="tabs-35-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-35-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-35-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-35-bash-tab" data-language="bash" hidden>
+<div id="tabs-35-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-35-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-35-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-35-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-35-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-35-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -178,7 +178,7 @@ following components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

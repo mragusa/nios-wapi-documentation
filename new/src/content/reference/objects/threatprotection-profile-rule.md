@@ -4,7 +4,7 @@ title: "threatprotection:profile:rule : Threat Protection Profile Rule object."
 objectName: "threatprotection:profile:rule"
 objectTitle: "Threat Protection Profile Rule object"
 description: "This object provides information about the Threat protection profile rule settings."
-sourcePath: "current/10.113.21.71/wapidoc/objects/threatprotection.profile.rule.html"
+sourcePath: "objects/threatprotection.profile.rule.html"
 permalink: "/reference/objects/threatprotection-profile-rule/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-423-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-423-python-tab" data-language="python" hidden>
+<div id="tabs-423-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-423-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-423-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-423-bash-tab" data-language="bash" hidden>
+<div id="tabs-423-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-423-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-423-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-423-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-423-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-423-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -179,7 +179,7 @@ the following components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
@@ -205,7 +205,7 @@ config</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>config is associated with the field <a href="#legacy-link-#threatprotection-profile-rule-use-config">use_config</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>config is associated with the field <a href="#legacy-link">use_config</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="disable">
 <h3>disable</h3>
@@ -222,7 +222,7 @@ disable</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>disable is associated with the field <a href="#legacy-link-#threatprotection-profile-rule-use-disable">use_disable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>disable is associated with the field <a href="#legacy-link">use_disable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="profile">
 <h3>profile</h3>

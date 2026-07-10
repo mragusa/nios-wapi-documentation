@@ -4,7 +4,7 @@ title: "discovery:deviceneighbor : Device Neighbor object."
 objectName: "discovery:deviceneighbor"
 objectTitle: "Device Neighbor object"
 description: "The neighbor associated with the device discovered by Network Automation."
-sourcePath: "current/10.113.21.71/wapidoc/objects/discovery.deviceneighbor.html"
+sourcePath: "objects/discovery.deviceneighbor.html"
 permalink: "/reference/objects/discovery-deviceneighbor/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-62-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-python-tab" data-language="python" hidden>
+<div id="tabs-62-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-62-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-bash-tab" data-language="bash" hidden>
+<div id="tabs-62-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-62-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-62-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -190,7 +190,7 @@ following components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

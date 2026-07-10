@@ -4,7 +4,7 @@ title: "dtc:record:aaaa : DTC AAAA Record object."
 objectName: "dtc:record:aaaa"
 objectTitle: "DTC AAAA Record object"
 description: "A DTC AAAA object represents a DNS Traffic Control IPv6 Address (DTC AAAA) resource record. This resource record specifies mapping from domain name to IPv6 address."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.record.aaaa.html"
+sourcePath: "objects/dtc.record.aaaa.html"
 permalink: "/reference/objects/dtc-record-aaaa/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-98-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-python-tab" data-language="python" hidden>
+<div id="tabs-98-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-98-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-bash-tab" data-language="bash" hidden>
+<div id="tabs-98-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-98-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-98-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-99-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-python-tab" data-language="python" hidden>
+<div id="tabs-99-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-99-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-bash-tab" data-language="bash" hidden>
+<div id="tabs-99-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-99-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-99-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -261,7 +261,7 @@ following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
@@ -405,7 +405,7 @@ ttl</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#dtc-record-aaaa-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

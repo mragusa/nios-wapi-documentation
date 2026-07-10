@@ -4,7 +4,7 @@ title: "sharedrecord:mx : DNS Shared MX record object."
 objectName: "sharedrecord:mx"
 objectTitle: "DNS Shared MX record object"
 description: "A shared MX (mail exchanger) record is similar to a regular MX record. It maps a domain name to a mail exchanger. The difference is that a shared MX record should be added to a shared record group. If the shared record group is associated with other zones, the shared MX record is shared among these zones."
-sourcePath: "current/10.113.21.71/wapidoc/objects/sharedrecord.mx.html"
+sourcePath: "objects/sharedrecord.mx.html"
 permalink: "/reference/objects/sharedrecord-mx/index.html"
 ---
 
@@ -58,7 +58,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-389-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-python-tab" data-language="python" hidden>
+<div id="tabs-389-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-python-tab" data-language="python">
 
 ```python
 import os
@@ -83,7 +83,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-389-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-bash-tab" data-language="bash" hidden>
+<div id="tabs-389-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -102,7 +102,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-389-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-389-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -146,7 +146,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-390-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-python-tab" data-language="python" hidden>
+<div id="tabs-390-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +170,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-390-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-bash-tab" data-language="bash" hidden>
+<div id="tabs-390-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +187,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-390-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-390-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -494,7 +494,7 @@ cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#sharedrecord-mx-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

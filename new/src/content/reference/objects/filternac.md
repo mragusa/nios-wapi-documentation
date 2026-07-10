@@ -4,7 +4,7 @@ title: "filternac : DHCP NAC Filter object."
 objectName: "filternac"
 objectTitle: "DHCP NAC Filter object"
 description: "If NAC authentication is configured, the appliance receives authentication responses from NAC authentication servers, and it grants or denies a lease request if the authentication response matches conditions defined by the NAC filters."
-sourcePath: "current/10.113.21.71/wapidoc/objects/filternac.html"
+sourcePath: "objects/filternac.html"
 permalink: "/reference/objects/filternac/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-123-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-123-python-tab" data-language="python" hidden>
+<div id="tabs-123-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-123-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-123-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-123-bash-tab" data-language="bash" hidden>
+<div id="tabs-123-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-123-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-123-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-123-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-123-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-123-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-124-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-python-tab" data-language="python" hidden>
+<div id="tabs-124-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-124-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-bash-tab" data-language="bash" hidden>
+<div id="tabs-124-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-124-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-124-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

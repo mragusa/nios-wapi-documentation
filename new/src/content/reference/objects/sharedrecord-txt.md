@@ -4,7 +4,7 @@ title: "sharedrecord:txt : DNS Shared TXT record object."
 objectName: "sharedrecord:txt"
 objectTitle: "DNS Shared TXT record object"
 description: "A shared TXT (text) record is similar to a regular TXT record. It contains supplemental information for a host. SPF (Sender Policy Framework) records are specialized TXT records that identify the servers that send mail from a domain. The difference is that a shared TXT record should be added to a shared record group. If the shared record group is associated with other zones, the shared TXT record is shared among these zones."
-sourcePath: "current/10.113.21.71/wapidoc/objects/sharedrecord.txt.html"
+sourcePath: "objects/sharedrecord.txt.html"
 permalink: "/reference/objects/sharedrecord-txt/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-393-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-393-python-tab" data-language="python" hidden>
+<div id="tabs-393-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-393-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-393-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-393-bash-tab" data-language="bash" hidden>
+<div id="tabs-393-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-393-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-393-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-393-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-393-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-393-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-394-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-python-tab" data-language="python" hidden>
+<div id="tabs-394-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-394-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-bash-tab" data-language="bash" hidden>
+<div id="tabs-394-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-394-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-394-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -452,7 +452,7 @@ cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link-#sharedrecord-txt-use-ttl">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-ttl">
 <h3>use_ttl</h3>

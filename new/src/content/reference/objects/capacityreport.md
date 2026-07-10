@@ -4,7 +4,7 @@ title: "capacityreport : Grid member capacity report object."
 objectName: "capacityreport"
 objectTitle: "Grid member capacity report object"
 description: "The capacity report object provides information about the object count, interface count, and other memory usage statistics for a Grid member."
-sourcePath: "current/10.113.21.71/wapidoc/objects/capacityreport.html"
+sourcePath: "objects/capacityreport.html"
 permalink: "/reference/objects/capacityreport/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-36-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-python-tab" data-language="python" hidden>
+<div id="tabs-36-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-36-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-bash-tab" data-language="bash" hidden>
+<div id="tabs-36-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-36-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-36-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -182,7 +182,7 @@ following components:</p>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

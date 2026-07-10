@@ -4,7 +4,7 @@ title: "zone_rp : DNS Response Policy Zone object."
 objectName: "zone_rp"
 objectTitle: "DNS Response Policy Zone object"
 description: "DNS RPZs (Response Policy Zones), a technology developed by ISC (Internet System Consortium) for allowing reputable sources to dynamically communicate domain name reputation so you can implement policy controls for DNS lookups. You can configure RPZs and define RPZ rules to block DNS resolution for malicious or unauthorized domain names, or redirect clients to a walled garden by substituting responses. You can assign actions to RPZ rules. For example, abc.com can have an action of pass thru or substitute (domain) with the domain xyz.com. You can also configure a Grid member to act as a lead secondary that receives RPZ updates from external reputation sources and redistributes the updates to other Grid members."
-sourcePath: "current/10.113.21.71/wapidoc/objects/zone_rp.html"
+sourcePath: "objects/zone_rp.html"
 permalink: "/reference/objects/zone-rp/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-450-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-python-tab" data-language="python" hidden>
+<div id="tabs-450-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-450-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-bash-tab" data-language="bash" hidden>
+<div id="tabs-450-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-450-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-450-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-451-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-python-tab" data-language="python" hidden>
+<div id="tabs-451-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-451-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-bash-tab" data-language="bash" hidden>
+<div id="tabs-451-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-451-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-451-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -266,7 +266,7 @@ the following components:</p>
 <h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 </section>
@@ -559,7 +559,7 @@ When this is set to False, the logging is disabled.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>log_rpz is associated with the field <a href="#legacy-link-#zone-rp-use-log-rpz">use_log_rpz</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>log_rpz is associated with the field <a href="#legacy-link">use_log_rpz</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="mask-prefix">
 <h3>mask_prefix</h3>
@@ -724,7 +724,7 @@ record_name_policy</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>record_name_policy is associated with the field <a href="#legacy-link-#zone-rp-use-record-name-policy">use_record_name_policy</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>record_name_policy is associated with the field <a href="#legacy-link">use_record_name_policy</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="rpz-drop-ip-rule-enabled">
 <h3>rpz_drop_ip_rule_enabled</h3>
@@ -742,7 +742,7 @@ less than the specified minimum prefix length.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_enabled is associated with the field <a href="#legacy-link-#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_drop_ip_rule_enabled is associated with the field <a href="#legacy-link">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="rpz-drop-ip-rule-min-prefix-length-ipv4">
 <h3>rpz_drop_ip_rule_min_prefix_length_ipv4</h3>
@@ -761,7 +761,7 @@ minimum IPv4 prefix length.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="#legacy-link-#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="#legacy-link">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="rpz-drop-ip-rule-min-prefix-length-ipv6">
 <h3>rpz_drop_ip_rule_min_prefix_length_ipv6</h3>
@@ -780,7 +780,7 @@ minimum IPv6 prefix length.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="#legacy-link-#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="#legacy-link">use_rpz_drop_ip_rule</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="rpz-last-updated-time">
 <h3>rpz_last_updated_time</h3>
@@ -945,7 +945,7 @@ This value is the number of seconds that data is cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_default_ttl is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_default_ttl is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-email">
 <h3>soa_email</h3>
@@ -964,7 +964,7 @@ This value can be in unicode format.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_email is associated with the field <a href="#legacy-link-#zone-rp-use-soa-email">use_soa_email</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_email is associated with the field <a href="#legacy-link">use_soa_email</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-expire">
 <h3>soa_expire</h3>
@@ -984,7 +984,7 @@ one week.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_expire is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_expire is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-negative-ttl">
 <h3>soa_negative_ttl</h3>
@@ -1003,7 +1003,7 @@ Not Respond” responses.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_negative_ttl is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_negative_ttl is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-refresh">
 <h3>soa_refresh</h3>
@@ -1022,7 +1022,7 @@ is current, and retrieve fresh data if it is not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_refresh is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_refresh is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-retry">
 <h3>soa_retry</h3>
@@ -1041,7 +1041,7 @@ failure between the two servers occurs.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>soa_retry is associated with the field <a href="#legacy-link-#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>soa_retry is associated with the field <a href="#legacy-link">use_grid_zone_timer</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="soa-serial-number">
 <h3>soa_serial_number</h3>

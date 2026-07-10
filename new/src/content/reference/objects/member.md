@@ -4,7 +4,7 @@ title: "member : Member object."
 objectName: "member"
 objectTitle: "Member object"
 description: "This object represents the Infoblox Grid Member. Support for the Liquid Crystal Display (LCD) fields lcd_input and use_lcd_input has been deprecated from NIOS 9.0.4 onwards."
-sourcePath: "current/10.113.21.71/wapidoc/objects/member.html"
+sourcePath: "objects/member.html"
 permalink: "/reference/objects/member/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-215-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-python-tab" data-language="python" hidden>
+<div id="tabs-215-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-215-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-bash-tab" data-language="bash" hidden>
+<div id="tabs-215-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-215-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-215-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-215-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-216-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-python-tab" data-language="python" hidden>
+<div id="tabs-216-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-216-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-bash-tab" data-language="bash" hidden>
+<div id="tabs-216-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-216-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-216-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -348,7 +348,7 @@ automated_traffic_capture_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>automated_traffic_capture_setting is associated with the field <a href="#legacy-link-#member-use-automated-traffic-capture">use_automated_traffic_capture</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>automated_traffic_capture_setting is associated with the field <a href="#legacy-link">use_automated_traffic_capture</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bgp-as">
 <h3>bgp_as</h3>
@@ -462,7 +462,7 @@ dns_resolver_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>dns_resolver_setting is associated with the field <a href="#legacy-link-#member-use-dns-resolver-setting">use_dns_resolver_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dns_resolver_setting is associated with the field <a href="#legacy-link">use_dns_resolver_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="dscp">
 <h3>dscp</h3>
@@ -479,7 +479,7 @@ dscp</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>dscp is associated with the field <a href="#legacy-link-#member-use-dscp">use_dscp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>dscp is associated with the field <a href="#legacy-link">use_dscp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="email-setting">
 <h3>email_setting</h3>
@@ -502,7 +502,7 @@ email_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>email_setting is associated with the field <a href="#legacy-link-#member-use-email-setting">use_email_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>email_setting is associated with the field <a href="#legacy-link">use_email_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-ha">
 <h3>enable_ha</h3>
@@ -537,7 +537,7 @@ enable_lom</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_lom is associated with the field <a href="#legacy-link-#member-use-enable-lom">use_enable_lom</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_lom is associated with the field <a href="#legacy-link">use_enable_lom</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-member-redirect">
 <h3>enable_member_redirect</h3>
@@ -555,7 +555,7 @@ Grid Master or not.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_member_redirect is associated with the field <a href="#legacy-link-#member-use-enable-member-redirect">use_enable_member_redirect</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_member_redirect is associated with the field <a href="#legacy-link">use_enable_member_redirect</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-ro-api-access">
 <h3>enable_ro_api_access</h3>
@@ -611,7 +611,7 @@ external_syslog_backup_servers</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>external_syslog_backup_servers is associated with the field <a href="#legacy-link-#member-use-external-syslog-backup-servers">use_external_syslog_backup_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>external_syslog_backup_servers is associated with the field <a href="#legacy-link">use_external_syslog_backup_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="external-syslog-server-enable">
 <h3>external_syslog_server_enable</h3>
@@ -628,7 +628,7 @@ external_syslog_server_enable</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>external_syslog_server_enable is associated with the field <a href="#legacy-link-#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>external_syslog_server_enable is associated with the field <a href="#legacy-link">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ha-cloud-platform">
 <h3>ha_cloud_platform</h3>
@@ -1069,7 +1069,7 @@ remote location using an SSH (Secure Shell) v2 client.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>remote_console_access_enable is associated with the field <a href="#legacy-link-#member-use-remote-console-access-enable">use_remote_console_access_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>remote_console_access_enable is associated with the field <a href="#legacy-link">use_remote_console_access_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="router-id">
 <h3>router_id</h3>
@@ -1150,7 +1150,7 @@ snmp_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>snmp_setting is associated with the field <a href="#legacy-link-#member-use-snmp-setting">use_snmp_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>snmp_setting is associated with the field <a href="#legacy-link">use_snmp_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="static-routes">
 <h3>static_routes</h3>
@@ -1184,7 +1184,7 @@ support_access_enable</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>support_access_enable is associated with the field <a href="#legacy-link-#member-use-support-access-enable">use_support_access_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>support_access_enable is associated with the field <a href="#legacy-link">use_support_access_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="support-access-info">
 <h3>support_access_info</h3>
@@ -1217,7 +1217,7 @@ syslog_proxy_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>syslog_proxy_setting is associated with the field <a href="#legacy-link-#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>syslog_proxy_setting is associated with the field <a href="#legacy-link">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="syslog-servers">
 <h3>syslog_servers</h3>
@@ -1236,7 +1236,7 @@ syslog_servers</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>syslog_servers is associated with the field <a href="#legacy-link-#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>syslog_servers is associated with the field <a href="#legacy-link">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="syslog-size">
 <h3>syslog_size</h3>
@@ -1253,7 +1253,7 @@ syslog_size</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>syslog_size is associated with the field <a href="#legacy-link-#member-use-syslog-proxy-setting">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>syslog_size is associated with the field <a href="#legacy-link">use_syslog_proxy_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="threshold-traps">
 <h3>threshold_traps</h3>
@@ -1271,7 +1271,7 @@ The user can only change the values for each trap or remove traps.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>threshold_traps is associated with the field <a href="#legacy-link-#member-use-threshold-traps">use_threshold_traps</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>threshold_traps is associated with the field <a href="#legacy-link">use_threshold_traps</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="time-zone">
 <h3>time_zone</h3>
@@ -1289,7 +1289,7 @@ the time zone, such as “Asia/Kolkata”.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>time_zone is associated with the field <a href="#legacy-link-#member-use-time-zone">use_time_zone</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>time_zone is associated with the field <a href="#legacy-link">use_time_zone</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="traffic-capture-auth-dns-setting">
 <h3>traffic_capture_auth_dns_setting</h3>
@@ -1310,7 +1310,7 @@ thresholds for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_auth_dns_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-auth-dns">use_traffic_capture_auth_dns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_auth_dns_setting is associated with the field <a href="#legacy-link">use_traffic_capture_auth_dns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="traffic-capture-chr-setting">
 <h3>traffic_capture_chr_setting</h3>
@@ -1330,7 +1330,7 @@ for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_chr_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-chr">use_traffic_capture_chr</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_chr_setting is associated with the field <a href="#legacy-link">use_traffic_capture_chr</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="traffic-capture-qps-setting">
 <h3>traffic_capture_qps_setting</h3>
@@ -1350,7 +1350,7 @@ for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_qps_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-qps">use_traffic_capture_qps</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_qps_setting is associated with the field <a href="#legacy-link">use_traffic_capture_qps</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="traffic-capture-rec-dns-setting">
 <h3>traffic_capture_rec_dns_setting</h3>
@@ -1372,7 +1372,7 @@ for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_rec_dns_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-rec-dns">use_traffic_capture_rec_dns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_rec_dns_setting is associated with the field <a href="#legacy-link">use_traffic_capture_rec_dns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="traffic-capture-rec-queries-setting">
 <h3>traffic_capture_rec_queries_setting</h3>
@@ -1392,7 +1392,7 @@ recursive queries for automated traffic capture.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>traffic_capture_rec_queries_setting is associated with the field <a href="#legacy-link-#member-use-traffic-capture-rec-queries">use_traffic_capture_rec_queries</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>traffic_capture_rec_queries_setting is associated with the field <a href="#legacy-link">use_traffic_capture_rec_queries</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="trap-notifications">
 <h3>trap_notifications</h3>
@@ -1409,7 +1409,7 @@ trap_notifications</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>trap_notifications is associated with the field <a href="#legacy-link-#member-use-trap-notifications">use_trap_notifications</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>trap_notifications is associated with the field <a href="#legacy-link">use_trap_notifications</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="upgrade-group">
 <h3>upgrade_group</h3>
@@ -1836,7 +1836,7 @@ the Grid member.</p>
 <section id="requestrestartservicestatus">
 <h3>requestrestartservicestatus</h3>
 <p>Use this function to request the Member service status.
-This function will refresh <a href="#legacy-link-">the restartservicestatus object</a>.</p>
+This function will refresh <a href="#legacy-link">the restartservicestatus object</a>.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” )

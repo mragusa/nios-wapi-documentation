@@ -4,7 +4,7 @@ title: "rangetemplate : DHCP Range template object."
 objectName: "rangetemplate"
 objectTitle: "DHCP Range template object"
 description: "The range template used to create a range objects in a quick and consistant way. Range object created from a range template will inherit most properties defined in range template object so most of the range template properties are the same as the range object properties."
-sourcePath: "current/10.113.21.71/wapidoc/objects/rangetemplate.html"
+sourcePath: "objects/rangetemplate.html"
 permalink: "/reference/objects/rangetemplate/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-286-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-286-python-tab" data-language="python" hidden>
+<div id="tabs-286-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-286-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-286-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-286-bash-tab" data-language="bash" hidden>
+<div id="tabs-286-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-286-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-286-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-286-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-286-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-286-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-287-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-287-python-tab" data-language="python" hidden>
+<div id="tabs-287-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-287-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-287-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-287-bash-tab" data-language="bash" hidden>
+<div id="tabs-287-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-287-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-287-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-287-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-287-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-287-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -312,7 +312,7 @@ DHCPREQUEST messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#rangetemplate-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#legacy-link">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -332,7 +332,7 @@ host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#rangetemplate-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#legacy-link">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="cloud-api-compatible">
 <h3>cloud_api_compatible</h3>
@@ -389,7 +389,7 @@ DDNS updates for this range.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#rangetemplate-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-generate-hostname">
 <h3>ddns_generate_hostname</h3>
@@ -408,7 +408,7 @@ contain a hostname.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link-#rangetemplate-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_generate_hostname is associated with the field <a href="#legacy-link">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="delegated-member">
 <h3>delegated_member</h3>
@@ -457,7 +457,7 @@ requests will be denied.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#rangetemplate-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#legacy-link">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="email-list">
 <h3>email_list</h3>
@@ -475,7 +475,7 @@ e-mail messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>email_list is associated with the field <a href="#legacy-link-#rangetemplate-use-email-list">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>email_list is associated with the field <a href="#legacy-link">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-ddns">
 <h3>enable_ddns</h3>
@@ -493,7 +493,7 @@ in the same Grid, and to external DNS servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#rangetemplate-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-dhcp-thresholds">
 <h3>enable_dhcp_thresholds</h3>
@@ -510,7 +510,7 @@ enable_dhcp_thresholds</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link-#rangetemplate-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-email-warnings">
 <h3>enable_email_warnings</h3>
@@ -607,7 +607,7 @@ failover_association</dt>
 <p>The name of the failover association: the server in this
 failover association will serve the IPv4 range in case the main
 server is out of service.</p>
-<p><a href="#legacy-link-#rangetemplate-server-association-type">server_association_type</a> must be set to ‘FAILOVER’ or
+<p><a href="#legacy-link">server_association_type</a> must be set to ‘FAILOVER’ or
 ‘FAILOVER_MS’ if you want the failover association specified here
 to serve the range.</p>
 <p><strong>Type</strong></p>
@@ -695,7 +695,7 @@ the list of options the client has requested.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link-#rangetemplate-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="known-clients">
 <h3>known_clients</h3>
@@ -724,7 +724,7 @@ addresses or DHCP host entries.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>known_clients is associated with the field <a href="#legacy-link-#rangetemplate-use-known-clients">use_known_clients</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>known_clients is associated with the field <a href="#legacy-link">use_known_clients</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="lease-scavenge-time">
 <h3>lease_scavenge_time</h3>
@@ -745,7 +745,7 @@ than 86400 seconds (1 day).</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>lease_scavenge_time is associated with the field <a href="#legacy-link-#rangetemplate-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>lease_scavenge_time is associated with the field <a href="#legacy-link">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="logic-filter-rules">
 <h3>logic_filter_rules</h3>
@@ -767,7 +767,7 @@ that are written to the dhcpd configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#rangetemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="low-water-mark">
 <h3>low_water_mark</h3>
@@ -836,7 +836,7 @@ member</dt>
 <dd></dd></dl>
 
 <p>The member that will provide service for this range.</p>
-<p><a href="#legacy-link-#rangetemplate-server-association-type">server_association_type</a> needs to be set to ‘MEMBER’
+<p><a href="#legacy-link">server_association_type</a> needs to be set to ‘MEMBER’
 if you want the server specified here to serve the range.
 For searching by this field you should use a HTTP method that
 contains a body (POST or PUT) with
@@ -869,7 +869,7 @@ ms_options</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ms_options is associated with the field <a href="#legacy-link-#rangetemplate-use-ms-options">use_ms_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ms_options is associated with the field <a href="#legacy-link">use_ms_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ms-server">
 <h3>ms_server</h3>
@@ -879,7 +879,7 @@ ms_server</dt>
 <dd></dd></dl>
 
 <p>The Microsoft server that will provide service for this range.</p>
-<p><a href="#legacy-link-#rangetemplate-server-association-type">server_association_type</a> needs to be set to ‘MS_SERVER’
+<p><a href="#legacy-link">server_association_type</a> needs to be set to ‘MS_SERVER’
 if you want the server specified here to serve the range.
 For searching by this field you should use a HTTP method that
 contains a body (POST or PUT) with
@@ -953,7 +953,7 @@ of the next server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#rangetemplate-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#legacy-link">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="number-of-addresses">
 <h3>number_of_addresses</h3>
@@ -1030,7 +1030,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#rangetemplate-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -1054,7 +1054,7 @@ the update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#rangetemplate-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#legacy-link">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="recycle-leases">
 <h3>recycle_leases</h3>
@@ -1073,7 +1073,7 @@ Otherwise, the leases are permanently deleted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link-#rangetemplate-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="relay-agent-filter-rules">
 <h3>relay_agent_filter_rules</h3>
@@ -1150,7 +1150,7 @@ fixed addresses or DHCP host entries.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>unknown_clients is associated with the field <a href="#legacy-link-#rangetemplate-use-unknown-clients">use_unknown_clients</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>unknown_clients is associated with the field <a href="#legacy-link">use_unknown_clients</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="update-dns-on-lease-renewal">
 <h3>update_dns_on_lease_renewal</h3>
@@ -1168,7 +1168,7 @@ lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#rangetemplate-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-bootfile">
 <h3>use_bootfile</h3>

@@ -4,7 +4,7 @@ title: "discovery:device : Discovery Device object."
 objectName: "discovery:device"
 objectTitle: "Discovery Device object"
 description: "The devices discovered by Network Automation"
-sourcePath: "current/10.113.21.71/wapidoc/objects/discovery.device.html"
+sourcePath: "objects/discovery.device.html"
 permalink: "/reference/objects/discovery-device/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-59-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-python-tab" data-language="python" hidden>
+<div id="tabs-59-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-59-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-bash-tab" data-language="bash" hidden>
+<div id="tabs-59-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-59-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-59-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -548,7 +548,7 @@ interfaces</dt>
 
 <p>List of the device interfaces.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">discovery:deviceinterface</a> object array.</p>
+<p>A/An <a href="#legacy-link">discovery:deviceinterface</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
@@ -648,7 +648,7 @@ neighbors</dt>
 
 <p>List of the device neighbors.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link-">discovery:deviceneighbor</a> object array.</p>
+<p>A/An <a href="#legacy-link">discovery:deviceneighbor</a> object array.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
@@ -719,7 +719,7 @@ networks</dt>
 
 <p>The list of networks to which the device interfaces belong.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">network</a>, <a href="#legacy-link-">networkcontainer</a>, <a href="#legacy-link-">ipv6network</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">network</a>, <a href="#legacy-link">networkcontainer</a>, <a href="#legacy-link">ipv6network</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>

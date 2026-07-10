@@ -4,7 +4,7 @@ title: "mastergrid : Master Grid object."
 objectName: "mastergrid"
 objectTitle: "Master Grid object"
 description: "This object represents the Master Grid. The Master Grid object is automatically generated when a Grid successfully joins the Master Grid."
-sourcePath: "current/10.113.21.71/wapidoc/objects/mastergrid.html"
+sourcePath: "objects/mastergrid.html"
 permalink: "/reference/objects/mastergrid/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-211-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-python-tab" data-language="python" hidden>
+<div id="tabs-211-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-211-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-bash-tab" data-language="bash" hidden>
+<div id="tabs-211-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-211-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-211-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST

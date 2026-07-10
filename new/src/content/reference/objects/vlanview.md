@@ -4,7 +4,7 @@ title: "vlanview : VLAN View object."
 objectName: "vlanview"
 objectTitle: "VLAN View object"
 description: "WAPI object reference and examples."
-sourcePath: "current/10.113.21.71/wapidoc/objects/vlanview.html"
+sourcePath: "objects/vlanview.html"
 permalink: "/reference/objects/vlanview/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-441-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-python-tab" data-language="python" hidden>
+<div id="tabs-441-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-441-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-bash-tab" data-language="bash" hidden>
+<div id="tabs-441-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-441-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-441-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-441-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-442-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-442-python-tab" data-language="python" hidden>
+<div id="tabs-442-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-442-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-442-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-442-bash-tab" data-language="bash" hidden>
+<div id="tabs-442-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-442-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-442-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-442-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-442-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-442-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

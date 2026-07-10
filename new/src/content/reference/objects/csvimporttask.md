@@ -4,7 +4,7 @@ title: "csvimporttask : CSV Import task object."
 objectName: "csvimporttask"
 objectTitle: "CSV Import task object"
 description: "This object represents a CSV import task, if the task was created but not started by an import operation, it can be started by modifying it and assigning the value ‘START’ to the ‘action’ field."
-sourcePath: "current/10.113.21.71/wapidoc/objects/csvimporttask.html"
+sourcePath: "objects/csvimporttask.html"
 permalink: "/reference/objects/csvimporttask/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-40-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-python-tab" data-language="python" hidden>
+<div id="tabs-40-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-40-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-bash-tab" data-language="bash" hidden>
+<div id="tabs-40-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-40-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-40-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ components:</p>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
 <li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

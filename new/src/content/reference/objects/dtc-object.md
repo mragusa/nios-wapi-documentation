@@ -4,7 +4,7 @@ title: "dtc:object : DTC object."
 objectName: "dtc:object"
 objectTitle: "DTC object"
 description: "An object for all load balancer managed DTC objects."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.object.html"
+sourcePath: "objects/dtc.object.html"
 permalink: "/reference/objects/dtc-object/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-93-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-python-tab" data-language="python" hidden>
+<div id="tabs-93-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-93-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-bash-tab" data-language="bash" hidden>
+<div id="tabs-93-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-93-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-93-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ components:</p>
 <li><p>Modify (update)</p></li>
 <li><p>Permissions</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

@@ -4,7 +4,7 @@ title: "msserver : Microsoft Server object."
 objectName: "msserver"
 objectTitle: "Microsoft Server object"
 description: "This object represents the Microsoft Server."
-sourcePath: "current/10.113.21.71/wapidoc/objects/msserver.html"
+sourcePath: "objects/msserver.html"
 permalink: "/reference/objects/msserver/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-231-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-python-tab" data-language="python" hidden>
+<div id="tabs-231-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-231-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-bash-tab" data-language="bash" hidden>
+<div id="tabs-231-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-231-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-231-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-232-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-python-tab" data-language="python" hidden>
+<div id="tabs-232-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-232-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-bash-tab" data-language="bash" hidden>
+<div id="tabs-232-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-232-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-232-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -529,7 +529,7 @@ log_destination</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>log_destination is associated with the field <a href="#legacy-link-#msserver-use-log-destination">use_log_destination</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>log_destination is associated with the field <a href="#legacy-link">use_log_destination</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="log-level">
 <h3>log_level</h3>
@@ -618,7 +618,7 @@ ms_max_connection</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ms_max_connection is associated with the field <a href="#legacy-link-#msserver-use-ms-max-connection">use_ms_max_connection</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ms_max_connection is associated with the field <a href="#legacy-link">use_ms_max_connection</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ms-rpc-timeout-in-seconds">
 <h3>ms_rpc_timeout_in_seconds</h3>
@@ -635,7 +635,7 @@ ms_rpc_timeout_in_seconds</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ms_rpc_timeout_in_seconds is associated with the field <a href="#legacy-link-#msserver-use-ms-rpc-timeout-in-seconds">use_ms_rpc_timeout_in_seconds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ms_rpc_timeout_in_seconds is associated with the field <a href="#legacy-link">use_ms_rpc_timeout_in_seconds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="network-view">
 <h3>network_view</h3>

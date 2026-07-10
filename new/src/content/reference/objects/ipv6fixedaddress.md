@@ -4,7 +4,7 @@ title: "ipv6fixedaddress : DHCP IPv6 Fixed Address object."
 objectName: "ipv6fixedaddress"
 objectTitle: "DHCP IPv6 Fixed Address object"
 description: "A IPv6 fixed address is a specific IP address that a DHCP server always assigns when a lease request comes from a particular DUID/MAC of the client."
-sourcePath: "current/10.113.21.71/wapidoc/objects/ipv6fixedaddress.html"
+sourcePath: "objects/ipv6fixedaddress.html"
 permalink: "/reference/objects/ipv6fixedaddress/index.html"
 ---
 
@@ -59,7 +59,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-187-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-python-tab" data-language="python" hidden>
+<div id="tabs-187-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-python-tab" data-language="python">
 
 ```python
 import os
@@ -84,7 +84,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-187-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-bash-tab" data-language="bash" hidden>
+<div id="tabs-187-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,7 +103,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-187-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-187-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -147,7 +147,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-188-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-python-tab" data-language="python" hidden>
+<div id="tabs-188-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +172,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-188-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-bash-tab" data-language="bash" hidden>
+<div id="tabs-188-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +189,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-188-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-188-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -570,7 +570,7 @@ domain_name</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name is associated with the field <a href="#legacy-link-#ipv6fixedaddress-use-domain-name">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name is associated with the field <a href="#legacy-link">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="domain-name-servers">
 <h3>domain_name_servers</h3>
@@ -590,7 +590,7 @@ Rebind, Information-Request, and Reply messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#legacy-link-#ipv6fixedaddress-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>domain_name_servers is associated with the field <a href="#legacy-link">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="duid">
 <h3>duid</h3>
@@ -697,8 +697,8 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#ipv6network-next-available-ip">the next_available_ip function call in object ipv6network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link-#ipv6range-next-available-ip">the next_available_ip function call in object ipv6range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object ipv6network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_ip function call in object ipv6range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
@@ -842,7 +842,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#ipv6fixedaddress-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="mac-address">
 <h3>mac_address</h3>
@@ -989,7 +989,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#ipv6fixedaddress-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="preferred-lifetime">
 <h3>preferred_lifetime</h3>
@@ -1006,7 +1006,7 @@ preferred_lifetime</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link-#ipv6fixedaddress-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>preferred_lifetime is associated with the field <a href="#legacy-link">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="reserved-interface">
 <h3>reserved_interface</h3>
@@ -1244,7 +1244,7 @@ valid_lifetime</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link-#ipv6fixedaddress-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>valid_lifetime is associated with the field <a href="#legacy-link">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 </section>
 <section id="search-only-fields">

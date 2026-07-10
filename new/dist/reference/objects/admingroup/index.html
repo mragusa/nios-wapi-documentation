@@ -5,12 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>admingroup : Admin Group object. | Infoblox WAPI Docs</title>
-    <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/docs.css">
+    <link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../../assets/css/docs.css">
     <script>
       (function () {
+        document.documentElement.classList.add('js');
         try {
           var theme = localStorage.getItem('wapi-docs-theme') || 'system';
           document.documentElement.dataset.theme = theme;
@@ -24,7 +25,7 @@
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
       <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
-      <a class="brand" href="/">
+      <a class="brand" href="../../../index.html">
         <span class="brand-mark" aria-hidden="true">IB</span>
         <span>Infoblox WAPI Docs</span>
       </a>
@@ -32,6 +33,7 @@
         <label class="sr-only" for="site-search">Search documentation</label>
         <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
         <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
       </div>
       <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
     </header>
@@ -40,21 +42,21 @@
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
           <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
+          <a href="../../../getting-started/overview/index.html">Overview</a>
+          <a href="../../../getting-started/authentication/index.html">Authentication</a>
+          <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/errors/index.html">Errors</a>
+          <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../../../getting-started/object-references/index.html">Object References</a>
           <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
+          <a href="../../../workflows/networks/index.html">Networks</a>
+          <a href="../../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../../workflows/request-body-batch/index.html">Batch Requests</a>
           <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <a href="../index.html">Object Index</a>
+          <a href="../../glossary/index.html">Glossary</a>
+          <a href="../../restrictions/index.html">Restrictions</a>
         </nav>
       </aside>
 
@@ -67,7 +69,7 @@
     <dl class="endpoint-summary">
       <div><dt>Base Path</dt><dd><code>/wapi/v2.13.7/admingroup</code></dd></div>
       <div><dt>Auth</dt><dd>Basic or certificate authentication over HTTPS</dd></div>
-      <div><dt>Source</dt><dd><code>current/10.113.21.71/wapidoc/objects/admingroup.html</code></dd></div>
+      <div><dt>Source</dt><dd><code>objects/admingroup.html</code></dd></div>
     </dl>
   </header>
   <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
@@ -134,7 +136,7 @@
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup?_return_fields%2B=comment&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-8-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-python-tab" data-language="python" hidden>
+<div id="tabs-8-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -155,7 +157,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-8-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-bash-tab" data-language="bash" hidden>
+<div id="tabs-8-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -170,7 +172,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-8-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-8-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
@@ -204,7 +206,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "name": "&lt;name>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup"</span>
 </code></pre></div>
-<div id="tabs-9-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-python-tab" data-language="python" hidden>
+<div id="tabs-9-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -221,7 +223,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-9-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-bash-tab" data-language="bash" hidden>
+<div id="tabs-9-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -234,7 +236,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup"</span>
 </code></pre></div>
-<div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "name": "&lt;name>"
@@ -305,7 +307,7 @@ that are set for the group apply to all the admin accounts
 that are assigned to the group.</p>
 <section id="object-reference">
 <h2>Object Reference</h2>
-<p>References to admingroup are <a href="/getting-started/overview/">object references</a>.</p>
+<p>References to admingroup are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
 </section>
 <section id="restrictions">
 <h2>Restrictions</h2>
@@ -374,7 +376,7 @@ admin_set_commands</dt>
 <dd></dd></dl>
 <p>Admin set commands for the admin command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_admin_group_acl&#39;: False,
@@ -427,7 +429,7 @@ admin_show_commands</dt>
 <dd></dd></dl>
 <p>Admin show commands for the admin command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_admin_group_acl&#39;: False,
@@ -487,7 +489,7 @@ admin_toplevel_commands</dt>
 <dd></dd></dl>
 <p>Admin_toplevel commands for the admin command group</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Toplevel commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Toplevel commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;iostat&#39;: False,
@@ -510,7 +512,7 @@ cloud_set_commands</dt>
 <dd></dd></dl>
 <p>Cloud set commands for the cloud command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_cloud_services_portal&#39;: False,
@@ -527,7 +529,7 @@ cloud_show_commands</dt>
 <dd></dd></dl>
 <p>Cloud show commands for admin group</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;show_cloud_services_portal&#39;: False}
@@ -565,7 +567,7 @@ database_set_commands</dt>
 <dd></dd></dl>
 <p>Database show commands for admin group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_circ_txn_trace&#39;: False,
@@ -588,7 +590,7 @@ database_show_commands</dt>
 <dd></dd></dl>
 <p>Database show commands for the database command</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_backup&#39;: False,
@@ -610,7 +612,7 @@ dhcp_set_commands</dt>
 <dd></dd></dl>
 <p>Dhcp set commands for the dhcp command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_dhcpd_recv_sock_buf_size&#39;: False,
@@ -629,7 +631,7 @@ dhcp_show_commands</dt>
 <dd></dd></dl>
 <p>Dhcp show commands for the dhcp command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_dhcpd_recv_sock_buf_size&#39;: False,
@@ -676,7 +678,7 @@ dns_set_commands</dt>
 <dd></dd></dl>
 <p>Dns set commands for the dns command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_allow_query_domain&#39;: False,
@@ -706,7 +708,7 @@ dns_show_commands</dt>
 <dd></dd></dl>
 <p>Dns show commands for the dns command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_allow_query_domain&#39;: False,
@@ -738,7 +740,7 @@ dns_toplevel_commands</dt>
 <dd></dd></dl>
 <p>Dns toplevel commands for the dns command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Toplevel commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Toplevel commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;ddns_add&#39;: False,
@@ -757,7 +759,7 @@ docker_set_commands</dt>
 <dd></dd></dl>
 <p>Docker set commands for the dcoker command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;set_docker_bridge&#39;: False}
@@ -773,7 +775,7 @@ docker_show_commands</dt>
 <dd></dd></dl>
 <p>Docker show commands for the dcoker command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;show_docker_bridge&#39;: False}
@@ -818,14 +820,14 @@ extattrs</dt>
 <dd></dd></dl>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Type</strong></p>
 <p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 <p><strong>Create</strong></p>
 <p>The default value is <em>empty</em>.</p>
 <p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
 </section>
 <section id="grid-set-commands">
 <h3>grid_set_commands</h3>
@@ -835,7 +837,7 @@ grid_set_commands</dt>
 <dd></dd></dl>
 <p>Grid set commands for the grid command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_default_revert_window&#39;: False,
@@ -858,7 +860,7 @@ grid_show_commands</dt>
 <dd></dd></dl>
 <p>Show commands for the grid command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;show_token&#39;: False}
@@ -874,7 +876,7 @@ inactivity_lockout_setting</dt>
 <dd></dd></dl>
 <p>The Admin group inactivity lockout settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Inactivity Lockout settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Inactivity Lockout settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;account_inactivity_lockout_enable&#39;: False,
@@ -886,7 +888,7 @@ inactivity_lockout_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>inactivity_lockout_setting is associated with the field <a href="#legacy-link-#admingroup-use-account-inactivity-lockout-enable">use_account_inactivity_lockout_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>inactivity_lockout_setting is associated with the field <a href="#migrated-reference">use_account_inactivity_lockout_enable</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="licensing-set-commands">
 <h3>licensing_set_commands</h3>
@@ -896,7 +898,7 @@ licensing_set_commands</dt>
 <dd></dd></dl>
 <p>Set commands for the licensing command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_license&#39;: False,
@@ -914,7 +916,7 @@ licensing_show_commands</dt>
 <dd></dd></dl>
 <p>Show commands for the licensing command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_license&#39;: False,
@@ -933,7 +935,7 @@ lockout_setting</dt>
 <p>This struct specifies security policy settings
 in admin group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">lockout_setting</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">lockout_setting</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
@@ -944,7 +946,7 @@ in admin group.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>lockout_setting is associated with the field <a href="#legacy-link-#admingroup-use-lockout-setting">use_lockout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>lockout_setting is associated with the field <a href="#migrated-reference">use_lockout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="machine-control-toplevel-commands">
 <h3>machine_control_toplevel_commands</h3>
@@ -954,7 +956,7 @@ machine_control_toplevel_commands</dt>
 <dd></dd></dl>
 <p>Machine control toplevel commands for the machine control command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Toplevel commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Toplevel commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;reboot&#39;: False, &#39;reset&#39;: False, &#39;restart&#39;: False, &#39;shutdown&#39;: False}
@@ -992,7 +994,7 @@ networking_set_commands</dt>
 <dd></dd></dl>
 <p>Set commands for the networking command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_connection_limit&#39;: False,
@@ -1026,7 +1028,7 @@ networking_show_commands</dt>
 <dd></dd></dl>
 <p>Show commands for the networking command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_connection_limit&#39;: False,
@@ -1069,7 +1071,7 @@ password_setting</dt>
 <dd></dd></dl>
 <p>The Admin Group password settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Password settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Password settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;expire_days&#39;: 30, &#39;expire_enable&#39;: False, &#39;reminder_days&#39;: 15}
@@ -1077,7 +1079,7 @@ password_setting</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>password_setting is associated with the field <a href="#legacy-link-#admingroup-use-password-setting">use_password_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>password_setting is associated with the field <a href="#migrated-reference">use_password_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
 </section>
 <section id="roles">
 <h3>roles</h3>
@@ -1104,7 +1106,7 @@ saml_setting</dt>
 <dd></dd></dl>
 <p>The Admin Group SAML settings.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SAML settings</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">SAML settings</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;auto_create_user&#39;: False, &#39;persist_auto_created_user&#39;: False}
@@ -1120,7 +1122,7 @@ security_set_commands</dt>
 <dd></dd></dl>
 <p>Set commands for the security command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_adp&#39;: False,
@@ -1150,7 +1152,7 @@ security_show_commands</dt>
 <dd></dd></dl>
 <p>Show commands for the security command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_cc_mode&#39;: False,
@@ -1195,7 +1197,7 @@ trouble_shooting_toplevel_commands</dt>
 <dd></dd></dl>
 <p>Toplevel commands for the troubleshooting command group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Toplevel commands</a> struct.</p>
+<p>A/An <a href="../../structs/index.html">Toplevel commands</a> struct.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;console&#39;: False,
@@ -1277,7 +1279,7 @@ user_access</dt>
 <dd></dd></dl>
 <p>The access control items for this Admin Group.</p>
 <p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
+<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
 <p><strong>Create</strong></p>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
@@ -1623,11 +1625,19 @@ user_access</dt>
       </aside>
     </div>
 
-    <script src="/pagefind/pagefind-ui.js" defer></script>
-    <script src="/assets/js/theme.js" defer></script>
-    <script src="/assets/js/tabs.js" defer></script>
-    <script src="/assets/js/copy-code.js" defer></script>
-    <script src="/assets/js/search.js" defer></script>
-    <script src="/assets/js/main.js" defer></script>
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../../assets/js/theme.js" defer></script>
+    <script src="../../../assets/js/tabs.js" defer></script>
+    <script src="../../../assets/js/copy-code.js" defer></script>
+    <script src="../../../assets/js/search.js" defer></script>
+    <script src="../../../assets/js/main.js" defer></script>
   </body>
 </html>

@@ -4,7 +4,7 @@ title: "gcpuser : GCP User object."
 objectName: "gcpuser"
 objectTitle: "GCP User object"
 description: "An GCP user object represents a specific client id and client secret pair credentials of an GCP user."
-sourcePath: "current/10.113.21.71/wapidoc/objects/gcpuser.html"
+sourcePath: "objects/gcpuser.html"
 permalink: "/reference/objects/gcpuser/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-139-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-139-python-tab" data-language="python" hidden>
+<div id="tabs-139-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-139-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-139-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-139-bash-tab" data-language="bash" hidden>
+<div id="tabs-139-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-139-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-139-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-139-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-139-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-139-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -143,7 +143,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-140-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-python-tab" data-language="python" hidden>
+<div id="tabs-140-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +164,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-140-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-bash-tab" data-language="bash" hidden>
+<div id="tabs-140-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +181,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-140-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-140-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-140-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

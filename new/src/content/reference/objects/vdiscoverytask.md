@@ -4,7 +4,7 @@ title: "vdiscoverytask : Discovery task object."
 objectName: "vdiscoverytask"
 objectTitle: "Discovery task object"
 description: "This object represents vDiscovery Task."
-sourcePath: "current/10.113.21.71/wapidoc/objects/vdiscoverytask.html"
+sourcePath: "objects/vdiscoverytask.html"
 permalink: "/reference/objects/vdiscoverytask/index.html"
 ---
 
@@ -76,7 +76,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-434-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-python-tab" data-language="python" hidden>
+<div id="tabs-434-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-python-tab" data-language="python">
 
 ```python
 import os
@@ -101,7 +101,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-434-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-bash-tab" data-language="bash" hidden>
+<div id="tabs-434-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -120,7 +120,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-434-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-434-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-434-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -164,7 +164,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-435-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-python-tab" data-language="python" hidden>
+<div id="tabs-435-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-python-tab" data-language="python">
 
 ```python
 import os
@@ -192,7 +192,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-435-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-bash-tab" data-language="bash" hidden>
+<div id="tabs-435-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -209,7 +209,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-435-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-435-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-435-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

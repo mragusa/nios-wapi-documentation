@@ -4,7 +4,7 @@ title: "captiveportal : Captive portal object."
 objectName: "captiveportal"
 objectTitle: "Captive portal object"
 description: "This object represents the captive portal configuration."
-sourcePath: "current/10.113.21.71/wapidoc/objects/captiveportal.html"
+sourcePath: "objects/captiveportal.html"
 permalink: "/reference/objects/captiveportal/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-37-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-python-tab" data-language="python" hidden>
+<div id="tabs-37-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-37-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-bash-tab" data-language="bash" hidden>
+<div id="tabs-37-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-37-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-37-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -177,7 +177,7 @@ components:</p>
 <ul>
 <li><p>Create (insert)</p></li>
 <li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

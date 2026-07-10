@@ -4,7 +4,7 @@ title: "networktemplate : DHCP Network template object."
 objectName: "networktemplate"
 objectTitle: "DHCP Network template object"
 description: "The network template used to create networks in a quick and consistent way. Networks created from a network template inherit all the properties defined in the network template, except for the comment and netmask that can be defined in the network."
-sourcePath: "current/10.113.21.71/wapidoc/objects/networktemplate.html"
+sourcePath: "objects/networktemplate.html"
 permalink: "/reference/objects/networktemplate/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-245-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-python-tab" data-language="python" hidden>
+<div id="tabs-245-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-245-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-bash-tab" data-language="bash" hidden>
+<div id="tabs-245-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-245-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-245-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-246-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-python-tab" data-language="python" hidden>
+<div id="tabs-246-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-246-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-bash-tab" data-language="bash" hidden>
+<div id="tabs-246-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-246-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-246-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -321,7 +321,7 @@ authority</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>authority is associated with the field <a href="#legacy-link-#networktemplate-use-authority">use_authority</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>authority is associated with the field <a href="#legacy-link">use_authority</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="auto-create-reversezone">
 <h3>auto_create_reversezone</h3>
@@ -356,7 +356,7 @@ the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link-#networktemplate-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootfile is associated with the field <a href="#legacy-link">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="bootserver">
 <h3>bootserver</h3>
@@ -376,7 +376,7 @@ format.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link-#networktemplate-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>bootserver is associated with the field <a href="#legacy-link">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="cloud-api-compatible">
 <h3>cloud_api_compatible</h3>
@@ -434,7 +434,7 @@ DDNS updates for this network.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link-#networktemplate-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-generate-hostname">
 <h3>ddns_generate_hostname</h3>
@@ -452,7 +452,7 @@ DNS with it when the DHCP client request does not contain a hostname.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link-#networktemplate-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_generate_hostname is associated with the field <a href="#legacy-link">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-server-always-updates">
 <h3>ddns_server_always_updates</h3>
@@ -489,7 +489,7 @@ cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#legacy-link-#networktemplate-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_ttl is associated with the field <a href="#legacy-link">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-update-fixed-addresses">
 <h3>ddns_update_fixed_addresses</h3>
@@ -511,7 +511,7 @@ DHCP server never discards the records.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_update_fixed_addresses is associated with the field <a href="#legacy-link-#networktemplate-use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_update_fixed_addresses is associated with the field <a href="#legacy-link">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ddns-use-option81">
 <h3>ddns_use_option81</h3>
@@ -528,7 +528,7 @@ ddns_use_option81</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ddns_use_option81 is associated with the field <a href="#legacy-link-#networktemplate-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ddns_use_option81 is associated with the field <a href="#legacy-link">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="delegated-member">
 <h3>delegated_member</h3>
@@ -561,7 +561,7 @@ deny_bootp</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link-#networktemplate-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>deny_bootp is associated with the field <a href="#legacy-link">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="email-list">
 <h3>email_list</h3>
@@ -579,7 +579,7 @@ e-mail messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>email_list is associated with the field <a href="#legacy-link-#networktemplate-use-email-list">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>email_list is associated with the field <a href="#legacy-link">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-ddns">
 <h3>enable_ddns</h3>
@@ -598,7 +598,7 @@ servers.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link-#networktemplate-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-dhcp-thresholds">
 <h3>enable_dhcp_thresholds</h3>
@@ -615,7 +615,7 @@ enable_dhcp_thresholds</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link-#networktemplate-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="enable-email-warnings">
 <h3>enable_email_warnings</h3>
@@ -754,7 +754,7 @@ requested.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link-#networktemplate-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipam-email-addresses">
 <h3>ipam_email_addresses</h3>
@@ -772,7 +772,7 @@ e-mail messages.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipam_email_addresses is associated with the field <a href="#legacy-link-#networktemplate-use-ipam-email-addresses">use_ipam_email_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipam_email_addresses is associated with the field <a href="#legacy-link">use_ipam_email_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipam-threshold-settings">
 <h3>ipam_threshold_settings</h3>
@@ -791,7 +791,7 @@ ipam_threshold_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipam_threshold_settings is associated with the field <a href="#legacy-link-#networktemplate-use-ipam-threshold-settings">use_ipam_threshold_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipam_threshold_settings is associated with the field <a href="#legacy-link">use_ipam_threshold_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="ipam-trap-settings">
 <h3>ipam_trap_settings</h3>
@@ -810,7 +810,7 @@ ipam_trap_settings</dt>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>ipam_trap_settings is associated with the field <a href="#legacy-link-#networktemplate-use-ipam-trap-settings">use_ipam_trap_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>ipam_trap_settings is associated with the field <a href="#legacy-link">use_ipam_trap_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="lease-scavenge-time">
 <h3>lease_scavenge_time</h3>
@@ -830,7 +830,7 @@ must be greater than 86400 seconds (1 day).</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>lease_scavenge_time is associated with the field <a href="#legacy-link-#networktemplate-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>lease_scavenge_time is associated with the field <a href="#legacy-link">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="logic-filter-rules">
 <h3>logic_filter_rules</h3>
@@ -852,7 +852,7 @@ configuration file.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link-#networktemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="low-water-mark">
 <h3>low_water_mark</h3>
@@ -968,7 +968,7 @@ server that the host needs to boot.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link-#networktemplate-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>nextserver is associated with the field <a href="#legacy-link">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="options">
 <h3>options</h3>
@@ -992,7 +992,7 @@ that lists the DHCP options associated with the object.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link-#networktemplate-use-options">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="pxe-lease-time">
 <h3>pxe_lease_time</h3>
@@ -1016,7 +1016,7 @@ update is cached. Zero indicates that the update is not cached.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link-#networktemplate-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>pxe_lease_time is associated with the field <a href="#legacy-link">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="range-templates">
 <h3>range_templates</h3>
@@ -1052,7 +1052,7 @@ week after expiration. Otherwise, the leases are permanently deleted.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link-#networktemplate-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="rir">
 <h3>rir</h3>
@@ -1174,7 +1174,7 @@ lease is renewed.</p>
 <p><strong>Search</strong></p>
 <p>The field is not available for search.</p>
 <p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link-#networktemplate-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
 </section>
 <section id="use-authority">
 <h3>use_authority</h3>

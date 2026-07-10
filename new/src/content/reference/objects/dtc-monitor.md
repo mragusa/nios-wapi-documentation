@@ -4,7 +4,7 @@ title: "dtc:monitor : DTC monitor object."
 objectName: "dtc:monitor"
 objectTitle: "DTC monitor object"
 description: "The DTC Monitor object is used to determine the health of a server by evaluating the response to a health request."
-sourcePath: "current/10.113.21.71/wapidoc/objects/dtc.monitor.html"
+sourcePath: "objects/dtc.monitor.html"
 permalink: "/reference/objects/dtc-monitor/index.html"
 ---
 
@@ -55,7 +55,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-80-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-python-tab" data-language="python" hidden>
+<div id="tabs-80-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-python-tab" data-language="python">
 
 ```python
 import os
@@ -80,7 +80,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-80-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-bash-tab" data-language="bash" hidden>
+<div id="tabs-80-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,7 +99,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-80-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-80-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -181,7 +181,7 @@ components:</p>
 <li><p>Delete</p></li>
 <li><p>Modify (update)</p></li>
 <li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link-">the search object</a>)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>

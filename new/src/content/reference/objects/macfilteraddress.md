@@ -4,7 +4,7 @@ title: "macfilteraddress : MAC Filter Address object."
 objectName: "macfilteraddress"
 objectTitle: "MAC Filter Address object"
 description: "MAC filter address is part of the MAC filter."
-sourcePath: "current/10.113.21.71/wapidoc/objects/macfilteraddress.html"
+sourcePath: "objects/macfilteraddress.html"
 permalink: "/reference/objects/macfilteraddress/index.html"
 ---
 
@@ -56,7 +56,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-209-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-python-tab" data-language="python" hidden>
+<div id="tabs-209-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-python-tab" data-language="python">
 
 ```python
 import os
@@ -81,7 +81,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-209-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-bash-tab" data-language="bash" hidden>
+<div id="tabs-209-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -100,7 +100,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-209-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-209-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-209-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -144,7 +144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-210-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-210-python-tab" data-language="python" hidden>
+<div id="tabs-210-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-210-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +166,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-210-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-210-bash-tab" data-language="bash" hidden>
+<div id="tabs-210-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-210-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +183,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-210-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-210-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-210-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-210-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'

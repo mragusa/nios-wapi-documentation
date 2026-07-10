@@ -4,7 +4,7 @@ title: "vlan : VLAN object."
 objectName: "vlan"
 objectTitle: "VLAN object"
 description: "WAPI object reference and examples."
-sourcePath: "current/10.113.21.71/wapidoc/objects/vlan.html"
+sourcePath: "objects/vlan.html"
 permalink: "/reference/objects/vlan/index.html"
 ---
 
@@ -57,7 +57,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-437-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-437-python-tab" data-language="python" hidden>
+<div id="tabs-437-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-437-python-tab" data-language="python">
 
 ```python
 import os
@@ -82,7 +82,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-437-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-437-bash-tab" data-language="bash" hidden>
+<div id="tabs-437-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-437-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -101,7 +101,7 @@ printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-437-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-437-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-437-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-437-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -145,7 +145,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-438-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-438-python-tab" data-language="python" hidden>
+<div id="tabs-438-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-438-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +168,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-438-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-438-bash-tab" data-language="bash" hidden>
+<div id="tabs-438-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-438-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +185,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-438-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-438-powershell-tab" data-language="powershell" hidden>
+<div id="tabs-438-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-438-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -305,7 +305,7 @@ assigned_to</dt>
 
 <p>List of objects VLAN is assigned to.</p>
 <p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link-">network</a>, <a href="#legacy-link-">ipv6network</a>.</p>
+<p>An array of the following objects: <a href="#legacy-link">network</a>, <a href="#legacy-link">ipv6network</a>.</p>
 <p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
 <p><strong>Search</strong></p>
 <p>The field is available for search via</p>
@@ -457,8 +457,8 @@ requests.</p>
 <p>This field can also be retrieved from a function call as part of an object
 insertion. The supported function calls for this field are:</p>
 <blockquote><ul>
-<li><p><a href="#legacy-link-#vlanview-next-available-vlan-id">the next_available_vlan_id function call in object vlanview</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link-#vlanrange-next-available-vlan-id">the next_available_vlan_id function call in object vlanrange</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_vlan_id function call in object vlanview</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
+<li><p><a href="#legacy-link">the next_available_vlan_id function call in object vlanrange</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
 </ul>
 </blockquote>
 <p>To find out if the function can be called when _object_parameters matches
