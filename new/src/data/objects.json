@@ -1,0 +1,4036 @@
+[
+  {
+    "title": "ad_auth_service : Active Directory Authentication Service object.",
+    "objectName": "ad_auth_service",
+    "objectTitle": "Active Directory Authentication Service object",
+    "slug": "ad-auth-service",
+    "description": "This object allows you to specify an Active Directory (AD) authentication method and the AD authentication servers that Infoblox uses to authenticate administrators.",
+    "sourcePath": "objects/ad_auth_service.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ad_domain",
+      "domain_controllers",
+      "name",
+      "timeout"
+    ]
+  },
+  {
+    "title": "admingroup : Admin Group object.",
+    "objectName": "admingroup",
+    "objectTitle": "Admin Group object",
+    "slug": "admingroup",
+    "description": "An Admin Group object creates and manages a local admin group on the Infoblox appliance. The privileges and properties that are set for the group apply to all the admin accounts that are assigned to the group.",
+    "sourcePath": "objects/admingroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "adminrole : Admin Role object.",
+    "objectName": "adminrole",
+    "objectTitle": "Admin Role object",
+    "slug": "adminrole",
+    "description": "An Admin Role object creates and manages a local admin role on the Infoblox appliance. A Role object is used to aggregate a set of permissions (represented by Permission objects).",
+    "sourcePath": "objects/adminrole.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "adminuser : Admin User object.",
+    "objectName": "adminuser",
+    "objectTitle": "Admin User object",
+    "slug": "adminuser",
+    "description": "An admin account provides access to the Infoblox appliance. An admin account inherits the privileges and properties of the group to which it belongs.",
+    "sourcePath": "objects/adminuser.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "admin_groups",
+      "name",
+      "password"
+    ]
+  },
+  {
+    "title": "allendpoints : All Endpoints object.",
+    "objectName": "allendpoints",
+    "objectTitle": "All Endpoints object",
+    "slug": "allendpoints",
+    "description": "The object provides information about all thrid-party servers configured on the Grid.",
+    "sourcePath": "objects/allendpoints.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "allnsgroup : All NS Group object.",
+    "objectName": "allnsgroup",
+    "objectTitle": "All NS Group object",
+    "slug": "allnsgroup",
+    "description": "The All NS Groups object is a generic name server group object that provides information about all name server groups.",
+    "sourcePath": "objects/allnsgroup.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "allrecords : AllRecords object.",
+    "objectName": "allrecords",
+    "objectTitle": "AllRecords object",
+    "slug": "allrecords",
+    "description": "The allrecords object is a read-only synthetic object used to retrieve records that belong to a particular zone.",
+    "sourcePath": "objects/allrecords.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "allrpzrecords : DNS All RPZ Records object.",
+    "objectName": "allrpzrecords",
+    "objectTitle": "DNS All RPZ Records object",
+    "slug": "allrpzrecords",
+    "description": "A synthetic object used to return record object types that belong to a Response Policy Zone.",
+    "sourcePath": "objects/allrpzrecords.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "approvalworkflow : The approval workflow object.",
+    "objectName": "approvalworkflow",
+    "objectTitle": "The approval workflow object",
+    "slug": "approvalworkflow",
+    "description": "The approval workflow object supports routing certain core network service tasks submitted by an admin group to another approval. You can add an admin group to an approval workflow and define the group as a submitter or an approver group. You can also define when and to whom e-mail notifications must be sent, and configure options such as whether the submitters or approvers must enter a comment or a ticket number when they submit tasks for approval. Approval workflows are useful when you want to control tasks that require reviews.",
+    "sourcePath": "objects/approvalworkflow.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "approval_group",
+      "submitter_group"
+    ]
+  },
+  {
+    "title": "authpolicy : The authentication policy object.",
+    "objectName": "authpolicy",
+    "objectTitle": "The authentication policy object",
+    "slug": "authpolicy",
+    "description": "The authentication policy defines which authentication server groups the appliance uses to authenticate admins and lists the local admin groups that map to the remote admin groups.",
+    "sourcePath": "objects/authpolicy.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "awsrte53taskgroup : AWS Route53 task group object.",
+    "objectName": "awsrte53taskgroup",
+    "objectTitle": "AWS Route53 task group object",
+    "slug": "awsrte53taskgroup",
+    "description": "An AWS Route53 task group is a collection of one or more tasks allowing you to specify various zone filters to retrieve DNS zone data from AWS Route53 service using specified AWS user credentials. Grouping these tasks together helps organize related groups of sync data, enable/disable these and manage the grid member these run on.",
+    "sourcePath": "objects/awsrte53taskgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "aws_account_ids_file_token",
+      "consolidated_view",
+      "grid_member",
+      "name",
+      "network_view"
+    ]
+  },
+  {
+    "title": "awsuser : AWS User object.",
+    "objectName": "awsuser",
+    "objectTitle": "AWS User object",
+    "slug": "awsuser",
+    "description": "An AWS user object represents a specific access key and secret key pair credentials of an AWS user.",
+    "sourcePath": "objects/awsuser.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "access_key_id",
+      "account_id",
+      "name",
+      "secret_access_key"
+    ]
+  },
+  {
+    "title": "azurednstaskgroup : Azure DNS task group object.",
+    "objectName": "azurednstaskgroup",
+    "objectTitle": "Azure DNS task group object",
+    "slug": "azurednstaskgroup",
+    "description": "An Azure DNS task group is a collection of one or more tasks allowing you to specify various zone filters to retrieve DNS zone data from Azure DNS service using specified Azure user credentials. Grouping these tasks together helps organize related groups of sync data, enable/disable these and manage the grid member these run on.",
+    "sourcePath": "objects/azurednstaskgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "azure_subscription_ids_file_token",
+      "consolidated_view",
+      "grid_member",
+      "name",
+      "network_view"
+    ]
+  },
+  {
+    "title": "azureuser : Azure User object.",
+    "objectName": "azureuser",
+    "objectTitle": "Azure User object",
+    "slug": "azureuser",
+    "description": "An Azure user object represents a specific client id and client secret pair credentials of an Azure user.",
+    "sourcePath": "objects/azureuser.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "client_id",
+      "client_secret_key",
+      "name",
+      "tenant_id"
+    ]
+  },
+  {
+    "title": "bfdtemplate : BFD template object.",
+    "objectName": "bfdtemplate",
+    "objectTitle": "BFD template object",
+    "slug": "bfdtemplate",
+    "description": "The Bidirectional Forwarding Detection (BFD) template contains a configuration of advanced BFD settings such as authentication and timer intervals.",
+    "sourcePath": "objects/bfdtemplate.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "bulkhost : Bulkhost object.",
+    "objectName": "bulkhost",
+    "objectTitle": "Bulkhost object",
+    "slug": "bulkhost",
+    "description": "If you need to add a large number of hosts, you can have the Infoblox appliance add them as a group and automatically assign host names based on a range of IP addresses and name format applied to it. This group of hosts is referred to as a BulkHost. The Infoblox appliance uses the name space bulk-xx-xx-xx-xx for bulk host, so this name should not be used for CNAMEs and host aliases because doing so causes conflicts. Before adding a bulk host, make sure that no CNAMEs or host aliases uses this name.",
+    "sourcePath": "objects/bulkhost.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "end_addr",
+      "prefix",
+      "start_addr",
+      "zone"
+    ]
+  },
+  {
+    "title": "bulkhostnametemplate : The bulk host name template object.",
+    "objectName": "bulkhostnametemplate",
+    "objectTitle": "The bulk host name template object",
+    "slug": "bulkhostnametemplate",
+    "description": "The object manages the DNS bulk host name formats defined at the Grid level.",
+    "sourcePath": "objects/bulkhostnametemplate.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "template_format",
+      "template_name"
+    ]
+  },
+  {
+    "title": "cacertificate : CA Certificate object.",
+    "objectName": "cacertificate",
+    "objectTitle": "CA Certificate object",
+    "slug": "cacertificate",
+    "description": "An CA Certificate object represents a CA certificate description.",
+    "sourcePath": "objects/cacertificate.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "capacityreport : Grid member capacity report object.",
+    "objectName": "capacityreport",
+    "objectTitle": "Grid member capacity report object",
+    "slug": "capacityreport",
+    "description": "The capacity report object provides information about the object count, interface count, and other memory usage statistics for a Grid member.",
+    "sourcePath": "objects/capacityreport.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "captiveportal : Captive portal object.",
+    "objectName": "captiveportal",
+    "objectTitle": "Captive portal object",
+    "slug": "captiveportal",
+    "description": "This object represents the captive portal configuration.",
+    "sourcePath": "objects/captiveportal.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "certificate:authservice : Certificate authentication service object.",
+    "objectName": "certificate:authservice",
+    "objectTitle": "Certificate authentication service object",
+    "slug": "certificate-authservice",
+    "description": "This object represents an certificate authentication service.",
+    "sourcePath": "objects/certificate.authservice.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ca_certificates",
+      "name"
+    ]
+  },
+  {
+    "title": "csvimporttask : CSV Import task object.",
+    "objectName": "csvimporttask",
+    "objectTitle": "CSV Import task object",
+    "slug": "csvimporttask",
+    "description": "This object represents a CSV import task, if the task was created but not started by an import operation, it can be started by modifying it and assigning the value ‘START’ to the ‘action’ field.",
+    "sourcePath": "objects/csvimporttask.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "datacollectioncluster : DATA collection cluster object.",
+    "objectName": "datacollectioncluster",
+    "objectTitle": "DATA collection cluster object",
+    "slug": "datacollectioncluster",
+    "description": "This object represents data collection cluster",
+    "sourcePath": "objects/datacollectioncluster.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "db_objects : The DB Objects object.",
+    "objectName": "db_objects",
+    "objectTitle": "The DB Objects object",
+    "slug": "db-objects",
+    "description": "The DB Objects object is used to search for changes in objects of the Infoblox Grid.",
+    "sourcePath": "objects/db_objects.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dbsnapshot : The DBSnapshot WAPI object.",
+    "objectName": "dbsnapshot",
+    "objectTitle": "The DBSnapshot WAPI object",
+    "slug": "dbsnapshot",
+    "description": "The object provides information about the OneDB snapshot, the last time it was taken and the descriptive comment.",
+    "sourcePath": "objects/dbsnapshot.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "ddns:principalcluster:group : DDNS Principal Cluster Group object.",
+    "objectName": "ddns:principalcluster:group",
+    "objectTitle": "DDNS Principal Cluster Group object",
+    "slug": "ddns-principalcluster-group",
+    "description": "The DDNS Principal Cluster Group object represents a set of DDNS Principal Clusters. A single group can be active at any time.",
+    "sourcePath": "objects/ddns.principalcluster.group.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "ddns:principalcluster : DDNS Principal Cluster object.",
+    "objectName": "ddns:principalcluster",
+    "objectTitle": "DDNS Principal Cluster object",
+    "slug": "ddns-principalcluster",
+    "description": "The DDNS Principal Cluster object represents a set of principals such that any principal in a DDNS Principal Cluster can update records created by any other principal in the same cluster.",
+    "sourcePath": "objects/ddns.principalcluster.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "group",
+      "name"
+    ]
+  },
+  {
+    "title": "deleted_objects : The Deleted Objects object.",
+    "objectName": "deleted_objects",
+    "objectTitle": "The Deleted Objects object",
+    "slug": "deleted-objects",
+    "description": "The Deleted Objects object is used to display information about deleted objects. You can retrieve it from the appliance only as a part of DB Objects response.",
+    "sourcePath": "objects/deleted_objects.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dhcp:statistics : DHCP Statistics object.",
+    "objectName": "dhcp:statistics",
+    "objectTitle": "DHCP Statistics object",
+    "slug": "dhcp-statistics",
+    "description": "DHCP Statistics object is used to display information about DHCP utilization status, number of static and dynamic hosts, overall DHCP utilization in percentage. DHCP Statistics object supports references on following objects: network, range, sharednetwork, msserver:dhcp, member:dhcpproperties.",
+    "sourcePath": "objects/dhcp.statistics.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dhcpfailover : DHCP Failover Association object.",
+    "objectName": "dhcpfailover",
+    "objectTitle": "DHCP Failover Association object",
+    "slug": "dhcpfailover",
+    "description": "DHCP failover is a protocol designed to allow a backup DHCP server to take over for a main server if the main server is taken off the network for any reason. DHCP failover can be used to configure two DHCP servers to operate as a redundant pair.",
+    "sourcePath": "objects/dhcpfailover.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ms_failover_partner",
+      "ms_server",
+      "name",
+      "primary",
+      "primary_server_type",
+      "secondary",
+      "secondary_server_type"
+    ]
+  },
+  {
+    "title": "dhcpoptiondefinition : DHCP option definition object.",
+    "objectName": "dhcpoptiondefinition",
+    "objectTitle": "DHCP option definition object",
+    "slug": "dhcpoptiondefinition",
+    "description": "An option definition defines a DHCP option within a specific option space. A custom option can be defined in the predefined DHCP option space or in the user-defined vendor option space. To define an option, add the option definition to the required option space.",
+    "sourcePath": "objects/dhcpoptiondefinition.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "code",
+      "name",
+      "type"
+    ]
+  },
+  {
+    "title": "dhcpoptionspace : DHCP option space object.",
+    "objectName": "dhcpoptionspace",
+    "objectTitle": "DHCP option space object",
+    "slug": "dhcpoptionspace",
+    "description": "An Option Space defines a namespace in which vendor options can be defined. To define a specific vendor option space, add an option space to DHCP.",
+    "sourcePath": "objects/dhcpoptionspace.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "discovery:credentialgroup : The Credential group object.",
+    "objectName": "discovery:credentialgroup",
+    "objectTitle": "The Credential group object",
+    "slug": "discovery-credentialgroup",
+    "description": "This object provides information about the Credential group.",
+    "sourcePath": "objects/discovery.credentialgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:device : Discovery Device object.",
+    "objectName": "discovery:device",
+    "objectTitle": "Discovery Device object",
+    "slug": "discovery-device",
+    "description": "The devices discovered by Network Automation",
+    "sourcePath": "objects/discovery.device.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:devicecomponent : Device Component object.",
+    "objectName": "discovery:devicecomponent",
+    "objectTitle": "Device Component object",
+    "slug": "discovery-devicecomponent",
+    "description": "The device components discovered by Network Automation.",
+    "sourcePath": "objects/discovery.devicecomponent.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:deviceinterface : Device Interface object.",
+    "objectName": "discovery:deviceinterface",
+    "objectTitle": "Device Interface object",
+    "slug": "discovery-deviceinterface",
+    "description": "Interfaces on devices discovered by Network Automation",
+    "sourcePath": "objects/discovery.deviceinterface.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:deviceneighbor : Device Neighbor object.",
+    "objectName": "discovery:deviceneighbor",
+    "objectTitle": "Device Neighbor object",
+    "slug": "discovery-deviceneighbor",
+    "description": "The neighbor associated with the device discovered by Network Automation.",
+    "sourcePath": "objects/discovery.deviceneighbor.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:devicesupportbundle : Device support bundle object.",
+    "objectName": "discovery:devicesupportbundle",
+    "objectTitle": "Device support bundle object",
+    "slug": "discovery-devicesupportbundle",
+    "description": "Infoblox frequently provides support files for additional network devices that may not have previously been supported by discovery, and updates to support new operating system versions of existing devices.",
+    "sourcePath": "objects/discovery.devicesupportbundle.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:diagnostictask : The discovery diagnostic task object.",
+    "objectName": "discovery:diagnostictask",
+    "objectTitle": "The discovery diagnostic task object",
+    "slug": "discovery-diagnostictask",
+    "description": "The object provides information about the discovery diagnostic task.",
+    "sourcePath": "objects/discovery.diagnostictask.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:gridproperties : The Grid discovery properties object.",
+    "objectName": "discovery:gridproperties",
+    "objectTitle": "The Grid discovery properties object",
+    "slug": "discovery-gridproperties",
+    "description": "The object provides information about the Grid discovery properties.",
+    "sourcePath": "objects/discovery.gridproperties.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery : Discovery object.",
+    "objectName": "discovery",
+    "objectTitle": "Discovery object",
+    "slug": "discovery",
+    "description": "This object can be used to control the Network Insight functionality of the appliance.",
+    "sourcePath": "objects/discovery.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:memberproperties : The Grid discovery member properties object.",
+    "objectName": "discovery:memberproperties",
+    "objectTitle": "The Grid discovery member properties object",
+    "slug": "discovery-memberproperties",
+    "description": "The object provides information about the Grid member discovery properties.",
+    "sourcePath": "objects/discovery.memberproperties.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:sdnnetwork : The SDN network object.",
+    "objectName": "discovery:sdnnetwork",
+    "objectTitle": "The SDN network object",
+    "slug": "discovery-sdnnetwork",
+    "description": "This object provides information about the SDN networks. They are the elements of address space hierarchy discovered on SDN/SDWAN controllers",
+    "sourcePath": "objects/discovery.sdnnetwork.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:status : Discovery Status object.",
+    "objectName": "discovery:status",
+    "objectTitle": "Discovery Status object",
+    "slug": "discovery-status",
+    "description": "The discovery status of discovered data",
+    "sourcePath": "objects/discovery.status.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discovery:vrf : The VRF object.",
+    "objectName": "discovery:vrf",
+    "objectTitle": "The VRF object",
+    "slug": "discovery-vrf",
+    "description": "This object provides information about the virtual network membership (VRF).",
+    "sourcePath": "objects/discovery.vrf.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "discoverytask : The discovery task object.",
+    "objectName": "discoverytask",
+    "objectTitle": "The discovery task object",
+    "slug": "discoverytask",
+    "description": "Represents the configuration of network discovery jobs. Configuration parameters have control over the behavior of network discovery jobs.",
+    "sourcePath": "objects/discoverytask.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "distributionschedule : Distribution schedule object.",
+    "objectName": "distributionschedule",
+    "objectTitle": "Distribution schedule object",
+    "slug": "distributionschedule",
+    "description": "Distributing the software upgrade files involves unpacking the software files and loading the new software. When you distribute the files, the NIOS appliance loads the new software code into an alternative disk partition that overwrites any previously saved version of existing code. Therefore, starting the distribution disables the appliance from reverting to a release prior to the current version. The Grid Master distributes the software upgrade to each member in the Grid including itself.",
+    "sourcePath": "objects/distributionschedule.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dns64group : DNS64 synthesis group object.",
+    "objectName": "dns64group",
+    "objectTitle": "DNS64 synthesis group object",
+    "slug": "dns64group",
+    "description": "To support the increasing number of IPv6 and dual-stack networks, Infoblox DNS servers now support DNS64, a mechanism that synthesizes AAAA records from A records when no AAAA records exist.",
+    "sourcePath": "objects/dns64group.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "dtc:allrecords : DTC AllRecords object.",
+    "objectName": "dtc:allrecords",
+    "objectTitle": "DTC AllRecords object",
+    "slug": "dtc-allrecords",
+    "description": "The DTC AllRecords object is a read-only synthetic object used to retrieve records that belong to a particular DTC server.",
+    "sourcePath": "objects/dtc.allrecords.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dtc:certificate : DTC Certificate object.",
+    "objectName": "dtc:certificate",
+    "objectTitle": "DTC Certificate object",
+    "slug": "dtc-certificate",
+    "description": "These are DTC health monitor certificates.",
+    "sourcePath": "objects/dtc.certificate.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dtc : DTC object.",
+    "objectName": "dtc",
+    "objectTitle": "DTC object",
+    "slug": "dtc",
+    "description": "This object can be used to control the DTC functionality of the appliance.",
+    "sourcePath": "objects/dtc.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dtc:lbdn : DTC LBDN object.",
+    "objectName": "dtc:lbdn",
+    "objectTitle": "DTC LBDN object",
+    "slug": "dtc-lbdn",
+    "description": "Load Balanced Domain Name (LBDN) is a Load balanced domain name record type, which is served by Infoblox Name Servers. LBDN is a qualified domain name associated with a specific service such as ftp.abc.com or www.abc.com.",
+    "sourcePath": "objects/dtc.lbdn.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "lb_method",
+      "name",
+      "pools",
+      "topology"
+    ]
+  },
+  {
+    "title": "dtc:monitor : DTC monitor object.",
+    "objectName": "dtc:monitor",
+    "objectTitle": "DTC monitor object",
+    "slug": "dtc-monitor",
+    "description": "The DTC Monitor object is used to determine the health of a server by evaluating the response to a health request.",
+    "sourcePath": "objects/dtc.monitor.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dtc:monitor:http : DTC HTTP monitor object.",
+    "objectName": "dtc:monitor:http",
+    "objectTitle": "DTC HTTP monitor object",
+    "slug": "dtc-monitor-http",
+    "description": "The DTC HTTP monitor object is used to determine the health of a HTTP service by first sending a specific http message to a server and then examining the response received from the server. The validation is successful if the received response matches the expected message.",
+    "sourcePath": "objects/dtc.monitor.http.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "dtc:monitor:icmp : DTC ICMP monitor object.",
+    "objectName": "dtc:monitor:icmp",
+    "objectTitle": "DTC ICMP monitor object",
+    "slug": "dtc-monitor-icmp",
+    "description": "The DTC ICMP monitor object is used to determine the health of a server by monitoring the response to an ICMP ping.",
+    "sourcePath": "objects/dtc.monitor.icmp.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "dtc:monitor:pdp : DTC PDP monitor object.",
+    "objectName": "dtc:monitor:pdp",
+    "objectTitle": "DTC PDP monitor object",
+    "slug": "dtc-monitor-pdp",
+    "description": "The DTC PDP monitor object is used to determine the health of a server by sending a PDP ECHO and considering a valid reply to mean that service is available.",
+    "sourcePath": "objects/dtc.monitor.pdp.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "dtc:monitor:sip : DTC SIP monitor object.",
+    "objectName": "dtc:monitor:sip",
+    "objectTitle": "DTC SIP monitor object",
+    "slug": "dtc-monitor-sip",
+    "description": "The DTC SIP monitor object is used to determine the health of a SIP server such as SIP Proxies and Session Border Controllers, and SIP gateways by issuing SIP options to a server and examining the response provided by the server. The service is considered available If the received response matches the expected response.",
+    "sourcePath": "objects/dtc.monitor.sip.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "dtc:monitor:snmp : DTC SNMP monitor object.",
+    "objectName": "dtc:monitor:snmp",
+    "objectTitle": "DTC SNMP monitor object",
+    "slug": "dtc-monitor-snmp",
+    "description": "The DTC SNMP Health Monitor determines the health of SNMP servers, such as SNMP Proxies and Session Border Controllers, and SNMP gateways by issuing SNMP options to a server and examining the response sent by the server. The service is considered available if the returned response matches the expected response.",
+    "sourcePath": "objects/dtc.monitor.snmp.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "dtc:monitor:tcp : DTC TCP monitor object.",
+    "objectName": "dtc:monitor:tcp",
+    "objectTitle": "DTC TCP monitor object",
+    "slug": "dtc-monitor-tcp",
+    "description": "The DTC TCP monitor object is used to determine the health of a server by evaluating the response to a TCP request.",
+    "sourcePath": "objects/dtc.monitor.tcp.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "port"
+    ]
+  },
+  {
+    "title": "dtc:object : DTC object.",
+    "objectName": "dtc:object",
+    "objectTitle": "DTC object",
+    "slug": "dtc-object",
+    "description": "An object for all load balancer managed DTC objects.",
+    "sourcePath": "objects/dtc.object.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dtc:pool : DTC Pool object.",
+    "objectName": "dtc:pool",
+    "objectTitle": "DTC Pool object",
+    "slug": "dtc-pool",
+    "description": "The collection of IDNS resources (virtual servers).",
+    "sourcePath": "objects/dtc.pool.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "lb_dynamic_ratio_preferred",
+      "lb_preferred_method",
+      "name",
+      "servers"
+    ]
+  },
+  {
+    "title": "dtc:record:a : DTC A Record object.",
+    "objectName": "dtc:record:a",
+    "objectTitle": "DTC A Record object",
+    "slug": "dtc-record-a",
+    "description": "A DTC A object represents a DNS Traffic Control Address (DTC A) resource record. This resource record specifies mapping from domain name to IPv4 address.",
+    "sourcePath": "objects/dtc.record.a.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "dtc_server",
+      "ipv4addr"
+    ]
+  },
+  {
+    "title": "dtc:record:aaaa : DTC AAAA Record object.",
+    "objectName": "dtc:record:aaaa",
+    "objectTitle": "DTC AAAA Record object",
+    "slug": "dtc-record-aaaa",
+    "description": "A DTC AAAA object represents a DNS Traffic Control IPv6 Address (DTC AAAA) resource record. This resource record specifies mapping from domain name to IPv6 address.",
+    "sourcePath": "objects/dtc.record.aaaa.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "dtc_server",
+      "ipv6addr"
+    ]
+  },
+  {
+    "title": "dtc:record:cname : DTC CNAME Record object.",
+    "objectName": "dtc:record:cname",
+    "objectTitle": "DTC CNAME Record object",
+    "slug": "dtc-record-cname",
+    "description": "A DTC CNAME object represents a DNS Traffic Control Canonical name (DTC CNAME) resource record. DTC CNAME record maps domain name alias to its canonical domain name.",
+    "sourcePath": "objects/dtc.record.cname.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "canonical",
+      "dtc_server"
+    ]
+  },
+  {
+    "title": "dtc:record:naptr : DTC NAPTR Record object.",
+    "objectName": "dtc:record:naptr",
+    "objectTitle": "DTC NAPTR Record object",
+    "slug": "dtc-record-naptr",
+    "description": "A DTC NAPTR object represents a DNS Traffic Control Naming Authority Pointer (DTC NAPTR) resource record. This resource record specifies a regular expression-based rewrite rule that, when applied to an existing string, produces a new domain name or URI.",
+    "sourcePath": "objects/dtc.record.naptr.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "dtc_server",
+      "order",
+      "preference",
+      "replacement"
+    ]
+  },
+  {
+    "title": "dtc:record:srv : DTC SRV Record object.",
+    "objectName": "dtc:record:srv",
+    "objectTitle": "DTC SRV Record object",
+    "slug": "dtc-record-srv",
+    "description": "A DTC SRV object represents a DNS Traffic Control (DTC SRV) resource record. This resource record provides information on available services.",
+    "sourcePath": "objects/dtc.record.srv.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "dtc_server",
+      "port",
+      "priority",
+      "target",
+      "weight"
+    ]
+  },
+  {
+    "title": "dtc:server : DTC Server object.",
+    "objectName": "dtc:server",
+    "objectTitle": "DTC Server object",
+    "slug": "dtc-server",
+    "description": "This is a DTC Server. Aka resource, virtual server or pool member.",
+    "sourcePath": "objects/dtc.server.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "host",
+      "name"
+    ]
+  },
+  {
+    "title": "dtc:topology : DTC Topology object.",
+    "objectName": "dtc:topology",
+    "objectTitle": "DTC Topology object",
+    "slug": "dtc-topology",
+    "description": "A topology is a named list of ordered topology rules. Topology rules map client IPs to pools or resources. They require the Topology DB and named labels refer to it.",
+    "sourcePath": "objects/dtc.topology.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "dtc:topology:label : DTC Topology Label object.",
+    "objectName": "dtc:topology:label",
+    "objectTitle": "DTC Topology Label object",
+    "slug": "dtc-topology-label",
+    "description": "This is the label of the field in the Topology database.",
+    "sourcePath": "objects/dtc.topology.label.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "dtc:topology:rule : DTC Topology Rule object.",
+    "objectName": "dtc:topology:rule",
+    "objectTitle": "DTC Topology Rule object",
+    "slug": "dtc-topology-rule",
+    "description": "Topology rules map client IPs to pools or resources. They require the Topology DB and named labels refer to it. Can be created only as part of topology.",
+    "sourcePath": "objects/dtc.topology.rule.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": [
+      "dest_type"
+    ]
+  },
+  {
+    "title": "dxl:endpoint : The Data Exchange Layer endpoint object.",
+    "objectName": "dxl:endpoint",
+    "objectTitle": "The Data Exchange Layer endpoint object",
+    "slug": "dxl-endpoint",
+    "description": "The DXL endpoint object represents the settings of a particular DXL endpoint.",
+    "sourcePath": "objects/dxl.endpoint.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "brokers",
+      "brokers_import_token",
+      "client_certificate_token",
+      "name",
+      "outbound_member_type"
+    ]
+  },
+  {
+    "title": "extensibleattributedef : Extensible Attribute Definition object.",
+    "objectName": "extensibleattributedef",
+    "objectTitle": "Extensible Attribute Definition object",
+    "slug": "extensibleattributedef",
+    "description": "The Extensible Attribute Definition object is used to retrieve the definition of an extensible attribute.",
+    "sourcePath": "objects/extensibleattributedef.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "type"
+    ]
+  },
+  {
+    "title": "federatedrealms : Federated realms object.",
+    "objectName": "federatedrealms",
+    "objectTitle": "Federated realms object",
+    "slug": "federatedrealms",
+    "description": "The federatedrealms is a read-only synthetic object used to retrieve federated realms that are available in the federation. It does not support reading a specific federated realm by reference.",
+    "sourcePath": "objects/federatedrealms.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "fedipamop : Federated IPAM operations object.",
+    "objectName": "fedipamop",
+    "objectTitle": "Federated IPAM operations object",
+    "slug": "fedipamop",
+    "description": "Represents holder for Federated IPAM related functions.",
+    "sourcePath": "objects/fedipamop.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "fileop : File operations object.",
+    "objectName": "fileop",
+    "objectTitle": "File operations object",
+    "slug": "fileop",
+    "description": "This object controls uploading and downloading data from the appliance.",
+    "sourcePath": "objects/fileop.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "filterfingerprint : DHCP Fingerprint Filter object.",
+    "objectName": "filterfingerprint",
+    "objectTitle": "DHCP Fingerprint Filter object",
+    "slug": "filterfingerprint",
+    "description": "The appliance can filter an address request by the DHCP fingerprint of a requesting client. Depending on how you apply DHCP fingerprint filters, the appliance can grant or deny the address request if the requesting client matches the filter criteria.",
+    "sourcePath": "objects/filterfingerprint.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "fingerprint",
+      "name"
+    ]
+  },
+  {
+    "title": "filtermac : DHCP MAC Address Filter object.",
+    "objectName": "filtermac",
+    "objectTitle": "DHCP MAC Address Filter object",
+    "slug": "filtermac",
+    "description": "An Infoblox appliance can filter address requests by the MAC address and/or vendor prefix (i.e., the first 6 hexadecimal characters of the MAC address) of a requesting host. The filter instructs the appliance to either grant or deny an address request if the requesting host matches the filter.",
+    "sourcePath": "objects/filtermac.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "filternac : DHCP NAC Filter object.",
+    "objectName": "filternac",
+    "objectTitle": "DHCP NAC Filter object",
+    "slug": "filternac",
+    "description": "If NAC authentication is configured, the appliance receives authentication responses from NAC authentication servers, and it grants or denies a lease request if the authentication response matches conditions defined by the NAC filters.",
+    "sourcePath": "objects/filternac.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "filteroption : DHCP filter option object.",
+    "objectName": "filteroption",
+    "objectTitle": "DHCP filter option object",
+    "slug": "filteroption",
+    "description": "In the ISC DHCP terms, it defines a class of clients that match a particular (option, value) pair. To define an option filter, add Option to the DHCP Filter object.",
+    "sourcePath": "objects/filteroption.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "filterrelayagent : The filter relay agent object.",
+    "objectName": "filterrelayagent",
+    "objectTitle": "The filter relay agent object",
+    "slug": "filterrelayagent",
+    "description": "The Infoblox appliance can screen address requests through relay agent filters (DHCP option 82) that assist the agents in forwarding address assignments across the proper circuit. When a relay agent receives the DHCPDISCOVER message, it can add one or two agent IDs in the DHCP option 82 suboption fields to the message. If the agent ID strings match those defined in a relay agent filter applied to a DHCP address range, the Infoblox appliance either assigns addresses from that range or denies the request (based on previously configured parameters; that is, the Grant lease and Deny lease parameters).",
+    "sourcePath": "objects/filterrelayagent.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "circuit_id_name",
+      "circuit_id_substring_length",
+      "circuit_id_substring_offset",
+      "is_circuit_id",
+      "is_circuit_id_substring",
+      "is_remote_id",
+      "is_remote_id_substring",
+      "name",
+      "remote_id_name",
+      "remote_id_substring_length",
+      "remote_id_substring_offset"
+    ]
+  },
+  {
+    "title": "fingerprint : DHCP Fingerprint object.",
+    "objectName": "fingerprint",
+    "objectTitle": "DHCP Fingerprint object",
+    "slug": "fingerprint",
+    "description": "The DHCP Fingerprint object is part of the Fingerprint filter.",
+    "sourcePath": "objects/fingerprint.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "device_class",
+      "ipv6_option_sequence",
+      "name",
+      "option_sequence",
+      "vendor_id"
+    ]
+  },
+  {
+    "title": "fixedaddress : DHCP Fixed Address object.",
+    "objectName": "fixedaddress",
+    "objectTitle": "DHCP Fixed Address object",
+    "slug": "fixedaddress",
+    "description": "A fixed address is a specific IP address that a DHCP server always assigns when a lease request comes from a particular MAC address of the client.",
+    "sourcePath": "objects/fixedaddress.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "agent_circuit_id",
+      "agent_remote_id",
+      "dhcp_client_identifier",
+      "ipv4addr",
+      "mac"
+    ]
+  },
+  {
+    "title": "fixedaddresstemplate : The fixed address template object.",
+    "objectName": "fixedaddresstemplate",
+    "objectTitle": "The fixed address template object",
+    "slug": "fixedaddresstemplate",
+    "description": "The fixed address template used to create a fixed address objects in a quick and consistent way. Fixed address object created from a fixed address template will inherit most properties defined in fixed address template object so most of the fixed address template properties are the same as the fixed address object properties.",
+    "sourcePath": "objects/fixedaddresstemplate.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "ftpuser : FTP user object.",
+    "objectName": "ftpuser",
+    "objectTitle": "FTP user object",
+    "slug": "ftpuser",
+    "description": "The FTP user represents the user accounts to be used with the FTP client.",
+    "sourcePath": "objects/ftpuser.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "create_home_dir",
+      "home_dir",
+      "password",
+      "username"
+    ]
+  },
+  {
+    "title": "gcpdnstaskgroup : Gcp DNS task group object.",
+    "objectName": "gcpdnstaskgroup",
+    "objectTitle": "Gcp DNS task group object",
+    "slug": "gcpdnstaskgroup",
+    "description": "An Gcp DNS task group is a collection of one or more tasks allowing you to specify various zone filters to retrieve DNS zone data from Gcp DNS service using specified Gcp user credentials. Grouping these tasks together helps organize related groups of sync data, enable/disable these and manage the grid member these run on.",
+    "sourcePath": "objects/gcpdnstaskgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "consolidated_view",
+      "gcp_project_ids_file_token",
+      "grid_member",
+      "name",
+      "network_view"
+    ]
+  },
+  {
+    "title": "gcpuser : GCP User object.",
+    "objectName": "gcpuser",
+    "objectTitle": "GCP User object",
+    "slug": "gcpuser",
+    "description": "An GCP user object represents a specific client id and client secret pair credentials of an GCP user.",
+    "sourcePath": "objects/gcpuser.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "user_name"
+    ]
+  },
+  {
+    "title": "gmcgroup : GMC group object.",
+    "objectName": "gmcgroup",
+    "objectTitle": "GMC group object",
+    "slug": "gmcgroup",
+    "description": "gmcgroup store the group list details",
+    "sourcePath": "objects/gmcgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "gmcschedule : GMC schedule object.",
+    "objectName": "gmcschedule",
+    "objectTitle": "GMC schedule object",
+    "slug": "gmcschedule",
+    "description": "This object store the feature acivate field and list of gmcgroup objects",
+    "sourcePath": "objects/gmcschedule.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.",
+    "objectName": "grid:cloudapi:cloudstatistics",
+    "objectTitle": "Grid Cloud Statistics object",
+    "slug": "grid-cloudapi-cloudstatistics",
+    "description": "Represents the cloud statistics data.",
+    "sourcePath": "objects/grid.cloudapi.cloudstatistics.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:cloudapi : Grid Cloud API object.",
+    "objectName": "grid:cloudapi",
+    "objectTitle": "Grid Cloud API object",
+    "slug": "grid-cloudapi",
+    "description": "This object represents the Cloud Grid.",
+    "sourcePath": "objects/grid.cloudapi.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:cloudapi:tenant : Grid Cloud API Tenant object.",
+    "objectName": "grid:cloudapi:tenant",
+    "objectTitle": "Grid Cloud API Tenant object",
+    "slug": "grid-cloudapi-tenant",
+    "description": "A Tenant object represents an abstract administrative concept in Cloud Management Platforms, which encompasses all network elements such as networks, zones, VMs, IP addresses (fixed and floating), network views, default DNS view, and all related extensive attributes.",
+    "sourcePath": "objects/grid.cloudapi.tenant.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:cloudapi:vm : Grid Cloud API vm object.",
+    "objectName": "grid:cloudapi:vm",
+    "objectTitle": "Grid Cloud API vm object",
+    "slug": "grid-cloudapi-vm",
+    "description": "A vm object represents a virtual machine which encompasses network elements such as IP addresses (fixed and floating, private and public), DNS names and all related extensive attributes.",
+    "sourcePath": "objects/grid.cloudapi.vm.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:cloudapi:vmaddress : Grid Cloud API VM address object.",
+    "objectName": "grid:cloudapi:vmaddress",
+    "objectTitle": "Grid Cloud API VM address object",
+    "slug": "grid-cloudapi-vmaddress",
+    "description": "VM address is an abstract object that represents a virtual machine running on the Cloud Management Platform.",
+    "sourcePath": "objects/grid.cloudapi.vmaddress.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:dashboard : Grid Dashboard object.",
+    "objectName": "grid:dashboard",
+    "objectTitle": "Grid Dashboard object",
+    "slug": "grid-dashboard",
+    "description": "The Grid Dashboard object provides a configuration interface for threshold values that are used to warn about critical ATP, RPZ and Analytics events. These threshold values are used to calculate the security status for ATP, RPZ, and Analytics.",
+    "sourcePath": "objects/grid.dashboard.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:dhcpproperties : Grid DHCP properties object.",
+    "objectName": "grid:dhcpproperties",
+    "objectTitle": "Grid DHCP properties object",
+    "slug": "grid-dhcpproperties",
+    "description": "This object represents a subset of the Infoblox Grid DHCP properties.",
+    "sourcePath": "objects/grid.dhcpproperties.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:dns : Grid DNS properties object.",
+    "objectName": "grid:dns",
+    "objectTitle": "Grid DNS properties object",
+    "slug": "grid-dns",
+    "description": "This object supports DNS service management and configuration such as time-to-live (TTL) settings, zone transfers, queries, root name servers, dynamic updates, sort lists, Transaction Signatures (TSIG) for DNS and others, all at the grid level. The service configurations of a grid are inherited by all members, zones, and networks unless you specifically override them for selected members, zones, and networks. For this reason, it is recommended that you configure services at the grid level before configuring member, zone and network services.",
+    "sourcePath": "objects/grid.dns.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:filedistribution : Grid file distribution object.",
+    "objectName": "grid:filedistribution",
+    "objectTitle": "Grid file distribution object",
+    "slug": "grid-filedistribution",
+    "description": "The Grid file distribution object represents the file distribution storage limit configuration and global file distribution statistics.",
+    "sourcePath": "objects/grid.filedistribution.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid : Grid object.",
+    "objectName": "grid",
+    "objectTitle": "Grid object",
+    "slug": "grid",
+    "description": "This object represents the Infoblox Grid.",
+    "sourcePath": "objects/grid.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:license_pool : Grid License Pool object.",
+    "objectName": "grid:license_pool",
+    "objectTitle": "Grid License Pool object",
+    "slug": "grid-license-pool",
+    "description": "This object represents the Grid license pool.",
+    "sourcePath": "objects/grid.license_pool.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:license_pool_container : Grid License Pool Container object.",
+    "objectName": "grid:license_pool_container",
+    "objectTitle": "Grid License Pool Container object",
+    "slug": "grid-license-pool-container",
+    "description": "This object represents the Grid license pool container.",
+    "sourcePath": "objects/grid.license_pool_container.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:maxminddbinfo : Topology DB Info object.",
+    "objectName": "grid:maxminddbinfo",
+    "objectTitle": "Topology DB Info object",
+    "slug": "grid-maxminddbinfo",
+    "description": "The information about Topology DB.",
+    "sourcePath": "objects/grid.maxminddbinfo.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:member:cloudapi : Member Cloud API object.",
+    "objectName": "grid:member:cloudapi",
+    "objectTitle": "Member Cloud API object",
+    "slug": "grid-member-cloudapi",
+    "description": "Class that represents member Cloud configuration settings.",
+    "sourcePath": "objects/grid.member.cloudapi.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:servicerestart:group : Service Restart Group object.",
+    "objectName": "grid:servicerestart:group",
+    "objectTitle": "Service Restart Group object",
+    "slug": "grid-servicerestart-group",
+    "description": "The Grid Service Restart Group object provides the following information about the restart: applicable services, members, restart order, and periodicity.",
+    "sourcePath": "objects/grid.servicerestart.group.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "service"
+    ]
+  },
+  {
+    "title": "grid:servicerestart:group:order : Restart Group Order object.",
+    "objectName": "grid:servicerestart:group:order",
+    "objectTitle": "Restart Group Order object",
+    "slug": "grid-servicerestart-group-order",
+    "description": "The Grid Service Restart Group Order Setting is used to set the restart order for particular services and members.",
+    "sourcePath": "objects/grid.servicerestart.group.order.html",
+    "canCreate": true,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": [
+      "groups"
+    ]
+  },
+  {
+    "title": "grid:servicerestart:request:changedobject : Grid service restart request changed object.",
+    "objectName": "grid:servicerestart:request:changedobject",
+    "objectTitle": "Grid service restart request changed object",
+    "slug": "grid-servicerestart-request-changedobject",
+    "description": "The Grid service restart request changed object provides information about changes that are waiting for the restart.",
+    "sourcePath": "objects/grid.servicerestart.request.changedobject.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:servicerestart:request : Restart Request object.",
+    "objectName": "grid:servicerestart:request",
+    "objectTitle": "Restart Request object",
+    "slug": "grid-servicerestart-request",
+    "description": "The Restart Request object provides information and statistics about the service restart routine for the Service Restart Group.",
+    "sourcePath": "objects/grid.servicerestart.request.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:servicerestart:status : Restart Status object.",
+    "objectName": "grid:servicerestart:status",
+    "objectTitle": "Restart Status object",
+    "slug": "grid-servicerestart-status",
+    "description": "The Restart Status object provides information and statistics about service restart routine for the Grid or Service Restart Group.",
+    "sourcePath": "objects/grid.servicerestart.status.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:threatinsight : Grid threat insight object.",
+    "objectName": "grid:threatinsight",
+    "objectTitle": "Grid threat insight object",
+    "slug": "grid-threatinsight",
+    "description": "To mitigate DNS data exfiltration, Infoblox DNS threat insight employs analytics algorithms that analyze incoming DNS queries and responses to detect DNS tunneling traffic.",
+    "sourcePath": "objects/grid.threatinsight.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:threatprotection : The Grid threat protection object.",
+    "objectName": "grid:threatprotection",
+    "objectTitle": "The Grid threat protection object",
+    "slug": "grid-threatprotection",
+    "description": "The Grid threat protection settings.",
+    "sourcePath": "objects/grid.threatprotection.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "grid:x509certificate : X509Certificate object.",
+    "objectName": "grid:x509certificate",
+    "objectTitle": "X509Certificate object",
+    "slug": "grid-x509certificate",
+    "description": "In the X.509 system, a certification authority issues a certificate binding a public key to a particular distinguished name in the X.500 tradition, or to an alternative name such as an e-mail address or a DNS entry.",
+    "sourcePath": "objects/grid.x509certificate.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "hostnamerewritepolicy : Hostname rewrite policy object.",
+    "objectName": "hostnamerewritepolicy",
+    "objectTitle": "Hostname rewrite policy object",
+    "slug": "hostnamerewritepolicy",
+    "description": "A hostname rewrite policy object represents the set of valid characters as well as replacement characters for names that do not conform to the policy.",
+    "sourcePath": "objects/hostnamerewritepolicy.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": [
+      "name",
+      "replacement_character",
+      "valid_characters"
+    ]
+  },
+  {
+    "title": "hsm:allgroups : All Hardware Security Module groups object.",
+    "objectName": "hsm:allgroups",
+    "objectTitle": "All Hardware Security Module groups object",
+    "slug": "hsm-allgroups",
+    "description": "The All Hardware Security Module (HSM) groups object is used to retrieve all HSM groups configured on the appliance.",
+    "sourcePath": "objects/hsm.allgroups.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object.",
+    "objectName": "hsm:entrustnshieldgroup",
+    "objectTitle": "The Entrust nShield Harware Security Module group object",
+    "slug": "hsm-entrustnshieldgroup",
+    "description": "You can integrate a Grid with a third-party, network-attached Hardware Security Modules (HSMs) for secure private key storage and generation, and zone-signing offloading. Infoblox appliances support integration with either Thales Luna HSMs or Entrust nShield HSMs. When using a network-attached HSM, you can provide tight physical access control, allowing only selected security personnel to physically access the HSM that stores the DNSSEC keys.",
+    "sourcePath": "objects/hsm.entrustnshieldgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "card_name",
+      "entrustnshield_hsm",
+      "key_server_ip",
+      "name",
+      "pass_phrase"
+    ]
+  },
+  {
+    "title": "hsm:safenetgroup : The Hardware Security Module SafeNet group object.",
+    "objectName": "hsm:safenetgroup",
+    "objectTitle": "The Hardware Security Module SafeNet group object",
+    "slug": "hsm-safenetgroup",
+    "description": "Deprecated. You need to use Thales Luna Object instead. You can integrate a Grid with a third-party, network-attached Hardware Security Modules (HSMs) for secure private key storage and generation, and zone-signing offloading. Infoblox appliances support integration with either SafeNet HSMs or Thales HSMs. When using a network-attached HSM, you can provide tight physical access control, allowing only selected security personnel to physically access the HSM that stores the DNSSEC keys.",
+    "sourcePath": "objects/hsm.safenetgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "hsm_safenet",
+      "hsm_version",
+      "name",
+      "pass_phrase"
+    ]
+  },
+  {
+    "title": "hsm:thalesgroup : The Thales Harware Security Module group object.",
+    "objectName": "hsm:thalesgroup",
+    "objectTitle": "The Thales Harware Security Module group object",
+    "slug": "hsm-thalesgroup",
+    "description": "Deprecated. You need to use Entrust nShield object instead. You can integrate a Grid with a third-party, network-attached Hardware Security Modules (HSMs) for secure private key storage and generation, and zone-signing offloading. Infoblox appliances support integration with either SafeNet HSMs or Thales HSMs. When using a network-attached HSM, you can provide tight physical access control, allowing only selected security personnel to physically access the HSM that stores the DNSSEC keys.",
+    "sourcePath": "objects/hsm.thalesgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "card_name",
+      "key_server_ip",
+      "name",
+      "pass_phrase",
+      "thales_hsm"
+    ]
+  },
+  {
+    "title": "hsm:thaleslunagroup : The Hardware Security Module Thales Luna group object.",
+    "objectName": "hsm:thaleslunagroup",
+    "objectTitle": "The Hardware Security Module Thales Luna group object",
+    "slug": "hsm-thaleslunagroup",
+    "description": "You can integrate a Grid with a third-party, network-attached Hardware Security Modules (HSMs) for secure private key storage and generation, and zone-signing offloading. Infoblox appliances support integration with either Thales Luna HSMs or Entrust nShield HSMs. When using a network-attached HSM, you can provide tight physical access control, allowing only selected security personnel to physically access the HSM that stores the DNSSEC keys.",
+    "sourcePath": "objects/hsm.thaleslunagroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "hsm_version",
+      "name",
+      "pass_phrase",
+      "thalesluna"
+    ]
+  },
+  {
+    "title": "ipam:statistics : IPAM statistics object.",
+    "objectName": "ipam:statistics",
+    "objectTitle": "IPAM statistics object",
+    "slug": "ipam-statistics",
+    "description": "A synthetic object used to view the IPAM statistics of the network or network container in an Infoblox appliance",
+    "sourcePath": "objects/ipam.statistics.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "ipv4address : IPAM IPv4Address object.",
+    "objectName": "ipv4address",
+    "objectTitle": "IPAM IPv4Address object",
+    "slug": "ipv4address",
+    "description": "This object is created only as part of the record.host object , it cannot be created directly.",
+    "sourcePath": "objects/ipv4address.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "ipv6address : IPAM IPv6Address object.",
+    "objectName": "ipv6address",
+    "objectTitle": "IPAM IPv6Address object",
+    "slug": "ipv6address",
+    "description": "This object is created only as part of the record.host object , it cannot be created directly.",
+    "sourcePath": "objects/ipv6address.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "ipv6dhcpoptiondefinition : DHCP IPv6 option definition object.",
+    "objectName": "ipv6dhcpoptiondefinition",
+    "objectTitle": "DHCP IPv6 option definition object",
+    "slug": "ipv6dhcpoptiondefinition",
+    "description": "An IPv6 option definition defines a DHCP IPv6 option within a specific IPv6 option space. A custom IPv6 option can be defined in the predefined DHCP IPv6 option space or in the user-defined vendor IPv6 option space. To define an IPv6 option, add the IPv6 option definition to the required IPv6 option space.",
+    "sourcePath": "objects/ipv6dhcpoptiondefinition.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "code",
+      "name",
+      "type"
+    ]
+  },
+  {
+    "title": "ipv6dhcpoptionspace : DHCP IPv6 option space object.",
+    "objectName": "ipv6dhcpoptionspace",
+    "objectTitle": "DHCP IPv6 option space object",
+    "slug": "ipv6dhcpoptionspace",
+    "description": "An IPv6 option space defines a namespace in which vendor IPv6 options can be defined. To define a specific vendor IPv6 option space, add an IPv6 option space to DHCP.",
+    "sourcePath": "objects/ipv6dhcpoptionspace.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "enterprise_number",
+      "name"
+    ]
+  },
+  {
+    "title": "ipv6filteroption : DHCP filter option object.",
+    "objectName": "ipv6filteroption",
+    "objectTitle": "DHCP filter option object",
+    "slug": "ipv6filteroption",
+    "description": "In the ISC DHCP terms, it defines a class of clients that match a particular (option, value) pair. To define an option filter, add an Option to the IPv6 DHCP Filter object.",
+    "sourcePath": "objects/ipv6filteroption.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "ipv6fixedaddress : DHCP IPv6 Fixed Address object.",
+    "objectName": "ipv6fixedaddress",
+    "objectTitle": "DHCP IPv6 Fixed Address object",
+    "slug": "ipv6fixedaddress",
+    "description": "A IPv6 fixed address is a specific IP address that a DHCP server always assigns when a lease request comes from a particular DUID/MAC of the client.",
+    "sourcePath": "objects/ipv6fixedaddress.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "duid",
+      "ipv6addr",
+      "ipv6prefix",
+      "ipv6prefix_bits",
+      "mac_address"
+    ]
+  },
+  {
+    "title": "ipv6fixedaddresstemplate : The IPv6 fixed address template object.",
+    "objectName": "ipv6fixedaddresstemplate",
+    "objectTitle": "The IPv6 fixed address template object",
+    "slug": "ipv6fixedaddresstemplate",
+    "description": "The IPv6 fixed address template used to create IPv6 fixed address objects in a quick and consistent way. An IPv6 fixed address object created from an IPv6 fixed address template will inherit most properties defined in the IPv6 fixed address template object; therefor, most of the IPv6 fixed address template properties are the same as the fixed address object properties.",
+    "sourcePath": "objects/ipv6fixedaddresstemplate.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "ipv6network : DHCP IPv6Network object.",
+    "objectName": "ipv6network",
+    "objectTitle": "DHCP IPv6Network object",
+    "slug": "ipv6network",
+    "description": "When DHCP services are configured on an appliance, the network that it serves must be defined. After a network is created, you can either create all the subnets individually, or create a parent network that encompasses the subnets.",
+    "sourcePath": "objects/ipv6network.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "network"
+    ]
+  },
+  {
+    "title": "ipv6networkcontainer : DHCP IPv6NetworkContainer object.",
+    "objectName": "ipv6networkcontainer",
+    "objectTitle": "DHCP IPv6NetworkContainer object",
+    "slug": "ipv6networkcontainer",
+    "description": "A network can contain child networks. The network that contains child networks is called a network container. This object encapsulates an IPv6 network container object.",
+    "sourcePath": "objects/ipv6networkcontainer.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "network"
+    ]
+  },
+  {
+    "title": "ipv6networktemplate : DHCP IPv6 network template object.",
+    "objectName": "ipv6networktemplate",
+    "objectTitle": "DHCP IPv6 network template object",
+    "slug": "ipv6networktemplate",
+    "description": "The IPv6 network template used to create IPv6 networks in a quick and consistent way. IPv6 networks created from an IPv6 network template inherit all the properties defined in the IPv6 network template, except for the comment and CIDR that can be defined in the IPv6 network.",
+    "sourcePath": "objects/ipv6networktemplate.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "cidr",
+      "name"
+    ]
+  },
+  {
+    "title": "ipv6range : DHCP IPv6 Range object.",
+    "objectName": "ipv6range",
+    "objectTitle": "DHCP IPv6 Range object",
+    "slug": "ipv6range",
+    "description": "A DHCP IPv6 range defines the specified range of IP addresses in an IPv6 network. A DHCP IPv6 range should be added for an IPv6 network so the Infoblox appliance can assign IP addresses within that specified range to DHCP clients. If the client is on an IPv6 network that is assigned a DHCP IPv6 range, the device distributes an available IP address from that range to the DHCP client, or to a DHCP relay agent if the request came through an agent. The DHCP IPv6 range should also be assigned with a device. If devices are in a grid, the particular member serving DHCP for the DHCP IPv6 range must be specified. If the server is an independent device, this device must be specified as the member that serves the DHCP IPv6 range.",
+    "sourcePath": "objects/ipv6range.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "end_addr",
+      "ipv6_end_prefix",
+      "ipv6_prefix_bits",
+      "ipv6_start_prefix",
+      "network",
+      "start_addr"
+    ]
+  },
+  {
+    "title": "ipv6rangetemplate : IPv6 DHCP Range template object.",
+    "objectName": "ipv6rangetemplate",
+    "objectTitle": "IPv6 DHCP Range template object",
+    "slug": "ipv6rangetemplate",
+    "description": "The IPv6 range template used to create an IPv6 range object in a quick and consistent way. The DHCP IPv6 range created from the DHCP IPv6 range template will inherit the properties defined in this template.",
+    "sourcePath": "objects/ipv6rangetemplate.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "number_of_addresses",
+      "offset"
+    ]
+  },
+  {
+    "title": "ipv6sharednetwork : DHCP IPv6 Shared Network object.",
+    "objectName": "ipv6sharednetwork",
+    "objectTitle": "DHCP IPv6 Shared Network object",
+    "slug": "ipv6sharednetwork",
+    "description": "A shared network is a network segment to which you assign two or more subnets. When subnets in a shared network contain IP addresses that are available for dynamic allocation, the addresses are put into a common pool for allocation when client requests arise. When you create a shared network, the DHCP server can assign IP addresses to client requests from any subnet (that resides on the same network interface) in the shared network.",
+    "sourcePath": "objects/ipv6sharednetwork.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "networks"
+    ]
+  },
+  {
+    "title": "kerberoskey : Kerberos key object.",
+    "objectName": "kerberoskey",
+    "objectTitle": "Kerberos key object",
+    "slug": "kerberoskey",
+    "description": "GSS-TSIG (Generic Security Service Algorithm for Secret Key Transaction) is used to authenticate DDNS updates. It is a modified form of TSIG authentication that uses Kerberos v5 authentication system.",
+    "sourcePath": "objects/kerberoskey.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "ldap_auth_service : The LDAP authentication service object.",
+    "objectName": "ldap_auth_service",
+    "objectTitle": "The LDAP authentication service object",
+    "slug": "ldap-auth-service",
+    "description": "LDAP (Lightweight Directory Access Protocol) is an internet protocol for accessing distributed directory services. The appliance can authenticate admin accounts by verifying user names and passwords against LDAP. This object is used to configure the LDAP authentication service.",
+    "sourcePath": "objects/ldap_auth_service.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ldap_user_attribute",
+      "name",
+      "recovery_interval",
+      "retries",
+      "servers",
+      "timeout"
+    ]
+  },
+  {
+    "title": "lease : DHCP Lease object.",
+    "objectName": "lease",
+    "objectTitle": "DHCP Lease object",
+    "slug": "lease",
+    "description": "A DHCP lease is an IP address that the Infoblox appliance assigns to a DHCP client for a certain amount of time. When the appliance assigns a lease, it also assignes other information, such as the time when the appliance issued or freed an IP address, the MAC address and host name of the client that received the IP address, and the Grid member that supplied the lease. The DHCP Lease object allows the appliance to store and correlate DHCP lease information over the lifetime of a lease.",
+    "sourcePath": "objects/lease.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "license:gridwide : Gridwide license object.",
+    "objectName": "license:gridwide",
+    "objectTitle": "Gridwide license object",
+    "slug": "license-gridwide",
+    "description": "This object represents the Grid-wide license.",
+    "sourcePath": "objects/license.gridwide.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "localuser:authservice : Local user authentication service object.",
+    "objectName": "localuser:authservice",
+    "objectTitle": "Local user authentication service object",
+    "slug": "localuser-authservice",
+    "description": "The object represents a local authentication service for authenticating users against the local database.",
+    "sourcePath": "objects/localuser.authservice.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "macfilteraddress : MAC Filter Address object.",
+    "objectName": "macfilteraddress",
+    "objectTitle": "MAC Filter Address object",
+    "slug": "macfilteraddress",
+    "description": "MAC filter address is part of the MAC filter.",
+    "sourcePath": "objects/macfilteraddress.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "filter",
+      "mac"
+    ]
+  },
+  {
+    "title": "mastergrid : Master Grid object.",
+    "objectName": "mastergrid",
+    "objectTitle": "Master Grid object",
+    "slug": "mastergrid",
+    "description": "This object represents the Master Grid. The Master Grid object is automatically generated when a Grid successfully joins the Master Grid.",
+    "sourcePath": "objects/mastergrid.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "member:dhcpproperties : Member DHCP properties object.",
+    "objectName": "member:dhcpproperties",
+    "objectTitle": "Member DHCP properties object",
+    "slug": "member-dhcpproperties",
+    "description": "This object represents a subset of the Infoblox Member DHCP properties.",
+    "sourcePath": "objects/member.dhcpproperties.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "member:dns : Member DNS object.",
+    "objectName": "member:dns",
+    "objectTitle": "Member DNS object",
+    "slug": "member-dns",
+    "description": "The Grid Member DNS object can be used to configure DNS properties for a Grid member, including enabling or disabling DNS services and other DNS service related parameters. Grid service configurations are inherited by all members. UNBOUND support has been deprecated from NIOS 9.0 onwards.",
+    "sourcePath": "objects/member.dns.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "member:filedistribution : Grid member file distribution object.",
+    "objectName": "member:filedistribution",
+    "objectTitle": "Grid member file distribution object",
+    "slug": "member-filedistribution",
+    "description": "The Grid member file distribution object is used to configure file distribution services such as TFTP, FTP and HTTP, and access control lists (ACL) that determine which clients are granted access to the service (TFTP, FTP, HTTP), and which clients are denied access to the service.",
+    "sourcePath": "objects/member.filedistribution.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "member : Member object.",
+    "objectName": "member",
+    "objectTitle": "Member object",
+    "slug": "member",
+    "description": "This object represents the Infoblox Grid Member. Support for the Liquid Crystal Display (LCD) fields lcd_input and use_lcd_input has been deprecated from NIOS 9.0.4 onwards.",
+    "sourcePath": "objects/member.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "host_name",
+      "ipv6_setting",
+      "vip_setting"
+    ]
+  },
+  {
+    "title": "member:license : Member License object.",
+    "objectName": "member:license",
+    "objectTitle": "Member License object",
+    "slug": "member-license",
+    "description": "This object represents the member license.",
+    "sourcePath": "objects/member.license.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "member:parentalcontrol : Member mobile security properties object.",
+    "objectName": "member:parentalcontrol",
+    "objectTitle": "Member mobile security properties object",
+    "slug": "member-parentalcontrol",
+    "description": "This object represents a set of parental control properties for the Grid member.",
+    "sourcePath": "objects/member.parentalcontrol.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "member:threatinsight : Grid member threat insight object.",
+    "objectName": "member:threatinsight",
+    "objectTitle": "Grid member threat insight object",
+    "slug": "member-threatinsight",
+    "description": "To mitigate DNS data exfiltration, Infoblox DNS threat insight employs analytics algorithms that analyze incoming DNS queries and responses to detect DNS tunneling traffic.",
+    "sourcePath": "objects/member.threatinsight.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "member:threatprotection : Member threat protection object.",
+    "objectName": "member:threatprotection",
+    "objectTitle": "Member threat protection object",
+    "slug": "member-threatprotection",
+    "description": "This object provides information about the member threat protection settings.",
+    "sourcePath": "objects/member.threatprotection.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "membercloudsync : MemberCloudSync object.",
+    "objectName": "membercloudsync",
+    "objectTitle": "MemberCloudSync object",
+    "slug": "membercloudsync",
+    "description": "This object represents Cloud Sync fields at member level which supports DNS and vDiscovery. The object memberclouddnssync has been deprecated from NIOS-9.0.4 onwards, and the same will be supported via the object membercloudsync.",
+    "sourcePath": "objects/membercloudsync.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "memberdfp : Memberdfp object.",
+    "objectName": "memberdfp",
+    "objectTitle": "Memberdfp object",
+    "slug": "memberdfp",
+    "description": "This object represnts DFP fields at member level",
+    "sourcePath": "objects/memberdfp.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "msserver:adsites:domain : Active Directory Domain object.",
+    "objectName": "msserver:adsites:domain",
+    "objectTitle": "Active Directory Domain object",
+    "slug": "msserver-adsites-domain",
+    "description": "The object provides information about the Active Directory Domain.",
+    "sourcePath": "objects/msserver.adsites.domain.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "msserver:adsites:site : Active Directory Site object.",
+    "objectName": "msserver:adsites:site",
+    "objectTitle": "Active Directory Site object",
+    "slug": "msserver-adsites-site",
+    "description": "This object provides information about the Active Directory Site.",
+    "sourcePath": "objects/msserver.adsites.site.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "domain",
+      "name"
+    ]
+  },
+  {
+    "title": "msserver:dhcp : Microsoft Server DHCP properties object.",
+    "objectName": "msserver:dhcp",
+    "objectTitle": "Microsoft Server DHCP properties object",
+    "slug": "msserver-dhcp",
+    "description": "This object represents a subset of the Microsoft Server DHCP properties.",
+    "sourcePath": "objects/msserver.dhcp.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "msserver:dns : Microsoft Server DNS properties object.",
+    "objectName": "msserver:dns",
+    "objectTitle": "Microsoft Server DNS properties object",
+    "slug": "msserver-dns",
+    "description": "This object represents a subset of the Microsoft Server DNS properties.",
+    "sourcePath": "objects/msserver.dns.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "msserver : Microsoft Server object.",
+    "objectName": "msserver",
+    "objectTitle": "Microsoft Server object",
+    "slug": "msserver",
+    "description": "This object represents the Microsoft Server.",
+    "sourcePath": "objects/msserver.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "address"
+    ]
+  },
+  {
+    "title": "mssuperscope : Microsoft DHCP superscope object.",
+    "objectName": "mssuperscope",
+    "objectTitle": "Microsoft DHCP superscope object",
+    "slug": "mssuperscope",
+    "description": "This object represents a superscope feature of Microsoft DHCP server. You can use a superscope to group and activate multiple ranges via a single object.",
+    "sourcePath": "objects/mssuperscope.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "ranges"
+    ]
+  },
+  {
+    "title": "multiregions : MultiRegions object.",
+    "objectName": "multiregions",
+    "objectTitle": "MultiRegions object",
+    "slug": "multiregions",
+    "description": "The MultiRegions object is used to store supported regions for different cloud platforms.",
+    "sourcePath": "objects/multiregions.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "namedacl : Named ACL object.",
+    "objectName": "namedacl",
+    "objectTitle": "Named ACL object",
+    "slug": "namedacl",
+    "description": "A named ACL (Access Control List) is a list of IPv4/IPv6 addresses, networks, TSIG-based anonymous access controls, and other named ACLs, to which you can grant or deny permission for operations such as dynamic DNS updates or zone transfers.",
+    "sourcePath": "objects/namedacl.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "natgroup : Network Address Translation group object.",
+    "objectName": "natgroup",
+    "objectTitle": "Network Address Translation group object",
+    "slug": "natgroup",
+    "description": "NAT groups are necessary if the Grid master is behind a NAT device and there are members behind both side of the NAT device. Any member on the same side as the master goes into the same NAT group as the master and uses its interface address for Grid communication. Grid members on the other side of that NAT device do not go into the same NAT group as the master and use the master’s NAT address for Grid communication.",
+    "sourcePath": "objects/natgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "network : DHCP Network object.",
+    "objectName": "network",
+    "objectTitle": "DHCP Network object",
+    "slug": "network",
+    "description": "When DHCP services are configured on an appliance, the network that it serves must be defined. After a network is created, you can either create all the subnets individually, or create a parent network that encompasses the subnets.",
+    "sourcePath": "objects/network.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "network"
+    ]
+  },
+  {
+    "title": "network_discovery : Network discovery object.",
+    "objectName": "network_discovery",
+    "objectTitle": "Network discovery object",
+    "slug": "network-discovery",
+    "description": "This object can be used to control the network discovery process.",
+    "sourcePath": "objects/network_discovery.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "networkcontainer : DHCP Network Container object.",
+    "objectName": "networkcontainer",
+    "objectTitle": "DHCP Network Container object",
+    "slug": "networkcontainer",
+    "description": "A network can contain child networks. The network that contains child networks is called a network container. This object encapsulates an IPv4 network container object.",
+    "sourcePath": "objects/networkcontainer.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "network"
+    ]
+  },
+  {
+    "title": "networktemplate : DHCP Network template object.",
+    "objectName": "networktemplate",
+    "objectTitle": "DHCP Network template object",
+    "slug": "networktemplate",
+    "description": "The network template used to create networks in a quick and consistent way. Networks created from a network template inherit all the properties defined in the network template, except for the comment and netmask that can be defined in the network.",
+    "sourcePath": "objects/networktemplate.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "netmask"
+    ]
+  },
+  {
+    "title": "networkuser : Network User object.",
+    "objectName": "networkuser",
+    "objectTitle": "Network User object",
+    "slug": "networkuser",
+    "description": "The DHCP Network User object provides information about Active Directory users such as user session for a specific IP address, domain, login and logout timestamps.",
+    "sourcePath": "objects/networkuser.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "address",
+      "domainname",
+      "first_seen_time",
+      "guid",
+      "logon_id",
+      "name",
+      "network_view"
+    ]
+  },
+  {
+    "title": "networkview : DHCP NetworkView object.",
+    "objectName": "networkview",
+    "objectTitle": "DHCP NetworkView object",
+    "slug": "networkview",
+    "description": "A network view is a single routing domain with its own networks and shared networks. A network view can contain both IPv4 and IPv6 networks. All networks must belong to a network view.",
+    "sourcePath": "objects/networkview.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "notification:rest:endpoint : The notification RESTful endpoint object.",
+    "objectName": "notification:rest:endpoint",
+    "objectTitle": "The notification RESTful endpoint object",
+    "slug": "notification-rest-endpoint",
+    "description": "The notification REST endpoint object represents settings of particular REST API endpoint.",
+    "sourcePath": "objects/notification.rest.endpoint.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "outbound_member_type",
+      "uri"
+    ]
+  },
+  {
+    "title": "notification:rest:template : The notification REST template object.",
+    "objectName": "notification:rest:template",
+    "objectTitle": "The notification REST template object",
+    "slug": "notification-rest-template",
+    "description": "The notification REST template object represents settings of particular REST API template.",
+    "sourcePath": "objects/notification.rest.template.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "notification:rule : Notification rule object.",
+    "objectName": "notification:rule",
+    "objectTitle": "Notification rule object",
+    "slug": "notification-rule",
+    "description": "Notification rule specifies the server to which this rule is applicable, certain conditions (i.e. triggers), and the action to be taken when the rule is hit. It also specifies where this rule engine is configured to be run.",
+    "sourcePath": "objects/notification.rule.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "event_type",
+      "expression_list",
+      "name",
+      "notification_action",
+      "notification_target"
+    ]
+  },
+  {
+    "title": "nsgroup:delegation : NS group delegation object.",
+    "objectName": "nsgroup:delegation",
+    "objectTitle": "NS group delegation object",
+    "slug": "nsgroup-delegation",
+    "description": "The NS group delegation object provides delegation servers configuration for delegated zones. When you configure a name server group, you can now create a set of external name servers as a delegation name server group and assign it to delegated zones. Specifying a single delegation name server group instead of configuring multiple name servers individually for each delegated zones can significantly reduce configuration efforts.",
+    "sourcePath": "objects/nsgroup.delegation.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "delegate_to",
+      "name"
+    ]
+  },
+  {
+    "title": "nsgroup:forwardingmember : Forwarding Member Name Server Group object.",
+    "objectName": "nsgroup:forwardingmember",
+    "objectTitle": "Forwarding Member Name Server Group object",
+    "slug": "nsgroup-forwardingmember",
+    "description": "The Forwarding Member Name Server Group provides forwarding servers configuration for forward zones.",
+    "sourcePath": "objects/nsgroup.forwardingmember.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "forwarding_servers",
+      "name"
+    ]
+  },
+  {
+    "title": "nsgroup:forwardstubserver : Forward Stub Server Name Server Group object.",
+    "objectName": "nsgroup:forwardstubserver",
+    "objectTitle": "Forward Stub Server Name Server Group object",
+    "slug": "nsgroup-forwardstubserver",
+    "description": "The Forward Stub Server Name Server Group allows configuring external servers for Forward Zone and Stub Zone.",
+    "sourcePath": "objects/nsgroup.forwardstubserver.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "external_servers",
+      "name"
+    ]
+  },
+  {
+    "title": "nsgroup : DNS name server group object.",
+    "objectName": "nsgroup",
+    "objectTitle": "DNS name server group object",
+    "slug": "nsgroup",
+    "description": "A name server group is a collection of one or more primary DNS servers and one or more secondary DNS servers. Grouping a commonly used set of primary and secondary DNS servers together simplifies zone creation, allowing you to specify a single name server group instead of specifying multiple name servers individually.",
+    "sourcePath": "objects/nsgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "nsgroup:stubmember : Stub Member Name Server Group object.",
+    "objectName": "nsgroup:stubmember",
+    "objectTitle": "Stub Member Name Server Group object",
+    "slug": "nsgroup-stubmember",
+    "description": "The Stub Member Name Server Group provides stub servers configuration for stub zones.",
+    "sourcePath": "objects/nsgroup.stubmember.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "stub_members"
+    ]
+  },
+  {
+    "title": "orderedranges : Ordered DHCP ranges object.",
+    "objectName": "orderedranges",
+    "objectTitle": "Ordered DHCP ranges object",
+    "slug": "orderedranges",
+    "description": "An ordered DHCP ranges object contains an ordered list of DHCP range objects that belong to a network.",
+    "sourcePath": "objects/orderedranges.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "orderedresponsepolicyzones : Ordered Response Policy Zones object.",
+    "objectName": "orderedresponsepolicyzones",
+    "objectTitle": "Ordered Response Policy Zones object",
+    "slug": "orderedresponsepolicyzones",
+    "description": "An ordered list of Response Policy Zones in a DNS view. Server will reject zones that are disabled or zones without primary name server assigned.",
+    "sourcePath": "objects/orderedresponsepolicyzones.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "outbound:cloudclient : OutBoundCloudClient object.",
+    "objectName": "outbound:cloudclient",
+    "objectTitle": "OutBoundCloudClient object",
+    "slug": "outbound-cloudclient",
+    "description": "You can use the outbound Cloud Client object to configure the detection and authentication of domains in the Cloud, and then apply them to on-premises DNS firewall RPZ zones within a configurable time frame.",
+    "sourcePath": "objects/outbound.cloudclient.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": [
+      "grid_member"
+    ]
+  },
+  {
+    "title": "parentalcontrol:avp : The parental control AVP object.",
+    "objectName": "parentalcontrol:avp",
+    "objectTitle": "The parental control AVP object",
+    "slug": "parentalcontrol-avp",
+    "description": "The accounting attribute value pair object is used to extract accounting information from accounting protocols logs.",
+    "sourcePath": "objects/parentalcontrol.avp.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "type",
+      "value_type",
+      "vendor_id",
+      "vendor_type"
+    ]
+  },
+  {
+    "title": "parentalcontrol:blockingpolicy : Parental control blocking policy object.",
+    "objectName": "parentalcontrol:blockingpolicy",
+    "objectTitle": "Parental control blocking policy object",
+    "slug": "parentalcontrol-blockingpolicy",
+    "description": "This object represents a set of parental control properties for blocking policy.",
+    "sourcePath": "objects/parentalcontrol.blockingpolicy.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "value"
+    ]
+  },
+  {
+    "title": "parentalcontrol:subscriber : The parental control subscriber object.",
+    "objectName": "parentalcontrol:subscriber",
+    "objectTitle": "The parental control subscriber object",
+    "slug": "parentalcontrol-subscriber",
+    "description": "The parental control subscriber properties contains user defined RADIUS subscriber information which will be used by DNS/RPZ for reporting and logging violations.",
+    "sourcePath": "objects/parentalcontrol.subscriber.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "parentalcontrol:subscriberrecord : Parental control subscriber record object.",
+    "objectName": "parentalcontrol:subscriberrecord",
+    "objectTitle": "Parental control subscriber record object",
+    "slug": "parentalcontrol-subscriberrecord",
+    "description": "This object represents a set of parental control properties for subscriber record.",
+    "sourcePath": "objects/parentalcontrol.subscriberrecord.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ip_addr",
+      "ipsd",
+      "localid",
+      "prefix",
+      "site",
+      "subscriber_id"
+    ]
+  },
+  {
+    "title": "parentalcontrol:subscribersite : Subscriber site parental control properties object.",
+    "objectName": "parentalcontrol:subscribersite",
+    "objectTitle": "Subscriber site parental control properties object",
+    "slug": "parentalcontrol-subscribersite",
+    "description": "This object represents a set of parental control properties for subscriber site.",
+    "sourcePath": "objects/parentalcontrol.subscribersite.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "permission : Permissions object.",
+    "objectName": "permission",
+    "objectTitle": "Permissions object",
+    "slug": "permission",
+    "description": "Limited-access admin groups can access certain DHCP resources only if their administrative permissions are defined. By default, the appliance denies access when a limited-access admin group does not have defined permissions. You can grant admin groups read-only or read/write permission, or deny access by using this object.",
+    "sourcePath": "objects/permission.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "group",
+      "object",
+      "permission",
+      "resource_type",
+      "role"
+    ]
+  },
+  {
+    "title": "pxgrid:endpoint : The PXGrid endpoint object.",
+    "objectName": "pxgrid:endpoint",
+    "objectTitle": "The PXGrid endpoint object",
+    "slug": "pxgrid-endpoint",
+    "description": "The pxgrid endpoint object represents the settings of a particular PXGRID endpoint.",
+    "sourcePath": "objects/pxgrid.endpoint.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "address",
+      "client_certificate_token",
+      "name",
+      "outbound_member_type",
+      "subscribe_settings"
+    ]
+  },
+  {
+    "title": "radius:authservice : The RADIUS authentication service object.",
+    "objectName": "radius:authservice",
+    "objectTitle": "The RADIUS authentication service object",
+    "slug": "radius-authservice",
+    "description": "RADIUS provides authentication, accounting, and authorization functions.",
+    "sourcePath": "objects/radius.authservice.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "servers"
+    ]
+  },
+  {
+    "title": "range : DHCP Range object.",
+    "objectName": "range",
+    "objectTitle": "DHCP Range object",
+    "slug": "range",
+    "description": "A DHCP range defines the specified range of IP addresses in a network. A DHCP range should be added for a network so the Infoblox appliance can assign IP addresses within that specified range to DHCP clients. If the client is on a network that is assigned a DHCP range, the device distributes an available IP address from that range to the DHCP client, or to a DHCP relay agent if the request came through an agent. The DHCP range should also be assigned with a device. If devices are in a grid, the particular member serving DHCP for the DHCP range must be specified. If the server is an independent device, this device must be specified as the member that serves the DHCP range.",
+    "sourcePath": "objects/range.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "end_addr",
+      "start_addr"
+    ]
+  },
+  {
+    "title": "rangetemplate : DHCP Range template object.",
+    "objectName": "rangetemplate",
+    "objectTitle": "DHCP Range template object",
+    "slug": "rangetemplate",
+    "description": "The range template used to create a range objects in a quick and consistant way. Range object created from a range template will inherit most properties defined in range template object so most of the range template properties are the same as the range object properties.",
+    "sourcePath": "objects/rangetemplate.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "number_of_addresses",
+      "offset"
+    ]
+  },
+  {
+    "title": "record:a : DNS A record object.",
+    "objectName": "record:a",
+    "objectTitle": "DNS A record object",
+    "slug": "record-a",
+    "description": "An A (address) record maps a domain name to an IPv4 address. To define a specific name-to-address mapping, add an A record to a previously defined authoritative forward-mapping zone.",
+    "sourcePath": "objects/record.a.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv4addr",
+      "name"
+    ]
+  },
+  {
+    "title": "record:aaaa : DNS AAAA record object.",
+    "objectName": "record:aaaa",
+    "objectTitle": "DNS AAAA record object",
+    "slug": "record-aaaa",
+    "description": "An AAAA (address) record maps a domain name to an IPv6 address. To define a specific name-to-address mapping, add an AAAA record to a previously defined authoritative forward-mapping zone.",
+    "sourcePath": "objects/record.aaaa.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv6addr",
+      "name"
+    ]
+  },
+  {
+    "title": "record:alias : DNS Alias record object.",
+    "objectName": "record:alias",
+    "objectTitle": "DNS Alias record object",
+    "slug": "record-alias",
+    "description": "Alias resource record allows you to create typed aliases for standard DNS resource records which are resolved dynamically by an authoritative server. Unlike CNAME Alias can be created in the zone apex.",
+    "sourcePath": "objects/record.alias.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "target_name",
+      "target_type"
+    ]
+  },
+  {
+    "title": "record:caa : DNS CAA record object.",
+    "objectName": "record:caa",
+    "objectTitle": "DNS CAA record object",
+    "slug": "record-caa",
+    "description": "The Certification Authority Authorization (CAA) DNS resource record (RR) is used to specify which certificate authorities (CAs) are allowed to issue certificates for a domain. For further details see RFC-6844.",
+    "sourcePath": "objects/record.caa.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ca_flag",
+      "ca_tag",
+      "ca_value",
+      "name"
+    ]
+  },
+  {
+    "title": "record:cname : DNS CNAME record object.",
+    "objectName": "record:cname",
+    "objectTitle": "DNS CNAME record object",
+    "slug": "record-cname",
+    "description": "A CNAME record maps an alias to a canonical name. You can use CNAME records in both forward- and IPv4 reverse-mapping zones to serve two different purposes. (At this time, you cannot use CNAME records with IPv6 reverse-mapping zones.)",
+    "sourcePath": "objects/record.cname.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "canonical",
+      "name"
+    ]
+  },
+  {
+    "title": "record:dhcid : DNS DHCID record object.",
+    "objectName": "record:dhcid",
+    "objectTitle": "DNS DHCID record object",
+    "slug": "record-dhcid",
+    "description": "The DHCID DNS resource record (RR) is used to associate the DNS domain names with the DHCP clients using the domain names.",
+    "sourcePath": "objects/record.dhcid.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "record:dname : DNS DNAME record object.",
+    "objectName": "record:dname",
+    "objectTitle": "DNS DNAME record object",
+    "slug": "record-dname",
+    "description": "A DNAME record maps all the names in one domain to those in another domain, essentially substituting one domain name suffix with the other.",
+    "sourcePath": "objects/record.dname.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "target"
+    ]
+  },
+  {
+    "title": "record:dnskey : DNS DNSKEY record object.",
+    "objectName": "record:dnskey",
+    "objectTitle": "DNS DNSKEY record object",
+    "slug": "record-dnskey",
+    "description": "The DNSKEY resource record stores public keys for the DNSSEC authentication process. The DNSKEY records are generated automatically when the corresponding authoritative zone is signed. The DNSKEY resource record object is read-only.",
+    "sourcePath": "objects/record.dnskey.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "record:ds : DNS DS record object.",
+    "objectName": "record:ds",
+    "objectTitle": "DNS DS record object",
+    "slug": "record-ds",
+    "description": "The DS key record is a part of the DNS security extension records. The DS RR contains a hash of a child zone’s KSK and can be used as a trust anchor in some security-aware resolvers and to create a secure delegation point for a signed subzone in DNS servers. It is used to authorize the DNSKEY records of the child zone and thus to establish the DNSSEC chain of trust.",
+    "sourcePath": "objects/record.ds.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "record:dtclbdn : DTC LBDN object.",
+    "objectName": "record:dtclbdn",
+    "objectTitle": "DTC LBDN object",
+    "slug": "record-dtclbdn",
+    "description": "Load Balanced Domain Name (LBDN) is a Load balanced domain name record type, which is served by Infoblox Name Servers. LBDN is a qualified domain name associated with a specific service such as ftp.abc.com or www.abc.com. A LBDN record must be associated to a zone for which Infoblox is authoritative for. User may assign multiple “Resource Pools” to a LBDN record. User may also assign one or more DNS Distribution (Load balancing) methods an LBDN record. User must not be able to create multiple LBDNs for the same name.",
+    "sourcePath": "objects/record.dtclbdn.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "record:host : DNS Host record object.",
+    "objectName": "record:host",
+    "objectTitle": "DNS Host record object",
+    "slug": "record-host",
+    "description": "A host record defines attributes for a node, such as the name-to-address and address-to-name mapping. This alleviates having to specify an A record and a PTR record separately for the same node. A host can also define aliases and DHCP fixed address nodes. The zone must be created first before adding a host record for the zone.",
+    "sourcePath": "objects/record.host.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv4addrs",
+      "ipv6addrs",
+      "name"
+    ]
+  },
+  {
+    "title": "record:host_ipv4addr : IPv4 Host address object.",
+    "objectName": "record:host_ipv4addr",
+    "objectTitle": "IPv4 Host address object",
+    "slug": "record-host-ipv4addr",
+    "description": "A Host Address is an object used to specify addresses in the record.host object .",
+    "sourcePath": "objects/record.host_ipv4addr.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": [
+      "ipv4addr"
+    ]
+  },
+  {
+    "title": "record:host_ipv6addr : IPv6 Host address object.",
+    "objectName": "record:host_ipv6addr",
+    "objectTitle": "IPv6 Host address object",
+    "slug": "record-host-ipv6addr",
+    "description": "An IPv6 host address is an object used to specify addresses in the record.host object .",
+    "sourcePath": "objects/record.host_ipv6addr.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": [
+      "ipv6addr",
+      "ipv6prefix",
+      "ipv6prefix_bits",
+      "mac"
+    ]
+  },
+  {
+    "title": "record:https : DNS HTTPS record object.",
+    "objectName": "record:https",
+    "objectTitle": "DNS HTTPS record object",
+    "slug": "record-https",
+    "description": "The HTTPS DNS RR type (RR type 65) is a variation of SVCB for use with HTTP. For further details see RFC-9460.",
+    "sourcePath": "objects/record.https.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "priority",
+      "target_name"
+    ]
+  },
+  {
+    "title": "record:mx : DNS MX record object.",
+    "objectName": "record:mx",
+    "objectTitle": "DNS MX record object",
+    "slug": "record-mx",
+    "description": "An MX (mail exchanger) record maps a domain name to a mail exchanger. A mail exchanger is a server that either delivers or forwards mail. You can specify one or more mail exchangers for a zone, as well as the preference for using each mail exchanger. A standard MX record applies to a particular domain or subdomain.",
+    "sourcePath": "objects/record.mx.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "mail_exchanger",
+      "name",
+      "preference"
+    ]
+  },
+  {
+    "title": "record:naptr : DNS NAPTR record object.",
+    "objectName": "record:naptr",
+    "objectTitle": "DNS NAPTR record object",
+    "slug": "record-naptr",
+    "description": "A DNS NAPTR object represents a Naming Authority Pointer (NAPTR) resource record. This resource record specifies a regular expression-based rewrite rule that, when applied to an existing string, produces a new domain name or URI.",
+    "sourcePath": "objects/record.naptr.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "order",
+      "preference",
+      "replacement"
+    ]
+  },
+  {
+    "title": "record:ns : DNS NS record object.",
+    "objectName": "record:ns",
+    "objectTitle": "DNS NS record object",
+    "slug": "record-ns",
+    "description": "A DNS NS record identifies an authoritative DNS server for a domain. Each authoritative DNS server must have an NS record. The appliance automatically creates an NS record when you assign a grid member as the primary server for a zone. You can manually create NS records for other zones.",
+    "sourcePath": "objects/record.ns.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "addresses",
+      "name",
+      "nameserver"
+    ]
+  },
+  {
+    "title": "record:nsec : DNS NSEC record object.",
+    "objectName": "record:nsec",
+    "objectTitle": "DNS NSEC record object",
+    "slug": "record-nsec",
+    "description": "NSEC resource record is one of the resource records included in the DNS security extension mechanism (DNSSEC). This record is used to provide authenticated denial of existence of a resource record in response to a resolver query.",
+    "sourcePath": "objects/record.nsec.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "record:nsec3 : DNS NSEC3 record object.",
+    "objectName": "record:nsec3",
+    "objectTitle": "DNS NSEC3 record object",
+    "slug": "record-nsec3",
+    "description": "When a name server receives a request for a domain name that does not exist in a zone, the name server sends an authenticated negative response in the form of an NSEC or NSEC3 RR. NSEC and NSEC3 records contain the next secure domain name in a zone and list the RR types present at the NSEC or NSEC3 RR’s owner name. The difference between an NSEC and NSEC3 RRs is that the owner name in an NSEC3 RR is a cryptographic hash of the original owner name prepended to the name of the zone. NSEC3 RRs protect against zone enumeration.",
+    "sourcePath": "objects/record.nsec3.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "record:nsec3param : DNS NSEC3 record object.",
+    "objectName": "record:nsec3param",
+    "objectTitle": "DNS NSEC3 record object",
+    "slug": "record-nsec3param",
+    "description": "An authoritative DNS server uses NSEC3PARAM RRs to determine which NSEC3 records it includes in its negative responses. An NSEC3PARAM RR contains the parameters that an authoritative server needs to calculate hashed owner names. As stated in RFC 5155, the presence of an NSEC3PARAM RR at a zone apex indicates that the specified parameters may be used by authoritative servers to choose an appropriate set of NSEC3 RRs for negative responses.",
+    "sourcePath": "objects/record.nsec3param.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "record:ptr : DNS PTR record object.",
+    "objectName": "record:ptr",
+    "objectTitle": "DNS PTR record object",
+    "slug": "record-ptr",
+    "description": "In a forward-mapping zone, a PTR (pointer) record maps a domain name to another domain name. In a reverse-mapping zone, a PTR (pointer) record maps an address to a domain name. To define a specific address-to-name mapping, add a PTR record to a previously defined authoritative reverse-mapping zone.",
+    "sourcePath": "objects/record.ptr.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv4addr",
+      "ipv6addr",
+      "name",
+      "ptrdname"
+    ]
+  },
+  {
+    "title": "record:rpz:a : Response Policy Zone Substitute A Record Rule object.",
+    "objectName": "record:rpz:a",
+    "objectTitle": "Response Policy Zone Substitute A Record Rule object",
+    "slug": "record-rpz-a",
+    "description": "An RPZ Substitute (A Record) Rule maps a domain name to a substitute IPv4 address. To define a specific name-to-address mapping, add an Substitute (A Record) Rule to a previously defined Response Policy Zone.",
+    "sourcePath": "objects/record.rpz.a.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv4addr",
+      "name",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:a:ipaddress : Response Policy Zone Substitute IPv4 Address Rule object.",
+    "objectName": "record:rpz:a:ipaddress",
+    "objectTitle": "Response Policy Zone Substitute IPv4 Address Rule object",
+    "slug": "record-rpz-a-ipaddress",
+    "description": "An RPZ AIpAddress is an Substitute (IPv4 Address) Rule that maps an IP address represented by a host name to a substitute IPv4 address. To define a specific address-to-address mapping, add an Substitute (IPv4 Address) Rule to a previously defined Response Policy Zone.",
+    "sourcePath": "objects/record.rpz.a.ipaddress.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv4addr",
+      "name",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:aaaa : Response Policy Zone Substitute AAAA Record Rule object.",
+    "objectName": "record:rpz:aaaa",
+    "objectTitle": "Response Policy Zone Substitute AAAA Record Rule object",
+    "slug": "record-rpz-aaaa",
+    "description": "An RPZ Substitute (AAAA Record) Rule, maps a domain name to a substitute IPv6 address. To define a specific name-to-address mapping, add an Substitute (AAAA Record) Rule to a previously defined Response Policy Zone.",
+    "sourcePath": "objects/record.rpz.aaaa.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv6addr",
+      "name",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:aaaa:ipaddress : Response Policy Zone Substitute IPv6 Address Rule object.",
+    "objectName": "record:rpz:aaaa:ipaddress",
+    "objectTitle": "Response Policy Zone Substitute IPv6 Address Rule object",
+    "slug": "record-rpz-aaaa-ipaddress",
+    "description": "An RPZ Substitute (IPv6 Address) Rule maps an IP address represented by a host name to a substitute IPv6 address. To define a specific address-to-address mapping, add an RPZ Substitute (IPv6 Address) Rule to a previously defined Response Policy Zone.",
+    "sourcePath": "objects/record.rpz.aaaa.ipaddress.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv6addr",
+      "name",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:cname:clientipaddress : DNS RPZ CNAMEClientIpAddress record object.",
+    "objectName": "record:rpz:cname:clientipaddress",
+    "objectTitle": "DNS RPZ CNAMEClientIpAddress record object",
+    "slug": "record-rpz-cname-clientipaddress",
+    "description": "A DNS RPZ CNAMEClientIpAddress record represents different RPZ rules, depending on the value of the canonical name. This record represents Passthru IP Address Rule, Block IP Address (No Such Domain) Rule, Block IP Address (No Data) Rule.",
+    "sourcePath": "objects/record.rpz.cname.clientipaddress.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "canonical",
+      "name",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:cname:clientipaddressdn : Substitute Domain Name Based on Client IP Address rule object.",
+    "objectName": "record:rpz:cname:clientipaddressdn",
+    "objectTitle": "Substitute Domain Name Based on Client IP Address rule object",
+    "slug": "record-rpz-cname-clientipaddressdn",
+    "description": "A DNS Substitute Domain Name (Based on Client IP Address) rule represents different Response Policy Zone (RPZ) rules, depending on the value of the canonical name.",
+    "sourcePath": "objects/record.rpz.cname.clientipaddressdn.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "canonical",
+      "name",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:cname : DNS Response Policy Zone CNAME record object.",
+    "objectName": "record:rpz:cname",
+    "objectTitle": "DNS Response Policy Zone CNAME record object",
+    "slug": "record-rpz-cname",
+    "description": "An RPZ CNAME record represents different RPZ rules, depending on the value of the canonical name. The intention of this object is to support QNAME Trigger policy. The QNAME policy trigger applies to requested domain names (QNAME). This record represents Passthru Domain Name Rule, Block Domain Name (No Such Domain) Rule, Block Domain Name (No Data) Rule and Substitute (Domain Name) Rule.",
+    "sourcePath": "objects/record.rpz.cname.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "canonical",
+      "name",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:cname:ipaddress : DNS RPZ CNAMEIpAddress record object.",
+    "objectName": "record:rpz:cname:ipaddress",
+    "objectTitle": "DNS RPZ CNAMEIpAddress record object",
+    "slug": "record-rpz-cname-ipaddress",
+    "description": "A DNS RPZ CNAMEIpAddress record represents different RPZ rules, depending on the value of the canonical name. This record represents Passthru IP Address Rule, Block IP Address (No Such Domain) Rule, Block IP Address (No Data) Rule.",
+    "sourcePath": "objects/record.rpz.cname.ipaddress.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "canonical",
+      "name",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:cname:ipaddressdn : Substitute Domain Name Based on IP Address rule object.",
+    "objectName": "record:rpz:cname:ipaddressdn",
+    "objectTitle": "Substitute Domain Name Based on IP Address rule object",
+    "slug": "record-rpz-cname-ipaddressdn",
+    "description": "A DNS Substitute Domain Name (Based on IP Address) rule represents different Response Policy Zone (RPZ) rules, depending on the value of the canonical name.",
+    "sourcePath": "objects/record.rpz.cname.ipaddressdn.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "canonical",
+      "name",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:https : Response Policy Zone Substitute HTTPS Record Rule object.",
+    "objectName": "record:rpz:https",
+    "objectTitle": "Response Policy Zone Substitute HTTPS Record Rule object",
+    "slug": "record-rpz-https",
+    "description": "An RPZ Substitute (HTTPS Record) Rule object represents the substitution rule for DNS HTTPS records.",
+    "sourcePath": "objects/record.rpz.https.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "priority",
+      "rp_zone",
+      "target_name"
+    ]
+  },
+  {
+    "title": "record:rpz:mx : Response Policy Zone Substitute MX Record Rule object.",
+    "objectName": "record:rpz:mx",
+    "objectTitle": "Response Policy Zone Substitute MX Record Rule object",
+    "slug": "record-rpz-mx",
+    "description": "An RPZ Substitute (MX Record) Rule maps a domain name to a mail exchanger. A mail exchanger is a server that either delivers or forwards mail.",
+    "sourcePath": "objects/record.rpz.mx.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "mail_exchanger",
+      "name",
+      "preference",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:naptr : Response Policy Zone Substitute NAPTR Record Rule object.",
+    "objectName": "record:rpz:naptr",
+    "objectTitle": "Response Policy Zone Substitute NAPTR Record Rule object",
+    "slug": "record-rpz-naptr",
+    "description": "An RPZ Substitute (NAPTR Record) Rule object represents the substitution rule for DNS Naming Authority Pointer (NAPTR) records. This rule specifies a regular expression-based rewrite rule that, when applied to an existing string, produces a new domain name or URI.",
+    "sourcePath": "objects/record.rpz.naptr.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "order",
+      "preference",
+      "replacement",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:ptr : Response Policy Zone Substitute PTR Record Rule object.",
+    "objectName": "record:rpz:ptr",
+    "objectTitle": "Response Policy Zone Substitute PTR Record Rule object",
+    "slug": "record-rpz-ptr",
+    "description": "An RPZ Substitute (PTR Record) Rule object represents a Pointer (PTR) resource record. To define a specific address-to-name mapping, add an RPZ Substitute (PTR Record) Rule to a previously defined Response Policy Zone.",
+    "sourcePath": "objects/record.rpz.ptr.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv4addr",
+      "ipv6addr",
+      "name",
+      "ptrdname",
+      "rp_zone"
+    ]
+  },
+  {
+    "title": "record:rpz:srv : Response Policy Zone Substitute SRV Record Rule object.",
+    "objectName": "record:rpz:srv",
+    "objectTitle": "Response Policy Zone Substitute SRV Record Rule object",
+    "slug": "record-rpz-srv",
+    "description": "An RPZ Substitute (SRV Record) Rule object represents the substitution rule for DNS SRV records.",
+    "sourcePath": "objects/record.rpz.srv.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "port",
+      "priority",
+      "rp_zone",
+      "target",
+      "weight"
+    ]
+  },
+  {
+    "title": "record:rpz:svcb : Response Policy Zone Substitute SVCB Record Rule object.",
+    "objectName": "record:rpz:svcb",
+    "objectTitle": "Response Policy Zone Substitute SVCB Record Rule object",
+    "slug": "record-rpz-svcb",
+    "description": "An RPZ Substitute (SVCB Record) Rule object represents the substitution rule for DNS SVCB records.",
+    "sourcePath": "objects/record.rpz.svcb.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "priority",
+      "rp_zone",
+      "target_name"
+    ]
+  },
+  {
+    "title": "record:rpz:txt : Response Policy Zone Substitute TXT Record Rule object.",
+    "objectName": "record:rpz:txt",
+    "objectTitle": "Response Policy Zone Substitute TXT Record Rule object",
+    "slug": "record-rpz-txt",
+    "description": "An RPZ Substitute (TXT Record) Rule object represents the substitution rule for DNS TXT records.",
+    "sourcePath": "objects/record.rpz.txt.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "rp_zone",
+      "text"
+    ]
+  },
+  {
+    "title": "record:rrsig : DNS RRSIG record object.",
+    "objectName": "record:rrsig",
+    "objectTitle": "DNS RRSIG record object",
+    "slug": "record-rrsig",
+    "description": "RRSIG records are one of the resource records in DNSSEC. These records store digital signatures of resource record sets (RRsets). Digital signatures are used to authenticate data that is in the signed RRsets.",
+    "sourcePath": "objects/record.rrsig.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "record:srv : DNS SRV record object.",
+    "objectName": "record:srv",
+    "objectTitle": "DNS SRV record object",
+    "slug": "record-srv",
+    "description": "A DNS SRV object represents an SRV resource record, which is also known as a service record. An SRV record provides information on available services.",
+    "sourcePath": "objects/record.srv.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "port",
+      "priority",
+      "target",
+      "weight"
+    ]
+  },
+  {
+    "title": "record:svcb : DNS SVCB record object.",
+    "objectName": "record:svcb",
+    "objectTitle": "DNS SVCB record object",
+    "slug": "record-svcb",
+    "description": "The SVCB DNS RR type (RR type 64) is used to locate alternative endpoints for a service. For further details see RFC-9460.",
+    "sourcePath": "objects/record.svcb.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "priority",
+      "target_name"
+    ]
+  },
+  {
+    "title": "record:tlsa : DNS TLSA record object.",
+    "objectName": "record:tlsa",
+    "objectTitle": "DNS TLSA record object",
+    "slug": "record-tlsa",
+    "description": "The TLSA DNS resource record (RR) is used to associate a TLS server certificate or public key with the domain name where the record is found, thus forming a ‘TLSA certificate association’. For further details see RFC-6698. Note that you must specify only one view for the attribute ‘views’.",
+    "sourcePath": "objects/record.tlsa.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "certificate_data",
+      "certificate_usage",
+      "matched_type",
+      "name",
+      "selector"
+    ]
+  },
+  {
+    "title": "record:txt : DNS TXT record object.",
+    "objectName": "record:txt",
+    "objectTitle": "DNS TXT record object",
+    "slug": "record-txt",
+    "description": "A TXT (text record) record contains supplemental information for a host. For example, if you have a sales server that serves only North America, you can create a text record stating this fact. You can create more than one text record for a domain name.",
+    "sourcePath": "objects/record.txt.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "text"
+    ]
+  },
+  {
+    "title": "record:unknown : DNS UNKNOWN record object.",
+    "objectName": "record:unknown",
+    "objectTitle": "DNS UNKNOWN record object",
+    "slug": "record-unknown",
+    "description": "An “RR of unknown type” is an RR whose RDATA format is not known to the DNS implementation at hand, and whose type is not an assigned QTYPE or Meta-TYPE as specified in 2929] nor within the range reserved in that section for assignment only to QTYPEs and Meta-TYPEs. The purpose of the Unknown resource record is to allow future DNS implementations to handle new RR types transparently. For further details see RFC-3597.",
+    "sourcePath": "objects/record.unknown.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "record_type",
+      "subfield_values"
+    ]
+  },
+  {
+    "title": "recordnamepolicy : Record name policy object.",
+    "objectName": "recordnamepolicy",
+    "objectTitle": "Record name policy object",
+    "slug": "recordnamepolicy",
+    "description": "You can enforce naming policy for the hostnames of A, AAAA, Host, MX, NS and bulk host records based on user-defined or default patterns. For MX and NS records, the hostname restrictions apply to the text in the RDATA field of the resource record name. Records that you created before you enabled the hostname checking policy need not to comply with the hostname restriction that you specify.",
+    "sourcePath": "objects/recordnamepolicy.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "regex"
+    ]
+  },
+  {
+    "title": "request : WAPI handler object.",
+    "objectName": "request",
+    "objectTitle": "WAPI handler object",
+    "slug": "request",
+    "description": "This object allows the control of WAPI through a single entry point. The object supports only the POST method and does not support URI arguments.",
+    "sourcePath": "objects/request.html",
+    "canCreate": true,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "restartservicestatus : Restart service status object.",
+    "objectName": "restartservicestatus",
+    "objectTitle": "Restart service status object",
+    "slug": "restartservicestatus",
+    "description": "This object represents the service status. Use the the requestrestartservicestatus function call in object grid or the requestrestartservicestatus function call in object member to refresh the status.",
+    "sourcePath": "objects/restartservicestatus.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "rir : Regional Internet Registry object.",
+    "objectName": "rir",
+    "objectTitle": "Regional Internet Registry object",
+    "slug": "rir",
+    "description": "An RIR is an entity that manages the Internet number resources, which include IP addresses and autonomous system numbers, within a specific region of the world. RIRs use SWIP (Shared WHOIS Project) or RWhois (Referral WHOIS) servers to provide address allocation information for IP address blocks. Typically, an RIR determines the address blocks to be allocated for specific organizations (typically ISPs), while an ISP manages the allocated address blocks, associated organizations and corresponding RIR registrations. An organization can determine when to request for more address data with their RIRs every few months.",
+    "sourcePath": "objects/rir.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "rir:organization : Regional Internet Registry organization object.",
+    "objectName": "rir:organization",
+    "objectTitle": "Regional Internet Registry organization object",
+    "slug": "rir-organization",
+    "description": "An RIR organization provides information about an entity that has registered a network resource in the RIPE database. This entity can be a company (such as an ISP), a nonprofit group, or an individual. You can add RIR organizations defined in the RIPE database and start managing their data through NIOS.",
+    "sourcePath": "objects/rir.organization.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "extattrs",
+      "id",
+      "maintainer",
+      "name",
+      "password",
+      "rir",
+      "sender_email"
+    ]
+  },
+  {
+    "title": "roaminghost : DHCP Roaming Host object.",
+    "objectName": "roaminghost",
+    "objectTitle": "DHCP Roaming Host object",
+    "slug": "roaminghost",
+    "description": "A roaming host is a specific host that a DHCP server always assigns when a lease request comes from a particular MAC address of the client.",
+    "sourcePath": "objects/roaminghost.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "dhcp_client_identifier",
+      "ipv6_duid",
+      "ipv6_mac_address",
+      "mac",
+      "match_client",
+      "name"
+    ]
+  },
+  {
+    "title": "ruleset : DNS Ruleset object.",
+    "objectName": "ruleset",
+    "objectTitle": "DNS Ruleset object",
+    "slug": "ruleset",
+    "description": "Represents a Ruleset object, which is a collection of rules that is used to match domain names.",
+    "sourcePath": "objects/ruleset.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "type"
+    ]
+  },
+  {
+    "title": "saml:authservice : SAML authentication service object.",
+    "objectName": "saml:authservice",
+    "objectTitle": "SAML authentication service object",
+    "slug": "saml-authservice",
+    "description": "This object represents SAML authentication service.",
+    "sourcePath": "objects/saml.authservice.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "idp",
+      "name"
+    ]
+  },
+  {
+    "title": "scavengingtask : DNS scavenging task object.",
+    "objectName": "scavengingtask",
+    "objectTitle": "DNS scavenging task object",
+    "slug": "scavengingtask",
+    "description": "The DNS scavenging task object provides information on scavenging process state.",
+    "sourcePath": "objects/scavengingtask.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "scheduledtask : Scheduled Task object.",
+    "objectName": "scheduledtask",
+    "objectTitle": "Scheduled Task object",
+    "slug": "scheduledtask",
+    "description": "This object represents a scheduled task.",
+    "sourcePath": "objects/scheduledtask.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "search : Search object.",
+    "objectName": "search",
+    "objectTitle": "Search object",
+    "slug": "search",
+    "description": "The search object is used to perform global searches for multiple object types in the database. This object contains only search parameters and returns objects that match the search criteria. The returned objects are base objects for the respective object types.",
+    "sourcePath": "objects/search.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "sharednetwork : DHCP Shared Network object.",
+    "objectName": "sharednetwork",
+    "objectTitle": "DHCP Shared Network object",
+    "slug": "sharednetwork",
+    "description": "A shared network is a network segment to which you assign two or more subnets. When subnets in a shared network contain IP addresses that are available for dynamic allocation, the addresses are put into a common pool for allocation when client requests arise. When you create a shared network, the DHCP server can assign IP addresses to client requests from any subnet (that resides on the same network interface) in the shared network.",
+    "sourcePath": "objects/sharednetwork.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "networks"
+    ]
+  },
+  {
+    "title": "sharedrecord:a : DNS Shared A record object.",
+    "objectName": "sharedrecord:a",
+    "objectTitle": "DNS Shared A record object",
+    "slug": "sharedrecord-a",
+    "description": "A shared A (address) record is similar to a regular A record. It maps a domain name to an IPv4 address. The difference is that a shared A record should be added to a shared record group. If the shared record group is associated with other zones, the shared A record is shared among these zones.",
+    "sourcePath": "objects/sharedrecord.a.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv4addr",
+      "name",
+      "shared_record_group"
+    ]
+  },
+  {
+    "title": "sharedrecord:aaaa : DNS Shared AAAA record object.",
+    "objectName": "sharedrecord:aaaa",
+    "objectTitle": "DNS Shared AAAA record object",
+    "slug": "sharedrecord-aaaa",
+    "description": "A shared AAAA (address) record is similar to a regular AAAA record. It maps a domain name to an IPv6 address. The difference is that a shared AAAA record should be added to a shared record group. If the shared record group is associated with other zones, the shared AAAA record is shared among these zones.",
+    "sourcePath": "objects/sharedrecord.aaaa.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "ipv6addr",
+      "name",
+      "shared_record_group"
+    ]
+  },
+  {
+    "title": "sharedrecord:cname : DNS Shared CNAME record object.",
+    "objectName": "sharedrecord:cname",
+    "objectTitle": "DNS Shared CNAME record object",
+    "slug": "sharedrecord-cname",
+    "description": "A shared CNAME (canonical name) record is similar to a regular CNAME record. The difference is that a shared CNAME record should be added to a shared record group. If the shared record group is associated with other zones, the shared CNAME record is shared among these zones.",
+    "sourcePath": "objects/sharedrecord.cname.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "canonical",
+      "name",
+      "shared_record_group"
+    ]
+  },
+  {
+    "title": "sharedrecord:mx : DNS Shared MX record object.",
+    "objectName": "sharedrecord:mx",
+    "objectTitle": "DNS Shared MX record object",
+    "slug": "sharedrecord-mx",
+    "description": "A shared MX (mail exchanger) record is similar to a regular MX record. It maps a domain name to a mail exchanger. The difference is that a shared MX record should be added to a shared record group. If the shared record group is associated with other zones, the shared MX record is shared among these zones.",
+    "sourcePath": "objects/sharedrecord.mx.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "mail_exchanger",
+      "name",
+      "preference",
+      "shared_record_group"
+    ]
+  },
+  {
+    "title": "sharedrecord:srv : DNS Shared SRV record object.",
+    "objectName": "sharedrecord:srv",
+    "objectTitle": "DNS Shared SRV record object",
+    "slug": "sharedrecord-srv",
+    "description": "A shared SRV (service) record is similar to a regular SRV record. It provides information about available services. The difference is that a shared SRV record should be added to a shared record group. If the shared record group is associated with other zones, the shared SRV record is shared among these zones.",
+    "sourcePath": "objects/sharedrecord.srv.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "port",
+      "priority",
+      "shared_record_group",
+      "target",
+      "weight"
+    ]
+  },
+  {
+    "title": "sharedrecord:txt : DNS Shared TXT record object.",
+    "objectName": "sharedrecord:txt",
+    "objectTitle": "DNS Shared TXT record object",
+    "slug": "sharedrecord-txt",
+    "description": "A shared TXT (text) record is similar to a regular TXT record. It contains supplemental information for a host. SPF (Sender Policy Framework) records are specialized TXT records that identify the servers that send mail from a domain. The difference is that a shared TXT record should be added to a shared record group. If the shared record group is associated with other zones, the shared TXT record is shared among these zones.",
+    "sourcePath": "objects/sharedrecord.txt.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "shared_record_group",
+      "text"
+    ]
+  },
+  {
+    "title": "sharedrecordgroup : DNS Shared Record Group object.",
+    "objectName": "sharedrecordgroup",
+    "objectTitle": "DNS Shared Record Group object",
+    "slug": "sharedrecordgroup",
+    "description": "A shared record group (SRG) is created to contain DNS shared records and share them between different zones. For example, if a group of DNS records needs to be in three different zones, you can include the records in a shared record group and assign the group to the three zones. For more information about shared record groups and shared records, please refer to Infoblox Administrator Guide.",
+    "sourcePath": "objects/sharedrecordgroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "smartfolder:children : Smart Folder children object.",
+    "objectName": "smartfolder:children",
+    "objectTitle": "Smart Folder children object",
+    "slug": "smartfolder-children",
+    "description": "The Smart Folder children object is used to read the objects that are associated with either a Smart Folder (global or personal) or a set of queries that users can make without saving a Smart Folder object on the appliance.",
+    "sourcePath": "objects/smartfolder.children.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "smartfolder:global : Global Smart Folder object.",
+    "objectName": "smartfolder:global",
+    "objectTitle": "Global Smart Folder object",
+    "slug": "smartfolder-global",
+    "description": "Smart Folders are used to organize your core network services data. Depending on your administrative roles and business needs, you can filter your data object types, names, extensible attributes and discovered data and then place the filtered results in a Smart Folder.",
+    "sourcePath": "objects/smartfolder.global.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "smartfolder:personal : Personal Smart Folder object.",
+    "objectName": "smartfolder:personal",
+    "objectTitle": "Personal Smart Folder object",
+    "slug": "smartfolder-personal",
+    "description": "Smart Folders are used to organize your core network services data. Depending on your administrative roles and business needs, you can filter your data object types, names, extensible attributes and discovered data and then place the filtered results in a Smart Folder.",
+    "sourcePath": "objects/smartfolder.personal.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "snmpuser : SNMP user object.",
+    "objectName": "snmpuser",
+    "objectTitle": "SNMP user object",
+    "slug": "snmpuser",
+    "description": "This object contains information related to SNMPv3 users.",
+    "sourcePath": "objects/snmpuser.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "authentication_password",
+      "authentication_protocol",
+      "name",
+      "privacy_password",
+      "privacy_protocol"
+    ]
+  },
+  {
+    "title": "superhost : SuperHost object.",
+    "objectName": "superhost",
+    "objectTitle": "SuperHost object",
+    "slug": "superhost",
+    "description": "The collection of correlated IPAM records which is related to single device.",
+    "sourcePath": "objects/superhost.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "superhostchild : Super Host Child object.",
+    "objectName": "superhostchild",
+    "objectTitle": "Super Host Child object",
+    "slug": "superhostchild",
+    "description": "The superhostchild object is a read-only synthetic object used to retrieve records assigned to superhost.",
+    "sourcePath": "objects/superhostchild.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "syslog:endpoint : The syslog endpoint object.",
+    "objectName": "syslog:endpoint",
+    "objectTitle": "The syslog endpoint object",
+    "slug": "syslog-endpoint",
+    "description": "The name part of the syslog:endpoint object reference has the following components:",
+    "sourcePath": "objects/syslog.endpoint.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "outbound_member_type"
+    ]
+  },
+  {
+    "title": "tacacsplus:authservice : The TACACS+ authentication service object.",
+    "objectName": "tacacsplus:authservice",
+    "objectTitle": "The TACACS+ authentication service object",
+    "slug": "tacacsplus-authservice",
+    "description": "This object is used to supply configuration for TACACS+ authentication service.",
+    "sourcePath": "objects/tacacsplus.authservice.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "servers"
+    ]
+  },
+  {
+    "title": "taxii : Taxii Member object.",
+    "objectName": "taxii",
+    "objectTitle": "Taxii Member object",
+    "slug": "taxii",
+    "description": "The Taxii Member object provides information about Taxii service configuration such as the start/stop flag and RPZ (Response Policy Zone) configuration.",
+    "sourcePath": "objects/taxii.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "tftpfiledir : TFTP file or directory object.",
+    "objectName": "tftpfiledir",
+    "objectTitle": "TFTP file or directory object",
+    "slug": "tftpfiledir",
+    "description": "The TFTP file/directory object provides facilities for creating a directory structure for file distribution, modifying the directory name and permission, creating virtual TFTP root directories, and browsing the contents of the directories.",
+    "sourcePath": "objects/tftpfiledir.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name",
+      "type"
+    ]
+  },
+  {
+    "title": "threatinsight:allowlist : Threat insight allowlist object.",
+    "objectName": "threatinsight:allowlist",
+    "objectTitle": "Threat insight allowlist object",
+    "slug": "threatinsight-allowlist",
+    "description": "The threat insight allowlist object contains trusted domains on which NIOS allows DNS traffic.",
+    "sourcePath": "objects/threatinsight.allowlist.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "fqdn"
+    ]
+  },
+  {
+    "title": "threatinsight:cloudclient : Threat Insight Cloud Client object.",
+    "objectName": "threatinsight:cloudclient",
+    "objectTitle": "Threat Insight Cloud Client object",
+    "slug": "threatinsight-cloudclient",
+    "description": "You can use the Threat Insight Cloud Client object to configure the detection and authentication of domains in the Cloud, and then apply them to on-premises DNS firewall RPZ zones within a configurable time frame.",
+    "sourcePath": "objects/threatinsight.cloudclient.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "threatinsight:insight_allowlist : Threat insight allowlist object.",
+    "objectName": "threatinsight:insight_allowlist",
+    "objectTitle": "Threat insight allowlist object",
+    "slug": "threatinsight-insight-allowlist",
+    "description": "The threat insight allowlist object contains trusted domains on which NIOS allows DNS traffic.",
+    "sourcePath": "objects/threatinsight.insight_allowlist.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "threatinsight:moduleset : Threat insight module set object.",
+    "objectName": "threatinsight:moduleset",
+    "objectTitle": "Threat insight module set object",
+    "slug": "threatinsight-moduleset",
+    "description": "The threat insight module set represents the installation or update of module information.",
+    "sourcePath": "objects/threatinsight.moduleset.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "threatprotection:grid:rule : Threat protection custom rule object.",
+    "objectName": "threatprotection:grid:rule",
+    "objectTitle": "Threat protection custom rule object",
+    "slug": "threatprotection-grid-rule",
+    "description": "This object provides information about the threat protection custom rule settings.",
+    "sourcePath": "objects/threatprotection.grid.rule.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "template"
+    ]
+  },
+  {
+    "title": "threatprotection:profile : The Threat Protection profile object.",
+    "objectName": "threatprotection:profile",
+    "objectTitle": "The Threat Protection profile object",
+    "slug": "threatprotection-profile",
+    "description": "The Threat Protection profile object facilitates configuring groups of Threat Protection members that have similar traffic properties. A member can be either associated with a Threat Protection profile or inherit the ruleset from the Grid or override the ruleset individually at the member level.",
+    "sourcePath": "objects/threatprotection.profile.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "threatprotection:profile:rule : Threat Protection Profile Rule object.",
+    "objectName": "threatprotection:profile:rule",
+    "objectTitle": "Threat Protection Profile Rule object",
+    "slug": "threatprotection-profile-rule",
+    "description": "This object provides information about the Threat protection profile rule settings.",
+    "sourcePath": "objects/threatprotection.profile.rule.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "threatprotection:rule : Member Threat Protection Rule object.",
+    "objectName": "threatprotection:rule",
+    "objectTitle": "Member Threat Protection Rule object",
+    "slug": "threatprotection-rule",
+    "description": "This object provides information about the member Threat protection rule settings.",
+    "sourcePath": "objects/threatprotection.rule.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "threatprotection:rulecategory : Threat protection rule category object.",
+    "objectName": "threatprotection:rulecategory",
+    "objectTitle": "Threat protection rule category object",
+    "slug": "threatprotection-rulecategory",
+    "description": "This object provides information about the threat protection rule category settings.",
+    "sourcePath": "objects/threatprotection.rulecategory.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "threatprotection:ruleset : The Grid threat protection ruleset object.",
+    "objectName": "threatprotection:ruleset",
+    "objectTitle": "The Grid threat protection ruleset object",
+    "slug": "threatprotection-ruleset",
+    "description": "This object represent the Grid protection ruleset information.",
+    "sourcePath": "objects/threatprotection.ruleset.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": []
+  },
+  {
+    "title": "threatprotection:ruletemplate : Threat protection rule template object.",
+    "objectName": "threatprotection:ruletemplate",
+    "objectTitle": "Threat protection rule template object",
+    "slug": "threatprotection-ruletemplate",
+    "description": "This object provides information about the threat protection rule template settings.",
+    "sourcePath": "objects/threatprotection.ruletemplate.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "threatprotection:statistics : Threat protection statistics object.",
+    "objectName": "threatprotection:statistics",
+    "objectTitle": "Threat protection statistics object",
+    "slug": "threatprotection-statistics",
+    "description": "This object provides information about the threat protection statistics.",
+    "sourcePath": "objects/threatprotection.statistics.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "upgradegroup : Upgrade group object.",
+    "objectName": "upgradegroup",
+    "objectTitle": "Upgrade group object",
+    "slug": "upgradegroup",
+    "description": "To minimize the impact of Grid upgrades on system operations, you can organize members into upgrade groups and schedule their software distributions. The upgrade group object provides configuration of upgrade and software distribution for members included in the upgrade group.",
+    "sourcePath": "objects/upgradegroup.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "upgradeschedule : Upgrade schedule object.",
+    "objectName": "upgradeschedule",
+    "objectTitle": "Upgrade schedule object",
+    "slug": "upgradeschedule",
+    "description": "You can schedule lite and full upgrades for certain NIOS versions. When you schedule an upgrade, you schedule the upgrade for the Grid Master and the upgrade groups, including the Default group. The Grid Master must always upgrade before the upgrade groups.",
+    "sourcePath": "objects/upgradeschedule.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "upgradestatus : The upgrade status object.",
+    "objectName": "upgradestatus",
+    "objectTitle": "The upgrade status object",
+    "slug": "upgradestatus",
+    "description": "The Upgrade Status object is used to view the upgrade status of Infoblox Grid elements.",
+    "sourcePath": "objects/upgradestatus.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "userprofile : User profile object.",
+    "objectName": "userprofile",
+    "objectTitle": "User profile object",
+    "slug": "userprofile",
+    "description": "The user profile of the admin who has logged in.",
+    "sourcePath": "objects/userprofile.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "vdiscoverytask : Discovery task object.",
+    "objectName": "vdiscoverytask",
+    "objectTitle": "Discovery task object",
+    "slug": "vdiscoverytask",
+    "description": "This object represents vDiscovery Task.",
+    "sourcePath": "objects/vdiscoverytask.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "auto_consolidate_cloud_ea",
+      "auto_consolidate_managed_tenant",
+      "auto_consolidate_managed_vm",
+      "auto_create_dns_hostname_template",
+      "auto_create_dns_record_type",
+      "cdiscovery_file_token",
+      "dns_view_private_ip",
+      "dns_view_public_ip",
+      "domain_name",
+      "driver_type",
+      "identity_version",
+      "member",
+      "merge_data",
+      "name",
+      "password",
+      "private_network_view_mapping_policy",
+      "public_network_view_mapping_policy",
+      "selected_regions",
+      "service_account_file_token",
+      "update_metadata",
+      "use_identity",
+      "username"
+    ]
+  },
+  {
+    "title": "view : DNS View object.",
+    "objectName": "view",
+    "objectTitle": "DNS View object",
+    "slug": "view",
+    "description": "DNS views provide the ability to serve one version of DNS data to one set of clients and another version to another set of clients. With DNS views, the appliance can provide a different answer to the same query, depending on the source of the query.",
+    "sourcePath": "objects/view.html",
+    "canCreate": false,
+    "canUpdate": true,
+    "canDelete": false,
+    "requiredFields": [
+      "name"
+    ]
+  },
+  {
+    "title": "vlan : VLAN object.",
+    "objectName": "vlan",
+    "objectTitle": "VLAN object",
+    "slug": "vlan",
+    "description": "WAPI object reference and examples.",
+    "sourcePath": "objects/vlan.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "id",
+      "name",
+      "parent"
+    ]
+  },
+  {
+    "title": "vlanrange : VLAN Range object.",
+    "objectName": "vlanrange",
+    "objectTitle": "VLAN Range object",
+    "slug": "vlanrange",
+    "description": "WAPI object reference and examples.",
+    "sourcePath": "objects/vlanrange.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "end_vlan_id",
+      "name",
+      "pre_create_vlan",
+      "start_vlan_id",
+      "vlan_name_prefix",
+      "vlan_view"
+    ]
+  },
+  {
+    "title": "vlanview : VLAN View object.",
+    "objectName": "vlanview",
+    "objectTitle": "VLAN View object",
+    "slug": "vlanview",
+    "description": "WAPI object reference and examples.",
+    "sourcePath": "objects/vlanview.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "end_vlan_id",
+      "name",
+      "pre_create_vlan",
+      "start_vlan_id",
+      "vlan_name_prefix"
+    ]
+  },
+  {
+    "title": "zone_auth : DNS Authoritative Zone object.",
+    "objectName": "zone_auth",
+    "objectTitle": "DNS Authoritative Zone object",
+    "slug": "zone-auth",
+    "description": "An authoritative zone is a zone for which the local (primary or secondary) server references its own data when responding to queries. The local server is authoritative for the data in this zone and responds to queries for this data without referencing another server.",
+    "sourcePath": "objects/zone_auth.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "fqdn"
+    ]
+  },
+  {
+    "title": "zone_auth_discrepancy : Zone discrepancy information object.",
+    "objectName": "zone_auth_discrepancy",
+    "objectTitle": "Zone discrepancy information object",
+    "slug": "zone-auth-discrepancy",
+    "description": "This object contains information about discrepancies found when performing a DNS integrity check for a zone.",
+    "sourcePath": "objects/zone_auth_discrepancy.html",
+    "canCreate": false,
+    "canUpdate": false,
+    "canDelete": false,
+    "requiredFields": []
+  },
+  {
+    "title": "zone_delegated : DNS Delegated Zone object.",
+    "objectName": "zone_delegated",
+    "objectTitle": "DNS Delegated Zone object",
+    "slug": "zone-delegated",
+    "description": "Instead of a local name server, remote name servers (which the local server knows) maintain delegated zone data. When the local name server receives a query for a delegated zone, it either responds with the NS record for the delegated zone server (if recursion is disabled on the local server) or it queries the delegated zone server on behalf of the resolver (if recursion is enabled).",
+    "sourcePath": "objects/zone_delegated.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "fqdn"
+    ]
+  },
+  {
+    "title": "zone_forward : DNS Forward Zone object.",
+    "objectName": "zone_forward",
+    "objectTitle": "DNS Forward Zone object",
+    "slug": "zone-forward",
+    "description": "When you want to forward queries for data in a particular zone, define the zone as a forward zone and specify one or more name servers that can resolve queries for the zone. For example, define a forward zone so that the NIOS appliance forwards queries about a partners internal site to a name server, which the partner hosts, configured just for other partners to access.",
+    "sourcePath": "objects/zone_forward.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "fqdn"
+    ]
+  },
+  {
+    "title": "zone_rp : DNS Response Policy Zone object.",
+    "objectName": "zone_rp",
+    "objectTitle": "DNS Response Policy Zone object",
+    "slug": "zone-rp",
+    "description": "DNS RPZs (Response Policy Zones), a technology developed by ISC (Internet System Consortium) for allowing reputable sources to dynamically communicate domain name reputation so you can implement policy controls for DNS lookups. You can configure RPZs and define RPZ rules to block DNS resolution for malicious or unauthorized domain names, or redirect clients to a walled garden by substituting responses. You can assign actions to RPZ rules. For example, abc.com can have an action of pass thru or substitute (domain) with the domain xyz.com. You can also configure a Grid member to act as a lead secondary that receives RPZ updates from external reputation sources and redistributes the updates to other Grid members.",
+    "sourcePath": "objects/zone_rp.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "fqdn",
+      "substitute_name"
+    ]
+  },
+  {
+    "title": "zone_stub : DNS Stub Zone object.",
+    "objectName": "zone_stub",
+    "objectTitle": "DNS Stub Zone object",
+    "slug": "zone-stub",
+    "description": "A stub zone contains records that identify the authoritative name servers in the zone. It does not contain resource records for resolving IP addresses to hosts in the zone. Instead, it contains the following records:",
+    "sourcePath": "objects/zone_stub.html",
+    "canCreate": true,
+    "canUpdate": true,
+    "canDelete": true,
+    "requiredFields": [
+      "fqdn",
+      "stub_from"
+    ]
+  }
+]
