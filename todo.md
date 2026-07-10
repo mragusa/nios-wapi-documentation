@@ -77,13 +77,13 @@
 ## Git Review
 
 - [x] Confirm `current/10.113.21.71/wapidoc/` is unchanged.
-- [ ] Review status and untracked files.
-- [ ] Review diffs before any requested commit.
+- [x] Review status and untracked files.
+- [x] Review diffs before any requested commit.
 - [x] Ensure no credentials, caches, logs, or temporary files are staged.
 
 ## Final Validation
 
 - [x] `new/dist/` exists and is committed as offline output if commits are requested.
 - [x] Full validation command passes.
-- [ ] Final diff and status are reviewed.
+- [x] Final diff and status are reviewed.
 - [x] Original documentation remains unchanged.
