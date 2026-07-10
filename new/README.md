@@ -39,3 +39,9 @@ npm run live:validate:schema
 ```
 
 The generated examples use placeholders and environment variables. TLS verification is the default; insecure TLS options appear only in troubleshooting notes.
+
+For a lab appliance with a self-signed certificate, use the explicit troubleshooting flag instead of changing the script default:
+
+```bash
+WAPI_ALLOW_INSECURE_TLS=1 npm run live:validate:schema
+```

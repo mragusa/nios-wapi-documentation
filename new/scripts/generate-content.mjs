@@ -533,7 +533,6 @@ function writeData(objects) {
     { status: 500, meaning: "Server Error" }
   ], null, 2)}\n`);
   writeFile(path.join(dataRoot, "nav.json"), `${JSON.stringify({
-    generatedAt: new Date().toISOString(),
     objectCount: objects.length
   }, null, 2)}\n`);
 }
