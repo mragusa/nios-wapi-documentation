@@ -1,0 +1,119 @@
+# Infoblox WAPI Documentation Modernization Plan
+
+## Current-State Findings
+
+- The existing documentation is a Sphinx-generated static HTML set at `current/10.113.21.71/wapidoc/`.
+- The current set contains 307 tracked files, including 292 HTML pages, 282 object reference pages, 6 supplemental pages, Sphinx indexes, search data, and local static assets.
+- `new/` is currently empty and is the target for the modernized documentation source and offline output.
+- A read-only local link scan found no missing internal link targets, anchors, or local assets in the existing HTML.
+- Existing examples are mostly cURL-only and include real-looking credentials such as `admin:testpw` and `admin:infoblox`.
+- Existing examples prominently use `curl -k1`; the new documentation will default to TLS verification and isolate insecure TLS options to troubleshooting notes.
+- Existing object pages include valuable object descriptions, references, restrictions, fields, search modifiers, field tables, and search-only fields.
+- Existing UX uses the classic Sphinx theme, separate search page, duplicate legacy JavaScript includes, no manual theme toggle, no language tabs, and no copy controls.
+- The original documentation under `current/` must remain unchanged.
+
+## Proposed Documentation Architecture
+
+- Use Markdown as the maintainable source format under `new/src/content/`.
+- Use Eleventy to render static HTML into `new/dist/`.
+- Commit `new/dist/` so the documentation remains browsable offline without requiring a local build.
+- Use local CSS and JavaScript only; do not copy proprietary external web assets.
+- Use generated data files for object inventory, navigation, endpoint summaries, and search metadata.
+- Use reusable templates and components for endpoint pages, object references, code tabs, parameter tables, status-code tables, and response examples.
+- Use Pagefind for offline client-side search.
+- Use PrismJS for syntax highlighting during build.
+- Use vanilla JavaScript for theme selection, copy buttons, language tabs, sidebar behavior, and search wiring.
+
+## Page Migration Strategy
+
+- Treat `current/10.113.21.71/wapidoc/` as immutable input.
+- Convert core WAPI concepts from `index.html` into Markdown guides.
+- Convert supplemental pages from `additional/*.html` into focused guides and appendices.
+- Generate a Markdown page for every object page in `objects/*.html`; all 282 object pages must be enriched.
+- Preserve existing object names and create readable URLs such as `reference/objects/record-a/`.
+- Preserve deep links by generating stable heading IDs and aliases where practical.
+- Preserve current object metadata while adding modern endpoint context, examples, error guidance, and security notes.
+
+## Content-Improvement Strategy
+
+- Every object page should explain purpose, supported operations, object references, required and optional fields, searchable fields, common request patterns, success responses, error responses, status codes, security considerations, and related pages.
+- Every API workflow should include cURL, Python, Bash, and PowerShell examples.
+- Examples must use placeholders and environment variables, never real credentials.
+- Examples should distinguish shell variables from literal API values.
+- Python examples should use `requests`, `timeout`, `raise_for_status()`, and safe JSON handling.
+- Bash examples should use `set -euo pipefail`, checked variables, and useful exit-status handling.
+- PowerShell examples should use `Invoke-RestMethod`, `PSCredential`, `try/catch`, and explicit error handling.
+- TLS verification is the default. Insecure TLS examples are allowed only in clearly labeled troubleshooting sections.
+- Object-reference handling should be explained wherever a GET result is used for PUT or DELETE.
+- Pagination, filtering, sorting, `_return_fields`, `_return_fields+`, `_max_results`, `_paging`, `_return_as_object`, and `_page_id` should be covered in common guides and cross-linked from object pages.
+
+## Live Validation Strategy
+
+- The appliance `https://10.113.21.71` is available for validation.
+- Credentials must be supplied only through environment variables at runtime and must not be written to files, command examples, logs, generated output, commits, or planning artifacts.
+- Read-only schema and GET validation can be run by scripts when `WAPI_HOST`, `WAPI_USERNAME`, and `WAPI_PASSWORD` are set.
+- Controlled write validation must use clearly named temporary test objects and clean them up.
+- Destructive/admin workflows such as user changes, service restarts, auth changes, and broad deletes require explicit approval before live execution.
+
+## Build-System Recommendation
+
+- Use Eleventy because it produces static HTML, works well with Markdown, has a small runtime surface, and is easy to run locally.
+- Use Pagefind because it creates a static offline search index without requiring an external service.
+- Use npm scripts for repeatable commands: build, preview, validation, link checks, Markdown checks, HTML checks, accessibility checks, and secret scans.
+- Avoid hosted services and remote runtime dependencies in the generated output.
+
+## Styling And Dark-Mode Approach
+
+- Use an Infoblox-inspired green and white light-mode palette implemented as local CSS design tokens.
+- Use `prefers-color-scheme` for default dark-mode detection.
+- Add a manual theme toggle persisted in `localStorage` when available.
+- Keep contrast accessible in both themes.
+- Use responsive layouts for desktop, tablet, and mobile.
+- Use visible focus states and keyboard-accessible controls.
+
+## Search And Navigation Approach
+
+- Generate a structured navigation model from source content and object inventory.
+- Add persistent sidebar navigation with filtering/search affordances.
+- Add a sticky in-page table of contents on larger screens.
+- Collapse navigation and table of contents on mobile.
+- Use Pagefind for full-text search across committed offline HTML.
+- Preserve readable URLs and stable section anchors for deep links.
+
+## Accessibility Approach
+
+- Provide skip links, semantic landmarks, descriptive headings, visible focus indicators, and keyboard-operable controls.
+- Implement code language tabs as ARIA tablists with arrow-key support.
+- Ensure copy buttons and theme controls have accessible names.
+- Validate representative pages with automated accessibility tooling.
+- Respect reduced-motion preferences.
+
+## Git Workflow
+
+- Work on branch `docs/modernize-wapi`.
+- Keep commits small and logical if commits are requested.
+- Review `git status`, `git diff`, and recent history before committing.
+- Do not rewrite history, force-push, run destructive Git commands, or delete original documentation.
+- Protect credentials, caches, logs, temporary files, and dependency folders from commits.
+- Commit `new/dist/` as the offline documentation deliverable.
+
+## Validation Strategy
+
+- Run a local build and confirm `new/dist/` is generated.
+- Run local preview against generated files.
+- Check internal links and local assets.
+- Check Markdown formatting.
+- Validate representative generated HTML.
+- Run accessibility smoke tests.
+- Verify code copy buttons, language tabs, search, theme toggle, and responsive layout.
+- Run a secret scan over source and generated output.
+- Confirm `git diff -- current/10.113.21.71/wapidoc` is empty.
+- Review final `git status --short --untracked-files=all`.
+
+## Risks, Assumptions, And Questions
+
+- Enriching all 282 pages is broad; the implementation will combine generated enrichment with object-specific metadata and manually improved common workflow guidance.
+- Live write validation is risky and should be limited unless explicitly approved.
+- Some representative API examples may not be executable for every object without a prepared NIOS data model; examples should clearly use placeholders and safe assumptions.
+- Existing generated HTML is the primary available source; no original Sphinx source was found.
+- `new/dist/` will increase repository size but is required for offline use.

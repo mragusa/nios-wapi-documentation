@@ -1,0 +1,89 @@
+# Documentation Modernization TODO
+
+## Discovery
+
+- [x] Review repository status and branch.
+- [x] Inventory existing documentation structure.
+- [x] Inspect representative object, guide, search, and sample pages.
+- [x] Run read-only internal link and asset scan against current HTML.
+- [x] Generate repeatable audit report from current HTML.
+
+## Architecture
+
+- [x] Select static documentation architecture.
+- [x] Add Eleventy project under `new/`.
+- [x] Add Markdown source structure.
+- [x] Add reusable layouts and components.
+- [x] Add local CSS and JavaScript asset structure.
+- [x] Add build, preview, and validation commands.
+
+## Content Migration
+
+- [x] Convert core WAPI overview and method documentation.
+- [x] Convert authentication, TLS, errors, pagination, filtering, sorting, and object-reference guides.
+- [x] Convert supplemental documentation from `additional/`.
+- [x] Generate enriched Markdown for all 282 object pages.
+- [x] Generate navigation data and object index.
+- [x] Preserve readable URLs and stable anchors.
+
+## Example Modernization
+
+- [x] Define shared cURL example pattern.
+- [x] Define shared Python `requests` example pattern.
+- [x] Define shared Bash scripting example pattern.
+- [x] Define shared PowerShell `Invoke-RestMethod` example pattern.
+- [x] Add examples to all object pages.
+- [x] Add representative success and error responses.
+- [x] Add status-code and failure-scenario guidance.
+- [x] Add security notes for credentials, TLS, and sensitive output.
+
+## UI And Theme Implementation
+
+- [x] Add Infoblox-inspired design tokens.
+- [x] Add responsive layout for desktop, tablet, and mobile.
+- [x] Add dark mode based on system preference.
+- [x] Add manual light/dark theme toggle.
+- [x] Persist manual theme selection when practical.
+- [x] Add accessible typography, contrast, focus states, and landmarks.
+
+## Search And Interactivity
+
+- [x] Add Pagefind search indexing.
+- [x] Add searchable sidebar/header search UI.
+- [x] Add persistent in-page table of contents.
+- [x] Add language tabs for cURL, Python, Bash, and PowerShell.
+- [x] Add copy-to-clipboard controls.
+- [x] Add keyboard support for tabs and navigation controls.
+
+## Testing
+
+- [x] Run local build.
+- [x] Run local preview smoke test.
+- [x] Validate internal links and local assets.
+- [x] Validate Markdown formatting.
+- [x] Validate representative HTML output.
+- [x] Run accessibility smoke checks.
+- [x] Run JavaScript interaction smoke checks.
+- [x] Run secret scan over source and generated output.
+- [ ] Optionally run live read-only schema validation with environment variables.
+
+## Documentation
+
+- [x] Add `new/README.md` with build, preview, and validation commands.
+- [x] Document content conventions and example standards.
+- [x] Document live validation safety model.
+- [x] Keep `changelog.md` current.
+
+## Git Review
+
+- [x] Confirm `current/10.113.21.71/wapidoc/` is unchanged.
+- [ ] Review status and untracked files.
+- [ ] Review diffs before any requested commit.
+- [x] Ensure no credentials, caches, logs, or temporary files are staged.
+
+## Final Validation
+
+- [x] `new/dist/` exists and is committed as offline output if commits are requested.
+- [x] Full validation command passes.
+- [ ] Final diff and status are reviewed.
+- [x] Original documentation remains unchanged.
