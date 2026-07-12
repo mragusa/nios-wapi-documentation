@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,45 +74,47 @@
       <div><dt>Source</dt><dd><code>objects/hsm.safenetgroup.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-hsm:safenetgroup"></span><span id="hsm-safenetgroup-the-hardware-security-module-safenet-group-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>Deprecated. You need to use Thales Luna Object instead. You can integrate a Grid with a third-party, network-attached Hardware Security Modules (HSMs) for secure private key storage and generation, and zone-signing offloading. Infoblox appliances support integration with either SafeNet HSMs or Thales HSMs. When using a network-attached HSM, you can provide tight physical access control, allowing only selected security personnel to physically access the HSM that stores the DNSSEC keys.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/hsm:safenetgroup</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/hsm:safenetgroup</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>POST</td>
-<td><code>/wapi/v2.13.7/hsm:safenetgroup</code></td>
-<td>Create an object when required fields are supplied.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/hsm:safenetgroup</code></td>
+<td>Create operation against the object collection. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Delete an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Delete operation against an existing object reference. Request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
@@ -121,15 +125,484 @@
 <li><code>name</code></li>
 <li><code>pass_phrase</code></li>
 </ul>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to hsm:safenetgroup are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the Theales HSM object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The HSM SafeNet group name</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>hsm:safenetgroup/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group1</p>
+</dd>
+</dl>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-comment"><code>comment</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-group-sn"><code>group_sn</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-hsm-safenet"><code>hsm_safenet</code></a></td>
+<td>A/An SafeNet Hardware Security Module struct array.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-hsm-version"><code>hsm_version</code></a></td>
+<td>String. Valid values are: LunaSA_4 LunaSA_5 LunaSA_6 LunaSA_7</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-name"><code>name</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-pass-phrase"><code>pass_phrase</code></a></td>
+<td>String.</td>
+<td>Required</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status"><code>status</code></a></td>
+<td>String. Valid values are: DOWN UP</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="hsm-safenetgroup-comment"></span><span id="hsm:safenetgroup.comment"></span>
+<h3 id="field-comment"><code>comment</code></h3>
+<p>The HSM SafeNet group comment.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The comment is part of the base object.</p></div>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-comment">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/hsm:safenetgroup?comment=%3Ccomment%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"hsm:safenetgroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-group-sn">
+<span id="group-sn"></span><span id="hsm-safenetgroup-group-sn"></span><span id="hsm:safenetgroup.group_sn"></span>
+<h3 id="field-group-sn"><code>group_sn</code></h3>
+<p>The HSM SafeNet group serial number.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The group_sn cannot be updated.</p>
+<p>group_sn cannot be written.</p></div>
+<h4 id="group_sn-examples" tabindex="-1"><a class="header-anchor" href="#group_sn-examples"><span>group_sn Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-group-sn">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"hsm:safenetgroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"group_sn"</span><span class="token operator">:</span> <span class="token string">"&lt;group_sn>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-hsm-safenet">
+<span id="hsm-safenet"></span><span id="hsm-safenetgroup-hsm-safenet"></span><span id="hsm:safenetgroup.hsm_safenet"></span>
+<h3 id="field-hsm-safenet"><code>hsm_safenet</code></h3>
+<p>The list of HSM SafeNet devices.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An SafeNet Hardware Security Module struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required on creation.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="hsm_safenet-examples" tabindex="-1"><a class="header-anchor" href="#hsm_safenet-examples"><span>hsm_safenet Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-hsm-safenet">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"hsm_safenet"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;hsm_safenet>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"hsm:safenetgroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"hsm_safenet"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;hsm_safenet>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-hsm-version">
+<span id="hsm-version"></span><span id="hsm-safenetgroup-hsm-version"></span><span id="hsm:safenetgroup.hsm_version"></span>
+<h3 id="field-hsm-version"><code>hsm_version</code></h3>
+<p>The HSM SafeNet version.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: LunaSA_4 LunaSA_5 LunaSA_6 LunaSA_7</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required on creation.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The hsm_version is part of the base object.</p>
+<p>The hsm_version cannot be updated.</p></div>
+<h4 id="hsm_version-examples" tabindex="-1"><a class="header-anchor" href="#hsm_version-examples"><span>hsm_version Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-hsm-version">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"hsm_version"</span><span class="token operator">:</span> <span class="token string">"&lt;hsm_version>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"hsm:safenetgroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"hsm_version"</span><span class="token operator">:</span> <span class="token string">"&lt;hsm_version>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="hsm-safenetgroup-name"></span><span id="hsm:safenetgroup.name"></span>
+<h3 id="field-name"><code>name</code></h3>
+<p>The HSM SafeNet group name.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required on creation.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The name is part of the base object.</p></div>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/hsm:safenetgroup?name=%3Cname%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"hsm:safenetgroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-pass-phrase">
+<span id="pass-phrase"></span><span id="hsm-safenetgroup-pass-phrase"></span><span id="hsm:safenetgroup.pass_phrase"></span>
+<h3 id="field-pass-phrase"><code>pass_phrase</code></h3>
+<p>The pass phrase used to unlock the HSM SafeNet keystore.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required on creation.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>pass_phrase is not readable.</p></div>
+<h4 id="pass_phrase-examples" tabindex="-1"><a class="header-anchor" href="#pass_phrase-examples"><span>pass_phrase Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-pass-phrase">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"pass_phrase"</span><span class="token operator">:</span> <span class="token string">"&lt;pass_phrase>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="hsm-safenetgroup-status"></span><span id="hsm:safenetgroup.status"></span>
+<h3 id="field-status"><code>status</code></h3>
+<p>The status of all HSM SafeNet devices in the group.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: DOWN UP</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+<h4 id="status-examples" tabindex="-1"><a class="header-anchor" href="#status-examples"><span>status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"hsm:safenetgroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"&lt;status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-172-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-172-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-172-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-172-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-172-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-172-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-172-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-172-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-243-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-243-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-243-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-243-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-243-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-243-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-243-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-243-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-172-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-172-curl-tab" data-language="curl">
+<div id="tabs-243-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -137,9 +610,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/hsm:safenetgroup?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/hsm:safenetgroup?_return_fields=comment%2Chsm_version%2Cname&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-172-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-172-python-tab" data-language="python">
+<div id="tabs-243-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -148,7 +621,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/hsm:safenetgroup"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,hsm_version,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -160,7 +633,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-172-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-172-bash-tab" data-language="bash">
+<div id="tabs-243-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -171,17 +644,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/hsm:safenetgroup?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/hsm:safenetgroup?_return_fields=comment%2Chsm_version%2Cname&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-172-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-172-powershell-tab" data-language="powershell">
+<div id="tabs-243-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/hsm:safenetgroup?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/hsm:safenetgroup?_return_fields=comment%2Chsm_version%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -192,15 +665,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-173-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-173-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-173-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-173-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-173-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-173-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-173-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-173-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-244-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-244-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-244-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-244-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-244-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-244-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-244-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-244-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-173-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-173-curl-tab" data-language="curl">
+<div id="tabs-244-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -209,7 +682,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "hsm_safenet": "&lt;hsm_safenet>",   "hsm_version": "&lt;hsm_version>",   "name": "&lt;name>",   "pass_phrase": "&lt;pass_phrase>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/hsm:safenetgroup"</span>
 </code></pre></div>
-<div id="tabs-173-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-173-python-tab" data-language="python">
+<div id="tabs-244-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -229,7 +702,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-173-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-173-bash-tab" data-language="bash">
+<div id="tabs-244-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -242,7 +715,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/hsm:safenetgroup"</span>
 </code></pre></div>
-<div id="tabs-173-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-173-powershell-tab" data-language="powershell">
+<div id="tabs-244-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "hsm_safenet": "&lt;hsm_safenet>",
@@ -259,12 +732,64 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
 </code></pre></div>
 </div>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-245-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-245-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-245-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-245-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-245-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-245-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-245-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-245-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-245-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "hsm_safenet": ["&lt;hsm_safenet>"] }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-245-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span><span class="token punctuation">,</span>
+  <span class="token string">"hsm_safenet"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;hsm_safenet>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-245-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "comment": "&lt;comment>",   "hsm_safenet": ["&lt;hsm_safenet>"] }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-245-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "comment": "&lt;comment>",
+  "hsm_safenet": ["&lt;hsm_safenet>"]
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"hsm:safenetgroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -307,9 +832,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="hsm-safenetgroup-the-hardware-security-module-safenet-group-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>hsm:safenetgroup : The Hardware Security Module SafeNet group object.</h1>
 <p>Deprecated. You need to use Thales Luna Object instead.
 You can integrate a Grid with a third-party, network-attached Hardware
 Security Modules (HSMs) for secure private key storage and generation, and
@@ -321,204 +846,10 @@ personnel to physically access the HSM that stores the DNSSEC keys.</p>
 of HSM SafeeNet devices that are used for private key storage and
 generation.</p>
 <p>Note that you can create one HSM SafeNet group in the Grid.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to hsm:safenetgroup are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
-<p>The <em>name</em> part of the Theales HSM object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The HSM SafeNet group name</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>hsm:safenetgroup/
-ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group1</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, hsm_version, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>hsm_safenet</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>hsm_version</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>pass_phrase</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.comment">
-comment</dt>
-<dd></dd></dl>
-<p>The HSM SafeNet group comment.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="group-sn">
-<h3>group_sn</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.group_sn">
-group_sn</dt>
-<dd></dd></dl>
-<p>The HSM SafeNet group serial number.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The group_sn cannot be updated.</p>
-<p>group_sn cannot be written.</p>
-</section>
-<section id="hsm-safenet">
-<h3>hsm_safenet</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.hsm_safenet">
-hsm_safenet</dt>
-<dd></dd></dl>
-<p>The list of HSM SafeNet devices.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">SafeNet Hardware Security Module</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="hsm-version">
-<h3>hsm_version</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.hsm_version">
-hsm_version</dt>
-<dd></dd></dl>
-<p>The HSM SafeNet version.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>LunaSA_4</p></li>
-<li><p>LunaSA_5</p></li>
-<li><p>LunaSA_6</p></li>
-<li><p>LunaSA_7</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The hsm_version is part of the base object.</p>
-<p>The hsm_version cannot be updated.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.name">
-name</dt>
-<dd></dd></dl>
-<p>The HSM SafeNet group name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="pass-phrase">
-<h3>pass_phrase</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.pass_phrase">
-pass_phrase</dt>
-<dd></dd></dl>
-<p>The pass phrase used to unlock the HSM SafeNet keystore.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>pass_phrase is not readable.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.status">
-status</dt>
-<dd></dd></dl>
-<p>The status of all HSM SafeNet devices in the group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DOWN</p></li>
-<li><p>UP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="refresh-hsm">
-<h3>refresh_hsm</h3>
+<a id="hsm-safenetgroup-refresh-hsm"></a><h3>refresh_hsm</h3>
 <p>This function is used to synchronize the HSM SafeNet configuration
 of the HSM SafeNet devices.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -529,7 +860,7 @@ of the HSM SafeNet devices.</p>
 The result of the HSM synchronization operation.</p>
 </section>
 <section id="test-hsm-status">
-<h3>test_hsm_status</h3>
+<a id="hsm-safenetgroup-test-hsm-status"></a><h3>test_hsm_status</h3>
 <p>This function is used to test and verify HSM SafeNet functionallity
 (key pair request, predefined blob signing) via the utilities of the
 vendor.</p>
@@ -613,7 +944,6 @@ The result of the HSM status test operation.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

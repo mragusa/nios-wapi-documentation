@@ -45,6 +45,8 @@
           <a href="../overview/index.html">Overview</a>
           <a href="../authentication/index.html">Authentication</a>
           <a href="../transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../methods/index.html">Methods</a>
+          <a href="../data-formats/index.html">Data Formats</a>
           <a href="../errors/index.html">Errors</a>
           <a href="./index.html">Pagination and Filtering</a>
           <a href="../object-references/index.html">Object References</a>
@@ -67,7 +69,7 @@
     <h1>Pagination, Filtering, and Sorting</h1>
     <p class="lead">How to control large WAPI result sets.</p>
   </header>
-  <p>Use search parameters and return-field controls to limit response size.</p>
+  <p>Use search parameters and return-field controls to limit response size. For complete GET semantics, see <a href="../methods/index.html#get">Methods</a>.</p>
 <table>
 <thead>
 <tr>
@@ -102,6 +104,7 @@
 </tr>
 </tbody>
 </table>
+<p>Repeated <code>_return_fields</code> options are equivalent to one comma-separated list. Search conditions are combined with AND. Search modifiers are documented on <a href="../methods/index.html#search-conditions">Methods</a>.</p>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-2-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-2-curl" data-language="curl" tabindex="0">cURL</button>
@@ -117,7 +120,7 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/record:a?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/record:a?_return_fields=_ref&amp;_max_results=25"</span>
 </code></pre></div>
 <div id="tabs-2-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-2-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
@@ -128,7 +131,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/record:a"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"_ref"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -151,7 +154,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/record:a?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/record:a?_return_fields=_ref&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
@@ -161,7 +164,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/record:a?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/record:a?_return_fields=_ref&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>

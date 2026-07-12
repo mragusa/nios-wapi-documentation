@@ -8,19 +8,21 @@ sourcePath: "objects/member.parentalcontrol.html"
 permalink: "/reference/objects/member-parentalcontrol/index.html"
 ---
 
+<span id="module-member:parentalcontrol"></span><span id="member-parentalcontrol-member-mobile-security-properties-object"></span>
+
 ## Purpose
 
 This object represents a set of parental control properties for the Grid member.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/member:parentalcontrol` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/member:parentalcontrol` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/member:parentalcontrol` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,164 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to member:parentalcontrol are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the member:parentalcontrol object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of a member.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>member:parentalcontrol/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member.com</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`enable_service`](#field-enable-service) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-enable-service">
+<span id="enable-service"></span><span id="member-parentalcontrol-enable-service"></span><span id="member:parentalcontrol.enable_service"></span>
+
+<h3 id="field-enable-service"><code>enable_service</code></h3>
+
+<p>Determines if the parental control service is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The enable_service is part of the base object.</p></div>
+
+#### enable_service Examples
+
+<div class="field-examples" data-field-example="field-enable-service">
+
+Request body example:
+
+```json
+{
+  "enable_service": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "member:parentalcontrol/<object-reference>",
+  "enable_service": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="member-parentalcontrol-name"></span><span id="member:parentalcontrol.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The parental control member hostname.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/member:parentalcontrol?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "member:parentalcontrol/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-218-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-218-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-218-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-218-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-218-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-218-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-218-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-218-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-309-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-309-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-309-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-309-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-309-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-309-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-309-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-309-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-218-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-218-curl-tab" data-language="curl">
+<div id="tabs-309-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +201,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/member:parentalcontrol?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/member:parentalcontrol?_return_fields=enable_service%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-218-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-218-python-tab" data-language="python">
+<div id="tabs-309-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +216,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/member:parentalcontrol"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "enable_service,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +230,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-218-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-218-bash-tab" data-language="bash">
+<div id="tabs-309-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +243,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/member:parentalcontrol?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/member:parentalcontrol?_return_fields=enable_service%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-218-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-218-powershell-tab" data-language="powershell">
+<div id="tabs-309-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-309-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +257,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/member:parentalcontrol?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/member:parentalcontrol?_return_fields=enable_service%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +271,89 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-310-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-310-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-310-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-310-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-310-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-310-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-310-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-310-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-310-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "enable_service": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-310-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "enable_service": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-310-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "enable_service": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-310-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-310-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "enable_service": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "member:parentalcontrol/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "enable_service": true
   }
 ]
 ```
@@ -154,83 +374,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="member-parentalcontrol-member-mobile-security-properties-object">
-
+<h1>member:parentalcontrol : Member mobile security properties object.</h1>
 <p>This object represents a set of parental control properties for
 the Grid member.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to member:parentalcontrol are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the member:parentalcontrol object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of a member.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>member:parentalcontrol/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member.com</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>enable_service, name</strong>.</p>
-<section id="enable-service">
-<h3>enable_service</h3>
-<dl class="wapi attribute">
-<dt id="member:parentalcontrol.enable_service">
-enable_service</dt>
-<dd></dd></dl>
 
-<p>Determines if the parental control service is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The enable_service is part of the base object.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="member:parentalcontrol.name">
-name</dt>
-<dd></dd></dl>
 
-<p>The parental control member hostname.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-</section>
+
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -268,5 +421,4 @@ name</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

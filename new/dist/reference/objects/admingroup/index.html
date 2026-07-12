@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,45 +74,47 @@
       <div><dt>Source</dt><dd><code>objects/admingroup.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-admingroup"></span><span id="admingroup-admin-group-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>An Admin Group object creates and manages a local admin group on the Infoblox appliance. The privileges and properties that are set for the group apply to all the admin accounts that are assigned to the group.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/admingroup</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/admingroup</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>POST</td>
-<td><code>/wapi/v2.13.7/admingroup</code></td>
-<td>Create an object when required fields are supplied.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/admingroup</code></td>
+<td>Create operation against the object collection. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Delete an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Delete operation against an existing object reference. Request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
@@ -118,266 +122,470 @@
 <ul>
 <li><code>name</code></li>
 </ul>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-8-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-8-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-8-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-8-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-8-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-8-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-8-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-8-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-8-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
-
-<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup?_return_fields%2B=comment&amp;_max_results=25"</span>
-</code></pre></div>
-<div id="tabs-8-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-python-tab" data-language="python">
-<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
-<span class="token keyword">import</span> requests
-
-host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
-username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
-password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
-
-url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/admingroup"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
-
-response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
-    url<span class="token punctuation">,</span>
-    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
-    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
-    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
-    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
-<span class="token punctuation">)</span>
-response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-</code></pre></div>
-<div id="tabs-8-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-bash-tab" data-language="bash">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
-<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
-
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
-
-<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
-
-<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
-</code></pre></div>
-<div id="tabs-8-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
-<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
-<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
-<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
-
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/admingroup?_return_fields%2B=comment&amp;_max_results=25"</span>
-
-<span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
-<span class="token keyword">catch</span> <span class="token punctuation">{</span>
-    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
-    <span class="token keyword">throw</span>
-<span class="token punctuation">}</span>
-</code></pre></div>
-</div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-9-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-9-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-9-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-9-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-9-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-9-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--request</span> POST <span class="token punctuation">\</span>
-  <span class="token parameter variable">--data</span> <span class="token string">'{   "name": "&lt;name>" }'</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup"</span>
-</code></pre></div>
-<div id="tabs-9-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-python-tab" data-language="python">
-<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
-<span class="token keyword">import</span> requests
-
-payload <span class="token operator">=</span> <span class="token punctuation">{</span>
-  <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span>
-<span class="token punctuation">}</span>
-
-response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
-    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/admingroup"</span></span><span class="token punctuation">,</span>
-    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
-    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
-    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
-<span class="token punctuation">)</span>
-response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-</code></pre></div>
-<div id="tabs-9-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-bash-tab" data-language="bash">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
-<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
-
-<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "name": "&lt;name>" }'</span>
-
-<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--request</span> POST <span class="token punctuation">\</span>
-  <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup"</span>
-</code></pre></div>
-<div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell">
-<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
-{
-  "name": "&lt;name>"
-}
-'</span>@
-
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/admingroup"</span>
-<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
-<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
-
-<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
-</code></pre></div>
-</div>
-<h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
-<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
-  <span class="token punctuation">{</span>
-    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
-  <span class="token punctuation">}</span>
-<span class="token punctuation">]</span>
-</code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
-<table>
-<thead>
-<tr>
-<th>Status</th>
-<th>Common Cause</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>400</td>
-<td>Invalid field, invalid search modifier, malformed JSON, or unsupported operation.</td>
-<td>Check field names, required fields, and object restrictions.</td>
-</tr>
-<tr>
-<td>401</td>
-<td>Missing or incorrect credentials.</td>
-<td>Verify authentication variables and account status.</td>
-</tr>
-<tr>
-<td>403</td>
-<td>User lacks permission for this object or operation.</td>
-<td>Review WAPI user permissions.</td>
-</tr>
-<tr>
-<td>404</td>
-<td>Object reference was not found.</td>
-<td>Search again and use the returned <code>_ref</code>.</td>
-</tr>
-<tr>
-<td>500</td>
-<td>Appliance-side failure.</td>
-<td>Retry if safe and collect the returned error body for troubleshooting.</td>
-</tr>
-</tbody>
-</table>
-<h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
-<p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
-<h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="admingroup-admin-group-object">
-<p>An Admin Group object creates and manages a local admin group
-on the Infoblox appliance. The privileges and properties
-that are set for the group apply to all the admin accounts
-that are assigned to the group.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to admingroup are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to admingroup are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
 <thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
+<tr>
+<td><a href="#field-access-method"><code>access_method</code></a></td>
+<td>Enum values array. Valid values are: API CLI CLOUD_API GUI TAXII</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-admin-set-commands"><code>admin_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-admin-show-commands"><code>admin_show_commands</code></a></td>
+<td>A/An Show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-admin-toplevel-commands"><code>admin_toplevel_commands</code></a></td>
+<td>A/An Toplevel commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cloud-set-commands"><code>cloud_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cloud-show-commands"><code>cloud_show_commands</code></a></td>
+<td>A/An Show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-comment"><code>comment</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-database-set-commands"><code>database_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-database-show-commands"><code>database_show_commands</code></a></td>
+<td>A/An Show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dhcp-set-commands"><code>dhcp_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dhcp-show-commands"><code>dhcp_show_commands</code></a></td>
+<td>A/An show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-disable"><code>disable</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-disable-concurrent-login"><code>disable_concurrent_login</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dns-set-commands"><code>dns_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dns-show-commands"><code>dns_show_commands</code></a></td>
+<td>A/An Show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dns-toplevel-commands"><code>dns_toplevel_commands</code></a></td>
+<td>A/An Toplevel commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-docker-set-commands"><code>docker_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-docker-show-commands"><code>docker_show_commands</code></a></td>
+<td>A/An Show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-email-addresses"><code>email_addresses</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-enable-restricted-user-access"><code>enable_restricted_user_access</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-extattrs"><code>extattrs</code></a></td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-grid-set-commands"><code>grid_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-grid-show-commands"><code>grid_show_commands</code></a></td>
+<td>A/An Show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-inactivity-lockout-setting"><code>inactivity_lockout_setting</code></a></td>
+<td>A/An Inactivity Lockout settings struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-licensing-set-commands"><code>licensing_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-licensing-show-commands"><code>licensing_show_commands</code></a></td>
+<td>A/An Show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-lockout-setting"><code>lockout_setting</code></a></td>
+<td>A/An lockout_setting struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-machine-control-toplevel-commands"><code>machine_control_toplevel_commands</code></a></td>
+<td>A/An Toplevel commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-name"><code>name</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-networking-set-commands"><code>networking_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-networking-show-commands"><code>networking_show_commands</code></a></td>
+<td>A/An Show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-password-setting"><code>password_setting</code></a></td>
+<td>A/An Password settings struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-roles"><code>roles</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-saml-setting"><code>saml_setting</code></a></td>
+<td>A/An SAML settings struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-security-set-commands"><code>security_set_commands</code></a></td>
+<td>A/An Set commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-security-show-commands"><code>security_show_commands</code></a></td>
+<td>A/An Show commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-superuser"><code>superuser</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-trouble-shooting-toplevel-commands"><code>trouble_shooting_toplevel_commands</code></a></td>
+<td>A/An Toplevel commands struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-account-inactivity-lockout-enable"><code>use_account_inactivity_lockout_enable</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-disable-concurrent-login"><code>use_disable_concurrent_login</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-lockout-setting"><code>use_lockout_setting</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-password-setting"><code>use_password_setting</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-user-access"><code>user_access</code></a></td>
+<td>A/An Address ac struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
 </tr>
 </tbody>
 </table>
-<section id="access-method">
-<h3>access_method</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.access_method">
-access_method</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-access-method">
+<span id="access-method"></span><span id="admingroup-access-method"></span><span id="admingroup.access_method"></span>
+<h3 id="field-access-method"><code>access_method</code></h3>
 <p>Access methods specify whether an admin group can use the GUI and
 the API to access the appliance or to send Taxii messages to the
 appliance. Note that API includes both the
 Perl API and RESTful API.</p>
-<p><strong>Type</strong></p>
-<p>Enum values array.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>API</p></li>
-<li><p>CLI</p></li>
-<li><p>CLOUD_API</p></li>
-<li><p>GUI</p></li>
-<li><p>TAXII</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>[‘GUI’, ‘API’, ‘TAXII’, ‘CLI’]</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Enum values array. Valid values are: API CLI CLOUD_API GUI TAXII</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>[‘GUI’, ‘API’, ‘TAXII’, ‘CLI’]</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>[‘GUI’, ‘API’, ‘TAXII’, ‘CLI’]</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="access_method-examples" tabindex="-1"><a class="header-anchor" href="#access_method-examples"><span>access_method Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-access-method">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"access_method"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;access_method>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"access_method"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;access_method>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="admin-set-commands">
-<h3>admin_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.admin_set_commands">
-admin_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-admin-set-commands">
+<span id="admin-set-commands"></span><span id="admingroup-admin-set-commands"></span><span id="admingroup.admin_set_commands"></span>
+<h3 id="field-admin-set-commands"><code>admin_set_commands</code></h3>
 <p>Admin set commands for the admin command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_admin_group_acl&#39;: False,
 &#39;set_analytics_database_dump&#39;: False,
@@ -417,20 +625,57 @@ admin_set_commands</dt>
 &#39;set_transfer_reporting_data&#39;: False,
 &#39;set_transfer_supportbundle&#39;: False,
 &#39;set_wred&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="admin_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#admin_set_commands-examples"><span>admin_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-admin-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"admin_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;admin_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"admin_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;admin_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="admin-show-commands">
-<h3>admin_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.admin_show_commands">
-admin_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-admin-show-commands">
+<span id="admin-show-commands"></span><span id="admingroup-admin-show-commands"></span><span id="admingroup.admin_show_commands"></span>
+<h3 id="field-admin-show-commands"><code>admin_show_commands</code></h3>
 <p>Admin show commands for the admin command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_admin_group_acl&#39;: False,
 &#39;show_analytics_database_dumps&#39;: False,
@@ -477,20 +722,57 @@ admin_show_commands</dt>
 &#39;show_version&#39;: False,
 &#39;show_wred_stats&#39;: False,
 &#39;show_wred_status&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="admin_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#admin_show_commands-examples"><span>admin_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-admin-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"admin_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;admin_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"admin_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;admin_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="admin-toplevel-commands">
-<h3>admin_toplevel_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.admin_toplevel_commands">
-admin_toplevel_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-admin-toplevel-commands">
+<span id="admin-toplevel-commands"></span><span id="admingroup-admin-toplevel-commands"></span><span id="admingroup.admin_toplevel_commands"></span>
+<h3 id="field-admin-toplevel-commands"><code>admin_toplevel_commands</code></h3>
 <p>Admin_toplevel commands for the admin command group</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Toplevel commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Toplevel commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;iostat&#39;: False,
 &#39;netstat&#39;: False,
@@ -500,75 +782,228 @@ admin_toplevel_commands</dt>
 &#39;synctime&#39;: False,
 &#39;tcpdump&#39;: False,
 &#39;vmstat&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="admin_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#admin_toplevel_commands-examples"><span>admin_toplevel_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-admin-toplevel-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"admin_toplevel_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;admin_toplevel_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"admin_toplevel_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;admin_toplevel_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="cloud-set-commands">
-<h3>cloud_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.cloud_set_commands">
-cloud_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-cloud-set-commands">
+<span id="cloud-set-commands"></span><span id="admingroup-cloud-set-commands"></span><span id="admingroup.cloud_set_commands"></span>
+<h3 id="field-cloud-set-commands"><code>cloud_set_commands</code></h3>
 <p>Cloud set commands for the cloud command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_cloud_services_portal&#39;: False,
 &#39;set_cloud_services_portal_force_refresh&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="cloud_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#cloud_set_commands-examples"><span>cloud_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cloud-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"cloud_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;cloud_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cloud_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;cloud_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="cloud-show-commands">
-<h3>cloud_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.cloud_show_commands">
-cloud_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-cloud-show-commands">
+<span id="cloud-show-commands"></span><span id="admingroup-cloud-show-commands"></span><span id="admingroup.cloud_show_commands"></span>
+<h3 id="field-cloud-show-commands"><code>cloud_show_commands</code></h3>
 <p>Cloud show commands for admin group</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;show_cloud_services_portal&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="cloud_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#cloud_show_commands-examples"><span>cloud_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cloud-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"cloud_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;cloud_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cloud_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;cloud_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.comment">
-comment</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="admingroup-comment"></span><span id="admingroup.comment"></span>
+<h3 id="field-comment"><code>comment</code></h3>
 <p>Comment for the Admin Group; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
 <p>The field is available for search via</p>
 <ul>
 <li><p>‘~=’ (regular expression)</p></li>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The comment is part of the base object.</p></div>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-comment">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?comment=%3Ccomment%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="database-set-commands">
-<h3>database_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.database_set_commands">
-database_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-database-set-commands">
+<span id="database-set-commands"></span><span id="admingroup-database-set-commands"></span><span id="admingroup.database_set_commands"></span>
+<h3 id="field-database-set-commands"><code>database_set_commands</code></h3>
 <p>Database show commands for admin group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_circ_txn_trace&#39;: False,
 &#39;set_database_transfer&#39;: False,
@@ -578,20 +1013,57 @@ database_set_commands</dt>
 &#39;set_debug_tools&#39;: False,
 &#39;set_named_max_journal_size&#39;: False,
 &#39;set_txn_trace&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="database_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#database_set_commands-examples"><span>database_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-database-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"database_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;database_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"database_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;database_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="database-show-commands">
-<h3>database_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.database_show_commands">
-database_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-database-show-commands">
+<span id="database-show-commands"></span><span id="admingroup-database-show-commands"></span><span id="admingroup.database_show_commands"></span>
+<h3 id="field-database-show-commands"><code>database_show_commands</code></h3>
 <p>Database show commands for the database command</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_backup&#39;: False,
 &#39;show_database_transfer_status&#39;: False,
@@ -600,86 +1072,279 @@ database_show_commands</dt>
 &#39;show_ibdbstat&#39;: False,
 &#39;show_named_max_journal_size&#39;: False,
 &#39;show_txn_trace&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="database_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#database_show_commands-examples"><span>database_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-database-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"database_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;database_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"database_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;database_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="dhcp-set-commands">
-<h3>dhcp_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dhcp_set_commands">
-dhcp_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-dhcp-set-commands">
+<span id="dhcp-set-commands"></span><span id="admingroup-dhcp-set-commands"></span><span id="admingroup.dhcp_set_commands"></span>
+<h3 id="field-dhcp-set-commands"><code>dhcp_set_commands</code></h3>
 <p>Dhcp set commands for the dhcp command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_dhcpd_recv_sock_buf_size&#39;: False,
 &#39;set_log_txn_id&#39;: False,
 &#39;set_overload_bootp&#39;: False,
 &#39;set_regenerate_dhcp_updater_keys&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="dhcp_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_set_commands-examples"><span>dhcp_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dhcp-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"dhcp_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dhcp_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dhcp_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dhcp_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="dhcp-show-commands">
-<h3>dhcp_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dhcp_show_commands">
-dhcp_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-dhcp-show-commands">
+<span id="dhcp-show-commands"></span><span id="admingroup-dhcp-show-commands"></span><span id="admingroup.dhcp_show_commands"></span>
+<h3 id="field-dhcp-show-commands"><code>dhcp_show_commands</code></h3>
 <p>Dhcp show commands for the dhcp command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_dhcpd_recv_sock_buf_size&#39;: False,
 &#39;show_log_txn_id&#39;: False,
 &#39;show_overload_bootp&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="dhcp_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_show_commands-examples"><span>dhcp_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dhcp-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"dhcp_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dhcp_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dhcp_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dhcp_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.disable">
-disable</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="admingroup-disable"></span><span id="admingroup.disable"></span>
+<h3 id="field-disable"><code>disable</code></h3>
 <p>Determines whether the Admin Group is disabled or not. When this is set
 to False, the Admin Group is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-disable">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"disable"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"disable"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="disable-concurrent-login">
-<h3>disable_concurrent_login</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.disable_concurrent_login">
-disable_concurrent_login</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-disable-concurrent-login">
+<span id="disable-concurrent-login"></span><span id="admingroup-disable-concurrent-login"></span><span id="admingroup.disable_concurrent_login"></span>
+<h3 id="field-disable-concurrent-login"><code>disable_concurrent_login</code></h3>
 <p>Disable concurrent login feature</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="disable_concurrent_login-examples" tabindex="-1"><a class="header-anchor" href="#disable_concurrent_login-examples"><span>disable_concurrent_login Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-disable-concurrent-login">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"disable_concurrent_login"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"disable_concurrent_login"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="dns-set-commands">
-<h3>dns_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dns_set_commands">
-dns_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-dns-set-commands">
+<span id="dns-set-commands"></span><span id="admingroup-dns-set-commands"></span><span id="admingroup.dns_set_commands"></span>
+<h3 id="field-dns-set-commands"><code>dns_set_commands</code></h3>
 <p>Dns set commands for the dns command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_allow_query_domain&#39;: False,
 &#39;set_dns&#39;: False,
@@ -696,20 +1361,57 @@ dns_set_commands</dt>
 &#39;set_ms_sticky_ip&#39;: False,
 &#39;set_restart_anycast_with_dns_restart&#39;: False,
 &#39;set_rpz_add_soa&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="dns_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#dns_set_commands-examples"><span>dns_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dns-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"dns_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dns_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dns_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dns_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="dns-show-commands">
-<h3>dns_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dns_show_commands">
-dns_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-dns-show-commands">
+<span id="dns-show-commands"></span><span id="admingroup-dns-show-commands"></span><span id="admingroup.dns_show_commands"></span>
+<h3 id="field-dns-show-commands"><code>dns_show_commands</code></h3>
 <p>Dns show commands for the dns command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_allow_query_domain&#39;: False,
 &#39;show_allow_query_domain_views&#39;: False,
@@ -728,117 +1430,389 @@ dns_show_commands</dt>
 &#39;show_query_capture&#39;: False,
 &#39;show_restart_anycast_with_dns_restart&#39;: False,
 &#39;show_rpz_add_soa&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="dns_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#dns_show_commands-examples"><span>dns_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dns-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"dns_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dns_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dns_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dns_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="dns-toplevel-commands">
-<h3>dns_toplevel_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dns_toplevel_commands">
-dns_toplevel_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-dns-toplevel-commands">
+<span id="dns-toplevel-commands"></span><span id="admingroup-dns-toplevel-commands"></span><span id="admingroup.dns_toplevel_commands"></span>
+<h3 id="field-dns-toplevel-commands"><code>dns_toplevel_commands</code></h3>
 <p>Dns toplevel commands for the dns command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Toplevel commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Toplevel commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;ddns_add&#39;: False,
 &#39;ddns_delete&#39;: False,
 &#39;delete&#39;: False,
 &#39;dns_a_record_delete&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="dns_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#dns_toplevel_commands-examples"><span>dns_toplevel_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dns-toplevel-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"dns_toplevel_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dns_toplevel_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dns_toplevel_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;dns_toplevel_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="docker-set-commands">
-<h3>docker_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.docker_set_commands">
-docker_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-docker-set-commands">
+<span id="docker-set-commands"></span><span id="admingroup-docker-set-commands"></span><span id="admingroup.docker_set_commands"></span>
+<h3 id="field-docker-set-commands"><code>docker_set_commands</code></h3>
 <p>Docker set commands for the dcoker command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;set_docker_bridge&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="docker_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#docker_set_commands-examples"><span>docker_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-docker-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"docker_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;docker_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"docker_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;docker_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="docker-show-commands">
-<h3>docker_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.docker_show_commands">
-docker_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-docker-show-commands">
+<span id="docker-show-commands"></span><span id="admingroup-docker-show-commands"></span><span id="admingroup.docker_show_commands"></span>
+<h3 id="field-docker-show-commands"><code>docker_show_commands</code></h3>
 <p>Docker show commands for the dcoker command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;show_docker_bridge&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="docker_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#docker_show_commands-examples"><span>docker_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-docker-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"docker_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;docker_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"docker_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;docker_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="email-addresses">
-<h3>email_addresses</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.email_addresses">
-email_addresses</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-email-addresses">
+<span id="email-addresses"></span><span id="admingroup-email-addresses"></span><span id="admingroup.email_addresses"></span>
+<h3 id="field-email-addresses"><code>email_addresses</code></h3>
 <p>The e-mail addresses for the Admin Group.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="email_addresses-examples" tabindex="-1"><a class="header-anchor" href="#email_addresses-examples"><span>email_addresses Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-email-addresses">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"email_addresses"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;email_addresses>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"email_addresses"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;email_addresses>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="enable-restricted-user-access">
-<h3>enable_restricted_user_access</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.enable_restricted_user_access">
-enable_restricted_user_access</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-enable-restricted-user-access">
+<span id="enable-restricted-user-access"></span><span id="admingroup-enable-restricted-user-access"></span><span id="admingroup.enable_restricted_user_access"></span>
+<h3 id="field-enable-restricted-user-access"><code>enable_restricted_user_access</code></h3>
 <p>Determines whether the restrictions will be applied to the admin
 connector level for users of this Admin Group.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="enable_restricted_user_access-examples" tabindex="-1"><a class="header-anchor" href="#enable_restricted_user_access-examples"><span>enable_restricted_user_access Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-enable-restricted-user-access">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"enable_restricted_user_access"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"enable_restricted_user_access"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.extattrs">
-extattrs</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="admingroup-extattrs"></span><span id="admingroup.extattrs"></span>
+<h3 id="field-extattrs"><code>extattrs</code></h3>
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
+see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-extattrs">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?extattrs=%3Cextattrs%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="grid-set-commands">
-<h3>grid_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.grid_set_commands">
-grid_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-grid-set-commands">
+<span id="grid-set-commands"></span><span id="admingroup-grid-set-commands"></span><span id="admingroup.grid_set_commands"></span>
+<h3 id="field-grid-set-commands"><code>grid_set_commands</code></h3>
 <p>Grid set commands for the grid command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_default_revert_window&#39;: False,
 &#39;set_dscp&#39;: False,
@@ -848,154 +1822,451 @@ grid_set_commands</dt>
 &#39;set_promote_master&#39;: False,
 &#39;set_revert_grid&#39;: False,
 &#39;set_token&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="grid_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#grid_set_commands-examples"><span>grid_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-grid-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"grid_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;grid_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"grid_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;grid_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="grid-show-commands">
-<h3>grid_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.grid_show_commands">
-grid_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-grid-show-commands">
+<span id="grid-show-commands"></span><span id="admingroup-grid-show-commands"></span><span id="admingroup.grid_show_commands"></span>
+<h3 id="field-grid-show-commands"><code>grid_show_commands</code></h3>
 <p>Show commands for the grid command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;show_token&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="grid_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#grid_show_commands-examples"><span>grid_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-grid-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"grid_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;grid_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"grid_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;grid_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="inactivity-lockout-setting">
-<h3>inactivity_lockout_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.inactivity_lockout_setting">
-inactivity_lockout_setting</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-inactivity-lockout-setting">
+<span id="inactivity-lockout-setting"></span><span id="admingroup-inactivity-lockout-setting"></span><span id="admingroup.inactivity_lockout_setting"></span>
+<h3 id="field-inactivity-lockout-setting"><code>inactivity_lockout_setting</code></h3>
 <p>The Admin group inactivity lockout settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Inactivity Lockout settings</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Inactivity Lockout settings struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;account_inactivity_lockout_enable&#39;: False,
 &#39;inactive_days&#39;: 30,
 &#39;reactivate_via_remote_console_enable&#39;: True,
 &#39;reactivate_via_serial_console_enable&#39;: True,
 &#39;reminder_days&#39;: 15}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>inactivity_lockout_setting is associated with the field <a href="#migrated-reference">use_account_inactivity_lockout_enable</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>inactivity_lockout_setting is associated with the field <a href="./index.html#admingroup-use-account-inactivity-lockout-enable">use_account_inactivity_lockout_enable</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="inactivity_lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#inactivity_lockout_setting-examples"><span>inactivity_lockout_setting Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-inactivity-lockout-setting">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"inactivity_lockout_setting"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;inactivity_lockout_setting>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"inactivity_lockout_setting"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;inactivity_lockout_setting>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="licensing-set-commands">
-<h3>licensing_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.licensing_set_commands">
-licensing_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-licensing-set-commands">
+<span id="licensing-set-commands"></span><span id="admingroup-licensing-set-commands"></span><span id="admingroup.licensing_set_commands"></span>
+<h3 id="field-licensing-set-commands"><code>licensing_set_commands</code></h3>
 <p>Set commands for the licensing command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_license&#39;: False,
 &#39;set_reporting_reset_license&#39;: False,
 &#39;set_temp_license&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="licensing_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#licensing_set_commands-examples"><span>licensing_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-licensing-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"licensing_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;licensing_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"licensing_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;licensing_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="licensing-show-commands">
-<h3>licensing_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.licensing_show_commands">
-licensing_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-licensing-show-commands">
+<span id="licensing-show-commands"></span><span id="admingroup-licensing-show-commands"></span><span id="admingroup.licensing_show_commands"></span>
+<h3 id="field-licensing-show-commands"><code>licensing_show_commands</code></h3>
 <p>Show commands for the licensing command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_license&#39;: False,
 &#39;show_license_pool_container&#39;: False,
 &#39;show_license_uid&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="licensing_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#licensing_show_commands-examples"><span>licensing_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-licensing-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"licensing_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;licensing_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"licensing_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;licensing_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="lockout-setting">
-<h3>lockout_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.lockout_setting">
-lockout_setting</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-lockout-setting">
+<span id="lockout-setting"></span><span id="admingroup-lockout-setting"></span><span id="admingroup.lockout_setting"></span>
+<h3 id="field-lockout-setting"><code>lockout_setting</code></h3>
 <p>This struct specifies security policy settings
 in admin group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">lockout_setting</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An lockout_setting struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
 &#39;failed_lockout_duration&#39;: 5,
 &#39;never_unlock_user&#39;: False,
 &#39;sequential_attempts&#39;: 5}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>lockout_setting is associated with the field <a href="#migrated-reference">use_lockout_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>lockout_setting is associated with the field <a href="./index.html#admingroup-use-lockout-setting">use_lockout_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#lockout_setting-examples"><span>lockout_setting Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-lockout-setting">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"lockout_setting"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;lockout_setting>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"lockout_setting"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;lockout_setting>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="machine-control-toplevel-commands">
-<h3>machine_control_toplevel_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.machine_control_toplevel_commands">
-machine_control_toplevel_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-machine-control-toplevel-commands">
+<span id="machine-control-toplevel-commands"></span><span id="admingroup-machine-control-toplevel-commands"></span><span id="admingroup.machine_control_toplevel_commands"></span>
+<h3 id="field-machine-control-toplevel-commands"><code>machine_control_toplevel_commands</code></h3>
 <p>Machine control toplevel commands for the machine control command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Toplevel commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Toplevel commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;reboot&#39;: False, &#39;reset&#39;: False, &#39;restart&#39;: False, &#39;shutdown&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="machine_control_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#machine_control_toplevel_commands-examples"><span>machine_control_toplevel_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-machine-control-toplevel-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"machine_control_toplevel_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;machine_control_toplevel_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"machine_control_toplevel_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;machine_control_toplevel_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.name">
-name</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="admingroup-name"></span><span id="admingroup.name"></span>
+<h3 id="field-name"><code>name</code></h3>
 <p>The name of the Admin Group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required on creation.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
 <p>The field is available for search via</p>
 <ul>
 <li><p>‘~=’ (regular expression)</p></li>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The name is part of the base object.</p></div>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?name=%3Cname%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="networking-set-commands">
-<h3>networking_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.networking_set_commands">
-networking_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-networking-set-commands">
+<span id="networking-set-commands"></span><span id="admingroup-networking-set-commands"></span><span id="admingroup.networking_set_commands"></span>
+<h3 id="field-networking-set-commands"><code>networking_set_commands</code></h3>
 <p>Set commands for the networking command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_connection_limit&#39;: False,
 &#39;set_interface&#39;: False,
@@ -1016,20 +2287,57 @@ networking_set_commands</dt>
 &#39;set_tcp_timestamps&#39;: False,
 &#39;set_traffic_capture&#39;: False,
 &#39;set_wins_forwarding&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="networking_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#networking_set_commands-examples"><span>networking_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-networking-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"networking_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;networking_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"networking_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;networking_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="networking-show-commands">
-<h3>networking_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.networking_show_commands">
-networking_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-networking-show-commands">
+<span id="networking-show-commands"></span><span id="admingroup-networking-show-commands"></span><span id="admingroup.networking_show_commands"></span>
+<h3 id="field-networking-show-commands"><code>networking_show_commands</code></h3>
 <p>Show commands for the networking command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_connection_limit&#39;: False,
 &#39;show_connections&#39;: False,
@@ -1059,71 +2367,225 @@ networking_show_commands</dt>
 &#39;show_traffic_capture_status&#39;: False,
 &#39;show_trafficfiles&#39;: False,
 &#39;show_wins_forwarding&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="networking_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#networking_show_commands-examples"><span>networking_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-networking-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"networking_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;networking_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"networking_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;networking_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="password-setting">
-<h3>password_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.password_setting">
-password_setting</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-password-setting">
+<span id="password-setting"></span><span id="admingroup-password-setting"></span><span id="admingroup.password_setting"></span>
+<h3 id="field-password-setting"><code>password_setting</code></h3>
 <p>The Admin Group password settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Password settings</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Password settings struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;expire_days&#39;: 30, &#39;expire_enable&#39;: False, &#39;reminder_days&#39;: 15}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>password_setting is associated with the field <a href="#migrated-reference">use_password_setting</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>password_setting is associated with the field <a href="./index.html#admingroup-use-password-setting">use_password_setting</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="password_setting-examples" tabindex="-1"><a class="header-anchor" href="#password_setting-examples"><span>password_setting Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-password-setting">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"password_setting"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;password_setting>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"password_setting"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;password_setting>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="roles">
-<h3>roles</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.roles">
-roles</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-roles">
+<span id="roles"></span><span id="admingroup-roles"></span><span id="admingroup.roles"></span>
+<h3 id="field-roles"><code>roles</code></h3>
 <p>The names of roles this Admin Group applies to.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
 <p>The field is available for search via</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
-</ul>
+</ul></div>
+<h4 id="roles-examples" tabindex="-1"><a class="header-anchor" href="#roles-examples"><span>roles Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-roles">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?roles=%3Croles%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"roles"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;roles>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"roles"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;roles>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="saml-setting">
-<h3>saml_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.saml_setting">
-saml_setting</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-saml-setting">
+<span id="saml-setting"></span><span id="admingroup-saml-setting"></span><span id="admingroup.saml_setting"></span>
+<h3 id="field-saml-setting"><code>saml_setting</code></h3>
 <p>The Admin Group SAML settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">SAML settings</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An SAML settings struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;auto_create_user&#39;: False, &#39;persist_auto_created_user&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="saml_setting-examples" tabindex="-1"><a class="header-anchor" href="#saml_setting-examples"><span>saml_setting Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-saml-setting">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"saml_setting"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;saml_setting>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"saml_setting"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;saml_setting>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="security-set-commands">
-<h3>security_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.security_set_commands">
-security_set_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-security-set-commands">
+<span id="security-set-commands"></span><span id="admingroup-security-set-commands"></span><span id="admingroup.security_set_commands"></span>
+<h3 id="field-security-set-commands"><code>security_set_commands</code></h3>
 <p>Set commands for the security command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Set commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_adp&#39;: False,
 &#39;set_apache_https_cert&#39;: False,
@@ -1140,20 +2602,57 @@ security_set_commands</dt>
 &#39;set_support_access&#39;: False,
 &#39;set_support_timeout&#39;: False,
 &#39;set_update_rabbitmq_password&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="security_set_commands-examples" tabindex="-1"><a class="header-anchor" href="#security_set_commands-examples"><span>security_set_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-security-set-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"security_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;security_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"security_set_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;security_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="security-show-commands">
-<h3>security_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.security_show_commands">
-security_show_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-security-show-commands">
+<span id="security-show-commands"></span><span id="admingroup-security-show-commands"></span><span id="admingroup.security_show_commands"></span>
+<h3 id="field-security-show-commands"><code>security_show_commands</code></h3>
 <p>Show commands for the security command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Show commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_cc_mode&#39;: False,
 &#39;show_certificate_auth_admins&#39;: False,
@@ -1166,39 +2665,119 @@ security_show_commands</dt>
 &#39;show_support_access&#39;: False,
 &#39;show_support_timeout&#39;: False,
 &#39;show_vpn_cert_dates&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="security_show_commands-examples" tabindex="-1"><a class="header-anchor" href="#security_show_commands-examples"><span>security_show_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-security-show-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"security_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;security_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"security_show_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;security_show_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="superuser">
-<h3>superuser</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.superuser">
-superuser</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-superuser">
+<span id="superuser"></span><span id="admingroup-superuser"></span><span id="admingroup.superuser"></span>
+<h3 id="field-superuser"><code>superuser</code></h3>
 <p>Determines whether this Admin Group is a superuser group.
 A superuser group can perform all operations on the appliance,
 and can view and configure all types of data.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
 <p>The field is available for search via</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
-</ul>
+</ul></div>
+<h4 id="superuser-examples" tabindex="-1"><a class="header-anchor" href="#superuser-examples"><span>superuser Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-superuser">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/admingroup?superuser=%3Csuperuser%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"superuser"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"superuser"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="trouble-shooting-toplevel-commands">
-<h3>trouble_shooting_toplevel_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.trouble_shooting_toplevel_commands">
-trouble_shooting_toplevel_commands</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-trouble-shooting-toplevel-commands">
+<span id="trouble-shooting-toplevel-commands"></span><span id="admingroup-trouble-shooting-toplevel-commands"></span><span id="admingroup.trouble_shooting_toplevel_commands"></span>
+<h3 id="field-trouble-shooting-toplevel-commands"><code>trouble_shooting_toplevel_commands</code></h3>
 <p>Toplevel commands for the troubleshooting command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Toplevel commands</a> struct.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Toplevel commands struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;console&#39;: False,
 &#39;dig&#39;: False,
@@ -1210,84 +2789,536 @@ trouble_shooting_toplevel_commands</dt>
 &#39;strace&#39;: False,
 &#39;traceroute&#39;: False,
 &#39;traffic_capture&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="trouble_shooting_toplevel_commands-examples" tabindex="-1"><a class="header-anchor" href="#trouble_shooting_toplevel_commands-examples"><span>trouble_shooting_toplevel_commands Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-trouble-shooting-toplevel-commands">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"trouble_shooting_toplevel_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;trouble_shooting_toplevel_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"trouble_shooting_toplevel_commands"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;trouble_shooting_toplevel_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="use-account-inactivity-lockout-enable">
-<h3>use_account_inactivity_lockout_enable</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.use_account_inactivity_lockout_enable">
-use_account_inactivity_lockout_enable</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-use-account-inactivity-lockout-enable">
+<span id="use-account-inactivity-lockout-enable"></span><span id="admingroup-use-account-inactivity-lockout-enable"></span><span id="admingroup.use_account_inactivity_lockout_enable"></span>
+<h3 id="field-use-account-inactivity-lockout-enable"><code>use_account_inactivity_lockout_enable</code></h3>
 <p>This is the use flag for account inactivity lockout settings.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_account_inactivity_lockout_enable-examples" tabindex="-1"><a class="header-anchor" href="#use_account_inactivity_lockout_enable-examples"><span>use_account_inactivity_lockout_enable Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-account-inactivity-lockout-enable">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_account_inactivity_lockout_enable"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_account_inactivity_lockout_enable"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="use-disable-concurrent-login">
-<h3>use_disable_concurrent_login</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.use_disable_concurrent_login">
-use_disable_concurrent_login</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-use-disable-concurrent-login">
+<span id="use-disable-concurrent-login"></span><span id="admingroup-use-disable-concurrent-login"></span><span id="admingroup.use_disable_concurrent_login"></span>
+<h3 id="field-use-disable-concurrent-login"><code>use_disable_concurrent_login</code></h3>
 <p>Whether to override grid concurrent login</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_disable_concurrent_login-examples" tabindex="-1"><a class="header-anchor" href="#use_disable_concurrent_login-examples"><span>use_disable_concurrent_login Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-disable-concurrent-login">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_disable_concurrent_login"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_disable_concurrent_login"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="use-lockout-setting">
-<h3>use_lockout_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.use_lockout_setting">
-use_lockout_setting</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-use-lockout-setting">
+<span id="use-lockout-setting"></span><span id="admingroup-use-lockout-setting"></span><span id="admingroup.use_lockout_setting"></span>
+<h3 id="field-use-lockout-setting"><code>use_lockout_setting</code></h3>
 <p>Whether to override grid sequential lockout setting</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_lockout_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_lockout_setting-examples"><span>use_lockout_setting Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-lockout-setting">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_lockout_setting"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_lockout_setting"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="use-password-setting">
-<h3>use_password_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.use_password_setting">
-use_password_setting</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-use-password-setting">
+<span id="use-password-setting"></span><span id="admingroup-use-password-setting"></span><span id="admingroup.use_password_setting"></span>
+<h3 id="field-use-password-setting"><code>use_password_setting</code></h3>
 <p>Whether grid password expiry
 setting should be override.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_password_setting-examples" tabindex="-1"><a class="header-anchor" href="#use_password_setting-examples"><span>use_password_setting Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-password-setting">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_password_setting"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_password_setting"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-<section id="user-access">
-<h3>user_access</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.user_access">
-user_access</dt>
-<dd></dd></dl>
+<section class="field-detail" aria-labelledby="field-user-access">
+<span id="user-access"></span><span id="admingroup-user-access"></span><span id="admingroup.user_access"></span>
+<h3 id="field-user-access"><code>user_access</code></h3>
 <p>The access control items for this Admin Group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Address ac</a> struct array.</p>
-<p><strong>Create</strong></p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Address ac struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="user_access-examples" tabindex="-1"><a class="header-anchor" href="#user_access-examples"><span>user_access Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-user-access">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"user_access"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;user_access>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"user_access"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;user_access>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
 </section>
-</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-9-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-9-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-9-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-9-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-9-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-9-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup?_return_fields=comment%2Cname&amp;_max_results=25"</span>
+</code></pre></div>
+<div id="tabs-9-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
+username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
+password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+
+url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/admingroup"</span></span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
+    url<span class="token punctuation">,</span>
+    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
+    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-9-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+
+<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup?_return_fields=comment%2Cname&amp;_max_results=25"</span><span class="token variable">)</span></span>
+
+<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+</code></pre></div>
+<div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
+<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/admingroup?_return_fields=comment%2Cname&amp;_max_results=25"</span>
+
+<span class="token keyword">try</span> <span class="token punctuation">{</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+<span class="token keyword">catch</span> <span class="token punctuation">{</span>
+    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
+    <span class="token keyword">throw</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</div>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-10-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-10-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-10-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-10-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-10-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-10-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-10-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-10-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-10-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--request</span> POST <span class="token punctuation">\</span>
+  <span class="token parameter variable">--data</span> <span class="token string">'{   "name": "&lt;name>" }'</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup"</span>
+</code></pre></div>
+<div id="tabs-10-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/admingroup"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-10-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "name": "&lt;name>" }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">--request</span> POST <span class="token punctuation">\</span>
+  <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/admingroup"</span>
+</code></pre></div>
+<div id="tabs-10-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "name": "&lt;name>"
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/admingroup"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-11-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-11-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-11-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-11-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-11-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-11-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-11-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-11-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-11-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "access_method": ["&lt;access_method>"],   "admin_set_commands": {"value":"&lt;admin_set_commands>"} }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-11-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"access_method"</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;access_method>"</span><span class="token punctuation">]</span><span class="token punctuation">,</span>
+  <span class="token string">"admin_set_commands"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span><span class="token string">"value"</span><span class="token punctuation">:</span><span class="token string">"&lt;admin_set_commands>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-11-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "access_method": ["&lt;access_method>"],   "admin_set_commands": {"value":"&lt;admin_set_commands>"} }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-11-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "access_method": ["&lt;access_method>"],
+  "admin_set_commands": {"value":"&lt;admin_set_commands>"}
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
+<h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"admingroup/&lt;object-reference>"</span><span class="token punctuation">,</span>
+    <span class="token property">"access_method"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;access_method>"</span><span class="token punctuation">]</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
+</code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Common Cause</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>Invalid field, invalid search modifier, malformed JSON, or unsupported operation.</td>
+<td>Check field names, required fields, and object restrictions.</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Missing or incorrect credentials.</td>
+<td>Verify authentication variables and account status.</td>
+</tr>
+<tr>
+<td>403</td>
+<td>User lacks permission for this object or operation.</td>
+<td>Review WAPI user permissions.</td>
+</tr>
+<tr>
+<td>404</td>
+<td>Object reference was not found.</td>
+<td>Search again and use the returned <code>_ref</code>.</td>
+</tr>
+<tr>
+<td>500</td>
+<td>Appliance-side failure.</td>
+<td>Retry if safe and collect the returned error body for troubleshooting.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
+<p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
+<h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>admingroup : Admin Group object.</h1>
+<p>An Admin Group object creates and manages a local admin group
+on the Infoblox appliance. The privileges and properties
+that are set for the group apply to all the admin accounts
+that are assigned to the group.</p>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -1612,7 +3643,6 @@ user_access</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

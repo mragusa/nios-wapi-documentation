@@ -8,19 +8,23 @@ sourcePath: "objects/awsrte53taskgroup.html"
 permalink: "/reference/objects/awsrte53taskgroup/index.html"
 ---
 
+<span id="module-awsrte53taskgroup"></span><span id="awsrte53taskgroup-aws-route53-task-group-object"></span>
+
 ## Purpose
 
 An AWS Route53 task group is a collection of one or more tasks allowing you to specify various zone filters to retrieve DNS zone data from AWS Route53 service using specified AWS user credentials. Grouping these tasks together helps organize related groups of sync data, enable/disable these and manage the grid member these run on.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/awsrte53taskgroup` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/awsrte53taskgroup` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/awsrte53taskgroup` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/awsrte53taskgroup` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -36,16 +40,1028 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `name`
 - `network_view`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to awsrte53taskgroup are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the name server group object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the AWS Route53 task group</p></li>
+</ul>
+</blockquote>
+<p>Example: awsrte53taskgroup/ZG5zLmJpbmRfY25h:extdatagroup</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`account_id`](#field-account-id) | String. | Optional/conditional | Yes | No | Yes |
+| [`accounts_list`](#field-accounts-list) | String. | Optional/conditional | Yes | No | Yes |
+| [`aws_account_ids_file_token`](#field-aws-account-ids-file-token) | String. | Required | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`consolidate_zones`](#field-consolidate-zones) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`consolidated_view`](#field-consolidated-view) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`disabled`](#field-disabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`grid_member`](#field-grid-member) | String. | Required | Yes | Yes | Yes |
+| [`multiple_accounts_sync_policy`](#field-multiple-accounts-sync-policy) | String. Valid values are: DISCOVER_CHILDREN NONE UPLOAD_CHILDREN | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`network_view`](#field-network-view) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`network_view_mapping_policy`](#field-network-view-mapping-policy) | String. Valid values are: AUTO_CREATE DIRECT | Optional/conditional | Yes | Yes | Yes |
+| [`role_arn`](#field-role-arn) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`sync_child_accounts`](#field-sync-child-accounts) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`sync_status`](#field-sync-status) | String. Valid values are: ERROR NEW OK WARNING | Optional/conditional | Yes | No | Yes |
+| [`task_list`](#field-task-list) | A/An AWS Route53 task struct array. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-account-id">
+<span id="account-id"></span><span id="awsrte53taskgroup-account-id"></span><span id="awsrte53taskgroup.account_id"></span>
+
+<h3 id="field-account-id"><code>account_id</code></h3>
+
+<p>The AWS Account ID associated with this task group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The account_id is part of the base object.</p>
+<p>The account_id cannot be updated.</p>
+<p>account_id cannot be written.</p></div>
+
+#### account_id Examples
+
+<div class="field-examples" data-field-example="field-account-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?account_id=%3Caccount_id%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "account_id": "<account_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-accounts-list">
+<span id="accounts-list"></span><span id="awsrte53taskgroup-accounts-list"></span><span id="awsrte53taskgroup.accounts_list"></span>
+
+<h3 id="field-accounts-list"><code>accounts_list</code></h3>
+
+<p>The AWS Account IDs list associated with this task group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The accounts_list cannot be updated.</p>
+<p>accounts_list cannot be written.</p></div>
+
+#### accounts_list Examples
+
+<div class="field-examples" data-field-example="field-accounts-list">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?accounts_list=%3Caccounts_list%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "accounts_list": "<accounts_list>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-aws-account-ids-file-token">
+<span id="aws-account-ids-file-token"></span><span id="awsrte53taskgroup-aws-account-ids-file-token"></span><span id="awsrte53taskgroup.aws_account_ids_file_token"></span>
+
+<h3 id="field-aws-account-ids-file-token"><code>aws_account_ids_file_token</code></h3>
+
+<p>The AWS account IDs file’s token.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The aws_account_ids_file_token is required if multiple_accounts_sync_policy is set to UPLOAD_CHILDREN</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### aws_account_ids_file_token Examples
+
+<div class="field-examples" data-field-example="field-aws-account-ids-file-token">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?aws_account_ids_file_token=%3Caws_account_ids_file_token%3E
+```
+
+Request body example:
+
+```json
+{
+  "aws_account_ids_file_token": "<aws_account_ids_file_token>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "aws_account_ids_file_token": "<aws_account_ids_file_token>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="awsrte53taskgroup-comment"></span><span id="awsrte53taskgroup.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the task group; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-consolidate-zones">
+<span id="consolidate-zones"></span><span id="awsrte53taskgroup-consolidate-zones"></span><span id="awsrte53taskgroup.consolidate_zones"></span>
+
+<h3 id="field-consolidate-zones"><code>consolidate_zones</code></h3>
+
+<p>Indicates if all zones need to be saved into a single view.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The consolidate_zones cannot be updated.</p></div>
+
+#### consolidate_zones Examples
+
+<div class="field-examples" data-field-example="field-consolidate-zones">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?consolidate_zones=%3Cconsolidate_zones%3E
+```
+
+Request body example:
+
+```json
+{
+  "consolidate_zones": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "consolidate_zones": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-consolidated-view">
+<span id="consolidated-view"></span><span id="awsrte53taskgroup-consolidated-view"></span><span id="awsrte53taskgroup.consolidated_view"></span>
+
+<h3 id="field-consolidated-view"><code>consolidated_view</code></h3>
+
+<p>The name of the DNS view for consolidating zones.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The consolidated view is required if consolidate_zones is set and network_view_mapping_policy is DIRECT</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The consolidated_view cannot be updated.</p></div>
+
+#### consolidated_view Examples
+
+<div class="field-examples" data-field-example="field-consolidated-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?consolidated_view=%3Cconsolidated_view%3E
+```
+
+Request body example:
+
+```json
+{
+  "consolidated_view": "2026-01-01T00:00:00Z"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "consolidated_view": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disabled">
+<span id="disabled"></span><span id="awsrte53taskgroup-disabled"></span><span id="awsrte53taskgroup.disabled"></span>
+
+<h3 id="field-disabled"><code>disabled</code></h3>
+
+<p>Indicates if the task group is enabled or disabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The disabled is part of the base object.</p></div>
+
+#### disabled Examples
+
+<div class="field-examples" data-field-example="field-disabled">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?disabled=%3Cdisabled%3E
+```
+
+Request body example:
+
+```json
+{
+  "disabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "disabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-grid-member">
+<span id="grid-member"></span><span id="awsrte53taskgroup-grid-member"></span><span id="awsrte53taskgroup.grid_member"></span>
+
+<h3 id="field-grid-member"><code>grid_member</code></h3>
+
+<p>Member on which the tasks in this task group will be run.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### grid_member Examples
+
+<div class="field-examples" data-field-example="field-grid-member">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?grid_member=%3Cgrid_member%3E
+```
+
+Request body example:
+
+```json
+{
+  "grid_member": "<grid_member>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "grid_member": "<grid_member>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-multiple-accounts-sync-policy">
+<span id="multiple-accounts-sync-policy"></span><span id="awsrte53taskgroup-multiple-accounts-sync-policy"></span><span id="awsrte53taskgroup.multiple_accounts_sync_policy"></span>
+
+<h3 id="field-multiple-accounts-sync-policy"><code>multiple_accounts_sync_policy</code></h3>
+
+<p>Discover all child accounts or Upload child account ids to discover..</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DISCOVER_CHILDREN NONE UPLOAD_CHILDREN |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | NONE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NONE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### multiple_accounts_sync_policy Examples
+
+<div class="field-examples" data-field-example="field-multiple-accounts-sync-policy">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?multiple_accounts_sync_policy=%3Cmultiple_accounts_sync_policy%3E
+```
+
+Request body example:
+
+```json
+{
+  "multiple_accounts_sync_policy": "<multiple_accounts_sync_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "multiple_accounts_sync_policy": "<multiple_accounts_sync_policy>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="awsrte53taskgroup-name"></span><span id="awsrte53taskgroup.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of this AWS Route53 sync task group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="awsrte53taskgroup-network-view"></span><span id="awsrte53taskgroup.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>The name of the tenant’s network view.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The network view required if network_view_mapping_policy is set to DIRECT</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view cannot be updated.</p></div>
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?network_view=%3Cnetwork_view%3E
+```
+
+Request body example:
+
+```json
+{
+  "network_view": "<network_view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view-mapping-policy">
+<span id="network-view-mapping-policy"></span><span id="awsrte53taskgroup-network-view-mapping-policy"></span><span id="awsrte53taskgroup.network_view_mapping_policy"></span>
+
+<h3 id="field-network-view-mapping-policy"><code>network_view_mapping_policy</code></h3>
+
+<p>The network view mapping policy.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AUTO_CREATE DIRECT |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | AUTO_CREATE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>AUTO_CREATE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view_mapping_policy cannot be updated.</p></div>
+
+#### network_view_mapping_policy Examples
+
+<div class="field-examples" data-field-example="field-network-view-mapping-policy">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?network_view_mapping_policy=%3Cnetwork_view_mapping_policy%3E
+```
+
+Request body example:
+
+```json
+{
+  "network_view_mapping_policy": "<network_view_mapping_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "network_view_mapping_policy": "<network_view_mapping_policy>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-role-arn">
+<span id="role-arn"></span><span id="awsrte53taskgroup-role-arn"></span><span id="awsrte53taskgroup.role_arn"></span>
+
+<h3 id="field-role-arn"><code>role_arn</code></h3>
+
+<p>Role ARN for syncing child accounts; maximum 128 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### role_arn Examples
+
+<div class="field-examples" data-field-example="field-role-arn">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?role_arn=%3Crole_arn%3E
+```
+
+Request body example:
+
+```json
+{
+  "role_arn": "<role_arn>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "role_arn": "<role_arn>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sync-child-accounts">
+<span id="sync-child-accounts"></span><span id="awsrte53taskgroup-sync-child-accounts"></span><span id="awsrte53taskgroup.sync_child_accounts"></span>
+
+<h3 id="field-sync-child-accounts"><code>sync_child_accounts</code></h3>
+
+<p>Synchronizing child accounts is enabled or disabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The sync_child_accounts is part of the base object.</p></div>
+
+#### sync_child_accounts Examples
+
+<div class="field-examples" data-field-example="field-sync-child-accounts">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?sync_child_accounts=%3Csync_child_accounts%3E
+```
+
+Request body example:
+
+```json
+{
+  "sync_child_accounts": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "sync_child_accounts": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sync-status">
+<span id="sync-status"></span><span id="awsrte53taskgroup-sync-status"></span><span id="awsrte53taskgroup.sync_status"></span>
+
+<h3 id="field-sync-status"><code>sync_status</code></h3>
+
+<p>Indicate the overall sync status of this task group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ERROR NEW OK WARNING |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The sync_status is part of the base object.</p>
+<p>The sync_status cannot be updated.</p>
+<p>sync_status cannot be written.</p></div>
+
+#### sync_status Examples
+
+<div class="field-examples" data-field-example="field-sync-status">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/awsrte53taskgroup?sync_status=%3Csync_status%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "sync_status": "<sync_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-task-list">
+<span id="task-list"></span><span id="awsrte53taskgroup-task-list"></span><span id="awsrte53taskgroup.task_list"></span>
+
+<h3 id="field-task-list"><code>task_list</code></h3>
+
+<p>List of AWS Route53 tasks in this group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An AWS Route53 task struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### task_list Examples
+
+<div class="field-examples" data-field-example="field-task-list">
+
+Request body example:
+
+```json
+{
+  "task_list": ["<task_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "awsrte53taskgroup/<object-reference>",
+  "task_list": ["<task_list>"]
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-21-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-21-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-21-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-21-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-21-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-21-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-21-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-21-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-27-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-27-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-27-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-27-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-27-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-27-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-27-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-27-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-21-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-curl-tab" data-language="curl">
+<div id="tabs-27-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -55,11 +1071,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/awsrte53taskgroup?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/awsrte53taskgroup?_return_fields=account_id%2Ccomment%2Cdisabled%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-21-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-python-tab" data-language="python">
+<div id="tabs-27-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-python-tab" data-language="python">
 
 ```python
 import os
@@ -70,7 +1086,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/awsrte53taskgroup"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "account_id,comment,disabled,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -84,7 +1100,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-21-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-bash-tab" data-language="bash">
+<div id="tabs-27-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -97,13 +1113,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/awsrte53taskgroup?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/awsrte53taskgroup?_return_fields=account_id%2Ccomment%2Cdisabled%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-21-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-powershell-tab" data-language="powershell">
+<div id="tabs-27-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -111,7 +1127,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/awsrte53taskgroup?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/awsrte53taskgroup?_return_fields=account_id%2Ccomment%2Cdisabled%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -125,16 +1141,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-22-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-22-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-22-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-22-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-22-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-28-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-28-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-28-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-28-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-28-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-28-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-28-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-28-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-22-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-curl-tab" data-language="curl">
+<div id="tabs-28-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -147,7 +1163,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-22-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-python-tab" data-language="python">
+<div id="tabs-28-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +1188,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-22-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-bash-tab" data-language="bash">
+<div id="tabs-28-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +1205,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-22-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-powershell-tab" data-language="powershell">
+<div id="tabs-28-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -212,15 +1228,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-29-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-29-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-29-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-29-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-29-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-29-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-29-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-29-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-29-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "aws_account_ids_file_token": "<aws_account_ids_file_token>",   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-29-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "aws_account_ids_file_token": "<aws_account_ids_file_token>",
+  "comment": "<comment>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-29-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "aws_account_ids_file_token": "<aws_account_ids_file_token>",   "comment": "<comment>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-29-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-29-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "aws_account_ids_file_token": "<aws_account_ids_file_token>",
+  "comment": "<comment>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "awsrte53taskgroup/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "account_id": "<account_id>"
   }
 ]
 ```
@@ -241,421 +1329,24 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="awsrte53taskgroup-aws-route53-task-group-object">
-
+<h1>awsrte53taskgroup : AWS Route53 task group object.</h1>
 <p>An AWS Route53 task group is a collection of one or more tasks
 allowing you to specify various zone filters to retrieve DNS
 zone data from AWS Route53 service using specified AWS user
 credentials. Grouping these tasks together helps organize
 related groups of sync data, enable/disable these and manage
 the grid member these run on.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to awsrte53taskgroup are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the name server group object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the AWS Route53 task group</p></li>
-</ul>
-</blockquote>
-<p>Example: awsrte53taskgroup/ZG5zLmJpbmRfY25h:extdatagroup</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>account_id, comment, disabled, name, sync_child_accounts, sync_status</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>aws_account_ids_file_token</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>consolidated_view</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>grid_member</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>network_view</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-</tbody>
-</table>
-<section id="account-id">
-<h3>account_id</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.account_id">
-account_id</dt>
-<dd></dd></dl>
 
-<p>The AWS Account ID associated with this task group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The account_id is part of the base object.</p>
-<p>The account_id cannot be updated.</p>
-<p>account_id cannot be written.</p>
-</section>
-<section id="accounts-list">
-<h3>accounts_list</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.accounts_list">
-accounts_list</dt>
-<dd></dd></dl>
 
-<p>The AWS Account IDs list associated with this task group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The accounts_list cannot be updated.</p>
-<p>accounts_list cannot be written.</p>
-</section>
-<section id="aws-account-ids-file-token">
-<h3>aws_account_ids_file_token</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.aws_account_ids_file_token">
-aws_account_ids_file_token</dt>
-<dd></dd></dl>
 
-<p>The AWS account IDs file’s token.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The aws_account_ids_file_token is required if multiple_accounts_sync_policy is set to UPLOAD_CHILDREN</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.comment">
-comment</dt>
-<dd></dd></dl>
-
-<p>Comment for the task group; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="consolidate-zones">
-<h3>consolidate_zones</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.consolidate_zones">
-consolidate_zones</dt>
-<dd></dd></dl>
-
-<p>Indicates if all zones need to be saved into a single view.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The consolidate_zones cannot be updated.</p>
-</section>
-<section id="consolidated-view">
-<h3>consolidated_view</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.consolidated_view">
-consolidated_view</dt>
-<dd></dd></dl>
-
-<p>The name of the DNS view for consolidating zones.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The consolidated view is required if consolidate_zones is set and network_view_mapping_policy is DIRECT</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The consolidated_view cannot be updated.</p>
-</section>
-<section id="disabled">
-<h3>disabled</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.disabled">
-disabled</dt>
-<dd></dd></dl>
-
-<p>Indicates if the task group is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The disabled is part of the base object.</p>
-</section>
-<section id="grid-member">
-<h3>grid_member</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.grid_member">
-grid_member</dt>
-<dd></dd></dl>
-
-<p>Member on which the tasks in this task group will be run.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="multiple-accounts-sync-policy">
-<h3>multiple_accounts_sync_policy</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.multiple_accounts_sync_policy">
-multiple_accounts_sync_policy</dt>
-<dd></dd></dl>
-
-<p>Discover all child accounts or Upload child account ids to discover..</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DISCOVER_CHILDREN</p></li>
-<li><p>NONE</p></li>
-<li><p>UPLOAD_CHILDREN</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of this AWS Route53 sync task group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.network_view">
-network_view</dt>
-<dd></dd></dl>
-
-<p>The name of the tenant’s network view.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The network view required if network_view_mapping_policy is set to DIRECT</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network_view cannot be updated.</p>
-</section>
-<section id="network-view-mapping-policy">
-<h3>network_view_mapping_policy</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.network_view_mapping_policy">
-network_view_mapping_policy</dt>
-<dd></dd></dl>
-
-<p>The network view mapping policy.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AUTO_CREATE</p></li>
-<li><p>DIRECT</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>AUTO_CREATE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network_view_mapping_policy cannot be updated.</p>
-</section>
-<section id="role-arn">
-<h3>role_arn</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.role_arn">
-role_arn</dt>
-<dd></dd></dl>
-
-<p>Role ARN for syncing child accounts; maximum 128 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="sync-child-accounts">
-<h3>sync_child_accounts</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.sync_child_accounts">
-sync_child_accounts</dt>
-<dd></dd></dl>
-
-<p>Synchronizing child accounts is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The sync_child_accounts is part of the base object.</p>
-</section>
-<section id="sync-status">
-<h3>sync_status</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.sync_status">
-sync_status</dt>
-<dd></dd></dl>
-
-<p>Indicate the overall sync status of this task group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ERROR</p></li>
-<li><p>NEW</p></li>
-<li><p>OK</p></li>
-<li><p>WARNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The sync_status is part of the base object.</p>
-<p>The sync_status cannot be updated.</p>
-<p>sync_status cannot be written.</p>
-</section>
-<section id="task-list">
-<h3>task_list</h3>
-<dl class="wapi attribute">
-<dt id="awsrte53taskgroup.task_list">
-task_list</dt>
-<dd></dd></dl>
-
-<p>List of AWS Route53 tasks in this group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">AWS Route53 task</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="task-control">
-<h3>task_control</h3>
+<a id="awsrte53taskgroup-task-control"></a><h3>task_control</h3>
 <p>This function performs action on a task. Current support is for
 RUN action.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -808,5 +1499,4 @@ this action on.</p>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>

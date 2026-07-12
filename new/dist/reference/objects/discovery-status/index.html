@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,1214 @@
       <div><dt>Source</dt><dd><code>objects/discovery.status.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-discovery:status"></span><span id="discovery-status-discovery-status-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The discovery status of discovered data</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/discovery:status</code></td>
-<td>Search or list objects of this type.</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/discovery:status</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/discovery:status</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>This object does not support references.</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-address"><code>address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-cli-collection-enabled"><code>cli_collection_enabled</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cli-credential-info"><code>cli_credential_info</code></a></td>
+<td>A/An Status information struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-existence-info"><code>existence_info</code></a></td>
+<td>A/An Status information struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-fingerprint-enabled"><code>fingerprint_enabled</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-fingerprint-info"><code>fingerprint_info</code></a></td>
+<td>A/An Status information struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-first-seen"><code>first_seen</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-last-action"><code>last_action</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-last-seen"><code>last_seen</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-last-timestamp"><code>last_timestamp</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-name"><code>name</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-network-view"><code>network_view</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-reachable-info"><code>reachable_info</code></a></td>
+<td>A/An Status information struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-sdn-collection-enabled"><code>sdn_collection_enabled</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-sdn-collection-info"><code>sdn_collection_info</code></a></td>
+<td>A/An Status information struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-snmp-collection-enabled"><code>snmp_collection_enabled</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-snmp-collection-info"><code>snmp_collection_info</code></a></td>
+<td>A/An Status information struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-snmp-credential-info"><code>snmp_credential_info</code></a></td>
+<td>A/An Status information struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status"><code>status</code></a></td>
+<td>String. Valid values are: ERROR NOT_REACHABLE OK</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-type"><code>type</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="discovery-status-address"></span><span id="discovery:status.address"></span>
+<h3 id="field-address"><code>address</code></h3>
+<p>The <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> or <a href="../../glossary/index.html#glossary-ipv6addr">IPv6 Address</a> of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-address">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:status?address=%3Caddress%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cli-collection-enabled">
+<span id="cli-collection-enabled"></span><span id="discovery-status-cli-collection-enabled"></span><span id="discovery:status.cli_collection_enabled"></span>
+<h3 id="field-cli-collection-enabled"><code>cli_collection_enabled</code></h3>
+<p>Indicates if CLI collection is enabled.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cli_collection_enabled cannot be updated.</p>
+<p>cli_collection_enabled cannot be written.</p></div>
+<h4 id="cli_collection_enabled-examples" tabindex="-1"><a class="header-anchor" href="#cli_collection_enabled-examples"><span>cli_collection_enabled Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cli-collection-enabled">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cli_collection_enabled"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cli-credential-info">
+<span id="cli-credential-info"></span><span id="discovery-status-cli-credential-info"></span><span id="discovery:status.cli_credential_info"></span>
+<h3 id="field-cli-credential-info"><code>cli_credential_info</code></h3>
+<p>The CLI credential status information of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Status information struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cli_credential_info cannot be updated.</p>
+<p>cli_credential_info cannot be written.</p></div>
+<h4 id="cli_credential_info-examples" tabindex="-1"><a class="header-anchor" href="#cli_credential_info-examples"><span>cli_credential_info Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cli-credential-info">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cli_credential_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;cli_credential_info>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-existence-info">
+<span id="existence-info"></span><span id="discovery-status-existence-info"></span><span id="discovery:status.existence_info"></span>
+<h3 id="field-existence-info"><code>existence_info</code></h3>
+<p>The existence status information of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Status information struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The existence_info cannot be updated.</p>
+<p>existence_info cannot be written.</p></div>
+<h4 id="existence_info-examples" tabindex="-1"><a class="header-anchor" href="#existence_info-examples"><span>existence_info Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-existence-info">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"existence_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;existence_info>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-fingerprint-enabled">
+<span id="fingerprint-enabled"></span><span id="discovery-status-fingerprint-enabled"></span><span id="discovery:status.fingerprint_enabled"></span>
+<h3 id="field-fingerprint-enabled"><code>fingerprint_enabled</code></h3>
+<p>Indicates if DHCP finterprinting is enabled.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The fingerprint_enabled cannot be updated.</p>
+<p>fingerprint_enabled cannot be written.</p></div>
+<h4 id="fingerprint_enabled-examples" tabindex="-1"><a class="header-anchor" href="#fingerprint_enabled-examples"><span>fingerprint_enabled Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-fingerprint-enabled">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"fingerprint_enabled"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-fingerprint-info">
+<span id="fingerprint-info"></span><span id="discovery-status-fingerprint-info"></span><span id="discovery:status.fingerprint_info"></span>
+<h3 id="field-fingerprint-info"><code>fingerprint_info</code></h3>
+<p>This DHCP finterprinting status information of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Status information struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The fingerprint_info cannot be updated.</p>
+<p>fingerprint_info cannot be written.</p></div>
+<h4 id="fingerprint_info-examples" tabindex="-1"><a class="header-anchor" href="#fingerprint_info-examples"><span>fingerprint_info Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-fingerprint-info">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"fingerprint_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;fingerprint_info>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-first-seen">
+<span id="first-seen"></span><span id="discovery-status-first-seen"></span><span id="discovery:status.first_seen"></span>
+<h3 id="field-first-seen"><code>first_seen</code></h3>
+<p>The timestamp when the device was first discovered.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The first_seen cannot be updated.</p>
+<p>first_seen cannot be written.</p></div>
+<h4 id="first_seen-examples" tabindex="-1"><a class="header-anchor" href="#first_seen-examples"><span>first_seen Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-first-seen">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"first_seen"</span><span class="token operator">:</span> <span class="token string">"&lt;first_seen>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-last-action">
+<span id="last-action"></span><span id="discovery-status-last-action"></span><span id="discovery:status.last_action"></span>
+<h3 id="field-last-action"><code>last_action</code></h3>
+<p>The timestamp of the last detected interface property change.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The last_action cannot be updated.</p>
+<p>last_action cannot be written.</p></div>
+<h4 id="last_action-examples" tabindex="-1"><a class="header-anchor" href="#last_action-examples"><span>last_action Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-last-action">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"last_action"</span><span class="token operator">:</span> <span class="token string">"&lt;last_action>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-last-seen">
+<span id="last-seen"></span><span id="discovery-status-last-seen"></span><span id="discovery:status.last_seen"></span>
+<h3 id="field-last-seen"><code>last_seen</code></h3>
+<p>The timestamp when the device was last discovered.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The last_seen cannot be updated.</p>
+<p>last_seen cannot be written.</p></div>
+<h4 id="last_seen-examples" tabindex="-1"><a class="header-anchor" href="#last_seen-examples"><span>last_seen Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-last-seen">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"last_seen"</span><span class="token operator">:</span> <span class="token string">"&lt;last_seen>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-last-timestamp">
+<span id="last-timestamp"></span><span id="discovery-status-last-timestamp"></span><span id="discovery:status.last_timestamp"></span>
+<h3 id="field-last-timestamp"><code>last_timestamp</code></h3>
+<p>The timestamp of the last executed action for the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The last_timestamp cannot be updated.</p>
+<p>last_timestamp cannot be written.</p></div>
+<h4 id="last_timestamp-examples" tabindex="-1"><a class="header-anchor" href="#last_timestamp-examples"><span>last_timestamp Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-last-timestamp">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"last_timestamp"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="discovery-status-name"></span><span id="discovery:status.name"></span>
+<h3 id="field-name"><code>name</code></h3>
+<p>The name of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:status?name=%3Cname%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="discovery-status-network-view"></span><span id="discovery:status.network_view"></span>
+<h3 id="field-network-view"><code>network_view</code></h3>
+<p>The name of the network view in which this device resides.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-network-view">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:status?network_view=%3Cnetwork_view%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"network_view"</span><span class="token operator">:</span> <span class="token string">"&lt;network_view>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-reachable-info">
+<span id="reachable-info"></span><span id="discovery-status-reachable-info"></span><span id="discovery:status.reachable_info"></span>
+<h3 id="field-reachable-info"><code>reachable_info</code></h3>
+<p>The reachable status information of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Status information struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The reachable_info cannot be updated.</p>
+<p>reachable_info cannot be written.</p></div>
+<h4 id="reachable_info-examples" tabindex="-1"><a class="header-anchor" href="#reachable_info-examples"><span>reachable_info Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-reachable-info">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"reachable_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;reachable_info>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-sdn-collection-enabled">
+<span id="sdn-collection-enabled"></span><span id="discovery-status-sdn-collection-enabled"></span><span id="discovery:status.sdn_collection_enabled"></span>
+<h3 id="field-sdn-collection-enabled"><code>sdn_collection_enabled</code></h3>
+<p>Indicate whether SDN collection enabled for the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The sdn_collection_enabled cannot be updated.</p>
+<p>sdn_collection_enabled cannot be written.</p></div>
+<h4 id="sdn_collection_enabled-examples" tabindex="-1"><a class="header-anchor" href="#sdn_collection_enabled-examples"><span>sdn_collection_enabled Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-sdn-collection-enabled">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"sdn_collection_enabled"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-sdn-collection-info">
+<span id="sdn-collection-info"></span><span id="discovery-status-sdn-collection-info"></span><span id="discovery:status.sdn_collection_info"></span>
+<h3 id="field-sdn-collection-info"><code>sdn_collection_info</code></h3>
+<p>Device SDN collection status information.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Status information struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The sdn_collection_info cannot be updated.</p>
+<p>sdn_collection_info cannot be written.</p></div>
+<h4 id="sdn_collection_info-examples" tabindex="-1"><a class="header-anchor" href="#sdn_collection_info-examples"><span>sdn_collection_info Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-sdn-collection-info">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"sdn_collection_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;sdn_collection_info>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-snmp-collection-enabled">
+<span id="snmp-collection-enabled"></span><span id="discovery-status-snmp-collection-enabled"></span><span id="discovery:status.snmp_collection_enabled"></span>
+<h3 id="field-snmp-collection-enabled"><code>snmp_collection_enabled</code></h3>
+<p>Indicates if SNMP collection is enabled.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The snmp_collection_enabled cannot be updated.</p>
+<p>snmp_collection_enabled cannot be written.</p></div>
+<h4 id="snmp_collection_enabled-examples" tabindex="-1"><a class="header-anchor" href="#snmp_collection_enabled-examples"><span>snmp_collection_enabled Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-snmp-collection-enabled">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"snmp_collection_enabled"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-snmp-collection-info">
+<span id="snmp-collection-info"></span><span id="discovery-status-snmp-collection-info"></span><span id="discovery:status.snmp_collection_info"></span>
+<h3 id="field-snmp-collection-info"><code>snmp_collection_info</code></h3>
+<p>The SNMP collection status information of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Status information struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The snmp_collection_info cannot be updated.</p>
+<p>snmp_collection_info cannot be written.</p></div>
+<h4 id="snmp_collection_info-examples" tabindex="-1"><a class="header-anchor" href="#snmp_collection_info-examples"><span>snmp_collection_info Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-snmp-collection-info">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"snmp_collection_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;snmp_collection_info>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-snmp-credential-info">
+<span id="snmp-credential-info"></span><span id="discovery-status-snmp-credential-info"></span><span id="discovery:status.snmp_credential_info"></span>
+<h3 id="field-snmp-credential-info"><code>snmp_credential_info</code></h3>
+<p>The SNMP credential status information of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Status information struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The snmp_credential_info cannot be updated.</p>
+<p>snmp_credential_info cannot be written.</p></div>
+<h4 id="snmp_credential_info-examples" tabindex="-1"><a class="header-anchor" href="#snmp_credential_info-examples"><span>snmp_credential_info Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-snmp-credential-info">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"snmp_credential_info"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;snmp_credential_info>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="discovery-status-status"></span><span id="discovery:status.status"></span>
+<h3 id="field-status"><code>status</code></h3>
+<p>The overall status of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: ERROR NOT_REACHABLE OK</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status is part of the base object.</p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+<h4 id="status-examples" tabindex="-1"><a class="header-anchor" href="#status-examples"><span>status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"&lt;status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="discovery-status-type"></span><span id="discovery:status.type"></span>
+<h3 id="field-type"><code>type</code></h3>
+<p>The type of device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+<h4 id="type-examples" tabindex="-1"><a class="header-anchor" href="#type-examples"><span>type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-type">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"&lt;type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-69-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-69-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-69-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-69-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-69-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-69-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-69-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-69-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-96-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-96-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-96-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-96-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-96-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-96-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-96-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-96-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-69-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-69-curl-tab" data-language="curl">
+<div id="tabs-96-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +1289,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery:status?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery:status?_return_fields=address%2Cname%2Cnetwork_view%2Cstatus&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-69-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-69-python-tab" data-language="python">
+<div id="tabs-96-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +1300,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/discovery:status"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"address,name,network_view,status"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +1312,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-69-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-69-bash-tab" data-language="bash">
+<div id="tabs-96-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +1323,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery:status?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery:status?_return_fields=address%2Cname%2Cnetwork_view%2Cstatus&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-69-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-69-powershell-tab" data-language="powershell">
+<div id="tabs-96-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/discovery:status?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/discovery:status?_return_fields=address%2Cname%2Cnetwork_view%2Cstatus&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +1344,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<p>This object is documented as not supporting update operations in the current WAPI reference.</p>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,359 +1396,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="discovery-status-discovery-status-object">
+<p>The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>discovery:status : Discovery Status object.</h1>
 <p>The discovery status of discovered data</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>This object does not support references.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>address, name, network_view, status</strong>.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.address">
-address</dt>
-<dd></dd></dl>
-<p>The <a href="../../glossary/index.html">IPv4 Address</a> or <a href="../../glossary/index.html">IPv6 Address</a> of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The address is part of the base object.</p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="cli-collection-enabled">
-<h3>cli_collection_enabled</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.cli_collection_enabled">
-cli_collection_enabled</dt>
-<dd></dd></dl>
-<p>Indicates if CLI collection is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cli_collection_enabled cannot be updated.</p>
-<p>cli_collection_enabled cannot be written.</p>
-</section>
-<section id="cli-credential-info">
-<h3>cli_credential_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.cli_credential_info">
-cli_credential_info</dt>
-<dd></dd></dl>
-<p>The CLI credential status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cli_credential_info cannot be updated.</p>
-<p>cli_credential_info cannot be written.</p>
-</section>
-<section id="existence-info">
-<h3>existence_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.existence_info">
-existence_info</dt>
-<dd></dd></dl>
-<p>The existence status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The existence_info cannot be updated.</p>
-<p>existence_info cannot be written.</p>
-</section>
-<section id="fingerprint-enabled">
-<h3>fingerprint_enabled</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.fingerprint_enabled">
-fingerprint_enabled</dt>
-<dd></dd></dl>
-<p>Indicates if DHCP finterprinting is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The fingerprint_enabled cannot be updated.</p>
-<p>fingerprint_enabled cannot be written.</p>
-</section>
-<section id="fingerprint-info">
-<h3>fingerprint_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.fingerprint_info">
-fingerprint_info</dt>
-<dd></dd></dl>
-<p>This DHCP finterprinting status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The fingerprint_info cannot be updated.</p>
-<p>fingerprint_info cannot be written.</p>
-</section>
-<section id="first-seen">
-<h3>first_seen</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.first_seen">
-first_seen</dt>
-<dd></dd></dl>
-<p>The timestamp when the device was first discovered.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The first_seen cannot be updated.</p>
-<p>first_seen cannot be written.</p>
-</section>
-<section id="last-action">
-<h3>last_action</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.last_action">
-last_action</dt>
-<dd></dd></dl>
-<p>The timestamp of the last detected interface property change.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_action cannot be updated.</p>
-<p>last_action cannot be written.</p>
-</section>
-<section id="last-seen">
-<h3>last_seen</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.last_seen">
-last_seen</dt>
-<dd></dd></dl>
-<p>The timestamp when the device was last discovered.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_seen cannot be updated.</p>
-<p>last_seen cannot be written.</p>
-</section>
-<section id="last-timestamp">
-<h3>last_timestamp</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.last_timestamp">
-last_timestamp</dt>
-<dd></dd></dl>
-<p>The timestamp of the last executed action for the device.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_timestamp cannot be updated.</p>
-<p>last_timestamp cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.name">
-name</dt>
-<dd></dd></dl>
-<p>The name of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.network_view">
-network_view</dt>
-<dd></dd></dl>
-<p>The name of the network view in which this device resides.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network_view is part of the base object.</p>
-<p>The network_view cannot be updated.</p>
-<p>network_view cannot be written.</p>
-</section>
-<section id="reachable-info">
-<h3>reachable_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.reachable_info">
-reachable_info</dt>
-<dd></dd></dl>
-<p>The reachable status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The reachable_info cannot be updated.</p>
-<p>reachable_info cannot be written.</p>
-</section>
-<section id="sdn-collection-enabled">
-<h3>sdn_collection_enabled</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.sdn_collection_enabled">
-sdn_collection_enabled</dt>
-<dd></dd></dl>
-<p>Indicate whether SDN collection enabled for the device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The sdn_collection_enabled cannot be updated.</p>
-<p>sdn_collection_enabled cannot be written.</p>
-</section>
-<section id="sdn-collection-info">
-<h3>sdn_collection_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.sdn_collection_info">
-sdn_collection_info</dt>
-<dd></dd></dl>
-<p>Device SDN collection status information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The sdn_collection_info cannot be updated.</p>
-<p>sdn_collection_info cannot be written.</p>
-</section>
-<section id="snmp-collection-enabled">
-<h3>snmp_collection_enabled</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.snmp_collection_enabled">
-snmp_collection_enabled</dt>
-<dd></dd></dl>
-<p>Indicates if SNMP collection is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The snmp_collection_enabled cannot be updated.</p>
-<p>snmp_collection_enabled cannot be written.</p>
-</section>
-<section id="snmp-collection-info">
-<h3>snmp_collection_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.snmp_collection_info">
-snmp_collection_info</dt>
-<dd></dd></dl>
-<p>The SNMP collection status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The snmp_collection_info cannot be updated.</p>
-<p>snmp_collection_info cannot be written.</p>
-</section>
-<section id="snmp-credential-info">
-<h3>snmp_credential_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.snmp_credential_info">
-snmp_credential_info</dt>
-<dd></dd></dl>
-<p>The SNMP credential status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The snmp_credential_info cannot be updated.</p>
-<p>snmp_credential_info cannot be written.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.status">
-status</dt>
-<dd></dd></dl>
-<p>The overall status of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ERROR</p></li>
-<li><p>NOT_REACHABLE</p></li>
-<li><p>OK</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status is part of the base object.</p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.type">
-type</dt>
-<dd></dd></dl>
-<p>The type of device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The type cannot be updated.</p>
-<p>type cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -753,7 +1563,6 @@ type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

@@ -8,19 +8,23 @@ sourcePath: "objects/dtc.record.a.html"
 permalink: "/reference/objects/dtc-record-a/index.html"
 ---
 
+<span id="module-dtc:record:a"></span><span id="dtc-record-a-dtc-a-record-object"></span>
+
 ## Purpose
 
 A DTC A object represents a DNS Traffic Control Address (DTC A) resource record. This resource record specifies mapping from domain name to IPv4 address.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:record:a` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:record:a` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:record:a` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/dtc:record:a` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -33,16 +37,452 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `dtc_server`
 - `ipv4addr`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:record:a are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the DTC A Record object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the DTC Server object with which the record is associated</p></li>
+<li><p>The IPv4 address of the DTC A record</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:record:a/ZG5zLmJpbmRfY25h:dtcserver/10.0.0.1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`auto_created`](#field-auto-created) | String. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dtc_server`](#field-dtc-server) | String. | Required | Yes | Yes | Yes |
+| [`ipv4addr`](#field-ipv4addr) | String. | Required | Yes | Yes | Yes |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-auto-created">
+<span id="auto-created"></span><span id="dtc-record-a-auto-created"></span><span id="dtc:record:a.auto_created"></span>
+
+<h3 id="field-auto-created"><code>auto_created</code></h3>
+
+<p>Flag that indicates whether this record was automatically created
+by NIOS.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The auto_created cannot be updated.</p>
+<p>auto_created cannot be written.</p></div>
+
+#### auto_created Examples
+
+<div class="field-examples" data-field-example="field-auto-created">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:a/<object-reference>",
+  "auto_created": "<auto_created>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-record-a-comment"></span><span id="dtc:record:a.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the record; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:a?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:a/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="dtc-record-a-disable"></span><span id="dtc:record:a.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if the record is disabled or not.
+False means that the record is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:a/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dtc-server">
+<span id="dtc-server"></span><span id="dtc-record-a-dtc-server"></span><span id="dtc:record:a.dtc_server"></span>
+
+<h3 id="field-dtc-server"><code>dtc_server</code></h3>
+
+<p>The name of the DTC Server object with which the DTC record
+is associated.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dtc_server is part of the base object.</p>
+<p>The dtc_server cannot be updated.</p></div>
+
+#### dtc_server Examples
+
+<div class="field-examples" data-field-example="field-dtc-server">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:a?dtc_server=%3Cdtc_server%3E
+```
+
+Request body example:
+
+```json
+{
+  "dtc_server": "<dtc_server>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:a/<object-reference>",
+  "dtc_server": "<dtc_server>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv4addr">
+<span id="ipv4addr"></span><span id="dtc-record-a-ipv4addr"></span><span id="dtc:record:a.ipv4addr"></span>
+
+<h3 id="field-ipv4addr"><code>ipv4addr</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> of the domain name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ipv4addr is part of the base object.</p></div>
+
+#### ipv4addr Examples
+
+<div class="field-examples" data-field-example="field-ipv4addr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:a?ipv4addr=%3Cipv4addr%3E
+```
+
+Request body example:
+
+```json
+{
+  "ipv4addr": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:a/<object-reference>",
+  "ipv4addr": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="dtc-record-a-ttl"></span><span id="dtc:record:a.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time to Live (TTL) value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/dtc-record-a/#dtc-record-a-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:a/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="dtc-record-a-use-ttl"></span><span id="dtc:record:a.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:a/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-96-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-96-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-96-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-96-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-96-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-96-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-96-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-96-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-134-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-134-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-134-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-134-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-134-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-134-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-134-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-134-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-96-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-curl-tab" data-language="curl">
+<div id="tabs-134-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -52,11 +492,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:a?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:a?_return_fields=dtc_server%2Cipv4addr&_max_results=25"
 ```
 
 </div>
-<div id="tabs-96-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-python-tab" data-language="python">
+<div id="tabs-134-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-python-tab" data-language="python">
 
 ```python
 import os
@@ -67,7 +507,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:record:a"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "dtc_server,ipv4addr", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -81,7 +521,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-96-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-bash-tab" data-language="bash">
+<div id="tabs-134-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -94,13 +534,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:a?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:a?_return_fields=dtc_server%2Cipv4addr&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-96-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-powershell-tab" data-language="powershell">
+<div id="tabs-134-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-134-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -108,7 +548,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:record:a?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:record:a?_return_fields=dtc_server%2Cipv4addr&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -122,16 +562,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-97-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-97-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-97-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-97-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-97-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-97-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-97-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-97-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-135-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-135-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-135-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-135-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-135-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-135-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-135-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-135-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-97-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-97-curl-tab" data-language="curl">
+<div id="tabs-135-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-135-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -144,7 +584,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-97-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-97-python-tab" data-language="python">
+<div id="tabs-135-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-135-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +606,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-97-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-97-bash-tab" data-language="bash">
+<div id="tabs-135-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-135-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +623,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-97-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-97-powershell-tab" data-language="powershell">
+<div id="tabs-135-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-135-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -203,15 +643,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-136-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-136-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-136-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-136-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-136-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-136-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-136-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-136-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-136-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-136-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "disable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-136-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-136-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "disable": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-136-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-136-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "disable": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-136-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-136-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "disable": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:record:a/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "auto_created": "<auto_created>"
   }
 ]
 ```
@@ -232,12 +744,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-record-a-dtc-a-record-object">
-
+<h1>dtc:record:a : DTC A Record object.</h1>
 <p>A DTC A object represents a DNS Traffic Control Address (DTC A) resource
 record. This resource record specifies mapping from domain name to IPv4
 address.</p>
@@ -245,184 +756,9 @@ address.</p>
 <h2>Note</h2>
 <p>Parameter dtc_server is required for object searches.</p>
 </section>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:record:a are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the DTC A Record object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of the DTC Server object with which the record is associated</p></li>
-<li><p>The IPv4 address of the DTC A record</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:record:a/ZG5zLmJpbmRfY25h:dtcserver/10.0.0.1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>dtc_server, ipv4addr</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>dtc_server</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>ipv4addr</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="auto-created">
-<h3>auto_created</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:a.auto_created">
-auto_created</dt>
-<dd></dd></dl>
 
-<p>Flag that indicates whether this record was automatically created
-by NIOS.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The auto_created cannot be updated.</p>
-<p>auto_created cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:a.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for the record; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:a.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>Determines if the record is disabled or not.
-False means that the record is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="dtc-server">
-<h3>dtc_server</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:a.dtc_server">
-dtc_server</dt>
-<dd></dd></dl>
-
-<p>The name of the DTC Server object with which the DTC record
-is associated.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The dtc_server is part of the base object.</p>
-<p>The dtc_server cannot be updated.</p>
-</section>
-<section id="ipv4addr">
-<h3>ipv4addr</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:a.ipv4addr">
-ipv4addr</dt>
-<dd></dd></dl>
-
-<p>The <a href="/reference/glossary/">IPv4 Address</a> of the domain name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The ipv4addr is part of the base object.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:a.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The Time to Live (TTL) value.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-ttl">
-<h3>use_ttl</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:a.use_ttl">
-use_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -495,5 +831,4 @@ use_ttl</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

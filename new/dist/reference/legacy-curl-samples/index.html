@@ -45,6 +45,8 @@
           <a href="../../getting-started/overview/index.html">Overview</a>
           <a href="../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../getting-started/methods/index.html">Methods</a>
+          <a href="../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../getting-started/errors/index.html">Errors</a>
           <a href="../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../getting-started/object-references/index.html">Object References</a>
@@ -69,7 +71,7 @@
   </header>
   <div class="callout warning"><strong>Legacy source:</strong> This section preserves migrated reference material from the original generated documentation. New workflow pages use placeholder credentials and modern example standards.</div>
 <section id="examples-accessing-wapi-using-curl">
-<h1>Examples accessing WAPI using Curl</h1>
+<a id="samplecode-start"></a><h1>Examples accessing WAPI using Curl</h1>
 <p>The following sections demonstrate how to interact with WAPI through
 <strong>curl</strong> ( see http://curl.haxx.se/ for more information). This sample
 code shows you how to create an object, modify it, search for it, and
@@ -254,7 +256,7 @@ https://${WAPI_HOST}/wapi/v2.13.7/network/ZG5zLm5ldHdvcmskMTAuMS4wLjAvMTYvMA:10.
 </code></pre>
 </section>
 <section id="uploading-a-file-to-the-appliance">
-<h3>Uploading a file to the appliance</h3>
+<a id="samplecode-upload"></a><h3>Uploading a file to the appliance</h3>
 <p>To upload a file to the appliance, first tell the appliance so:</p>
 <pre class="code-block"><code>curl --cacert <ca-bundle.pem> -u ${WAPI_USERNAME}:${WAPI_PASSWORD} -X POST \
 &#39;https://${WAPI_HOST}/wapi/v2.13.7/fileop?_function=uploadinit&#39;
@@ -280,7 +282,7 @@ uploaded file. In this example, we will use setfiledest:</p>
 </code></pre>
 </section>
 <section id="downloading-a-file-from-the-appliance">
-<h3>Downloading a file from the appliance</h3>
+<a id="samplecode-download"></a><h3>Downloading a file from the appliance</h3>
 <p>To download a file from the appliance, first select what to download. In
 this example, we will download a backup:</p>
 <pre class="code-block"><code>curl --cacert <ca-bundle.pem> -u ${WAPI_USERNAME}:${WAPI_PASSWORD} -X POST \
@@ -307,7 +309,7 @@ token we have retrieved in the first step:</p>
 </code></pre>
 </section>
 <section id="executing-a-paging-request">
-<h3>Executing a paging request</h3>
+<a id="samplecode-paging"></a><h3>Executing a paging request</h3>
 <p>First insert a zone and some A records:</p>
 <pre class="code-block"><code>curl --cacert <ca-bundle.pem> -u ${WAPI_USERNAME}:${WAPI_PASSWORD} -X POST https://${WAPI_HOST}/wapi/v2.13.7/zone_auth \
 -d fqdn=test1.com
@@ -601,7 +603,7 @@ excluding 10.1.1.0/24 and 10.1.3.0/24:</p>
 </section>
 </section>
 <section id="certificate-based-authentication">
-<h2>Certificate Based Authentication</h2>
+<a id="samplecode-certauth"></a><h2>Certificate Based Authentication</h2>
 <p>This section includes examples for configuring certificate based authentication.
 To simplify the examples, self-signed certificate is generated for client certificate
 signing.</p>
@@ -658,7 +660,7 @@ SAN (Subject Alternative Name) e-mail address use <em>-extfile</em> argument (or
 configuration file) with <em>subjectAltName</em> set to a desired e-mail address,
 as follows:</p>
 <pre class="code-block"><code>openssl x509 -req -days 365 \
--extfile &lt;(printf &quot;subjectAltName=email:employee@<WAPI_PASSWORD>.com&quot;) \
+-extfile &lt;(printf &quot;subjectAltName=email:employee@infoblox.com&quot;) \
 -in client.req.pem -CA ca.cert.pem -CAkey ca.key.pem -set_serial 1209199 \
 -out client.cert.pem
 </code></pre>
@@ -699,7 +701,7 @@ call, as follows:</p>
 https://${WAPI_HOST}/wapi/v2.13.7/fileop?_function=uploadcertificate -d \
 &#39;{
     &quot;certificate_usage&quot;: &quot;EAP_CA&quot;,
-    &quot;member&quot;: &quot;<WAPI_PASSWORD>.localdomain&quot;,
+    &quot;member&quot;: &quot;infoblox.localdomain&quot;,
     &quot;token&quot;: &quot;eJydUMtOwzAQvO+...&quot;
 }&#39;
 </code></pre>
@@ -731,8 +733,8 @@ client.cert.pem SAN e-mail, as follows:</p>
 https://${WAPI_HOST}/wapi/v2.13.7/adminuser -d \
 &#39;{
     &quot;admin_groups&quot;: [&quot;admin-group&quot;],
-    &quot;name&quot;: &quot;employee@<WAPI_PASSWORD>.com&quot;,
-    &quot;password&quot;: &quot;<WAPI_PASSWORD>&quot;
+    &quot;name&quot;: &quot;employee@infoblox.com&quot;,
+    &quot;password&quot;: &quot;infoblox&quot;
 }&#39;
 </code></pre>
 <p>The server will return a reference to the adminuser that was just created:</p>
@@ -833,10 +835,10 @@ CApath: none
 * SSL connection using TLSv1.2 / DHE-RSA-AES128-GCM-SHA256
 * ALPN, server did not agree to a protocol
 * Server certificate:
-*        subject: C=US; ST=California; L=Sunnyvale; O=Infoblox; OU=Engineering; CN=www.<WAPI_PASSWORD>.com
+*        subject: C=US; ST=California; L=Sunnyvale; O=Infoblox; OU=Engineering; CN=www.infoblox.com
 *        start date: 2017-07-13 08:09:23 GMT
 *        expire date: 2018-07-13 08:09:23 GMT
-*        issuer: C=US; ST=California; L=Sunnyvale; O=Infoblox; OU=Engineering; CN=www.<WAPI_PASSWORD>.com
+*        issuer: C=US; ST=California; L=Sunnyvale; O=Infoblox; OU=Engineering; CN=www.infoblox.com
 *        SSL certificate verify result: self signed certificate (18), continuing anyway.
 &gt; GET /wapi/v2.13.7/admingroup HTTP/1.1
 &gt; Host: ${WAPI_HOST}
@@ -863,7 +865,7 @@ CApath: none
 &lt; Cache-Control: no-cache, no-store
 &lt; Pragma: no-cache
 &lt; Content-Type: application/json
-&lt; set-cookie: ibapauth=&quot;ip=${WAPI_HOST},client=API,group=admin-group,ctime=1499934313,timeout=600,mtime=1499934313,su=1,auth=LOCAL,user=employee@<WAPI_PASSWORD>.com,X8E/BVuFP95+srDuipWO5n5xqThqK5XA2F4&quot;; httponly; Path=/; secure
+&lt; set-cookie: ibapauth=&quot;ip=${WAPI_HOST},client=API,group=admin-group,ctime=1499934313,timeout=600,mtime=1499934313,su=1,auth=LOCAL,user=employee@infoblox.com,X8E/BVuFP95+srDuipWO5n5xqThqK5XA2F4&quot;; httponly; Path=/; secure
 &lt; Transfer-Encoding: chunked
 &lt;
 <p>[

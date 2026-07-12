@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,45 +74,47 @@
       <div><dt>Source</dt><dd><code>objects/dhcpfailover.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-dhcpfailover"></span><span id="dhcpfailover-dhcp-failover-association-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>DHCP failover is a protocol designed to allow a backup DHCP server to take over for a main server if the main server is taken off the network for any reason. DHCP failover can be used to configure two DHCP servers to operate as a redundant pair.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/dhcpfailover</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/dhcpfailover</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>POST</td>
-<td><code>/wapi/v2.13.7/dhcpfailover</code></td>
-<td>Create an object when required fields are supplied.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/dhcpfailover</code></td>
+<td>Create operation against the object collection. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Delete an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Delete operation against an existing object reference. Request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
@@ -124,15 +128,2041 @@
 <li><code>secondary</code></li>
 <li><code>secondary_server_type</code></li>
 </ul>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to dhcpfailover are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the dhcpfailover object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the DHCP Failover Association object</p></li>
+<li><p>Address of the primary Microsoft Server object, if you create failover
+association between two Microsoft Servers</p></li>
+</ul>
+</blockquote>
+<p>Example: dhcpfailover/ZG5zLm5ldHdvcmtfdmlldyQxMTk:dhcpf1</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-association-type"><code>association_type</code></a></td>
+<td>String. Valid values are: GRID MS</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-comment"><code>comment</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-extattrs"><code>extattrs</code></a></td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-failover-port"><code>failover_port</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-load-balance-split"><code>load_balance_split</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-max-client-lead-time"><code>max_client_lead_time</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-max-load-balance-delay"><code>max_load_balance_delay</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-max-response-delay"><code>max_response_delay</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-max-unacked-updates"><code>max_unacked_updates</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-association-mode"><code>ms_association_mode</code></a></td>
+<td>String. Valid values are: RO RW</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-enable-authentication"><code>ms_enable_authentication</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-enable-switchover-interval"><code>ms_enable_switchover_interval</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-failover-mode"><code>ms_failover_mode</code></a></td>
+<td>String. Valid values are: HOTSTANDBY LOADBALANCE</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-failover-partner"><code>ms_failover_partner</code></a></td>
+<td>String.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-hotstandby-partner-role"><code>ms_hotstandby_partner_role</code></a></td>
+<td>String. Valid values are: ACTIVE PASSIVE</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-is-conflict"><code>ms_is_conflict</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-previous-state"><code>ms_previous_state</code></a></td>
+<td>String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-server"><code>ms_server</code></a></td>
+<td>String.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-shared-secret"><code>ms_shared_secret</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-state"><code>ms_state</code></a></td>
+<td>String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ms-switchover-interval"><code>ms_switchover_interval</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-name"><code>name</code></a></td>
+<td>String.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-primary"><code>primary</code></a></td>
+<td>String.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-primary-server-type"><code>primary_server_type</code></a></td>
+<td>String. Valid values are: EXTERNAL GRID</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-primary-state"><code>primary_state</code></a></td>
+<td>String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-recycle-leases"><code>recycle_leases</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-secondary"><code>secondary</code></a></td>
+<td>String.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-secondary-server-type"><code>secondary_server_type</code></a></td>
+<td>String. Valid values are: EXTERNAL GRID</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-secondary-state"><code>secondary_state</code></a></td>
+<td>String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-failover-port"><code>use_failover_port</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-ms-switchover-interval"><code>use_ms_switchover_interval</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-recycle-leases"><code>use_recycle_leases</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-association-type">
+<span id="association-type"></span><span id="dhcpfailover-association-type"></span><span id="dhcpfailover.association_type"></span>
+<h3 id="field-association-type"><code>association_type</code></h3>
+<p>The value indicating whether the failover assoctaion is Microsoft or
+Grid based. This is a read-only attribute.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: GRID MS</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The association_type cannot be updated.</p>
+<p>association_type cannot be written.</p></div>
+<h4 id="association_type-examples" tabindex="-1"><a class="header-anchor" href="#association_type-examples"><span>association_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-association-type">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"association_type"</span><span class="token operator">:</span> <span class="token string">"&lt;association_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dhcpfailover-comment"></span><span id="dhcpfailover.comment"></span>
+<h3 id="field-comment"><code>comment</code></h3>
+<p>A descriptive comment about a DHCP failover object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-comment">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/dhcpfailover?comment=%3Ccomment%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="dhcpfailover-extattrs"></span><span id="dhcpfailover.extattrs"></span>
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-extattrs">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/dhcpfailover?extattrs=%3Cextattrs%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-failover-port">
+<span id="failover-port"></span><span id="dhcpfailover-failover-port"></span><span id="dhcpfailover.failover_port"></span>
+<h3 id="field-failover-port"><code>failover_port</code></h3>
+<p>Determines the TCP port on which the server should listen for
+connections from its failover peer. Valid values are between 1 and
+63999.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>647</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>647</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>failover_port is associated with the field <a href="./index.html#dhcpfailover-use-failover-port">use_failover_port</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="failover_port-examples" tabindex="-1"><a class="header-anchor" href="#failover_port-examples"><span>failover_port Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-failover-port">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"failover_port"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"failover_port"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-load-balance-split">
+<span id="load-balance-split"></span><span id="dhcpfailover-load-balance-split"></span><span id="dhcpfailover.load_balance_split"></span>
+<h3 id="field-load-balance-split"><code>load_balance_split</code></h3>
+<p>A load balancing split value of a DHCP failover object. Specify the
+value of the maximum load balancing delay in a 8-bit integer format
+(range from 0 to 256).</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>128</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>128</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="load_balance_split-examples" tabindex="-1"><a class="header-anchor" href="#load_balance_split-examples"><span>load_balance_split Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-load-balance-split">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"load_balance_split"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"load_balance_split"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-max-client-lead-time">
+<span id="max-client-lead-time"></span><span id="dhcpfailover-max-client-lead-time"></span><span id="dhcpfailover.max_client_lead_time"></span>
+<h3 id="field-max-client-lead-time"><code>max_client_lead_time</code></h3>
+<p>The maximum client lead time value of a DHCP failover object. Specify
+the value of the maximum client lead time in a 32-bit integer format
+(range from 0 to 4294967295) that represents the duration in seconds.
+Valid values are between 1 and 4294967295.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>3600</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>3600</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="max_client_lead_time-examples" tabindex="-1"><a class="header-anchor" href="#max_client_lead_time-examples"><span>max_client_lead_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-max-client-lead-time">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"max_client_lead_time"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"max_client_lead_time"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-max-load-balance-delay">
+<span id="max-load-balance-delay"></span><span id="dhcpfailover-max-load-balance-delay"></span><span id="dhcpfailover.max_load_balance_delay"></span>
+<h3 id="field-max-load-balance-delay"><code>max_load_balance_delay</code></h3>
+<p>The maximum load balancing delay value of a DHCP failover object.
+Specify the value of the maximum load balancing delay in a 32-bit
+integer format (range from 0 to 4294967295) that represents the duration
+in seconds. Valid values are between 1 and 4294967295.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>3</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="max_load_balance_delay-examples" tabindex="-1"><a class="header-anchor" href="#max_load_balance_delay-examples"><span>max_load_balance_delay Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-max-load-balance-delay">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"max_load_balance_delay"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"max_load_balance_delay"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-max-response-delay">
+<span id="max-response-delay"></span><span id="dhcpfailover-max-response-delay"></span><span id="dhcpfailover.max_response_delay"></span>
+<h3 id="field-max-response-delay"><code>max_response_delay</code></h3>
+<p>The maximum response delay value of a DHCP failover object. Specify the
+value of the maximum response delay in a 32-bit integer format
+(range from 0 to 4294967295) that represents the duration in seconds.
+Valid values are between 1 and 4294967295.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>60</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>60</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="max_response_delay-examples" tabindex="-1"><a class="header-anchor" href="#max_response_delay-examples"><span>max_response_delay Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-max-response-delay">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"max_response_delay"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"max_response_delay"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-max-unacked-updates">
+<span id="max-unacked-updates"></span><span id="dhcpfailover-max-unacked-updates"></span><span id="dhcpfailover.max_unacked_updates"></span>
+<h3 id="field-max-unacked-updates"><code>max_unacked_updates</code></h3>
+<p>The maximum number of unacked updates value of a DHCP failover object.
+Specify the value of the maximum number of unacked updates in a 32-bit
+integer format (range from 0 to 4294967295) that represents the number
+of messages. Valid values are between 1 and 4294967295.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>10</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>10</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="max_unacked_updates-examples" tabindex="-1"><a class="header-anchor" href="#max_unacked_updates-examples"><span>max_unacked_updates Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-max-unacked-updates">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"max_unacked_updates"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"max_unacked_updates"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-association-mode">
+<span id="ms-association-mode"></span><span id="dhcpfailover-ms-association-mode"></span><span id="dhcpfailover.ms_association_mode"></span>
+<h3 id="field-ms-association-mode"><code>ms_association_mode</code></h3>
+<p>The value that indicates whether the failover association is read-write
+or read-only. This is a read-only attribute.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: RO RW</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ms_association_mode cannot be updated.</p>
+<p>ms_association_mode cannot be written.</p></div>
+<h4 id="ms_association_mode-examples" tabindex="-1"><a class="header-anchor" href="#ms_association_mode-examples"><span>ms_association_mode Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-association-mode">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_association_mode"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_association_mode>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-enable-authentication">
+<span id="ms-enable-authentication"></span><span id="dhcpfailover-ms-enable-authentication"></span><span id="dhcpfailover.ms_enable_authentication"></span>
+<h3 id="field-ms-enable-authentication"><code>ms_enable_authentication</code></h3>
+<p>Determines if the authentication for the failover association is enabled
+or not.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>True</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ms_enable_authentication-examples" tabindex="-1"><a class="header-anchor" href="#ms_enable_authentication-examples"><span>ms_enable_authentication Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-enable-authentication">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ms_enable_authentication"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_enable_authentication"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-enable-switchover-interval">
+<span id="ms-enable-switchover-interval"></span><span id="dhcpfailover-ms-enable-switchover-interval"></span><span id="dhcpfailover.ms_enable_switchover_interval"></span>
+<h3 id="field-ms-enable-switchover-interval"><code>ms_enable_switchover_interval</code></h3>
+<p>Determines if the switchover interval is enabled or not.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ms_enable_switchover_interval-examples" tabindex="-1"><a class="header-anchor" href="#ms_enable_switchover_interval-examples"><span>ms_enable_switchover_interval Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-enable-switchover-interval">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ms_enable_switchover_interval"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_enable_switchover_interval"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-failover-mode">
+<span id="ms-failover-mode"></span><span id="dhcpfailover-ms-failover-mode"></span><span id="dhcpfailover.ms_failover_mode"></span>
+<h3 id="field-ms-failover-mode"><code>ms_failover_mode</code></h3>
+<p>The mode for the failover association.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: HOTSTANDBY LOADBALANCE</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>LOADBALANCE</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>LOADBALANCE</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ms_failover_mode-examples" tabindex="-1"><a class="header-anchor" href="#ms_failover_mode-examples"><span>ms_failover_mode Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-failover-mode">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ms_failover_mode"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_failover_mode>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_failover_mode"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_failover_mode>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-failover-partner">
+<span id="ms-failover-partner"></span><span id="dhcpfailover-ms-failover-partner"></span><span id="dhcpfailover.ms_failover_partner"></span>
+<h3 id="field-ms-failover-partner"><code>ms_failover_partner</code></h3>
+<p>Failover partner defined in the association with the Microsoft
+Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required only when creating a DHCP failover object associated with a Microsoft Server.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ms_failover_partner cannot be updated.</p></div>
+<h4 id="ms_failover_partner-examples" tabindex="-1"><a class="header-anchor" href="#ms_failover_partner-examples"><span>ms_failover_partner Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-failover-partner">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ms_failover_partner"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_failover_partner>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_failover_partner"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_failover_partner>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-hotstandby-partner-role">
+<span id="ms-hotstandby-partner-role"></span><span id="dhcpfailover-ms-hotstandby-partner-role"></span><span id="dhcpfailover.ms_hotstandby_partner_role"></span>
+<h3 id="field-ms-hotstandby-partner-role"><code>ms_hotstandby_partner_role</code></h3>
+<p>The partner role in the case of HotStandby.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: ACTIVE PASSIVE</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ms_hotstandby_partner_role-examples" tabindex="-1"><a class="header-anchor" href="#ms_hotstandby_partner_role-examples"><span>ms_hotstandby_partner_role Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-hotstandby-partner-role">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ms_hotstandby_partner_role"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_hotstandby_partner_role>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_hotstandby_partner_role"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_hotstandby_partner_role>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-is-conflict">
+<span id="ms-is-conflict"></span><span id="dhcpfailover-ms-is-conflict"></span><span id="dhcpfailover.ms_is_conflict"></span>
+<h3 id="field-ms-is-conflict"><code>ms_is_conflict</code></h3>
+<p>Determines if the matching Microsfot failover association (if any) is in
+synchronization (False) or not (True). If there is no matching failover
+association the returned values is False. This is a read-only
+attribute.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ms_is_conflict cannot be updated.</p>
+<p>ms_is_conflict cannot be written.</p></div>
+<h4 id="ms_is_conflict-examples" tabindex="-1"><a class="header-anchor" href="#ms_is_conflict-examples"><span>ms_is_conflict Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-is-conflict">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_is_conflict"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-previous-state">
+<span id="ms-previous-state"></span><span id="dhcpfailover-ms-previous-state"></span><span id="dhcpfailover.ms_previous_state"></span>
+<h3 id="field-ms-previous-state"><code>ms_previous_state</code></h3>
+<p>The previous failover association state. This is a read-only attribute.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ms_previous_state cannot be updated.</p>
+<p>ms_previous_state cannot be written.</p></div>
+<h4 id="ms_previous_state-examples" tabindex="-1"><a class="header-anchor" href="#ms_previous_state-examples"><span>ms_previous_state Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-previous-state">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_previous_state"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_previous_state>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-server">
+<span id="ms-server"></span><span id="dhcpfailover-ms-server"></span><span id="dhcpfailover.ms_server"></span>
+<h3 id="field-ms-server"><code>ms_server</code></h3>
+<p>The primary Microsoft Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required only when creating a DHCP failover object associated with a Microsoft Server.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ms_server cannot be updated.</p></div>
+<h4 id="ms_server-examples" tabindex="-1"><a class="header-anchor" href="#ms_server-examples"><span>ms_server Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-server">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ms_server"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_server>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_server"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_server>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-shared-secret">
+<span id="ms-shared-secret"></span><span id="dhcpfailover-ms-shared-secret"></span><span id="dhcpfailover.ms_shared_secret"></span>
+<h3 id="field-ms-shared-secret"><code>ms_shared_secret</code></h3>
+<p>The failover association authentication. This is a write-only attribute.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>ms_shared_secret is not readable.</p></div>
+<h4 id="ms_shared_secret-examples" tabindex="-1"><a class="header-anchor" href="#ms_shared_secret-examples"><span>ms_shared_secret Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-shared-secret">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ms_shared_secret"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_shared_secret>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-state">
+<span id="ms-state"></span><span id="dhcpfailover-ms-state"></span><span id="dhcpfailover.ms_state"></span>
+<h3 id="field-ms-state"><code>ms_state</code></h3>
+<p>The failover association state. This is a read-only attribute.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMMUNICATION_INT CONFLICT_DONE INIT NORMAL NO_STATE PARTNER_DOWN POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INIT STARTUP</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ms_state cannot be updated.</p>
+<p>ms_state cannot be written.</p></div>
+<h4 id="ms_state-examples" tabindex="-1"><a class="header-anchor" href="#ms_state-examples"><span>ms_state Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-state">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_state"</span><span class="token operator">:</span> <span class="token string">"&lt;ms_state>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-switchover-interval">
+<span id="ms-switchover-interval"></span><span id="dhcpfailover-ms-switchover-interval"></span><span id="dhcpfailover.ms_switchover_interval"></span>
+<h3 id="field-ms-switchover-interval"><code>ms_switchover_interval</code></h3>
+<p>The time (in seconds) that DHCPv4 server will wait before transitioning
+the server from the COMMUNICATION-INT state to PARTNER-DOWN state.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>3600</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>3600</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>ms_switchover_interval is associated with the field <a href="./index.html#dhcpfailover-use-ms-switchover-interval">use_ms_switchover_interval</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="ms_switchover_interval-examples" tabindex="-1"><a class="header-anchor" href="#ms_switchover_interval-examples"><span>ms_switchover_interval Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-switchover-interval">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ms_switchover_interval"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_switchover_interval"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dhcpfailover-name"></span><span id="dhcpfailover.name"></span>
+<h3 id="field-name"><code>name</code></h3>
+<p>The name of a DHCP failover object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required on creation.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The name is part of the base object.</p></div>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/dhcpfailover?name=%3Cname%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-primary">
+<span id="primary"></span><span id="dhcpfailover-primary"></span><span id="dhcpfailover.primary"></span>
+<h3 id="field-primary"><code>primary</code></h3>
+<p>The primary server of a DHCP failover object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required only when creating a DHCP failover object associated with the Grid.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="primary-examples" tabindex="-1"><a class="header-anchor" href="#primary-examples"><span>primary Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-primary">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"primary"</span><span class="token operator">:</span> <span class="token string">"&lt;primary>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"primary"</span><span class="token operator">:</span> <span class="token string">"&lt;primary>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-primary-server-type">
+<span id="primary-server-type"></span><span id="dhcpfailover-primary-server-type"></span><span id="dhcpfailover.primary_server_type"></span>
+<h3 id="field-primary-server-type"><code>primary_server_type</code></h3>
+<p>The type of the primary server of DHCP Failover association object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: EXTERNAL GRID</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required only when creating a DHCP failover object associated with the Grid.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="primary_server_type-examples" tabindex="-1"><a class="header-anchor" href="#primary_server_type-examples"><span>primary_server_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-primary-server-type">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"primary_server_type"</span><span class="token operator">:</span> <span class="token string">"&lt;primary_server_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"primary_server_type"</span><span class="token operator">:</span> <span class="token string">"&lt;primary_server_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-primary-state">
+<span id="primary-state"></span><span id="dhcpfailover-primary-state"></span><span id="dhcpfailover.primary_state"></span>
+<h3 id="field-primary-state"><code>primary_state</code></h3>
+<p>The primary server status of a DHCP failover object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The primary_state cannot be updated.</p>
+<p>primary_state cannot be written.</p></div>
+<h4 id="primary_state-examples" tabindex="-1"><a class="header-anchor" href="#primary_state-examples"><span>primary_state Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-primary-state">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"primary_state"</span><span class="token operator">:</span> <span class="token string">"&lt;primary_state>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-recycle-leases">
+<span id="recycle-leases"></span><span id="dhcpfailover-recycle-leases"></span><span id="dhcpfailover.recycle_leases"></span>
+<h3 id="field-recycle-leases"><code>recycle_leases</code></h3>
+<p>Determines if the leases are kept in recycle bin until one week after
+expiration or not.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>True</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>recycle_leases is associated with the field <a href="./index.html#dhcpfailover-use-recycle-leases">use_recycle_leases</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#recycle_leases-examples"><span>recycle_leases Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-recycle-leases">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"recycle_leases"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"recycle_leases"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-secondary">
+<span id="secondary"></span><span id="dhcpfailover-secondary"></span><span id="dhcpfailover.secondary"></span>
+<h3 id="field-secondary"><code>secondary</code></h3>
+<p>The secondary server of a DHCP failover object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required only when creating a DHCP failover object associated with the Grid.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="secondary-examples" tabindex="-1"><a class="header-anchor" href="#secondary-examples"><span>secondary Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-secondary">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"secondary"</span><span class="token operator">:</span> <span class="token string">"&lt;secondary>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"secondary"</span><span class="token operator">:</span> <span class="token string">"&lt;secondary>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-secondary-server-type">
+<span id="secondary-server-type"></span><span id="dhcpfailover-secondary-server-type"></span><span id="dhcpfailover.secondary_server_type"></span>
+<h3 id="field-secondary-server-type"><code>secondary_server_type</code></h3>
+<p>The type of the secondary server of DHCP Failover association object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: EXTERNAL GRID</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required only when creating a DHCP failover object associated with the Grid.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="secondary_server_type-examples" tabindex="-1"><a class="header-anchor" href="#secondary_server_type-examples"><span>secondary_server_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-secondary-server-type">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"secondary_server_type"</span><span class="token operator">:</span> <span class="token string">"&lt;secondary_server_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"secondary_server_type"</span><span class="token operator">:</span> <span class="token string">"&lt;secondary_server_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-secondary-state">
+<span id="secondary-state"></span><span id="dhcpfailover-secondary-state"></span><span id="dhcpfailover.secondary_state"></span>
+<h3 id="field-secondary-state"><code>secondary_state</code></h3>
+<p>The secondary server status of a DHCP failover object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMMUNICATIONS_INTERRUPTED CONFLICT_DONE NORMAL PARTNER_DOWN PAUSED POTENTIAL_CONFLICT RECOVER RECOVER_DONE RECOVER_WAIT RESOLUTION_INTERRUPTED SHUTDOWN START UNKNOWN</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The secondary_state cannot be updated.</p>
+<p>secondary_state cannot be written.</p></div>
+<h4 id="secondary_state-examples" tabindex="-1"><a class="header-anchor" href="#secondary_state-examples"><span>secondary_state Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-secondary-state">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"secondary_state"</span><span class="token operator">:</span> <span class="token string">"&lt;secondary_state>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-failover-port">
+<span id="use-failover-port"></span><span id="dhcpfailover-use-failover-port"></span><span id="dhcpfailover.use_failover_port"></span>
+<h3 id="field-use-failover-port"><code>use_failover_port</code></h3>
+<p>Use flag for: failover_port</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_failover_port-examples" tabindex="-1"><a class="header-anchor" href="#use_failover_port-examples"><span>use_failover_port Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-failover-port">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_failover_port"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_failover_port"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-ms-switchover-interval">
+<span id="use-ms-switchover-interval"></span><span id="dhcpfailover-use-ms-switchover-interval"></span><span id="dhcpfailover.use_ms_switchover_interval"></span>
+<h3 id="field-use-ms-switchover-interval"><code>use_ms_switchover_interval</code></h3>
+<p>Use flag for: ms_switchover_interval</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_ms_switchover_interval-examples" tabindex="-1"><a class="header-anchor" href="#use_ms_switchover_interval-examples"><span>use_ms_switchover_interval Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-ms-switchover-interval">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_ms_switchover_interval"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_ms_switchover_interval"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-recycle-leases">
+<span id="use-recycle-leases"></span><span id="dhcpfailover-use-recycle-leases"></span><span id="dhcpfailover.use_recycle_leases"></span>
+<h3 id="field-use-recycle-leases"><code>use_recycle_leases</code></h3>
+<p>Use flag for: recycle_leases</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#use_recycle_leases-examples"><span>use_recycle_leases Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-recycle-leases">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_recycle_leases"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_recycle_leases"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-51-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-51-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-51-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-51-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-51-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-51-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-51-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-51-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-70-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-70-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-70-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-70-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-70-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-70-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-70-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-70-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-51-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-curl-tab" data-language="curl">
+<div id="tabs-70-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -140,9 +2170,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/dhcpfailover?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/dhcpfailover?_return_fields=name&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-51-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-python-tab" data-language="python">
+<div id="tabs-70-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -151,7 +2181,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/dhcpfailover"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -163,7 +2193,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-51-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-bash-tab" data-language="bash">
+<div id="tabs-70-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -174,17 +2204,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/dhcpfailover?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/dhcpfailover?_return_fields=name&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-51-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-powershell-tab" data-language="powershell">
+<div id="tabs-70-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-70-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/dhcpfailover?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/dhcpfailover?_return_fields=name&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -195,15 +2225,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-52-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-52-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-52-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-52-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-52-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-52-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-52-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-52-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-71-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-71-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-71-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-71-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-71-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-71-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-71-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-71-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-52-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-curl-tab" data-language="curl">
+<div id="tabs-71-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -212,7 +2242,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "ms_failover_partner": "&lt;ms_failover_partner>",   "ms_server": "&lt;ms_server>",   "name": "&lt;name>",   "primary": "&lt;primary>",   "primary_server_type": "&lt;primary_server_type>",   "secondary": "&lt;secondary>",   "secondary_server_type": "&lt;secondary_server_type>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/dhcpfailover"</span>
 </code></pre></div>
-<div id="tabs-52-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-python-tab" data-language="python">
+<div id="tabs-71-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -235,7 +2265,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-52-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-bash-tab" data-language="bash">
+<div id="tabs-71-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -248,7 +2278,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/dhcpfailover"</span>
 </code></pre></div>
-<div id="tabs-52-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-powershell-tab" data-language="powershell">
+<div id="tabs-71-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "ms_failover_partner": "&lt;ms_failover_partner>",
@@ -268,12 +2298,64 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
 </code></pre></div>
 </div>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-72-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-72-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-72-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-72-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-72-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-72-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-72-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-72-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-72-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "extattrs": "&lt;extattrs>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-72-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span><span class="token punctuation">,</span>
+  <span class="token string">"extattrs"</span><span class="token punctuation">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-72-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "comment": "&lt;comment>",   "extattrs": "&lt;extattrs>" }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-72-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-72-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "comment": "&lt;comment>",
+  "extattrs": "&lt;extattrs>"
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"dhcpfailover/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"association_type"</span><span class="token operator">:</span> <span class="token string">"&lt;association_type>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -316,698 +2398,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="dhcpfailover-dhcp-failover-association-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>dhcpfailover : DHCP Failover Association object.</h1>
 <p>DHCP failover is a protocol designed to allow a backup DHCP server to take
 over for a main server if the main server is taken off the network for any
 reason. DHCP failover can be used to configure two DHCP servers to operate
 as a redundant pair.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dhcpfailover are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
-<p>The <em>name</em> part of the dhcpfailover object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the DHCP Failover Association object</p></li>
-<li><p>Address of the primary Microsoft Server object, if you create failover
-association between two Microsoft Servers</p></li>
-</ul>
-</blockquote>
-<p>Example: dhcpfailover/ZG5zLm5ldHdvcmtfdmlldyQxMTk:dhcpf1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>ms_failover_partner</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>ms_server</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>primary</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>primary_server_type</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>secondary</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>secondary_server_type</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-</tbody>
-</table>
-<section id="association-type">
-<h3>association_type</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.association_type">
-association_type</dt>
-<dd></dd></dl>
-<p>The value indicating whether the failover assoctaion is Microsoft or
-Grid based. This is a read-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>GRID</p></li>
-<li><p>MS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The association_type cannot be updated.</p>
-<p>association_type cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.comment">
-comment</dt>
-<dd></dd></dl>
-<p>A descriptive comment about a DHCP failover object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-</section>
-<section id="failover-port">
-<h3>failover_port</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.failover_port">
-failover_port</dt>
-<dd></dd></dl>
-<p>Determines the TCP port on which the server should listen for
-connections from its failover peer. Valid values are between 1 and
-63999.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>647</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>failover_port is associated with the field <a href="#migrated-reference">use_failover_port</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="load-balance-split">
-<h3>load_balance_split</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.load_balance_split">
-load_balance_split</dt>
-<dd></dd></dl>
-<p>A load balancing split value of a DHCP failover object. Specify the
-value of the maximum load balancing delay in a 8-bit integer format
-(range from 0 to 256).</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>128</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="max-client-lead-time">
-<h3>max_client_lead_time</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.max_client_lead_time">
-max_client_lead_time</dt>
-<dd></dd></dl>
-<p>The maximum client lead time value of a DHCP failover object. Specify
-the value of the maximum client lead time in a 32-bit integer format
-(range from 0 to 4294967295) that represents the duration in seconds.
-Valid values are between 1 and 4294967295.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>3600</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="max-load-balance-delay">
-<h3>max_load_balance_delay</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.max_load_balance_delay">
-max_load_balance_delay</dt>
-<dd></dd></dl>
-<p>The maximum load balancing delay value of a DHCP failover object.
-Specify the value of the maximum load balancing delay in a 32-bit
-integer format (range from 0 to 4294967295) that represents the duration
-in seconds. Valid values are between 1 and 4294967295.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>3</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="max-response-delay">
-<h3>max_response_delay</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.max_response_delay">
-max_response_delay</dt>
-<dd></dd></dl>
-<p>The maximum response delay value of a DHCP failover object. Specify the
-value of the maximum response delay in a 32-bit integer format
-(range from 0 to 4294967295) that represents the duration in seconds.
-Valid values are between 1 and 4294967295.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>60</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="max-unacked-updates">
-<h3>max_unacked_updates</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.max_unacked_updates">
-max_unacked_updates</dt>
-<dd></dd></dl>
-<p>The maximum number of unacked updates value of a DHCP failover object.
-Specify the value of the maximum number of unacked updates in a 32-bit
-integer format (range from 0 to 4294967295) that represents the number
-of messages. Valid values are between 1 and 4294967295.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ms-association-mode">
-<h3>ms_association_mode</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_association_mode">
-ms_association_mode</dt>
-<dd></dd></dl>
-<p>The value that indicates whether the failover association is read-write
-or read-only. This is a read-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>RO</p></li>
-<li><p>RW</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_association_mode cannot be updated.</p>
-<p>ms_association_mode cannot be written.</p>
-</section>
-<section id="ms-enable-authentication">
-<h3>ms_enable_authentication</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_enable_authentication">
-ms_enable_authentication</dt>
-<dd></dd></dl>
-<p>Determines if the authentication for the failover association is enabled
-or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ms-enable-switchover-interval">
-<h3>ms_enable_switchover_interval</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_enable_switchover_interval">
-ms_enable_switchover_interval</dt>
-<dd></dd></dl>
-<p>Determines if the switchover interval is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ms-failover-mode">
-<h3>ms_failover_mode</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_failover_mode">
-ms_failover_mode</dt>
-<dd></dd></dl>
-<p>The mode for the failover association.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>HOTSTANDBY</p></li>
-<li><p>LOADBALANCE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>LOADBALANCE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ms-failover-partner">
-<h3>ms_failover_partner</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_failover_partner">
-ms_failover_partner</dt>
-<dd></dd></dl>
-<p>Failover partner defined in the association with the Microsoft
-Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when creating a DHCP failover object associated with a Microsoft Server.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_failover_partner cannot be updated.</p>
-</section>
-<section id="ms-hotstandby-partner-role">
-<h3>ms_hotstandby_partner_role</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_hotstandby_partner_role">
-ms_hotstandby_partner_role</dt>
-<dd></dd></dl>
-<p>The partner role in the case of HotStandby.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ACTIVE</p></li>
-<li><p>PASSIVE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ms-is-conflict">
-<h3>ms_is_conflict</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_is_conflict">
-ms_is_conflict</dt>
-<dd></dd></dl>
-<p>Determines if the matching Microsfot failover association (if any) is in
-synchronization (False) or not (True). If there is no matching failover
-association the returned values is False. This is a read-only
-attribute.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_is_conflict cannot be updated.</p>
-<p>ms_is_conflict cannot be written.</p>
-</section>
-<section id="ms-previous-state">
-<h3>ms_previous_state</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_previous_state">
-ms_previous_state</dt>
-<dd></dd></dl>
-<p>The previous failover association state. This is a read-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMMUNICATION_INT</p></li>
-<li><p>CONFLICT_DONE</p></li>
-<li><p>INIT</p></li>
-<li><p>NORMAL</p></li>
-<li><p>NO_STATE</p></li>
-<li><p>PARTNER_DOWN</p></li>
-<li><p>POTENTIAL_CONFLICT</p></li>
-<li><p>RECOVER</p></li>
-<li><p>RECOVER_DONE</p></li>
-<li><p>RECOVER_WAIT</p></li>
-<li><p>RESOLUTION_INIT</p></li>
-<li><p>STARTUP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_previous_state cannot be updated.</p>
-<p>ms_previous_state cannot be written.</p>
-</section>
-<section id="ms-server">
-<h3>ms_server</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_server">
-ms_server</dt>
-<dd></dd></dl>
-<p>The primary Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when creating a DHCP failover object associated with a Microsoft Server.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_server cannot be updated.</p>
-</section>
-<section id="ms-shared-secret">
-<h3>ms_shared_secret</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_shared_secret">
-ms_shared_secret</dt>
-<dd></dd></dl>
-<p>The failover association authentication. This is a write-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ms_shared_secret is not readable.</p>
-</section>
-<section id="ms-state">
-<h3>ms_state</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_state">
-ms_state</dt>
-<dd></dd></dl>
-<p>The failover association state. This is a read-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMMUNICATION_INT</p></li>
-<li><p>CONFLICT_DONE</p></li>
-<li><p>INIT</p></li>
-<li><p>NORMAL</p></li>
-<li><p>NO_STATE</p></li>
-<li><p>PARTNER_DOWN</p></li>
-<li><p>POTENTIAL_CONFLICT</p></li>
-<li><p>RECOVER</p></li>
-<li><p>RECOVER_DONE</p></li>
-<li><p>RECOVER_WAIT</p></li>
-<li><p>RESOLUTION_INIT</p></li>
-<li><p>STARTUP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_state cannot be updated.</p>
-<p>ms_state cannot be written.</p>
-</section>
-<section id="ms-switchover-interval">
-<h3>ms_switchover_interval</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.ms_switchover_interval">
-ms_switchover_interval</dt>
-<dd></dd></dl>
-<p>The time (in seconds) that DHCPv4 server will wait before transitioning
-the server from the COMMUNICATION-INT state to PARTNER-DOWN state.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>3600</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ms_switchover_interval is associated with the field <a href="#migrated-reference">use_ms_switchover_interval</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.name">
-name</dt>
-<dd></dd></dl>
-<p>The name of a DHCP failover object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="primary">
-<h3>primary</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.primary">
-primary</dt>
-<dd></dd></dl>
-<p>The primary server of a DHCP failover object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when creating a DHCP failover object associated with the Grid.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="primary-server-type">
-<h3>primary_server_type</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.primary_server_type">
-primary_server_type</dt>
-<dd></dd></dl>
-<p>The type of the primary server of DHCP Failover association object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>EXTERNAL</p></li>
-<li><p>GRID</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required only when creating a DHCP failover object associated with the Grid.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="primary-state">
-<h3>primary_state</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.primary_state">
-primary_state</dt>
-<dd></dd></dl>
-<p>The primary server status of a DHCP failover object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMMUNICATIONS_INTERRUPTED</p></li>
-<li><p>CONFLICT_DONE</p></li>
-<li><p>NORMAL</p></li>
-<li><p>PARTNER_DOWN</p></li>
-<li><p>PAUSED</p></li>
-<li><p>POTENTIAL_CONFLICT</p></li>
-<li><p>RECOVER</p></li>
-<li><p>RECOVER_DONE</p></li>
-<li><p>RECOVER_WAIT</p></li>
-<li><p>RESOLUTION_INTERRUPTED</p></li>
-<li><p>SHUTDOWN</p></li>
-<li><p>START</p></li>
-<li><p>UNKNOWN</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The primary_state cannot be updated.</p>
-<p>primary_state cannot be written.</p>
-</section>
-<section id="recycle-leases">
-<h3>recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.recycle_leases">
-recycle_leases</dt>
-<dd></dd></dl>
-<p>Determines if the leases are kept in recycle bin until one week after
-expiration or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#migrated-reference">use_recycle_leases</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="secondary">
-<h3>secondary</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.secondary">
-secondary</dt>
-<dd></dd></dl>
-<p>The secondary server of a DHCP failover object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when creating a DHCP failover object associated with the Grid.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="secondary-server-type">
-<h3>secondary_server_type</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.secondary_server_type">
-secondary_server_type</dt>
-<dd></dd></dl>
-<p>The type of the secondary server of DHCP Failover association object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>EXTERNAL</p></li>
-<li><p>GRID</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required only when creating a DHCP failover object associated with the Grid.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="secondary-state">
-<h3>secondary_state</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.secondary_state">
-secondary_state</dt>
-<dd></dd></dl>
-<p>The secondary server status of a DHCP failover object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMMUNICATIONS_INTERRUPTED</p></li>
-<li><p>CONFLICT_DONE</p></li>
-<li><p>NORMAL</p></li>
-<li><p>PARTNER_DOWN</p></li>
-<li><p>PAUSED</p></li>
-<li><p>POTENTIAL_CONFLICT</p></li>
-<li><p>RECOVER</p></li>
-<li><p>RECOVER_DONE</p></li>
-<li><p>RECOVER_WAIT</p></li>
-<li><p>RESOLUTION_INTERRUPTED</p></li>
-<li><p>SHUTDOWN</p></li>
-<li><p>START</p></li>
-<li><p>UNKNOWN</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The secondary_state cannot be updated.</p>
-<p>secondary_state cannot be written.</p>
-</section>
-<section id="use-failover-port">
-<h3>use_failover_port</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.use_failover_port">
-use_failover_port</dt>
-<dd></dd></dl>
-<p>Use flag for: failover_port</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ms-switchover-interval">
-<h3>use_ms_switchover_interval</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.use_ms_switchover_interval">
-use_ms_switchover_interval</dt>
-<dd></dd></dl>
-<p>Use flag for: ms_switchover_interval</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-recycle-leases">
-<h3>use_recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="dhcpfailover.use_recycle_leases">
-use_recycle_leases</dt>
-<dd></dd></dl>
-<p>Use flag for: recycle_leases</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="set-dhcp-failover-partner-down">
-<h3>set_dhcp_failover_partner_down</h3>
+<a id="dhcpfailover-set-dhcp-failover-partner-down"></a><h3>set_dhcp_failover_partner_down</h3>
 <p>Use this function to set DHCP failover to the Partner Down state.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1017,7 +2418,7 @@ The DHCP failover peer type.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="set-dhcp-failover-secondary-recovery">
-<h3>set_dhcp_failover_secondary_recovery</h3>
+<a id="dhcpfailover-set-dhcp-failover-secondary-recovery"></a><h3>set_dhcp_failover_secondary_recovery</h3>
 <p>Use this function to force the Recovery state of the secondary
 failover peer.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1275,7 +2676,6 @@ failover peer.</p>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>
 
 </article>

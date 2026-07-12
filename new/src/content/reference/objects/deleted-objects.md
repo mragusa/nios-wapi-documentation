@@ -8,19 +8,19 @@ sourcePath: "objects/deleted_objects.html"
 permalink: "/reference/objects/deleted-objects/index.html"
 ---
 
+<span id="module-deleted_objects"></span><span id="deleted-objects-the-deleted-objects-object"></span>
+
 ## Purpose
 
 The Deleted Objects object is used to display information about deleted objects. You can retrieve it from the appliance only as a part of DB Objects response.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/deleted_objects` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/deleted_objects` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| None documented | Not applicable | The legacy reference does not document standard REST operations for this object. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,46 +32,111 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
 
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-49-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-49-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-49-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-49-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-49-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-49-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-49-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-49-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-49-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-49-curl-tab" data-language="curl">
+## Object References
 
-```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+<p>This object does not support references.</p>
 
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/deleted_objects?_return_fields%2B=comment&_max_results=25"
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`object_type`](#field-object-type) | String. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-object-type">
+<span id="object-type"></span><span id="deleted-objects-object-type"></span><span id="deleted_objects.object_type"></span>
+
+<h3 id="field-object-type"><code>object_type</code></h3>
+
+<p>The object type of the deleted object. This is undefined if the object
+is not supported.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The object_type is part of the base object.</p>
+<p>The object_type cannot be updated.</p>
+<p>object_type cannot be written.</p></div>
+
+#### object_type Examples
+
+<div class="field-examples" data-field-example="field-object-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "deleted_objects/<object-reference>",
+  "object_type": "<object_type>"
+}
 ```
 
 </div>
-<div id="tabs-49-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-49-python-tab" data-language="python">
+
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-68-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-68-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-68-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-68-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-68-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-68-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Accept: application/json"   "https://${WAPI_HOST}/wapi/v2.13.7/db_objects?exclude_deleted=false&_return_fields=object_type%2Cobject%2Clast_sequence_id&_max_results=25"
+```
+
+</div>
+<div id="tabs-68-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-python-tab" data-language="python">
 
 ```python
 import os
 import requests
 
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
-
-url = f"https://{host}/wapi/v2.13.7/deleted_objects"
-params = {"_return_fields+": "comment", "_max_results": 25}
-
 response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/db_objects",
+    params={"exclude_deleted": "false", "_return_fields": "object_type,object,last_sequence_id", "_max_results": 25},
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
     headers={"Accept": "application/json"},
     timeout=30,
 )
@@ -80,63 +145,42 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-49-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-49-bash-tab" data-language="bash">
+<div id="tabs-68-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/deleted_objects?_return_fields%2B=comment&_max_results=25")
-
-printf '%s\n' "$response"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Accept: application/json"   "https://${WAPI_HOST}/wapi/v2.13.7/db_objects?exclude_deleted=false&_return_fields=object_type%2Cobject%2Clast_sequence_id&_max_results=25"
 ```
 
 </div>
-<div id="tabs-49-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-49-powershell-tab" data-language="powershell">
+<div id="tabs-68-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-powershell-tab" data-language="powershell">
 
 ```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/db_objects?exclude_deleted=false&_return_fields=object_type%2Cobject%2Clast_sequence_id&_max_results=25"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/deleted_objects?_return_fields%2B=comment&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
+Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
 ```
 
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
-
-```json
-[
-  {
-    "_ref": "deleted_objects/<object-reference>",
-    "comment": "Example object returned by WAPI"
-  }
-]
-```
+The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
 
 ## Error Guidance
 
@@ -154,59 +198,17 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="deleted-objects-the-deleted-objects-object">
-
+<h1>deleted_objects : The Deleted Objects object.</h1>
 <p>The Deleted Objects object is used to display information about deleted
 objects. You can retrieve it from the appliance only as a part of DB
 Objects response.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>This object does not support references.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Read (retrieve)</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>object_type</strong>.</p>
-<section id="object-type">
-<h3>object_type</h3>
-<dl class="wapi attribute">
-<dt id="deleted_objects.object_type">
-object_type</dt>
-<dd></dd></dl>
 
-<p>The object type of the deleted object. This is undefined if the object
-is not supported.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The object_type is part of the base object.</p>
-<p>The object_type cannot be updated.</p>
-<p>object_type cannot be written.</p>
-</section>
-</section>
+
+
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -237,5 +239,4 @@ is not supported.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

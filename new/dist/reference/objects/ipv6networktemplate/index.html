@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,45 +74,47 @@
       <div><dt>Source</dt><dd><code>objects/ipv6networktemplate.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-ipv6networktemplate"></span><span id="ipv6networktemplate-dhcp-ipv6-network-template-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The IPv6 network template used to create IPv6 networks in a quick and consistent way. IPv6 networks created from an IPv6 network template inherit all the properties defined in the IPv6 network template, except for the comment and CIDR that can be defined in the IPv6 network.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/ipv6networktemplate</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/ipv6networktemplate</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>POST</td>
-<td><code>/wapi/v2.13.7/ipv6networktemplate</code></td>
-<td>Create an object when required fields are supplied.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/ipv6networktemplate</code></td>
+<td>Create operation against the object collection. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Delete an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Delete operation against an existing object reference. Request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
@@ -119,15 +123,2914 @@
 <li><code>cidr</code></li>
 <li><code>name</code></li>
 </ul>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to ipv6networktemplate are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
+The <em>name</em> part of a IPv6 network template object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the IPv6 network template</p></li>
+</ul>
+</blockquote>
+<p>Example: ipv6networktemplate/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-allow-any-netmask"><code>allow_any_netmask</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-auto-create-reversezone"><code>auto_create_reversezone</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cidr"><code>cidr</code></a></td>
+<td>Unsigned integer.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cloud-api-compatible"><code>cloud_api_compatible</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-comment"><code>comment</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-ddns-domainname"><code>ddns_domainname</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ddns-enable-option-fqdn"><code>ddns_enable_option_fqdn</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ddns-generate-hostname"><code>ddns_generate_hostname</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ddns-server-always-updates"><code>ddns_server_always_updates</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ddns-ttl"><code>ddns_ttl</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-delegated-member"><code>delegated_member</code></a></td>
+<td>A/An Grid member serving DHCP struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-domain-name"><code>domain_name</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-domain-name-servers"><code>domain_name_servers</code></a></td>
+<td>String array. This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-enable-ddns"><code>enable_ddns</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-extattrs"><code>extattrs</code></a></td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-fixed-address-templates"><code>fixed_address_templates</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ipv6prefix"><code>ipv6prefix</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-logic-filter-rules"><code>logic_filter_rules</code></a></td>
+<td>A/An Logic Filter rule struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-members"><code>members</code></a></td>
+<td>A/An Grid member serving DHCP struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-name"><code>name</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-options"><code>options</code></a></td>
+<td>A/An DHCP option struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-preferred-lifetime"><code>preferred_lifetime</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-range-templates"><code>range_templates</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-recycle-leases"><code>recycle_leases</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rir"><code>rir</code></a></td>
+<td>String. Valid values are: NONE RIPE</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-rir-organization"><code>rir_organization</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-rir-registration-action"><code>rir_registration_action</code></a></td>
+<td>String. Valid values are: CREATE NONE</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rir-registration-status"><code>rir_registration_status</code></a></td>
+<td>String. Valid values are: NOT_REGISTERED REGISTERED</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-send-rir-request"><code>send_rir_request</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-ddns-domainname"><code>use_ddns_domainname</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-ddns-enable-option-fqdn"><code>use_ddns_enable_option_fqdn</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-ddns-ttl"><code>use_ddns_ttl</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-domain-name"><code>use_domain_name</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-domain-name-servers"><code>use_domain_name_servers</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-enable-ddns"><code>use_enable_ddns</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-logic-filter-rules"><code>use_logic_filter_rules</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-options"><code>use_options</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-preferred-lifetime"><code>use_preferred_lifetime</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-recycle-leases"><code>use_recycle_leases</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-valid-lifetime"><code>use_valid_lifetime</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-valid-lifetime"><code>valid_lifetime</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-allow-any-netmask">
+<span id="allow-any-netmask"></span><span id="ipv6networktemplate-allow-any-netmask"></span><span id="ipv6networktemplate.allow_any_netmask"></span>
+<h3 id="field-allow-any-netmask"><code>allow_any_netmask</code></h3>
+<p>This flag controls whether the template allows any netmask.
+You must specify a netmask when creating a network using this template.
+If you set this parameter to False, you must specify the “cidr” field
+for the network template object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="allow_any_netmask-examples" tabindex="-1"><a class="header-anchor" href="#allow_any_netmask-examples"><span>allow_any_netmask Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-any-netmask">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"allow_any_netmask"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_any_netmask"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-auto-create-reversezone">
+<span id="auto-create-reversezone"></span><span id="ipv6networktemplate-auto-create-reversezone"></span><span id="ipv6networktemplate.auto_create_reversezone"></span>
+<h3 id="field-auto-create-reversezone"><code>auto_create_reversezone</code></h3>
+<p>This flag controls whether reverse zones are automatically created
+when the network is added.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="auto_create_reversezone-examples" tabindex="-1"><a class="header-anchor" href="#auto_create_reversezone-examples"><span>auto_create_reversezone Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-auto-create-reversezone">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"auto_create_reversezone"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"auto_create_reversezone"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cidr">
+<span id="cidr"></span><span id="ipv6networktemplate-cidr"></span><span id="ipv6networktemplate.cidr"></span>
+<h3 id="field-cidr"><code>cidr</code></h3>
+<p>The CIDR of the network in <a href="../../glossary/index.html#glossary-cidr">CIDR</a> format.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>Field cidr is required if allow_any_netmask is False.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="cidr-examples" tabindex="-1"><a class="header-anchor" href="#cidr-examples"><span>cidr Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cidr">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"cidr"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cidr"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cloud-api-compatible">
+<span id="cloud-api-compatible"></span><span id="ipv6networktemplate-cloud-api-compatible"></span><span id="ipv6networktemplate.cloud_api_compatible"></span>
+<h3 id="field-cloud-api-compatible"><code>cloud_api_compatible</code></h3>
+<p>This flag controls whether this template can be used to create
+network objects in a cloud-computing deployment.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="cloud_api_compatible-examples" tabindex="-1"><a class="header-anchor" href="#cloud_api_compatible-examples"><span>cloud_api_compatible Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cloud-api-compatible">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"cloud_api_compatible"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cloud_api_compatible"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="ipv6networktemplate-comment"></span><span id="ipv6networktemplate.comment"></span>
+<h3 id="field-comment"><code>comment</code></h3>
+<p>Comment for the network; maximum 256 characters.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The comment is part of the base object.</p></div>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-comment">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?comment=%3Ccomment%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ddns-domainname">
+<span id="ddns-domainname"></span><span id="ipv6networktemplate-ddns-domainname"></span><span id="ipv6networktemplate.ddns_domainname"></span>
+<h3 id="field-ddns-domainname"><code>ddns_domainname</code></h3>
+<p>The dynamic DNS domain name the appliance uses specifically for
+DDNS updates for this network.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>ddns_domainname is associated with the field <a href="./index.html#ipv6networktemplate-use-ddns-domainname">use_ddns_domainname</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_domainname-examples"><span>ddns_domainname Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ddns-domainname">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ddns_domainname"</span><span class="token operator">:</span> <span class="token string">"&lt;ddns_domainname>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ddns_domainname"</span><span class="token operator">:</span> <span class="token string">"&lt;ddns_domainname>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ddns-enable-option-fqdn">
+<span id="ddns-enable-option-fqdn"></span><span id="ipv6networktemplate-ddns-enable-option-fqdn"></span><span id="ipv6networktemplate.ddns_enable_option_fqdn"></span>
+<h3 id="field-ddns-enable-option-fqdn"><code>ddns_enable_option_fqdn</code></h3>
+<p>Use this method to set or retrieve the ddns_enable_option_fqdn flag of
+a DHCP IPv6 Network object. This method controls whether the FQDN
+option sent by the client is to be used, or if the server can
+automatically generate the FQDN.
+This setting overrides the upper-level settings.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>ddns_enable_option_fqdn is associated with the field <a href="./index.html#ipv6networktemplate-use-ddns-enable-option-fqdn">use_ddns_enable_option_fqdn</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="ddns_enable_option_fqdn-examples" tabindex="-1"><a class="header-anchor" href="#ddns_enable_option_fqdn-examples"><span>ddns_enable_option_fqdn Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ddns-enable-option-fqdn">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ddns_enable_option_fqdn"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ddns_enable_option_fqdn"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ddns-generate-hostname">
+<span id="ddns-generate-hostname"></span><span id="ipv6networktemplate-ddns-generate-hostname"></span><span id="ipv6networktemplate.ddns_generate_hostname"></span>
+<h3 id="field-ddns-generate-hostname"><code>ddns_generate_hostname</code></h3>
+<p>If this field is set to True, the DHCP server generates a hostname
+and updates DNS with it when the DHCP client request
+does not contain a hostname.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>ddns_generate_hostname is associated with the field <a href="./index.html#ipv6networktemplate-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#ddns_generate_hostname-examples"><span>ddns_generate_hostname Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ddns-generate-hostname">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ddns_generate_hostname"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ddns_generate_hostname"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ddns-server-always-updates">
+<span id="ddns-server-always-updates"></span><span id="ipv6networktemplate-ddns-server-always-updates"></span><span id="ipv6networktemplate.ddns_server_always_updates"></span>
+<h3 id="field-ddns-server-always-updates"><code>ddns_server_always_updates</code></h3>
+<p>This field controls whether the DHCP server is allowed to update DNS,
+regardless of the DHCP client requests.
+Note that changes for this field take effect only if
+ddns_enable_option_fqdn is True.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>True</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ddns_server_always_updates-examples" tabindex="-1"><a class="header-anchor" href="#ddns_server_always_updates-examples"><span>ddns_server_always_updates Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ddns-server-always-updates">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ddns_server_always_updates"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ddns_server_always_updates"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ddns-ttl">
+<span id="ddns-ttl"></span><span id="ipv6networktemplate-ddns-ttl"></span><span id="ipv6networktemplate.ddns_ttl"></span>
+<h3 id="field-ddns-ttl"><code>ddns_ttl</code></h3>
+<p>The DNS update Time to Live (TTL) value of a DHCP network object.</p>
+<p>The TTL is a <a href="../../glossary/index.html#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds,
+for which the update is cached. Zero indicates that the update is not
+cached.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>0</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>ddns_ttl is associated with the field <a href="./index.html#ipv6networktemplate-use-ddns-ttl">use_ddns_ttl</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#ddns_ttl-examples"><span>ddns_ttl Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ddns-ttl">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ddns_ttl"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ddns_ttl"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-delegated-member">
+<span id="delegated-member"></span><span id="ipv6networktemplate-delegated-member"></span><span id="ipv6networktemplate.delegated_member"></span>
+<h3 id="field-delegated-member"><code>delegated_member</code></h3>
+<p>Reference the Cloud Platform Appliance to which authority of the object
+should be delegated when the object is created using the template.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Grid member serving DHCP struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="delegated_member-examples" tabindex="-1"><a class="header-anchor" href="#delegated_member-examples"><span>delegated_member Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-delegated-member">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"delegated_member"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;delegated_member>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"delegated_member"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;delegated_member>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-domain-name">
+<span id="domain-name"></span><span id="ipv6networktemplate-domain-name"></span><span id="ipv6networktemplate.domain_name"></span>
+<h3 id="field-domain-name"><code>domain_name</code></h3>
+<p>Use this method to set or retrieve the domain_name
+value of a DHCP IPv6 Network object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>domain_name is associated with the field <a href="./index.html#ipv6networktemplate-use-domain-name">use_domain_name</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="domain_name-examples" tabindex="-1"><a class="header-anchor" href="#domain_name-examples"><span>domain_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-domain-name">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"domain_name"</span><span class="token operator">:</span> <span class="token string">"&lt;domain_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"domain_name"</span><span class="token operator">:</span> <span class="token string">"&lt;domain_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-domain-name-servers">
+<span id="domain-name-servers"></span><span id="ipv6networktemplate-domain-name-servers"></span><span id="ipv6networktemplate.domain_name_servers"></span>
+<h3 id="field-domain-name-servers"><code>domain_name_servers</code></h3>
+<p>Use this method to set or retrieve the dynamic DNS updates flag
+of a DHCP IPv6 Network object. The DHCP server can send DDNS updates to
+DNS servers in the same Grid and to external DNS servers.
+This setting overrides the member level settings.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array. This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>domain_name_servers is associated with the field <a href="./index.html#ipv6networktemplate-use-domain-name-servers">use_domain_name_servers</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#domain_name_servers-examples"><span>domain_name_servers Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-domain-name-servers">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"domain_name_servers"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;domain_name_servers>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"domain_name_servers"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;domain_name_servers>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-enable-ddns">
+<span id="enable-ddns"></span><span id="ipv6networktemplate-enable-ddns"></span><span id="ipv6networktemplate.enable_ddns"></span>
+<h3 id="field-enable-ddns"><code>enable_ddns</code></h3>
+<p>The dynamic DNS updates flag of a DHCP IPv6 network object.
+If set to True, the DHCP server sends DDNS updates to DNS servers in
+the same Grid, and to external DNS servers.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>enable_ddns is associated with the field <a href="./index.html#ipv6networktemplate-use-enable-ddns">use_enable_ddns</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#enable_ddns-examples"><span>enable_ddns Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-enable-ddns">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"enable_ddns"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"enable_ddns"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="ipv6networktemplate-extattrs"></span><span id="ipv6networktemplate.extattrs"></span>
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-extattrs">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?extattrs=%3Cextattrs%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-fixed-address-templates">
+<span id="fixed-address-templates"></span><span id="ipv6networktemplate-fixed-address-templates"></span><span id="ipv6networktemplate.fixed_address_templates"></span>
+<h3 id="field-fixed-address-templates"><code>fixed_address_templates</code></h3>
+<p>The list of IPv6 fixed address templates assigned to this IPv6 network
+template object. When you create an IPv6 network based on an
+IPv6 network template object that contains IPv6 fixed address templates,
+the IPv6 fixed addresses are created based on the associated
+IPv6 fixed address templates.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="fixed_address_templates-examples" tabindex="-1"><a class="header-anchor" href="#fixed_address_templates-examples"><span>fixed_address_templates Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-fixed-address-templates">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"fixed_address_templates"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;fixed_address_templates>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"fixed_address_templates"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;fixed_address_templates>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ipv6prefix">
+<span id="ipv6prefix"></span><span id="ipv6networktemplate-ipv6prefix"></span><span id="ipv6networktemplate.ipv6prefix"></span>
+<h3 id="field-ipv6prefix"><code>ipv6prefix</code></h3>
+<p>The <a href="../../glossary/index.html#glossary-ipv6addr">IPv6 Address</a> prefix of the DHCP IPv6 network.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<h4 id="ipv6prefix-examples" tabindex="-1"><a class="header-anchor" href="#ipv6prefix-examples"><span>ipv6prefix Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ipv6prefix">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?ipv6prefix=%3Cipv6prefix%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ipv6prefix"</span><span class="token operator">:</span> <span class="token string">"2001:db8::10"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ipv6prefix"</span><span class="token operator">:</span> <span class="token string">"2001:db8::10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-logic-filter-rules">
+<span id="logic-filter-rules"></span><span id="ipv6networktemplate-logic-filter-rules"></span><span id="ipv6networktemplate.logic_filter_rules"></span>
+<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code></h3>
+<p>This field contains the logic filters to be applied on this IPv6 network
+template.</p>
+<p>This list corresponds to the match rules that are written to the DHCPv6
+configuration file.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Logic Filter rule struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>logic_filter_rules is associated with the field <a href="./index.html#ipv6networktemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#logic_filter_rules-examples"><span>logic_filter_rules Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-logic-filter-rules">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"logic_filter_rules"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;logic_filter_rules>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"logic_filter_rules"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;logic_filter_rules>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-members">
+<span id="members"></span><span id="ipv6networktemplate-members"></span><span id="ipv6networktemplate.members"></span>
+<h3 id="field-members"><code>members</code></h3>
+<p>A list of members that serve DHCP for the network.</p>
+<p>All members in the array must be of the same type.
+The struct type must be indicated in each element, by
+setting the “_struct” member to the struct type.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Grid member serving DHCP struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="members-examples" tabindex="-1"><a class="header-anchor" href="#members-examples"><span>members Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-members">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"members"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;members>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"members"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;members>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="ipv6networktemplate-name"></span><span id="ipv6networktemplate.name"></span>
+<h3 id="field-name"><code>name</code></h3>
+<p>The name of this IPv6 network template.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required on creation.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The name is part of the base object.</p></div>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?name=%3Cname%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-options">
+<span id="options"></span><span id="ipv6networktemplate-options"></span><span id="ipv6networktemplate.options"></span>
+<h3 id="field-options"><code>options</code></h3>
+<p>An array of <a href="../../structs/index.html#struct-dhcpoption">DHCP option</a> structs
+that lists the DHCP options associated with the object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An DHCP option struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+&#39;num&#39;: 51,
+&#39;use_option&#39;: False,
+&#39;value&#39;: &#39;43200&#39;,
+&#39;vendor_class&#39;: &#39;DHCP&#39;}]
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>options is associated with the field <a href="./index.html#ipv6networktemplate-use-options">use_options</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-options">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"options"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;options>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"options"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;options>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-preferred-lifetime">
+<span id="preferred-lifetime"></span><span id="ipv6networktemplate-preferred-lifetime"></span><span id="ipv6networktemplate.preferred_lifetime"></span>
+<h3 id="field-preferred-lifetime"><code>preferred_lifetime</code></h3>
+<p>Use this method to set or retrieve the preferred lifetime
+value of a DHCP IPv6 Network object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>27000</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>27000</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>preferred_lifetime is associated with the field <a href="./index.html#ipv6networktemplate-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#preferred_lifetime-examples"><span>preferred_lifetime Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-preferred-lifetime">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"preferred_lifetime"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"preferred_lifetime"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-range-templates">
+<span id="range-templates"></span><span id="ipv6networktemplate-range-templates"></span><span id="ipv6networktemplate.range_templates"></span>
+<h3 id="field-range-templates"><code>range_templates</code></h3>
+<p>The list of IPv6 address range templates assigned to this IPv6 network
+template object. When you create an IPv6 network based on
+an IPv6 network template object that contains IPv6 range templates,
+the IPv6 address ranges are created based on the associated
+IPv6 address range templates.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="range_templates-examples" tabindex="-1"><a class="header-anchor" href="#range_templates-examples"><span>range_templates Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-range-templates">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"range_templates"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;range_templates>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"range_templates"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;range_templates>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-recycle-leases">
+<span id="recycle-leases"></span><span id="ipv6networktemplate-recycle-leases"></span><span id="ipv6networktemplate.recycle_leases"></span>
+<h3 id="field-recycle-leases"><code>recycle_leases</code></h3>
+<p>If the field is set to True, the leases are kept in the Recycle Bin
+until one week after expiration. Otherwise, the leases are permanently
+deleted.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>True</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>recycle_leases is associated with the field <a href="./index.html#ipv6networktemplate-use-recycle-leases">use_recycle_leases</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#recycle_leases-examples"><span>recycle_leases Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-recycle-leases">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"recycle_leases"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"recycle_leases"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rir">
+<span id="rir"></span><span id="ipv6networktemplate-rir"></span><span id="ipv6networktemplate.rir"></span>
+<h3 id="field-rir"><code>rir</code></h3>
+<p>The registry (RIR) that allocated the IPv6 network address space.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: NONE RIPE</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The rir cannot be updated.</p>
+<p>rir cannot be written.</p></div>
+<h4 id="rir-examples" tabindex="-1"><a class="header-anchor" href="#rir-examples"><span>rir Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rir">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?rir=%3Crir%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rir"</span><span class="token operator">:</span> <span class="token string">"&lt;rir>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rir-organization">
+<span id="rir-organization"></span><span id="ipv6networktemplate-rir-organization"></span><span id="ipv6networktemplate.rir_organization"></span>
+<h3 id="field-rir-organization"><code>rir_organization</code></h3>
+<p>The RIR organization associated with the IPv6 network.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<h4 id="rir_organization-examples" tabindex="-1"><a class="header-anchor" href="#rir_organization-examples"><span>rir_organization Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rir-organization">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6networktemplate?rir_organization=%3Crir_organization%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rir_organization"</span><span class="token operator">:</span> <span class="token string">"&lt;rir_organization>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rir_organization"</span><span class="token operator">:</span> <span class="token string">"&lt;rir_organization>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rir-registration-action">
+<span id="rir-registration-action"></span><span id="ipv6networktemplate-rir-registration-action"></span><span id="ipv6networktemplate.rir_registration_action"></span>
+<h3 id="field-rir-registration-action"><code>rir_registration_action</code></h3>
+<p>The action for the RIR registration.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: CREATE NONE</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>NONE</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>NONE</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="rir_registration_action-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_action-examples"><span>rir_registration_action Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rir-registration-action">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rir_registration_action"</span><span class="token operator">:</span> <span class="token string">"&lt;rir_registration_action>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rir_registration_action"</span><span class="token operator">:</span> <span class="token string">"&lt;rir_registration_action>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rir-registration-status">
+<span id="rir-registration-status"></span><span id="ipv6networktemplate-rir-registration-status"></span><span id="ipv6networktemplate.rir_registration_status"></span>
+<h3 id="field-rir-registration-status"><code>rir_registration_status</code></h3>
+<p>The registration status of the IPv6 network in RIR.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: NOT_REGISTERED REGISTERED</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>NOT_REGISTERED</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>NOT_REGISTERED</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="rir_registration_status-examples" tabindex="-1"><a class="header-anchor" href="#rir_registration_status-examples"><span>rir_registration_status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rir-registration-status">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rir_registration_status"</span><span class="token operator">:</span> <span class="token string">"&lt;rir_registration_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rir_registration_status"</span><span class="token operator">:</span> <span class="token string">"&lt;rir_registration_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-send-rir-request">
+<span id="send-rir-request"></span><span id="ipv6networktemplate-send-rir-request"></span><span id="ipv6networktemplate.send_rir_request"></span>
+<h3 id="field-send-rir-request"><code>send_rir_request</code></h3>
+<p>Determines whether to send the RIR registration request.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="send_rir_request-examples" tabindex="-1"><a class="header-anchor" href="#send_rir_request-examples"><span>send_rir_request Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-send-rir-request">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"send_rir_request"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"send_rir_request"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-update-dns-on-lease-renewal">
+<span id="update-dns-on-lease-renewal"></span><span id="ipv6networktemplate-update-dns-on-lease-renewal"></span><span id="ipv6networktemplate.update_dns_on_lease_renewal"></span>
+<h3 id="field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code></h3>
+<p>This field controls whether the DHCP server updates DNS when a DHCP
+lease is renewed.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>update_dns_on_lease_renewal is associated with the field <a href="./index.html#ipv6networktemplate-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#update_dns_on_lease_renewal-examples"><span>update_dns_on_lease_renewal Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"update_dns_on_lease_renewal"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"update_dns_on_lease_renewal"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-ddns-domainname">
+<span id="use-ddns-domainname"></span><span id="ipv6networktemplate-use-ddns-domainname"></span><span id="ipv6networktemplate.use_ddns_domainname"></span>
+<h3 id="field-use-ddns-domainname"><code>use_ddns_domainname</code></h3>
+<p>Use flag for: ddns_domainname</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_ddns_domainname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_domainname-examples"><span>use_ddns_domainname Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-ddns-domainname">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_ddns_domainname"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_ddns_domainname"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-ddns-enable-option-fqdn">
+<span id="use-ddns-enable-option-fqdn"></span><span id="ipv6networktemplate-use-ddns-enable-option-fqdn"></span><span id="ipv6networktemplate.use_ddns_enable_option_fqdn"></span>
+<h3 id="field-use-ddns-enable-option-fqdn"><code>use_ddns_enable_option_fqdn</code></h3>
+<p>Use flag for: ddns_enable_option_fqdn</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_ddns_enable_option_fqdn-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_enable_option_fqdn-examples"><span>use_ddns_enable_option_fqdn Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-ddns-enable-option-fqdn">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_ddns_enable_option_fqdn"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_ddns_enable_option_fqdn"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-ddns-generate-hostname">
+<span id="use-ddns-generate-hostname"></span><span id="ipv6networktemplate-use-ddns-generate-hostname"></span><span id="ipv6networktemplate.use_ddns_generate_hostname"></span>
+<h3 id="field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code></h3>
+<p>Use flag for: ddns_generate_hostname</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_ddns_generate_hostname-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_generate_hostname-examples"><span>use_ddns_generate_hostname Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_ddns_generate_hostname"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_ddns_generate_hostname"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-ddns-ttl">
+<span id="use-ddns-ttl"></span><span id="ipv6networktemplate-use-ddns-ttl"></span><span id="ipv6networktemplate.use_ddns_ttl"></span>
+<h3 id="field-use-ddns-ttl"><code>use_ddns_ttl</code></h3>
+<p>Use flag for: ddns_ttl</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_ddns_ttl-examples" tabindex="-1"><a class="header-anchor" href="#use_ddns_ttl-examples"><span>use_ddns_ttl Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-ddns-ttl">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_ddns_ttl"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_ddns_ttl"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-domain-name">
+<span id="use-domain-name"></span><span id="ipv6networktemplate-use-domain-name"></span><span id="ipv6networktemplate.use_domain_name"></span>
+<h3 id="field-use-domain-name"><code>use_domain_name</code></h3>
+<p>Use flag for: domain_name</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_domain_name-examples" tabindex="-1"><a class="header-anchor" href="#use_domain_name-examples"><span>use_domain_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-domain-name">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_domain_name"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_domain_name"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-domain-name-servers">
+<span id="use-domain-name-servers"></span><span id="ipv6networktemplate-use-domain-name-servers"></span><span id="ipv6networktemplate.use_domain_name_servers"></span>
+<h3 id="field-use-domain-name-servers"><code>use_domain_name_servers</code></h3>
+<p>Use flag for: domain_name_servers</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#use_domain_name_servers-examples"><span>use_domain_name_servers Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-domain-name-servers">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_domain_name_servers"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_domain_name_servers"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-enable-ddns">
+<span id="use-enable-ddns"></span><span id="ipv6networktemplate-use-enable-ddns"></span><span id="ipv6networktemplate.use_enable_ddns"></span>
+<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code></h3>
+<p>Use flag for: enable_ddns</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_enable_ddns-examples" tabindex="-1"><a class="header-anchor" href="#use_enable_ddns-examples"><span>use_enable_ddns Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-enable-ddns">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_enable_ddns"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_enable_ddns"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-logic-filter-rules">
+<span id="use-logic-filter-rules"></span><span id="ipv6networktemplate-use-logic-filter-rules"></span><span id="ipv6networktemplate.use_logic_filter_rules"></span>
+<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code></h3>
+<p>Use flag for: logic_filter_rules</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#use_logic_filter_rules-examples"><span>use_logic_filter_rules Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-logic-filter-rules">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_logic_filter_rules"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_logic_filter_rules"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-options">
+<span id="use-options"></span><span id="ipv6networktemplate-use-options"></span><span id="ipv6networktemplate.use_options"></span>
+<h3 id="field-use-options"><code>use_options</code></h3>
+<p>Use flag for: options</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-options">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_options"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_options"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-preferred-lifetime">
+<span id="use-preferred-lifetime"></span><span id="ipv6networktemplate-use-preferred-lifetime"></span><span id="ipv6networktemplate.use_preferred_lifetime"></span>
+<h3 id="field-use-preferred-lifetime"><code>use_preferred_lifetime</code></h3>
+<p>Use flag for: preferred_lifetime</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_preferred_lifetime-examples"><span>use_preferred_lifetime Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-preferred-lifetime">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_preferred_lifetime"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_preferred_lifetime"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-recycle-leases">
+<span id="use-recycle-leases"></span><span id="ipv6networktemplate-use-recycle-leases"></span><span id="ipv6networktemplate.use_recycle_leases"></span>
+<h3 id="field-use-recycle-leases"><code>use_recycle_leases</code></h3>
+<p>Use flag for: recycle_leases</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_recycle_leases-examples" tabindex="-1"><a class="header-anchor" href="#use_recycle_leases-examples"><span>use_recycle_leases Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-recycle-leases">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_recycle_leases"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_recycle_leases"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-update-dns-on-lease-renewal">
+<span id="use-update-dns-on-lease-renewal"></span><span id="ipv6networktemplate-use-update-dns-on-lease-renewal"></span><span id="ipv6networktemplate.use_update_dns_on_lease_renewal"></span>
+<h3 id="field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code></h3>
+<p>Use flag for: update_dns_on_lease_renewal</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_update_dns_on_lease_renewal-examples" tabindex="-1"><a class="header-anchor" href="#use_update_dns_on_lease_renewal-examples"><span>use_update_dns_on_lease_renewal Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_update_dns_on_lease_renewal"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_update_dns_on_lease_renewal"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-valid-lifetime">
+<span id="use-valid-lifetime"></span><span id="ipv6networktemplate-use-valid-lifetime"></span><span id="ipv6networktemplate.use_valid_lifetime"></span>
+<h3 id="field-use-valid-lifetime"><code>use_valid_lifetime</code></h3>
+<p>Use flag for: valid_lifetime</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_valid_lifetime-examples"><span>use_valid_lifetime Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-valid-lifetime">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_valid_lifetime"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_valid_lifetime"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-valid-lifetime">
+<span id="valid-lifetime"></span><span id="ipv6networktemplate-valid-lifetime"></span><span id="ipv6networktemplate.valid_lifetime"></span>
+<h3 id="field-valid-lifetime"><code>valid_lifetime</code></h3>
+<p>Use this method to set or retrieve the valid lifetime
+value of a DHCP IPv6 Network object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>43200</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>43200</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>valid_lifetime is associated with the field <a href="./index.html#ipv6networktemplate-use-valid-lifetime">use_valid_lifetime</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#valid_lifetime-examples"><span>valid_lifetime Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-valid-lifetime">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"valid_lifetime"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"valid_lifetime"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-195-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-195-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-195-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-195-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-195-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-276-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-276-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-276-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-276-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-276-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-195-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-curl-tab" data-language="curl">
+<div id="tabs-276-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -135,9 +3038,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networktemplate?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networktemplate?_return_fields=comment%2Cname&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-195-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-python-tab" data-language="python">
+<div id="tabs-276-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -146,7 +3049,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/ipv6networktemplate"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -158,7 +3061,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-195-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-bash-tab" data-language="bash">
+<div id="tabs-276-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -169,17 +3072,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networktemplate?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networktemplate?_return_fields=comment%2Cname&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-195-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-powershell-tab" data-language="powershell">
+<div id="tabs-276-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/ipv6networktemplate?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/ipv6networktemplate?_return_fields=comment%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -190,15 +3093,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-196-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-196-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-196-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-196-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-196-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-196-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-196-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-196-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-277-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-277-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-277-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-277-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-277-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-196-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-196-curl-tab" data-language="curl">
+<div id="tabs-277-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -207,7 +3110,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "cidr": "&lt;cidr>",   "name": "&lt;name>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networktemplate"</span>
 </code></pre></div>
-<div id="tabs-196-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-196-python-tab" data-language="python">
+<div id="tabs-277-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -225,7 +3128,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-196-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-196-bash-tab" data-language="bash">
+<div id="tabs-277-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -238,7 +3141,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6networktemplate"</span>
 </code></pre></div>
-<div id="tabs-196-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-196-powershell-tab" data-language="powershell">
+<div id="tabs-277-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "cidr": "&lt;cidr>",
@@ -253,12 +3156,64 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
 </code></pre></div>
 </div>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-278-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-278-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-278-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-278-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-278-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-278-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "allow_any_netmask": true,   "auto_create_reversezone": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-278-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"allow_any_netmask"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span>
+  <span class="token string">"auto_create_reversezone"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-278-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "allow_any_netmask": true,   "auto_create_reversezone": true }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-278-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "allow_any_netmask": true,
+  "auto_create_reversezone": true
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6networktemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"allow_any_netmask"</span><span class="token operator">:</span> <span class="token boolean">true</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -301,813 +3256,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="ipv6networktemplate-dhcp-ipv6-network-template-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>ipv6networktemplate : DHCP IPv6 network template object.</h1>
 <p>The IPv6 network template used to create IPv6 networks in a quick and
 consistent way.
 IPv6 networks created from an IPv6 network template inherit all the properties
 defined in the IPv6 network template, except for the comment and CIDR that
 can be defined in the IPv6 network.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to ipv6networktemplate are <a href="../../../getting-started/overview/index.html">object references</a>.
-The <em>name</em> part of a IPv6 network template object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of the IPv6 network template</p></li>
-</ul>
-</blockquote>
-<p>Example: ipv6networktemplate/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>cidr</p></td>
-<td><p>Field cidr is required if allow_any_netmask is False.</p></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="allow-any-netmask">
-<h3>allow_any_netmask</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.allow_any_netmask">
-allow_any_netmask</dt>
-<dd></dd></dl>
-<p>This flag controls whether the template allows any netmask.
-You must specify a netmask when creating a network using this template.
-If you set this parameter to False, you must specify the “cidr” field
-for the network template object.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="auto-create-reversezone">
-<h3>auto_create_reversezone</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.auto_create_reversezone">
-auto_create_reversezone</dt>
-<dd></dd></dl>
-<p>This flag controls whether reverse zones are automatically created
-when the network is added.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="cidr">
-<h3>cidr</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.cidr">
-cidr</dt>
-<dd></dd></dl>
-<p>The CIDR of the network in <a href="../../glossary/index.html">CIDR</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>Field cidr is required if allow_any_netmask is False.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="cloud-api-compatible">
-<h3>cloud_api_compatible</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.cloud_api_compatible">
-cloud_api_compatible</dt>
-<dd></dd></dl>
-<p>This flag controls whether this template can be used to create
-network objects in a cloud-computing deployment.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.comment">
-comment</dt>
-<dd></dd></dl>
-<p>Comment for the network; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="ddns-domainname">
-<h3>ddns_domainname</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_domainname">
-ddns_domainname</dt>
-<dd></dd></dl>
-<p>The dynamic DNS domain name the appliance uses specifically for
-DDNS updates for this network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#migrated-reference">use_ddns_domainname</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="ddns-enable-option-fqdn">
-<h3>ddns_enable_option_fqdn</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_enable_option_fqdn">
-ddns_enable_option_fqdn</dt>
-<dd></dd></dl>
-<p>Use this method to set or retrieve the ddns_enable_option_fqdn flag of
-a DHCP IPv6 Network object. This method controls whether the FQDN
-option sent by the client is to be used, or if the server can
-automatically generate the FQDN.
-This setting overrides the upper-level settings.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_enable_option_fqdn is associated with the field <a href="#migrated-reference">use_ddns_enable_option_fqdn</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="ddns-generate-hostname">
-<h3>ddns_generate_hostname</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_generate_hostname">
-ddns_generate_hostname</dt>
-<dd></dd></dl>
-<p>If this field is set to True, the DHCP server generates a hostname
-and updates DNS with it when the DHCP client request
-does not contain a hostname.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#migrated-reference">use_ddns_generate_hostname</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="ddns-server-always-updates">
-<h3>ddns_server_always_updates</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_server_always_updates">
-ddns_server_always_updates</dt>
-<dd></dd></dl>
-<p>This field controls whether the DHCP server is allowed to update DNS,
-regardless of the DHCP client requests.
-Note that changes for this field take effect only if
-ddns_enable_option_fqdn is True.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ddns-ttl">
-<h3>ddns_ttl</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_ttl">
-ddns_ttl</dt>
-<dd></dd></dl>
-<p>The DNS update Time to Live (TTL) value of a DHCP network object.</p>
-<p>The TTL is a <a href="../../glossary/index.html">32-bit unsigned integer</a> that represents the duration, in seconds,
-for which the update is cached. Zero indicates that the update is not
-cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#migrated-reference">use_ddns_ttl</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="delegated-member">
-<h3>delegated_member</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.delegated_member">
-delegated_member</dt>
-<dd></dd></dl>
-<p>Reference the Cloud Platform Appliance to which authority of the object
-should be delegated when the object is created using the template.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Grid member serving DHCP</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="domain-name">
-<h3>domain_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.domain_name">
-domain_name</dt>
-<dd></dd></dl>
-<p>Use this method to set or retrieve the domain_name
-value of a DHCP IPv6 Network object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>domain_name is associated with the field <a href="#migrated-reference">use_domain_name</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="domain-name-servers">
-<h3>domain_name_servers</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.domain_name_servers">
-domain_name_servers</dt>
-<dd></dd></dl>
-<p>Use this method to set or retrieve the dynamic DNS updates flag
-of a DHCP IPv6 Network object. The DHCP server can send DDNS updates to
-DNS servers in the same Grid and to external DNS servers.
-This setting overrides the member level settings.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is  supported only if you use JSON to access the WAPI.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#migrated-reference">use_domain_name_servers</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="enable-ddns">
-<h3>enable_ddns</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.enable_ddns">
-enable_ddns</dt>
-<dd></dd></dl>
-<p>The dynamic DNS updates flag of a DHCP IPv6 network object.
-If set to True, the DHCP server sends DDNS updates to DNS servers in
-the same Grid, and to external DNS servers.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#migrated-reference">use_enable_ddns</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-</section>
-<section id="fixed-address-templates">
-<h3>fixed_address_templates</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.fixed_address_templates">
-fixed_address_templates</dt>
-<dd></dd></dl>
-<p>The list of IPv6 fixed address templates assigned to this IPv6 network
-template object. When you create an IPv6 network based on an
-IPv6 network template object that contains IPv6 fixed address templates,
-the IPv6 fixed addresses are created based on the associated
-IPv6 fixed address templates.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ipv6prefix">
-<h3>ipv6prefix</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ipv6prefix">
-ipv6prefix</dt>
-<dd></dd></dl>
-<p>The <a href="../../glossary/index.html">IPv6 Address</a> prefix of the DHCP IPv6 network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="logic-filter-rules">
-<h3>logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.logic_filter_rules">
-logic_filter_rules</dt>
-<dd></dd></dl>
-<p>This field contains the logic filters to be applied on this IPv6 network
-template.</p>
-<p>This list corresponds to the match rules that are written to the DHCPv6
-configuration file.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Logic Filter rule</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#migrated-reference">use_logic_filter_rules</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="members">
-<h3>members</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.members">
-members</dt>
-<dd></dd></dl>
-<p>A list of members that serve DHCP for the network.</p>
-<p>All members in the array must be of the same type.
-The struct type must be indicated in each element, by
-setting the “_struct” member to the struct type.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Grid member serving DHCP</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.name">
-name</dt>
-<dd></dd></dl>
-<p>The name of this IPv6 network template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="options">
-<h3>options</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.options">
-options</dt>
-<dd></dd></dl>
-<p>An array of <a href="../../structs/index.html">DHCP option</a> structs
-that lists the DHCP options associated with the object.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">DHCP option</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
-&#39;num&#39;: 51,
-&#39;use_option&#39;: False,
-&#39;value&#39;: &#39;43200&#39;,
-&#39;vendor_class&#39;: &#39;DHCP&#39;}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#migrated-reference">use_options</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="preferred-lifetime">
-<h3>preferred_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.preferred_lifetime">
-preferred_lifetime</dt>
-<dd></dd></dl>
-<p>Use this method to set or retrieve the preferred lifetime
-value of a DHCP IPv6 Network object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>27000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#migrated-reference">use_preferred_lifetime</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="range-templates">
-<h3>range_templates</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.range_templates">
-range_templates</dt>
-<dd></dd></dl>
-<p>The list of IPv6 address range templates assigned to this IPv6 network
-template object. When you create an IPv6 network based on
-an IPv6 network template object that contains IPv6 range templates,
-the IPv6 address ranges are created based on the associated
-IPv6 address range templates.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="recycle-leases">
-<h3>recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.recycle_leases">
-recycle_leases</dt>
-<dd></dd></dl>
-<p>If the field is set to True, the leases are kept in the Recycle Bin
-until one week after expiration. Otherwise, the leases are permanently
-deleted.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#migrated-reference">use_recycle_leases</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="rir">
-<h3>rir</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.rir">
-rir</dt>
-<dd></dd></dl>
-<p>The registry (RIR) that allocated the IPv6 network address space.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NONE</p></li>
-<li><p>RIPE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The rir cannot be updated.</p>
-<p>rir cannot be written.</p>
-</section>
-<section id="rir-organization">
-<h3>rir_organization</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.rir_organization">
-rir_organization</dt>
-<dd></dd></dl>
-<p>The RIR organization associated with the IPv6 network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="rir-registration-action">
-<h3>rir_registration_action</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.rir_registration_action">
-rir_registration_action</dt>
-<dd></dd></dl>
-<p>The action for the RIR registration.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CREATE</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="rir-registration-status">
-<h3>rir_registration_status</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.rir_registration_status">
-rir_registration_status</dt>
-<dd></dd></dl>
-<p>The registration status of the IPv6 network in RIR.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NOT_REGISTERED</p></li>
-<li><p>REGISTERED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NOT_REGISTERED</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="send-rir-request">
-<h3>send_rir_request</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.send_rir_request">
-send_rir_request</dt>
-<dd></dd></dl>
-<p>Determines whether to send the RIR registration request.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="update-dns-on-lease-renewal">
-<h3>update_dns_on_lease_renewal</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.update_dns_on_lease_renewal">
-update_dns_on_lease_renewal</dt>
-<dd></dd></dl>
-<p>This field controls whether the DHCP server updates DNS when a DHCP
-lease is renewed.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#migrated-reference">use_update_dns_on_lease_renewal</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="use-ddns-domainname">
-<h3>use_ddns_domainname</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_ddns_domainname">
-use_ddns_domainname</dt>
-<dd></dd></dl>
-<p>Use flag for: ddns_domainname</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-enable-option-fqdn">
-<h3>use_ddns_enable_option_fqdn</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_ddns_enable_option_fqdn">
-use_ddns_enable_option_fqdn</dt>
-<dd></dd></dl>
-<p>Use flag for: ddns_enable_option_fqdn</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-generate-hostname">
-<h3>use_ddns_generate_hostname</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_ddns_generate_hostname">
-use_ddns_generate_hostname</dt>
-<dd></dd></dl>
-<p>Use flag for: ddns_generate_hostname</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-ttl">
-<h3>use_ddns_ttl</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_ddns_ttl">
-use_ddns_ttl</dt>
-<dd></dd></dl>
-<p>Use flag for: ddns_ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-domain-name">
-<h3>use_domain_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_domain_name">
-use_domain_name</dt>
-<dd></dd></dl>
-<p>Use flag for: domain_name</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-domain-name-servers">
-<h3>use_domain_name_servers</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_domain_name_servers">
-use_domain_name_servers</dt>
-<dd></dd></dl>
-<p>Use flag for: domain_name_servers</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-enable-ddns">
-<h3>use_enable_ddns</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_enable_ddns">
-use_enable_ddns</dt>
-<dd></dd></dl>
-<p>Use flag for: enable_ddns</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-logic-filter-rules">
-<h3>use_logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_logic_filter_rules">
-use_logic_filter_rules</dt>
-<dd></dd></dl>
-<p>Use flag for: logic_filter_rules</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-options">
-<h3>use_options</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_options">
-use_options</dt>
-<dd></dd></dl>
-<p>Use flag for: options</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-preferred-lifetime">
-<h3>use_preferred_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_preferred_lifetime">
-use_preferred_lifetime</dt>
-<dd></dd></dl>
-<p>Use flag for: preferred_lifetime</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-recycle-leases">
-<h3>use_recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_recycle_leases">
-use_recycle_leases</dt>
-<dd></dd></dl>
-<p>Use flag for: recycle_leases</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-update-dns-on-lease-renewal">
-<h3>use_update_dns_on_lease_renewal</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_update_dns_on_lease_renewal">
-use_update_dns_on_lease_renewal</dt>
-<dd></dd></dl>
-<p>Use flag for: update_dns_on_lease_renewal</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-valid-lifetime">
-<h3>use_valid_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_valid_lifetime">
-use_valid_lifetime</dt>
-<dd></dd></dl>
-<p>Use flag for: valid_lifetime</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="valid-lifetime">
-<h3>valid_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.valid_lifetime">
-valid_lifetime</dt>
-<dd></dd></dl>
-<p>Use this method to set or retrieve the valid lifetime
-value of a DHCP IPv6 Network object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>43200</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#migrated-reference">use_valid_lifetime</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -1440,7 +3596,6 @@ value of a DHCP IPv6 Network object.</p>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>
 
 </article>

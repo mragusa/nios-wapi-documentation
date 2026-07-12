@@ -8,19 +8,20 @@ sourcePath: "objects/grid.html"
 permalink: "/reference/objects/grid/index.html"
 ---
 
+<span id="module-grid"></span><span id="grid-grid-object"></span>
+
 ## Purpose
 
 This object represents the Infoblox Grid.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/grid` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,2852 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to grid are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Grid object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The name of the Infoblox Grid.</p>
+<p>Example: grid/ZG5zLm5ldHdvcmtfdmlldyQxMTk:Infoblox</p>
+</li>
+</ul>
+</blockquote>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>In addition the object does not support the following operations when managed on Cloud Platform members:</p>
+<ul>
+<li><p>Modify (update)</p></li>
+</ul>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`allow_recursive_deletion`](#field-allow-recursive-deletion) | String. Valid values are: ALL NOBODY SUPERUSERS | Optional/conditional | Yes | Yes | No |
+| [`audit_log_format`](#field-audit-log-format) | String. Valid values are: BRIEF DETAILED WAPI_DETAILED | Optional/conditional | Yes | Yes | No |
+| [`audit_to_syslog_enable`](#field-audit-to-syslog-enable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`automated_traffic_capture_setting`](#field-automated-traffic-capture-setting) | A/An Automated Traffic Capture struct. | Optional/conditional | Yes | Yes | No |
+| [`consent_banner_setting`](#field-consent-banner-setting) | A/An Consent banner setting struct. | Optional/conditional | Yes | Yes | No |
+| [`csp_api_config`](#field-csp-api-config) | A/An Csp Api config struct. | Optional/conditional | Yes | Yes | No |
+| [`csp_grid_setting`](#field-csp-grid-setting) | A/An CSP Grid setting struct. | Optional/conditional | Yes | Yes | No |
+| [`deny_mgm_snapshots`](#field-deny-mgm-snapshots) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`descendants_action`](#field-descendants-action) | A/An Descendants struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_resolver_setting`](#field-dns-resolver-setting) | A/An DNS resolver Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`dscp`](#field-dscp) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`email_setting`](#field-email-setting) | A/An The email settings for the Grid member struct. | Optional/conditional | Yes | Yes | No |
+| [`enable_federation`](#field-enable-federation) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_force_sync_join_token_to_gmc`](#field-enable-force-sync-join-token-to-gmc) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_gui_api_for_lan_vip`](#field-enable-gui-api-for-lan-vip) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_lom`](#field-enable-lom) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_member_redirect`](#field-enable-member-redirect) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_recycle_bin`](#field-enable-recycle-bin) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_rir_swip`](#field-enable-rir-swip) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`external_syslog_backup_servers`](#field-external-syslog-backup-servers) | A/An External syslog backup server struct array. | Optional/conditional | Yes | Yes | No |
+| [`external_syslog_server_enable`](#field-external-syslog-server-enable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`http_proxy_server_setting`](#field-http-proxy-server-setting) | A/An HTTP Proxy Server Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`informational_banner_setting`](#field-informational-banner-setting) | A/An Informational level banner setting struct. | Optional/conditional | Yes | Yes | No |
+| [`is_grid_visualization_visible`](#field-is-grid-visualization-visible) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`lockout_setting`](#field-lockout-setting) | A/An Lockout Security Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`lom_users`](#field-lom-users) | A/An The Lights Out Management (LOM) user struct array. | Optional/conditional | Yes | Yes | No |
+| [`mgm_strict_delegate_mode`](#field-mgm-strict-delegate-mode) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ms_setting`](#field-ms-setting) | A/An Microsoft server settings structure struct. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`nat_groups`](#field-nat-groups) | String array. | Optional/conditional | Yes | Yes | No |
+| [`ntp_setting`](#field-ntp-setting) | A/An The Grid Network Time Protocol (NTP) settings structure struct. | Optional/conditional | Yes | Yes | No |
+| [`objects_changes_tracking_setting`](#field-objects-changes-tracking-setting) | A/An Objects changes tracking setting struct. | Optional/conditional | Yes | Yes | No |
+| [`password_setting`](#field-password-setting) | A/An Password settings struct. | Optional/conditional | Yes | Yes | No |
+| [`restart_banner_setting`](#field-restart-banner-setting) | A/An Restart Banner Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`restart_status`](#field-restart-status) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`rpz_hit_rate_interval`](#field-rpz-hit-rate-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_hit_rate_max_query`](#field-rpz-hit-rate-max-query) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_hit_rate_min_query`](#field-rpz-hit-rate-min-query) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`scheduled_backup`](#field-scheduled-backup) | A/An Scheduled backup settings struct. | Optional/conditional | Yes | Yes | No |
+| [`secret`](#field-secret) | String. | Optional/conditional | No | Yes | No |
+| [`security_banner_setting`](#field-security-banner-setting) | A/An Security banner settings struct. | Optional/conditional | Yes | Yes | No |
+| [`security_setting`](#field-security-setting) | A/An Security settings struct. | Optional/conditional | Yes | Yes | No |
+| [`service_status`](#field-service-status) | String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
+| [`snmp_setting`](#field-snmp-setting) | A/An SNMP setting struct. | Optional/conditional | Yes | Yes | No |
+| [`support_bundle_download_timeout`](#field-support-bundle-download-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`syslog_facility`](#field-syslog-facility) | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 | Optional/conditional | Yes | Yes | No |
+| [`syslog_servers`](#field-syslog-servers) | A/An Syslog server struct array. | Optional/conditional | Yes | Yes | No |
+| [`syslog_size`](#field-syslog-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`threshold_traps`](#field-threshold-traps) | A/An The Grid SNMP threshold trap structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | Yes | No |
+| [`token_usage_delay`](#field-token-usage-delay) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_auth_dns_setting`](#field-traffic-capture-auth-dns-setting) | A/An Grid level settings for traffic capture based on authoritative DNS struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_chr_setting`](#field-traffic-capture-chr-setting) | A/An Grid level Traffic capture chr setting struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_qps_setting`](#field-traffic-capture-qps-setting) | A/An Grid level traffic capture QPS setting struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_rec_dns_setting`](#field-traffic-capture-rec-dns-setting) | A/An Grid level settings for traffic capture based on recursive struct. | Optional/conditional | Yes | Yes | No |
+| [`traffic_capture_rec_queries_setting`](#field-traffic-capture-rec-queries-setting) | A/An Grid level settings for traffic capture based on recursive struct. | Optional/conditional | Yes | Yes | No |
+| [`trap_notifications`](#field-trap-notifications) | A/An The Grid SNMP trap notification structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`updates_download_member_config`](#field-updates-download-member-config) | A/An Updates Download Member Configuration struct array. | Optional/conditional | Yes | Yes | No |
+| [`vpn_port`](#field-vpn-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-allow-recursive-deletion">
+<span id="allow-recursive-deletion"></span><span id="grid-allow-recursive-deletion"></span><span id="grid.allow_recursive_deletion"></span>
+
+<h3 id="field-allow-recursive-deletion"><code>allow_recursive_deletion</code></h3>
+
+<p>The property to allow recursive deletion. Determines the users
+who can choose to perform recursive deletion on networks or zones
+from the GUI only.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ALL NOBODY SUPERUSERS |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | ALL |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>ALL</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_recursive_deletion Examples
+
+<div class="field-examples" data-field-example="field-allow-recursive-deletion">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "allow_recursive_deletion": "<allow_recursive_deletion>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-audit-log-format">
+<span id="audit-log-format"></span><span id="grid-audit-log-format"></span><span id="grid.audit_log_format"></span>
+
+<h3 id="field-audit-log-format"><code>audit_log_format</code></h3>
+
+<p>Determines the audit log format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: BRIEF DETAILED WAPI_DETAILED |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | DETAILED |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>DETAILED</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### audit_log_format Examples
+
+<div class="field-examples" data-field-example="field-audit-log-format">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "audit_log_format": "<audit_log_format>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-audit-to-syslog-enable">
+<span id="audit-to-syslog-enable"></span><span id="grid-audit-to-syslog-enable"></span><span id="grid.audit_to_syslog_enable"></span>
+
+<h3 id="field-audit-to-syslog-enable"><code>audit_to_syslog_enable</code></h3>
+
+<p>If set to True, audit log messages are also copied to the syslog.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### audit_to_syslog_enable Examples
+
+<div class="field-examples" data-field-example="field-audit-to-syslog-enable">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "audit_to_syslog_enable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-automated-traffic-capture-setting">
+<span id="automated-traffic-capture-setting"></span><span id="grid-automated-traffic-capture-setting"></span><span id="grid.automated_traffic_capture_setting"></span>
+
+<h3 id="field-automated-traffic-capture-setting"><code>automated_traffic_capture_setting</code></h3>
+
+<p>The grid level settings for automated traffic capture.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Automated Traffic Capture struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;destination&#39;: &#39;NONE&#39;,
+&#39;include_support_bundle&#39;: False,
+&#39;keep_local_copy&#39;: False,
+&#39;traffic_capture_enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### automated_traffic_capture_setting Examples
+
+<div class="field-examples" data-field-example="field-automated-traffic-capture-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "automated_traffic_capture_setting": {"value":"<automated_traffic_capture_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-consent-banner-setting">
+<span id="consent-banner-setting"></span><span id="grid-consent-banner-setting"></span><span id="grid.consent_banner_setting"></span>
+
+<h3 id="field-consent-banner-setting"><code>consent_banner_setting</code></h3>
+
+<p>The Grid consent banner settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Consent banner setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### consent_banner_setting Examples
+
+<div class="field-examples" data-field-example="field-consent-banner-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "consent_banner_setting": {"value":"<consent_banner_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-csp-api-config">
+<span id="csp-api-config"></span><span id="grid-csp-api-config"></span><span id="grid.csp_api_config"></span>
+
+<h3 id="field-csp-api-config"><code>csp_api_config</code></h3>
+
+<p>The Grid csp api config settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Csp Api config struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;url&#39;: &#39;https://csp.infoblox.com&#39;}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### csp_api_config Examples
+
+<div class="field-examples" data-field-example="field-csp-api-config">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "csp_api_config": {"value":"<csp_api_config>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-csp-grid-setting">
+<span id="csp-grid-setting"></span><span id="grid-csp-grid-setting"></span><span id="grid.csp_grid_setting"></span>
+
+<h3 id="field-csp-grid-setting"><code>csp_grid_setting</code></h3>
+
+<p>CSP settings at grid level. Test Setting will be performed for any change under CSP_grid_setting.
+The default resolver is now set to 52.119.41.100. If this resolver is not reachable,
+we can use the previous resolver 52.119.40.100 as a fallback.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An CSP Grid setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;csp_dns_resolver&#39;: &#39;52.119.41.100&#39;}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### csp_grid_setting Examples
+
+<div class="field-examples" data-field-example="field-csp-grid-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "csp_grid_setting": {"value":"<csp_grid_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-deny-mgm-snapshots">
+<span id="deny-mgm-snapshots"></span><span id="grid-deny-mgm-snapshots"></span><span id="grid.deny_mgm_snapshots"></span>
+
+<h3 id="field-deny-mgm-snapshots"><code>deny_mgm_snapshots</code></h3>
+
+<p>If set to True, the managed Grid will not send snapshots to the
+Multi-Grid Master.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### deny_mgm_snapshots Examples
+
+<div class="field-examples" data-field-example="field-deny-mgm-snapshots">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "deny_mgm_snapshots": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-descendants-action">
+<span id="descendants-action"></span><span id="grid-descendants-action"></span><span id="grid.descendants_action"></span>
+
+<h3 id="field-descendants-action"><code>descendants_action</code></h3>
+
+<p>The default actions for extensbile attributes that exist on
+descendants.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Descendants struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;option_delete_ea&#39;: &#39;RETAIN&#39;,
+&#39;option_with_ea&#39;: &#39;RETAIN&#39;,
+&#39;option_without_ea&#39;: &#39;NOT_INHERIT&#39;}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### descendants_action Examples
+
+<div class="field-examples" data-field-example="field-descendants-action">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "descendants_action": {"value":"<descendants_action>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-resolver-setting">
+<span id="dns-resolver-setting"></span><span id="grid-dns-resolver-setting"></span><span id="grid.dns_resolver_setting"></span>
+
+<h3 id="field-dns-resolver-setting"><code>dns_resolver_setting</code></h3>
+
+<p>The DNS resolver setting.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DNS resolver Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;resolvers&#39;: [], &#39;search_domains&#39;: []}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_resolver_setting Examples
+
+<div class="field-examples" data-field-example="field-dns-resolver-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "dns_resolver_setting": {"value":"<dns_resolver_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dscp">
+<span id="dscp"></span><span id="grid-dscp"></span><span id="grid.dscp"></span>
+
+<h3 id="field-dscp"><code>dscp</code></h3>
+
+<p>The DSCP value.</p>
+<p>Valid values are integers between 0 and 63 inclusive.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 0 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>0</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dscp Examples
+
+<div class="field-examples" data-field-example="field-dscp">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "dscp": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-email-setting">
+<span id="email-setting"></span><span id="grid-email-setting"></span><span id="grid.email_setting"></span>
+
+<h3 id="field-email-setting"><code>email_setting</code></h3>
+
+<p>The e-mail settings for the Grid.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The email settings for the Grid member struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;enabled&#39;: False,
+&#39;port_number&#39;: 25,
+&#39;relay_enabled&#39;: False,
+&#39;smtps&#39;: False,
+&#39;use_authentication&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### email_setting Examples
+
+<div class="field-examples" data-field-example="field-email-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "email_setting": {"value":"<email_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-federation">
+<span id="enable-federation"></span><span id="grid-enable-federation"></span><span id="grid.enable_federation"></span>
+
+<h3 id="field-enable-federation"><code>enable_federation</code></h3>
+
+<p>Determines if the federation feature is enabled or not. Test Setting will be performed for any change in enable_federation.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_federation Examples
+
+<div class="field-examples" data-field-example="field-enable-federation">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "enable_federation": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-force-sync-join-token-to-gmc">
+<span id="enable-force-sync-join-token-to-gmc"></span><span id="grid-enable-force-sync-join-token-to-gmc"></span><span id="grid.enable_force_sync_join_token_to_gmc"></span>
+
+<h3 id="field-enable-force-sync-join-token-to-gmc"><code>enable_force_sync_join_token_to_gmc</code></h3>
+
+<p>Determines if the force sync join token from GM to GMC is enabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_force_sync_join_token_to_gmc Examples
+
+<div class="field-examples" data-field-example="field-enable-force-sync-join-token-to-gmc">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "enable_force_sync_join_token_to_gmc": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-gui-api-for-lan-vip">
+<span id="enable-gui-api-for-lan-vip"></span><span id="grid-enable-gui-api-for-lan-vip"></span><span id="grid.enable_gui_api_for_lan_vip"></span>
+
+<h3 id="field-enable-gui-api-for-lan-vip"><code>enable_gui_api_for_lan_vip</code></h3>
+
+<p>If set to True, GUI and API access are enabled on the LAN/VIP port
+and MGMT port (if configured).</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_gui_api_for_lan_vip Examples
+
+<div class="field-examples" data-field-example="field-enable-gui-api-for-lan-vip">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "enable_gui_api_for_lan_vip": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-lom">
+<span id="enable-lom"></span><span id="grid-enable-lom"></span><span id="grid.enable_lom"></span>
+
+<h3 id="field-enable-lom"><code>enable_lom</code></h3>
+
+<p>Determines if the LOM functionality is enabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_lom Examples
+
+<div class="field-examples" data-field-example="field-enable-lom">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "enable_lom": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-member-redirect">
+<span id="enable-member-redirect"></span><span id="grid-enable-member-redirect"></span><span id="grid.enable_member_redirect"></span>
+
+<h3 id="field-enable-member-redirect"><code>enable_member_redirect</code></h3>
+
+<p>Determines redirections is enabled or not for members.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_member_redirect Examples
+
+<div class="field-examples" data-field-example="field-enable-member-redirect">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "enable_member_redirect": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-recycle-bin">
+<span id="enable-recycle-bin"></span><span id="grid-enable-recycle-bin"></span><span id="grid.enable_recycle_bin"></span>
+
+<h3 id="field-enable-recycle-bin"><code>enable_recycle_bin</code></h3>
+
+<p>Determines if the Recycle Bin is enabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_recycle_bin Examples
+
+<div class="field-examples" data-field-example="field-enable-recycle-bin">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "enable_recycle_bin": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-rir-swip">
+<span id="enable-rir-swip"></span><span id="grid-enable-rir-swip"></span><span id="grid.enable_rir_swip"></span>
+
+<h3 id="field-enable-rir-swip"><code>enable_rir_swip</code></h3>
+
+<p>Determines if the RIR/SWIP support is enabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_rir_swip Examples
+
+<div class="field-examples" data-field-example="field-enable-rir-swip">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "enable_rir_swip": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-external-syslog-backup-servers">
+<span id="external-syslog-backup-servers"></span><span id="grid-external-syslog-backup-servers"></span><span id="grid.external_syslog_backup_servers"></span>
+
+<h3 id="field-external-syslog-backup-servers"><code>external_syslog_backup_servers</code></h3>
+
+<p>The list of external backup syslog servers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An External syslog backup server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### external_syslog_backup_servers Examples
+
+<div class="field-examples" data-field-example="field-external-syslog-backup-servers">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "external_syslog_backup_servers": ["<external_syslog_backup_servers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-external-syslog-server-enable">
+<span id="external-syslog-server-enable"></span><span id="grid-external-syslog-server-enable"></span><span id="grid.external_syslog_server_enable"></span>
+
+<h3 id="field-external-syslog-server-enable"><code>external_syslog_server_enable</code></h3>
+
+<p>If set to True, external syslog servers are enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### external_syslog_server_enable Examples
+
+<div class="field-examples" data-field-example="field-external-syslog-server-enable">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "external_syslog_server_enable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-http-proxy-server-setting">
+<span id="http-proxy-server-setting"></span><span id="grid-http-proxy-server-setting"></span><span id="grid.http_proxy_server_setting"></span>
+
+<h3 id="field-http-proxy-server-setting"><code>http_proxy_server_setting</code></h3>
+
+<p>The Grid HTTP proxy server settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An HTTP Proxy Server Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### http_proxy_server_setting Examples
+
+<div class="field-examples" data-field-example="field-http-proxy-server-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "http_proxy_server_setting": {"value":"<http_proxy_server_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-informational-banner-setting">
+<span id="informational-banner-setting"></span><span id="grid-informational-banner-setting"></span><span id="grid.informational_banner_setting"></span>
+
+<h3 id="field-informational-banner-setting"><code>informational_banner_setting</code></h3>
+
+<p>The Grid informational level banner settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Informational level banner setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### informational_banner_setting Examples
+
+<div class="field-examples" data-field-example="field-informational-banner-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "informational_banner_setting": {"value":"<informational_banner_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-grid-visualization-visible">
+<span id="is-grid-visualization-visible"></span><span id="grid-is-grid-visualization-visible"></span><span id="grid.is_grid_visualization_visible"></span>
+
+<h3 id="field-is-grid-visualization-visible"><code>is_grid_visualization_visible</code></h3>
+
+<p>If set to True, graphical visualization of the Grid is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### is_grid_visualization_visible Examples
+
+<div class="field-examples" data-field-example="field-is-grid-visualization-visible">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "is_grid_visualization_visible": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lockout-setting">
+<span id="lockout-setting"></span><span id="grid-lockout-setting"></span><span id="grid.lockout_setting"></span>
+
+<h3 id="field-lockout-setting"><code>lockout_setting</code></h3>
+
+<p>Security Setting for Account lockout.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Lockout Security Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
+&#39;failed_lockout_duration&#39;: 5,
+&#39;never_unlock_user&#39;: False,
+&#39;sequential_attempts&#39;: 5}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lockout_setting Examples
+
+<div class="field-examples" data-field-example="field-lockout-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "lockout_setting": {"value":"<lockout_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lom-users">
+<span id="lom-users"></span><span id="grid-lom-users"></span><span id="grid.lom_users"></span>
+
+<h3 id="field-lom-users"><code>lom_users</code></h3>
+
+<p>The list of LOM users.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The Lights Out Management (LOM) user struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lom_users Examples
+
+<div class="field-examples" data-field-example="field-lom-users">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "lom_users": ["<lom_users>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mgm-strict-delegate-mode">
+<span id="mgm-strict-delegate-mode"></span><span id="grid-mgm-strict-delegate-mode"></span><span id="grid.mgm_strict_delegate_mode"></span>
+
+<h3 id="field-mgm-strict-delegate-mode"><code>mgm_strict_delegate_mode</code></h3>
+
+<p>Determines if strict delegate mode for the Grid managed by the Master
+Grid is enabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### mgm_strict_delegate_mode Examples
+
+<div class="field-examples" data-field-example="field-mgm-strict-delegate-mode">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "mgm_strict_delegate_mode": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-setting">
+<span id="ms-setting"></span><span id="grid-ms-setting"></span><span id="grid.ms_setting"></span>
+
+<h3 id="field-ms-setting"><code>ms_setting</code></h3>
+
+<p>The settings for all Microsoft servers in the Grid.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Microsoft server settings structure struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;ad_user_default_timeout&#39;: 7200,
+&#39;default_ip_site_link&#39;: &#39;DEFAULTIPSITELINK&#39;,
+&#39;enable_ad_user_sync&#39;: False,
+&#39;enable_dhcp_monitoring&#39;: True,
+&#39;enable_dns_monitoring&#39;: True,
+&#39;enable_dns_reports_sync&#39;: True,
+&#39;enable_invalid_mac&#39;: True,
+&#39;enable_network_users&#39;: False,
+&#39;ldap_timeout&#39;: 10,
+&#39;log_destination&#39;: &#39;MSLOG&#39;,
+&#39;max_connection&#39;: 5,
+&#39;rpc_timeout&#39;: 10}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ms_setting Examples
+
+<div class="field-examples" data-field-example="field-ms-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "ms_setting": {"value":"<ms_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="grid-name"></span><span id="grid.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The grid name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | Infoblox |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>Infoblox</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+</ul></div>
+
+
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-nat-groups">
+<span id="nat-groups"></span><span id="grid-nat-groups"></span><span id="grid.nat_groups"></span>
+
+<h3 id="field-nat-groups"><code>nat_groups</code></h3>
+
+<p>The list of all Network Address Translation (NAT) groups configured
+on the Grid.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | All the NAT groups configured on the Grid |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>All the NAT groups configured on the Grid</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nat_groups Examples
+
+<div class="field-examples" data-field-example="field-nat-groups">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "nat_groups": ["<nat_groups>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ntp-setting">
+<span id="ntp-setting"></span><span id="grid-ntp-setting"></span><span id="grid.ntp_setting"></span>
+
+<h3 id="field-ntp-setting"><code>ntp_setting</code></h3>
+
+<p>The Grid Network Time Protocol (NTP) settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The Grid Network Time Protocol (NTP) settings structure struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;enable_ntp&#39;: False,
+&#39;gm_local_ntp_stratum&#39;: 13,
+&#39;local_ntp_stratum&#39;: 15,
+&#39;ntp_acl&#39;: {&#39;ac_list&#39;: [], &#39;acl_type&#39;: &#39;NONE&#39;, &#39;service&#39;: &#39;TIME&#39;},
+&#39;ntp_keys&#39;: [],
+&#39;ntp_kod&#39;: False,
+&#39;ntp_servers&#39;: [],
+&#39;use_default_stratum&#39;: True}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ntp_setting Examples
+
+<div class="field-examples" data-field-example="field-ntp-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "ntp_setting": {"value":"<ntp_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-objects-changes-tracking-setting">
+<span id="objects-changes-tracking-setting"></span><span id="grid-objects-changes-tracking-setting"></span><span id="grid.objects_changes_tracking_setting"></span>
+
+<h3 id="field-objects-changes-tracking-setting"><code>objects_changes_tracking_setting</code></h3>
+
+<p>Determines the object changes tracking settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Objects changes tracking setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### objects_changes_tracking_setting Examples
+
+<div class="field-examples" data-field-example="field-objects-changes-tracking-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "objects_changes_tracking_setting": {"value":"<objects_changes_tracking_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-password-setting">
+<span id="password-setting"></span><span id="grid-password-setting"></span><span id="grid.password_setting"></span>
+
+<h3 id="field-password-setting"><code>password_setting</code></h3>
+
+<p>The Grid password settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Password settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;chars_to_change&#39;: 0,
+&#39;expire_days&#39;: 30,
+&#39;expire_enable&#39;: False,
+&#39;force_reset_enable&#39;: False,
+&#39;history_enable&#39;: False,
+&#39;min_password_age&#39;: 0,
+&#39;num_lower_char&#39;: 0,
+&#39;num_numeric_char&#39;: 0,
+&#39;num_passwords_saved&#39;: 5,
+&#39;num_symbol_char&#39;: 0,
+&#39;num_upper_char&#39;: 0,
+&#39;password_min_length&#39;: 4,
+&#39;reminder_days&#39;: 15}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### password_setting Examples
+
+<div class="field-examples" data-field-example="field-password-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "password_setting": {"value":"<password_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-restart-banner-setting">
+<span id="restart-banner-setting"></span><span id="grid-restart-banner-setting"></span><span id="grid.restart_banner_setting"></span>
+
+<h3 id="field-restart-banner-setting"><code>restart_banner_setting</code></h3>
+
+<p>The setting for the Restart Banner.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Restart Banner Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;enable_double_confirmation&#39;: False, &#39;enabled&#39;: True}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### restart_banner_setting Examples
+
+<div class="field-examples" data-field-example="field-restart-banner-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "restart_banner_setting": {"value":"<restart_banner_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-restart-status">
+<span id="restart-status"></span><span id="grid-restart-status"></span><span id="grid.restart_status"></span>
+
+<h3 id="field-restart-status"><code>restart_status</code></h3>
+
+<p>The restart status for the Grid.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The restart_status cannot be updated.</p>
+<p>restart_status cannot be written.</p></div>
+
+#### restart_status Examples
+
+<div class="field-examples" data-field-example="field-restart-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "restart_status": "<restart_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-hit-rate-interval">
+<span id="rpz-hit-rate-interval"></span><span id="grid-rpz-hit-rate-interval"></span><span id="grid.rpz_hit_rate_interval"></span>
+
+<h3 id="field-rpz-hit-rate-interval"><code>rpz_hit_rate_interval</code></h3>
+
+<p>The time interval (in seconds) that determines how often the appliance
+calculates the RPZ hit rate.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rpz_hit_rate_interval Examples
+
+<div class="field-examples" data-field-example="field-rpz-hit-rate-interval">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "rpz_hit_rate_interval": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-hit-rate-max-query">
+<span id="rpz-hit-rate-max-query"></span><span id="grid-rpz-hit-rate-max-query"></span><span id="grid.rpz_hit_rate_max_query"></span>
+
+<h3 id="field-rpz-hit-rate-max-query"><code>rpz_hit_rate_max_query</code></h3>
+
+<p>The maximum number of incoming queries between the RPZ hit rate checks.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 100000 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>100000</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rpz_hit_rate_max_query Examples
+
+<div class="field-examples" data-field-example="field-rpz-hit-rate-max-query">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "rpz_hit_rate_max_query": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-hit-rate-min-query">
+<span id="rpz-hit-rate-min-query"></span><span id="grid-rpz-hit-rate-min-query"></span><span id="grid.rpz_hit_rate_min_query"></span>
+
+<h3 id="field-rpz-hit-rate-min-query"><code>rpz_hit_rate_min_query</code></h3>
+
+<p>The minimum number of incoming queries between the RPZ hit rate checks.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1000 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1000</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rpz_hit_rate_min_query Examples
+
+<div class="field-examples" data-field-example="field-rpz-hit-rate-min-query">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "rpz_hit_rate_min_query": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-scheduled-backup">
+<span id="scheduled-backup"></span><span id="grid-scheduled-backup"></span><span id="grid.scheduled_backup"></span>
+
+<h3 id="field-scheduled-backup"><code>scheduled_backup</code></h3>
+
+<p>The scheduled backup configuration.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Scheduled backup settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;backup_frequency&#39;: &#39;WEEKLY&#39;,
+&#39;backup_type&#39;: &#39;LOCAL&#39;,
+&#39;discovery_data&#39;: True,
+&#39;download_keys&#39;: False,
+&#39;enable&#39;: True,
+&#39;hour_of_day&#39;: 3,
+&#39;keep_local_copy&#39;: False,
+&#39;key_type&#39;: &#39;id_rsa&#39;,
+&#39;minutes_past_hour&#39;: 0,
+&#39;nios_data&#39;: True,
+&#39;operation&#39;: &#39;NONE&#39;,
+&#39;restore_type&#39;: &#39;FTP&#39;,
+&#39;splunk_app_data&#39;: True,
+&#39;status&#39;: &#39;IDLE&#39;,
+&#39;upload_keys&#39;: False,
+&#39;use_keys&#39;: False,
+&#39;weekday&#39;: &#39;SATURDAY&#39;}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### scheduled_backup Examples
+
+<div class="field-examples" data-field-example="field-scheduled-backup">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "scheduled_backup": {"value":"<scheduled_backup>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-secret">
+<span id="secret"></span><span id="grid-secret"></span><span id="grid.secret"></span>
+
+<h3 id="field-secret"><code>secret</code></h3>
+
+<p>The shared secret of the Grid. This is a write-only attribute.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>secret is not readable.</p></div>
+
+#### secret Examples
+
+<div class="field-examples" data-field-example="field-secret">
+
+Reference example:
+
+```text
+_return_fields=secret
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-security-banner-setting">
+<span id="security-banner-setting"></span><span id="grid-security-banner-setting"></span><span id="grid.security_banner_setting"></span>
+
+<h3 id="field-security-banner-setting"><code>security_banner_setting</code></h3>
+
+<p>The Grid security banner settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Security banner settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False, &#39;level&#39;: &#39;UNCLASSIFIED&#39;}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### security_banner_setting Examples
+
+<div class="field-examples" data-field-example="field-security-banner-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "security_banner_setting": {"value":"<security_banner_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-security-setting">
+<span id="security-setting"></span><span id="grid-security-setting"></span><span id="grid.security_setting"></span>
+
+<h3 id="field-security-setting"><code>security_setting</code></h3>
+
+<p>The Grid security settings.
+To update or modify a value in security_setting through WAPI,it is
+mandatory to specify all writable fields and parameters in the WAPI command.
+Else the ACL field [admin_access_items] will be removed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Security settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;admin_access_items&#39;: [],
+&#39;audit_log_rolling_enable&#39;: True,
+&#39;disable_concurrent_login&#39;: False,
+&#39;http_redirect_enable&#39;: False,
+&#39;login_banner_enable&#39;: True,
+&#39;login_banner_text&#39;: &#39;Disconnect NOW if you have not been expressly &#39;
+                     &#39;authorized to use this system.&#39;,
+&#39;remote_console_access_enable&#39;: False,
+&#39;security_access_enable&#39;: False,
+&#39;security_access_remote_console_enable&#39;: True,
+&#39;session_timeout&#39;: 600,
+&#39;ssh_perm_enable&#39;: True,
+&#39;support_access_enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### security_setting Examples
+
+<div class="field-examples" data-field-example="field-security-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "security_setting": {"value":"<security_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-service-status">
+<span id="service-status"></span><span id="grid-service-status"></span><span id="grid.service_status"></span>
+
+<h3 id="field-service-status"><code>service_status</code></h3>
+
+<p>Determines overall service status of the Grid.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The service_status cannot be updated.</p>
+<p>service_status cannot be written.</p></div>
+
+#### service_status Examples
+
+<div class="field-examples" data-field-example="field-service-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "service_status": "<service_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmp-setting">
+<span id="snmp-setting"></span><span id="grid-snmp-setting"></span><span id="grid.snmp_setting"></span>
+
+<h3 id="field-snmp-setting"><code>snmp_setting</code></h3>
+
+<p>The Grid SNMP settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SNMP setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;queries_enable&#39;: False,
+&#39;snmpv3_queries_enable&#39;: False,
+&#39;snmpv3_traps_enable&#39;: False,
+&#39;syscontact&#39;: [],
+&#39;sysdescr&#39;: [],
+&#39;syslocation&#39;: [],
+&#39;sysname&#39;: [],
+&#39;trap_receivers&#39;: [],
+&#39;traps_enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### snmp_setting Examples
+
+<div class="field-examples" data-field-example="field-snmp-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "snmp_setting": {"value":"<snmp_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-support-bundle-download-timeout">
+<span id="support-bundle-download-timeout"></span><span id="grid-support-bundle-download-timeout"></span><span id="grid.support_bundle_download_timeout"></span>
+
+<h3 id="field-support-bundle-download-timeout"><code>support_bundle_download_timeout</code></h3>
+
+<p>Support bundle download timeout in seconds.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1200 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1200</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### support_bundle_download_timeout Examples
+
+<div class="field-examples" data-field-example="field-support-bundle-download-timeout">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "support_bundle_download_timeout": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-syslog-facility">
+<span id="syslog-facility"></span><span id="grid-syslog-facility"></span><span id="grid.syslog_facility"></span>
+
+<h3 id="field-syslog-facility"><code>syslog_facility</code></h3>
+
+<p>If ‘audit_to_syslog_enable’ is set to True, the facility that
+determines the processes and daemons from which the log messages
+are generated.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | DAEMON |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>DAEMON</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### syslog_facility Examples
+
+<div class="field-examples" data-field-example="field-syslog-facility">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "syslog_facility": "<syslog_facility>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-syslog-servers">
+<span id="syslog-servers"></span><span id="grid-syslog-servers"></span><span id="grid.syslog_servers"></span>
+
+<h3 id="field-syslog-servers"><code>syslog_servers</code></h3>
+
+<p>The list of external syslog servers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Syslog server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### syslog_servers Examples
+
+<div class="field-examples" data-field-example="field-syslog-servers">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "syslog_servers": ["<syslog_servers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-syslog-size">
+<span id="syslog-size"></span><span id="grid-syslog-size"></span><span id="grid.syslog_size"></span>
+
+<h3 id="field-syslog-size"><code>syslog_size</code></h3>
+
+<p>The maximum size for the syslog file expressed in megabytes.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 300 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>300</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### syslog_size Examples
+
+<div class="field-examples" data-field-example="field-syslog-size">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "syslog_size": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-threshold-traps">
+<span id="threshold-traps"></span><span id="grid-threshold-traps"></span><span id="grid.threshold_traps"></span>
+
+<h3 id="field-threshold-traps"><code>threshold_traps</code></h3>
+
+<p>Determines the list of threshold traps.
+The user can only change the values for each trap or remove traps.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The Grid SNMP threshold trap structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | All threshold traps |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>All threshold traps</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### threshold_traps Examples
+
+<div class="field-examples" data-field-example="field-threshold-traps">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "threshold_traps": ["<threshold_traps>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-time-zone">
+<span id="time-zone"></span><span id="grid-time-zone"></span><span id="grid.time_zone"></span>
+
+<h3 id="field-time-zone"><code>time_zone</code></h3>
+
+<p>The time zone of the Grid. The UTC string that represents the time zone,
+such as “US/Eastern”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | UTC |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>UTC</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### time_zone Examples
+
+<div class="field-examples" data-field-example="field-time-zone">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "time_zone": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-token-usage-delay">
+<span id="token-usage-delay"></span><span id="grid-token-usage-delay"></span><span id="grid.token_usage_delay"></span>
+
+<h3 id="field-token-usage-delay"><code>token_usage_delay</code></h3>
+
+<p>The delayed usage (in minutes) of a permission token.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### token_usage_delay Examples
+
+<div class="field-examples" data-field-example="field-token-usage-delay">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "token_usage_delay": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-traffic-capture-auth-dns-setting">
+<span id="traffic-capture-auth-dns-setting"></span><span id="grid-traffic-capture-auth-dns-setting"></span><span id="grid.traffic_capture_auth_dns_setting"></span>
+
+<h3 id="field-traffic-capture-auth-dns-setting"><code>traffic_capture_auth_dns_setting</code></h3>
+
+<p>Grid level settings for enabling authoritative DNS latency
+thresholds for automated traffic capture.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid level settings for traffic capture based on authoritative DNS struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;auth_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
+&#39;auth_dns_latency_trigger_enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### traffic_capture_auth_dns_setting Examples
+
+<div class="field-examples" data-field-example="field-traffic-capture-auth-dns-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "traffic_capture_auth_dns_setting": {"value":"<traffic_capture_auth_dns_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-traffic-capture-chr-setting">
+<span id="traffic-capture-chr-setting"></span><span id="grid-traffic-capture-chr-setting"></span><span id="grid.traffic_capture_chr_setting"></span>
+
+<h3 id="field-traffic-capture-chr-setting"><code>traffic_capture_chr_setting</code></h3>
+
+<p>Grid level settings for enabling DNS cache hit ratio threshold
+for automated traffic capture.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid level Traffic capture chr setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;chr_trigger_enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### traffic_capture_chr_setting Examples
+
+<div class="field-examples" data-field-example="field-traffic-capture-chr-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "traffic_capture_chr_setting": {"value":"<traffic_capture_chr_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-traffic-capture-qps-setting">
+<span id="traffic-capture-qps-setting"></span><span id="grid-traffic-capture-qps-setting"></span><span id="grid.traffic_capture_qps_setting"></span>
+
+<h3 id="field-traffic-capture-qps-setting"><code>traffic_capture_qps_setting</code></h3>
+
+<p>Grid level settings for enabling DNS query per second threshold
+for automated traffic capture.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid level traffic capture QPS setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;qps_trigger_enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### traffic_capture_qps_setting Examples
+
+<div class="field-examples" data-field-example="field-traffic-capture-qps-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "traffic_capture_qps_setting": {"value":"<traffic_capture_qps_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-traffic-capture-rec-dns-setting">
+<span id="traffic-capture-rec-dns-setting"></span><span id="grid-traffic-capture-rec-dns-setting"></span><span id="grid.traffic_capture_rec_dns_setting"></span>
+
+<h3 id="field-traffic-capture-rec-dns-setting"><code>traffic_capture_rec_dns_setting</code></h3>
+
+<p>Grid level settings for enabling recursive DNS latency thresholds
+for automated traffic capture.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid level settings for traffic capture based on recursive struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;kpi_monitored_domains&#39;: [],
+&#39;rec_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
+&#39;rec_dns_latency_trigger_enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### traffic_capture_rec_dns_setting Examples
+
+<div class="field-examples" data-field-example="field-traffic-capture-rec-dns-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "traffic_capture_rec_dns_setting": {"value":"<traffic_capture_rec_dns_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-traffic-capture-rec-queries-setting">
+<span id="traffic-capture-rec-queries-setting"></span><span id="grid-traffic-capture-rec-queries-setting"></span><span id="grid.traffic_capture_rec_queries_setting"></span>
+
+<h3 id="field-traffic-capture-rec-queries-setting"><code>traffic_capture_rec_queries_setting</code></h3>
+
+<p>Grid level settings for enabling count for concurrent outgoing
+recursive queries for automated traffic capture.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid level settings for traffic capture based on recursive struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;recursive_clients_count_trigger_enable&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### traffic_capture_rec_queries_setting Examples
+
+<div class="field-examples" data-field-example="field-traffic-capture-rec-queries-setting">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "traffic_capture_rec_queries_setting": {"value":"<traffic_capture_rec_queries_setting>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-trap-notifications">
+<span id="trap-notifications"></span><span id="grid-trap-notifications"></span><span id="grid.trap_notifications"></span>
+
+<h3 id="field-trap-notifications"><code>trap_notifications</code></h3>
+
+<p>Determines configuration of the trap notifications.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The Grid SNMP trap notification structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | All trap notifications |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>All trap notifications</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### trap_notifications Examples
+
+<div class="field-examples" data-field-example="field-trap-notifications">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "trap_notifications": ["<trap_notifications>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-updates-download-member-config">
+<span id="updates-download-member-config"></span><span id="grid-updates-download-member-config"></span><span id="grid.updates_download_member_config"></span>
+
+<h3 id="field-updates-download-member-config"><code>updates_download_member_config</code></h3>
+
+<p>The list of member configuration structures, which provides
+information and settings for configuring the member that is
+responsible for downloading updates.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Updates Download Member Configuration struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>[{&#39;interface&#39;: &#39;ANY&#39;, &#39;is_online&#39;: True, &#39;member&#39;: None}]
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### updates_download_member_config Examples
+
+<div class="field-examples" data-field-example="field-updates-download-member-config">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "updates_download_member_config": ["<updates_download_member_config>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vpn-port">
+<span id="vpn-port"></span><span id="grid-vpn-port"></span><span id="grid.vpn_port"></span>
+
+<h3 id="field-vpn-port"><code>vpn_port</code></h3>
+
+<p>The VPN port.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1194 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1194</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### vpn_port Examples
+
+<div class="field-examples" data-field-example="field-vpn-port">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid/<object-reference>",
+  "vpn_port": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-153-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-153-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-153-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-153-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-153-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-153-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-153-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-153-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-220-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-220-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-220-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-220-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-220-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-153-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-curl-tab" data-language="curl">
+<div id="tabs-220-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +2888,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25"
 ```
 
 </div>
-<div id="tabs-153-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-python-tab" data-language="python">
+<div id="tabs-220-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +2903,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/grid"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "allow_recursive_deletion,audit_log_format,audit_to_syslog_enable,automated_traffic_capture_setting", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +2917,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-153-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-bash-tab" data-language="bash">
+<div id="tabs-220-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +2930,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-153-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-powershell-tab" data-language="powershell">
+<div id="tabs-220-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +2944,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +2958,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "grid/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "allow_recursive_deletion": "<allow_recursive_deletion>"
   }
 ]
 ```
@@ -154,1143 +2997,19 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="grid-grid-object">
-
+<h1>grid : Grid object.</h1>
 <p>This object represents the Infoblox Grid.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Grid object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The name of the Infoblox Grid.</p>
-<p>Example: grid/ZG5zLm5ldHdvcmtfdmlldyQxMTk:Infoblox</p>
-</li>
-</ul>
-</blockquote>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>In addition the object does not support the following operations when managed on Cloud Platform members:</p>
-<ul>
-<li><p>Modify (update)</p></li>
-</ul>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<section id="allow-recursive-deletion">
-<h3>allow_recursive_deletion</h3>
-<dl class="wapi attribute">
-<dt id="grid.allow_recursive_deletion">
-allow_recursive_deletion</dt>
-<dd></dd></dl>
 
-<p>The property to allow recursive deletion. Determines the users
-who can choose to perform recursive deletion on networks or zones
-from the GUI only.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALL</p></li>
-<li><p>NOBODY</p></li>
-<li><p>SUPERUSERS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>ALL</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="audit-log-format">
-<h3>audit_log_format</h3>
-<dl class="wapi attribute">
-<dt id="grid.audit_log_format">
-audit_log_format</dt>
-<dd></dd></dl>
 
-<p>Determines the audit log format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>BRIEF</p></li>
-<li><p>DETAILED</p></li>
-<li><p>WAPI_DETAILED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>DETAILED</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="audit-to-syslog-enable">
-<h3>audit_to_syslog_enable</h3>
-<dl class="wapi attribute">
-<dt id="grid.audit_to_syslog_enable">
-audit_to_syslog_enable</dt>
-<dd></dd></dl>
 
-<p>If set to True, audit log messages are also copied to the syslog.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="automated-traffic-capture-setting">
-<h3>automated_traffic_capture_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.automated_traffic_capture_setting">
-automated_traffic_capture_setting</dt>
-<dd></dd></dl>
-
-<p>The grid level settings for automated traffic capture.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Automated Traffic Capture</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;destination&#39;: &#39;NONE&#39;,
-&#39;include_support_bundle&#39;: False,
-&#39;keep_local_copy&#39;: False,
-&#39;traffic_capture_enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="consent-banner-setting">
-<h3>consent_banner_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.consent_banner_setting">
-consent_banner_setting</dt>
-<dd></dd></dl>
-
-<p>The Grid consent banner settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Consent banner setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="csp-api-config">
-<h3>csp_api_config</h3>
-<dl class="wapi attribute">
-<dt id="grid.csp_api_config">
-csp_api_config</dt>
-<dd></dd></dl>
-
-<p>The Grid csp api config settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Csp Api config</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;url&#39;: &#39;https://csp.<WAPI_PASSWORD>.com&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="csp-grid-setting">
-<h3>csp_grid_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.csp_grid_setting">
-csp_grid_setting</dt>
-<dd></dd></dl>
-
-<p>CSP settings at grid level. Test Setting will be performed for any change under CSP_grid_setting.
-The default resolver is now set to 52.119.41.100. If this resolver is not reachable,
-we can use the previous resolver 52.119.40.100 as a fallback.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">CSP Grid setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;csp_dns_resolver&#39;: &#39;52.119.41.100&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="deny-mgm-snapshots">
-<h3>deny_mgm_snapshots</h3>
-<dl class="wapi attribute">
-<dt id="grid.deny_mgm_snapshots">
-deny_mgm_snapshots</dt>
-<dd></dd></dl>
-
-<p>If set to True, the managed Grid will not send snapshots to the
-Multi-Grid Master.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="descendants-action">
-<h3>descendants_action</h3>
-<dl class="wapi attribute">
-<dt id="grid.descendants_action">
-descendants_action</dt>
-<dd></dd></dl>
-
-<p>The default actions for extensbile attributes that exist on
-descendants.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Descendants</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;option_delete_ea&#39;: &#39;RETAIN&#39;,
-&#39;option_with_ea&#39;: &#39;RETAIN&#39;,
-&#39;option_without_ea&#39;: &#39;NOT_INHERIT&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="dns-resolver-setting">
-<h3>dns_resolver_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.dns_resolver_setting">
-dns_resolver_setting</dt>
-<dd></dd></dl>
-
-<p>The DNS resolver setting.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS resolver Setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;resolvers&#39;: [], &#39;search_domains&#39;: []}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="dscp">
-<h3>dscp</h3>
-<dl class="wapi attribute">
-<dt id="grid.dscp">
-dscp</dt>
-<dd></dd></dl>
-
-<p>The DSCP value.</p>
-<p>Valid values are integers between 0 and 63 inclusive.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="email-setting">
-<h3>email_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.email_setting">
-email_setting</dt>
-<dd></dd></dl>
-
-<p>The e-mail settings for the Grid.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The email settings for the Grid member</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enabled&#39;: False,
-&#39;port_number&#39;: 25,
-&#39;relay_enabled&#39;: False,
-&#39;smtps&#39;: False,
-&#39;use_authentication&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-federation">
-<h3>enable_federation</h3>
-<dl class="wapi attribute">
-<dt id="grid.enable_federation">
-enable_federation</dt>
-<dd></dd></dl>
-
-<p>Determines if the federation feature is enabled or not. Test Setting will be performed for any change in enable_federation.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-force-sync-join-token-to-gmc">
-<h3>enable_force_sync_join_token_to_gmc</h3>
-<dl class="wapi attribute">
-<dt id="grid.enable_force_sync_join_token_to_gmc">
-enable_force_sync_join_token_to_gmc</dt>
-<dd></dd></dl>
-
-<p>Determines if the force sync join token from GM to GMC is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-gui-api-for-lan-vip">
-<h3>enable_gui_api_for_lan_vip</h3>
-<dl class="wapi attribute">
-<dt id="grid.enable_gui_api_for_lan_vip">
-enable_gui_api_for_lan_vip</dt>
-<dd></dd></dl>
-
-<p>If set to True, GUI and API access are enabled on the LAN/VIP port
-and MGMT port (if configured).</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-lom">
-<h3>enable_lom</h3>
-<dl class="wapi attribute">
-<dt id="grid.enable_lom">
-enable_lom</dt>
-<dd></dd></dl>
-
-<p>Determines if the LOM functionality is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-member-redirect">
-<h3>enable_member_redirect</h3>
-<dl class="wapi attribute">
-<dt id="grid.enable_member_redirect">
-enable_member_redirect</dt>
-<dd></dd></dl>
-
-<p>Determines redirections is enabled or not for members.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-recycle-bin">
-<h3>enable_recycle_bin</h3>
-<dl class="wapi attribute">
-<dt id="grid.enable_recycle_bin">
-enable_recycle_bin</dt>
-<dd></dd></dl>
-
-<p>Determines if the Recycle Bin is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-rir-swip">
-<h3>enable_rir_swip</h3>
-<dl class="wapi attribute">
-<dt id="grid.enable_rir_swip">
-enable_rir_swip</dt>
-<dd></dd></dl>
-
-<p>Determines if the RIR/SWIP support is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="external-syslog-backup-servers">
-<h3>external_syslog_backup_servers</h3>
-<dl class="wapi attribute">
-<dt id="grid.external_syslog_backup_servers">
-external_syslog_backup_servers</dt>
-<dd></dd></dl>
-
-<p>The list of external backup syslog servers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External syslog backup server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="external-syslog-server-enable">
-<h3>external_syslog_server_enable</h3>
-<dl class="wapi attribute">
-<dt id="grid.external_syslog_server_enable">
-external_syslog_server_enable</dt>
-<dd></dd></dl>
-
-<p>If set to True, external syslog servers are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="http-proxy-server-setting">
-<h3>http_proxy_server_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.http_proxy_server_setting">
-http_proxy_server_setting</dt>
-<dd></dd></dl>
-
-<p>The Grid HTTP proxy server settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">HTTP Proxy Server Setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="informational-banner-setting">
-<h3>informational_banner_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.informational_banner_setting">
-informational_banner_setting</dt>
-<dd></dd></dl>
-
-<p>The Grid informational level banner settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Informational level banner setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="is-grid-visualization-visible">
-<h3>is_grid_visualization_visible</h3>
-<dl class="wapi attribute">
-<dt id="grid.is_grid_visualization_visible">
-is_grid_visualization_visible</dt>
-<dd></dd></dl>
-
-<p>If set to True, graphical visualization of the Grid is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="lockout-setting">
-<h3>lockout_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.lockout_setting">
-lockout_setting</dt>
-<dd></dd></dl>
-
-<p>Security Setting for Account lockout.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Lockout Security Setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
-&#39;failed_lockout_duration&#39;: 5,
-&#39;never_unlock_user&#39;: False,
-&#39;sequential_attempts&#39;: 5}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="lom-users">
-<h3>lom_users</h3>
-<dl class="wapi attribute">
-<dt id="grid.lom_users">
-lom_users</dt>
-<dd></dd></dl>
-
-<p>The list of LOM users.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Lights Out Management (LOM) user</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="mgm-strict-delegate-mode">
-<h3>mgm_strict_delegate_mode</h3>
-<dl class="wapi attribute">
-<dt id="grid.mgm_strict_delegate_mode">
-mgm_strict_delegate_mode</dt>
-<dd></dd></dl>
-
-<p>Determines if strict delegate mode for the Grid managed by the Master
-Grid is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ms-setting">
-<h3>ms_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.ms_setting">
-ms_setting</dt>
-<dd></dd></dl>
-
-<p>The settings for all Microsoft servers in the Grid.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Microsoft server settings structure</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;ad_user_default_timeout&#39;: 7200,
-&#39;default_ip_site_link&#39;: &#39;DEFAULTIPSITELINK&#39;,
-&#39;enable_ad_user_sync&#39;: False,
-&#39;enable_dhcp_monitoring&#39;: True,
-&#39;enable_dns_monitoring&#39;: True,
-&#39;enable_dns_reports_sync&#39;: True,
-&#39;enable_invalid_mac&#39;: True,
-&#39;enable_network_users&#39;: False,
-&#39;ldap_timeout&#39;: 10,
-&#39;log_destination&#39;: &#39;MSLOG&#39;,
-&#39;max_connection&#39;: 5,
-&#39;rpc_timeout&#39;: 10}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="grid.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The grid name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>Infoblox</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-</ul>
-</section>
-<section id="nat-groups">
-<h3>nat_groups</h3>
-<dl class="wapi attribute">
-<dt id="grid.nat_groups">
-nat_groups</dt>
-<dd></dd></dl>
-
-<p>The list of all Network Address Translation (NAT) groups configured
-on the Grid.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>All the NAT groups configured on the Grid</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ntp-setting">
-<h3>ntp_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.ntp_setting">
-ntp_setting</dt>
-<dd></dd></dl>
-
-<p>The Grid Network Time Protocol (NTP) settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Grid Network Time Protocol (NTP) settings structure</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;enable_ntp&#39;: False,
-&#39;gm_local_ntp_stratum&#39;: 13,
-&#39;local_ntp_stratum&#39;: 15,
-&#39;ntp_acl&#39;: {&#39;ac_list&#39;: [], &#39;acl_type&#39;: &#39;NONE&#39;, &#39;service&#39;: &#39;TIME&#39;},
-&#39;ntp_keys&#39;: [],
-&#39;ntp_kod&#39;: False,
-&#39;ntp_servers&#39;: [],
-&#39;use_default_stratum&#39;: True}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="objects-changes-tracking-setting">
-<h3>objects_changes_tracking_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.objects_changes_tracking_setting">
-objects_changes_tracking_setting</dt>
-<dd></dd></dl>
-
-<p>Determines the object changes tracking settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Objects changes tracking setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="password-setting">
-<h3>password_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.password_setting">
-password_setting</dt>
-<dd></dd></dl>
-
-<p>The Grid password settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Password settings</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;chars_to_change&#39;: 0,
-&#39;expire_days&#39;: 30,
-&#39;expire_enable&#39;: False,
-&#39;force_reset_enable&#39;: False,
-&#39;history_enable&#39;: False,
-&#39;min_password_age&#39;: 0,
-&#39;num_lower_char&#39;: 0,
-&#39;num_numeric_char&#39;: 0,
-&#39;num_passwords_saved&#39;: 5,
-&#39;num_symbol_char&#39;: 0,
-&#39;num_upper_char&#39;: 0,
-&#39;password_min_length&#39;: 4,
-&#39;reminder_days&#39;: 15}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="restart-banner-setting">
-<h3>restart_banner_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.restart_banner_setting">
-restart_banner_setting</dt>
-<dd></dd></dl>
-
-<p>The setting for the Restart Banner.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Restart Banner Setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable_double_confirmation&#39;: False, &#39;enabled&#39;: True}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="restart-status">
-<h3>restart_status</h3>
-<dl class="wapi attribute">
-<dt id="grid.restart_status">
-restart_status</dt>
-<dd></dd></dl>
-
-<p>The restart status for the Grid.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The restart_status cannot be updated.</p>
-<p>restart_status cannot be written.</p>
-</section>
-<section id="rpz-hit-rate-interval">
-<h3>rpz_hit_rate_interval</h3>
-<dl class="wapi attribute">
-<dt id="grid.rpz_hit_rate_interval">
-rpz_hit_rate_interval</dt>
-<dd></dd></dl>
-
-<p>The time interval (in seconds) that determines how often the appliance
-calculates the RPZ hit rate.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="rpz-hit-rate-max-query">
-<h3>rpz_hit_rate_max_query</h3>
-<dl class="wapi attribute">
-<dt id="grid.rpz_hit_rate_max_query">
-rpz_hit_rate_max_query</dt>
-<dd></dd></dl>
-
-<p>The maximum number of incoming queries between the RPZ hit rate checks.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>100000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="rpz-hit-rate-min-query">
-<h3>rpz_hit_rate_min_query</h3>
-<dl class="wapi attribute">
-<dt id="grid.rpz_hit_rate_min_query">
-rpz_hit_rate_min_query</dt>
-<dd></dd></dl>
-
-<p>The minimum number of incoming queries between the RPZ hit rate checks.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="scheduled-backup">
-<h3>scheduled_backup</h3>
-<dl class="wapi attribute">
-<dt id="grid.scheduled_backup">
-scheduled_backup</dt>
-<dd></dd></dl>
-
-<p>The scheduled backup configuration.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Scheduled backup settings</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;backup_frequency&#39;: &#39;WEEKLY&#39;,
-&#39;backup_type&#39;: &#39;LOCAL&#39;,
-&#39;discovery_data&#39;: True,
-&#39;download_keys&#39;: False,
-&#39;enable&#39;: True,
-&#39;hour_of_day&#39;: 3,
-&#39;keep_local_copy&#39;: False,
-&#39;key_type&#39;: &#39;id_rsa&#39;,
-&#39;minutes_past_hour&#39;: 0,
-&#39;nios_data&#39;: True,
-&#39;operation&#39;: &#39;NONE&#39;,
-&#39;restore_type&#39;: &#39;FTP&#39;,
-&#39;splunk_app_data&#39;: True,
-&#39;status&#39;: &#39;IDLE&#39;,
-&#39;upload_keys&#39;: False,
-&#39;use_keys&#39;: False,
-&#39;weekday&#39;: &#39;SATURDAY&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="secret">
-<h3>secret</h3>
-<dl class="wapi attribute">
-<dt id="grid.secret">
-secret</dt>
-<dd></dd></dl>
-
-<p>The shared secret of the Grid. This is a write-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>secret is not readable.</p>
-</section>
-<section id="security-banner-setting">
-<h3>security_banner_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.security_banner_setting">
-security_banner_setting</dt>
-<dd></dd></dl>
-
-<p>The Grid security banner settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Security banner settings</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;color&#39;: &#39;GREEN&#39;, &#39;enable&#39;: False, &#39;level&#39;: &#39;UNCLASSIFIED&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="security-setting">
-<h3>security_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.security_setting">
-security_setting</dt>
-<dd></dd></dl>
-
-<p>The Grid security settings.
-To update or modify a value in security_setting through WAPI,it is
-mandatory to specify all writable fields and parameters in the WAPI command.
-Else the ACL field [admin_access_items] will be removed.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Security settings</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;admin_access_items&#39;: [],
-&#39;audit_log_rolling_enable&#39;: True,
-&#39;disable_concurrent_login&#39;: False,
-&#39;http_redirect_enable&#39;: False,
-&#39;login_banner_enable&#39;: True,
-&#39;login_banner_text&#39;: &#39;Disconnect NOW if you have not been expressly &#39;
-                     &#39;authorized to use this system.&#39;,
-&#39;remote_console_access_enable&#39;: False,
-&#39;security_access_enable&#39;: False,
-&#39;security_access_remote_console_enable&#39;: True,
-&#39;session_timeout&#39;: 600,
-&#39;ssh_perm_enable&#39;: True,
-&#39;support_access_enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="service-status">
-<h3>service_status</h3>
-<dl class="wapi attribute">
-<dt id="grid.service_status">
-service_status</dt>
-<dd></dd></dl>
-
-<p>Determines overall service status of the Grid.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FAILED</p></li>
-<li><p>INACTIVE</p></li>
-<li><p>OFFLINE</p></li>
-<li><p>UNKNOWN</p></li>
-<li><p>WARNING</p></li>
-<li><p>WORKING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The service_status cannot be updated.</p>
-<p>service_status cannot be written.</p>
-</section>
-<section id="snmp-setting">
-<h3>snmp_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.snmp_setting">
-snmp_setting</dt>
-<dd></dd></dl>
-
-<p>The Grid SNMP settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;queries_enable&#39;: False,
-&#39;snmpv3_queries_enable&#39;: False,
-&#39;snmpv3_traps_enable&#39;: False,
-&#39;syscontact&#39;: [],
-&#39;sysdescr&#39;: [],
-&#39;syslocation&#39;: [],
-&#39;sysname&#39;: [],
-&#39;trap_receivers&#39;: [],
-&#39;traps_enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="support-bundle-download-timeout">
-<h3>support_bundle_download_timeout</h3>
-<dl class="wapi attribute">
-<dt id="grid.support_bundle_download_timeout">
-support_bundle_download_timeout</dt>
-<dd></dd></dl>
-
-<p>Support bundle download timeout in seconds.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1200</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="syslog-facility">
-<h3>syslog_facility</h3>
-<dl class="wapi attribute">
-<dt id="grid.syslog_facility">
-syslog_facility</dt>
-<dd></dd></dl>
-
-<p>If ‘audit_to_syslog_enable’ is set to True, the facility that
-determines the processes and daemons from which the log messages
-are generated.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DAEMON</p></li>
-<li><p>LOCAL0</p></li>
-<li><p>LOCAL1</p></li>
-<li><p>LOCAL2</p></li>
-<li><p>LOCAL3</p></li>
-<li><p>LOCAL4</p></li>
-<li><p>LOCAL5</p></li>
-<li><p>LOCAL6</p></li>
-<li><p>LOCAL7</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>DAEMON</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="syslog-servers">
-<h3>syslog_servers</h3>
-<dl class="wapi attribute">
-<dt id="grid.syslog_servers">
-syslog_servers</dt>
-<dd></dd></dl>
-
-<p>The list of external syslog servers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Syslog server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="syslog-size">
-<h3>syslog_size</h3>
-<dl class="wapi attribute">
-<dt id="grid.syslog_size">
-syslog_size</dt>
-<dd></dd></dl>
-
-<p>The maximum size for the syslog file expressed in megabytes.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>300</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="threshold-traps">
-<h3>threshold_traps</h3>
-<dl class="wapi attribute">
-<dt id="grid.threshold_traps">
-threshold_traps</dt>
-<dd></dd></dl>
-
-<p>Determines the list of threshold traps.
-The user can only change the values for each trap or remove traps.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Grid SNMP threshold trap structure</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>All threshold traps</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="time-zone">
-<h3>time_zone</h3>
-<dl class="wapi attribute">
-<dt id="grid.time_zone">
-time_zone</dt>
-<dd></dd></dl>
-
-<p>The time zone of the Grid. The UTC string that represents the time zone,
-such as “US/Eastern”.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>UTC</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="token-usage-delay">
-<h3>token_usage_delay</h3>
-<dl class="wapi attribute">
-<dt id="grid.token_usage_delay">
-token_usage_delay</dt>
-<dd></dd></dl>
-
-<p>The delayed usage (in minutes) of a permission token.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="traffic-capture-auth-dns-setting">
-<h3>traffic_capture_auth_dns_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.traffic_capture_auth_dns_setting">
-traffic_capture_auth_dns_setting</dt>
-<dd></dd></dl>
-
-<p>Grid level settings for enabling authoritative DNS latency
-thresholds for automated traffic capture.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level settings for traffic capture based on authoritative DNS</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;auth_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
-&#39;auth_dns_latency_trigger_enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="traffic-capture-chr-setting">
-<h3>traffic_capture_chr_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.traffic_capture_chr_setting">
-traffic_capture_chr_setting</dt>
-<dd></dd></dl>
-
-<p>Grid level settings for enabling DNS cache hit ratio threshold
-for automated traffic capture.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level Traffic capture chr setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;chr_trigger_enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="traffic-capture-qps-setting">
-<h3>traffic_capture_qps_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.traffic_capture_qps_setting">
-traffic_capture_qps_setting</dt>
-<dd></dd></dl>
-
-<p>Grid level settings for enabling DNS query per second threshold
-for automated traffic capture.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level traffic capture QPS setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;qps_trigger_enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="traffic-capture-rec-dns-setting">
-<h3>traffic_capture_rec_dns_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.traffic_capture_rec_dns_setting">
-traffic_capture_rec_dns_setting</dt>
-<dd></dd></dl>
-
-<p>Grid level settings for enabling recursive DNS latency thresholds
-for automated traffic capture.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level settings for traffic capture based on recursive</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;kpi_monitored_domains&#39;: [],
-&#39;rec_dns_latency_listen_on_source&#39;: &#39;VIP_V4&#39;,
-&#39;rec_dns_latency_trigger_enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="traffic-capture-rec-queries-setting">
-<h3>traffic_capture_rec_queries_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid.traffic_capture_rec_queries_setting">
-traffic_capture_rec_queries_setting</dt>
-<dd></dd></dl>
-
-<p>Grid level settings for enabling count for concurrent outgoing
-recursive queries for automated traffic capture.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid level settings for traffic capture based on recursive</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;recursive_clients_count_trigger_enable&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="trap-notifications">
-<h3>trap_notifications</h3>
-<dl class="wapi attribute">
-<dt id="grid.trap_notifications">
-trap_notifications</dt>
-<dd></dd></dl>
-
-<p>Determines configuration of the trap notifications.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The Grid SNMP trap notification structure</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>All trap notifications</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="updates-download-member-config">
-<h3>updates_download_member_config</h3>
-<dl class="wapi attribute">
-<dt id="grid.updates_download_member_config">
-updates_download_member_config</dt>
-<dd></dd></dl>
-
-<p>The list of member configuration structures, which provides
-information and settings for configuring the member that is
-responsible for downloading updates.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Updates Download Member Configuration</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>[{&#39;interface&#39;: &#39;ANY&#39;, &#39;is_online&#39;: True, &#39;member&#39;: None}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="vpn-port">
-<h3>vpn_port</h3>
-<dl class="wapi attribute">
-<dt id="grid.vpn_port">
-vpn_port</dt>
-<dd></dd></dl>
-
-<p>The VPN port.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1194</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="control-ip-address">
-<h3>control_ip_address</h3>
+<a id="grid-control-ip-address"></a><h3>control_ip_address</h3>
 <p>Use this function to control selected IP addresses.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1304,10 +3023,10 @@ The name of the network view in which this IP addresses resides.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="download-join-file">
-<h3>download_join_file</h3>
+<a id="grid-download-join-file"></a><h3>download_join_file</h3>
 <p>This function retrieves join file for the grid.
 See the file downloading sample code in the manual
-<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link">the fileop object</a> for more information.</p>
+<a href="/reference/legacy-curl-samples/#samplecode-download">here</a> and <a href="#legacy-link">the fileop object</a> for more information.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>None</strong></p>
@@ -1319,7 +3038,7 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 <section id="empty-recycle-bin">
-<h3>empty_recycle_bin</h3>
+<a id="grid-empty-recycle-bin"></a><h3>empty_recycle_bin</h3>
 <p>Empty the recycle bin.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1328,7 +3047,7 @@ is downloaded.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="generate-join-info">
-<h3>generate_join_info</h3>
+<a id="grid-generate-join-info"></a><h3>generate_join_info</h3>
 <p>This function retrieves join information for the grid.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1341,7 +3060,7 @@ The timestamp when the sub grid join token expires.</p>
 The join token.</p>
 </section>
 <section id="generate-tsig-key">
-<h3>generate_tsig_key</h3>
+<a id="grid-generate-tsig-key"></a><h3>generate_tsig_key</h3>
 <p>This function is used to generate TSIG key.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1356,7 +3075,7 @@ The default value is “128”.</p>
 The TSIG key generated.</p>
 </section>
 <section id="get-all-template-vendor-id">
-<h3>get_all_template_vendor_id</h3>
+<a id="grid-get-all-template-vendor-id"></a><h3>get_all_template_vendor_id</h3>
 <p>Use this function to get all unique vendor identifiers for the
 outbound templates.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1369,7 +3088,7 @@ The default value is “REST”.</p>
 The vendor identifiers.</p>
 </section>
 <section id="get-grid-revert-status">
-<h3>get_grid_revert_status</h3>
+<a id="grid-get-grid-revert-status"></a><h3>get_grid_revert_status</h3>
 <p>This function is used to retrieve the revert status of the Infoblox
 Grid.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1382,7 +3101,7 @@ Determines whether a revert is allowed.</p>
 The revert version.</p>
 </section>
 <section id="get-rpz-threat-details">
-<h3>get_rpz_threat_details</h3>
+<a id="grid-get-rpz-threat-details"></a><h3>get_rpz_threat_details</h3>
 <p>Requests RPZ threat details through the ThreatStop RESTful API.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1409,7 +3128,7 @@ The public description about the threat.</p>
 The short description about the threat.</p>
 </section>
 <section id="get-template-schema-versions">
-<h3>get_template_schema_versions</h3>
+<a id="grid-get-template-schema-versions"></a><h3>get_template_schema_versions</h3>
 <p>Get all schema versions for the RESTful API templates.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1420,7 +3139,7 @@ The type of RESTful API template schema to be exported.</p>
 The RESTful API template versions sorted in ascending order.</p>
 </section>
 <section id="join">
-<h3>join</h3>
+<a id="grid-join"></a><h3>join</h3>
 <p>Join an Infoblox appliance to an existing grid.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1434,7 +3153,7 @@ The shared secret string of the grid.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="join-mgm">
-<h3>join_mgm</h3>
+<a id="grid-join-mgm"></a><h3>join_mgm</h3>
 <p>This function allows a Grid to join the Multi-Grid Master.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1443,7 +3162,7 @@ Indicates whether the sub-grid is currently disabled (true) or not (false)</p>
 <p><strong>discovery_sync_disabled</strong> ( Bool. )
 Indicates if this subgrid have discovery service enabled.</p>
 <p><strong>file_token</strong> ( String. ). This parameter is mandatory.
-The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>.</p>
+The token returned by <a href="/reference/objects/fileop/#fileop-uploadinit">the uploadinit function call in object fileop</a>.</p>
 <p><strong>grid_name</strong> ( String. )
 The name of the managed Grid cluster.</p>
 <p><strong>join_token</strong> ( String. ). This parameter is mandatory.
@@ -1458,7 +3177,7 @@ Whether to use management port or not.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="join-mgm-mod2">
-<h3>join_mgm_mod2</h3>
+<a id="grid-join-mgm-mod2"></a><h3>join_mgm_mod2</h3>
 <p>This function allows a Grid to join the Sub-Grid.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1478,7 +3197,7 @@ Whether to use management port or not.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="leave-mgm">
-<h3>leave_mgm</h3>
+<a id="grid-leave-mgm"></a><h3>leave_mgm</h3>
 <p>This function allows a Grid to leave the Multi-Grid Master.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1487,7 +3206,7 @@ Whether to use management port or not.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="member-upgrade">
-<h3>member_upgrade</h3>
+<a id="grid-member-upgrade"></a><h3>member_upgrade</h3>
 <p>Use this function to upgrade a single member that was
 reverted during the staged upgrade process or to revert
 a single member if it does not behave properly after an
@@ -1503,7 +3222,7 @@ The FQDN of the member to be upgraded.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="node-registration">
-<h3>node_registration</h3>
+<a id="grid-node-registration"></a><h3>node_registration</h3>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>hardware_id</strong> ( String. ). This parameter is mandatory.
@@ -1531,7 +3250,7 @@ List Of Licenses</p>
 Set to True if member must use its MGMT port             while joining the Grid.The default value is “False”.</p>
 </section>
 <section id="publish-changes">
-<h3>publish_changes</h3>
+<a id="grid-publish-changes"></a><h3>publish_changes</h3>
 <p>Publish configuration changes to all Grid members or
 to a particular one.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1554,7 +3273,7 @@ The default value is “ALL”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="query-fqdn-on-member">
-<h3>query_fqdn_on_member</h3>
+<a id="grid-query-fqdn-on-member"></a><h3>query_fqdn_on_member</h3>
 <p>Invokes dig command on a member for a specific FQDN.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1586,7 +3305,7 @@ The dig result text, multi-lined text.</p>
 The source IP address of the query.         If the ‘source_ip’ field is not specified but the         ‘name_server’ field is specified, then the DNS query         is sent from an available interface on the member and         the value of the source_address’ field will be “any”.</p>
 </section>
 <section id="requestrestartservicestatus">
-<h3>requestrestartservicestatus</h3>
+<a id="grid-requestrestartservicestatus"></a><h3>requestrestartservicestatus</h3>
 <p>Use this function to request the Grid service status.
 This function will refresh <a href="#legacy-link">the restartservicestatus object</a>.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1599,7 +3318,7 @@ The default value is “ALL”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="restartservices">
-<h3>restartservices</h3>
+<a id="grid-restartservices"></a><h3>restartservices</h3>
 <p>This function controls the Grid services.
 Please note that fields ‘member_order’, ‘service_option’ and ‘sequential_delay’ are deprecated from NIOS-9.0.7 version onwards. Instead, use ‘mode’, ‘services’ and ‘restart_setting’ of the grid:dns or grid:dhcpproperties.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1625,7 +3344,7 @@ The default value is “None”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="skip-member-upgrade">
-<h3>skip_member_upgrade</h3>
+<a id="grid-skip-member-upgrade"></a><h3>skip_member_upgrade</h3>
 <p>This function allows the specified member to skip the
 upgrade process.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1637,7 +3356,7 @@ process.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="start-discovery">
-<h3>start_discovery</h3>
+<a id="grid-start-discovery"></a><h3>start_discovery</h3>
 <p>Use this function to start the discovery on selected
 objects.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1650,7 +3369,7 @@ Range).</p>
 <p><strong>None</strong></p>
 </section>
 <section id="test-csp-api-connectivity">
-<h3>test_csp_api_connectivity</h3>
+<a id="grid-test-csp-api-connectivity"></a><h3>test_csp_api_connectivity</h3>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>password</strong> ( String. )
@@ -1664,36 +3383,36 @@ The error message when the test connectivity failed.</p>
 The overall status for the connectivity test.</p>
 </section>
 <section id="test-syslog-backup-server-connection">
-<h3>test_syslog_backup_server_connection</h3>
+<a id="grid-test-syslog-backup-server-connection"></a><h3>test_syslog_backup_server_connection</h3>
 <p>This function can be used to test the connection to the
 external backup syslog server.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>member</strong> ( String. )
 The member for testing the connection.</p>
-<p><strong>syslog_backup_server</strong> ( A/An <a href="/reference/structs/">External syslog backup server</a> struct. ). This parameter is mandatory.
+<p><strong>syslog_backup_server</strong> ( A/An <a href="/reference/structs/#struct-extsyslogbackupserver">External syslog backup server</a> struct. ). This parameter is mandatory.
 The syslog backup server for testing the connection.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>result</strong> ( String. Valid values are: “CANNOT_CONNECT”, “TEST_OK” )
 The result of connection testing to the syslog server.</p>
 </section>
 <section id="test-syslog-connection">
-<h3>test_syslog_connection</h3>
+<a id="grid-test-syslog-connection"></a><h3>test_syslog_connection</h3>
 <p>Use this function to test a connection to the syslog server.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
-<p><strong>syslog_server</strong> ( A/An <a href="/reference/structs/">Syslog server</a> struct. ). This parameter is mandatory.
+<p><strong>syslog_server</strong> ( A/An <a href="/reference/structs/#struct-syslogserver">Syslog server</a> struct. ). This parameter is mandatory.
 The syslog server for testing the connection.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>result</strong> ( String. Valid values are: “CANNOT_CONNECT”, “TEST_OK”, “CERTIFICATE_IS_NOT_VALID” )
 The result of connection testing to the syslog server.</p>
 </section>
 <section id="upgrade">
-<h3>upgrade</h3>
+<a id="grid-upgrade"></a><h3>upgrade</h3>
 <p>This function provides control over the Grid upgrade.
 The upgrade process normally is as follows:
 1) Upload the upgrade file
-using <a href="#legacy-link">the set_upgrade_file function call in object fileop</a>
+using <a href="/reference/objects/fileop/#fileop-set-upgrade-file">the set_upgrade_file function call in object fileop</a>
 2) call this function with ‘action’ set to ‘UPLOAD’,
 this will prepare the uploaded file for deployment
 3) call this function with ‘action’ set to
@@ -1710,7 +3429,7 @@ Upgrade action.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upgrade-group-now">
-<h3>upgrade_group_now</h3>
+<a id="grid-upgrade-group-now"></a><h3>upgrade_group_now</h3>
 <p>This function is used to run the immediate upgrade of the specified
 group.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1721,7 +3440,7 @@ The upgrade group name to start the upgrade.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="upload-keytab">
-<h3>upload_keytab</h3>
+<a id="grid-upload-keytab"></a><h3>upload_keytab</h3>
 <p>This function is used to upload the keytab file to
 the server that is not assigning the keys.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1733,14 +3452,14 @@ The token returned by the uploadinit function call.</p>
 The list of GSS-TSIG keys uploaded to the appliance.</p>
 </section>
 <section id="validatecertificates">
-<h3>validatecertificates</h3>
+<a id="grid-validatecertificates"></a><h3>validatecertificates</h3>
 <p>Validates idns certificates and all certificates
-from /<WAPI_PASSWORD>/security/certs with openssl</p>
+from /infoblox/security/certs with openssl</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>None</strong></p>
 <p><strong>Output fields</strong></p>
-<p><strong>complete_verification_result</strong> ( A/An <a href="/reference/structs/">Openssl verification result for one certificate</a> struct array. )
+<p><strong>complete_verification_result</strong> ( A/An <a href="/reference/structs/#struct-grid-certverificationresult">Openssl verification result for one certificate</a> struct array. )
 An array for storing certificates serials/filenames
 and openssl messages.</p>
 </section>
@@ -2181,5 +3900,4 @@ and openssl messages.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

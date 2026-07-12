@@ -8,19 +8,21 @@ sourcePath: "objects/grid.filedistribution.html"
 permalink: "/reference/objects/grid-filedistribution/index.html"
 ---
 
+<span id="module-grid:filedistribution"></span><span id="grid-filedistribution-grid-file-distribution-object"></span>
+
 ## Purpose
 
 The Grid file distribution object represents the file distribution storage limit configuration and global file distribution statistics.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid:filedistribution` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid:filedistribution` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/grid:filedistribution` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,422 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to grid:filedistribution are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the Grid file distribution object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the Grid</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>grid:filedistribution/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:Infoblox</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`allow_uploads`](#field-allow-uploads) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`backup_storage`](#field-backup-storage) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`current_usage`](#field-current-usage) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`enable_anonymous_ftp`](#field-enable-anonymous-ftp) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`global_status`](#field-global-status) | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
+| [`storage_limit`](#field-storage-limit) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-allow-uploads">
+<span id="allow-uploads"></span><span id="grid-filedistribution-allow-uploads"></span><span id="grid:filedistribution.allow_uploads"></span>
+
+<h3 id="field-allow-uploads"><code>allow_uploads</code></h3>
+
+<p>Determines whether the uploads to Grid members are allowed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The allow_uploads is part of the base object.</p></div>
+
+#### allow_uploads Examples
+
+<div class="field-examples" data-field-example="field-allow-uploads">
+
+Request body example:
+
+```json
+{
+  "allow_uploads": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:filedistribution/<object-reference>",
+  "allow_uploads": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-backup-storage">
+<span id="backup-storage"></span><span id="grid-filedistribution-backup-storage"></span><span id="grid:filedistribution.backup_storage"></span>
+
+<h3 id="field-backup-storage"><code>backup_storage</code></h3>
+
+<p>Determines whether to include distributed files in the backup.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### backup_storage Examples
+
+<div class="field-examples" data-field-example="field-backup-storage">
+
+Request body example:
+
+```json
+{
+  "backup_storage": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:filedistribution/<object-reference>",
+  "backup_storage": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-current-usage">
+<span id="current-usage"></span><span id="grid-filedistribution-current-usage"></span><span id="grid:filedistribution.current_usage"></span>
+
+<h3 id="field-current-usage"><code>current_usage</code></h3>
+
+<p>The value is the percentage of the allocated TFTP storage space that
+is used, expressed in tenth of a percent. Valid values are
+from 0 to 1000.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The current_usage is part of the base object.</p>
+<p>The current_usage cannot be updated.</p>
+<p>current_usage cannot be written.</p></div>
+
+#### current_usage Examples
+
+<div class="field-examples" data-field-example="field-current-usage">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:filedistribution/<object-reference>",
+  "current_usage": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-anonymous-ftp">
+<span id="enable-anonymous-ftp"></span><span id="grid-filedistribution-enable-anonymous-ftp"></span><span id="grid:filedistribution.enable_anonymous_ftp"></span>
+
+<h3 id="field-enable-anonymous-ftp"><code>enable_anonymous_ftp</code></h3>
+
+<p>Determines whether the FTP anonymous login is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_anonymous_ftp Examples
+
+<div class="field-examples" data-field-example="field-enable-anonymous-ftp">
+
+Request body example:
+
+```json
+{
+  "enable_anonymous_ftp": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:filedistribution/<object-reference>",
+  "enable_anonymous_ftp": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-global-status">
+<span id="global-status"></span><span id="grid-filedistribution-global-status"></span><span id="grid:filedistribution.global_status"></span>
+
+<h3 id="field-global-status"><code>global_status</code></h3>
+
+<p>The Grid file distribution global status.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FAILED INACTIVE UNKNOWN WARNING WORKING |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The global_status is part of the base object.</p>
+<p>The global_status cannot be updated.</p>
+<p>global_status cannot be written.</p></div>
+
+#### global_status Examples
+
+<div class="field-examples" data-field-example="field-global-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:filedistribution/<object-reference>",
+  "global_status": "<global_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="grid-filedistribution-name"></span><span id="grid:filedistribution.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The Grid name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:filedistribution?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:filedistribution/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-storage-limit">
+<span id="storage-limit"></span><span id="grid-filedistribution-storage-limit"></span><span id="grid:filedistribution.storage_limit"></span>
+
+<h3 id="field-storage-limit"><code>storage_limit</code></h3>
+
+<p>Maximum storage in megabytes allowed on the Grid.
+The maximum storage space allowed for all file distribution services on
+a Grid is equal to the storage space allowed to the Grid member with
+the smallest amount of space allowed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 500 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>500</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The storage_limit is part of the base object.</p></div>
+
+#### storage_limit Examples
+
+<div class="field-examples" data-field-example="field-storage-limit">
+
+Request body example:
+
+```json
+{
+  "storage_limit": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:filedistribution/<object-reference>",
+  "storage_limit": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-152-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-152-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-152-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-152-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-152-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-152-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-152-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-152-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-218-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-218-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-218-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-218-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-218-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-218-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-218-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-218-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-152-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-curl-tab" data-language="curl">
+<div id="tabs-218-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-218-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +459,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:filedistribution?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:filedistribution?_return_fields=allow_uploads%2Ccurrent_usage%2Cglobal_status%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-152-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-python-tab" data-language="python">
+<div id="tabs-218-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-218-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +474,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/grid:filedistribution"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "allow_uploads,current_usage,global_status,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +488,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-152-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-bash-tab" data-language="bash">
+<div id="tabs-218-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-218-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +501,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:filedistribution?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:filedistribution?_return_fields=allow_uploads%2Ccurrent_usage%2Cglobal_status%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-152-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-powershell-tab" data-language="powershell">
+<div id="tabs-218-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-218-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +515,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid:filedistribution?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/grid:filedistribution?_return_fields=allow_uploads%2Ccurrent_usage%2Cglobal_status%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +529,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-219-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-219-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-219-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-219-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-219-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-219-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-219-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-219-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-219-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allow_uploads": true,   "backup_storage": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-219-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "allow_uploads": True,
+  "backup_storage": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-219-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "allow_uploads": true,   "backup_storage": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-219-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-219-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "allow_uploads": true,
+  "backup_storage": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "grid:filedistribution/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "allow_uploads": true
   }
 ]
 ```
@@ -154,179 +634,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="grid-filedistribution-grid-file-distribution-object">
-
+<h1>grid:filedistribution : Grid file distribution object.</h1>
 <p>The Grid file distribution object represents the file distribution storage
 limit configuration and global file distribution statistics.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:filedistribution are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the Grid file distribution object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of the Grid</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>grid:filedistribution/
-ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:Infoblox</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>allow_uploads, current_usage, global_status, name, storage_limit</strong>.</p>
-<section id="allow-uploads">
-<h3>allow_uploads</h3>
-<dl class="wapi attribute">
-<dt id="grid:filedistribution.allow_uploads">
-allow_uploads</dt>
-<dd></dd></dl>
 
-<p>Determines whether the uploads to Grid members are allowed.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_uploads is part of the base object.</p>
-</section>
-<section id="backup-storage">
-<h3>backup_storage</h3>
-<dl class="wapi attribute">
-<dt id="grid:filedistribution.backup_storage">
-backup_storage</dt>
-<dd></dd></dl>
 
-<p>Determines whether to include distributed files in the backup.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="current-usage">
-<h3>current_usage</h3>
-<dl class="wapi attribute">
-<dt id="grid:filedistribution.current_usage">
-current_usage</dt>
-<dd></dd></dl>
 
-<p>The value is the percentage of the allocated TFTP storage space that
-is used, expressed in tenth of a percent. Valid values are
-from 0 to 1000.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The current_usage is part of the base object.</p>
-<p>The current_usage cannot be updated.</p>
-<p>current_usage cannot be written.</p>
-</section>
-<section id="enable-anonymous-ftp">
-<h3>enable_anonymous_ftp</h3>
-<dl class="wapi attribute">
-<dt id="grid:filedistribution.enable_anonymous_ftp">
-enable_anonymous_ftp</dt>
-<dd></dd></dl>
-
-<p>Determines whether the FTP anonymous login is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="global-status">
-<h3>global_status</h3>
-<dl class="wapi attribute">
-<dt id="grid:filedistribution.global_status">
-global_status</dt>
-<dd></dd></dl>
-
-<p>The Grid file distribution global status.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FAILED</p></li>
-<li><p>INACTIVE</p></li>
-<li><p>UNKNOWN</p></li>
-<li><p>WARNING</p></li>
-<li><p>WORKING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The global_status is part of the base object.</p>
-<p>The global_status cannot be updated.</p>
-<p>global_status cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="grid:filedistribution.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The Grid name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="storage-limit">
-<h3>storage_limit</h3>
-<dl class="wapi attribute">
-<dt id="grid:filedistribution.storage_limit">
-storage_limit</dt>
-<dd></dd></dl>
-
-<p>Maximum storage in megabytes allowed on the Grid.
-The maximum storage space allowed for all file distribution services on
-a Grid is equal to the storage space allowed to the Grid member with
-the smallest amount of space allowed.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>500</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The storage_limit is part of the base object.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -399,5 +716,4 @@ the smallest amount of space allowed.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

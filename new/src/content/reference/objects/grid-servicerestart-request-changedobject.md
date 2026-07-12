@@ -8,19 +8,20 @@ sourcePath: "objects/grid.servicerestart.request.changedobject.html"
 permalink: "/reference/objects/grid-servicerestart-request-changedobject/index.html"
 ---
 
+<span id="module-grid:servicerestart:request:changedobject"></span><span id="grid-servicerestart-request-changedobject-grid-service-restart-request-changed-object"></span>
+
 ## Purpose
 
 The Grid service restart request changed object provides information about changes that are waiting for the restart.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid:servicerestart:request:changedobject` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid:servicerestart:request:changedobject` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/grid:servicerestart:request:changedobject` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,430 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to grid:servicerestart:request:changedobject are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Grid service restart request changed object
+reference has the following components:</p>
+<blockquote><ul>
+<li><p>The ‘changedobject’ string</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:servicerestart:request:changedobject/ZGldHdsvcmxMTk:changedobject</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`action`](#field-action) | String. Valid values are: CALLED CREATED DELETED LOGIN_ALLOWED LOGIN_DENIED LOGOUT MESSAGE MODIFIED | Optional/conditional | Yes | No | No |
+| [`changed_properties`](#field-changed-properties) | String array. | Optional/conditional | Yes | No | No |
+| [`changed_time`](#field-changed-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`object_name`](#field-object-name) | String. | Optional/conditional | Yes | No | No |
+| [`object_type`](#field-object-type) | String. | Optional/conditional | Yes | No | No |
+| [`user_name`](#field-user-name) | String. | Optional/conditional | Yes | No | Yes |
+| [`service`](#field-service) | String. Valid values are: ALL DHCP DNS | Search-only | No | No | Yes |
+| [`source`](#field-source) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-action">
+<span id="action"></span><span id="grid-servicerestart-request-changedobject-action"></span><span id="grid:servicerestart:request:changedobject.action"></span>
+
+<h3 id="field-action"><code>action</code></h3>
+
+<p>The operation on the changed object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CALLED CREATED DELETED LOGIN_ALLOWED LOGIN_DENIED LOGOUT MESSAGE MODIFIED |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The action is part of the base object.</p>
+<p>The action cannot be updated.</p>
+<p>action cannot be written.</p></div>
+
+#### action Examples
+
+<div class="field-examples" data-field-example="field-action">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request:changedobject/<object-reference>",
+  "action": "<action>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-changed-properties">
+<span id="changed-properties"></span><span id="grid-servicerestart-request-changedobject-changed-properties"></span><span id="grid:servicerestart:request:changedobject.changed_properties"></span>
+
+<h3 id="field-changed-properties"><code>changed_properties</code></h3>
+
+<p>The list of changed properties in the object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The changed_properties is part of the base object.</p>
+<p>The changed_properties cannot be updated.</p>
+<p>changed_properties cannot be written.</p></div>
+
+#### changed_properties Examples
+
+<div class="field-examples" data-field-example="field-changed-properties">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request:changedobject/<object-reference>",
+  "changed_properties": ["<changed_properties>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-changed-time">
+<span id="changed-time"></span><span id="grid-servicerestart-request-changedobject-changed-time"></span><span id="grid:servicerestart:request:changedobject.changed_time"></span>
+
+<h3 id="field-changed-time"><code>changed_time</code></h3>
+
+<p>The time when the object was changed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The changed_time is part of the base object.</p>
+<p>The changed_time cannot be updated.</p>
+<p>changed_time cannot be written.</p></div>
+
+#### changed_time Examples
+
+<div class="field-examples" data-field-example="field-changed-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request:changedobject/<object-reference>",
+  "changed_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-object-name">
+<span id="object-name"></span><span id="grid-servicerestart-request-changedobject-object-name"></span><span id="grid:servicerestart:request:changedobject.object_name"></span>
+
+<h3 id="field-object-name"><code>object_name</code></h3>
+
+<p>The name of the changed object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The object_name is part of the base object.</p>
+<p>The object_name cannot be updated.</p>
+<p>object_name cannot be written.</p></div>
+
+#### object_name Examples
+
+<div class="field-examples" data-field-example="field-object-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request:changedobject/<object-reference>",
+  "object_name": "<object_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-object-type">
+<span id="object-type"></span><span id="grid-servicerestart-request-changedobject-object-type"></span><span id="grid:servicerestart:request:changedobject.object_type"></span>
+
+<h3 id="field-object-type"><code>object_type</code></h3>
+
+<p>The type of the changed object. This is undefined if the
+object is not supported.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The object_type is part of the base object.</p>
+<p>The object_type cannot be updated.</p>
+<p>object_type cannot be written.</p></div>
+
+#### object_type Examples
+
+<div class="field-examples" data-field-example="field-object-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request:changedobject/<object-reference>",
+  "object_type": "<object_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-user-name">
+<span id="user-name"></span><span id="grid-servicerestart-request-changedobject-user-name"></span><span id="grid:servicerestart:request:changedobject.user_name"></span>
+
+<h3 id="field-user-name"><code>user_name</code></h3>
+
+<p>The name of the user who changed the object properties.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The user_name is part of the base object.</p>
+<p>The user_name cannot be updated.</p>
+<p>user_name cannot be written.</p></div>
+
+#### user_name Examples
+
+<div class="field-examples" data-field-example="field-user-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:request:changedobject?user_name=%3Cuser_name%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request:changedobject/<object-reference>",
+  "user_name": "<user_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-service">
+<span id="service"></span><span id="grid-servicerestart-request-changedobject-service"></span><span id="grid:servicerestart:request:changedobject.service"></span>
+
+<h3 id="field-service"><code>service</code></h3>
+
+<p>The service that is waiting for restart.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ALL DHCP DNS |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>service is a search-only field.</p></div>
+
+#### service Examples
+
+<div class="field-examples" data-field-example="field-service">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:request:changedobject?service=%3Cservice%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-source">
+<span id="source"></span><span id="grid-servicerestart-request-changedobject-source"></span><span id="grid:servicerestart:request:changedobject.source"></span>
+
+<h3 id="field-source"><code>source</code></h3>
+
+<p>The ref to source object (grid:servicerestart:group or member)
+of the changes.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>source is a search-only field.</p></div>
+
+#### source Examples
+
+<div class="field-examples" data-field-example="field-source">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:request:changedobject?source=%3Csource%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-162-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-162-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-162-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-162-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-162-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-162-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-162-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-162-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-230-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-230-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-230-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-230-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-230-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-162-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-curl-tab" data-language="curl">
+<div id="tabs-230-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +466,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields=action%2Cchanged_properties%2Cchanged_time%2Cobject_name&_max_results=25"
 ```
 
 </div>
-<div id="tabs-162-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-python-tab" data-language="python">
+<div id="tabs-230-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +481,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/grid:servicerestart:request:changedobject"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "action,changed_properties,changed_time,object_name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +495,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-162-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-bash-tab" data-language="bash">
+<div id="tabs-230-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +508,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields=action%2Cchanged_properties%2Cchanged_time%2Cobject_name&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-162-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-powershell-tab" data-language="powershell">
+<div id="tabs-230-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +522,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields=action%2Cchanged_properties%2Cchanged_time%2Cobject_name&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +536,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "grid:servicerestart:request:changedobject/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "action": "<action>"
   }
 ]
 ```
@@ -154,216 +575,17 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="grid-servicerestart-request-changedobject-grid-service-restart-request-changed-object">
-
+<h1>grid:servicerestart:request:changedobject : Grid service restart request changed object.</h1>
 <p>The Grid service restart request changed object provides information
 about changes that are waiting for the restart.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:servicerestart:request:changedobject are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Grid service restart request changed object
-reference has the following components:</p>
-<blockquote><ul>
-<li><p>The ‘changedobject’ string</p></li>
-</ul>
-</blockquote>
-<p>Example: grid:servicerestart:request:changedobject/ZGldHdsvcmxMTk:changedobject</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>action, changed_properties, changed_time, object_name, object_type, user_name</strong>.</p>
-<section id="action">
-<h3>action</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.action">
-action</dt>
-<dd></dd></dl>
 
-<p>The operation on the changed object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CALLED</p></li>
-<li><p>CREATED</p></li>
-<li><p>DELETED</p></li>
-<li><p>LOGIN_ALLOWED</p></li>
-<li><p>LOGIN_DENIED</p></li>
-<li><p>LOGOUT</p></li>
-<li><p>MESSAGE</p></li>
-<li><p>MODIFIED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The action is part of the base object.</p>
-<p>The action cannot be updated.</p>
-<p>action cannot be written.</p>
-</section>
-<section id="changed-properties">
-<h3>changed_properties</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.changed_properties">
-changed_properties</dt>
-<dd></dd></dl>
 
-<p>The list of changed properties in the object.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The changed_properties is part of the base object.</p>
-<p>The changed_properties cannot be updated.</p>
-<p>changed_properties cannot be written.</p>
-</section>
-<section id="changed-time">
-<h3>changed_time</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.changed_time">
-changed_time</dt>
-<dd></dd></dl>
 
-<p>The time when the object was changed.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The changed_time is part of the base object.</p>
-<p>The changed_time cannot be updated.</p>
-<p>changed_time cannot be written.</p>
-</section>
-<section id="object-name">
-<h3>object_name</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.object_name">
-object_name</dt>
-<dd></dd></dl>
 
-<p>The name of the changed object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The object_name is part of the base object.</p>
-<p>The object_name cannot be updated.</p>
-<p>object_name cannot be written.</p>
-</section>
-<section id="object-type">
-<h3>object_type</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.object_type">
-object_type</dt>
-<dd></dd></dl>
-
-<p>The type of the changed object. This is undefined if the
-object is not supported.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The object_type is part of the base object.</p>
-<p>The object_type cannot be updated.</p>
-<p>object_type cannot be written.</p>
-</section>
-<section id="user-name">
-<h3>user_name</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.user_name">
-user_name</dt>
-<dd></dd></dl>
-
-<p>The name of the user who changed the object properties.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The user_name is part of the base object.</p>
-<p>The user_name cannot be updated.</p>
-<p>user_name cannot be written.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="service">
-<h3>service</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.service">
-service</dt>
-<dd></dd></dl>
-
-<p>The service that is waiting for restart.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALL</p></li>
-<li><p>DHCP</p></li>
-<li><p>DNS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>service is a search-only field.</p>
-</section>
-<section id="source">
-<h3>source</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.source">
-source</dt>
-<dd></dd></dl>
-
-<p>The ref to source object (grid:servicerestart:group or member)
-of the changes.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>source is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -455,5 +677,4 @@ of the changes.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

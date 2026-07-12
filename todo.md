@@ -20,11 +20,15 @@
 ## Content Migration
 
 - [x] Convert core WAPI overview and method documentation.
+- [x] Expand core WAPI parity for introduction, notation, backward compatibility, general syntax/options, naming, use flags, methods, data formats, XML, and error handling.
+- [x] Add dedicated generated Methods and Data Formats guide pages.
 - [x] Convert authentication, TLS, errors, pagination, filtering, sorting, and object-reference guides.
 - [x] Convert supplemental documentation from `additional/`.
 - [x] Generate enriched Markdown for all 282 object pages.
 - [x] Generate navigation data and object index.
 - [x] Preserve readable URLs and stable anchors.
+- [x] Extract structured normal fields, search-only fields, and delete arguments from legacy object pages.
+- [x] Preserve legacy object, field, function/action, glossary, struct, and supplemental reference anchors where generated pages link to them.
 
 ## Example Modernization
 
@@ -33,6 +37,7 @@
 - [x] Define shared Bash scripting example pattern.
 - [x] Define shared PowerShell `Invoke-RestMethod` example pattern.
 - [x] Add examples to all object pages.
+- [x] Add per-field examples for every legacy documented object field and delete argument.
 - [x] Add representative success and error responses.
 - [x] Add status-code and failure-scenario guidance.
 - [x] Add security notes for credentials, TLS, and sensitive output.
@@ -70,6 +75,13 @@
 - [x] Validate direct filesystem entry points and nested page asset resolution.
 - [x] Validate serving the portable `new/` directory with a simple local static server.
 - [x] Add offline portability checks for root-relative URLs, external runtime links, hard-coded lab IPs, and broken same-page anchors.
+- [x] Add and run object parity validation for all 282 legacy object pages.
+- [x] Add and run core guide parity validation for required anchors and behavior phrases.
+- [x] Add and run supplemental page parity validation for migrated `additional/` pages.
+- [x] Add and run struct/member parity validation for 1903 legacy struct/member headings and anchors.
+- [x] Add and run unsafe example-pattern validation for credentials, insecure TLS flags, hard-coded lab hosts, incorrect object-reference operations, missing object language examples, and missing object Examples/TOC structure.
+- [x] Run `npm audit --audit-level high` with 0 vulnerabilities.
+- [x] Run `git diff --check` with no whitespace errors.
 - [ ] Optionally run live read-only schema validation with environment variables.
 
 ## Documentation
@@ -78,11 +90,13 @@
 - [x] Document content conventions and example standards.
 - [x] Document live validation safety model.
 - [x] Document direct-file fallback behavior and portable local-server preview.
+- [x] Document review-package proof points and intentional framework changes for Product and Engineering review.
 - [x] Keep `changelog.md` current.
 
 ## Git Review
 
 - [x] Confirm `current/10.113.21.71/wapidoc/` is unchanged.
+- [x] Confirm `git diff --name-only -- current/10.113.21.71/wapidoc` has no output.
 - [x] Review status and untracked files.
 - [x] Review diffs before any requested commit.
 - [x] Ensure no credentials, caches, logs, or temporary files are staged.

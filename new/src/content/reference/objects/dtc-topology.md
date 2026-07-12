@@ -8,19 +8,23 @@ sourcePath: "objects/dtc.topology.html"
 permalink: "/reference/objects/dtc-topology/index.html"
 ---
 
+<span id="module-dtc:topology"></span><span id="dtc-topology-dtc-topology-object"></span>
+
 ## Purpose
 
 A topology is a named list of ordered topology rules. Topology rules map client IPs to pools or resources. They require the Topology DB and named labels refer to it.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:topology` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:topology` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:topology` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/dtc:topology` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,293 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:topology are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DTC Topology object reference has the following components:</p>
+<blockquote><ul>
+<li><p>Name of DTC Topology</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:topology/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCTopology1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`rules`](#field-rules) | A/An dtc:topology:rule object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-topology-comment"></span><span id="dtc:topology.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The comment for the DTC TOPOLOGY monitor object;
+maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:topology?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="dtc-topology-extattrs"></span><span id="dtc:topology.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:topology?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dtc-topology-name"></span><span id="dtc:topology.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>Display name of the DTC Topology.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:topology?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rules">
+<span id="rules"></span><span id="dtc-topology-rules"></span><span id="dtc:topology.rules"></span>
+
+<h3 id="field-rules"><code>rules</code></h3>
+
+<p>Topology rules.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An dtc:topology:rule object array. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rules Examples
+
+<div class="field-examples" data-field-example="field-rules">
+
+Request body example:
+
+```json
+{
+  "rules": ["<rules>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology/<object-reference>",
+  "rules": ["<rules>"]
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-108-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-108-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-108-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-108-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-108-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-108-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-108-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-108-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-152-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-152-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-152-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-152-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-152-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-152-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-152-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-152-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-108-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-curl-tab" data-language="curl">
+<div id="tabs-152-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +332,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-108-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-python-tab" data-language="python">
+<div id="tabs-152-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +347,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:topology"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +361,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-108-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-bash-tab" data-language="bash">
+<div id="tabs-152-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +374,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-108-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-powershell-tab" data-language="powershell">
+<div id="tabs-152-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-152-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +388,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:topology?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:topology?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +402,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-109-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-109-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-109-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-109-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-109-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-109-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-109-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-109-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-153-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-153-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-153-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-153-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-153-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-153-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-153-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-153-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-109-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-curl-tab" data-language="curl">
+<div id="tabs-153-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +424,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-109-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-python-tab" data-language="python">
+<div id="tabs-153-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +445,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-109-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-bash-tab" data-language="bash">
+<div id="tabs-153-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +462,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-109-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-powershell-tab" data-language="powershell">
+<div id="tabs-153-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-153-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -200,15 +481,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-154-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-154-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-154-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-154-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-154-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-154-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-154-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-154-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-154-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-154-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-154-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-154-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-154-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-154-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-154-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-154-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:topology/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -229,138 +582,17 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-topology-dtc-topology-object">
-
+<h1>dtc:topology : DTC Topology object.</h1>
 <p>A topology is a named list of ordered topology rules. Topology rules map
 client IPs to pools or resources. They require the Topology DB and named
 labels refer to it.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:topology are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a DTC Topology object reference has the following components:</p>
-<blockquote><ul>
-<li><p>Name of DTC Topology</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:topology/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCTopology1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dtc:topology.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The comment for the DTC TOPOLOGY monitor object;
-maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="dtc:topology.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="dtc:topology.name">
-name</dt>
-<dd></dd></dl>
 
-<p>Display name of the DTC Topology.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="rules">
-<h3>rules</h3>
-<dl class="wapi attribute">
-<dt id="dtc:topology.rules">
-rules</dt>
-<dd></dd></dl>
-
-<p>Topology rules.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link">dtc:topology:rule</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -412,5 +644,4 @@ rules</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,1710 @@
       <div><dt>Source</dt><dd><code>objects/scheduledtask.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-scheduledtask"></span><span id="scheduledtask-scheduled-task-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>This object represents a scheduled task.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/scheduledtask</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/scheduledtask</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/scheduledtask</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Delete an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Delete operation against an existing object reference. Request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to scheduledtask are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
+The <em>name</em> part of a scheduled task object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The Task ID of the task</p></li>
+<li><p>Execution status of the task</p></li>
+</ul>
+</blockquote>
+<p>Example: scheduledtask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:12/PENDING</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-approval-status"><code>approval_status</code></a></td>
+<td>String. Valid values are: APPROVED NONE PENDING REJECTED</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-approver"><code>approver</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-approver-comment"><code>approver_comment</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-automatic-restart"><code>automatic_restart</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-changed-objects"><code>changed_objects</code></a></td>
+<td>A/An Changed object information struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dependent-tasks"><code>dependent_tasks</code></a></td>
+<td>A/An scheduledtask object array. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-execute-now"><code>execute_now</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-execution-details"><code>execution_details</code></a></td>
+<td>String array. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-execution-details-type"><code>execution_details_type</code></a></td>
+<td>String. Valid values are: NONE WARNING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-execution-status"><code>execution_status</code></a></td>
+<td>String. Valid values are: COMPLETED FAILED PENDING WAITING_EXECUTION</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-execution-time"><code>execution_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-is-network-insight-task"><code>is_network_insight_task</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-member"><code>member</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-predecessor-task"><code>predecessor_task</code></a></td>
+<td>String. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-re-execute-task"><code>re_execute_task</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-scheduled-time"><code>scheduled_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-submit-time"><code>submit_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-submitter"><code>submitter</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-submitter-comment"><code>submitter_comment</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-task-id"><code>task_id</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-task-type"><code>task_type</code></a></td>
+<td>String. Valid values are: OBJECT_CHANGE PORT_CONTROL</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ticket-number"><code>ticket_number</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-changed-objects-action"><code>changed_objects.action</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-changed-objects-name"><code>changed_objects.name</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-changed-objects-object-type"><code>changed_objects.object_type</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-changed-objects-type"><code>changed_objects.type</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-approval-status">
+<span id="approval-status"></span><span id="scheduledtask-approval-status"></span><span id="scheduledtask.approval_status"></span>
+<h3 id="field-approval-status"><code>approval_status</code></h3>
+<p>The approval status of the task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: APPROVED NONE PENDING REJECTED</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The approval_status is part of the base object.</p></div>
+<h4 id="approval_status-examples" tabindex="-1"><a class="header-anchor" href="#approval_status-examples"><span>approval_status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-approval-status">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?approval_status=%3Capproval_status%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"approval_status"</span><span class="token operator">:</span> <span class="token string">"&lt;approval_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"approval_status"</span><span class="token operator">:</span> <span class="token string">"&lt;approval_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-approver">
+<span id="approver"></span><span id="scheduledtask-approver"></span><span id="scheduledtask.approver"></span>
+<h3 id="field-approver"><code>approver</code></h3>
+<p>The approver of the task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The approver cannot be updated.</p>
+<p>approver cannot be written.</p></div>
+<h4 id="approver-examples" tabindex="-1"><a class="header-anchor" href="#approver-examples"><span>approver Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-approver">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?approver=%3Capprover%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"approver"</span><span class="token operator">:</span> <span class="token string">"&lt;approver>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-approver-comment">
+<span id="approver-comment"></span><span id="scheduledtask-approver-comment"></span><span id="scheduledtask.approver_comment"></span>
+<h3 id="field-approver-comment"><code>approver_comment</code></h3>
+<p>The comment specified by the approver of the task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="approver_comment-examples" tabindex="-1"><a class="header-anchor" href="#approver_comment-examples"><span>approver_comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-approver-comment">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"approver_comment"</span><span class="token operator">:</span> <span class="token string">"&lt;approver_comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"approver_comment"</span><span class="token operator">:</span> <span class="token string">"&lt;approver_comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-automatic-restart">
+<span id="automatic-restart"></span><span id="scheduledtask-automatic-restart"></span><span id="scheduledtask.automatic_restart"></span>
+<h3 id="field-automatic-restart"><code>automatic_restart</code></h3>
+<p>Indicates whether there will be an automatic restart when the
+appliance executes the task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="automatic_restart-examples" tabindex="-1"><a class="header-anchor" href="#automatic_restart-examples"><span>automatic_restart Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-automatic-restart">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"automatic_restart"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"automatic_restart"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-changed-objects">
+<span id="changed-objects"></span><span id="scheduledtask-changed-objects"></span><span id="scheduledtask.changed_objects"></span>
+<h3 id="field-changed-objects"><code>changed_objects</code></h3>
+<p>A list of objects that are affected by the task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Changed object information struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The changed_objects cannot be updated.</p>
+<p>changed_objects cannot be written.</p></div>
+<h4 id="changed_objects-examples" tabindex="-1"><a class="header-anchor" href="#changed_objects-examples"><span>changed_objects Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-changed-objects">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"changed_objects"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;changed_objects>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-dependent-tasks">
+<span id="dependent-tasks"></span><span id="scheduledtask-dependent-tasks"></span><span id="scheduledtask.dependent_tasks"></span>
+<h3 id="field-dependent-tasks"><code>dependent_tasks</code></h3>
+<p>If this scheduled task has dependent tasks, their references will be
+returned in this field.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An scheduledtask object array. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The dependent_tasks cannot be updated.</p>
+<p>dependent_tasks cannot be written.</p></div>
+<h4 id="dependent_tasks-examples" tabindex="-1"><a class="header-anchor" href="#dependent_tasks-examples"><span>dependent_tasks Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dependent-tasks">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dependent_tasks"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;dependent_tasks>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-execute-now">
+<span id="execute-now"></span><span id="scheduledtask-execute-now"></span><span id="scheduledtask.execute_now"></span>
+<h3 id="field-execute-now"><code>execute_now</code></h3>
+<p>If this field is set to True the specified task will be
+executed immediately.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>execute_now is not readable.</p></div>
+<h4 id="execute_now-examples" tabindex="-1"><a class="header-anchor" href="#execute_now-examples"><span>execute_now Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-execute-now">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"execute_now"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-execution-details">
+<span id="execution-details"></span><span id="scheduledtask-execution-details"></span><span id="scheduledtask.execution_details"></span>
+<h3 id="field-execution-details"><code>execution_details</code></h3>
+<p>Messages generated by the execution of the scheduled task
+after its completion.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The execution_details cannot be updated.</p>
+<p>execution_details cannot be written.</p></div>
+<h4 id="execution_details-examples" tabindex="-1"><a class="header-anchor" href="#execution_details-examples"><span>execution_details Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-execution-details">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"execution_details"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;execution_details>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-execution-details-type">
+<span id="execution-details-type"></span><span id="scheduledtask-execution-details-type"></span><span id="scheduledtask.execution_details_type"></span>
+<h3 id="field-execution-details-type"><code>execution_details_type</code></h3>
+<p>The type of details generated by the execution of the scheduled task
+after its completion.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: NONE WARNING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The execution_details_type cannot be updated.</p>
+<p>execution_details_type cannot be written.</p></div>
+<h4 id="execution_details_type-examples" tabindex="-1"><a class="header-anchor" href="#execution_details_type-examples"><span>execution_details_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-execution-details-type">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"execution_details_type"</span><span class="token operator">:</span> <span class="token string">"&lt;execution_details_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-execution-status">
+<span id="execution-status"></span><span id="scheduledtask-execution-status"></span><span id="scheduledtask.execution_status"></span>
+<h3 id="field-execution-status"><code>execution_status</code></h3>
+<p>The execution status of the task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMPLETED FAILED PENDING WAITING_EXECUTION</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The execution_status is part of the base object.</p>
+<p>The execution_status cannot be updated.</p>
+<p>execution_status cannot be written.</p></div>
+<h4 id="execution_status-examples" tabindex="-1"><a class="header-anchor" href="#execution_status-examples"><span>execution_status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-execution-status">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?execution_status=%3Cexecution_status%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"execution_status"</span><span class="token operator">:</span> <span class="token string">"&lt;execution_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-execution-time">
+<span id="execution-time"></span><span id="scheduledtask-execution-time"></span><span id="scheduledtask.execution_time"></span>
+<h3 id="field-execution-time"><code>execution_time</code></h3>
+<p>The time when the appliance executed the task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The execution_time cannot be updated.</p>
+<p>execution_time cannot be written.</p></div>
+<h4 id="execution_time-examples" tabindex="-1"><a class="header-anchor" href="#execution_time-examples"><span>execution_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-execution-time">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?execution_time=%3Cexecution_time%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"execution_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-is-network-insight-task">
+<span id="is-network-insight-task"></span><span id="scheduledtask-is-network-insight-task"></span><span id="scheduledtask.is_network_insight_task"></span>
+<h3 id="field-is-network-insight-task"><code>is_network_insight_task</code></h3>
+<p>Indicates whether this is a Network Insight scheduled task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The is_network_insight_task cannot be updated.</p>
+<p>is_network_insight_task cannot be written.</p></div>
+<h4 id="is_network_insight_task-examples" tabindex="-1"><a class="header-anchor" href="#is_network_insight_task-examples"><span>is_network_insight_task Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-is-network-insight-task">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"is_network_insight_task"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-member">
+<span id="member"></span><span id="scheduledtask-member"></span><span id="scheduledtask.member"></span>
+<h3 id="field-member"><code>member</code></h3>
+<p>The member where this task was created.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The member cannot be updated.</p>
+<p>member cannot be written.</p></div>
+<h4 id="member-examples" tabindex="-1"><a class="header-anchor" href="#member-examples"><span>member Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-member">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?member=%3Cmember%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"member"</span><span class="token operator">:</span> <span class="token string">"&lt;member>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-predecessor-task">
+<span id="predecessor-task"></span><span id="scheduledtask-predecessor-task"></span><span id="scheduledtask.predecessor_task"></span>
+<h3 id="field-predecessor-task"><code>predecessor_task</code></h3>
+<p>If this scheduled task has a predecessor task set, its reference
+will be returned in this field.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The predecessor_task cannot be updated.</p>
+<p>predecessor_task cannot be written.</p></div>
+<h4 id="predecessor_task-examples" tabindex="-1"><a class="header-anchor" href="#predecessor_task-examples"><span>predecessor_task Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-predecessor-task">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"predecessor_task"</span><span class="token operator">:</span> <span class="token string">"&lt;predecessor_task>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-re-execute-task">
+<span id="re-execute-task"></span><span id="scheduledtask-re-execute-task"></span><span id="scheduledtask.re_execute_task"></span>
+<h3 id="field-re-execute-task"><code>re_execute_task</code></h3>
+<p>If set to True, if the scheduled task is a Network Insight task
+and it failed, a new task will be cloned from this task and re-executed.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="re_execute_task-examples" tabindex="-1"><a class="header-anchor" href="#re_execute_task-examples"><span>re_execute_task Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-re-execute-task">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"re_execute_task"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"re_execute_task"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-scheduled-time">
+<span id="scheduled-time"></span><span id="scheduledtask-scheduled-time"></span><span id="scheduledtask.scheduled_time"></span>
+<h3 id="field-scheduled-time"><code>scheduled_time</code></h3>
+<p>The time when the task is scheduled to occur.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>The scheduled time</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>The scheduled time</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+<h4 id="scheduled_time-examples" tabindex="-1"><a class="header-anchor" href="#scheduled_time-examples"><span>scheduled_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-scheduled-time">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?scheduled_time=%3Cscheduled_time%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"scheduled_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"scheduled_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-submit-time">
+<span id="submit-time"></span><span id="scheduledtask-submit-time"></span><span id="scheduledtask.submit_time"></span>
+<h3 id="field-submit-time"><code>submit_time</code></h3>
+<p>The time when the task was submitted.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The submit_time cannot be updated.</p>
+<p>submit_time cannot be written.</p></div>
+<h4 id="submit_time-examples" tabindex="-1"><a class="header-anchor" href="#submit_time-examples"><span>submit_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-submit-time">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?submit_time=%3Csubmit_time%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"submit_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-submitter">
+<span id="submitter"></span><span id="scheduledtask-submitter"></span><span id="scheduledtask.submitter"></span>
+<h3 id="field-submitter"><code>submitter</code></h3>
+<p>The submitter of the task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The submitter cannot be updated.</p>
+<p>submitter cannot be written.</p></div>
+<h4 id="submitter-examples" tabindex="-1"><a class="header-anchor" href="#submitter-examples"><span>submitter Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-submitter">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?submitter=%3Csubmitter%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"submitter"</span><span class="token operator">:</span> <span class="token string">"&lt;submitter>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-submitter-comment">
+<span id="submitter-comment"></span><span id="scheduledtask-submitter-comment"></span><span id="scheduledtask.submitter_comment"></span>
+<h3 id="field-submitter-comment"><code>submitter_comment</code></h3>
+<p>The comment specified by the submitter of the task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="submitter_comment-examples" tabindex="-1"><a class="header-anchor" href="#submitter_comment-examples"><span>submitter_comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-submitter-comment">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"submitter_comment"</span><span class="token operator">:</span> <span class="token string">"&lt;submitter_comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"submitter_comment"</span><span class="token operator">:</span> <span class="token string">"&lt;submitter_comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-task-id">
+<span id="task-id"></span><span id="scheduledtask-task-id"></span><span id="scheduledtask.task_id"></span>
+<h3 id="field-task-id"><code>task_id</code></h3>
+<p>The task ID.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The task_id is part of the base object.</p>
+<p>The task_id cannot be updated.</p>
+<p>task_id cannot be written.</p></div>
+<h4 id="task_id-examples" tabindex="-1"><a class="header-anchor" href="#task_id-examples"><span>task_id Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-task-id">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?task_id=%3Ctask_id%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"task_id"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-task-type">
+<span id="task-type"></span><span id="scheduledtask-task-type"></span><span id="scheduledtask.task_type"></span>
+<h3 id="field-task-type"><code>task_type</code></h3>
+<p>The task type.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: OBJECT_CHANGE PORT_CONTROL</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The task_type cannot be updated.</p>
+<p>task_type cannot be written.</p></div>
+<h4 id="task_type-examples" tabindex="-1"><a class="header-anchor" href="#task_type-examples"><span>task_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-task-type">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"task_type"</span><span class="token operator">:</span> <span class="token string">"&lt;task_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ticket-number">
+<span id="ticket-number"></span><span id="scheduledtask-ticket-number"></span><span id="scheduledtask.ticket_number"></span>
+<h3 id="field-ticket-number"><code>ticket_number</code></h3>
+<p>The task ticket number.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ticket_number cannot be updated.</p>
+<p>ticket_number cannot be written.</p></div>
+<h4 id="ticket_number-examples" tabindex="-1"><a class="header-anchor" href="#ticket_number-examples"><span>ticket_number Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ticket-number">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ticket_number"</span><span class="token operator">:</span> <span class="token string">"&lt;ticket_number>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-changed-objects-action">
+<span id="changed-objects-action"></span><span id="scheduledtask-changed-objects-action"></span><span id="scheduledtask.changed_objects.action"></span>
+<h3 id="field-changed-objects-action"><code>changed_objects.action</code></h3>
+<p>The action to search for, valid values are:</p>
+<ul>
+<li><p>Convert IPv4 Lease</p></li>
+<li><p>Delete</p></li>
+<li><p>Restart Services</p></li>
+<li><p>Add</p></li>
+<li><p>Convert IPv6 Lease</p></li>
+<li><p>Lock/Unlock Zone</p></li>
+<li><p>Reset Grid</p></li>
+<li><p>Configure Grid</p></li>
+<li><p>Restart Services</p></li>
+<li><p>Network Discovery</p></li>
+<li><p>Upgrade Grid</p></li>
+<li><p>Modify</p></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>changed_objects.action is a search-only field.</p></div>
+<h4 id="changed_objectsaction-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectsaction-examples"><span>changed_objects.action Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-changed-objects-action">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?changed_objects.action=%3Cchanged_objects.action%3E
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-changed-objects-name">
+<span id="changed-objects-name"></span><span id="scheduledtask-changed-objects-name"></span><span id="scheduledtask.changed_objects.name"></span>
+<h3 id="field-changed-objects-name"><code>changed_objects.name</code></h3>
+<p>The name of the changed object</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>changed_objects.name is a search-only field.</p></div>
+<h4 id="changed_objectsname-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectsname-examples"><span>changed_objects.name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-changed-objects-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?changed_objects.name=%3Cchanged_objects.name%3E
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-changed-objects-object-type">
+<span id="changed-objects-object-type"></span><span id="scheduledtask-changed-objects-object-type"></span><span id="scheduledtask.changed_objects.object_type"></span>
+<h3 id="field-changed-objects-object-type"><code>changed_objects.object_type</code></h3>
+<p>The WAPI object type of the specified object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>changed_objects.object_type is a search-only field.</p></div>
+<h4 id="changed_objectsobject_type-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectsobject_type-examples"><span>changed_objects.object_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-changed-objects-object-type">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?changed_objects.object_type=%3Cchanged_objects.object_type%3E
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-changed-objects-type">
+<span id="changed-objects-type"></span><span id="scheduledtask-changed-objects-type"></span><span id="scheduledtask.changed_objects.type"></span>
+<h3 id="field-changed-objects-type"><code>changed_objects.type</code></h3>
+<p>The object type. Following are samples of valid type values:</p>
+<ul>
+<li><p>A Record</p></li>
+<li><p>AAAA Record</p></li>
+<li><p>Authoritative Zone</p></li>
+<li><p>Bulk Host</p></li>
+<li><p>CNAME Record</p></li>
+<li><p>Delegated Zone</p></li>
+<li><p>DHCP Range</p></li>
+<li><p>DNAME Record</p></li>
+<li><p>DNS View</p></li>
+<li><p>Fixed Address</p></li>
+<li><p>Forward Zone</p></li>
+<li><p>Host Record</p></li>
+<li><p>IPv4 Network</p></li>
+<li><p>IPv4 Network Container</p></li>
+<li><p>IPv6 Network</p></li>
+<li><p>IPv6 Network Container</p></li>
+<li><p>MX Record</p></li>
+<li><p>NS Record</p></li>
+<li><p>PTR Record</p></li>
+<li><p>Reservation</p></li>
+<li><p>Roaming Host</p></li>
+<li><p>Shared A Record</p></li>
+<li><p>Shared AAAA Record</p></li>
+<li><p>Shared MX Record</p></li>
+<li><p>Shared Network</p></li>
+<li><p>Shared Record Group</p></li>
+<li><p>Shared SRV Record</p></li>
+<li><p>Shared TXT Record</p></li>
+<li><p>SRV Record</p></li>
+<li><p>Stub Zone</p></li>
+<li><p>TXT Record</p></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>changed_objects.type is a search-only field.</p></div>
+<h4 id="changed_objectstype-examples" tabindex="-1"><a class="header-anchor" href="#changed_objectstype-examples"><span>changed_objects.type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-changed-objects-type">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scheduledtask?changed_objects.type=%3Cchanged_objects.type%3E
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-379-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-379-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-379-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-379-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-379-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-379-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-379-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-379-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-548-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-548-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-548-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-548-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-548-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-548-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-548-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-548-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-379-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-379-curl-tab" data-language="curl">
+<div id="tabs-548-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-548-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +1785,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scheduledtask?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scheduledtask?_return_fields=approval_status%2Cexecution_status%2Ctask_id&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-379-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-379-python-tab" data-language="python">
+<div id="tabs-548-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-548-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +1796,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/scheduledtask"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"approval_status,execution_status,task_id"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +1808,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-379-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-379-bash-tab" data-language="bash">
+<div id="tabs-548-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-548-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +1819,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scheduledtask?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scheduledtask?_return_fields=approval_status%2Cexecution_status%2Ctask_id&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-379-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-379-powershell-tab" data-language="powershell">
+<div id="tabs-548-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-548-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/scheduledtask?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/scheduledtask?_return_fields=approval_status%2Cexecution_status%2Ctask_id&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +1840,66 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-549-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-549-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-549-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-549-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-549-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-549-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-549-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-549-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-549-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-549-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "approval_status": "&lt;approval_status>",   "approver_comment": "&lt;approver_comment>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-549-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-549-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"approval_status"</span><span class="token punctuation">:</span> <span class="token string">"&lt;approval_status>"</span><span class="token punctuation">,</span>
+  <span class="token string">"approver_comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;approver_comment>"</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-549-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-549-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "approval_status": "&lt;approval_status>",   "approver_comment": "&lt;approver_comment>" }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-549-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-549-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "approval_status": "&lt;approval_status>",
+  "approver_comment": "&lt;approver_comment>"
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scheduledtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"approval_status"</span><span class="token operator">:</span> <span class="token string">"&lt;approval_status>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,577 +1942,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="scheduledtask-scheduled-task-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>scheduledtask : Scheduled Task object.</h1>
 <p>This object represents a scheduled task.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to scheduledtask are <a href="../../../getting-started/overview/index.html">object references</a>.
-The <em>name</em> part of a scheduled task object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The Task ID of the task</p></li>
-<li><p>Execution status of the task</p></li>
-</ul>
-</blockquote>
-<p>Example: scheduledtask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:12/PENDING</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>approval_status, execution_status, task_id</strong>.</p>
-<section id="approval-status">
-<h3>approval_status</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.approval_status">
-approval_status</dt>
-<dd></dd></dl>
-<p>The approval status of the task.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>APPROVED</p></li>
-<li><p>NONE</p></li>
-<li><p>PENDING</p></li>
-<li><p>REJECTED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The approval_status is part of the base object.</p>
-</section>
-<section id="approver">
-<h3>approver</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.approver">
-approver</dt>
-<dd></dd></dl>
-<p>The approver of the task.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The approver cannot be updated.</p>
-<p>approver cannot be written.</p>
-</section>
-<section id="approver-comment">
-<h3>approver_comment</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.approver_comment">
-approver_comment</dt>
-<dd></dd></dl>
-<p>The comment specified by the approver of the task.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="automatic-restart">
-<h3>automatic_restart</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.automatic_restart">
-automatic_restart</dt>
-<dd></dd></dl>
-<p>Indicates whether there will be an automatic restart when the
-appliance executes the task.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="changed-objects">
-<h3>changed_objects</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.changed_objects">
-changed_objects</dt>
-<dd></dd></dl>
-<p>A list of objects that are affected by the task.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Changed object information</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The changed_objects cannot be updated.</p>
-<p>changed_objects cannot be written.</p>
-</section>
-<section id="dependent-tasks">
-<h3>dependent_tasks</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.dependent_tasks">
-dependent_tasks</dt>
-<dd></dd></dl>
-<p>If this scheduled task has dependent tasks, their references will be
-returned in this field.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#migrated-reference">scheduledtask</a> object array.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dependent_tasks cannot be updated.</p>
-<p>dependent_tasks cannot be written.</p>
-</section>
-<section id="execute-now">
-<h3>execute_now</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.execute_now">
-execute_now</dt>
-<dd></dd></dl>
-<p>If this field is set to True the specified task will be
-executed immediately.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>execute_now is not readable.</p>
-</section>
-<section id="execution-details">
-<h3>execution_details</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.execution_details">
-execution_details</dt>
-<dd></dd></dl>
-<p>Messages generated by the execution of the scheduled task
-after its completion.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The execution_details cannot be updated.</p>
-<p>execution_details cannot be written.</p>
-</section>
-<section id="execution-details-type">
-<h3>execution_details_type</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.execution_details_type">
-execution_details_type</dt>
-<dd></dd></dl>
-<p>The type of details generated by the execution of the scheduled task
-after its completion.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NONE</p></li>
-<li><p>WARNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The execution_details_type cannot be updated.</p>
-<p>execution_details_type cannot be written.</p>
-</section>
-<section id="execution-status">
-<h3>execution_status</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.execution_status">
-execution_status</dt>
-<dd></dd></dl>
-<p>The execution status of the task.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMPLETED</p></li>
-<li><p>FAILED</p></li>
-<li><p>PENDING</p></li>
-<li><p>WAITING_EXECUTION</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The execution_status is part of the base object.</p>
-<p>The execution_status cannot be updated.</p>
-<p>execution_status cannot be written.</p>
-</section>
-<section id="execution-time">
-<h3>execution_time</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.execution_time">
-execution_time</dt>
-<dd></dd></dl>
-<p>The time when the appliance executed the task.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The execution_time cannot be updated.</p>
-<p>execution_time cannot be written.</p>
-</section>
-<section id="is-network-insight-task">
-<h3>is_network_insight_task</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.is_network_insight_task">
-is_network_insight_task</dt>
-<dd></dd></dl>
-<p>Indicates whether this is a Network Insight scheduled task.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The is_network_insight_task cannot be updated.</p>
-<p>is_network_insight_task cannot be written.</p>
-</section>
-<section id="member">
-<h3>member</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.member">
-member</dt>
-<dd></dd></dl>
-<p>The member where this task was created.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The member cannot be updated.</p>
-<p>member cannot be written.</p>
-</section>
-<section id="predecessor-task">
-<h3>predecessor_task</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.predecessor_task">
-predecessor_task</dt>
-<dd></dd></dl>
-<p>If this scheduled task has a predecessor task set, its reference
-will be returned in this field.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The predecessor_task cannot be updated.</p>
-<p>predecessor_task cannot be written.</p>
-</section>
-<section id="re-execute-task">
-<h3>re_execute_task</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.re_execute_task">
-re_execute_task</dt>
-<dd></dd></dl>
-<p>If set to True, if the scheduled task is a Network Insight task
-and it failed, a new task will be cloned from this task and re-executed.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="scheduled-time">
-<h3>scheduled_time</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.scheduled_time">
-scheduled_time</dt>
-<dd></dd></dl>
-<p>The time when the task is scheduled to occur.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The scheduled time</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-</section>
-<section id="submit-time">
-<h3>submit_time</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.submit_time">
-submit_time</dt>
-<dd></dd></dl>
-<p>The time when the task was submitted.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The submit_time cannot be updated.</p>
-<p>submit_time cannot be written.</p>
-</section>
-<section id="submitter">
-<h3>submitter</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.submitter">
-submitter</dt>
-<dd></dd></dl>
-<p>The submitter of the task.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The submitter cannot be updated.</p>
-<p>submitter cannot be written.</p>
-</section>
-<section id="submitter-comment">
-<h3>submitter_comment</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.submitter_comment">
-submitter_comment</dt>
-<dd></dd></dl>
-<p>The comment specified by the submitter of the task.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="task-id">
-<h3>task_id</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.task_id">
-task_id</dt>
-<dd></dd></dl>
-<p>The task ID.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The task_id is part of the base object.</p>
-<p>The task_id cannot be updated.</p>
-<p>task_id cannot be written.</p>
-</section>
-<section id="task-type">
-<h3>task_type</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.task_type">
-task_type</dt>
-<dd></dd></dl>
-<p>The task type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>OBJECT_CHANGE</p></li>
-<li><p>PORT_CONTROL</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The task_type cannot be updated.</p>
-<p>task_type cannot be written.</p>
-</section>
-<section id="ticket-number">
-<h3>ticket_number</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.ticket_number">
-ticket_number</dt>
-<dd></dd></dl>
-<p>The task ticket number.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ticket_number cannot be updated.</p>
-<p>ticket_number cannot be written.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="changed-objects-action">
-<h3>changed_objects.action</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.changed_objects.action">
-changed_objects.action</dt>
-<dd></dd></dl>
-<p>The action to search for, valid values are:</p>
-<ul>
-<li><p>Convert IPv4 Lease</p></li>
-<li><p>Delete</p></li>
-<li><p>Restart Services</p></li>
-<li><p>Add</p></li>
-<li><p>Convert IPv6 Lease</p></li>
-<li><p>Lock/Unlock Zone</p></li>
-<li><p>Reset Grid</p></li>
-<li><p>Configure Grid</p></li>
-<li><p>Restart Services</p></li>
-<li><p>Network Discovery</p></li>
-<li><p>Upgrade Grid</p></li>
-<li><p>Modify</p></li>
-</ul>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>changed_objects.action is a search-only field.</p>
-</section>
-<section id="changed-objects-name">
-<h3>changed_objects.name</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.changed_objects.name">
-changed_objects.name</dt>
-<dd></dd></dl>
-<p>The name of the changed object</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>changed_objects.name is a search-only field.</p>
-</section>
-<section id="changed-objects-object-type">
-<h3>changed_objects.object_type</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.changed_objects.object_type">
-changed_objects.object_type</dt>
-<dd></dd></dl>
-<p>The WAPI object type of the specified object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>changed_objects.object_type is a search-only field.</p>
-</section>
-<section id="changed-objects-type">
-<h3>changed_objects.type</h3>
-<dl class="wapi attribute">
-<dt id="scheduledtask.changed_objects.type">
-changed_objects.type</dt>
-<dd></dd></dl>
-<p>The object type. Following are samples of valid type values:</p>
-<ul>
-<li><p>A Record</p></li>
-<li><p>AAAA Record</p></li>
-<li><p>Authoritative Zone</p></li>
-<li><p>Bulk Host</p></li>
-<li><p>CNAME Record</p></li>
-<li><p>Delegated Zone</p></li>
-<li><p>DHCP Range</p></li>
-<li><p>DNAME Record</p></li>
-<li><p>DNS View</p></li>
-<li><p>Fixed Address</p></li>
-<li><p>Forward Zone</p></li>
-<li><p>Host Record</p></li>
-<li><p>IPv4 Network</p></li>
-<li><p>IPv4 Network Container</p></li>
-<li><p>IPv6 Network</p></li>
-<li><p>IPv6 Network Container</p></li>
-<li><p>MX Record</p></li>
-<li><p>NS Record</p></li>
-<li><p>PTR Record</p></li>
-<li><p>Reservation</p></li>
-<li><p>Roaming Host</p></li>
-<li><p>Shared A Record</p></li>
-<li><p>Shared AAAA Record</p></li>
-<li><p>Shared MX Record</p></li>
-<li><p>Shared Network</p></li>
-<li><p>Shared Record Group</p></li>
-<li><p>Shared SRV Record</p></li>
-<li><p>Shared TXT Record</p></li>
-<li><p>SRV Record</p></li>
-<li><p>Stub Zone</p></li>
-<li><p>TXT Record</p></li>
-</ul>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>changed_objects.type is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -1019,7 +2157,6 @@ changed_objects.type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

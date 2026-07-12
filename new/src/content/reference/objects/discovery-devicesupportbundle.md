@@ -8,19 +8,21 @@ sourcePath: "objects/discovery.devicesupportbundle.html"
 permalink: "/reference/objects/discovery-devicesupportbundle/index.html"
 ---
 
+<span id="module-discovery:devicesupportbundle"></span><span id="discovery-devicesupportbundle-device-support-bundle-object"></span>
+
 ## Purpose
 
 Infoblox frequently provides support files for additional network devices that may not have previously been supported by discovery, and updates to support new operating system versions of existing devices.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/discovery:devicesupportbundle` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/discovery:devicesupportbundle` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/discovery:devicesupportbundle` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,248 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to discovery:devicesupportbundle are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a device support bundle object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The descriptive device name for the device support bundle</p></li>
+</ul>
+</blockquote>
+<p>Example: discovery:devicesupportbundle/ZG5zLmJpbmRfY25h:switch</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`author`](#field-author) | String. | Optional/conditional | Yes | No | No |
+| [`integrated_ind`](#field-integrated-ind) | Bool. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
+| [`version`](#field-version) | String. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-author">
+<span id="author"></span><span id="discovery-devicesupportbundle-author"></span><span id="discovery:devicesupportbundle.author"></span>
+
+<h3 id="field-author"><code>author</code></h3>
+
+<p>The developer of the device support bundle.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The author is part of the base object.</p>
+<p>The author cannot be updated.</p>
+<p>author cannot be written.</p></div>
+
+#### author Examples
+
+<div class="field-examples" data-field-example="field-author">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:devicesupportbundle/<object-reference>",
+  "author": "<author>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-integrated-ind">
+<span id="integrated-ind"></span><span id="discovery-devicesupportbundle-integrated-ind"></span><span id="discovery:devicesupportbundle.integrated_ind"></span>
+
+<h3 id="field-integrated-ind"><code>integrated_ind</code></h3>
+
+<p>Determines whether the device support bundle is integrated or imported.
+Note that integrated support bundles cannot be removed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The integrated_ind is part of the base object.</p>
+<p>The integrated_ind cannot be updated.</p>
+<p>integrated_ind cannot be written.</p></div>
+
+#### integrated_ind Examples
+
+<div class="field-examples" data-field-example="field-integrated-ind">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:devicesupportbundle/<object-reference>",
+  "integrated_ind": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="discovery-devicesupportbundle-name"></span><span id="discovery:devicesupportbundle.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The descriptive device name for the device support bundle.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:devicesupportbundle?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:devicesupportbundle/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-version">
+<span id="version"></span><span id="discovery-devicesupportbundle-version"></span><span id="discovery:devicesupportbundle.version"></span>
+
+<h3 id="field-version"><code>version</code></h3>
+
+<p>The version of the currently active device support bundle.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The version is part of the base object.</p>
+<p>The version cannot be updated.</p>
+<p>version cannot be written.</p></div>
+
+#### version Examples
+
+<div class="field-examples" data-field-example="field-version">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:devicesupportbundle/<object-reference>",
+  "version": "<version>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-63-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-63-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-63-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-63-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-63-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-63-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-63-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-63-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-88-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-88-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-88-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-88-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-88-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-88-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-88-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-88-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-63-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-curl-tab" data-language="curl">
+<div id="tabs-88-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +285,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:devicesupportbundle?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:devicesupportbundle?_return_fields=author%2Cintegrated_ind%2Cname%2Cversion&_max_results=25"
 ```
 
 </div>
-<div id="tabs-63-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-python-tab" data-language="python">
+<div id="tabs-88-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +300,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/discovery:devicesupportbundle"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "author,integrated_ind,name,version", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +314,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-63-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-bash-tab" data-language="bash">
+<div id="tabs-88-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +327,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:devicesupportbundle?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:devicesupportbundle?_return_fields=author%2Cintegrated_ind%2Cname%2Cversion&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-63-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-63-powershell-tab" data-language="powershell">
+<div id="tabs-88-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-88-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +341,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/discovery:devicesupportbundle?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/discovery:devicesupportbundle?_return_fields=author%2Cintegrated_ind%2Cname%2Cversion&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +355,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "discovery:devicesupportbundle/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "author": "<author>"
   }
 ]
 ```
@@ -154,121 +394,19 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="discovery-devicesupportbundle-device-support-bundle-object">
-
+<h1>discovery:devicesupportbundle : Device support bundle object.</h1>
 <p>Infoblox frequently provides support files for additional network devices
 that may not have previously been supported by discovery, and updates to
 support new operating system versions of existing devices.</p>
 <p>The device support bundle represents the entity for displaying and managing
 device support files.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to discovery:devicesupportbundle are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of a device support bundle object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The descriptive device name for the device support bundle</p></li>
-</ul>
-</blockquote>
-<p>Example: discovery:devicesupportbundle/ZG5zLmJpbmRfY25h:switch</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>author, integrated_ind, name, version</strong>.</p>
-<section id="author">
-<h3>author</h3>
-<dl class="wapi attribute">
-<dt id="discovery:devicesupportbundle.author">
-author</dt>
-<dd></dd></dl>
 
-<p>The developer of the device support bundle.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The author is part of the base object.</p>
-<p>The author cannot be updated.</p>
-<p>author cannot be written.</p>
-</section>
-<section id="integrated-ind">
-<h3>integrated_ind</h3>
-<dl class="wapi attribute">
-<dt id="discovery:devicesupportbundle.integrated_ind">
-integrated_ind</dt>
-<dd></dd></dl>
 
-<p>Determines whether the device support bundle is integrated or imported.
-Note that integrated support bundles cannot be removed.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The integrated_ind is part of the base object.</p>
-<p>The integrated_ind cannot be updated.</p>
-<p>integrated_ind cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="discovery:devicesupportbundle.name">
-name</dt>
-<dd></dd></dl>
 
-<p>The descriptive device name for the device support bundle.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="version">
-<h3>version</h3>
-<dl class="wapi attribute">
-<dt id="discovery:devicesupportbundle.version">
-version</dt>
-<dd></dd></dl>
-
-<p>The version of the currently active device support bundle.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The version is part of the base object.</p>
-<p>The version cannot be updated.</p>
-<p>version cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -320,5 +458,4 @@ version</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

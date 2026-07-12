@@ -8,19 +8,20 @@ sourcePath: "objects/record.dnskey.html"
 permalink: "/reference/objects/record-dnskey/index.html"
 ---
 
+<span id="module-record:dnskey"></span><span id="record-dnskey-dns-dnskey-record-object"></span>
+
 ## Purpose
 
 The DNSKEY resource record stores public keys for the DNSSEC authentication process. The DNSKEY records are generated automatically when the corresponding authoritative zone is signed. The DNSKEY resource record object is read-only.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/record:dnskey` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/record:dnskey` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/record:dnskey` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,783 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to record:dnskey are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DNS DNSKEY object reference has the following components:</p>
+<blockquote><ul>
+<li><p>The name of the record.</p></li>
+<li><p>The name of the view.</p></li>
+</ul>
+</blockquote>
+<p>Example: record:dnskey/ZG5zLmJpsaG9zdA:us.example.com/default.external</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`algorithm`](#field-algorithm) | String. Valid values are: DSA ECDSAP256SHA256 ECDSAP384SHA384 NSEC3DSA NSEC3RSASHA1 RSAMD5 RSASHA1 RSASHA256 RSASHA512 | Optional/conditional | Yes | No | Yes |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`creation_time`](#field-creation-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`creator`](#field-creator) | String. Valid values are: SYSTEM | Optional/conditional | Yes | No | Yes |
+| [`dns_name`](#field-dns-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`flags`](#field-flags) | Integer. | Optional/conditional | Yes | No | Yes |
+| [`key_tag`](#field-key-tag) | Unsigned integer. | Optional/conditional | Yes | No | Yes |
+| [`last_queried`](#field-last-queried) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
+| [`public_key`](#field-public-key) | String. | Optional/conditional | Yes | No | Yes |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | No | No |
+| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`zone`](#field-zone) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-algorithm">
+<span id="algorithm"></span><span id="record-dnskey-algorithm"></span><span id="record:dnskey.algorithm"></span>
+
+<h3 id="field-algorithm"><code>algorithm</code></h3>
+
+<p>The public key encryption algorithm of a DNSKEY Record object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DSA ECDSAP256SHA256 ECDSAP384SHA384 NSEC3DSA NSEC3RSASHA1 RSAMD5 RSASHA1 RSASHA256 RSASHA512 |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The algorithm cannot be updated.</p>
+<p>algorithm cannot be written.</p></div>
+
+#### algorithm Examples
+
+<div class="field-examples" data-field-example="field-algorithm">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:dnskey?algorithm=%3Calgorithm%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "algorithm": "<algorithm>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="record-dnskey-comment"></span><span id="record:dnskey.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The comment for the record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:dnskey?comment=%3Ccomment%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-creation-time">
+<span id="creation-time"></span><span id="record-dnskey-creation-time"></span><span id="record:dnskey.creation_time"></span>
+
+<h3 id="field-creation-time"><code>creation_time</code></h3>
+
+<p>The creation time of the record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The creation_time cannot be updated.</p>
+<p>creation_time cannot be written.</p></div>
+
+#### creation_time Examples
+
+<div class="field-examples" data-field-example="field-creation-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "creation_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-creator">
+<span id="creator"></span><span id="record-dnskey-creator"></span><span id="record:dnskey.creator"></span>
+
+<h3 id="field-creator"><code>creator</code></h3>
+
+<p>The record creator.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: SYSTEM |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The creator cannot be updated.</p>
+<p>creator cannot be written.</p></div>
+
+#### creator Examples
+
+<div class="field-examples" data-field-example="field-creator">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:dnskey?creator=%3Ccreator%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "creator": "<creator>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-name">
+<span id="dns-name"></span><span id="record-dnskey-dns-name"></span><span id="record:dnskey.dns_name"></span>
+
+<h3 id="field-dns-name"><code>dns_name</code></h3>
+
+<p>Name of a DNSKEY record in punycode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dns_name cannot be updated.</p>
+<p>dns_name cannot be written.</p></div>
+
+#### dns_name Examples
+
+<div class="field-examples" data-field-example="field-dns-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "dns_name": "<dns_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-flags">
+<span id="flags"></span><span id="record-dnskey-flags"></span><span id="record:dnskey.flags"></span>
+
+<h3 id="field-flags"><code>flags</code></h3>
+
+<p>The flags field is a 16-bit unsigned integer. Currently, only two bits of this
+value are used: the least significant bit and bit 7. The other bits are
+reserved for future use and must be zero. If bit 7 is set to 1,
+the key is a DNS zone key. Otherwise, the key is not a zone key and cannot be
+used to verify zone data. The least significant bit indicates
+“secure entry point property”. If it is not zero, the key is a key
+signing key (KSK type). Otherwise, the key type is ZSK.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The flags cannot be updated.</p>
+<p>flags cannot be written.</p></div>
+
+#### flags Examples
+
+<div class="field-examples" data-field-example="field-flags">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:dnskey?flags=%3Cflags%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "flags": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-key-tag">
+<span id="key-tag"></span><span id="record-dnskey-key-tag"></span><span id="record:dnskey.key_tag"></span>
+
+<h3 id="field-key-tag"><code>key_tag</code></h3>
+
+<p>The key tag identifying the public key of a DNSKEY Record object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The key_tag cannot be updated.</p>
+<p>key_tag cannot be written.</p></div>
+
+#### key_tag Examples
+
+<div class="field-examples" data-field-example="field-key-tag">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:dnskey?key_tag=%3Ckey_tag%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "key_tag": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-queried">
+<span id="last-queried"></span><span id="record-dnskey-last-queried"></span><span id="record:dnskey.last_queried"></span>
+
+<h3 id="field-last-queried"><code>last_queried</code></h3>
+
+<p>The time of the last DNS query in <a href="/reference/glossary/#glossary-epoch">Epoch seconds</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_queried cannot be updated.</p>
+<p>last_queried cannot be written.</p></div>
+
+#### last_queried Examples
+
+<div class="field-examples" data-field-example="field-last-queried">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "last_queried": "<last_queried>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="record-dnskey-name"></span><span id="record:dnskey.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the DNSKEY record in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format. It has to be the same
+as the zone, where the record resides.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:dnskey?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-public-key">
+<span id="public-key"></span><span id="record-dnskey-public-key"></span><span id="record:dnskey.public_key"></span>
+
+<h3 id="field-public-key"><code>public_key</code></h3>
+
+<p>The public key. The format of the returned value depends on the key
+algorithm.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The public_key cannot be updated.</p>
+<p>public_key cannot be written.</p></div>
+
+#### public_key Examples
+
+<div class="field-examples" data-field-example="field-public-key">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:dnskey?public_key=%3Cpublic_key%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "public_key": "<public_key>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="record-dnskey-ttl"></span><span id="record:dnskey.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time To Live (TTL) value for the record. A <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> that represents
+the duration, in seconds, for which the record is valid (cached). Zero
+indicates that the record should not be cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/record-dnskey/#record-dnskey-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p>
+<p>The ttl cannot be updated.</p>
+<p>ttl cannot be written.</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="record-dnskey-use-ttl"></span><span id="record:dnskey.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The use_ttl cannot be updated.</p>
+<p>use_ttl cannot be written.</p></div>
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-view">
+<span id="view"></span><span id="record-dnskey-view"></span><span id="record:dnskey.view"></span>
+
+<h3 id="field-view"><code>view</code></h3>
+
+<p>The name of the DNS View in which the record resides. Example: “external”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The view is part of the base object.</p>
+<p>The view cannot be updated.</p>
+<p>view cannot be written.</p></div>
+
+#### view Examples
+
+<div class="field-examples" data-field-example="field-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:dnskey?view=%3Cview%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "view": "<view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-zone">
+<span id="zone"></span><span id="record-dnskey-zone"></span><span id="record:dnskey.zone"></span>
+
+<h3 id="field-zone"><code>zone</code></h3>
+
+<p>The name of the zone in which the record resides. Example: “zone.com”.
+If a view is not specified when searching by zone, the default view is used.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The zone cannot be updated.</p>
+<p>zone cannot be written.</p></div>
+
+#### zone Examples
+
+<div class="field-examples" data-field-example="field-zone">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:dnskey?zone=%3Czone%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:dnskey/<object-reference>",
+  "zone": "<zone>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-301-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-301-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-301-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-301-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-301-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-301-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-301-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-301-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-436-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-436-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-436-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-436-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-436-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-436-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-436-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-436-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-301-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-curl-tab" data-language="curl">
+<div id="tabs-436-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +819,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/record:dnskey?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:dnskey?_return_fields=name%2Cview&_max_results=25"
 ```
 
 </div>
-<div id="tabs-301-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-python-tab" data-language="python">
+<div id="tabs-436-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +834,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/record:dnskey"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name,view", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +848,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-301-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-bash-tab" data-language="bash">
+<div id="tabs-436-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +861,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/record:dnskey?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:dnskey?_return_fields=name%2Cview&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-301-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-301-powershell-tab" data-language="powershell">
+<div id="tabs-436-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-436-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +875,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/record:dnskey?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/record:dnskey?_return_fields=name%2Cview&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +889,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "record:dnskey/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "algorithm": "<algorithm>"
   }
 ]
 ```
@@ -154,342 +928,19 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="record-dnskey-dns-dnskey-record-object">
-
+<h1>record:dnskey : DNS DNSKEY record object.</h1>
 <p>The DNSKEY resource record stores public keys for the DNSSEC authentication
 process. The DNSKEY records are generated automatically when the
 corresponding authoritative zone is signed. The DNSKEY resource record
 object is read-only.</p>
 <p>The DNSKEY resource record is defined in RFC 4034.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to record:dnskey are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a DNS DNSKEY object reference has the following components:</p>
-<blockquote><ul>
-<li><p>The name of the record.</p></li>
-<li><p>The name of the view.</p></li>
-</ul>
-</blockquote>
-<p>Example: record:dnskey/ZG5zLmJpsaG9zdA:us.example.com/default.external</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Scheduling</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name, view</strong>.</p>
-<section id="algorithm">
-<h3>algorithm</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.algorithm">
-algorithm</dt>
-<dd></dd></dl>
 
-<p>The public key encryption algorithm of a DNSKEY Record object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DSA</p></li>
-<li><p>ECDSAP256SHA256</p></li>
-<li><p>ECDSAP384SHA384</p></li>
-<li><p>NSEC3DSA</p></li>
-<li><p>NSEC3RSASHA1</p></li>
-<li><p>RSAMD5</p></li>
-<li><p>RSASHA1</p></li>
-<li><p>RSASHA256</p></li>
-<li><p>RSASHA512</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The algorithm cannot be updated.</p>
-<p>algorithm cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The comment for the record.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment cannot be updated.</p>
-<p>comment cannot be written.</p>
-</section>
-<section id="creation-time">
-<h3>creation_time</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.creation_time">
-creation_time</dt>
-<dd></dd></dl>
 
-<p>The creation time of the record.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The creation_time cannot be updated.</p>
-<p>creation_time cannot be written.</p>
-</section>
-<section id="creator">
-<h3>creator</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.creator">
-creator</dt>
-<dd></dd></dl>
-
-<p>The record creator.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>SYSTEM</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The creator cannot be updated.</p>
-<p>creator cannot be written.</p>
-</section>
-<section id="dns-name">
-<h3>dns_name</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.dns_name">
-dns_name</dt>
-<dd></dd></dl>
-
-<p>Name of a DNSKEY record in punycode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dns_name cannot be updated.</p>
-<p>dns_name cannot be written.</p>
-</section>
-<section id="flags">
-<h3>flags</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.flags">
-flags</dt>
-<dd></dd></dl>
-
-<p>The flags field is a 16-bit unsigned integer. Currently, only two bits of this
-value are used: the least significant bit and bit 7. The other bits are
-reserved for future use and must be zero. If bit 7 is set to 1,
-the key is a DNS zone key. Otherwise, the key is not a zone key and cannot be
-used to verify zone data. The least significant bit indicates
-“secure entry point property”. If it is not zero, the key is a key
-signing key (KSK type). Otherwise, the key type is ZSK.</p>
-<p><strong>Type</strong></p>
-<p>Integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The flags cannot be updated.</p>
-<p>flags cannot be written.</p>
-</section>
-<section id="key-tag">
-<h3>key_tag</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.key_tag">
-key_tag</dt>
-<dd></dd></dl>
-
-<p>The key tag identifying the public key of a DNSKEY Record object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The key_tag cannot be updated.</p>
-<p>key_tag cannot be written.</p>
-</section>
-<section id="last-queried">
-<h3>last_queried</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.last_queried">
-last_queried</dt>
-<dd></dd></dl>
-
-<p>The time of the last DNS query in <a href="/reference/glossary/">Epoch seconds</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_queried cannot be updated.</p>
-<p>last_queried cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of the DNSKEY record in <a href="/reference/glossary/">FQDN</a> format. It has to be the same
-as the zone, where the record resides.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="public-key">
-<h3>public_key</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.public_key">
-public_key</dt>
-<dd></dd></dl>
-
-<p>The public key. The format of the returned value depends on the key
-algorithm.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The public_key cannot be updated.</p>
-<p>public_key cannot be written.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The Time To Live (TTL) value for the record. A <a href="/reference/glossary/">32-bit unsigned integer</a> that represents
-the duration, in seconds, for which the record is valid (cached). Zero
-indicates that the record should not be cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-<p>The ttl cannot be updated.</p>
-<p>ttl cannot be written.</p>
-</section>
-<section id="use-ttl">
-<h3>use_ttl</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.use_ttl">
-use_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The use_ttl cannot be updated.</p>
-<p>use_ttl cannot be written.</p>
-</section>
-<section id="view">
-<h3>view</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.view">
-view</dt>
-<dd></dd></dl>
-
-<p>The name of the DNS View in which the record resides. Example: “external”.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The view is part of the base object.</p>
-<p>The view cannot be updated.</p>
-<p>view cannot be written.</p>
-</section>
-<section id="zone">
-<h3>zone</h3>
-<dl class="wapi attribute">
-<dt id="record:dnskey.zone">
-zone</dt>
-<dd></dd></dl>
-
-<p>The name of the zone in which the record resides. Example: “zone.com”.
-If a view is not specified when searching by zone, the default view is used.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The zone cannot be updated.</p>
-<p>zone cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -611,5 +1062,4 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

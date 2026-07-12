@@ -8,19 +8,20 @@ sourcePath: "objects/threatinsight.insight_allowlist.html"
 permalink: "/reference/objects/threatinsight-insight-allowlist/index.html"
 ---
 
+<span id="module-threatinsight:insight_allowlist"></span><span id="threatinsight-insight-allowlist-threat-insight-allowlist-object"></span>
+
 ## Purpose
 
 The threat insight allowlist object contains trusted domains on which NIOS allows DNS traffic.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/threatinsight:insight_allowlist` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/threatinsight:insight_allowlist` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/threatinsight:insight_allowlist` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,111 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to threatinsight:insight_allowlist are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the threat insight allowlist object reference has
+the following components:</p>
+<ul>
+<li><p>The fully-qualified domain name (FQDN) of the threat insight allowlist</p></li>
+</ul>
+<dl>
+<dt>Example:</dt><dd><p>threatinsight:insight_allowlist/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:allowlist.com</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`version`](#field-version) | String. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-version">
+<span id="version"></span><span id="threatinsight-insight-allowlist-version"></span><span id="threatinsight:insight_allowlist.version"></span>
+
+<h3 id="field-version"><code>version</code></h3>
+
+<p>Allowlist version string.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The version is part of the base object.</p>
+<p>The version cannot be updated.</p>
+<p>version cannot be written.</p></div>
+
+#### version Examples
+
+<div class="field-examples" data-field-example="field-version">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatinsight:insight_allowlist?version=%3Cversion%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatinsight:insight_allowlist/<object-reference>",
+  "version": "<version>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-417-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-417-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-417-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-417-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-417-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-417-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-417-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-417-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-605-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-605-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-605-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-605-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-605-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-605-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-605-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-605-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-417-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-417-curl-tab" data-language="curl">
+<div id="tabs-605-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +147,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/threatinsight:insight_allowlist?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/threatinsight:insight_allowlist?_return_fields=version&_max_results=25"
 ```
 
 </div>
-<div id="tabs-417-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-417-python-tab" data-language="python">
+<div id="tabs-605-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +162,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/threatinsight:insight_allowlist"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "version", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +176,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-417-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-417-bash-tab" data-language="bash">
+<div id="tabs-605-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +189,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/threatinsight:insight_allowlist?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/threatinsight:insight_allowlist?_return_fields=version&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-417-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-417-powershell-tab" data-language="powershell">
+<div id="tabs-605-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-605-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +203,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/threatinsight:insight_allowlist?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/threatinsight:insight_allowlist?_return_fields=version&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +217,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "threatinsight:insight_allowlist/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "version": "<version>"
   }
 ]
 ```
@@ -154,68 +256,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="threatinsight-insight-allowlist-threat-insight-allowlist-object">
-
+<h1>threatinsight:insight_allowlist : Threat insight allowlist object.</h1>
 <p>The threat insight allowlist object contains trusted domains on which
 NIOS allows DNS traffic.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to threatinsight:insight_allowlist are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the threat insight allowlist object reference has
-the following components:</p>
-<ul>
-<li><p>The fully-qualified domain name (FQDN) of the threat insight allowlist</p></li>
-</ul>
-<dl>
-<dt>Example:</dt><dd><p>threatinsight:insight_allowlist/
-ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:allowlist.com</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>version</strong>.</p>
-<section id="version">
-<h3>version</h3>
-<dl class="wapi attribute">
-<dt id="threatinsight:insight_allowlist.version">
-version</dt>
-<dd></dd></dl>
 
-<p>Allowlist version string.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The version is part of the base object.</p>
-<p>The version cannot be updated.</p>
-<p>version cannot be written.</p>
-</section>
-</section>
+
+
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -246,5 +296,4 @@ version</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

@@ -45,6 +45,8 @@
           <a href="../overview/index.html">Overview</a>
           <a href="../authentication/index.html">Authentication</a>
           <a href="../transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../methods/index.html">Methods</a>
+          <a href="../data-formats/index.html">Data Formats</a>
           <a href="./index.html">Errors</a>
           <a href="../pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../object-references/index.html">Object References</a>
@@ -67,7 +69,8 @@
     <h1>Errors and Status Codes</h1>
     <p class="lead">Representative WAPI success and failure responses.</p>
   </header>
-  <p>WAPI returns HTTP status codes for success and failure. Error response bodies are JSON even if a different return format was requested.</p>
+  <h2 id="error-handling">Error Handling</h2>
+<p>WAPI returns HTTP status codes for success and failure. All errors return a status code of 400 or higher. Error response bodies are JSON even if a different return format was requested.</p>
 <table>
 <thead>
 <tr>
@@ -111,6 +114,34 @@
 <td>500</td>
 <td>Server Error</td>
 <td>Appliance-side failure.</td>
+</tr>
+</tbody>
+</table>
+<p>4xx codes refer to errors caused by the request or request data. 5xx codes refer to server or internal errors that are not normally caused by valid client requests.</p>
+<p>The returned message conforms to JSON. The first line of the body contains the text <code>Error</code>, an error type, and an error message. A client that only displays a short error description can show the first returned line.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Error</code></td>
+<td>Error type followed by an explanation after <code>:</code>.</td>
+</tr>
+<tr>
+<td><code>code</code></td>
+<td>Symbolic error code.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>Explanation of the error.</td>
+</tr>
+<tr>
+<td><code>trace</code></td>
+<td>Debug trace from the server, present only when debug is enabled.</td>
 </tr>
 </tbody>
 </table>

@@ -8,19 +8,23 @@ sourcePath: "objects/record.rpz.txt.html"
 permalink: "/reference/objects/record-rpz-txt/index.html"
 ---
 
+<span id="module-record:rpz:txt"></span><span id="record-rpz-txt-response-policy-zone-substitute-txt-record-rule-object"></span>
+
 ## Purpose
 
 An RPZ Substitute (TXT Record) Rule object represents the substitution rule for DNS TXT records.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/record:rpz:txt` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/record:rpz:txt` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/record:rpz:txt` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/record:rpz:txt` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -34,16 +38,642 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `rp_zone`
 - `text`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to record:rpz:txt are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Substitute (TXT Record) Rule object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the record</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: record:rpz:txt/ZG5zLmhvc3RjkuMC4xLg:some.name.com/default</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Permissions</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`rp_zone`](#field-rp-zone) | String. | Required | Yes | Yes | No |
+| [`text`](#field-text) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`zone`](#field-zone) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="record-rpz-txt-comment"></span><span id="record:rpz:txt.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The comment for the record; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:rpz:txt?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="record-rpz-txt-disable"></span><span id="record:rpz:txt.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if the record is disabled or not.
+False means that the record is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="record-rpz-txt-extattrs"></span><span id="record:rpz:txt.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:rpz:txt?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="record-rpz-txt-name"></span><span id="record:rpz:txt.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name for a record in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format.
+This value cannot be in unicode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:rpz:txt?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rp-zone">
+<span id="rp-zone"></span><span id="record-rpz-txt-rp-zone"></span><span id="record:rpz:txt.rp_zone"></span>
+
+<h3 id="field-rp-zone"><code>rp_zone</code></h3>
+
+<p>The name of a response policy zone in which the record resides.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rp_zone Examples
+
+<div class="field-examples" data-field-example="field-rp-zone">
+
+Request body example:
+
+```json
+{
+  "rp_zone": "<rp_zone>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "rp_zone": "<rp_zone>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-text">
+<span id="text"></span><span id="record-rpz-txt-text"></span><span id="record:rpz:txt.text"></span>
+
+<h3 id="field-text"><code>text</code></h3>
+
+<p>Text associated with the record. It can contain up to 255 bytes
+per substring, up to a total of 512 bytes. To enter leading,
+trailing, or embedded spaces in the text, add quotes around the text
+to preserve the spaces.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The text is part of the base object.</p></div>
+
+#### text Examples
+
+<div class="field-examples" data-field-example="field-text">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:rpz:txt?text=%3Ctext%3E
+```
+
+Request body example:
+
+```json
+{
+  "text": "<text>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "text": "<text>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="record-rpz-txt-ttl"></span><span id="record:rpz:txt.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time To Live (TTL) value for record. A <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> that represents
+the duration, in seconds, for which the record is valid (cached). Zero
+indicates that the record should not be cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/record-rpz-txt/#record-rpz-txt-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="record-rpz-txt-use-ttl"></span><span id="record:rpz:txt.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-view">
+<span id="view"></span><span id="record-rpz-txt-view"></span><span id="record:rpz:txt.view"></span>
+
+<h3 id="field-view"><code>view</code></h3>
+
+<p>The name of the DNS View in which the record resides. Example: “external”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | The default DNS view |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default DNS view</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The view is part of the base object.</p></div>
+
+#### view Examples
+
+<div class="field-examples" data-field-example="field-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:rpz:txt?view=%3Cview%3E
+```
+
+Request body example:
+
+```json
+{
+  "view": "<view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "view": "<view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-zone">
+<span id="zone"></span><span id="record-rpz-txt-zone"></span><span id="record:rpz:txt.zone"></span>
+
+<h3 id="field-zone"><code>zone</code></h3>
+
+<p>The name of the zone in which the record resides. Example: “zone.com”.
+If a view is not specified when searching by zone, the default view is used.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The zone cannot be updated.</p>
+<p>zone cannot be written.</p></div>
+
+#### zone Examples
+
+<div class="field-examples" data-field-example="field-zone">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:rpz:txt?zone=%3Czone%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:rpz:txt/<object-reference>",
+  "zone": "<zone>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-351-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-351-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-351-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-351-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-351-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-351-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-351-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-351-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-509-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-509-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-509-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-509-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-509-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-509-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-509-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-509-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-351-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-351-curl-tab" data-language="curl">
+<div id="tabs-509-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-509-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -53,11 +683,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/record:rpz:txt?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:rpz:txt?_return_fields=name%2Ctext%2Cview&_max_results=25"
 ```
 
 </div>
-<div id="tabs-351-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-351-python-tab" data-language="python">
+<div id="tabs-509-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-509-python-tab" data-language="python">
 
 ```python
 import os
@@ -68,7 +698,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/record:rpz:txt"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name,text,view", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -82,7 +712,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-351-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-351-bash-tab" data-language="bash">
+<div id="tabs-509-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-509-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -95,13 +725,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/record:rpz:txt?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:rpz:txt?_return_fields=name%2Ctext%2Cview&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-351-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-351-powershell-tab" data-language="powershell">
+<div id="tabs-509-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-509-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -109,7 +739,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/record:rpz:txt?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/record:rpz:txt?_return_fields=name%2Ctext%2Cview&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -123,16 +753,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-352-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-352-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-352-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-352-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-352-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-352-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-352-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-352-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-510-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-510-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-510-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-510-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-510-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-510-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-510-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-510-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-352-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-352-curl-tab" data-language="curl">
+<div id="tabs-510-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-510-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -145,7 +775,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-352-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-352-python-tab" data-language="python">
+<div id="tabs-510-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-510-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +798,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-352-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-352-bash-tab" data-language="bash">
+<div id="tabs-510-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-510-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +815,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-352-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-352-powershell-tab" data-language="powershell">
+<div id="tabs-510-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-510-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -206,15 +836,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-511-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-511-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-511-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-511-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-511-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-511-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-511-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-511-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-511-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-511-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "disable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-511-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-511-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "disable": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-511-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-511-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "disable": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-511-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-511-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "disable": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "record:rpz:txt/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -235,259 +937,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="record-rpz-txt-response-policy-zone-substitute-txt-record-rule-object">
-
+<h1>record:rpz:txt : Response Policy Zone Substitute TXT Record Rule object.</h1>
 <p>An RPZ Substitute (TXT Record) Rule object represents the substitution rule
 for DNS TXT records.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to record:rpz:txt are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Substitute (TXT Record) Rule object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the record</p></li>
-<li><p>Name of the view</p></li>
-</ul>
-</blockquote>
-<p>Example: record:rpz:txt/ZG5zLmhvc3RjkuMC4xLg:some.name.com/default</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Permissions</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name, text, view</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>rp_zone</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>text</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The comment for the record; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>Determines if the record is disabled or not.
-False means that the record is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name for a record in <a href="/reference/glossary/">FQDN</a> format.
-This value cannot be in unicode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="rp-zone">
-<h3>rp_zone</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.rp_zone">
-rp_zone</dt>
-<dd></dd></dl>
-
-<p>The name of a response policy zone in which the record resides.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="text">
-<h3>text</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.text">
-text</dt>
-<dd></dd></dl>
-
-<p>Text associated with the record. It can contain up to 255 bytes
-per substring, up to a total of 512 bytes. To enter leading,
-trailing, or embedded spaces in the text, add quotes around the text
-to preserve the spaces.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The text is part of the base object.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The Time To Live (TTL) value for record. A <a href="/reference/glossary/">32-bit unsigned integer</a> that represents
-the duration, in seconds, for which the record is valid (cached). Zero
-indicates that the record should not be cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-ttl">
-<h3>use_ttl</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.use_ttl">
-use_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="view">
-<h3>view</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.view">
-view</dt>
-<dd></dd></dl>
-
-<p>The name of the DNS View in which the record resides. Example: “external”.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default DNS view</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The view is part of the base object.</p>
-</section>
-<section id="zone">
-<h3>zone</h3>
-<dl class="wapi attribute">
-<dt id="record:rpz:txt.zone">
-zone</dt>
-<dd></dd></dl>
-
-<p>The name of the zone in which the record resides. Example: “zone.com”.
-If a view is not specified when searching by zone, the default view is used.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The zone cannot be updated.</p>
-<p>zone cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -581,5 +1040,4 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

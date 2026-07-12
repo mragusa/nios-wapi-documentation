@@ -8,19 +8,21 @@ sourcePath: "objects/userprofile.html"
 permalink: "/reference/objects/userprofile/index.html"
 ---
 
+<span id="module-userprofile"></span><span id="userprofile-user-profile-object"></span>
+
 ## Purpose
 
 The user profile of the admin who has logged in.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/userprofile` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/userprofile` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/userprofile` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,957 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to userprofile are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the userprofile object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the user who has logged in.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>userprofile/Li51c2VyX3Byb2ZpbGUkMjI:admin</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`active_dashboard_type`](#field-active-dashboard-type) | String. Valid values are: INFO TASK | Optional/conditional | Yes | Yes | No |
+| [`admin_group`](#field-admin-group) | String. | Optional/conditional | Yes | No | No |
+| [`days_to_expire`](#field-days-to-expire) | Integer. | Optional/conditional | Yes | No | No |
+| [`email`](#field-email) | String. | Optional/conditional | Yes | Yes | No |
+| [`global_search_on_ea`](#field-global-search-on-ea) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`global_search_on_ni_data`](#field-global-search-on-ni-data) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`grid_admin_groups`](#field-grid-admin-groups) | String array. | Optional/conditional | Yes | No | No |
+| [`last_login`](#field-last-login) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`lb_tree_nodes_at_gen_level`](#field-lb-tree-nodes-at-gen-level) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`lb_tree_nodes_at_last_level`](#field-lb-tree-nodes-at-last-level) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`max_count_widgets`](#field-max-count-widgets) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`old_password`](#field-old-password) | String. | Optional/conditional | No | Yes | No |
+| [`password`](#field-password) | String. | Optional/conditional | No | Yes | No |
+| [`table_size`](#field-table-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | Yes | No |
+| [`use_time_zone`](#field-use-time-zone) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`user_type`](#field-user-type) | String. Valid values are: LOCAL REMOTE | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-active-dashboard-type">
+<span id="active-dashboard-type"></span><span id="userprofile-active-dashboard-type"></span><span id="userprofile.active_dashboard_type"></span>
+
+<h3 id="field-active-dashboard-type"><code>active_dashboard_type</code></h3>
+
+<p>Determines the active dashboard type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: INFO TASK |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### active_dashboard_type Examples
+
+<div class="field-examples" data-field-example="field-active-dashboard-type">
+
+Request body example:
+
+```json
+{
+  "active_dashboard_type": "<active_dashboard_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "active_dashboard_type": "<active_dashboard_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-admin-group">
+<span id="admin-group"></span><span id="userprofile-admin-group"></span><span id="userprofile.admin_group"></span>
+
+<h3 id="field-admin-group"><code>admin_group</code></h3>
+
+<p>The Admin Group object to which the admin belongs.
+An admin user can belong to only one admin group at a time.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The admin_group cannot be updated.</p>
+<p>admin_group cannot be written.</p></div>
+
+#### admin_group Examples
+
+<div class="field-examples" data-field-example="field-admin-group">
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "admin_group": "<admin_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-days-to-expire">
+<span id="days-to-expire"></span><span id="userprofile-days-to-expire"></span><span id="userprofile.days_to_expire"></span>
+
+<h3 id="field-days-to-expire"><code>days_to_expire</code></h3>
+
+<p>The number of days left before the admin’s password expires.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The days_to_expire cannot be updated.</p>
+<p>days_to_expire cannot be written.</p></div>
+
+#### days_to_expire Examples
+
+<div class="field-examples" data-field-example="field-days-to-expire">
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "days_to_expire": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-email">
+<span id="email"></span><span id="userprofile-email"></span><span id="userprofile.email"></span>
+
+<h3 id="field-email"><code>email</code></h3>
+
+<p>The email address of the admin.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### email Examples
+
+<div class="field-examples" data-field-example="field-email">
+
+Request body example:
+
+```json
+{
+  "email": "<email>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "email": "<email>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-global-search-on-ea">
+<span id="global-search-on-ea"></span><span id="userprofile-global-search-on-ea"></span><span id="userprofile.global_search_on_ea"></span>
+
+<h3 id="field-global-search-on-ea"><code>global_search_on_ea</code></h3>
+
+<p>Determines if extensible attribute values will be returned by
+global search or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### global_search_on_ea Examples
+
+<div class="field-examples" data-field-example="field-global-search-on-ea">
+
+Request body example:
+
+```json
+{
+  "global_search_on_ea": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "global_search_on_ea": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-global-search-on-ni-data">
+<span id="global-search-on-ni-data"></span><span id="userprofile-global-search-on-ni-data"></span><span id="userprofile.global_search_on_ni_data"></span>
+
+<h3 id="field-global-search-on-ni-data"><code>global_search_on_ni_data</code></h3>
+
+<p>Determines if global search will search for network insight
+devices and interfaces or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### global_search_on_ni_data Examples
+
+<div class="field-examples" data-field-example="field-global-search-on-ni-data">
+
+Request body example:
+
+```json
+{
+  "global_search_on_ni_data": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "global_search_on_ni_data": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-grid-admin-groups">
+<span id="grid-admin-groups"></span><span id="userprofile-grid-admin-groups"></span><span id="userprofile.grid_admin_groups"></span>
+
+<h3 id="field-grid-admin-groups"><code>grid_admin_groups</code></h3>
+
+<p>List of Admin Group objects that the current user is mapped to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The grid_admin_groups cannot be updated.</p>
+<p>grid_admin_groups cannot be written.</p></div>
+
+#### grid_admin_groups Examples
+
+<div class="field-examples" data-field-example="field-grid-admin-groups">
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "grid_admin_groups": ["<grid_admin_groups>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-login">
+<span id="last-login"></span><span id="userprofile-last-login"></span><span id="userprofile.last_login"></span>
+
+<h3 id="field-last-login"><code>last_login</code></h3>
+
+<p>The timestamp when the admin last logged in.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_login cannot be updated.</p>
+<p>last_login cannot be written.</p></div>
+
+#### last_login Examples
+
+<div class="field-examples" data-field-example="field-last-login">
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "last_login": "<last_login>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lb-tree-nodes-at-gen-level">
+<span id="lb-tree-nodes-at-gen-level"></span><span id="userprofile-lb-tree-nodes-at-gen-level"></span><span id="userprofile.lb_tree_nodes_at_gen_level"></span>
+
+<h3 id="field-lb-tree-nodes-at-gen-level"><code>lb_tree_nodes_at_gen_level</code></h3>
+
+<p>Determines how many nodes are displayed at generation levels.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lb_tree_nodes_at_gen_level Examples
+
+<div class="field-examples" data-field-example="field-lb-tree-nodes-at-gen-level">
+
+Request body example:
+
+```json
+{
+  "lb_tree_nodes_at_gen_level": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "lb_tree_nodes_at_gen_level": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lb-tree-nodes-at-last-level">
+<span id="lb-tree-nodes-at-last-level"></span><span id="userprofile-lb-tree-nodes-at-last-level"></span><span id="userprofile.lb_tree_nodes_at_last_level"></span>
+
+<h3 id="field-lb-tree-nodes-at-last-level"><code>lb_tree_nodes_at_last_level</code></h3>
+
+<p>Determines how many nodes are displayed at the last level.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lb_tree_nodes_at_last_level Examples
+
+<div class="field-examples" data-field-example="field-lb-tree-nodes-at-last-level">
+
+Request body example:
+
+```json
+{
+  "lb_tree_nodes_at_last_level": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "lb_tree_nodes_at_last_level": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-max-count-widgets">
+<span id="max-count-widgets"></span><span id="userprofile-max-count-widgets"></span><span id="userprofile.max_count_widgets"></span>
+
+<h3 id="field-max-count-widgets"><code>max_count_widgets</code></h3>
+
+<p>The maximum count of widgets that can be added to one dashboard.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### max_count_widgets Examples
+
+<div class="field-examples" data-field-example="field-max-count-widgets">
+
+Request body example:
+
+```json
+{
+  "max_count_widgets": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "max_count_widgets": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="userprofile-name"></span><span id="userprofile.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The admin name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-old-password">
+<span id="old-password"></span><span id="userprofile-old-password"></span><span id="userprofile.old_password"></span>
+
+<h3 id="field-old-password"><code>old_password</code></h3>
+
+<p>The current password that will be replaced by a new password.
+To change a password in the database, you must provide both the
+current and new password values. This is a write-only attribute.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>old_password is not readable.</p></div>
+
+#### old_password Examples
+
+<div class="field-examples" data-field-example="field-old-password">
+
+Request body example:
+
+```json
+{
+  "old_password": "<old_password>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-password">
+<span id="password"></span><span id="userprofile-password"></span><span id="userprofile.password"></span>
+
+<h3 id="field-password"><code>password</code></h3>
+
+<p>The new password of the admin. To change a password in the database,
+you must provide both the current and new password values.
+This is a write-only attribute.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>password is not readable.</p></div>
+
+#### password Examples
+
+<div class="field-examples" data-field-example="field-password">
+
+Request body example:
+
+```json
+{
+  "password": "<password>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-table-size">
+<span id="table-size"></span><span id="userprofile-table-size"></span><span id="userprofile.table_size"></span>
+
+<h3 id="field-table-size"><code>table_size</code></h3>
+
+<p>The number of lines of data a table or a single list view can contain.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### table_size Examples
+
+<div class="field-examples" data-field-example="field-table-size">
+
+Request body example:
+
+```json
+{
+  "table_size": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "table_size": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-time-zone">
+<span id="time-zone"></span><span id="userprofile-time-zone"></span><span id="userprofile.time_zone"></span>
+
+<h3 id="field-time-zone"><code>time_zone</code></h3>
+
+<p>The time zone of the admin user.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | Empty value |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>Empty value</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>time_zone is associated with the field <a href="/reference/objects/userprofile/#userprofile-use-time-zone">use_time_zone</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### time_zone Examples
+
+<div class="field-examples" data-field-example="field-time-zone">
+
+Request body example:
+
+```json
+{
+  "time_zone": "2026-01-01T00:00:00Z"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "time_zone": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-time-zone">
+<span id="use-time-zone"></span><span id="userprofile-use-time-zone"></span><span id="userprofile.use_time_zone"></span>
+
+<h3 id="field-use-time-zone"><code>use_time_zone</code></h3>
+
+<p>Use flag for: time_zone</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_time_zone Examples
+
+<div class="field-examples" data-field-example="field-use-time-zone">
+
+Request body example:
+
+```json
+{
+  "use_time_zone": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "use_time_zone": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-user-type">
+<span id="user-type"></span><span id="userprofile-user-type"></span><span id="userprofile.user_type"></span>
+
+<h3 id="field-user-type"><code>user_type</code></h3>
+
+<p>The admin type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: LOCAL REMOTE |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The user_type cannot be updated.</p>
+<p>user_type cannot be written.</p></div>
+
+#### user_type Examples
+
+<div class="field-examples" data-field-example="field-user-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "userprofile/<object-reference>",
+  "user_type": "<user_type>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-433-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-433-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-433-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-433-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-433-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-433-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-433-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-433-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-628-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-628-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-628-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-628-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-628-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-628-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-628-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-628-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-433-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-curl-tab" data-language="curl">
+<div id="tabs-628-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-628-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +994,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/userprofile?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/userprofile?_return_fields=name&_max_results=25"
 ```
 
 </div>
-<div id="tabs-433-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-python-tab" data-language="python">
+<div id="tabs-628-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-628-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +1009,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/userprofile"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +1023,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-433-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-bash-tab" data-language="bash">
+<div id="tabs-628-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-628-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +1036,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/userprofile?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/userprofile?_return_fields=name&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-433-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-433-powershell-tab" data-language="powershell">
+<div id="tabs-628-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-628-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +1050,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/userprofile?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/userprofile?_return_fields=name&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +1064,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-629-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-629-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-629-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-629-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-629-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-629-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-629-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-629-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-629-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-629-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "active_dashboard_type": "<active_dashboard_type>",   "email": "<email>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-629-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-629-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "active_dashboard_type": "<active_dashboard_type>",
+  "email": "<email>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-629-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-629-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "active_dashboard_type": "<active_dashboard_type>",   "email": "<email>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-629-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-629-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "active_dashboard_type": "<active_dashboard_type>",
+  "email": "<email>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "userprofile/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "active_dashboard_type": "<active_dashboard_type>"
   }
 ]
 ```
@@ -154,351 +1169,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="userprofile-user-profile-object">
-
+<h1>userprofile : User profile object.</h1>
 <p>The user profile of the admin who has logged in.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to userprofile are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the userprofile object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of the user who has logged in.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>userprofile/Li51c2VyX3Byb2ZpbGUkMjI:admin</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name</strong>.</p>
-<section id="active-dashboard-type">
-<h3>active_dashboard_type</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.active_dashboard_type">
-active_dashboard_type</dt>
-<dd></dd></dl>
 
-<p>Determines the active dashboard type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>INFO</p></li>
-<li><p>TASK</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="admin-group">
-<h3>admin_group</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.admin_group">
-admin_group</dt>
-<dd></dd></dl>
 
-<p>The Admin Group object to which the admin belongs.
-An admin user can belong to only one admin group at a time.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The admin_group cannot be updated.</p>
-<p>admin_group cannot be written.</p>
-</section>
-<section id="days-to-expire">
-<h3>days_to_expire</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.days_to_expire">
-days_to_expire</dt>
-<dd></dd></dl>
 
-<p>The number of days left before the admin’s password expires.</p>
-<p><strong>Type</strong></p>
-<p>Integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The days_to_expire cannot be updated.</p>
-<p>days_to_expire cannot be written.</p>
-</section>
-<section id="email">
-<h3>email</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.email">
-email</dt>
-<dd></dd></dl>
-
-<p>The email address of the admin.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="global-search-on-ea">
-<h3>global_search_on_ea</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.global_search_on_ea">
-global_search_on_ea</dt>
-<dd></dd></dl>
-
-<p>Determines if extensible attribute values will be returned by
-global search or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="global-search-on-ni-data">
-<h3>global_search_on_ni_data</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.global_search_on_ni_data">
-global_search_on_ni_data</dt>
-<dd></dd></dl>
-
-<p>Determines if global search will search for network insight
-devices and interfaces or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="grid-admin-groups">
-<h3>grid_admin_groups</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.grid_admin_groups">
-grid_admin_groups</dt>
-<dd></dd></dl>
-
-<p>List of Admin Group objects that the current user is mapped to.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The grid_admin_groups cannot be updated.</p>
-<p>grid_admin_groups cannot be written.</p>
-</section>
-<section id="last-login">
-<h3>last_login</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.last_login">
-last_login</dt>
-<dd></dd></dl>
-
-<p>The timestamp when the admin last logged in.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_login cannot be updated.</p>
-<p>last_login cannot be written.</p>
-</section>
-<section id="lb-tree-nodes-at-gen-level">
-<h3>lb_tree_nodes_at_gen_level</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.lb_tree_nodes_at_gen_level">
-lb_tree_nodes_at_gen_level</dt>
-<dd></dd></dl>
-
-<p>Determines how many nodes are displayed at generation levels.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="lb-tree-nodes-at-last-level">
-<h3>lb_tree_nodes_at_last_level</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.lb_tree_nodes_at_last_level">
-lb_tree_nodes_at_last_level</dt>
-<dd></dd></dl>
-
-<p>Determines how many nodes are displayed at the last level.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="max-count-widgets">
-<h3>max_count_widgets</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.max_count_widgets">
-max_count_widgets</dt>
-<dd></dd></dl>
-
-<p>The maximum count of widgets that can be added to one dashboard.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The admin name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="old-password">
-<h3>old_password</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.old_password">
-old_password</dt>
-<dd></dd></dl>
-
-<p>The current password that will be replaced by a new password.
-To change a password in the database, you must provide both the
-current and new password values. This is a write-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>old_password is not readable.</p>
-</section>
-<section id="password">
-<h3>password</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.password">
-password</dt>
-<dd></dd></dl>
-
-<p>The new password of the admin. To change a password in the database,
-you must provide both the current and new password values.
-This is a write-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>password is not readable.</p>
-</section>
-<section id="table-size">
-<h3>table_size</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.table_size">
-table_size</dt>
-<dd></dd></dl>
-
-<p>The number of lines of data a table or a single list view can contain.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="time-zone">
-<h3>time_zone</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.time_zone">
-time_zone</dt>
-<dd></dd></dl>
-
-<p>The time zone of the admin user.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>Empty value</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>time_zone is associated with the field <a href="#legacy-link">use_time_zone</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-time-zone">
-<h3>use_time_zone</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.use_time_zone">
-use_time_zone</dt>
-<dd></dd></dl>
-
-<p>Use flag for: time_zone</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="user-type">
-<h3>user_type</h3>
-<dl class="wapi attribute">
-<dt id="userprofile.user_type">
-user_type</dt>
-<dd></dd></dl>
-
-<p>The admin type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>LOCAL</p></li>
-<li><p>REMOTE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The user_type cannot be updated.</p>
-<p>user_type cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -648,5 +1327,4 @@ user_type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

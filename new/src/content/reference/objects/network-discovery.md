@@ -8,19 +8,19 @@ sourcePath: "objects/network_discovery.html"
 permalink: "/reference/objects/network-discovery/index.html"
 ---
 
+<span id="module-network_discovery"></span><span id="network-discovery-network-discovery-object"></span>
+
 ## Purpose
 
 This object can be used to control the network discovery process.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/network_discovery` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/network_discovery` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| None documented | Not applicable | The legacy reference does not document standard REST operations for this object. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,46 +32,82 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+The legacy reference does not document object member fields for this object.
+
+## Examples
+
+### Read Or Search Example
+
+This object does not support standard read/search operations in the legacy reference.
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+### Function Call Example
+
+This object exposes function calls rather than standard CRUD operations. The example calls `clear_discovery_data`; replace placeholder values with the function-specific input documented below.
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-242-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-242-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-242-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-242-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-242-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-242-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-242-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-242-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-346-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-346-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-346-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-346-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-346-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-346-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-346-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-346-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-242-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-242-curl-tab" data-language="curl">
+<div id="tabs-346-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-346-curl-tab" data-language="curl">
 
 ```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/network_discovery?_return_fields%2B=comment&_max_results=25"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data '{   "ip_address": "<ip_address>",   "network": "<network>",   "network_view": "<network_view>",   "scope": "<scope>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/network_discovery?_function=clear_discovery_data"
 ```
 
 </div>
-<div id="tabs-242-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-242-python-tab" data-language="python">
+<div id="tabs-346-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-346-python-tab" data-language="python">
 
 ```python
 import os
 import requests
 
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+payload = {
+  "ip_address": "<ip_address>",
+  "network": "<network>",
+  "network_view": "<network_view>",
+  "scope": "<scope>"
+}
 
-url = f"https://{host}/wapi/v2.13.7/network_discovery"
-params = {"_return_fields+": "comment", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/network_discovery?_function=clear_discovery_data",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
     headers={"Accept": "application/json"},
     timeout=30,
 )
@@ -80,63 +116,44 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-242-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-242-bash-tab" data-language="bash">
+<div id="tabs-346-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-346-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+payload='{   "ip_address": "<ip_address>",   "network": "<network>",   "network_view": "<network_view>",   "scope": "<scope>" }'
 
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/network_discovery?_return_fields%2B=comment&_max_results=25")
-
-printf '%s\n' "$response"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/network_discovery?_function=clear_discovery_data"
 ```
 
 </div>
-<div id="tabs-242-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-242-powershell-tab" data-language="powershell">
+<div id="tabs-346-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-346-powershell-tab" data-language="powershell">
 
 ```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
+$Body = @'
+{
+  "ip_address": "<ip_address>",
+  "network": "<network>",
+  "network_view": "<network_view>",
+  "scope": "<scope>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/network_discovery?_function=clear_discovery_data"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/network_discovery?_return_fields%2B=comment&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
 ```
 
 </div>
 </div>
 
-## Create Example
-
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
-
-```json
-[
-  {
-    "_ref": "network_discovery/<object-reference>",
-    "comment": "Example object returned by WAPI"
-  }
-]
-```
+The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
 
 ## Error Guidance
 
@@ -154,40 +171,19 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="network-discovery-network-discovery-object">
-
+<h1>network_discovery : Network discovery object.</h1>
 <p>This object can be used to control the network discovery process.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>This object cannot be retrieved from the appliance, hence it does not
-support references.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Read (retrieve)</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>The object does not support any fields.</p>
-</section>
+
+
+
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="clear-discovery-data">
-<h3>clear_discovery_data</h3>
+<a id="network-discovery-clear-discovery-data"></a><h3>clear_discovery_data</h3>
 <dl>
 <dt>Reset the discovery data on all discovered or converted</dt><dd><p>objects.</p>
 </dd>
@@ -217,6 +213,5 @@ VDiscoveryTask containing the IP objects to be cleared. This
 parameter is mandatory if scope is ‘VDISCOVERY_TASK’.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>None</strong></p>
-</section>
 </section>
 </section>

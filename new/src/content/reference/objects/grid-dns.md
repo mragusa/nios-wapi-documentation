@@ -8,19 +8,21 @@ sourcePath: "objects/grid.dns.html"
 permalink: "/reference/objects/grid-dns/index.html"
 ---
 
+<span id="module-grid:dns"></span><span id="grid-dns-grid-dns-properties-object"></span>
+
 ## Purpose
 
 This object supports DNS service management and configuration such as time-to-live (TTL) settings, zone transfers, queries, root name servers, dynamic updates, sort lists, Transaction Signatures (TSIG) for DNS and others, all at the grid level. The service configurations of a grid are inherited by all members, zones, and networks unless you specifically override them for selected members, zones, and networks. For this reason, it is recommended that you configure services at the grid level before configuring member, zone and network services.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid:dns` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid:dns` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/grid:dns` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,154 +34,20 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
 
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-151-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-151-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-151-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-151-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-151-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-151-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-151-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-151-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-151-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-curl-tab" data-language="curl">
+## Object References
 
-```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:dns?_return_fields%2B=comment&_max_results=25"
-```
-
-</div>
-<div id="tabs-151-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-python-tab" data-language="python">
-
-```python
-import os
-import requests
-
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
-
-url = f"https://{host}/wapi/v2.13.7/grid:dns"
-params = {"_return_fields+": "comment", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
-
-</div>
-<div id="tabs-151-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:dns?_return_fields%2B=comment&_max_results=25")
-
-printf '%s\n' "$response"
-```
-
-</div>
-<div id="tabs-151-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-powershell-tab" data-language="powershell">
-
-```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
-$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
-
-$Uri = "https://$HostName/wapi/v2.13.7/grid:dns?_return_fields%2B=comment&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
-```
-
-</div>
-</div>
-
-## Create Example
-
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
-
-## Success Response
-
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
-
-```json
-[
-  {
-    "_ref": "grid:dns/<object-reference>",
-    "comment": "Example object returned by WAPI"
-  }
-]
-```
-
-## Error Guidance
-
-| Status | Common Cause | Action |
-|---|---|---|
-| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
-| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
-| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
-| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
-| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
-
-## Pagination, Filtering, And Return Fields
-
-Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
-
-## Object Reference Handling
-
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
-
-## Migrated Reference
-
-<section id="grid-dns-grid-dns-properties-object">
-
-<p>This object supports DNS service management and configuration such as
-time-to-live (TTL) settings, zone transfers, queries, root name servers,
-dynamic updates, sort lists, Transaction Signatures (TSIG) for DNS and
-others, all at the grid level. The service configurations of a grid are
-inherited by all members, zones, and networks unless you specifically
-override them for selected members, zones, and networks. For this reason,
-it is recommended that you configure services at the grid level before
-configuring member, zone and network services.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:dns are <a href="/getting-started/overview/">object references</a>.
+<p>References to grid:dns are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Grid DNS properties object reference has the following
 components:</p>
 <ul>
 <li><p>The name of the Infoblox Grid to which the DNS properties apply.</p></li>
 </ul>
 <p>Example: grid:dns/ZG5zLm5ldHdvcmtfdmlldyQxMTk:Infoblox</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
+
+## Restrictions
+
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -189,164 +57,611 @@ components:</p>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<section id="add-client-ip-mac-options">
-<h3>add_client_ip_mac_options</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.add_client_ip_mac_options">
-add_client_ip_mac_options</dt>
-<dd></dd></dl>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`add_client_ip_mac_options`](#field-add-client-ip-mac-options) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`allow_bulkhost_ddns`](#field-allow-bulkhost-ddns) | String. Valid values are: REFUSAL SUCCESS | Optional/conditional | Yes | Yes | No |
+| [`allow_gss_tsig_zone_updates`](#field-allow-gss-tsig-zone-updates) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`allow_query`](#field-allow-query) | One of the following: Address ac struct, TSIG ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`allow_recursive_query`](#field-allow-recursive-query) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`allow_transfer`](#field-allow-transfer) | One of the following: Address ac struct, TSIG ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`allow_update`](#field-allow-update) | One of the following: Address ac struct, TSIG ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`anonymize_response_logging`](#field-anonymize-response-logging) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`attack_mitigation`](#field-attack-mitigation) | A/An DNS Attack Mitigation object struct. | Optional/conditional | Yes | Yes | No |
+| [`auto_blackhole`](#field-auto-blackhole) | A/An DNS Auto Blackhole settings struct. | Optional/conditional | Yes | Yes | No |
+| [`bind_check_names_policy`](#field-bind-check-names-policy) | String. Valid values are: FAIL WARN | Optional/conditional | Yes | Yes | No |
+| [`bind_hostname_directive`](#field-bind-hostname-directive) | String. Valid values are: HOSTNAME NONE | Optional/conditional | Yes | Yes | No |
+| [`blackhole_list`](#field-blackhole-list) | One of the following: Address ac struct, TSIG ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`blacklist_action`](#field-blacklist-action) | String. Valid values are: REDIRECT REFUSE | Optional/conditional | Yes | Yes | No |
+| [`blacklist_log_query`](#field-blacklist-log-query) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`blacklist_redirect_addresses`](#field-blacklist-redirect-addresses) | String array. | Optional/conditional | Yes | Yes | No |
+| [`blacklist_redirect_ttl`](#field-blacklist-redirect-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`blacklist_rulesets`](#field-blacklist-rulesets) | String array. | Optional/conditional | Yes | Yes | No |
+| [`bulk_host_name_templates`](#field-bulk-host-name-templates) | A/An bulkhostnametemplate object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`capture_dns_queries_on_all_domains`](#field-capture-dns-queries-on-all-domains) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`check_names_for_ddns_and_zone_transfer`](#field-check-names-for-ddns-and-zone-transfer) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`client_subnet_domains`](#field-client-subnet-domains) | A/An The client subnet domain structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`client_subnet_ipv4_prefix_length`](#field-client-subnet-ipv4-prefix-length) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`client_subnet_ipv6_prefix_length`](#field-client-subnet-ipv6-prefix-length) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`copy_client_ip_mac_options`](#field-copy-client-ip-mac-options) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`copy_xfer_to_notify`](#field-copy-xfer-to-notify) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`custom_root_name_servers`](#field-custom-root-name-servers) | A/An External Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`ddns_force_creation_timestamp_update`](#field-ddns-force-creation-timestamp-update) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_principal_group`](#field-ddns-principal-group) | String. | Optional/conditional | Yes | Yes | No |
+| [`ddns_principal_tracking`](#field-ddns-principal-tracking) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_restrict_patterns`](#field-ddns-restrict-patterns) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_restrict_patterns_list`](#field-ddns-restrict-patterns-list) | String array. | Optional/conditional | Yes | Yes | No |
+| [`ddns_restrict_protected`](#field-ddns-restrict-protected) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_restrict_secure`](#field-ddns-restrict-secure) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_restrict_static`](#field-ddns-restrict-static) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`default_bulk_host_name_template`](#field-default-bulk-host-name-template) | String. | Optional/conditional | Yes | Yes | No |
+| [`default_ttl`](#field-default-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`disable_edns`](#field-disable-edns) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dns64_groups`](#field-dns64-groups) | String array. | Optional/conditional | Yes | Yes | No |
+| [`dns_cache_acceleration_ttl`](#field-dns-cache-acceleration-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`dns_health_check_anycast_control`](#field-dns-health-check-anycast-control) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dns_health_check_domain_list`](#field-dns-health-check-domain-list) | String array. | Optional/conditional | Yes | Yes | No |
+| [`dns_health_check_interval`](#field-dns-health-check-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`dns_health_check_recursion_flag`](#field-dns-health-check-recursion-flag) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dns_health_check_retries`](#field-dns-health-check-retries) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`dns_health_check_timeout`](#field-dns-health-check-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`dns_query_capture_file_time_limit`](#field-dns-query-capture-file-time-limit) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_blacklist_enabled`](#field-dnssec-blacklist-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_dns64_enabled`](#field-dnssec-dns64-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_enabled`](#field-dnssec-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_expired_signatures_enabled`](#field-dnssec-expired-signatures-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_key_params`](#field-dnssec-key-params) | A/An DNSSEC Key parameters struct. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_negative_trust_anchors`](#field-dnssec-negative-trust-anchors) | String array. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_nxdomain_enabled`](#field-dnssec-nxdomain-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_rpz_enabled`](#field-dnssec-rpz-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_trusted_keys`](#field-dnssec-trusted-keys) | A/An DNSSEC Trusted Key struct array. | Optional/conditional | Yes | Yes | No |
+| [`dnssec_validation_enabled`](#field-dnssec-validation-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dnstap_setting`](#field-dnstap-setting) | A/An DNSTAP Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`domains_to_capture_dns_queries`](#field-domains-to-capture-dns-queries) | String array. | Optional/conditional | Yes | Yes | No |
+| [`dtc_dns_queries_specific_behavior`](#field-dtc-dns-queries-specific-behavior) | String. Valid values are: DNS_RESPONSE_IF_NO_DTC DROP_LBDN_MATCHED_QUERY DTC_RESPONSE_ANYWAY | Optional/conditional | Yes | Yes | No |
+| [`dtc_dnssec_mode`](#field-dtc-dnssec-mode) | String. Valid values are: SIGNED UNSIGNED | Optional/conditional | Yes | Yes | No |
+| [`dtc_edns_prefer_client_subnet`](#field-dtc-edns-prefer-client-subnet) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dtc_scheduled_backup`](#field-dtc-scheduled-backup) | A/An Scheduled backup settings struct. | Optional/conditional | Yes | Yes | No |
+| [`dtc_topology_ea_list`](#field-dtc-topology-ea-list) | String array. | Optional/conditional | Yes | Yes | No |
+| [`edns_udp_size`](#field-edns-udp-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`email`](#field-email) | String. | Optional/conditional | Yes | Yes | No |
+| [`enable_blackhole`](#field-enable-blackhole) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_blacklist`](#field-enable-blacklist) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_capture_dns_queries`](#field-enable-capture-dns-queries) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_capture_dns_responses`](#field-enable-capture-dns-responses) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_client_subnet_forwarding`](#field-enable-client-subnet-forwarding) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_client_subnet_recursive`](#field-enable-client-subnet-recursive) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_delete_associated_ptr`](#field-enable-delete-associated-ptr) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_dns64`](#field-enable-dns64) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_dns_health_check`](#field-enable-dns-health-check) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_dnstap_queries`](#field-enable-dnstap-queries) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_dnstap_responses`](#field-enable-dnstap-responses) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_dnstap_violations_tls`](#field-enable-dnstap-violations-tls) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_excluded_domain_names`](#field-enable-excluded-domain-names) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_fixed_rrset_order_fqdns`](#field-enable-fixed-rrset-order-fqdns) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_ftc`](#field-enable-ftc) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_gss_tsig`](#field-enable-gss-tsig) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_host_rrset_order`](#field-enable-host-rrset-order) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_hsm_signing`](#field-enable-hsm-signing) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_notify_source_port`](#field-enable-notify-source-port) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_query_rewrite`](#field-enable-query-rewrite) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_query_source_port`](#field-enable-query-source-port) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`excluded_domain_names`](#field-excluded-domain-names) | String array. | Optional/conditional | Yes | Yes | No |
+| [`expire_after`](#field-expire-after) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`file_transfer_setting`](#field-file-transfer-setting) | A/An File Transfer Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`filter_aaaa`](#field-filter-aaaa) | String. Valid values are: BREAK_DNSSEC NO YES | Optional/conditional | Yes | Yes | No |
+| [`filter_aaaa_list`](#field-filter-aaaa-list) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`fixed_rrset_order_fqdns`](#field-fixed-rrset-order-fqdns) | A/An Fixed RRset order FQDN struct array. | Optional/conditional | Yes | Yes | No |
+| [`forward_only`](#field-forward-only) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`forward_updates`](#field-forward-updates) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`forwarders`](#field-forwarders) | String array. | Optional/conditional | Yes | Yes | No |
+| [`ftc_expired_record_timeout`](#field-ftc-expired-record-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`ftc_expired_record_ttl`](#field-ftc-expired-record-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`gen_eadb_from_hosts`](#field-gen-eadb-from-hosts) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`gen_eadb_from_network_containers`](#field-gen-eadb-from-network-containers) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`gen_eadb_from_networks`](#field-gen-eadb-from-networks) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`gen_eadb_from_ranges`](#field-gen-eadb-from-ranges) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`gss_tsig_keys`](#field-gss-tsig-keys) | A/An kerberoskey object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`last_queried_acl`](#field-last-queried-acl) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`logging_categories`](#field-logging-categories) | A/An Grid logging setting information struct. | Optional/conditional | Yes | Yes | No |
+| [`max_cache_ttl`](#field-max-cache-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`max_cached_lifetime`](#field-max-cached-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`max_ncache_ttl`](#field-max-ncache-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`max_udp_size`](#field-max-udp-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`member_secondary_notify`](#field-member-secondary-notify) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`negative_ttl`](#field-negative-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`notify_delay`](#field-notify-delay) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`notify_source_port`](#field-notify-source-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`nsgroup_default`](#field-nsgroup-default) | String. | Optional/conditional | Yes | Yes | No |
+| [`nsgroups`](#field-nsgroups) | String array. | Optional/conditional | Yes | Yes | No |
+| [`nxdomain_log_query`](#field-nxdomain-log-query) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`nxdomain_redirect`](#field-nxdomain-redirect) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`nxdomain_redirect_addresses`](#field-nxdomain-redirect-addresses) | String array. | Optional/conditional | Yes | Yes | No |
+| [`nxdomain_redirect_addresses_v6`](#field-nxdomain-redirect-addresses-v6) | String array. | Optional/conditional | Yes | Yes | No |
+| [`nxdomain_redirect_ttl`](#field-nxdomain-redirect-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`nxdomain_rulesets`](#field-nxdomain-rulesets) | String array. | Optional/conditional | Yes | Yes | No |
+| [`preserve_host_rrset_order_on_secondaries`](#field-preserve-host-rrset-order-on-secondaries) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`protocol_record_name_policies`](#field-protocol-record-name-policies) | A/An recordnamepolicy object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`query_rewrite_domain_names`](#field-query-rewrite-domain-names) | String array. | Optional/conditional | Yes | Yes | No |
+| [`query_rewrite_prefix`](#field-query-rewrite-prefix) | String. | Optional/conditional | Yes | Yes | No |
+| [`query_source_port`](#field-query-source-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`recursive_query_list`](#field-recursive-query-list) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
+| [`refresh_timer`](#field-refresh-timer) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`resolver_query_timeout`](#field-resolver-query-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`response_rate_limiting`](#field-response-rate-limiting) | A/An DNS Response Rate Limiting struct. | Optional/conditional | Yes | Yes | No |
+| [`restart_setting`](#field-restart-setting) | A/An Restart Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`retry_timer`](#field-retry-timer) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`root_name_server_type`](#field-root-name-server-type) | String. Valid values are: CUSTOM INTERNET | Optional/conditional | Yes | Yes | No |
+| [`rpz_disable_nsdname_nsip`](#field-rpz-disable-nsdname-nsip) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`rpz_drop_ip_rule_enabled`](#field-rpz-drop-ip-rule-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`rpz_drop_ip_rule_min_prefix_length_ipv4`](#field-rpz-drop-ip-rule-min-prefix-length-ipv4) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_drop_ip_rule_min_prefix_length_ipv6`](#field-rpz-drop-ip-rule-min-prefix-length-ipv6) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_qname_wait_recurse`](#field-rpz-qname-wait-recurse) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`scavenging_settings`](#field-scavenging-settings) | A/An DNS scavenging settings struct. | Optional/conditional | Yes | Yes | No |
+| [`serial_query_rate`](#field-serial-query-rate) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`server_id_directive`](#field-server-id-directive) | String. Valid values are: HOSTNAME NONE | Optional/conditional | Yes | Yes | No |
+| [`sortlist`](#field-sortlist) | A/An DNS Sortlist struct array. | Optional/conditional | Yes | Yes | No |
+| [`store_locally`](#field-store-locally) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`syslog_facility`](#field-syslog-facility) | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 | Optional/conditional | Yes | Yes | No |
+| [`transfer_excluded_servers`](#field-transfer-excluded-servers) | String array. | Optional/conditional | Yes | Yes | No |
+| [`transfer_format`](#field-transfer-format) | String. Valid values are: MANY_ANSWERS ONE_ANSWER | Optional/conditional | Yes | Yes | No |
+| [`transfers_in`](#field-transfers-in) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`transfers_out`](#field-transfers-out) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`transfers_per_ns`](#field-transfers-per-ns) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`zone_deletion_double_confirm`](#field-zone-deletion-double-confirm) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-add-client-ip-mac-options">
+<span id="add-client-ip-mac-options"></span><span id="grid-dns-add-client-ip-mac-options"></span><span id="grid:dns.add_client_ip_mac_options"></span>
+
+<h3 id="field-add-client-ip-mac-options"><code>add_client_ip_mac_options</code></h3>
 
 <p>Add custom IP, MAC and DNS View name ENDS0 options to outgoing
 recursive queries.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### add_client_ip_mac_options Examples
+
+<div class="field-examples" data-field-example="field-add-client-ip-mac-options">
+
+Request body example:
+
+```json
+{
+  "add_client_ip_mac_options": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "add_client_ip_mac_options": true
+}
+```
+
+</div>
+
 </section>
-<section id="allow-bulkhost-ddns">
-<h3>allow_bulkhost_ddns</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.allow_bulkhost_ddns">
-allow_bulkhost_ddns</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-allow-bulkhost-ddns">
+<span id="allow-bulkhost-ddns"></span><span id="grid-dns-allow-bulkhost-ddns"></span><span id="grid:dns.allow_bulkhost_ddns"></span>
+
+<h3 id="field-allow-bulkhost-ddns"><code>allow_bulkhost_ddns</code></h3>
 
 <p>Determines if DDNS bulk host is allowed or not.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>REFUSAL</p></li>
-<li><p>SUCCESS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>REFUSAL</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: REFUSAL SUCCESS |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | REFUSAL |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>REFUSAL</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_bulkhost_ddns Examples
+
+<div class="field-examples" data-field-example="field-allow-bulkhost-ddns">
+
+Request body example:
+
+```json
+{
+  "allow_bulkhost_ddns": "<allow_bulkhost_ddns>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "allow_bulkhost_ddns": "<allow_bulkhost_ddns>"
+}
+```
+
+</div>
+
 </section>
-<section id="allow-gss-tsig-zone-updates">
-<h3>allow_gss_tsig_zone_updates</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.allow_gss_tsig_zone_updates">
-allow_gss_tsig_zone_updates</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-allow-gss-tsig-zone-updates">
+<span id="allow-gss-tsig-zone-updates"></span><span id="grid-dns-allow-gss-tsig-zone-updates"></span><span id="grid:dns.allow_gss_tsig_zone_updates"></span>
+
+<h3 id="field-allow-gss-tsig-zone-updates"><code>allow_gss_tsig_zone_updates</code></h3>
 
 <p>Determines whether GSS-TSIG zone update is enabled for all Grid members.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_gss_tsig_zone_updates Examples
+
+<div class="field-examples" data-field-example="field-allow-gss-tsig-zone-updates">
+
+Request body example:
+
+```json
+{
+  "allow_gss_tsig_zone_updates": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "allow_gss_tsig_zone_updates": true
+}
+```
+
+</div>
+
 </section>
-<section id="allow-query">
-<h3>allow_query</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.allow_query">
-allow_query</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-allow-query">
+<span id="allow-query"></span><span id="grid-dns-allow-query"></span><span id="grid:dns.allow_query"></span>
+
+<h3 id="field-allow-query"><code>allow_query</code></h3>
 
 <p>Determines if queries from the specified IPv4 or IPv6 addresses and
 networks are allowed or not. The appliance can also use Transaction
 Signature (TSIG) keys to authenticate the queries.</p>
-<p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | One of the following: Address ac struct, TSIG ac struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_query Examples
+
+<div class="field-examples" data-field-example="field-allow-query">
+
+Request body example:
+
+```json
+{
+  "allow_query": ["<allow_query>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "allow_query": ["<allow_query>"]
+}
+```
+
+</div>
+
 </section>
-<section id="allow-recursive-query">
-<h3>allow_recursive_query</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.allow_recursive_query">
-allow_recursive_query</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-allow-recursive-query">
+<span id="allow-recursive-query"></span><span id="grid-dns-allow-recursive-query"></span><span id="grid:dns.allow_recursive_query"></span>
+
+<h3 id="field-allow-recursive-query"><code>allow_recursive_query</code></h3>
 
 <p>Determines if the responses to recursive queries are enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_recursive_query Examples
+
+<div class="field-examples" data-field-example="field-allow-recursive-query">
+
+Request body example:
+
+```json
+{
+  "allow_recursive_query": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "allow_recursive_query": true
+}
+```
+
+</div>
+
 </section>
-<section id="allow-transfer">
-<h3>allow_transfer</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.allow_transfer">
-allow_transfer</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-allow-transfer">
+<span id="allow-transfer"></span><span id="grid-dns-allow-transfer"></span><span id="grid:dns.allow_transfer"></span>
+
+<h3 id="field-allow-transfer"><code>allow_transfer</code></h3>
 
 <p>Determines if zone transfers from specified IPv4 or IPv6 addresses
 and networks or transfers from hosts authenticated by Transaction
 signature (TSIG) key are allowed or not.</p>
-<p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | One of the following: Address ac struct, TSIG ac struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_transfer Examples
+
+<div class="field-examples" data-field-example="field-allow-transfer">
+
+Request body example:
+
+```json
+{
+  "allow_transfer": ["<allow_transfer>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "allow_transfer": ["<allow_transfer>"]
+}
+```
+
+</div>
+
 </section>
-<section id="allow-update">
-<h3>allow_update</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.allow_update">
-allow_update</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-allow-update">
+<span id="allow-update"></span><span id="grid-dns-allow-update"></span><span id="grid:dns.allow_update"></span>
+
+<h3 id="field-allow-update"><code>allow_update</code></h3>
 
 <p>Determines if dynamic updates from specified IPv4 or IPv6
 addresses, networks or from host authenticated by TSIG key are allowed
 or not.</p>
-<p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | One of the following: Address ac struct, TSIG ac struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_update Examples
+
+<div class="field-examples" data-field-example="field-allow-update">
+
+Request body example:
+
+```json
+{
+  "allow_update": ["<allow_update>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "allow_update": ["<allow_update>"]
+}
+```
+
+</div>
+
 </section>
-<section id="anonymize-response-logging">
-<h3>anonymize_response_logging</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.anonymize_response_logging">
-anonymize_response_logging</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-anonymize-response-logging">
+<span id="anonymize-response-logging"></span><span id="grid-dns-anonymize-response-logging"></span><span id="grid:dns.anonymize_response_logging"></span>
+
+<h3 id="field-anonymize-response-logging"><code>anonymize_response_logging</code></h3>
 
 <p>Determines if the anonymization
 of captured DNS responses is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### anonymize_response_logging Examples
+
+<div class="field-examples" data-field-example="field-anonymize-response-logging">
+
+Request body example:
+
+```json
+{
+  "anonymize_response_logging": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "anonymize_response_logging": true
+}
+```
+
+</div>
+
 </section>
-<section id="attack-mitigation">
-<h3>attack_mitigation</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.attack_mitigation">
-attack_mitigation</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-attack-mitigation">
+<span id="attack-mitigation"></span><span id="grid-dns-attack-mitigation"></span><span id="grid:dns.attack_mitigation"></span>
+
+<h3 id="field-attack-mitigation"><code>attack_mitigation</code></h3>
 
 <p>Mitigation settings for DNS attacks.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Attack Mitigation object</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DNS Attack Mitigation object struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;detect_chr&#39;: { &#39;enable&#39;: True,
                 &#39;high&#39;: 80,
@@ -367,21 +682,57 @@ attack_mitigation</dt>
                      &#39;interval_time&#39;: 10,
                      &#39;low&#39;: 20},
 &#39;interval&#39;: 10}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### attack_mitigation Examples
+
+<div class="field-examples" data-field-example="field-attack-mitigation">
+
+Request body example:
+
+```json
+{
+  "attack_mitigation": {"value":"<attack_mitigation>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "attack_mitigation": {"value":"<attack_mitigation>"}
+}
+```
+
+</div>
+
 </section>
-<section id="auto-blackhole">
-<h3>auto_blackhole</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.auto_blackhole">
-auto_blackhole</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-auto-blackhole">
+<span id="auto-blackhole"></span><span id="grid-dns-auto-blackhole"></span><span id="grid:dns.auto_blackhole"></span>
+
+<h3 id="field-auto-blackhole"><code>auto_blackhole</code></h3>
 
 <p>The auto blackhole settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Auto Blackhole settings</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DNS Auto Blackhole settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_fetches_per_server&#39;: False,
 &#39;enable_fetches_per_zone&#39;: False,
@@ -392,167 +743,468 @@ auto_blackhole</dt>
 &#39;holddown&#39;: 60,
 &#39;holddown_threshold&#39;: 5,
 &#39;holddown_timeout&#39;: 1000}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### auto_blackhole Examples
+
+<div class="field-examples" data-field-example="field-auto-blackhole">
+
+Request body example:
+
+```json
+{
+  "auto_blackhole": {"value":"<auto_blackhole>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "auto_blackhole": {"value":"<auto_blackhole>"}
+}
+```
+
+</div>
+
 </section>
-<section id="bind-check-names-policy">
-<h3>bind_check_names_policy</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.bind_check_names_policy">
-bind_check_names_policy</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-bind-check-names-policy">
+<span id="bind-check-names-policy"></span><span id="grid-dns-bind-check-names-policy"></span><span id="grid:dns.bind_check_names_policy"></span>
+
+<h3 id="field-bind-check-names-policy"><code>bind_check_names_policy</code></h3>
 
 <p>The BIND check names policy, which indicates the action the appliance
 takes when it encounters host names that do not comply with the
 Strict Hostname Checking policy. This method applies only if the host
 name restriction policy is set to “Strict Hostname Checking”.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FAIL</p></li>
-<li><p>WARN</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>WARN</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FAIL WARN |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | WARN |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>WARN</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### bind_check_names_policy Examples
+
+<div class="field-examples" data-field-example="field-bind-check-names-policy">
+
+Request body example:
+
+```json
+{
+  "bind_check_names_policy": "<bind_check_names_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "bind_check_names_policy": "<bind_check_names_policy>"
+}
+```
+
+</div>
+
 </section>
-<section id="bind-hostname-directive">
-<h3>bind_hostname_directive</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.bind_hostname_directive">
-bind_hostname_directive</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-bind-hostname-directive">
+<span id="bind-hostname-directive"></span><span id="grid-dns-bind-hostname-directive"></span><span id="grid:dns.bind_hostname_directive"></span>
+
+<h3 id="field-bind-hostname-directive"><code>bind_hostname_directive</code></h3>
 
 <p>The value of the hostname directive for BIND.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>HOSTNAME</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: HOSTNAME NONE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NONE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NONE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### bind_hostname_directive Examples
+
+<div class="field-examples" data-field-example="field-bind-hostname-directive">
+
+Request body example:
+
+```json
+{
+  "bind_hostname_directive": "<bind_hostname_directive>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "bind_hostname_directive": "<bind_hostname_directive>"
+}
+```
+
+</div>
+
 </section>
-<section id="blackhole-list">
-<h3>blackhole_list</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.blackhole_list">
-blackhole_list</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-blackhole-list">
+<span id="blackhole-list"></span><span id="grid-dns-blackhole-list"></span><span id="grid:dns.blackhole_list"></span>
+
+<h3 id="field-blackhole-list"><code>blackhole_list</code></h3>
 
 <p>The list of IPv4 or IPv6 addresses and networks from which DNS
 queries are blocked.</p>
-<p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Address ac</a> struct, <a href="/reference/structs/">TSIG ac</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | One of the following: Address ac struct, TSIG ac struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### blackhole_list Examples
+
+<div class="field-examples" data-field-example="field-blackhole-list">
+
+Request body example:
+
+```json
+{
+  "blackhole_list": ["<blackhole_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "blackhole_list": ["<blackhole_list>"]
+}
+```
+
+</div>
+
 </section>
-<section id="blacklist-action">
-<h3>blacklist_action</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.blacklist_action">
-blacklist_action</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-blacklist-action">
+<span id="blacklist-action"></span><span id="grid-dns-blacklist-action"></span><span id="grid:dns.blacklist_action"></span>
+
+<h3 id="field-blacklist-action"><code>blacklist_action</code></h3>
 
 <p>The action to perform when a domain name matches the pattern defined
 in a rule that is specified by the blacklist ruleset.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>REDIRECT</p></li>
-<li><p>REFUSE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>REDIRECT</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: REDIRECT REFUSE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | REDIRECT |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>REDIRECT</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### blacklist_action Examples
+
+<div class="field-examples" data-field-example="field-blacklist-action">
+
+Request body example:
+
+```json
+{
+  "blacklist_action": "<blacklist_action>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "blacklist_action": "<blacklist_action>"
+}
+```
+
+</div>
+
 </section>
-<section id="blacklist-log-query">
-<h3>blacklist_log_query</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.blacklist_log_query">
-blacklist_log_query</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-blacklist-log-query">
+<span id="blacklist-log-query"></span><span id="grid-dns-blacklist-log-query"></span><span id="grid:dns.blacklist_log_query"></span>
+
+<h3 id="field-blacklist-log-query"><code>blacklist_log_query</code></h3>
 
 <p>Determines if blacklist redirection queries are logged or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### blacklist_log_query Examples
+
+<div class="field-examples" data-field-example="field-blacklist-log-query">
+
+Request body example:
+
+```json
+{
+  "blacklist_log_query": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "blacklist_log_query": true
+}
+```
+
+</div>
+
 </section>
-<section id="blacklist-redirect-addresses">
-<h3>blacklist_redirect_addresses</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.blacklist_redirect_addresses">
-blacklist_redirect_addresses</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-blacklist-redirect-addresses">
+<span id="blacklist-redirect-addresses"></span><span id="grid-dns-blacklist-redirect-addresses"></span><span id="grid:dns.blacklist_redirect_addresses"></span>
+
+<h3 id="field-blacklist-redirect-addresses"><code>blacklist_redirect_addresses</code></h3>
 
 <p>The IP addresses the appliance includes in the response it sends
 in place of a blacklisted IP address.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### blacklist_redirect_addresses Examples
+
+<div class="field-examples" data-field-example="field-blacklist-redirect-addresses">
+
+Request body example:
+
+```json
+{
+  "blacklist_redirect_addresses": ["<blacklist_redirect_addresses>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "blacklist_redirect_addresses": ["<blacklist_redirect_addresses>"]
+}
+```
+
+</div>
+
 </section>
-<section id="blacklist-redirect-ttl">
-<h3>blacklist_redirect_ttl</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.blacklist_redirect_ttl">
-blacklist_redirect_ttl</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-blacklist-redirect-ttl">
+<span id="blacklist-redirect-ttl"></span><span id="grid-dns-blacklist-redirect-ttl"></span><span id="grid:dns.blacklist_redirect_ttl"></span>
+
+<h3 id="field-blacklist-redirect-ttl"><code>blacklist_redirect_ttl</code></h3>
 
 <p>The TTL value (in seconds) of the synthetic DNS responses that result
 from blacklist redirection.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>60</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 60 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>60</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### blacklist_redirect_ttl Examples
+
+<div class="field-examples" data-field-example="field-blacklist-redirect-ttl">
+
+Request body example:
+
+```json
+{
+  "blacklist_redirect_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "blacklist_redirect_ttl": 10
+}
+```
+
+</div>
+
 </section>
-<section id="blacklist-rulesets">
-<h3>blacklist_rulesets</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.blacklist_rulesets">
-blacklist_rulesets</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-blacklist-rulesets">
+<span id="blacklist-rulesets"></span><span id="grid-dns-blacklist-rulesets"></span><span id="grid:dns.blacklist_rulesets"></span>
+
+<h3 id="field-blacklist-rulesets"><code>blacklist_rulesets</code></h3>
 
 <p>The DNS Ruleset object names assigned at the Grid level for blacklist
 redirection.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### blacklist_rulesets Examples
+
+<div class="field-examples" data-field-example="field-blacklist-rulesets">
+
+Request body example:
+
+```json
+{
+  "blacklist_rulesets": ["<blacklist_rulesets>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "blacklist_rulesets": ["<blacklist_rulesets>"]
+}
+```
+
+</div>
+
 </section>
-<section id="bulk-host-name-templates">
-<h3>bulk_host_name_templates</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.bulk_host_name_templates">
-bulk_host_name_templates</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-bulk-host-name-templates">
+<span id="bulk-host-name-templates"></span><span id="grid-dns-bulk-host-name-templates"></span><span id="grid:dns.bulk_host_name_templates"></span>
+
+<h3 id="field-bulk-host-name-templates"><code>bulk_host_name_templates</code></h3>
 
 <p>The list of bulk host name templates.
 There are four Infoblox predefined bulk host name templates.
@@ -561,537 +1213,1764 @@ Template Name Template Format
 “Three Octets” -$2-$3-$4
 “Two Octets” -$3-$4
 “One Octet” -$4</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link">bulkhostnametemplate</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>[{‘template_name’: ‘Four Octets’, ‘template_format’: ‘-$1-$2-$3-$4’, ‘is_grid_default’: True}, {‘template_name’: ‘Three Octets’, ‘template_format’: ‘-$2-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘Two Octets’, ‘template_format’: ‘-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘One Octet’, ‘template_format’: ‘-$4’, ‘is_grid_default’: False}]</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An bulkhostnametemplate object array. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | [{‘template_name’: ‘Four Octets’, ‘template_format’: ‘-$1-$2-$3-$4’, ‘is_grid_default’: True}, {‘template_name’: ‘Three Octets’, ‘template_format’: ‘-$2-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘Two Octets’, ‘template_format’: ‘-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘One Octet’, ‘template_format’: ‘-$4’, ‘is_grid_default’: False}] |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>[{‘template_name’: ‘Four Octets’, ‘template_format’: ‘-$1-$2-$3-$4’, ‘is_grid_default’: True}, {‘template_name’: ‘Three Octets’, ‘template_format’: ‘-$2-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘Two Octets’, ‘template_format’: ‘-$3-$4’, ‘is_grid_default’: False}, {‘template_name’: ‘One Octet’, ‘template_format’: ‘-$4’, ‘is_grid_default’: False}]</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### bulk_host_name_templates Examples
+
+<div class="field-examples" data-field-example="field-bulk-host-name-templates">
+
+Request body example:
+
+```json
+{
+  "bulk_host_name_templates": ["<bulk_host_name_templates>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "bulk_host_name_templates": ["<bulk_host_name_templates>"]
+}
+```
+
+</div>
+
 </section>
-<section id="capture-dns-queries-on-all-domains">
-<h3>capture_dns_queries_on_all_domains</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.capture_dns_queries_on_all_domains">
-capture_dns_queries_on_all_domains</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-capture-dns-queries-on-all-domains">
+<span id="capture-dns-queries-on-all-domains"></span><span id="grid-dns-capture-dns-queries-on-all-domains"></span><span id="grid:dns.capture_dns_queries_on_all_domains"></span>
+
+<h3 id="field-capture-dns-queries-on-all-domains"><code>capture_dns_queries_on_all_domains</code></h3>
 
 <p>Determines if the capture of DNS queries for
 all domains is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### capture_dns_queries_on_all_domains Examples
+
+<div class="field-examples" data-field-example="field-capture-dns-queries-on-all-domains">
+
+Request body example:
+
+```json
+{
+  "capture_dns_queries_on_all_domains": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "capture_dns_queries_on_all_domains": true
+}
+```
+
+</div>
+
 </section>
-<section id="check-names-for-ddns-and-zone-transfer">
-<h3>check_names_for_ddns_and_zone_transfer</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.check_names_for_ddns_and_zone_transfer">
-check_names_for_ddns_and_zone_transfer</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-check-names-for-ddns-and-zone-transfer">
+<span id="check-names-for-ddns-and-zone-transfer"></span><span id="grid-dns-check-names-for-ddns-and-zone-transfer"></span><span id="grid:dns.check_names_for_ddns_and_zone_transfer"></span>
+
+<h3 id="field-check-names-for-ddns-and-zone-transfer"><code>check_names_for_ddns_and_zone_transfer</code></h3>
 
 <p>Determines whether the application of BIND check-names for zone
 transfers and DDNS updates are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### check_names_for_ddns_and_zone_transfer Examples
+
+<div class="field-examples" data-field-example="field-check-names-for-ddns-and-zone-transfer">
+
+Request body example:
+
+```json
+{
+  "check_names_for_ddns_and_zone_transfer": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "check_names_for_ddns_and_zone_transfer": true
+}
+```
+
+</div>
+
 </section>
-<section id="client-subnet-domains">
-<h3>client_subnet_domains</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.client_subnet_domains">
-client_subnet_domains</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-client-subnet-domains">
+<span id="client-subnet-domains"></span><span id="grid-dns-client-subnet-domains"></span><span id="grid:dns.client_subnet_domains"></span>
+
+<h3 id="field-client-subnet-domains"><code>client_subnet_domains</code></h3>
 
 <p>The list of zone domain names that are allowed or forbidden for EDNS
 client subnet (ECS) recursion.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The client subnet domain structure</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The client subnet domain structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### client_subnet_domains Examples
+
+<div class="field-examples" data-field-example="field-client-subnet-domains">
+
+Request body example:
+
+```json
+{
+  "client_subnet_domains": ["<client_subnet_domains>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "client_subnet_domains": ["<client_subnet_domains>"]
+}
+```
+
+</div>
+
 </section>
-<section id="client-subnet-ipv4-prefix-length">
-<h3>client_subnet_ipv4_prefix_length</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.client_subnet_ipv4_prefix_length">
-client_subnet_ipv4_prefix_length</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-client-subnet-ipv4-prefix-length">
+<span id="client-subnet-ipv4-prefix-length"></span><span id="grid-dns-client-subnet-ipv4-prefix-length"></span><span id="grid:dns.client_subnet_ipv4_prefix_length"></span>
+
+<h3 id="field-client-subnet-ipv4-prefix-length"><code>client_subnet_ipv4_prefix_length</code></h3>
 
 <p>Default IPv4 Source Prefix-Length used when sending
 queries with EDNS client subnet option.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>24</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 24 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>24</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### client_subnet_ipv4_prefix_length Examples
+
+<div class="field-examples" data-field-example="field-client-subnet-ipv4-prefix-length">
+
+Request body example:
+
+```json
+{
+  "client_subnet_ipv4_prefix_length": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "client_subnet_ipv4_prefix_length": 10
+}
+```
+
+</div>
+
 </section>
-<section id="client-subnet-ipv6-prefix-length">
-<h3>client_subnet_ipv6_prefix_length</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.client_subnet_ipv6_prefix_length">
-client_subnet_ipv6_prefix_length</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-client-subnet-ipv6-prefix-length">
+<span id="client-subnet-ipv6-prefix-length"></span><span id="grid-dns-client-subnet-ipv6-prefix-length"></span><span id="grid:dns.client_subnet_ipv6_prefix_length"></span>
+
+<h3 id="field-client-subnet-ipv6-prefix-length"><code>client_subnet_ipv6_prefix_length</code></h3>
 
 <p>Default IPv6 Source Prefix-Length used when sending
 queries with EDNS client subnet option.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>56</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 56 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>56</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### client_subnet_ipv6_prefix_length Examples
+
+<div class="field-examples" data-field-example="field-client-subnet-ipv6-prefix-length">
+
+Request body example:
+
+```json
+{
+  "client_subnet_ipv6_prefix_length": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "client_subnet_ipv6_prefix_length": 10
+}
+```
+
+</div>
+
 </section>
-<section id="copy-client-ip-mac-options">
-<h3>copy_client_ip_mac_options</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.copy_client_ip_mac_options">
-copy_client_ip_mac_options</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-copy-client-ip-mac-options">
+<span id="copy-client-ip-mac-options"></span><span id="grid-dns-copy-client-ip-mac-options"></span><span id="grid:dns.copy_client_ip_mac_options"></span>
+
+<h3 id="field-copy-client-ip-mac-options"><code>copy_client_ip_mac_options</code></h3>
 
 <p>Copy custom IP, MAC and DNS View name ENDS0 options from incoming to
 outgoing recursive queries.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### copy_client_ip_mac_options Examples
+
+<div class="field-examples" data-field-example="field-copy-client-ip-mac-options">
+
+Request body example:
+
+```json
+{
+  "copy_client_ip_mac_options": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "copy_client_ip_mac_options": true
+}
+```
+
+</div>
+
 </section>
-<section id="copy-xfer-to-notify">
-<h3>copy_xfer_to_notify</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.copy_xfer_to_notify">
-copy_xfer_to_notify</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-copy-xfer-to-notify">
+<span id="copy-xfer-to-notify"></span><span id="grid-dns-copy-xfer-to-notify"></span><span id="grid:dns.copy_xfer_to_notify"></span>
+
+<h3 id="field-copy-xfer-to-notify"><code>copy_xfer_to_notify</code></h3>
 
 <p>The allowed IPs, from the zone transfer list, added to the also-notify
 statement in the named.conf file.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### copy_xfer_to_notify Examples
+
+<div class="field-examples" data-field-example="field-copy-xfer-to-notify">
+
+Request body example:
+
+```json
+{
+  "copy_xfer_to_notify": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "copy_xfer_to_notify": true
+}
+```
+
+</div>
+
 </section>
-<section id="custom-root-name-servers">
-<h3>custom_root_name_servers</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.custom_root_name_servers">
-custom_root_name_servers</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-custom-root-name-servers">
+<span id="custom-root-name-servers"></span><span id="grid-dns-custom-root-name-servers"></span><span id="grid:dns.custom_root_name_servers"></span>
+
+<h3 id="field-custom-root-name-servers"><code>custom_root_name_servers</code></h3>
 
 <p>The list of customized root nameserver(s).
 You can use Internet root name servers or specify
 host names and IP addresses of custom root name servers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An External Server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### custom_root_name_servers Examples
+
+<div class="field-examples" data-field-example="field-custom-root-name-servers">
+
+Request body example:
+
+```json
+{
+  "custom_root_name_servers": ["<custom_root_name_servers>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "custom_root_name_servers": ["<custom_root_name_servers>"]
+}
+```
+
+</div>
+
 </section>
-<section id="ddns-force-creation-timestamp-update">
-<h3>ddns_force_creation_timestamp_update</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ddns_force_creation_timestamp_update">
-ddns_force_creation_timestamp_update</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ddns-force-creation-timestamp-update">
+<span id="ddns-force-creation-timestamp-update"></span><span id="grid-dns-ddns-force-creation-timestamp-update"></span><span id="grid:dns.ddns_force_creation_timestamp_update"></span>
+
+<h3 id="field-ddns-force-creation-timestamp-update"><code>ddns_force_creation_timestamp_update</code></h3>
 
 <p>Defines whether creation timestamp of RR should be updated ‘
 when DDNS update happens even if there is no change to ‘
 the RR.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_force_creation_timestamp_update Examples
+
+<div class="field-examples" data-field-example="field-ddns-force-creation-timestamp-update">
+
+Request body example:
+
+```json
+{
+  "ddns_force_creation_timestamp_update": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ddns_force_creation_timestamp_update": true
+}
+```
+
+</div>
+
 </section>
-<section id="ddns-principal-group">
-<h3>ddns_principal_group</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ddns_principal_group">
-ddns_principal_group</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ddns-principal-group">
+<span id="ddns-principal-group"></span><span id="grid-dns-ddns-principal-group"></span><span id="grid:dns.ddns_principal_group"></span>
+
+<h3 id="field-ddns-principal-group"><code>ddns_principal_group</code></h3>
 
 <p>The DDNS Principal cluster group name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_principal_group Examples
+
+<div class="field-examples" data-field-example="field-ddns-principal-group">
+
+Request body example:
+
+```json
+{
+  "ddns_principal_group": "<ddns_principal_group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ddns_principal_group": "<ddns_principal_group>"
+}
+```
+
+</div>
+
 </section>
-<section id="ddns-principal-tracking">
-<h3>ddns_principal_tracking</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ddns_principal_tracking">
-ddns_principal_tracking</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ddns-principal-tracking">
+<span id="ddns-principal-tracking"></span><span id="grid-dns-ddns-principal-tracking"></span><span id="grid:dns.ddns_principal_tracking"></span>
+
+<h3 id="field-ddns-principal-tracking"><code>ddns_principal_tracking</code></h3>
 
 <p>Determines if the DDNS principal track is enabled
 or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_principal_tracking Examples
+
+<div class="field-examples" data-field-example="field-ddns-principal-tracking">
+
+Request body example:
+
+```json
+{
+  "ddns_principal_tracking": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ddns_principal_tracking": true
+}
+```
+
+</div>
+
 </section>
-<section id="ddns-restrict-patterns">
-<h3>ddns_restrict_patterns</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ddns_restrict_patterns">
-ddns_restrict_patterns</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ddns-restrict-patterns">
+<span id="ddns-restrict-patterns"></span><span id="grid-dns-ddns-restrict-patterns"></span><span id="grid:dns.ddns_restrict_patterns"></span>
+
+<h3 id="field-ddns-restrict-patterns"><code>ddns_restrict_patterns</code></h3>
 
 <p>Determines if an option to restrict DDNS update
 request based on FQDN patterns is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_restrict_patterns Examples
+
+<div class="field-examples" data-field-example="field-ddns-restrict-patterns">
+
+Request body example:
+
+```json
+{
+  "ddns_restrict_patterns": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ddns_restrict_patterns": true
+}
+```
+
+</div>
+
 </section>
-<section id="ddns-restrict-patterns-list">
-<h3>ddns_restrict_patterns_list</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ddns_restrict_patterns_list">
-ddns_restrict_patterns_list</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ddns-restrict-patterns-list">
+<span id="ddns-restrict-patterns-list"></span><span id="grid-dns-ddns-restrict-patterns-list"></span><span id="grid:dns.ddns_restrict_patterns_list"></span>
+
+<h3 id="field-ddns-restrict-patterns-list"><code>ddns_restrict_patterns_list</code></h3>
 
 <p>The unordered list of restriction patterns for an option of to
 restrict DDNS updates based on FQDN patterns.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_restrict_patterns_list Examples
+
+<div class="field-examples" data-field-example="field-ddns-restrict-patterns-list">
+
+Request body example:
+
+```json
+{
+  "ddns_restrict_patterns_list": ["<ddns_restrict_patterns_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ddns_restrict_patterns_list": ["<ddns_restrict_patterns_list>"]
+}
+```
+
+</div>
+
 </section>
-<section id="ddns-restrict-protected">
-<h3>ddns_restrict_protected</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ddns_restrict_protected">
-ddns_restrict_protected</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ddns-restrict-protected">
+<span id="ddns-restrict-protected"></span><span id="grid-dns-ddns-restrict-protected"></span><span id="grid:dns.ddns_restrict_protected"></span>
+
+<h3 id="field-ddns-restrict-protected"><code>ddns_restrict_protected</code></h3>
 
 <p>Determines if an option to restrict DDNS update
 request to protected resource records is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_restrict_protected Examples
+
+<div class="field-examples" data-field-example="field-ddns-restrict-protected">
+
+Request body example:
+
+```json
+{
+  "ddns_restrict_protected": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ddns_restrict_protected": true
+}
+```
+
+</div>
+
 </section>
-<section id="ddns-restrict-secure">
-<h3>ddns_restrict_secure</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ddns_restrict_secure">
-ddns_restrict_secure</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ddns-restrict-secure">
+<span id="ddns-restrict-secure"></span><span id="grid-dns-ddns-restrict-secure"></span><span id="grid:dns.ddns_restrict_secure"></span>
+
+<h3 id="field-ddns-restrict-secure"><code>ddns_restrict_secure</code></h3>
 
 <p>Determines if DDNS update request for principal other
 than target resource record’s principal is restricted.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_restrict_secure Examples
+
+<div class="field-examples" data-field-example="field-ddns-restrict-secure">
+
+Request body example:
+
+```json
+{
+  "ddns_restrict_secure": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ddns_restrict_secure": true
+}
+```
+
+</div>
+
 </section>
-<section id="ddns-restrict-static">
-<h3>ddns_restrict_static</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ddns_restrict_static">
-ddns_restrict_static</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ddns-restrict-static">
+<span id="ddns-restrict-static"></span><span id="grid-dns-ddns-restrict-static"></span><span id="grid:dns.ddns_restrict_static"></span>
+
+<h3 id="field-ddns-restrict-static"><code>ddns_restrict_static</code></h3>
 
 <p>Determines if an option to restrict DDNS update
 request to resource records which are marked as ‘STATIC’ is enabled
 or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_restrict_static Examples
+
+<div class="field-examples" data-field-example="field-ddns-restrict-static">
+
+Request body example:
+
+```json
+{
+  "ddns_restrict_static": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ddns_restrict_static": true
+}
+```
+
+</div>
+
 </section>
-<section id="default-bulk-host-name-template">
-<h3>default_bulk_host_name_template</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.default_bulk_host_name_template">
-default_bulk_host_name_template</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-default-bulk-host-name-template">
+<span id="default-bulk-host-name-template"></span><span id="grid-dns-default-bulk-host-name-template"></span><span id="grid:dns.default_bulk_host_name_template"></span>
+
+<h3 id="field-default-bulk-host-name-template"><code>default_bulk_host_name_template</code></h3>
 
 <p>Default bulk host name of a Grid DNS.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>Four Octets</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | Four Octets |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>Four Octets</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### default_bulk_host_name_template Examples
+
+<div class="field-examples" data-field-example="field-default-bulk-host-name-template">
+
+Request body example:
+
+```json
+{
+  "default_bulk_host_name_template": "<default_bulk_host_name_template>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "default_bulk_host_name_template": "<default_bulk_host_name_template>"
+}
+```
+
+</div>
+
 </section>
-<section id="default-ttl">
-<h3>default_ttl</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.default_ttl">
-default_ttl</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-default-ttl">
+<span id="default-ttl"></span><span id="grid-dns-default-ttl"></span><span id="grid:dns.default_ttl"></span>
+
+<h3 id="field-default-ttl"><code>default_ttl</code></h3>
 
 <p>The default TTL value of a Grid DNS object. This interval tells the
 secondary how long the data can be cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>28800</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 28800 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>28800</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### default_ttl Examples
+
+<div class="field-examples" data-field-example="field-default-ttl">
+
+Request body example:
+
+```json
+{
+  "default_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "default_ttl": 10
+}
+```
+
+</div>
+
 </section>
-<section id="disable-edns">
-<h3>disable_edns</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.disable_edns">
-disable_edns</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-disable-edns">
+<span id="disable-edns"></span><span id="grid-dns-disable-edns"></span><span id="grid:dns.disable_edns"></span>
+
+<h3 id="field-disable-edns"><code>disable_edns</code></h3>
 
 <p>Determines if the EDNS0 support for queries that require recursive
 resolution on Grid members is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable_edns Examples
+
+<div class="field-examples" data-field-example="field-disable-edns">
+
+Request body example:
+
+```json
+{
+  "disable_edns": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "disable_edns": true
+}
+```
+
+</div>
+
 </section>
-<section id="dns64-groups">
-<h3>dns64_groups</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dns64_groups">
-dns64_groups</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns64-groups">
+<span id="dns64-groups"></span><span id="grid-dns-dns64-groups"></span><span id="grid:dns.dns64_groups"></span>
+
+<h3 id="field-dns64-groups"><code>dns64_groups</code></h3>
 
 <p>The list of DNS64 synthesis groups associated with this Grid
 DNS object.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns64_groups Examples
+
+<div class="field-examples" data-field-example="field-dns64-groups">
+
+Request body example:
+
+```json
+{
+  "dns64_groups": ["<dns64_groups>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dns64_groups": ["<dns64_groups>"]
+}
+```
+
+</div>
+
 </section>
-<section id="dns-cache-acceleration-ttl">
-<h3>dns_cache_acceleration_ttl</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dns_cache_acceleration_ttl">
-dns_cache_acceleration_ttl</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-cache-acceleration-ttl">
+<span id="dns-cache-acceleration-ttl"></span><span id="grid-dns-dns-cache-acceleration-ttl"></span><span id="grid:dns.dns_cache_acceleration_ttl"></span>
+
+<h3 id="field-dns-cache-acceleration-ttl"><code>dns_cache_acceleration_ttl</code></h3>
 
 <p>The minimum TTL value, in seconds, that a DNS record must have in
 order for it to be cached by the DNS Cache Acceleration service.</p>
 <p>An integer from 1 to 65000 that represents the TTL in seconds.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_cache_acceleration_ttl Examples
+
+<div class="field-examples" data-field-example="field-dns-cache-acceleration-ttl">
+
+Request body example:
+
+```json
+{
+  "dns_cache_acceleration_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dns_cache_acceleration_ttl": 10
+}
+```
+
+</div>
+
 </section>
-<section id="dns-health-check-anycast-control">
-<h3>dns_health_check_anycast_control</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dns_health_check_anycast_control">
-dns_health_check_anycast_control</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-health-check-anycast-control">
+<span id="dns-health-check-anycast-control"></span><span id="grid-dns-dns-health-check-anycast-control"></span><span id="grid:dns.dns_health_check_anycast_control"></span>
+
+<h3 id="field-dns-health-check-anycast-control"><code>dns_health_check_anycast_control</code></h3>
 
 <p>Determines if the anycast failure (BFD session down)
 is enabled on member failure or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_health_check_anycast_control Examples
+
+<div class="field-examples" data-field-example="field-dns-health-check-anycast-control">
+
+Request body example:
+
+```json
+{
+  "dns_health_check_anycast_control": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dns_health_check_anycast_control": true
+}
+```
+
+</div>
+
 </section>
-<section id="dns-health-check-domain-list">
-<h3>dns_health_check_domain_list</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dns_health_check_domain_list">
-dns_health_check_domain_list</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-health-check-domain-list">
+<span id="dns-health-check-domain-list"></span><span id="grid-dns-dns-health-check-domain-list"></span><span id="grid:dns.dns_health_check_domain_list"></span>
+
+<h3 id="field-dns-health-check-domain-list"><code>dns_health_check_domain_list</code></h3>
 
 <p>The list of domain names for the DNS health check.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_health_check_domain_list Examples
+
+<div class="field-examples" data-field-example="field-dns-health-check-domain-list">
+
+Request body example:
+
+```json
+{
+  "dns_health_check_domain_list": ["<dns_health_check_domain_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dns_health_check_domain_list": ["<dns_health_check_domain_list>"]
+}
+```
+
+</div>
+
 </section>
-<section id="dns-health-check-interval">
-<h3>dns_health_check_interval</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dns_health_check_interval">
-dns_health_check_interval</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-health-check-interval">
+<span id="dns-health-check-interval"></span><span id="grid-dns-dns-health-check-interval"></span><span id="grid:dns.dns_health_check_interval"></span>
+
+<h3 id="field-dns-health-check-interval"><code>dns_health_check_interval</code></h3>
 
 <p>The time interval (in seconds) for DNS health check.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>30</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 30 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>30</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_health_check_interval Examples
+
+<div class="field-examples" data-field-example="field-dns-health-check-interval">
+
+Request body example:
+
+```json
+{
+  "dns_health_check_interval": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dns_health_check_interval": 10
+}
+```
+
+</div>
+
 </section>
-<section id="dns-health-check-recursion-flag">
-<h3>dns_health_check_recursion_flag</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dns_health_check_recursion_flag">
-dns_health_check_recursion_flag</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-health-check-recursion-flag">
+<span id="dns-health-check-recursion-flag"></span><span id="grid-dns-dns-health-check-recursion-flag"></span><span id="grid:dns.dns_health_check_recursion_flag"></span>
+
+<h3 id="field-dns-health-check-recursion-flag"><code>dns_health_check_recursion_flag</code></h3>
 
 <p>Determines if the recursive DNS health check is
 enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_health_check_recursion_flag Examples
+
+<div class="field-examples" data-field-example="field-dns-health-check-recursion-flag">
+
+Request body example:
+
+```json
+{
+  "dns_health_check_recursion_flag": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dns_health_check_recursion_flag": true
+}
+```
+
+</div>
+
 </section>
-<section id="dns-health-check-retries">
-<h3>dns_health_check_retries</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dns_health_check_retries">
-dns_health_check_retries</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-health-check-retries">
+<span id="dns-health-check-retries"></span><span id="grid-dns-dns-health-check-retries"></span><span id="grid:dns.dns_health_check_retries"></span>
+
+<h3 id="field-dns-health-check-retries"><code>dns_health_check_retries</code></h3>
 
 <p>The number of DNS health check retries.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>3</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 3 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>3</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_health_check_retries Examples
+
+<div class="field-examples" data-field-example="field-dns-health-check-retries">
+
+Request body example:
+
+```json
+{
+  "dns_health_check_retries": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dns_health_check_retries": 10
+}
+```
+
+</div>
+
 </section>
-<section id="dns-health-check-timeout">
-<h3>dns_health_check_timeout</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dns_health_check_timeout">
-dns_health_check_timeout</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-health-check-timeout">
+<span id="dns-health-check-timeout"></span><span id="grid-dns-dns-health-check-timeout"></span><span id="grid:dns.dns_health_check_timeout"></span>
+
+<h3 id="field-dns-health-check-timeout"><code>dns_health_check_timeout</code></h3>
 
 <p>The DNS health check timeout interval (in seconds).</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>3</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 3 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>3</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_health_check_timeout Examples
+
+<div class="field-examples" data-field-example="field-dns-health-check-timeout">
+
+Request body example:
+
+```json
+{
+  "dns_health_check_timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dns_health_check_timeout": 10
+}
+```
+
+</div>
+
 </section>
-<section id="dns-query-capture-file-time-limit">
-<h3>dns_query_capture_file_time_limit</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dns_query_capture_file_time_limit">
-dns_query_capture_file_time_limit</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-query-capture-file-time-limit">
+<span id="dns-query-capture-file-time-limit"></span><span id="grid-dns-dns-query-capture-file-time-limit"></span><span id="grid:dns.dns_query_capture_file_time_limit"></span>
+
+<h3 id="field-dns-query-capture-file-time-limit"><code>dns_query_capture_file_time_limit</code></h3>
 
 <p>The time limit (in minutes) for the DNS query capture file.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_query_capture_file_time_limit Examples
+
+<div class="field-examples" data-field-example="field-dns-query-capture-file-time-limit">
+
+Request body example:
+
+```json
+{
+  "dns_query_capture_file_time_limit": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dns_query_capture_file_time_limit": 10
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-blacklist-enabled">
-<h3>dnssec_blacklist_enabled</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_blacklist_enabled">
-dnssec_blacklist_enabled</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-blacklist-enabled">
+<span id="dnssec-blacklist-enabled"></span><span id="grid-dns-dnssec-blacklist-enabled"></span><span id="grid:dns.dnssec_blacklist_enabled"></span>
+
+<h3 id="field-dnssec-blacklist-enabled"><code>dnssec_blacklist_enabled</code></h3>
 
 <p>Determines if the blacklist rules for DNSSEC-enabled clients are
 enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_blacklist_enabled Examples
+
+<div class="field-examples" data-field-example="field-dnssec-blacklist-enabled">
+
+Request body example:
+
+```json
+{
+  "dnssec_blacklist_enabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_blacklist_enabled": true
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-dns64-enabled">
-<h3>dnssec_dns64_enabled</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_dns64_enabled">
-dnssec_dns64_enabled</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-dns64-enabled">
+<span id="dnssec-dns64-enabled"></span><span id="grid-dns-dnssec-dns64-enabled"></span><span id="grid:dns.dnssec_dns64_enabled"></span>
+
+<h3 id="field-dnssec-dns64-enabled"><code>dnssec_dns64_enabled</code></h3>
 
 <p>Determines if the DNS64 groups for DNSSEC-enabled clients are
 enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_dns64_enabled Examples
+
+<div class="field-examples" data-field-example="field-dnssec-dns64-enabled">
+
+Request body example:
+
+```json
+{
+  "dnssec_dns64_enabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_dns64_enabled": true
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-enabled">
-<h3>dnssec_enabled</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_enabled">
-dnssec_enabled</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-enabled">
+<span id="dnssec-enabled"></span><span id="grid-dns-dnssec-enabled"></span><span id="grid:dns.dnssec_enabled"></span>
+
+<h3 id="field-dnssec-enabled"><code>dnssec_enabled</code></h3>
 
 <p>Determines if the DNS security extension is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_enabled Examples
+
+<div class="field-examples" data-field-example="field-dnssec-enabled">
+
+Request body example:
+
+```json
+{
+  "dnssec_enabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_enabled": true
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-expired-signatures-enabled">
-<h3>dnssec_expired_signatures_enabled</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_expired_signatures_enabled">
-dnssec_expired_signatures_enabled</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-expired-signatures-enabled">
+<span id="dnssec-expired-signatures-enabled"></span><span id="grid-dns-dnssec-expired-signatures-enabled"></span><span id="grid:dns.dnssec_expired_signatures_enabled"></span>
+
+<h3 id="field-dnssec-expired-signatures-enabled"><code>dnssec_expired_signatures_enabled</code></h3>
 
 <p>Determines when the DNS member accepts expired signatures.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_expired_signatures_enabled Examples
+
+<div class="field-examples" data-field-example="field-dnssec-expired-signatures-enabled">
+
+Request body example:
+
+```json
+{
+  "dnssec_expired_signatures_enabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_expired_signatures_enabled": true
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-key-params">
-<h3>dnssec_key_params</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_key_params">
-dnssec_key_params</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-key-params">
+<span id="dnssec-key-params"></span><span id="grid-dns-dnssec-key-params"></span><span id="grid:dns.dnssec_key_params"></span>
+
+<h3 id="field-dnssec-key-params"><code>dnssec_key_params</code></h3>
 
 <p>This structure contains the DNSSEC key parameters for
 this zone.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNSSEC Key parameters</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DNSSEC Key parameters struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_ksk_auto_rollover&#39;: True,
 &#39;ksk_algorithm&#39;: &#39;8&#39;,
@@ -1111,197 +2990,586 @@ this zone.</p>
 &#39;zsk_rollover&#39;: 2592000,
 &#39;zsk_rollover_mechanism&#39;: &#39;PRE_PUBLISH&#39;,
 &#39;zsk_size&#39;: 1024}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_key_params Examples
+
+<div class="field-examples" data-field-example="field-dnssec-key-params">
+
+Request body example:
+
+```json
+{
+  "dnssec_key_params": {"value":"<dnssec_key_params>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_key_params": {"value":"<dnssec_key_params>"}
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-negative-trust-anchors">
-<h3>dnssec_negative_trust_anchors</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_negative_trust_anchors">
-dnssec_negative_trust_anchors</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-negative-trust-anchors">
+<span id="dnssec-negative-trust-anchors"></span><span id="grid-dns-dnssec-negative-trust-anchors"></span><span id="grid:dns.dnssec_negative_trust_anchors"></span>
+
+<h3 id="field-dnssec-negative-trust-anchors"><code>dnssec_negative_trust_anchors</code></h3>
 
 <p>A list of zones for which the server does not perform DNSSEC
 validation.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_negative_trust_anchors Examples
+
+<div class="field-examples" data-field-example="field-dnssec-negative-trust-anchors">
+
+Request body example:
+
+```json
+{
+  "dnssec_negative_trust_anchors": ["<dnssec_negative_trust_anchors>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_negative_trust_anchors": ["<dnssec_negative_trust_anchors>"]
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-nxdomain-enabled">
-<h3>dnssec_nxdomain_enabled</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_nxdomain_enabled">
-dnssec_nxdomain_enabled</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-nxdomain-enabled">
+<span id="dnssec-nxdomain-enabled"></span><span id="grid-dns-dnssec-nxdomain-enabled"></span><span id="grid:dns.dnssec_nxdomain_enabled"></span>
+
+<h3 id="field-dnssec-nxdomain-enabled"><code>dnssec_nxdomain_enabled</code></h3>
 
 <p>Determines if the NXDOMAIN rules for DNSSEC-enabled clients
 are enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_nxdomain_enabled Examples
+
+<div class="field-examples" data-field-example="field-dnssec-nxdomain-enabled">
+
+Request body example:
+
+```json
+{
+  "dnssec_nxdomain_enabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_nxdomain_enabled": true
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-rpz-enabled">
-<h3>dnssec_rpz_enabled</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_rpz_enabled">
-dnssec_rpz_enabled</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-rpz-enabled">
+<span id="dnssec-rpz-enabled"></span><span id="grid-dns-dnssec-rpz-enabled"></span><span id="grid:dns.dnssec_rpz_enabled"></span>
+
+<h3 id="field-dnssec-rpz-enabled"><code>dnssec_rpz_enabled</code></h3>
 
 <p>Determines if the RPZ policies for DNSSEC-enabled clients are
 enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_rpz_enabled Examples
+
+<div class="field-examples" data-field-example="field-dnssec-rpz-enabled">
+
+Request body example:
+
+```json
+{
+  "dnssec_rpz_enabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_rpz_enabled": true
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-trusted-keys">
-<h3>dnssec_trusted_keys</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_trusted_keys">
-dnssec_trusted_keys</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-trusted-keys">
+<span id="dnssec-trusted-keys"></span><span id="grid-dns-dnssec-trusted-keys"></span><span id="grid:dns.dnssec_trusted_keys"></span>
+
+<h3 id="field-dnssec-trusted-keys"><code>dnssec_trusted_keys</code></h3>
 
 <p>The list of trusted keys for the DNSSEC feature.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNSSEC Trusted Key</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DNSSEC Trusted Key struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_trusted_keys Examples
+
+<div class="field-examples" data-field-example="field-dnssec-trusted-keys">
+
+Request body example:
+
+```json
+{
+  "dnssec_trusted_keys": ["<dnssec_trusted_keys>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_trusted_keys": ["<dnssec_trusted_keys>"]
+}
+```
+
+</div>
+
 </section>
-<section id="dnssec-validation-enabled">
-<h3>dnssec_validation_enabled</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnssec_validation_enabled">
-dnssec_validation_enabled</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnssec-validation-enabled">
+<span id="dnssec-validation-enabled"></span><span id="grid-dns-dnssec-validation-enabled"></span><span id="grid:dns.dnssec_validation_enabled"></span>
+
+<h3 id="field-dnssec-validation-enabled"><code>dnssec_validation_enabled</code></h3>
 
 <p>Determines if the DNS security validation is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnssec_validation_enabled Examples
+
+<div class="field-examples" data-field-example="field-dnssec-validation-enabled">
+
+Request body example:
+
+```json
+{
+  "dnssec_validation_enabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnssec_validation_enabled": true
+}
+```
+
+</div>
+
 </section>
-<section id="dnstap-setting">
-<h3>dnstap_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dnstap_setting">
-dnstap_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dnstap-setting">
+<span id="dnstap-setting"></span><span id="grid-dns-dnstap-setting"></span><span id="grid:dns.dnstap_setting"></span>
+
+<h3 id="field-dnstap-setting"><code>dnstap_setting</code></h3>
 
 <p>The DNSTAP settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNSTAP Setting</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DNSTAP Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;dnstap_identity&#39;: &#39;Infoblox&#39;,
 &#39;dnstap_receiver_port&#39;: 6000,
 &#39;dnstap_version&#39;: &#39;1.0&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dnstap_setting Examples
+
+<div class="field-examples" data-field-example="field-dnstap-setting">
+
+Request body example:
+
+```json
+{
+  "dnstap_setting": {"value":"<dnstap_setting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dnstap_setting": {"value":"<dnstap_setting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="domains-to-capture-dns-queries">
-<h3>domains_to_capture_dns_queries</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.domains_to_capture_dns_queries">
-domains_to_capture_dns_queries</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-domains-to-capture-dns-queries">
+<span id="domains-to-capture-dns-queries"></span><span id="grid-dns-domains-to-capture-dns-queries"></span><span id="grid:dns.domains_to_capture_dns_queries"></span>
+
+<h3 id="field-domains-to-capture-dns-queries"><code>domains_to_capture_dns_queries</code></h3>
 
 <p>The list of domains for DNS query capture.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### domains_to_capture_dns_queries Examples
+
+<div class="field-examples" data-field-example="field-domains-to-capture-dns-queries">
+
+Request body example:
+
+```json
+{
+  "domains_to_capture_dns_queries": ["<domains_to_capture_dns_queries>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "domains_to_capture_dns_queries": ["<domains_to_capture_dns_queries>"]
+}
+```
+
+</div>
+
 </section>
-<section id="dtc-dns-queries-specific-behavior">
-<h3>dtc_dns_queries_specific_behavior</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dtc_dns_queries_specific_behavior">
-dtc_dns_queries_specific_behavior</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dtc-dns-queries-specific-behavior">
+<span id="dtc-dns-queries-specific-behavior"></span><span id="grid-dns-dtc-dns-queries-specific-behavior"></span><span id="grid:dns.dtc_dns_queries_specific_behavior"></span>
+
+<h3 id="field-dtc-dns-queries-specific-behavior"><code>dtc_dns_queries_specific_behavior</code></h3>
 
 <p>Setting to control specific behavior for DTC DNS responses for
 incoming lbdn matched queries.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DNS_RESPONSE_IF_NO_DTC</p></li>
-<li><p>DROP_LBDN_MATCHED_QUERY</p></li>
-<li><p>DTC_RESPONSE_ANYWAY</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>DNS_RESPONSE_IF_NO_DTC</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DNS_RESPONSE_IF_NO_DTC DROP_LBDN_MATCHED_QUERY DTC_RESPONSE_ANYWAY |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | DNS_RESPONSE_IF_NO_DTC |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>DNS_RESPONSE_IF_NO_DTC</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dtc_dns_queries_specific_behavior Examples
+
+<div class="field-examples" data-field-example="field-dtc-dns-queries-specific-behavior">
+
+Request body example:
+
+```json
+{
+  "dtc_dns_queries_specific_behavior": "<dtc_dns_queries_specific_behavior>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dtc_dns_queries_specific_behavior": "<dtc_dns_queries_specific_behavior>"
+}
+```
+
+</div>
+
 </section>
-<section id="dtc-dnssec-mode">
-<h3>dtc_dnssec_mode</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dtc_dnssec_mode">
-dtc_dnssec_mode</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dtc-dnssec-mode">
+<span id="dtc-dnssec-mode"></span><span id="grid-dns-dtc-dnssec-mode"></span><span id="grid:dns.dtc_dnssec_mode"></span>
+
+<h3 id="field-dtc-dnssec-mode"><code>dtc_dnssec_mode</code></h3>
 
 <p>DTC DNSSEC operation mode.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>SIGNED</p></li>
-<li><p>UNSIGNED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>SIGNED</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: SIGNED UNSIGNED |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | SIGNED |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>SIGNED</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dtc_dnssec_mode Examples
+
+<div class="field-examples" data-field-example="field-dtc-dnssec-mode">
+
+Request body example:
+
+```json
+{
+  "dtc_dnssec_mode": "<dtc_dnssec_mode>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dtc_dnssec_mode": "<dtc_dnssec_mode>"
+}
+```
+
+</div>
+
 </section>
-<section id="dtc-edns-prefer-client-subnet">
-<h3>dtc_edns_prefer_client_subnet</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dtc_edns_prefer_client_subnet">
-dtc_edns_prefer_client_subnet</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dtc-edns-prefer-client-subnet">
+<span id="dtc-edns-prefer-client-subnet"></span><span id="grid-dns-dtc-edns-prefer-client-subnet"></span><span id="grid:dns.dtc_edns_prefer_client_subnet"></span>
+
+<h3 id="field-dtc-edns-prefer-client-subnet"><code>dtc_edns_prefer_client_subnet</code></h3>
 
 <p>Determines whether to prefer the client address from the
 edns-client-subnet option for DTC or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dtc_edns_prefer_client_subnet Examples
+
+<div class="field-examples" data-field-example="field-dtc-edns-prefer-client-subnet">
+
+Request body example:
+
+```json
+{
+  "dtc_edns_prefer_client_subnet": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dtc_edns_prefer_client_subnet": true
+}
+```
+
+</div>
+
 </section>
-<section id="dtc-scheduled-backup">
-<h3>dtc_scheduled_backup</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dtc_scheduled_backup">
-dtc_scheduled_backup</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dtc-scheduled-backup">
+<span id="dtc-scheduled-backup"></span><span id="grid-dns-dtc-scheduled-backup"></span><span id="grid:dns.dtc_scheduled_backup"></span>
+
+<h3 id="field-dtc-scheduled-backup"><code>dtc_scheduled_backup</code></h3>
 
 <p>The scheduled backup configuration.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Scheduled backup settings</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Scheduled backup settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;backup_frequency&#39;: &#39;WEEKLY&#39;,
 &#39;backup_type&#39;: &#39;LOCAL&#39;,
@@ -1319,16 +3587,43 @@ dtc_scheduled_backup</dt>
 &#39;upload_keys&#39;: False,
 &#39;use_keys&#39;: False,
 &#39;weekday&#39;: &#39;SATURDAY&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dtc_scheduled_backup Examples
+
+<div class="field-examples" data-field-example="field-dtc-scheduled-backup">
+
+Request body example:
+
+```json
+{
+  "dtc_scheduled_backup": {"value":"<dtc_scheduled_backup>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dtc_scheduled_backup": {"value":"<dtc_scheduled_backup>"}
+}
+```
+
+</div>
+
 </section>
-<section id="dtc-topology-ea-list">
-<h3>dtc_topology_ea_list</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.dtc_topology_ea_list">
-dtc_topology_ea_list</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dtc-topology-ea-list">
+<span id="dtc-topology-ea-list"></span><span id="grid-dns-dtc-topology-ea-list"></span><span id="grid:dns.dtc_topology_ea_list"></span>
+
+<h3 id="field-dtc-topology-ea-list"><code>dtc_topology_ea_list</code></h3>
 
 <p>The DTC topology extensible attribute definition list.
 When configuring a DTC topology, users may configure
@@ -1338,682 +3633,2195 @@ database labels (Continent, Country, Subdivision, City) with
 the names of the selection EA types and provide values extracted
 from DHCP Network Container, Network and Range objects with those
 extensible attributes.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dtc_topology_ea_list Examples
+
+<div class="field-examples" data-field-example="field-dtc-topology-ea-list">
+
+Request body example:
+
+```json
+{
+  "dtc_topology_ea_list": ["<dtc_topology_ea_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "dtc_topology_ea_list": ["<dtc_topology_ea_list>"]
+}
+```
+
+</div>
+
 </section>
-<section id="edns-udp-size">
-<h3>edns_udp_size</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.edns_udp_size">
-edns_udp_size</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-edns-udp-size">
+<span id="edns-udp-size"></span><span id="grid-dns-edns-udp-size"></span><span id="grid:dns.edns_udp_size"></span>
+
+<h3 id="field-edns-udp-size"><code>edns_udp_size</code></h3>
 
 <p>Advertises the EDNS0 buffer size to the upstream server.
 The value should be between 512 and 4096 bytes.
 The recommended value is between 512 and 1220 bytes.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1220</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1220 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1220</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### edns_udp_size Examples
+
+<div class="field-examples" data-field-example="field-edns-udp-size">
+
+Request body example:
+
+```json
+{
+  "edns_udp_size": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "edns_udp_size": 10
+}
+```
+
+</div>
+
 </section>
-<section id="email">
-<h3>email</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.email">
-email</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-email">
+<span id="email"></span><span id="grid-dns-email"></span><span id="grid:dns.email"></span>
+
+<h3 id="field-email"><code>email</code></h3>
 
 <p>The email address of a Grid DNS object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### email Examples
+
+<div class="field-examples" data-field-example="field-email">
+
+Request body example:
+
+```json
+{
+  "email": "<email>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "email": "<email>"
+}
+```
+
+</div>
+
 </section>
-<section id="enable-blackhole">
-<h3>enable_blackhole</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_blackhole">
-enable_blackhole</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-blackhole">
+<span id="enable-blackhole"></span><span id="grid-dns-enable-blackhole"></span><span id="grid:dns.enable_blackhole"></span>
+
+<h3 id="field-enable-blackhole"><code>enable_blackhole</code></h3>
 
 <p>Determines if the blocking of DNS queries is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_blackhole Examples
+
+<div class="field-examples" data-field-example="field-enable-blackhole">
+
+Request body example:
+
+```json
+{
+  "enable_blackhole": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_blackhole": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-blacklist">
-<h3>enable_blacklist</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_blacklist">
-enable_blacklist</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-blacklist">
+<span id="enable-blacklist"></span><span id="grid-dns-enable-blacklist"></span><span id="grid:dns.enable_blacklist"></span>
+
+<h3 id="field-enable-blacklist"><code>enable_blacklist</code></h3>
 
 <p>Determines if a blacklist is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_blacklist Examples
+
+<div class="field-examples" data-field-example="field-enable-blacklist">
+
+Request body example:
+
+```json
+{
+  "enable_blacklist": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_blacklist": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-capture-dns-queries">
-<h3>enable_capture_dns_queries</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_capture_dns_queries">
-enable_capture_dns_queries</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-capture-dns-queries">
+<span id="enable-capture-dns-queries"></span><span id="grid-dns-enable-capture-dns-queries"></span><span id="grid:dns.enable_capture_dns_queries"></span>
+
+<h3 id="field-enable-capture-dns-queries"><code>enable_capture_dns_queries</code></h3>
 
 <p>Determines if the capture of DNS queries
 is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_capture_dns_queries Examples
+
+<div class="field-examples" data-field-example="field-enable-capture-dns-queries">
+
+Request body example:
+
+```json
+{
+  "enable_capture_dns_queries": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_capture_dns_queries": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-capture-dns-responses">
-<h3>enable_capture_dns_responses</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_capture_dns_responses">
-enable_capture_dns_responses</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-capture-dns-responses">
+<span id="enable-capture-dns-responses"></span><span id="grid-dns-enable-capture-dns-responses"></span><span id="grid:dns.enable_capture_dns_responses"></span>
+
+<h3 id="field-enable-capture-dns-responses"><code>enable_capture_dns_responses</code></h3>
 
 <p>Determines if the capture of DNS
 responses is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_capture_dns_responses Examples
+
+<div class="field-examples" data-field-example="field-enable-capture-dns-responses">
+
+Request body example:
+
+```json
+{
+  "enable_capture_dns_responses": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_capture_dns_responses": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-client-subnet-forwarding">
-<h3>enable_client_subnet_forwarding</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_client_subnet_forwarding">
-enable_client_subnet_forwarding</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-client-subnet-forwarding">
+<span id="enable-client-subnet-forwarding"></span><span id="grid-dns-enable-client-subnet-forwarding"></span><span id="grid:dns.enable_client_subnet_forwarding"></span>
+
+<h3 id="field-enable-client-subnet-forwarding"><code>enable_client_subnet_forwarding</code></h3>
 
 <p>Determines whether to enable forwarding EDNS client subnet
 options to upstream servers.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_client_subnet_forwarding Examples
+
+<div class="field-examples" data-field-example="field-enable-client-subnet-forwarding">
+
+Request body example:
+
+```json
+{
+  "enable_client_subnet_forwarding": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_client_subnet_forwarding": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-client-subnet-recursive">
-<h3>enable_client_subnet_recursive</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_client_subnet_recursive">
-enable_client_subnet_recursive</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-client-subnet-recursive">
+<span id="enable-client-subnet-recursive"></span><span id="grid-dns-enable-client-subnet-recursive"></span><span id="grid:dns.enable_client_subnet_recursive"></span>
+
+<h3 id="field-enable-client-subnet-recursive"><code>enable_client_subnet_recursive</code></h3>
 
 <p>Determines whether to enable adding EDNS client subnet options in
 recursive resolution. The client_subnet_domains parameter value must
 not be empty to enable the enable_client_subnet_recursive parameter.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_client_subnet_recursive Examples
+
+<div class="field-examples" data-field-example="field-enable-client-subnet-recursive">
+
+Request body example:
+
+```json
+{
+  "enable_client_subnet_recursive": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_client_subnet_recursive": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-delete-associated-ptr">
-<h3>enable_delete_associated_ptr</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_delete_associated_ptr">
-enable_delete_associated_ptr</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-delete-associated-ptr">
+<span id="enable-delete-associated-ptr"></span><span id="grid-dns-enable-delete-associated-ptr"></span><span id="grid:dns.enable_delete_associated_ptr"></span>
+
+<h3 id="field-enable-delete-associated-ptr"><code>enable_delete_associated_ptr</code></h3>
 
 <p>Determines if the ability to automatically remove associated
 PTR records while deleting A or AAAA records is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_delete_associated_ptr Examples
+
+<div class="field-examples" data-field-example="field-enable-delete-associated-ptr">
+
+Request body example:
+
+```json
+{
+  "enable_delete_associated_ptr": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_delete_associated_ptr": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-dns64">
-<h3>enable_dns64</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_dns64">
-enable_dns64</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-dns64">
+<span id="enable-dns64"></span><span id="grid-dns-enable-dns64"></span><span id="grid:dns.enable_dns64"></span>
+
+<h3 id="field-enable-dns64"><code>enable_dns64</code></h3>
 
 <p>Determines if the DNS64 support is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_dns64 Examples
+
+<div class="field-examples" data-field-example="field-enable-dns64">
+
+Request body example:
+
+```json
+{
+  "enable_dns64": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_dns64": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-dns-health-check">
-<h3>enable_dns_health_check</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_dns_health_check">
-enable_dns_health_check</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-dns-health-check">
+<span id="enable-dns-health-check"></span><span id="grid-dns-enable-dns-health-check"></span><span id="grid:dns.enable_dns_health_check"></span>
+
+<h3 id="field-enable-dns-health-check"><code>enable_dns_health_check</code></h3>
 
 <p>Determines if the DNS health check is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_dns_health_check Examples
+
+<div class="field-examples" data-field-example="field-enable-dns-health-check">
+
+Request body example:
+
+```json
+{
+  "enable_dns_health_check": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_dns_health_check": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-dnstap-queries">
-<h3>enable_dnstap_queries</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_dnstap_queries">
-enable_dnstap_queries</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-dnstap-queries">
+<span id="enable-dnstap-queries"></span><span id="grid-dns-enable-dnstap-queries"></span><span id="grid:dns.enable_dnstap_queries"></span>
+
+<h3 id="field-enable-dnstap-queries"><code>enable_dnstap_queries</code></h3>
 
 <p>Determines whether the query messages need to be forwarded
 to DNSTAP or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_dnstap_queries Examples
+
+<div class="field-examples" data-field-example="field-enable-dnstap-queries">
+
+Request body example:
+
+```json
+{
+  "enable_dnstap_queries": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_dnstap_queries": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-dnstap-responses">
-<h3>enable_dnstap_responses</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_dnstap_responses">
-enable_dnstap_responses</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-dnstap-responses">
+<span id="enable-dnstap-responses"></span><span id="grid-dns-enable-dnstap-responses"></span><span id="grid:dns.enable_dnstap_responses"></span>
+
+<h3 id="field-enable-dnstap-responses"><code>enable_dnstap_responses</code></h3>
 
 <p>Determines whether the response messages need to be forwarded
 to DNSTAP or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_dnstap_responses Examples
+
+<div class="field-examples" data-field-example="field-enable-dnstap-responses">
+
+Request body example:
+
+```json
+{
+  "enable_dnstap_responses": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_dnstap_responses": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-dnstap-violations-tls">
-<h3>enable_dnstap_violations_tls</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_dnstap_violations_tls">
-enable_dnstap_violations_tls</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-dnstap-violations-tls">
+<span id="enable-dnstap-violations-tls"></span><span id="grid-dns-enable-dnstap-violations-tls"></span><span id="grid:dns.enable_dnstap_violations_tls"></span>
+
+<h3 id="field-enable-dnstap-violations-tls"><code>enable_dnstap_violations_tls</code></h3>
 
 <p>Determines whether the violations messages need to be forwarded
 to DNSTAP or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_dnstap_violations_tls Examples
+
+<div class="field-examples" data-field-example="field-enable-dnstap-violations-tls">
+
+Request body example:
+
+```json
+{
+  "enable_dnstap_violations_tls": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_dnstap_violations_tls": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-excluded-domain-names">
-<h3>enable_excluded_domain_names</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_excluded_domain_names">
-enable_excluded_domain_names</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-excluded-domain-names">
+<span id="enable-excluded-domain-names"></span><span id="grid-dns-enable-excluded-domain-names"></span><span id="grid:dns.enable_excluded_domain_names"></span>
+
+<h3 id="field-enable-excluded-domain-names"><code>enable_excluded_domain_names</code></h3>
 
 <p>Determines if excluding domain names from captured
 DNS queries and responses is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_excluded_domain_names Examples
+
+<div class="field-examples" data-field-example="field-enable-excluded-domain-names">
+
+Request body example:
+
+```json
+{
+  "enable_excluded_domain_names": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_excluded_domain_names": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-fixed-rrset-order-fqdns">
-<h3>enable_fixed_rrset_order_fqdns</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_fixed_rrset_order_fqdns">
-enable_fixed_rrset_order_fqdns</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-fixed-rrset-order-fqdns">
+<span id="enable-fixed-rrset-order-fqdns"></span><span id="grid-dns-enable-fixed-rrset-order-fqdns"></span><span id="grid:dns.enable_fixed_rrset_order_fqdns"></span>
+
+<h3 id="field-enable-fixed-rrset-order-fqdns"><code>enable_fixed_rrset_order_fqdns</code></h3>
 
 <p>Determines if the fixed RRset order FQDN is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_fixed_rrset_order_fqdns Examples
+
+<div class="field-examples" data-field-example="field-enable-fixed-rrset-order-fqdns">
+
+Request body example:
+
+```json
+{
+  "enable_fixed_rrset_order_fqdns": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_fixed_rrset_order_fqdns": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-ftc">
-<h3>enable_ftc</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_ftc">
-enable_ftc</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-ftc">
+<span id="enable-ftc"></span><span id="grid-dns-enable-ftc"></span><span id="grid:dns.enable_ftc"></span>
+
+<h3 id="field-enable-ftc"><code>enable_ftc</code></h3>
 
 <p>Determines whether Fault Tolerant Caching (FTC) is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_ftc Examples
+
+<div class="field-examples" data-field-example="field-enable-ftc">
+
+Request body example:
+
+```json
+{
+  "enable_ftc": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_ftc": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-gss-tsig">
-<h3>enable_gss_tsig</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_gss_tsig">
-enable_gss_tsig</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-gss-tsig">
+<span id="enable-gss-tsig"></span><span id="grid-dns-enable-gss-tsig"></span><span id="grid:dns.enable_gss_tsig"></span>
+
+<h3 id="field-enable-gss-tsig"><code>enable_gss_tsig</code></h3>
 
 <p>Determines whether all appliances in the Grid are enabled to receive
 GSS-TSIG authenticated updates from DNS clients.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_gss_tsig Examples
+
+<div class="field-examples" data-field-example="field-enable-gss-tsig">
+
+Request body example:
+
+```json
+{
+  "enable_gss_tsig": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_gss_tsig": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-host-rrset-order">
-<h3>enable_host_rrset_order</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_host_rrset_order">
-enable_host_rrset_order</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-host-rrset-order">
+<span id="enable-host-rrset-order"></span><span id="grid-dns-enable-host-rrset-order"></span><span id="grid:dns.enable_host_rrset_order"></span>
+
+<h3 id="field-enable-host-rrset-order"><code>enable_host_rrset_order</code></h3>
 
 <p>Determines if the host RRset order is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_host_rrset_order Examples
+
+<div class="field-examples" data-field-example="field-enable-host-rrset-order">
+
+Request body example:
+
+```json
+{
+  "enable_host_rrset_order": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_host_rrset_order": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-hsm-signing">
-<h3>enable_hsm_signing</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_hsm_signing">
-enable_hsm_signing</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-hsm-signing">
+<span id="enable-hsm-signing"></span><span id="grid-dns-enable-hsm-signing"></span><span id="grid:dns.enable_hsm_signing"></span>
+
+<h3 id="field-enable-hsm-signing"><code>enable_hsm_signing</code></h3>
 
 <p>Determines whether Hardware Security Modules (HSMs) are enabled for
 key generation and signing. Note, that you must configure the HSM
 group with at least one enabled HSM.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_hsm_signing Examples
+
+<div class="field-examples" data-field-example="field-enable-hsm-signing">
+
+Request body example:
+
+```json
+{
+  "enable_hsm_signing": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_hsm_signing": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-notify-source-port">
-<h3>enable_notify_source_port</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_notify_source_port">
-enable_notify_source_port</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-notify-source-port">
+<span id="enable-notify-source-port"></span><span id="grid-dns-enable-notify-source-port"></span><span id="grid:dns.enable_notify_source_port"></span>
+
+<h3 id="field-enable-notify-source-port"><code>enable_notify_source_port</code></h3>
 
 <p>Determines if the notify source port at the Grid Level is enabled
 or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_notify_source_port Examples
+
+<div class="field-examples" data-field-example="field-enable-notify-source-port">
+
+Request body example:
+
+```json
+{
+  "enable_notify_source_port": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_notify_source_port": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-query-rewrite">
-<h3>enable_query_rewrite</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_query_rewrite">
-enable_query_rewrite</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-query-rewrite">
+<span id="enable-query-rewrite"></span><span id="grid-dns-enable-query-rewrite"></span><span id="grid:dns.enable_query_rewrite"></span>
+
+<h3 id="field-enable-query-rewrite"><code>enable_query_rewrite</code></h3>
 
 <p>Determines if the DNS query rewrite is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_query_rewrite Examples
+
+<div class="field-examples" data-field-example="field-enable-query-rewrite">
+
+Request body example:
+
+```json
+{
+  "enable_query_rewrite": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_query_rewrite": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-query-source-port">
-<h3>enable_query_source_port</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.enable_query_source_port">
-enable_query_source_port</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-query-source-port">
+<span id="enable-query-source-port"></span><span id="grid-dns-enable-query-source-port"></span><span id="grid:dns.enable_query_source_port"></span>
+
+<h3 id="field-enable-query-source-port"><code>enable_query_source_port</code></h3>
 
 <p>Determines if the query source port at the Grid Level is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_query_source_port Examples
+
+<div class="field-examples" data-field-example="field-enable-query-source-port">
+
+Request body example:
+
+```json
+{
+  "enable_query_source_port": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "enable_query_source_port": true
+}
+```
+
+</div>
+
 </section>
-<section id="excluded-domain-names">
-<h3>excluded_domain_names</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.excluded_domain_names">
-excluded_domain_names</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-excluded-domain-names">
+<span id="excluded-domain-names"></span><span id="grid-dns-excluded-domain-names"></span><span id="grid:dns.excluded_domain_names"></span>
+
+<h3 id="field-excluded-domain-names"><code>excluded_domain_names</code></h3>
 
 <p>The list of domains that are excluded from DNS query and response
 capture.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### excluded_domain_names Examples
+
+<div class="field-examples" data-field-example="field-excluded-domain-names">
+
+Request body example:
+
+```json
+{
+  "excluded_domain_names": ["<excluded_domain_names>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "excluded_domain_names": ["<excluded_domain_names>"]
+}
+```
+
+</div>
+
 </section>
-<section id="expire-after">
-<h3>expire_after</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.expire_after">
-expire_after</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-expire-after">
+<span id="expire-after"></span><span id="grid-dns-expire-after"></span><span id="grid:dns.expire_after"></span>
+
+<h3 id="field-expire-after"><code>expire_after</code></h3>
 
 <p>The expiration time of a Grid DNS object.
 If the secondary DNS server fails to contact the primary server
 for the specified interval, the secondary server stops giving
 out answers about the zone because the zone data is too old to
 be useful.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>2419200</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 2419200 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>2419200</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### expire_after Examples
+
+<div class="field-examples" data-field-example="field-expire-after">
+
+Request body example:
+
+```json
+{
+  "expire_after": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "expire_after": 10
+}
+```
+
+</div>
+
 </section>
-<section id="file-transfer-setting">
-<h3>file_transfer_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.file_transfer_setting">
-file_transfer_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-file-transfer-setting">
+<span id="file-transfer-setting"></span><span id="grid-dns-file-transfer-setting"></span><span id="grid:dns.file_transfer_setting"></span>
+
+<h3 id="field-file-transfer-setting"><code>file_transfer_setting</code></h3>
 
 <p>The DNS capture file transfer settings.Include the
 specified parameter to set the attribute value. Omit
 the parameter to retrieve the attribute value.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">File Transfer Setting</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An File Transfer Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;type&#39;: &#39;FTP&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### file_transfer_setting Examples
+
+<div class="field-examples" data-field-example="field-file-transfer-setting">
+
+Request body example:
+
+```json
+{
+  "file_transfer_setting": {"value":"<file_transfer_setting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "file_transfer_setting": {"value":"<file_transfer_setting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="filter-aaaa">
-<h3>filter_aaaa</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.filter_aaaa">
-filter_aaaa</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-filter-aaaa">
+<span id="filter-aaaa"></span><span id="grid-dns-filter-aaaa"></span><span id="grid:dns.filter_aaaa"></span>
+
+<h3 id="field-filter-aaaa"><code>filter_aaaa</code></h3>
 
 <p>The type of AAAA filtering for this member DNS object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>BREAK_DNSSEC</p></li>
-<li><p>NO</p></li>
-<li><p>YES</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NO</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: BREAK_DNSSEC NO YES |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NO |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NO</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### filter_aaaa Examples
+
+<div class="field-examples" data-field-example="field-filter-aaaa">
+
+Request body example:
+
+```json
+{
+  "filter_aaaa": "<filter_aaaa>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "filter_aaaa": "<filter_aaaa>"
+}
+```
+
+</div>
+
 </section>
-<section id="filter-aaaa-list">
-<h3>filter_aaaa_list</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.filter_aaaa_list">
-filter_aaaa_list</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-filter-aaaa-list">
+<span id="filter-aaaa-list"></span><span id="grid-dns-filter-aaaa-list"></span><span id="grid:dns.filter_aaaa_list"></span>
+
+<h3 id="field-filter-aaaa-list"><code>filter_aaaa_list</code></h3>
 
 <p>The list of IPv4 addresses and networks from which queries
 are received. AAAA filtering is applied to these addresses.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Address ac struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### filter_aaaa_list Examples
+
+<div class="field-examples" data-field-example="field-filter-aaaa-list">
+
+Request body example:
+
+```json
+{
+  "filter_aaaa_list": ["<filter_aaaa_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "filter_aaaa_list": ["<filter_aaaa_list>"]
+}
+```
+
+</div>
+
 </section>
-<section id="fixed-rrset-order-fqdns">
-<h3>fixed_rrset_order_fqdns</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.fixed_rrset_order_fqdns">
-fixed_rrset_order_fqdns</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-fixed-rrset-order-fqdns">
+<span id="fixed-rrset-order-fqdns"></span><span id="grid-dns-fixed-rrset-order-fqdns"></span><span id="grid:dns.fixed_rrset_order_fqdns"></span>
+
+<h3 id="field-fixed-rrset-order-fqdns"><code>fixed_rrset_order_fqdns</code></h3>
 
 <p>The fixed RRset order FQDN.
 If this field does not contain an empty value, the appliance will
 automatically set the enable_fixed_rrset_order_fqdns field to ‘true’,
 unless the same request sets the enable field to ‘false’.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Fixed RRset order FQDN</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Fixed RRset order FQDN struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### fixed_rrset_order_fqdns Examples
+
+<div class="field-examples" data-field-example="field-fixed-rrset-order-fqdns">
+
+Request body example:
+
+```json
+{
+  "fixed_rrset_order_fqdns": ["<fixed_rrset_order_fqdns>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "fixed_rrset_order_fqdns": ["<fixed_rrset_order_fqdns>"]
+}
+```
+
+</div>
+
 </section>
-<section id="forward-only">
-<h3>forward_only</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.forward_only">
-forward_only</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-forward-only">
+<span id="forward-only"></span><span id="grid-dns-forward-only"></span><span id="grid:dns.forward_only"></span>
+
+<h3 id="field-forward-only"><code>forward_only</code></h3>
 
 <p>Determines if member sends queries to forwarders only.
 When the value is “true”, the member sends queries
 to forwarders only, and not to other internal or Internet root servers.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### forward_only Examples
+
+<div class="field-examples" data-field-example="field-forward-only">
+
+Request body example:
+
+```json
+{
+  "forward_only": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "forward_only": true
+}
+```
+
+</div>
+
 </section>
-<section id="forward-updates">
-<h3>forward_updates</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.forward_updates">
-forward_updates</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-forward-updates">
+<span id="forward-updates"></span><span id="grid-dns-forward-updates"></span><span id="grid:dns.forward_updates"></span>
+
+<h3 id="field-forward-updates"><code>forward_updates</code></h3>
 
 <p>Determines if secondary servers is allowed to forward updates
 to the DNS server or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### forward_updates Examples
+
+<div class="field-examples" data-field-example="field-forward-updates">
+
+Request body example:
+
+```json
+{
+  "forward_updates": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "forward_updates": true
+}
+```
+
+</div>
+
 </section>
-<section id="forwarders">
-<h3>forwarders</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.forwarders">
-forwarders</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-forwarders">
+<span id="forwarders"></span><span id="grid-dns-forwarders"></span><span id="grid:dns.forwarders"></span>
+
+<h3 id="field-forwarders"><code>forwarders</code></h3>
 
 <p>The forwarders for the member. A forwarder is essentially a name
 server to which other name servers first send all of their
 off-site queries. The forwarder builds up a cache of information,
 avoiding the need for the other name servers to send queries
 off-site.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### forwarders Examples
+
+<div class="field-examples" data-field-example="field-forwarders">
+
+Request body example:
+
+```json
+{
+  "forwarders": ["<forwarders>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "forwarders": ["<forwarders>"]
+}
+```
+
+</div>
+
 </section>
-<section id="ftc-expired-record-timeout">
-<h3>ftc_expired_record_timeout</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ftc_expired_record_timeout">
-ftc_expired_record_timeout</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ftc-expired-record-timeout">
+<span id="ftc-expired-record-timeout"></span><span id="grid-dns-ftc-expired-record-timeout"></span><span id="grid:dns.ftc_expired_record_timeout"></span>
+
+<h3 id="field-ftc-expired-record-timeout"><code>ftc_expired_record_timeout</code></h3>
 
 <p>The timeout interval (in seconds) after which the expired Fault
 Tolerant Caching (FTC)record is stale and no longer valid.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>86400</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 86400 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>86400</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ftc_expired_record_timeout Examples
+
+<div class="field-examples" data-field-example="field-ftc-expired-record-timeout">
+
+Request body example:
+
+```json
+{
+  "ftc_expired_record_timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ftc_expired_record_timeout": 10
+}
+```
+
+</div>
+
 </section>
-<section id="ftc-expired-record-ttl">
-<h3>ftc_expired_record_ttl</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.ftc_expired_record_ttl">
-ftc_expired_record_ttl</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ftc-expired-record-ttl">
+<span id="ftc-expired-record-ttl"></span><span id="grid-dns-ftc-expired-record-ttl"></span><span id="grid:dns.ftc_expired_record_ttl"></span>
+
+<h3 id="field-ftc-expired-record-ttl"><code>ftc_expired_record_ttl</code></h3>
 
 <p>The TTL value (in seconds) of the expired Fault Tolerant Caching
 (FTC) record in DNS responses.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>5</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 5 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>5</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ftc_expired_record_ttl Examples
+
+<div class="field-examples" data-field-example="field-ftc-expired-record-ttl">
+
+Request body example:
+
+```json
+{
+  "ftc_expired_record_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "ftc_expired_record_ttl": 10
+}
+```
+
+</div>
+
 </section>
-<section id="gen-eadb-from-hosts">
-<h3>gen_eadb_from_hosts</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.gen_eadb_from_hosts">
-gen_eadb_from_hosts</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-gen-eadb-from-hosts">
+<span id="gen-eadb-from-hosts"></span><span id="grid-dns-gen-eadb-from-hosts"></span><span id="grid:dns.gen_eadb_from_hosts"></span>
+
+<h3 id="field-gen-eadb-from-hosts"><code>gen_eadb_from_hosts</code></h3>
 
 <p>Flag for taking EA values from IPAM Hosts into consideration for the
 DTC topology EA database.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### gen_eadb_from_hosts Examples
+
+<div class="field-examples" data-field-example="field-gen-eadb-from-hosts">
+
+Request body example:
+
+```json
+{
+  "gen_eadb_from_hosts": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "gen_eadb_from_hosts": true
+}
+```
+
+</div>
+
 </section>
-<section id="gen-eadb-from-network-containers">
-<h3>gen_eadb_from_network_containers</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.gen_eadb_from_network_containers">
-gen_eadb_from_network_containers</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-gen-eadb-from-network-containers">
+<span id="gen-eadb-from-network-containers"></span><span id="grid-dns-gen-eadb-from-network-containers"></span><span id="grid:dns.gen_eadb_from_network_containers"></span>
+
+<h3 id="field-gen-eadb-from-network-containers"><code>gen_eadb_from_network_containers</code></h3>
 
 <p>Flag for taking EA values from IPAM Network Containers into
 consideration for the DTC topology EA database.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### gen_eadb_from_network_containers Examples
+
+<div class="field-examples" data-field-example="field-gen-eadb-from-network-containers">
+
+Request body example:
+
+```json
+{
+  "gen_eadb_from_network_containers": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "gen_eadb_from_network_containers": true
+}
+```
+
+</div>
+
 </section>
-<section id="gen-eadb-from-networks">
-<h3>gen_eadb_from_networks</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.gen_eadb_from_networks">
-gen_eadb_from_networks</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-gen-eadb-from-networks">
+<span id="gen-eadb-from-networks"></span><span id="grid-dns-gen-eadb-from-networks"></span><span id="grid:dns.gen_eadb_from_networks"></span>
+
+<h3 id="field-gen-eadb-from-networks"><code>gen_eadb_from_networks</code></h3>
 
 <p>Flag for taking EA values from IPAM Network into consideration for the
 DTC topology EA database.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### gen_eadb_from_networks Examples
+
+<div class="field-examples" data-field-example="field-gen-eadb-from-networks">
+
+Request body example:
+
+```json
+{
+  "gen_eadb_from_networks": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "gen_eadb_from_networks": true
+}
+```
+
+</div>
+
 </section>
-<section id="gen-eadb-from-ranges">
-<h3>gen_eadb_from_ranges</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.gen_eadb_from_ranges">
-gen_eadb_from_ranges</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-gen-eadb-from-ranges">
+<span id="gen-eadb-from-ranges"></span><span id="grid-dns-gen-eadb-from-ranges"></span><span id="grid:dns.gen_eadb_from_ranges"></span>
+
+<h3 id="field-gen-eadb-from-ranges"><code>gen_eadb_from_ranges</code></h3>
 
 <p>Flag for taking EA values from IPAM Ranges into consideration for the
 DTC topology EA database.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### gen_eadb_from_ranges Examples
+
+<div class="field-examples" data-field-example="field-gen-eadb-from-ranges">
+
+Request body example:
+
+```json
+{
+  "gen_eadb_from_ranges": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "gen_eadb_from_ranges": true
+}
+```
+
+</div>
+
 </section>
-<section id="gss-tsig-keys">
-<h3>gss_tsig_keys</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.gss_tsig_keys">
-gss_tsig_keys</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-gss-tsig-keys">
+<span id="gss-tsig-keys"></span><span id="grid-dns-gss-tsig-keys"></span><span id="grid:dns.gss_tsig_keys"></span>
+
+<h3 id="field-gss-tsig-keys"><code>gss_tsig_keys</code></h3>
 
 <p>The list of GSS-TSIG keys for a Grid DNS object.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link">kerberoskey</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An kerberoskey object array. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### gss_tsig_keys Examples
+
+<div class="field-examples" data-field-example="field-gss-tsig-keys">
+
+Request body example:
+
+```json
+{
+  "gss_tsig_keys": ["<gss_tsig_keys>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "gss_tsig_keys": ["<gss_tsig_keys>"]
+}
+```
+
+</div>
+
 </section>
-<section id="last-queried-acl">
-<h3>last_queried_acl</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.last_queried_acl">
-last_queried_acl</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-last-queried-acl">
+<span id="last-queried-acl"></span><span id="grid-dns-last-queried-acl"></span><span id="grid:dns.last_queried_acl"></span>
+
+<h3 id="field-last-queried-acl"><code>last_queried_acl</code></h3>
 
 <p>Determines last queried ACL for the specified IPv4 or
 IPv6 addresses and networks in scavenging settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Address ac struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### last_queried_acl Examples
+
+<div class="field-examples" data-field-example="field-last-queried-acl">
+
+Request body example:
+
+```json
+{
+  "last_queried_acl": ["<last_queried_acl>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "last_queried_acl": ["<last_queried_acl>"]
+}
+```
+
+</div>
+
 </section>
-<section id="logging-categories">
-<h3>logging_categories</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.logging_categories">
-logging_categories</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-logging-categories">
+<span id="logging-categories"></span><span id="grid-dns-logging-categories"></span><span id="grid:dns.logging_categories"></span>
+
+<h3 id="field-logging-categories"><code>logging_categories</code></h3>
 
 <p>The logging categories.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid logging setting information</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid logging setting information struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;log_client&#39;: True,
 &#39;log_config&#39;: True,
@@ -2036,568 +5844,1814 @@ logging_categories</dt>
 &#39;log_update_security&#39;: True,
 &#39;log_xfer_in&#39;: True,
 &#39;log_xfer_out&#39;: True}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### logging_categories Examples
+
+<div class="field-examples" data-field-example="field-logging-categories">
+
+Request body example:
+
+```json
+{
+  "logging_categories": {"value":"<logging_categories>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "logging_categories": {"value":"<logging_categories>"}
+}
+```
+
+</div>
+
 </section>
-<section id="max-cache-ttl">
-<h3>max_cache_ttl</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.max_cache_ttl">
-max_cache_ttl</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-max-cache-ttl">
+<span id="max-cache-ttl"></span><span id="grid-dns-max-cache-ttl"></span><span id="grid:dns.max_cache_ttl"></span>
+
+<h3 id="field-max-cache-ttl"><code>max_cache_ttl</code></h3>
 
 <p>The maximum time (in seconds) for which the server will cache positive
 answers.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>604800</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 604800 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>604800</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### max_cache_ttl Examples
+
+<div class="field-examples" data-field-example="field-max-cache-ttl">
+
+Request body example:
+
+```json
+{
+  "max_cache_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "max_cache_ttl": 10
+}
+```
+
+</div>
+
 </section>
-<section id="max-cached-lifetime">
-<h3>max_cached_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.max_cached_lifetime">
-max_cached_lifetime</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-max-cached-lifetime">
+<span id="max-cached-lifetime"></span><span id="grid-dns-max-cached-lifetime"></span><span id="grid:dns.max_cached_lifetime"></span>
+
+<h3 id="field-max-cached-lifetime"><code>max_cached_lifetime</code></h3>
 
 <p>The maximum time (in seconds) a DNS response can be stored in the
 hardware acceleration cache.</p>
 <p>Valid values are unsigned integer between 60 and 86400, inclusive.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>86400</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 86400 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>86400</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### max_cached_lifetime Examples
+
+<div class="field-examples" data-field-example="field-max-cached-lifetime">
+
+Request body example:
+
+```json
+{
+  "max_cached_lifetime": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "max_cached_lifetime": 10
+}
+```
+
+</div>
+
 </section>
-<section id="max-ncache-ttl">
-<h3>max_ncache_ttl</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.max_ncache_ttl">
-max_ncache_ttl</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-max-ncache-ttl">
+<span id="max-ncache-ttl"></span><span id="grid-dns-max-ncache-ttl"></span><span id="grid:dns.max_ncache_ttl"></span>
+
+<h3 id="field-max-ncache-ttl"><code>max_ncache_ttl</code></h3>
 
 <p>The maximum time (in seconds) for which the server will cache
 negative (NXDOMAIN) responses.</p>
 <p>The maximum allowed value is 604800.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10800</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10800 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10800</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### max_ncache_ttl Examples
+
+<div class="field-examples" data-field-example="field-max-ncache-ttl">
+
+Request body example:
+
+```json
+{
+  "max_ncache_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "max_ncache_ttl": 10
+}
+```
+
+</div>
+
 </section>
-<section id="max-udp-size">
-<h3>max_udp_size</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.max_udp_size">
-max_udp_size</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-max-udp-size">
+<span id="max-udp-size"></span><span id="grid-dns-max-udp-size"></span><span id="grid:dns.max_udp_size"></span>
+
+<h3 id="field-max-udp-size"><code>max_udp_size</code></h3>
 
 <p>The value is used by authoritative DNS servers to
 never send DNS responses larger than the configured value.
 The value should be between 512 and 4096 bytes.
 The recommended value is between 512 and 1220 bytes.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1220</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1220 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1220</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### max_udp_size Examples
+
+<div class="field-examples" data-field-example="field-max-udp-size">
+
+Request body example:
+
+```json
+{
+  "max_udp_size": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "max_udp_size": 10
+}
+```
+
+</div>
+
 </section>
-<section id="member-secondary-notify">
-<h3>member_secondary_notify</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.member_secondary_notify">
-member_secondary_notify</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-member-secondary-notify">
+<span id="member-secondary-notify"></span><span id="grid-dns-member-secondary-notify"></span><span id="grid:dns.member_secondary_notify"></span>
+
+<h3 id="field-member-secondary-notify"><code>member_secondary_notify</code></h3>
 
 <p>Determines if Grid members that are authoritative secondary servers
 are allowed to send notification messages to external name servers,
 if the Grid member that is primary for a zone fails or loses
 connectivity.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### member_secondary_notify Examples
+
+<div class="field-examples" data-field-example="field-member-secondary-notify">
+
+Request body example:
+
+```json
+{
+  "member_secondary_notify": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "member_secondary_notify": true
+}
+```
+
+</div>
+
 </section>
-<section id="negative-ttl">
-<h3>negative_ttl</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.negative_ttl">
-negative_ttl</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-negative-ttl">
+<span id="negative-ttl"></span><span id="grid-dns-negative-ttl"></span><span id="grid:dns.negative_ttl"></span>
+
+<h3 id="field-negative-ttl"><code>negative_ttl</code></h3>
 
 <p>The negative TTL value of a Grid DNS object. This interval tells the
 secondary how long data can be cached for “Does Not Respond” responses.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>900</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 900 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>900</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### negative_ttl Examples
+
+<div class="field-examples" data-field-example="field-negative-ttl">
+
+Request body example:
+
+```json
+{
+  "negative_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "negative_ttl": 10
+}
+```
+
+</div>
+
 </section>
-<section id="notify-delay">
-<h3>notify_delay</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.notify_delay">
-notify_delay</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-notify-delay">
+<span id="notify-delay"></span><span id="grid-dns-notify-delay"></span><span id="grid:dns.notify_delay"></span>
+
+<h3 id="field-notify-delay"><code>notify_delay</code></h3>
 
 <p>Specifies with how many seconds of delay the notify messages are sent
 to secondaries.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>5</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 5 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>5</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### notify_delay Examples
+
+<div class="field-examples" data-field-example="field-notify-delay">
+
+Request body example:
+
+```json
+{
+  "notify_delay": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "notify_delay": 10
+}
+```
+
+</div>
+
 </section>
-<section id="notify-source-port">
-<h3>notify_source_port</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.notify_source_port">
-notify_source_port</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-notify-source-port">
+<span id="notify-source-port"></span><span id="grid-dns-notify-source-port"></span><span id="grid:dns.notify_source_port"></span>
+
+<h3 id="field-notify-source-port"><code>notify_source_port</code></h3>
 
 <p>The source port for notify messages. When requesting zone transfers
 from the primary server, some secondary DNS servers use the source
 port number (the primary server used to send the notify message) as
 the destination port number in the zone transfer request.</p>
 <p>Valid values are between 1 and 63999. The default is picked by BIND.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### notify_source_port Examples
+
+<div class="field-examples" data-field-example="field-notify-source-port">
+
+Request body example:
+
+```json
+{
+  "notify_source_port": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "notify_source_port": 10
+}
+```
+
+</div>
+
 </section>
-<section id="nsgroup-default">
-<h3>nsgroup_default</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.nsgroup_default">
-nsgroup_default</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-nsgroup-default">
+<span id="nsgroup-default"></span><span id="grid-dns-nsgroup-default"></span><span id="grid:dns.nsgroup_default"></span>
+
+<h3 id="field-nsgroup-default"><code>nsgroup_default</code></h3>
 
 <p>The default nameserver group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nsgroup_default Examples
+
+<div class="field-examples" data-field-example="field-nsgroup-default">
+
+Request body example:
+
+```json
+{
+  "nsgroup_default": "<nsgroup_default>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "nsgroup_default": "<nsgroup_default>"
+}
+```
+
+</div>
+
 </section>
-<section id="nsgroups">
-<h3>nsgroups</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.nsgroups">
-nsgroups</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-nsgroups">
+<span id="nsgroups"></span><span id="grid-dns-nsgroups"></span><span id="grid:dns.nsgroups"></span>
+
+<h3 id="field-nsgroups"><code>nsgroups</code></h3>
 
 <p>A name server group is a collection of one primary
 DNS server and one or more secondary DNS servers.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nsgroups Examples
+
+<div class="field-examples" data-field-example="field-nsgroups">
+
+Request body example:
+
+```json
+{
+  "nsgroups": ["<nsgroups>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "nsgroups": ["<nsgroups>"]
+}
+```
+
+</div>
+
 </section>
-<section id="nxdomain-log-query">
-<h3>nxdomain_log_query</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.nxdomain_log_query">
-nxdomain_log_query</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-nxdomain-log-query">
+<span id="nxdomain-log-query"></span><span id="grid-dns-nxdomain-log-query"></span><span id="grid:dns.nxdomain_log_query"></span>
+
+<h3 id="field-nxdomain-log-query"><code>nxdomain_log_query</code></h3>
 
 <p>Determines if NXDOMAIN redirection queries are logged or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nxdomain_log_query Examples
+
+<div class="field-examples" data-field-example="field-nxdomain-log-query">
+
+Request body example:
+
+```json
+{
+  "nxdomain_log_query": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "nxdomain_log_query": true
+}
+```
+
+</div>
+
 </section>
-<section id="nxdomain-redirect">
-<h3>nxdomain_redirect</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.nxdomain_redirect">
-nxdomain_redirect</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-nxdomain-redirect">
+<span id="nxdomain-redirect"></span><span id="grid-dns-nxdomain-redirect"></span><span id="grid:dns.nxdomain_redirect"></span>
+
+<h3 id="field-nxdomain-redirect"><code>nxdomain_redirect</code></h3>
 
 <p>Determines if NXDOMAIN redirection is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nxdomain_redirect Examples
+
+<div class="field-examples" data-field-example="field-nxdomain-redirect">
+
+Request body example:
+
+```json
+{
+  "nxdomain_redirect": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "nxdomain_redirect": true
+}
+```
+
+</div>
+
 </section>
-<section id="nxdomain-redirect-addresses">
-<h3>nxdomain_redirect_addresses</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.nxdomain_redirect_addresses">
-nxdomain_redirect_addresses</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-nxdomain-redirect-addresses">
+<span id="nxdomain-redirect-addresses"></span><span id="grid-dns-nxdomain-redirect-addresses"></span><span id="grid:dns.nxdomain_redirect_addresses"></span>
+
+<h3 id="field-nxdomain-redirect-addresses"><code>nxdomain_redirect_addresses</code></h3>
 
 <p>The list of IPv4 NXDOMAIN redirection addresses.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nxdomain_redirect_addresses Examples
+
+<div class="field-examples" data-field-example="field-nxdomain-redirect-addresses">
+
+Request body example:
+
+```json
+{
+  "nxdomain_redirect_addresses": ["<nxdomain_redirect_addresses>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "nxdomain_redirect_addresses": ["<nxdomain_redirect_addresses>"]
+}
+```
+
+</div>
+
 </section>
-<section id="nxdomain-redirect-addresses-v6">
-<h3>nxdomain_redirect_addresses_v6</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.nxdomain_redirect_addresses_v6">
-nxdomain_redirect_addresses_v6</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-nxdomain-redirect-addresses-v6">
+<span id="nxdomain-redirect-addresses-v6"></span><span id="grid-dns-nxdomain-redirect-addresses-v6"></span><span id="grid:dns.nxdomain_redirect_addresses_v6"></span>
+
+<h3 id="field-nxdomain-redirect-addresses-v6"><code>nxdomain_redirect_addresses_v6</code></h3>
 
 <p>The list of IPv6 NXDOMAIN redirection addresses.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nxdomain_redirect_addresses_v6 Examples
+
+<div class="field-examples" data-field-example="field-nxdomain-redirect-addresses-v6">
+
+Request body example:
+
+```json
+{
+  "nxdomain_redirect_addresses_v6": ["<nxdomain_redirect_addresses_v6>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "nxdomain_redirect_addresses_v6": ["<nxdomain_redirect_addresses_v6>"]
+}
+```
+
+</div>
+
 </section>
-<section id="nxdomain-redirect-ttl">
-<h3>nxdomain_redirect_ttl</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.nxdomain_redirect_ttl">
-nxdomain_redirect_ttl</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-nxdomain-redirect-ttl">
+<span id="nxdomain-redirect-ttl"></span><span id="grid-dns-nxdomain-redirect-ttl"></span><span id="grid:dns.nxdomain_redirect_ttl"></span>
+
+<h3 id="field-nxdomain-redirect-ttl"><code>nxdomain_redirect_ttl</code></h3>
 
 <p>The TTL value (in seconds) of synthetic DNS responses that result
 from NXDOMAIN redirection.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>60</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 60 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>60</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nxdomain_redirect_ttl Examples
+
+<div class="field-examples" data-field-example="field-nxdomain-redirect-ttl">
+
+Request body example:
+
+```json
+{
+  "nxdomain_redirect_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "nxdomain_redirect_ttl": 10
+}
+```
+
+</div>
+
 </section>
-<section id="nxdomain-rulesets">
-<h3>nxdomain_rulesets</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.nxdomain_rulesets">
-nxdomain_rulesets</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-nxdomain-rulesets">
+<span id="nxdomain-rulesets"></span><span id="grid-dns-nxdomain-rulesets"></span><span id="grid:dns.nxdomain_rulesets"></span>
+
+<h3 id="field-nxdomain-rulesets"><code>nxdomain_rulesets</code></h3>
 
 <p>The Ruleset object names assigned at the Grid level for NXDOMAIN
 redirection.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nxdomain_rulesets Examples
+
+<div class="field-examples" data-field-example="field-nxdomain-rulesets">
+
+Request body example:
+
+```json
+{
+  "nxdomain_rulesets": ["<nxdomain_rulesets>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "nxdomain_rulesets": ["<nxdomain_rulesets>"]
+}
+```
+
+</div>
+
 </section>
-<section id="preserve-host-rrset-order-on-secondaries">
-<h3>preserve_host_rrset_order_on_secondaries</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.preserve_host_rrset_order_on_secondaries">
-preserve_host_rrset_order_on_secondaries</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-preserve-host-rrset-order-on-secondaries">
+<span id="preserve-host-rrset-order-on-secondaries"></span><span id="grid-dns-preserve-host-rrset-order-on-secondaries"></span><span id="grid:dns.preserve_host_rrset_order_on_secondaries"></span>
+
+<h3 id="field-preserve-host-rrset-order-on-secondaries"><code>preserve_host_rrset_order_on_secondaries</code></h3>
 
 <p>Determines if the host RRset order on secondaries is preserved or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### preserve_host_rrset_order_on_secondaries Examples
+
+<div class="field-examples" data-field-example="field-preserve-host-rrset-order-on-secondaries">
+
+Request body example:
+
+```json
+{
+  "preserve_host_rrset_order_on_secondaries": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "preserve_host_rrset_order_on_secondaries": true
+}
+```
+
+</div>
+
 </section>
-<section id="protocol-record-name-policies">
-<h3>protocol_record_name_policies</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.protocol_record_name_policies">
-protocol_record_name_policies</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-protocol-record-name-policies">
+<span id="protocol-record-name-policies"></span><span id="grid-dns-protocol-record-name-policies"></span><span id="grid:dns.protocol_record_name_policies"></span>
+
+<h3 id="field-protocol-record-name-policies"><code>protocol_record_name_policies</code></h3>
 
 <p>The list of record name policies.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link">recordnamepolicy</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>[{‘name’: ‘Strict Hostname Checking’, ‘regex’: ‘^[a-zA-Z0-9]$|^[a-zA-Z0-9][-a-zA-Z0-9.]*[a-zA-Z0-9]$’, ‘is_default’: False}, {‘name’: ‘Allow Underscore’, ‘regex’: ‘^[-a-zA-Z0-9_.]+$’, ‘is_default’: True}, {‘name’: ‘Allow Any’, ‘regex’: ‘.+’, ‘is_default’: False}]</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An recordnamepolicy object array. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | [{‘name’: ‘Strict Hostname Checking’, ‘regex’: ‘^[a-zA-Z0-9]$|^[a-zA-Z0-9][-a-zA-Z0-9 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>[{‘name’: ‘Strict Hostname Checking’, ‘regex’: ‘^[a-zA-Z0-9]$|^[a-zA-Z0-9][-a-zA-Z0-9.]*[a-zA-Z0-9]$’, ‘is_default’: False}, {‘name’: ‘Allow Underscore’, ‘regex’: ‘^[-a-zA-Z0-9_.]+$’, ‘is_default’: True}, {‘name’: ‘Allow Any’, ‘regex’: ‘.+’, ‘is_default’: False}]</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### protocol_record_name_policies Examples
+
+<div class="field-examples" data-field-example="field-protocol-record-name-policies">
+
+Request body example:
+
+```json
+{
+  "protocol_record_name_policies": ["<protocol_record_name_policies>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "protocol_record_name_policies": ["<protocol_record_name_policies>"]
+}
+```
+
+</div>
+
 </section>
-<section id="query-rewrite-domain-names">
-<h3>query_rewrite_domain_names</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.query_rewrite_domain_names">
-query_rewrite_domain_names</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-query-rewrite-domain-names">
+<span id="query-rewrite-domain-names"></span><span id="grid-dns-query-rewrite-domain-names"></span><span id="grid:dns.query_rewrite_domain_names"></span>
+
+<h3 id="field-query-rewrite-domain-names"><code>query_rewrite_domain_names</code></h3>
 
 <p>The list of domain names that trigger DNS query rewrite.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### query_rewrite_domain_names Examples
+
+<div class="field-examples" data-field-example="field-query-rewrite-domain-names">
+
+Request body example:
+
+```json
+{
+  "query_rewrite_domain_names": ["<query_rewrite_domain_names>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "query_rewrite_domain_names": ["<query_rewrite_domain_names>"]
+}
+```
+
+</div>
+
 </section>
-<section id="query-rewrite-prefix">
-<h3>query_rewrite_prefix</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.query_rewrite_prefix">
-query_rewrite_prefix</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-query-rewrite-prefix">
+<span id="query-rewrite-prefix"></span><span id="grid-dns-query-rewrite-prefix"></span><span id="grid:dns.query_rewrite_prefix"></span>
+
+<h3 id="field-query-rewrite-prefix"><code>query_rewrite_prefix</code></h3>
 
 <p>The domain name prefix for DNS query rewrite.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### query_rewrite_prefix Examples
+
+<div class="field-examples" data-field-example="field-query-rewrite-prefix">
+
+Request body example:
+
+```json
+{
+  "query_rewrite_prefix": "<query_rewrite_prefix>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "query_rewrite_prefix": "<query_rewrite_prefix>"
+}
+```
+
+</div>
+
 </section>
-<section id="query-source-port">
-<h3>query_source_port</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.query_source_port">
-query_source_port</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-query-source-port">
+<span id="query-source-port"></span><span id="grid-dns-query-source-port"></span><span id="grid:dns.query_source_port"></span>
+
+<h3 id="field-query-source-port"><code>query_source_port</code></h3>
 
 <p>The source port for queries. Specifying a source port number
 for recursive queries ensures that a firewall will allow the response.</p>
 <p>Valid values are between 1 and 63999. The default is picked by BIND.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### query_source_port Examples
+
+<div class="field-examples" data-field-example="field-query-source-port">
+
+Request body example:
+
+```json
+{
+  "query_source_port": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "query_source_port": 10
+}
+```
+
+</div>
+
 </section>
-<section id="recursive-query-list">
-<h3>recursive_query_list</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.recursive_query_list">
-recursive_query_list</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-recursive-query-list">
+<span id="recursive-query-list"></span><span id="grid-dns-recursive-query-list"></span><span id="grid:dns.recursive_query_list"></span>
+
+<h3 id="field-recursive-query-list"><code>recursive_query_list</code></h3>
 
 <p>The list of IPv4 or IPv6 addresses, networks or hosts authenticated
 by Transaction signature (TSIG) key from which recursive queries
 are allowed or denied.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Address ac struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### recursive_query_list Examples
+
+<div class="field-examples" data-field-example="field-recursive-query-list">
+
+Request body example:
+
+```json
+{
+  "recursive_query_list": ["<recursive_query_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "recursive_query_list": ["<recursive_query_list>"]
+}
+```
+
+</div>
+
 </section>
-<section id="refresh-timer">
-<h3>refresh_timer</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.refresh_timer">
-refresh_timer</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-refresh-timer">
+<span id="refresh-timer"></span><span id="grid-dns-refresh-timer"></span><span id="grid:dns.refresh_timer"></span>
+
+<h3 id="field-refresh-timer"><code>refresh_timer</code></h3>
 
 <p>The refresh time. This interval tells the secondary how
 often to send a message to the primary for a zone to check
 that its data is current, and retrieve fresh data if it is not.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10800</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10800 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10800</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### refresh_timer Examples
+
+<div class="field-examples" data-field-example="field-refresh-timer">
+
+Request body example:
+
+```json
+{
+  "refresh_timer": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "refresh_timer": 10
+}
+```
+
+</div>
+
 </section>
-<section id="resolver-query-timeout">
-<h3>resolver_query_timeout</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.resolver_query_timeout">
-resolver_query_timeout</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-resolver-query-timeout">
+<span id="resolver-query-timeout"></span><span id="grid-dns-resolver-query-timeout"></span><span id="grid:dns.resolver_query_timeout"></span>
+
+<h3 id="field-resolver-query-timeout"><code>resolver_query_timeout</code></h3>
 
 <p>The recursive query timeout for the member.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 0 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>0</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### resolver_query_timeout Examples
+
+<div class="field-examples" data-field-example="field-resolver-query-timeout">
+
+Request body example:
+
+```json
+{
+  "resolver_query_timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "resolver_query_timeout": 10
+}
+```
+
+</div>
+
 </section>
-<section id="response-rate-limiting">
-<h3>response_rate_limiting</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.response_rate_limiting">
-response_rate_limiting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-response-rate-limiting">
+<span id="response-rate-limiting"></span><span id="grid-dns-response-rate-limiting"></span><span id="grid:dns.response_rate_limiting"></span>
+
+<h3 id="field-response-rate-limiting"><code>response_rate_limiting</code></h3>
 
 <p>The response rate limiting settings for the member.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Response Rate Limiting</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DNS Response Rate Limiting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_rrl&#39;: False,
 &#39;log_only&#39;: False,
 &#39;responses_per_second&#39;: 100,
 &#39;slip&#39;: 2,
 &#39;window&#39;: 15}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### response_rate_limiting Examples
+
+<div class="field-examples" data-field-example="field-response-rate-limiting">
+
+Request body example:
+
+```json
+{
+  "response_rate_limiting": {"value":"<response_rate_limiting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "response_rate_limiting": {"value":"<response_rate_limiting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="restart-setting">
-<h3>restart_setting</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.restart_setting">
-restart_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-restart-setting">
+<span id="restart-setting"></span><span id="grid-dns-restart-setting"></span><span id="grid:dns.restart_setting"></span>
+
+<h3 id="field-restart-setting"><code>restart_setting</code></h3>
 
 <p>The restart setting.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Restart Setting</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Restart Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;delay&#39;: 10, &#39;restart_offline&#39;: True, &#39;timeout&#39;: 60}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### restart_setting Examples
+
+<div class="field-examples" data-field-example="field-restart-setting">
+
+Request body example:
+
+```json
+{
+  "restart_setting": {"value":"<restart_setting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "restart_setting": {"value":"<restart_setting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="retry-timer">
-<h3>retry_timer</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.retry_timer">
-retry_timer</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-retry-timer">
+<span id="retry-timer"></span><span id="grid-dns-retry-timer"></span><span id="grid:dns.retry_timer"></span>
+
+<h3 id="field-retry-timer"><code>retry_timer</code></h3>
 
 <p>The retry time. This interval tells the secondary how long
 to wait before attempting to recontact the primary after a
 connection failure occurs between the two servers.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>3600</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 3600 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>3600</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### retry_timer Examples
+
+<div class="field-examples" data-field-example="field-retry-timer">
+
+Request body example:
+
+```json
+{
+  "retry_timer": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "retry_timer": 10
+}
+```
+
+</div>
+
 </section>
-<section id="root-name-server-type">
-<h3>root_name_server_type</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.root_name_server_type">
-root_name_server_type</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-root-name-server-type">
+<span id="root-name-server-type"></span><span id="grid-dns-root-name-server-type"></span><span id="grid:dns.root_name_server_type"></span>
+
+<h3 id="field-root-name-server-type"><code>root_name_server_type</code></h3>
 
 <p>Determines the type of root name servers.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CUSTOM</p></li>
-<li><p>INTERNET</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>INTERNET</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CUSTOM INTERNET |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | INTERNET |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>INTERNET</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### root_name_server_type Examples
+
+<div class="field-examples" data-field-example="field-root-name-server-type">
+
+Request body example:
+
+```json
+{
+  "root_name_server_type": "<root_name_server_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "root_name_server_type": "<root_name_server_type>"
+}
+```
+
+</div>
+
 </section>
-<section id="rpz-disable-nsdname-nsip">
-<h3>rpz_disable_nsdname_nsip</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.rpz_disable_nsdname_nsip">
-rpz_disable_nsdname_nsip</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-rpz-disable-nsdname-nsip">
+<span id="rpz-disable-nsdname-nsip"></span><span id="grid-dns-rpz-disable-nsdname-nsip"></span><span id="grid:dns.rpz_disable_nsdname_nsip"></span>
+
+<h3 id="field-rpz-disable-nsdname-nsip"><code>rpz_disable_nsdname_nsip</code></h3>
 
 <p>Determines if NSDNAME and NSIP resource records from RPZ
 feeds are enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rpz_disable_nsdname_nsip Examples
+
+<div class="field-examples" data-field-example="field-rpz-disable-nsdname-nsip">
+
+Request body example:
+
+```json
+{
+  "rpz_disable_nsdname_nsip": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "rpz_disable_nsdname_nsip": true
+}
+```
+
+</div>
+
 </section>
-<section id="rpz-drop-ip-rule-enabled">
-<h3>rpz_drop_ip_rule_enabled</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.rpz_drop_ip_rule_enabled">
-rpz_drop_ip_rule_enabled</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-rpz-drop-ip-rule-enabled">
+<span id="rpz-drop-ip-rule-enabled"></span><span id="grid-dns-rpz-drop-ip-rule-enabled"></span><span id="grid:dns.rpz_drop_ip_rule_enabled"></span>
+
+<h3 id="field-rpz-drop-ip-rule-enabled"><code>rpz_drop_ip_rule_enabled</code></h3>
 
 <p>Enables the appliance to ignore RPZ-IP triggers with prefix lengths
 less than the specified minimum prefix length.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rpz_drop_ip_rule_enabled Examples
+
+<div class="field-examples" data-field-example="field-rpz-drop-ip-rule-enabled">
+
+Request body example:
+
+```json
+{
+  "rpz_drop_ip_rule_enabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "rpz_drop_ip_rule_enabled": true
+}
+```
+
+</div>
+
 </section>
-<section id="rpz-drop-ip-rule-min-prefix-length-ipv4">
-<h3>rpz_drop_ip_rule_min_prefix_length_ipv4</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.rpz_drop_ip_rule_min_prefix_length_ipv4">
-rpz_drop_ip_rule_min_prefix_length_ipv4</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-rpz-drop-ip-rule-min-prefix-length-ipv4">
+<span id="rpz-drop-ip-rule-min-prefix-length-ipv4"></span><span id="grid-dns-rpz-drop-ip-rule-min-prefix-length-ipv4"></span><span id="grid:dns.rpz_drop_ip_rule_min_prefix_length_ipv4"></span>
+
+<h3 id="field-rpz-drop-ip-rule-min-prefix-length-ipv4"><code>rpz_drop_ip_rule_min_prefix_length_ipv4</code></h3>
 
 <p>The minimum prefix length for IPv4 RPZ-IP triggers. The appliance
 ignores RPZ-IP triggers with prefix lengths less than the specified
 minimum IPv4 prefix length.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>29</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 29 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>29</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rpz_drop_ip_rule_min_prefix_length_ipv4 Examples
+
+<div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv4">
+
+Request body example:
+
+```json
+{
+  "rpz_drop_ip_rule_min_prefix_length_ipv4": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "rpz_drop_ip_rule_min_prefix_length_ipv4": 10
+}
+```
+
+</div>
+
 </section>
-<section id="rpz-drop-ip-rule-min-prefix-length-ipv6">
-<h3>rpz_drop_ip_rule_min_prefix_length_ipv6</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.rpz_drop_ip_rule_min_prefix_length_ipv6">
-rpz_drop_ip_rule_min_prefix_length_ipv6</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-rpz-drop-ip-rule-min-prefix-length-ipv6">
+<span id="rpz-drop-ip-rule-min-prefix-length-ipv6"></span><span id="grid-dns-rpz-drop-ip-rule-min-prefix-length-ipv6"></span><span id="grid:dns.rpz_drop_ip_rule_min_prefix_length_ipv6"></span>
+
+<h3 id="field-rpz-drop-ip-rule-min-prefix-length-ipv6"><code>rpz_drop_ip_rule_min_prefix_length_ipv6</code></h3>
 
 <p>The minimum prefix length for IPv6 RPZ-IP triggers. The appliance
 ignores RPZ-IP triggers with prefix lengths less than the specified
 minimum IPv6 prefix length.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>112</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 112 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>112</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rpz_drop_ip_rule_min_prefix_length_ipv6 Examples
+
+<div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv6">
+
+Request body example:
+
+```json
+{
+  "rpz_drop_ip_rule_min_prefix_length_ipv6": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "rpz_drop_ip_rule_min_prefix_length_ipv6": 10
+}
+```
+
+</div>
+
 </section>
-<section id="rpz-qname-wait-recurse">
-<h3>rpz_qname_wait_recurse</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.rpz_qname_wait_recurse">
-rpz_qname_wait_recurse</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-rpz-qname-wait-recurse">
+<span id="rpz-qname-wait-recurse"></span><span id="grid-dns-rpz-qname-wait-recurse"></span><span id="grid:dns.rpz_qname_wait_recurse"></span>
+
+<h3 id="field-rpz-qname-wait-recurse"><code>rpz_qname_wait_recurse</code></h3>
 
 <p>Determines if recursive RPZ lookups are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rpz_qname_wait_recurse Examples
+
+<div class="field-examples" data-field-example="field-rpz-qname-wait-recurse">
+
+Request body example:
+
+```json
+{
+  "rpz_qname_wait_recurse": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "rpz_qname_wait_recurse": true
+}
+```
+
+</div>
+
 </section>
-<section id="scavenging-settings">
-<h3>scavenging_settings</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.scavenging_settings">
-scavenging_settings</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-scavenging-settings">
+<span id="scavenging-settings"></span><span id="grid-dns-scavenging-settings"></span><span id="grid:dns.scavenging_settings"></span>
+
+<h3 id="field-scavenging-settings"><code>scavenging_settings</code></h3>
 
 <p>The Grid level scavenging settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS scavenging settings</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DNS scavenging settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;ea_expression_list&#39;: [],
 &#39;enable_auto_reclamation&#39;: False,
@@ -2607,220 +7661,838 @@ scavenging_settings</dt>
 &#39;enable_zone_last_queried&#39;: False,
 &#39;expression_list&#39;: [],
 &#39;reclaim_associated_records&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### scavenging_settings Examples
+
+<div class="field-examples" data-field-example="field-scavenging-settings">
+
+Request body example:
+
+```json
+{
+  "scavenging_settings": {"value":"<scavenging_settings>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "scavenging_settings": {"value":"<scavenging_settings>"}
+}
+```
+
+</div>
+
 </section>
-<section id="serial-query-rate">
-<h3>serial_query_rate</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.serial_query_rate">
-serial_query_rate</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-serial-query-rate">
+<span id="serial-query-rate"></span><span id="grid-dns-serial-query-rate"></span><span id="grid:dns.serial_query_rate"></span>
+
+<h3 id="field-serial-query-rate"><code>serial_query_rate</code></h3>
 
 <p>The number of maximum concurrent SOA queries per second.</p>
 <p>Valid values are unsigned integer between 20 and 1000, inclusive.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>20</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 20 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>20</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### serial_query_rate Examples
+
+<div class="field-examples" data-field-example="field-serial-query-rate">
+
+Request body example:
+
+```json
+{
+  "serial_query_rate": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "serial_query_rate": 10
+}
+```
+
+</div>
+
 </section>
-<section id="server-id-directive">
-<h3>server_id_directive</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.server_id_directive">
-server_id_directive</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-server-id-directive">
+<span id="server-id-directive"></span><span id="grid-dns-server-id-directive"></span><span id="grid:dns.server_id_directive"></span>
+
+<h3 id="field-server-id-directive"><code>server_id_directive</code></h3>
 
 <p>The value of the server-id directive for BIND DNS.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>HOSTNAME</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: HOSTNAME NONE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NONE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NONE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### server_id_directive Examples
+
+<div class="field-examples" data-field-example="field-server-id-directive">
+
+Request body example:
+
+```json
+{
+  "server_id_directive": "<server_id_directive>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "server_id_directive": "<server_id_directive>"
+}
+```
+
+</div>
+
 </section>
-<section id="sortlist">
-<h3>sortlist</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.sortlist">
-sortlist</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-sortlist">
+<span id="sortlist"></span><span id="grid-dns-sortlist"></span><span id="grid:dns.sortlist"></span>
+
+<h3 id="field-sortlist"><code>sortlist</code></h3>
 
 <p>A sort list determines the order of addresses in responses made to
 DNS queries.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DNS Sortlist</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DNS Sortlist struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### sortlist Examples
+
+<div class="field-examples" data-field-example="field-sortlist">
+
+Request body example:
+
+```json
+{
+  "sortlist": ["<sortlist>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "sortlist": ["<sortlist>"]
+}
+```
+
+</div>
+
 </section>
-<section id="store-locally">
-<h3>store_locally</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.store_locally">
-store_locally</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-store-locally">
+<span id="store-locally"></span><span id="grid-dns-store-locally"></span><span id="grid:dns.store_locally"></span>
+
+<h3 id="field-store-locally"><code>store_locally</code></h3>
 
 <p>Determines if the storage of query capture reports
 on the appliance is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### store_locally Examples
+
+<div class="field-examples" data-field-example="field-store-locally">
+
+Request body example:
+
+```json
+{
+  "store_locally": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "store_locally": true
+}
+```
+
+</div>
+
 </section>
-<section id="syslog-facility">
-<h3>syslog_facility</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.syslog_facility">
-syslog_facility</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-syslog-facility">
+<span id="syslog-facility"></span><span id="grid-dns-syslog-facility"></span><span id="grid:dns.syslog_facility"></span>
+
+<h3 id="field-syslog-facility"><code>syslog_facility</code></h3>
 
 <p>The syslog facility. This is the location on the syslog
 server to which you want to sort the DNS logging messages.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DAEMON</p></li>
-<li><p>LOCAL0</p></li>
-<li><p>LOCAL1</p></li>
-<li><p>LOCAL2</p></li>
-<li><p>LOCAL3</p></li>
-<li><p>LOCAL4</p></li>
-<li><p>LOCAL5</p></li>
-<li><p>LOCAL6</p></li>
-<li><p>LOCAL7</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>DAEMON</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DAEMON LOCAL0 LOCAL1 LOCAL2 LOCAL3 LOCAL4 LOCAL5 LOCAL6 LOCAL7 |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | DAEMON |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>DAEMON</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### syslog_facility Examples
+
+<div class="field-examples" data-field-example="field-syslog-facility">
+
+Request body example:
+
+```json
+{
+  "syslog_facility": "<syslog_facility>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "syslog_facility": "<syslog_facility>"
+}
+```
+
+</div>
+
 </section>
-<section id="transfer-excluded-servers">
-<h3>transfer_excluded_servers</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.transfer_excluded_servers">
-transfer_excluded_servers</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-transfer-excluded-servers">
+<span id="transfer-excluded-servers"></span><span id="grid-dns-transfer-excluded-servers"></span><span id="grid:dns.transfer_excluded_servers"></span>
+
+<h3 id="field-transfer-excluded-servers"><code>transfer_excluded_servers</code></h3>
 
 <p>The list of excluded DNS servers during zone transfers.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### transfer_excluded_servers Examples
+
+<div class="field-examples" data-field-example="field-transfer-excluded-servers">
+
+Request body example:
+
+```json
+{
+  "transfer_excluded_servers": ["<transfer_excluded_servers>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "transfer_excluded_servers": ["<transfer_excluded_servers>"]
+}
+```
+
+</div>
+
 </section>
-<section id="transfer-format">
-<h3>transfer_format</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.transfer_format">
-transfer_format</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-transfer-format">
+<span id="transfer-format"></span><span id="grid-dns-transfer-format"></span><span id="grid:dns.transfer_format"></span>
+
+<h3 id="field-transfer-format"><code>transfer_format</code></h3>
 
 <p>The BIND format for a zone transfer. This provides
 tracking capabilities for single or multiple transfers and their
 associated servers.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>MANY_ANSWERS</p></li>
-<li><p>ONE_ANSWER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>MANY_ANSWERS</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: MANY_ANSWERS ONE_ANSWER |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | MANY_ANSWERS |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>MANY_ANSWERS</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### transfer_format Examples
+
+<div class="field-examples" data-field-example="field-transfer-format">
+
+Request body example:
+
+```json
+{
+  "transfer_format": "<transfer_format>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "transfer_format": "<transfer_format>"
+}
+```
+
+</div>
+
 </section>
-<section id="transfers-in">
-<h3>transfers_in</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.transfers_in">
-transfers_in</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-transfers-in">
+<span id="transfers-in"></span><span id="grid-dns-transfers-in"></span><span id="grid:dns.transfers_in"></span>
+
+<h3 id="field-transfers-in"><code>transfers_in</code></h3>
 
 <p>The number of maximum concurrent transfers for the Grid.</p>
 <p>Valid values are unsigned integer between 10 and 10000, inclusive.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### transfers_in Examples
+
+<div class="field-examples" data-field-example="field-transfers-in">
+
+Request body example:
+
+```json
+{
+  "transfers_in": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "transfers_in": 10
+}
+```
+
+</div>
+
 </section>
-<section id="transfers-out">
-<h3>transfers_out</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.transfers_out">
-transfers_out</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-transfers-out">
+<span id="transfers-out"></span><span id="grid-dns-transfers-out"></span><span id="grid:dns.transfers_out"></span>
+
+<h3 id="field-transfers-out"><code>transfers_out</code></h3>
 
 <p>The number of maximum outbound concurrent zone transfers.</p>
 <p>Valid values are unsigned integer between 10 and 10000, inclusive.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### transfers_out Examples
+
+<div class="field-examples" data-field-example="field-transfers-out">
+
+Request body example:
+
+```json
+{
+  "transfers_out": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "transfers_out": 10
+}
+```
+
+</div>
+
 </section>
-<section id="transfers-per-ns">
-<h3>transfers_per_ns</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.transfers_per_ns">
-transfers_per_ns</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-transfers-per-ns">
+<span id="transfers-per-ns"></span><span id="grid-dns-transfers-per-ns"></span><span id="grid:dns.transfers_per_ns"></span>
+
+<h3 id="field-transfers-per-ns"><code>transfers_per_ns</code></h3>
 
 <p>The number of maximum concurrent transfers per member.</p>
 <p>Valid values are unsigned integer between 2 and 10000, inclusive.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>2</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 2 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>2</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### transfers_per_ns Examples
+
+<div class="field-examples" data-field-example="field-transfers-per-ns">
+
+Request body example:
+
+```json
+{
+  "transfers_per_ns": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "transfers_per_ns": 10
+}
+```
+
+</div>
+
 </section>
-<section id="zone-deletion-double-confirm">
-<h3>zone_deletion_double_confirm</h3>
-<dl class="wapi attribute">
-<dt id="grid:dns.zone_deletion_double_confirm">
-zone_deletion_double_confirm</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-zone-deletion-double-confirm">
+<span id="zone-deletion-double-confirm"></span><span id="grid-dns-zone-deletion-double-confirm"></span><span id="grid:dns.zone_deletion_double_confirm"></span>
+
+<h3 id="field-zone-deletion-double-confirm"><code>zone_deletion_double_confirm</code></h3>
 
 <p>Determines if the double confirmation during zone deletion is
 enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### zone_deletion_double_confirm Examples
+
+<div class="field-examples" data-field-example="field-zone-deletion-double-confirm">
+
+Request body example:
+
+```json
+{
+  "zone_deletion_double_confirm": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dns/<object-reference>",
+  "zone_deletion_double_confirm": true
+}
+```
+
+</div>
+
 </section>
-</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-216-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-216-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-216-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-216-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-216-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-216-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-216-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-216-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-216-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:dns?_return_fields=add_client_ip_mac_options%2Callow_bulkhost_ddns%2Callow_gss_tsig_zone_updates%2Callow_query&_max_results=25"
+```
+
+</div>
+<div id="tabs-216-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/grid:dns"
+params = {"_return_fields": "add_client_ip_mac_options,allow_bulkhost_ddns,allow_gss_tsig_zone_updates,allow_query", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-216-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:dns?_return_fields=add_client_ip_mac_options%2Callow_bulkhost_ddns%2Callow_gss_tsig_zone_updates%2Callow_query&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-216-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-216-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/grid:dns?_return_fields=add_client_ip_mac_options%2Callow_bulkhost_ddns%2Callow_gss_tsig_zone_updates%2Callow_query&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-217-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-217-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-217-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-217-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-217-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-217-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-217-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-217-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-217-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "add_client_ip_mac_options": true,   "allow_bulkhost_ddns": "<allow_bulkhost_ddns>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-217-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "add_client_ip_mac_options": True,
+  "allow_bulkhost_ddns": "<allow_bulkhost_ddns>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-217-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "add_client_ip_mac_options": true,   "allow_bulkhost_ddns": "<allow_bulkhost_ddns>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-217-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "add_client_ip_mac_options": true,
+  "allow_bulkhost_ddns": "<allow_bulkhost_ddns>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "grid:dns/<object-reference>",
+    "add_client_ip_mac_options": true
+  }
+]
+```
+
+## Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+## Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+## Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+## Additional Object-Specific Notes
+
+<h1>grid:dns : Grid DNS properties object.</h1>
+<p>This object supports DNS service management and configuration such as
+time-to-live (TTL) settings, zone transfers, queries, root name servers,
+dynamic updates, sort lists, Transaction Signatures (TSIG) for DNS and
+others, all at the grid level. The service configurations of a grid are
+inherited by all members, zones, and networks unless you specifically
+override them for selected members, zones, and networks. For this reason,
+it is recommended that you configure services at the grid level before
+configuring member, zone and network services.</p>
+
+
+
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="run-scavenging">
-<h3>run_scavenging</h3>
+<a id="grid-dns-run-scavenging"></a><h3>run_scavenging</h3>
 <p>This function performs the scavenging of the DNS Records.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -3903,5 +9575,4 @@ The scavenging action to perform.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

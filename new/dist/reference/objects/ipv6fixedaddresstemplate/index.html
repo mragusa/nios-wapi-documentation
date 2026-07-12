@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,45 +74,47 @@
       <div><dt>Source</dt><dd><code>objects/ipv6fixedaddresstemplate.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-ipv6fixedaddresstemplate"></span><span id="ipv6fixedaddresstemplate-the-ipv6-fixed-address-template-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The IPv6 fixed address template used to create IPv6 fixed address objects in a quick and consistent way. An IPv6 fixed address object created from an IPv6 fixed address template will inherit most properties defined in the IPv6 fixed address template object; therefor, most of the IPv6 fixed address template properties are the same as the fixed address object properties.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/ipv6fixedaddresstemplate</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/ipv6fixedaddresstemplate</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>POST</td>
-<td><code>/wapi/v2.13.7/ipv6fixedaddresstemplate</code></td>
-<td>Create an object when required fields are supplied.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/ipv6fixedaddresstemplate</code></td>
+<td>Create operation against the object collection. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Delete an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Delete operation against an existing object reference. Request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
@@ -118,15 +122,1160 @@
 <ul>
 <li><code>name</code></li>
 </ul>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to ipv6fixedaddresstemplate are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of an IPv6 DHCP Fixed Address template object reference has
+the following components:</p>
+<blockquote><ul>
+<li><p>Name of the IPv6 fixed address template</p></li>
+</ul>
+</blockquote>
+<p>Example: ipv6fixedaddresstemplate/ZG5zLmJpbmRfY25h:template_name</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-comment"><code>comment</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-domain-name"><code>domain_name</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-domain-name-servers"><code>domain_name_servers</code></a></td>
+<td>String array. This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-extattrs"><code>extattrs</code></a></td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-logic-filter-rules"><code>logic_filter_rules</code></a></td>
+<td>A/An Logic Filter rule struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-name"><code>name</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-number-of-addresses"><code>number_of_addresses</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-offset"><code>offset</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-options"><code>options</code></a></td>
+<td>A/An DHCP option struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-preferred-lifetime"><code>preferred_lifetime</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-domain-name"><code>use_domain_name</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-domain-name-servers"><code>use_domain_name_servers</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-logic-filter-rules"><code>use_logic_filter_rules</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-options"><code>use_options</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-preferred-lifetime"><code>use_preferred_lifetime</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-valid-lifetime"><code>use_valid_lifetime</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-valid-lifetime"><code>valid_lifetime</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="ipv6fixedaddresstemplate-comment"></span><span id="ipv6fixedaddresstemplate.comment"></span>
+<h3 id="field-comment"><code>comment</code></h3>
+<p>A descriptive comment of an IPv6 fixed address template object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The comment is part of the base object.</p></div>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-comment">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6fixedaddresstemplate?comment=%3Ccomment%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-domain-name">
+<span id="domain-name"></span><span id="ipv6fixedaddresstemplate-domain-name"></span><span id="ipv6fixedaddresstemplate.domain_name"></span>
+<h3 id="field-domain-name"><code>domain_name</code></h3>
+<p>Domain name of the IPv6 fixed address template object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>domain_name is associated with the field <a href="./index.html#ipv6fixedaddresstemplate-use-domain-name">use_domain_name</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="domain_name-examples" tabindex="-1"><a class="header-anchor" href="#domain_name-examples"><span>domain_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-domain-name">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"domain_name"</span><span class="token operator">:</span> <span class="token string">"&lt;domain_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"domain_name"</span><span class="token operator">:</span> <span class="token string">"&lt;domain_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-domain-name-servers">
+<span id="domain-name-servers"></span><span id="ipv6fixedaddresstemplate-domain-name-servers"></span><span id="ipv6fixedaddresstemplate.domain_name_servers"></span>
+<h3 id="field-domain-name-servers"><code>domain_name_servers</code></h3>
+<p>The IPv6 addresses of DNS recursive name servers to which the DHCP
+client can send name resolution requests. The DHCP server includes
+this information in the DNS Recursive Name Server option in Advertise,
+Rebind, Information-Request, and Reply messages.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array. This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>domain_name_servers is associated with the field <a href="./index.html#ipv6fixedaddresstemplate-use-domain-name-servers">use_domain_name_servers</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#domain_name_servers-examples"><span>domain_name_servers Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-domain-name-servers">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"domain_name_servers"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;domain_name_servers>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"domain_name_servers"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;domain_name_servers>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="ipv6fixedaddresstemplate-extattrs"></span><span id="ipv6fixedaddresstemplate.extattrs"></span>
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-extattrs">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6fixedaddresstemplate?extattrs=%3Cextattrs%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-logic-filter-rules">
+<span id="logic-filter-rules"></span><span id="ipv6fixedaddresstemplate-logic-filter-rules"></span><span id="ipv6fixedaddresstemplate.logic_filter_rules"></span>
+<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code></h3>
+<p>This field contains the logic filters to be applied to
+this IPv6 fixed address.</p>
+<p>This list corresponds to the match rules
+that are written to the DHCPv6 configuration file.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Logic Filter rule struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>logic_filter_rules is associated with the field <a href="./index.html#ipv6fixedaddresstemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#logic_filter_rules-examples"><span>logic_filter_rules Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-logic-filter-rules">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"logic_filter_rules"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;logic_filter_rules>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"logic_filter_rules"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;logic_filter_rules>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="ipv6fixedaddresstemplate-name"></span><span id="ipv6fixedaddresstemplate.name"></span>
+<h3 id="field-name"><code>name</code></h3>
+<p>Name of an IPv6 fixed address template object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required on creation.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The name is part of the base object.</p></div>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/ipv6fixedaddresstemplate?name=%3Cname%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-number-of-addresses">
+<span id="number-of-addresses"></span><span id="ipv6fixedaddresstemplate-number-of-addresses"></span><span id="ipv6fixedaddresstemplate.number_of_addresses"></span>
+<h3 id="field-number-of-addresses"><code>number_of_addresses</code></h3>
+<p>The number of IPv6 addresses for this fixed address.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="number_of_addresses-examples" tabindex="-1"><a class="header-anchor" href="#number_of_addresses-examples"><span>number_of_addresses Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-number-of-addresses">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"number_of_addresses"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"number_of_addresses"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-offset">
+<span id="offset"></span><span id="ipv6fixedaddresstemplate-offset"></span><span id="ipv6fixedaddresstemplate.offset"></span>
+<h3 id="field-offset"><code>offset</code></h3>
+<p>The start address offset for this IPv6 fixed address.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="offset-examples" tabindex="-1"><a class="header-anchor" href="#offset-examples"><span>offset Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-offset">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"offset"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"offset"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-options">
+<span id="options"></span><span id="ipv6fixedaddresstemplate-options"></span><span id="ipv6fixedaddresstemplate.options"></span>
+<h3 id="field-options"><code>options</code></h3>
+<p>An array of <a href="../../structs/index.html#struct-dhcpoption">DHCP option</a> structs
+that lists the DHCP options associated with the object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An DHCP option struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+&#39;num&#39;: 51,
+&#39;use_option&#39;: False,
+&#39;value&#39;: &#39;43200&#39;,
+&#39;vendor_class&#39;: &#39;DHCP&#39;}]
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>options is associated with the field <a href="./index.html#ipv6fixedaddresstemplate-use-options">use_options</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="options-examples" tabindex="-1"><a class="header-anchor" href="#options-examples"><span>options Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-options">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"options"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;options>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"options"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;options>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-preferred-lifetime">
+<span id="preferred-lifetime"></span><span id="ipv6fixedaddresstemplate-preferred-lifetime"></span><span id="ipv6fixedaddresstemplate.preferred_lifetime"></span>
+<h3 id="field-preferred-lifetime"><code>preferred_lifetime</code></h3>
+<p>The preferred lifetime value for this
+DHCP IPv6 fixed address template object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>27000</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>27000</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>preferred_lifetime is associated with the field <a href="./index.html#ipv6fixedaddresstemplate-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#preferred_lifetime-examples"><span>preferred_lifetime Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-preferred-lifetime">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"preferred_lifetime"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"preferred_lifetime"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-domain-name">
+<span id="use-domain-name"></span><span id="ipv6fixedaddresstemplate-use-domain-name"></span><span id="ipv6fixedaddresstemplate.use_domain_name"></span>
+<h3 id="field-use-domain-name"><code>use_domain_name</code></h3>
+<p>Use flag for: domain_name</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_domain_name-examples" tabindex="-1"><a class="header-anchor" href="#use_domain_name-examples"><span>use_domain_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-domain-name">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_domain_name"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_domain_name"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-domain-name-servers">
+<span id="use-domain-name-servers"></span><span id="ipv6fixedaddresstemplate-use-domain-name-servers"></span><span id="ipv6fixedaddresstemplate.use_domain_name_servers"></span>
+<h3 id="field-use-domain-name-servers"><code>use_domain_name_servers</code></h3>
+<p>Use flag for: domain_name_servers</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_domain_name_servers-examples" tabindex="-1"><a class="header-anchor" href="#use_domain_name_servers-examples"><span>use_domain_name_servers Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-domain-name-servers">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_domain_name_servers"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_domain_name_servers"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-logic-filter-rules">
+<span id="use-logic-filter-rules"></span><span id="ipv6fixedaddresstemplate-use-logic-filter-rules"></span><span id="ipv6fixedaddresstemplate.use_logic_filter_rules"></span>
+<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code></h3>
+<p>Use flag for: logic_filter_rules</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_logic_filter_rules-examples" tabindex="-1"><a class="header-anchor" href="#use_logic_filter_rules-examples"><span>use_logic_filter_rules Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-logic-filter-rules">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_logic_filter_rules"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_logic_filter_rules"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-options">
+<span id="use-options"></span><span id="ipv6fixedaddresstemplate-use-options"></span><span id="ipv6fixedaddresstemplate.use_options"></span>
+<h3 id="field-use-options"><code>use_options</code></h3>
+<p>Use flag for: options</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_options-examples" tabindex="-1"><a class="header-anchor" href="#use_options-examples"><span>use_options Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-options">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_options"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_options"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-preferred-lifetime">
+<span id="use-preferred-lifetime"></span><span id="ipv6fixedaddresstemplate-use-preferred-lifetime"></span><span id="ipv6fixedaddresstemplate.use_preferred_lifetime"></span>
+<h3 id="field-use-preferred-lifetime"><code>use_preferred_lifetime</code></h3>
+<p>Use flag for: preferred_lifetime</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_preferred_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_preferred_lifetime-examples"><span>use_preferred_lifetime Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-preferred-lifetime">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_preferred_lifetime"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_preferred_lifetime"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-valid-lifetime">
+<span id="use-valid-lifetime"></span><span id="ipv6fixedaddresstemplate-use-valid-lifetime"></span><span id="ipv6fixedaddresstemplate.use_valid_lifetime"></span>
+<h3 id="field-use-valid-lifetime"><code>use_valid_lifetime</code></h3>
+<p>Use flag for: valid_lifetime</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#use_valid_lifetime-examples"><span>use_valid_lifetime Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-valid-lifetime">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_valid_lifetime"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_valid_lifetime"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-valid-lifetime">
+<span id="valid-lifetime"></span><span id="ipv6fixedaddresstemplate-valid-lifetime"></span><span id="ipv6fixedaddresstemplate.valid_lifetime"></span>
+<h3 id="field-valid-lifetime"><code>valid_lifetime</code></h3>
+<p>The valid lifetime value for this
+DHCP IPv6 fixed address template object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>43200</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>43200</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>valid_lifetime is associated with the field <a href="./index.html#ipv6fixedaddresstemplate-use-valid-lifetime">use_valid_lifetime</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="valid_lifetime-examples" tabindex="-1"><a class="header-anchor" href="#valid_lifetime-examples"><span>valid_lifetime Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-valid-lifetime">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"valid_lifetime"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"valid_lifetime"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-189-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-189-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-189-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-189-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-189-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-189-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-189-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-189-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-267-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-267-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-267-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-267-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-267-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-267-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-267-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-267-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-189-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-curl-tab" data-language="curl">
+<div id="tabs-267-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -134,9 +1283,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6fixedaddresstemplate?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6fixedaddresstemplate?_return_fields=comment%2Cname&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-189-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-python-tab" data-language="python">
+<div id="tabs-267-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -145,7 +1294,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/ipv6fixedaddresstemplate"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment,name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -157,7 +1306,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-189-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-bash-tab" data-language="bash">
+<div id="tabs-267-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -168,17 +1317,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6fixedaddresstemplate?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6fixedaddresstemplate?_return_fields=comment%2Cname&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-189-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-189-powershell-tab" data-language="powershell">
+<div id="tabs-267-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-267-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/ipv6fixedaddresstemplate?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/ipv6fixedaddresstemplate?_return_fields=comment%2Cname&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -189,15 +1338,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-190-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-190-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-190-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-190-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-190-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-190-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-190-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-190-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-268-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-268-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-268-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-268-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-268-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-268-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-268-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-268-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-190-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-curl-tab" data-language="curl">
+<div id="tabs-268-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-268-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -206,7 +1355,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "name": "&lt;name>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6fixedaddresstemplate"</span>
 </code></pre></div>
-<div id="tabs-190-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-python-tab" data-language="python">
+<div id="tabs-268-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-268-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -223,7 +1372,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-190-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-bash-tab" data-language="bash">
+<div id="tabs-268-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-268-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -236,7 +1385,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/ipv6fixedaddresstemplate"</span>
 </code></pre></div>
-<div id="tabs-190-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-190-powershell-tab" data-language="powershell">
+<div id="tabs-268-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-268-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "name": "&lt;name>"
@@ -250,12 +1399,64 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
 </code></pre></div>
 </div>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-269-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-269-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-269-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-269-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-269-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-269-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-269-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-269-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-269-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "domain_name": "&lt;domain_name>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-269-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span><span class="token punctuation">,</span>
+  <span class="token string">"domain_name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;domain_name>"</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-269-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "comment": "&lt;comment>",   "domain_name": "&lt;domain_name>" }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-269-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "comment": "&lt;comment>",
+  "domain_name": "&lt;domain_name>"
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"ipv6fixedaddresstemplate/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -298,345 +1499,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="ipv6fixedaddresstemplate-the-ipv6-fixed-address-template-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>ipv6fixedaddresstemplate : The IPv6 fixed address template object.</h1>
 <p>The IPv6 fixed address template used to create IPv6 fixed address objects
 in a quick and consistent way. An IPv6 fixed address object created from
 an IPv6 fixed address template will inherit most properties defined in the
 IPv6 fixed address template object; therefor, most of the IPv6 fixed address
 template properties are the same as the fixed address object properties.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to ipv6fixedaddresstemplate are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
-<p>The <em>name</em> part of an IPv6 DHCP Fixed Address template object reference has
-the following components:</p>
-<blockquote><ul>
-<li><p>Name of the IPv6 fixed address template</p></li>
-</ul>
-</blockquote>
-<p>Example: ipv6fixedaddresstemplate/ZG5zLmJpbmRfY25h:template_name</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.comment">
-comment</dt>
-<dd></dd></dl>
-<p>A descriptive comment of an IPv6 fixed address template object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="domain-name">
-<h3>domain_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.domain_name">
-domain_name</dt>
-<dd></dd></dl>
-<p>Domain name of the IPv6 fixed address template object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>domain_name is associated with the field <a href="#migrated-reference">use_domain_name</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="domain-name-servers">
-<h3>domain_name_servers</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.domain_name_servers">
-domain_name_servers</dt>
-<dd></dd></dl>
-<p>The IPv6 addresses of DNS recursive name servers to which the DHCP
-client can send name resolution requests. The DHCP server includes
-this information in the DNS Recursive Name Server option in Advertise,
-Rebind, Information-Request, and Reply messages.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is  supported only if you use JSON to access the WAPI.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#migrated-reference">use_domain_name_servers</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-</section>
-<section id="logic-filter-rules">
-<h3>logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.logic_filter_rules">
-logic_filter_rules</dt>
-<dd></dd></dl>
-<p>This field contains the logic filters to be applied to
-this IPv6 fixed address.</p>
-<p>This list corresponds to the match rules
-that are written to the DHCPv6 configuration file.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Logic Filter rule</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#migrated-reference">use_logic_filter_rules</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.name">
-name</dt>
-<dd></dd></dl>
-<p>Name of an IPv6 fixed address template object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="number-of-addresses">
-<h3>number_of_addresses</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.number_of_addresses">
-number_of_addresses</dt>
-<dd></dd></dl>
-<p>The number of IPv6 addresses for this fixed address.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="offset">
-<h3>offset</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.offset">
-offset</dt>
-<dd></dd></dl>
-<p>The start address offset for this IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="options">
-<h3>options</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.options">
-options</dt>
-<dd></dd></dl>
-<p>An array of <a href="../../structs/index.html">DHCP option</a> structs
-that lists the DHCP options associated with the object.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">DHCP option</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
-&#39;num&#39;: 51,
-&#39;use_option&#39;: False,
-&#39;value&#39;: &#39;43200&#39;,
-&#39;vendor_class&#39;: &#39;DHCP&#39;}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#migrated-reference">use_options</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="preferred-lifetime">
-<h3>preferred_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.preferred_lifetime">
-preferred_lifetime</dt>
-<dd></dd></dl>
-<p>The preferred lifetime value for this
-DHCP IPv6 fixed address template object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>27000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#migrated-reference">use_preferred_lifetime</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="use-domain-name">
-<h3>use_domain_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.use_domain_name">
-use_domain_name</dt>
-<dd></dd></dl>
-<p>Use flag for: domain_name</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-domain-name-servers">
-<h3>use_domain_name_servers</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.use_domain_name_servers">
-use_domain_name_servers</dt>
-<dd></dd></dl>
-<p>Use flag for: domain_name_servers</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-logic-filter-rules">
-<h3>use_logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.use_logic_filter_rules">
-use_logic_filter_rules</dt>
-<dd></dd></dl>
-<p>Use flag for: logic_filter_rules</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-options">
-<h3>use_options</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.use_options">
-use_options</dt>
-<dd></dd></dl>
-<p>Use flag for: options</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-preferred-lifetime">
-<h3>use_preferred_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.use_preferred_lifetime">
-use_preferred_lifetime</dt>
-<dd></dd></dl>
-<p>Use flag for: preferred_lifetime</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-valid-lifetime">
-<h3>use_valid_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.use_valid_lifetime">
-use_valid_lifetime</dt>
-<dd></dd></dl>
-<p>Use flag for: valid_lifetime</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="valid-lifetime">
-<h3>valid_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddresstemplate.valid_lifetime">
-valid_lifetime</dt>
-<dd></dd></dl>
-<p>The valid lifetime value for this
-DHCP IPv6 fixed address template object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>43200</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#migrated-reference">use_valid_lifetime</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -779,7 +1649,6 @@ DHCP IPv6 fixed address template object.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

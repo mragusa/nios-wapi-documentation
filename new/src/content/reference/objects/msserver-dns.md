@@ -8,19 +8,23 @@ sourcePath: "objects/msserver.dns.html"
 permalink: "/reference/objects/msserver-dns/index.html"
 ---
 
+<span id="module-msserver:dns"></span><span id="msserver-dns-microsoft-server-dns-properties-object"></span>
+
 ## Purpose
 
 This object represents a subset of the Microsoft Server DNS properties.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/msserver:dns` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/msserver:dns` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/msserver:dns` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/msserver:dns` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,478 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to msserver:dns are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Microsoft Server DNS properties object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The address of the Microsoft Server to which the DNS properties apply.</p></li>
+</ul>
+</blockquote>
+<p>Example: msserver:dns/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1.0.0.1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`address`](#field-address) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`enable_dns_reports_sync`](#field-enable-dns-reports-sync) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`login_name`](#field-login-name) | String. | Optional/conditional | Yes | Yes | No |
+| [`login_password`](#field-login-password) | String. | Optional/conditional | No | Yes | No |
+| [`synchronization_interval`](#field-synchronization-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`use_enable_dns_reports_sync`](#field-use-enable-dns-reports-sync) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_login`](#field-use-login) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_synchronization_interval`](#field-use-synchronization-interval) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="msserver-dns-address"></span><span id="msserver:dns.address"></span>
+
+<h3 id="field-address"><code>address</code></h3>
+
+<p>The address or FQDN of the DNS Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+
+#### address Examples
+
+<div class="field-examples" data-field-example="field-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/msserver:dns?address=%3Caddress%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dns/<object-reference>",
+  "address": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-dns-reports-sync">
+<span id="enable-dns-reports-sync"></span><span id="msserver-dns-enable-dns-reports-sync"></span><span id="msserver:dns.enable_dns_reports_sync"></span>
+
+<h3 id="field-enable-dns-reports-sync"><code>enable_dns_reports_sync</code></h3>
+
+<p>Determines if synchronization of DNS reporting data from the
+Microsoft server is enabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>enable_dns_reports_sync is associated with the field <a href="/reference/objects/msserver-dns/#msserver-dns-use-enable-dns-reports-sync">use_enable_dns_reports_sync</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### enable_dns_reports_sync Examples
+
+<div class="field-examples" data-field-example="field-enable-dns-reports-sync">
+
+Request body example:
+
+```json
+{
+  "enable_dns_reports_sync": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dns/<object-reference>",
+  "enable_dns_reports_sync": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-login-name">
+<span id="login-name"></span><span id="msserver-dns-login-name"></span><span id="msserver:dns.login_name"></span>
+
+<h3 id="field-login-name"><code>login_name</code></h3>
+
+<p>The login name of the DNS Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>login_name is associated with the field <a href="/reference/objects/msserver-dns/#msserver-dns-use-login">use_login</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### login_name Examples
+
+<div class="field-examples" data-field-example="field-login-name">
+
+Request body example:
+
+```json
+{
+  "login_name": "<login_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dns/<object-reference>",
+  "login_name": "<login_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-login-password">
+<span id="login-password"></span><span id="msserver-dns-login-password"></span><span id="msserver:dns.login_password"></span>
+
+<h3 id="field-login-password"><code>login_password</code></h3>
+
+<p>The login password of the DNS Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>login_password is associated with the field <a href="/reference/objects/msserver-dns/#msserver-dns-use-login">use_login</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p>
+<p>login_password is not readable.</p></div>
+
+#### login_password Examples
+
+<div class="field-examples" data-field-example="field-login-password">
+
+Request body example:
+
+```json
+{
+  "login_password": "<login_password>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-synchronization-interval">
+<span id="synchronization-interval"></span><span id="msserver-dns-synchronization-interval"></span><span id="msserver:dns.synchronization_interval"></span>
+
+<h3 id="field-synchronization-interval"><code>synchronization_interval</code></h3>
+
+<p>The minimum number of minutes between two synchronizations.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 2 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>2</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>synchronization_interval is associated with the field <a href="/reference/objects/msserver-dns/#msserver-dns-use-synchronization-interval">use_synchronization_interval</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### synchronization_interval Examples
+
+<div class="field-examples" data-field-example="field-synchronization-interval">
+
+Request body example:
+
+```json
+{
+  "synchronization_interval": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dns/<object-reference>",
+  "synchronization_interval": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-enable-dns-reports-sync">
+<span id="use-enable-dns-reports-sync"></span><span id="msserver-dns-use-enable-dns-reports-sync"></span><span id="msserver:dns.use_enable_dns_reports_sync"></span>
+
+<h3 id="field-use-enable-dns-reports-sync"><code>use_enable_dns_reports_sync</code></h3>
+
+<p>Use flag for: enable_dns_reports_sync</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_enable_dns_reports_sync Examples
+
+<div class="field-examples" data-field-example="field-use-enable-dns-reports-sync">
+
+Request body example:
+
+```json
+{
+  "use_enable_dns_reports_sync": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dns/<object-reference>",
+  "use_enable_dns_reports_sync": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-login">
+<span id="use-login"></span><span id="msserver-dns-use-login"></span><span id="msserver:dns.use_login"></span>
+
+<h3 id="field-use-login"><code>use_login</code></h3>
+
+<p>Use flag for: login_name
+, login_password</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_login Examples
+
+<div class="field-examples" data-field-example="field-use-login">
+
+Request body example:
+
+```json
+{
+  "use_login": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dns/<object-reference>",
+  "use_login": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-synchronization-interval">
+<span id="use-synchronization-interval"></span><span id="msserver-dns-use-synchronization-interval"></span><span id="msserver:dns.use_synchronization_interval"></span>
+
+<h3 id="field-use-synchronization-interval"><code>use_synchronization_interval</code></h3>
+
+<p>Use flag for: synchronization_interval</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_synchronization_interval Examples
+
+<div class="field-examples" data-field-example="field-use-synchronization-interval">
+
+Request body example:
+
+```json
+{
+  "use_synchronization_interval": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dns/<object-reference>",
+  "use_synchronization_interval": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-229-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-229-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-229-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-229-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-229-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-229-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-229-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-229-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-327-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-327-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-327-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-327-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-327-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-327-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-327-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-327-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-229-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-curl-tab" data-language="curl">
+<div id="tabs-327-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-327-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +517,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/msserver:dns?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/msserver:dns?_return_fields=address&_max_results=25"
 ```
 
 </div>
-<div id="tabs-229-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-python-tab" data-language="python">
+<div id="tabs-327-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-327-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +532,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/msserver:dns"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "address", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +546,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-229-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-bash-tab" data-language="bash">
+<div id="tabs-327-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-327-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +559,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/msserver:dns?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/msserver:dns?_return_fields=address&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-229-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-powershell-tab" data-language="powershell">
+<div id="tabs-327-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-327-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +573,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/msserver:dns?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/msserver:dns?_return_fields=address&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +587,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-230-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-230-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-230-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-230-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-230-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-328-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-328-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-328-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-328-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-328-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-328-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-328-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-328-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-230-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-curl-tab" data-language="curl">
+<div id="tabs-328-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-328-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +609,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-230-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-python-tab" data-language="python">
+<div id="tabs-328-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-328-python-tab" data-language="python">
 
 ```python
 import os
@@ -162,7 +628,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-230-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-bash-tab" data-language="bash">
+<div id="tabs-328-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-328-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -179,7 +645,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-230-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-powershell-tab" data-language="powershell">
+<div id="tabs-328-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-328-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -196,15 +662,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-329-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-329-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-329-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-329-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-329-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-329-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-329-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-329-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-329-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-329-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "enable_dns_reports_sync": true,   "login_name": "<login_name>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-329-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-329-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "enable_dns_reports_sync": True,
+  "login_name": "<login_name>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-329-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-329-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "enable_dns_reports_sync": true,   "login_name": "<login_name>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-329-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-329-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "enable_dns_reports_sync": true,
+  "login_name": "<login_name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "msserver:dns/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "address": "192.0.2.10"
   }
 ]
 ```
@@ -225,178 +763,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="msserver-dns-microsoft-server-dns-properties-object">
-
+<h1>msserver:dns : Microsoft Server DNS properties object.</h1>
 <p>This object represents a subset of the Microsoft Server DNS properties.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to msserver:dns are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Microsoft Server DNS properties object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The address of the Microsoft Server to which the DNS properties apply.</p></li>
-</ul>
-</blockquote>
-<p>Example: msserver:dns/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1.0.0.1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>address</strong>.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dns.address">
-address</dt>
-<dd></dd></dl>
 
-<p>The address or FQDN of the DNS Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The address is part of the base object.</p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="enable-dns-reports-sync">
-<h3>enable_dns_reports_sync</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dns.enable_dns_reports_sync">
-enable_dns_reports_sync</dt>
-<dd></dd></dl>
 
-<p>Determines if synchronization of DNS reporting data from the
-Microsoft server is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>enable_dns_reports_sync is associated with the field <a href="#legacy-link">use_enable_dns_reports_sync</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="login-name">
-<h3>login_name</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dns.login_name">
-login_name</dt>
-<dd></dd></dl>
 
-<p>The login name of the DNS Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>login_name is associated with the field <a href="#legacy-link">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="login-password">
-<h3>login_password</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dns.login_password">
-login_password</dt>
-<dd></dd></dl>
-
-<p>The login password of the DNS Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>login_password is associated with the field <a href="#legacy-link">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-<p>login_password is not readable.</p>
-</section>
-<section id="synchronization-interval">
-<h3>synchronization_interval</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dns.synchronization_interval">
-synchronization_interval</dt>
-<dd></dd></dl>
-
-<p>The minimum number of minutes between two synchronizations.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>2</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>synchronization_interval is associated with the field <a href="#legacy-link">use_synchronization_interval</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-enable-dns-reports-sync">
-<h3>use_enable_dns_reports_sync</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dns.use_enable_dns_reports_sync">
-use_enable_dns_reports_sync</dt>
-<dd></dd></dl>
-
-<p>Use flag for: enable_dns_reports_sync</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-login">
-<h3>use_login</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dns.use_login">
-use_login</dt>
-<dd></dd></dl>
-
-<p>Use flag for: login_name
-, login_password</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-synchronization-interval">
-<h3>use_synchronization_interval</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dns.use_synchronization_interval">
-use_synchronization_interval</dt>
-<dd></dd></dl>
-
-<p>Use flag for: synchronization_interval</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -476,5 +851,4 @@ use_synchronization_interval</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

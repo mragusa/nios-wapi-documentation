@@ -8,19 +8,23 @@ sourcePath: "objects/hsm.safenetgroup.html"
 permalink: "/reference/objects/hsm-safenetgroup/index.html"
 ---
 
+<span id="module-hsm:safenetgroup"></span><span id="hsm-safenetgroup-the-hardware-security-module-safenet-group-object"></span>
+
 ## Purpose
 
 Deprecated. You need to use Thales Luna Object instead. You can integrate a Grid with a third-party, network-attached Hardware Security Modules (HSMs) for secure private key storage and generation, and zone-signing offloading. Infoblox appliances support integration with either SafeNet HSMs or Thales HSMs. When using a network-attached HSM, you can provide tight physical access control, allowing only selected security personnel to physically access the HSM that stores the DNSSEC keys.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/hsm:safenetgroup` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/hsm:safenetgroup` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/hsm:safenetgroup` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/hsm:safenetgroup` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -35,16 +39,427 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `name`
 - `pass_phrase`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to hsm:safenetgroup are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the Theales HSM object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The HSM SafeNet group name</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>hsm:safenetgroup/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group1</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`group_sn`](#field-group-sn) | String. | Optional/conditional | Yes | No | No |
+| [`hsm_safenet`](#field-hsm-safenet) | A/An SafeNet Hardware Security Module struct array. | Required | Yes | Yes | No |
+| [`hsm_version`](#field-hsm-version) | String. Valid values are: LunaSA_4 LunaSA_5 LunaSA_6 LunaSA_7 | Required | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`pass_phrase`](#field-pass-phrase) | String. | Required | No | Yes | No |
+| [`status`](#field-status) | String. Valid values are: DOWN UP | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="hsm-safenetgroup-comment"></span><span id="hsm:safenetgroup.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The HSM SafeNet group comment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/hsm:safenetgroup?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "hsm:safenetgroup/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-group-sn">
+<span id="group-sn"></span><span id="hsm-safenetgroup-group-sn"></span><span id="hsm:safenetgroup.group_sn"></span>
+
+<h3 id="field-group-sn"><code>group_sn</code></h3>
+
+<p>The HSM SafeNet group serial number.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The group_sn cannot be updated.</p>
+<p>group_sn cannot be written.</p></div>
+
+#### group_sn Examples
+
+<div class="field-examples" data-field-example="field-group-sn">
+
+Response field example:
+
+```json
+{
+  "_ref": "hsm:safenetgroup/<object-reference>",
+  "group_sn": "<group_sn>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-hsm-safenet">
+<span id="hsm-safenet"></span><span id="hsm-safenetgroup-hsm-safenet"></span><span id="hsm:safenetgroup.hsm_safenet"></span>
+
+<h3 id="field-hsm-safenet"><code>hsm_safenet</code></h3>
+
+<p>The list of HSM SafeNet devices.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SafeNet Hardware Security Module struct array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### hsm_safenet Examples
+
+<div class="field-examples" data-field-example="field-hsm-safenet">
+
+Request body example:
+
+```json
+{
+  "hsm_safenet": ["<hsm_safenet>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "hsm:safenetgroup/<object-reference>",
+  "hsm_safenet": ["<hsm_safenet>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-hsm-version">
+<span id="hsm-version"></span><span id="hsm-safenetgroup-hsm-version"></span><span id="hsm:safenetgroup.hsm_version"></span>
+
+<h3 id="field-hsm-version"><code>hsm_version</code></h3>
+
+<p>The HSM SafeNet version.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: LunaSA_4 LunaSA_5 LunaSA_6 LunaSA_7 |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The hsm_version is part of the base object.</p>
+<p>The hsm_version cannot be updated.</p></div>
+
+#### hsm_version Examples
+
+<div class="field-examples" data-field-example="field-hsm-version">
+
+Request body example:
+
+```json
+{
+  "hsm_version": "<hsm_version>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "hsm:safenetgroup/<object-reference>",
+  "hsm_version": "<hsm_version>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="hsm-safenetgroup-name"></span><span id="hsm:safenetgroup.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The HSM SafeNet group name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/hsm:safenetgroup?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "hsm:safenetgroup/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-pass-phrase">
+<span id="pass-phrase"></span><span id="hsm-safenetgroup-pass-phrase"></span><span id="hsm:safenetgroup.pass_phrase"></span>
+
+<h3 id="field-pass-phrase"><code>pass_phrase</code></h3>
+
+<p>The pass phrase used to unlock the HSM SafeNet keystore.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>pass_phrase is not readable.</p></div>
+
+#### pass_phrase Examples
+
+<div class="field-examples" data-field-example="field-pass-phrase">
+
+Request body example:
+
+```json
+{
+  "pass_phrase": "<pass_phrase>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="hsm-safenetgroup-status"></span><span id="hsm:safenetgroup.status"></span>
+
+<h3 id="field-status"><code>status</code></h3>
+
+<p>The status of all HSM SafeNet devices in the group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DOWN UP |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+
+#### status Examples
+
+<div class="field-examples" data-field-example="field-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "hsm:safenetgroup/<object-reference>",
+  "status": "<status>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-172-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-172-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-172-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-172-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-172-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-172-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-172-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-172-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-243-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-243-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-243-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-243-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-243-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-243-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-243-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-243-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-172-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-172-curl-tab" data-language="curl">
+<div id="tabs-243-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -54,11 +469,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/hsm:safenetgroup?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/hsm:safenetgroup?_return_fields=comment%2Chsm_version%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-172-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-172-python-tab" data-language="python">
+<div id="tabs-243-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-python-tab" data-language="python">
 
 ```python
 import os
@@ -69,7 +484,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/hsm:safenetgroup"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,hsm_version,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -83,7 +498,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-172-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-172-bash-tab" data-language="bash">
+<div id="tabs-243-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -96,13 +511,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/hsm:safenetgroup?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/hsm:safenetgroup?_return_fields=comment%2Chsm_version%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-172-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-172-powershell-tab" data-language="powershell">
+<div id="tabs-243-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-243-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -110,7 +525,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/hsm:safenetgroup?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/hsm:safenetgroup?_return_fields=comment%2Chsm_version%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -124,16 +539,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-173-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-173-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-173-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-173-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-173-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-173-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-173-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-173-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-244-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-244-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-244-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-244-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-244-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-244-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-244-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-244-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-173-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-173-curl-tab" data-language="curl">
+<div id="tabs-244-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -146,7 +561,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-173-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-173-python-tab" data-language="python">
+<div id="tabs-244-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +585,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-173-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-173-bash-tab" data-language="bash">
+<div id="tabs-244-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +602,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-173-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-173-powershell-tab" data-language="powershell">
+<div id="tabs-244-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-244-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -209,15 +624,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-245-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-245-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-245-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-245-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-245-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-245-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-245-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-245-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-245-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "hsm_safenet": ["<hsm_safenet>"] }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-245-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "hsm_safenet": ["<hsm_safenet>"]
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-245-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "hsm_safenet": ["<hsm_safenet>"] }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-245-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "hsm_safenet": ["<hsm_safenet>"]
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "hsm:safenetgroup/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -238,12 +725,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="hsm-safenetgroup-the-hardware-security-module-safenet-group-object">
-
+<h1>hsm:safenetgroup : The Hardware Security Module SafeNet group object.</h1>
 <p>Deprecated. You need to use Thales Luna Object instead.
 You can integrate a Grid with a third-party, network-attached Hardware
 Security Modules (HSMs) for secure private key storage and generation, and
@@ -255,211 +741,13 @@ personnel to physically access the HSM that stores the DNSSEC keys.</p>
 of HSM SafeeNet devices that are used for private key storage and
 generation.</p>
 <p>Note that you can create one HSM SafeNet group in the Grid.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to hsm:safenetgroup are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the Theales HSM object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The HSM SafeNet group name</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>hsm:safenetgroup/
-ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group1</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, hsm_version, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>hsm_safenet</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>hsm_version</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>pass_phrase</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The HSM SafeNet group comment.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="group-sn">
-<h3>group_sn</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.group_sn">
-group_sn</dt>
-<dd></dd></dl>
 
-<p>The HSM SafeNet group serial number.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The group_sn cannot be updated.</p>
-<p>group_sn cannot be written.</p>
-</section>
-<section id="hsm-safenet">
-<h3>hsm_safenet</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.hsm_safenet">
-hsm_safenet</dt>
-<dd></dd></dl>
 
-<p>The list of HSM SafeNet devices.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SafeNet Hardware Security Module</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="hsm-version">
-<h3>hsm_version</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.hsm_version">
-hsm_version</dt>
-<dd></dd></dl>
-
-<p>The HSM SafeNet version.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>LunaSA_4</p></li>
-<li><p>LunaSA_5</p></li>
-<li><p>LunaSA_6</p></li>
-<li><p>LunaSA_7</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The hsm_version is part of the base object.</p>
-<p>The hsm_version cannot be updated.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The HSM SafeNet group name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="pass-phrase">
-<h3>pass_phrase</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.pass_phrase">
-pass_phrase</dt>
-<dd></dd></dl>
-
-<p>The pass phrase used to unlock the HSM SafeNet keystore.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>pass_phrase is not readable.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="hsm:safenetgroup.status">
-status</dt>
-<dd></dd></dl>
-
-<p>The status of all HSM SafeNet devices in the group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DOWN</p></li>
-<li><p>UP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="refresh-hsm">
-<h3>refresh_hsm</h3>
+<a id="hsm-safenetgroup-refresh-hsm"></a><h3>refresh_hsm</h3>
 <p>This function is used to synchronize the HSM SafeNet configuration
 of the HSM SafeNet devices.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -470,7 +758,7 @@ of the HSM SafeNet devices.</p>
 The result of the HSM synchronization operation.</p>
 </section>
 <section id="test-hsm-status">
-<h3>test_hsm_status</h3>
+<a id="hsm-safenetgroup-test-hsm-status"></a><h3>test_hsm_status</h3>
 <p>This function is used to test and verify HSM SafeNet functionallity
 (key pair request, predefined blob signing) via the utilities of the
 vendor.</p>
@@ -554,5 +842,4 @@ The result of the HSM status test operation.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

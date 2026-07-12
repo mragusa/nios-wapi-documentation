@@ -45,6 +45,8 @@
           <a href="./index.html">Overview</a>
           <a href="../authentication/index.html">Authentication</a>
           <a href="../transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../methods/index.html">Methods</a>
+          <a href="../data-formats/index.html">Data Formats</a>
           <a href="../errors/index.html">Errors</a>
           <a href="../pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../object-references/index.html">Object References</a>
@@ -69,6 +71,177 @@
   </header>
   <p>WAPI is a REST-style API exposed over HTTPS. The versioned base path for this documentation set is <code>/wapi/v2.13.7</code>.</p>
 <p>Typical requests combine an HTTP method, an object type or object reference, optional query parameters, and optionally a JSON request body.</p>
+<h2 id="introduction" tabindex="-1"><a class="header-anchor" href="#introduction"><span>Introduction</span></a></h2>
+<p>WAPI uses HTTP methods for operations and supports input and output in JSON and XML. Requests identify the WAPI version in the URL, identify a target resource, and then provide general options, method-specific options, search conditions, or request data.</p>
+<h2 id="introduction-topics" tabindex="-1"><a class="header-anchor" href="#introduction-topics"><span>Introduction Topics</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Legacy topic</th>
+<th>Current location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backward Compatibility</td>
+<td><a href="#backward-compatibility">Backward Compatibility</a></td>
+</tr>
+<tr>
+<td>General Syntax and Options</td>
+<td><a href="#general-syntax-and-options">General Syntax and Options</a></td>
+</tr>
+<tr>
+<td>Naming and Values</td>
+<td><a href="#naming-and-values">Naming and Values</a></td>
+</tr>
+<tr>
+<td>Object Reference</td>
+<td><a href="#object-reference">Object Reference</a></td>
+</tr>
+<tr>
+<td>Function Calls</td>
+<td><a href="../methods/index.html#function-calls">Function Calls</a></td>
+</tr>
+<tr>
+<td>Use Flags</td>
+<td><a href="#use-flags">Use Flags</a></td>
+</tr>
+<tr>
+<td>Data Formats</td>
+<td><a href="../data-formats/index.html#data-formats">Data Formats</a></td>
+</tr>
+<tr>
+<td>XML Format</td>
+<td><a href="../data-formats/index.html#xml-format">XML Format</a></td>
+</tr>
+<tr>
+<td>Error Handling</td>
+<td><a href="../errors/index.html#error-handling">Error Handling</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="notation" tabindex="-1"><a class="header-anchor" href="#notation"><span>Notation</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>objref</code></td>
+<td>Object reference returned by an earlier call. Use it when a method requires one specific object.</td>
+</tr>
+<tr>
+<td><code>WAPI</code></td>
+<td>Generic placeholder for the versioned API path, such as <code>/wapi/v2.13.7</code>.</td>
+</tr>
+<tr>
+<td><code>objtype</code></td>
+<td>Object type name, such as <code>network</code> or <code>record:a</code>.</td>
+</tr>
+<tr>
+<td><code>field</code></td>
+<td>Field name, such as <code>comment</code>.</td>
+</tr>
+<tr>
+<td><code>value</code></td>
+<td>Field or argument value, quoted for the context where it is used.</td>
+</tr>
+<tr>
+<td><code>[thing]</code></td>
+<td>Optional value.</td>
+</tr>
+<tr>
+<td><code>a | b</code></td>
+<td>Either value can be used.</td>
+</tr>
+<tr>
+<td><code>thing...</code></td>
+<td>Value can be repeated. Repeated URL arguments are separated with <code>&amp;</code>.</td>
+</tr>
+<tr>
+<td><code>{ }</code></td>
+<td>Groups information in syntax descriptions.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="backward-compatibility" tabindex="-1"><a class="header-anchor" href="#backward-compatibility"><span>Backward Compatibility</span></a></h2>
+<p>WAPI versioning is independent of NIOS versioning. A current WAPI version is backward compatible with releases that have the same major WAPI version or with designated earlier major versions. The server emulates older behavior when required by a supported requested WAPI version.</p>
+<p>Clients should rely on HTTP error status codes rather than error text, ignore additional fields returned by later versions, and avoid depending on errors for newly supported syntax or values. Use the WAPI version that matches the behavior expected by the client, and do not mix requests for different WAPI versions in the same session or connection.</p>
+<h2 id="general-syntax-and-options" tabindex="-1"><a class="header-anchor" href="#general-syntax-and-options"><span>General Syntax And Options</span></a></h2>
+<p>All WAPI requests consist of a URL, optional query arguments, and optional body data.</p>
+<p>The URL starts with the WAPI version path, such as <code>/wapi/v2.13.7</code>, followed by an object type or object reference. Query arguments after <code>?</code> can supply general options, method-specific options, search conditions, or atomic data values. General options start with an underscore.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_return_type</code></td>
+<td>Returned data format. Defaults to <code>json</code>. Valid values are <code>json</code>, <code>json-pretty</code>, <code>xml</code>, and <code>xml-pretty</code>. This option overrides the <code>Accept</code> header.</td>
+</tr>
+<tr>
+<td><code>_method</code></td>
+<td>Overrides the actual HTTP method. Valid values are <code>GET</code>, <code>PUT</code>, <code>DELETE</code>, and <code>POST</code>. POST with <code>_method=GET</code> can be used when a search needs body data.</td>
+</tr>
+</tbody>
+</table>
+<p>Argument key/value pairs must be separated with <code>&amp;</code>. Values in URL or <code>application/x-www-form-urlencoded</code> contexts must use percent encoding for reserved characters, including <code>=</code>, <code>&amp;</code>, <code>+</code>, <code>%</code>, and spaces.</p>
+<p>Only atomic values such as booleans, integers, and strings can be sent as URL arguments. Use a request body when lists or structures are required. PUT and POST can have input bodies; all methods can return output bodies.</p>
+<h3 id="scheduling-and-approval-options" tabindex="-1"><a class="header-anchor" href="#scheduling-and-approval-options"><span>Scheduling And Approval Options</span></a></h3>
+<p>Scheduling and approval options apply only to PUT, POST, and DELETE requests.</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_schedinfo.scheduled_time</code></td>
+<td>Schedule the operation for a later time, specified in epoch seconds. Returns a scheduled task reference. Mutually exclusive with <code>_schedinfo.schedule_now</code>.</td>
+</tr>
+<tr>
+<td><code>_schedinfo.schedule_now</code></td>
+<td>Schedule the operation for immediate execution. Mutually exclusive with <code>_schedinfo.scheduled_time</code>.</td>
+</tr>
+<tr>
+<td><code>_schedinfo.predecessor_task</code></td>
+<td>Optional reference to a scheduled task that must execute first.</td>
+</tr>
+<tr>
+<td><code>_schedinfo.warnlevel</code></td>
+<td>Optional warning level. Valid values are <code>WARN</code> and <code>NONE</code>; default is <code>NONE</code>.</td>
+</tr>
+<tr>
+<td><code>_approvalinfo.comment</code></td>
+<td>Comment for the approval operation. May be required depending on approval workflow settings.</td>
+</tr>
+<tr>
+<td><code>_approvalinfo.query_mode</code></td>
+<td>If true and the request would require approval, return an error instead of submitting the request. Default is false.</td>
+</tr>
+<tr>
+<td><code>_approvalinfo.ticket_number</code></td>
+<td>Ticket number for the approval operation. May be required depending on approval workflow settings.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="naming-and-values" tabindex="-1"><a class="header-anchor" href="#naming-and-values"><span>Naming And Values</span></a></h2>
+<p>WAPI reserves leading underscore names for arguments, fields, and items such as <code>_return_type</code> and <code>_ref</code>. Object field names start with a lowercase letter and then use letters, digits, and underscores.</p>
+<p>Quote values according to the context: percent encoding for URL/query/form data, JSON quoting for JSON bodies, and XML escaping for XML bodies. Values set in object fields can differ from the effective values used by NIOS when inheritance or use flags apply.</p>
+<h2 id="use-flags" tabindex="-1"><a class="header-anchor" href="#use-flags"><span>Use Flags</span></a></h2>
+<p>Some fields have a corresponding boolean <code>use_*</code> flag. For example, <code>ttl</code> is associated with <code>use_ttl</code>. The field value takes effect only when its use flag is true; otherwise the effective value is inherited from a higher-level setting.</p>
+<p>Use flags can be returned with <code>_return_fields</code> and written by PUT or POST. If a request writes a field that has a use flag, WAPI automatically sets the use flag to true unless the same request also sets that use flag to false.</p>
+<h2 id="object-reference" tabindex="-1"><a class="header-anchor" href="#object-reference"><span>Object Reference</span></a></h2>
+<p><a id="glossary-references"></a></p>
+<p>Object references are returned in the <code>_ref</code> field and are used as the path suffix for reference-specific GET, PUT, and DELETE requests.</p>
 <h2 id="common-methods" tabindex="-1"><a class="header-anchor" href="#common-methods"><span>Common Methods</span></a></h2>
 <table>
 <thead>
@@ -115,6 +288,8 @@
 </tr>
 </tbody>
 </table>
+<p><a id="subreturnfields"></a></p>
+<p>Nested return fields use dotted field paths with <code>_return_fields</code> or <code>_return_fields+</code> when a field documents support for sub-return fields.</p>
 
 </article>
 

@@ -8,19 +8,23 @@ sourcePath: "objects/threatprotection.grid.rule.html"
 permalink: "/reference/objects/threatprotection-grid-rule/index.html"
 ---
 
+<span id="module-threatprotection:grid:rule"></span><span id="threatprotection-grid-rule-threat-protection-custom-rule-object"></span>
+
 ## Purpose
 
 This object provides information about the threat protection custom rule settings.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/threatprotection:grid:rule` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/threatprotection:grid:rule` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/threatprotection:grid:rule` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/threatprotection:grid:rule` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,710 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `template`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to threatprotection:grid:rule are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the threatprotection:grid:rule object reference has
+the following components:</p>
+<blockquote><ul>
+<li><p>The name of the threat protection ruleset the custom rule assigned to.</p></li>
+<li><p>The name of the threat protection custom rule with its rule config
+parameters concatenated.</p></li>
+<li><p>The sid of the threat protection custom rule.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>threatprotection:grid:rule/YXRwLmNsdXN0yb3BlcnRpZXMkMA:
+UDPAttackCounterMeasures:DDOSPrevention%3A:4916</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`allowed_actions`](#field-allowed-actions) | Enum values array. Valid values are: ALERT DROP PASS | Optional/conditional | Yes | No | No |
+| [`category`](#field-category) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`config`](#field-config) | A/An Threat protection rule configuration struct. | Optional/conditional | Yes | Yes | No |
+| [`description`](#field-description) | String. | Optional/conditional | Yes | No | Yes |
+| [`disabled`](#field-disabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`is_factory_reset_enabled`](#field-is-factory-reset-enabled) | Bool. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
+| [`ruleset`](#field-ruleset) | String. | Optional/conditional | Yes | No | Yes |
+| [`sid`](#field-sid) | Unsigned integer. | Optional/conditional | Yes | No | Yes |
+| [`template`](#field-template) | String. This field supports nested return fields as described here . | Required | Yes | Yes | Yes |
+| [`type`](#field-type) | String. Valid values are: AUTO CUSTOM SYSTEM | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-allowed-actions">
+<span id="allowed-actions"></span><span id="threatprotection-grid-rule-allowed-actions"></span><span id="threatprotection:grid:rule.allowed_actions"></span>
+
+<h3 id="field-allowed-actions"><code>allowed_actions</code></h3>
+
+<p>The list of allowed actions of the custom rule.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Enum values array. Valid values are: ALERT DROP PASS |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The allowed_actions cannot be updated.</p>
+<p>allowed_actions cannot be written.</p></div>
+
+#### allowed_actions Examples
+
+<div class="field-examples" data-field-example="field-allowed-actions">
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "allowed_actions": ["<allowed_actions>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-category">
+<span id="category"></span><span id="threatprotection-grid-rule-category"></span><span id="threatprotection:grid:rule.category"></span>
+
+<h3 id="field-category"><code>category</code></h3>
+
+<p>The rule category the custom rule assigned to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The category cannot be updated.</p>
+<p>category cannot be written.</p></div>
+
+#### category Examples
+
+<div class="field-examples" data-field-example="field-category">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:grid:rule?category=%3Ccategory%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "category": "<category>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="threatprotection-grid-rule-comment"></span><span id="threatprotection:grid:rule.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The human readable comment for the custom rule.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:grid:rule?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-config">
+<span id="config"></span><span id="threatprotection-grid-rule-config"></span><span id="threatprotection:grid:rule.config"></span>
+
+<h3 id="field-config"><code>config</code></h3>
+
+<p>The rule config of the template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Threat protection rule configuration struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### config Examples
+
+<div class="field-examples" data-field-example="field-config">
+
+Request body example:
+
+```json
+{
+  "config": {"value":"<config>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "config": {"value":"<config>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-description">
+<span id="description"></span><span id="threatprotection-grid-rule-description"></span><span id="threatprotection:grid:rule.description"></span>
+
+<h3 id="field-description"><code>description</code></h3>
+
+<p>The description of the custom rule.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The description cannot be updated.</p>
+<p>description cannot be written.</p></div>
+
+#### description Examples
+
+<div class="field-examples" data-field-example="field-description">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:grid:rule?description=%3Cdescription%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "description": "<description>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disabled">
+<span id="disabled"></span><span id="threatprotection-grid-rule-disabled"></span><span id="threatprotection:grid:rule.disabled"></span>
+
+<h3 id="field-disabled"><code>disabled</code></h3>
+
+<p>Determines if the custom rule is disabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disabled Examples
+
+<div class="field-examples" data-field-example="field-disabled">
+
+Request body example:
+
+```json
+{
+  "disabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "disabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-factory-reset-enabled">
+<span id="is-factory-reset-enabled"></span><span id="threatprotection-grid-rule-is-factory-reset-enabled"></span><span id="threatprotection:grid:rule.is_factory_reset_enabled"></span>
+
+<h3 id="field-is-factory-reset-enabled"><code>is_factory_reset_enabled</code></h3>
+
+<p>Determines if factory reset is enabled for the custom rule.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The is_factory_reset_enabled cannot be updated.</p>
+<p>is_factory_reset_enabled cannot be written.</p></div>
+
+#### is_factory_reset_enabled Examples
+
+<div class="field-examples" data-field-example="field-is-factory-reset-enabled">
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "is_factory_reset_enabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="threatprotection-grid-rule-name"></span><span id="threatprotection:grid:rule.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the rule custom rule concatenated with its rule config
+parameters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:grid:rule?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ruleset">
+<span id="ruleset"></span><span id="threatprotection-grid-rule-ruleset"></span><span id="threatprotection:grid:rule.ruleset"></span>
+
+<h3 id="field-ruleset"><code>ruleset</code></h3>
+
+<p>The version of the ruleset the custom rule assigned to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ruleset is part of the base object.</p>
+<p>The ruleset cannot be updated.</p>
+<p>ruleset cannot be written.</p></div>
+
+#### ruleset Examples
+
+<div class="field-examples" data-field-example="field-ruleset">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:grid:rule?ruleset=%3Cruleset%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "ruleset": "<ruleset>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sid">
+<span id="sid"></span><span id="threatprotection-grid-rule-sid"></span><span id="threatprotection:grid:rule.sid"></span>
+
+<h3 id="field-sid"><code>sid</code></h3>
+
+<p>The Rule ID.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The sid is part of the base object.</p>
+<p>The sid cannot be updated.</p>
+<p>sid cannot be written.</p></div>
+
+#### sid Examples
+
+<div class="field-examples" data-field-example="field-sid">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:grid:rule?sid=%3Csid%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "sid": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-template">
+<span id="template"></span><span id="threatprotection-grid-rule-template"></span><span id="threatprotection:grid:rule.template"></span>
+
+<h3 id="field-template"><code>template</code></h3>
+
+<p>The threat protection rule template used to create this rule.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### template Examples
+
+<div class="field-examples" data-field-example="field-template">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:grid:rule?template=%3Ctemplate%3E
+```
+
+Request body example:
+
+```json
+{
+  "template": "<template>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "template": "<template>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="threatprotection-grid-rule-type"></span><span id="threatprotection:grid:rule.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>The type of the custom rule.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AUTO CUSTOM SYSTEM |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/threatprotection:grid:rule?type=%3Ctype%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "threatprotection:grid:rule/<object-reference>",
+  "type": "<type>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-419-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-419-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-419-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-419-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-419-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-419-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-419-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-419-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-607-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-607-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-607-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-607-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-607-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-607-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-607-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-607-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-419-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-curl-tab" data-language="curl">
+<div id="tabs-607-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-607-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +749,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/threatprotection:grid:rule?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/threatprotection:grid:rule?_return_fields=name%2Cruleset%2Csid&_max_results=25"
 ```
 
 </div>
-<div id="tabs-419-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-python-tab" data-language="python">
+<div id="tabs-607-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-607-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +764,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/threatprotection:grid:rule"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name,ruleset,sid", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +778,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-419-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-bash-tab" data-language="bash">
+<div id="tabs-607-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-607-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +791,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/threatprotection:grid:rule?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/threatprotection:grid:rule?_return_fields=name%2Cruleset%2Csid&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-419-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-419-powershell-tab" data-language="powershell">
+<div id="tabs-607-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-607-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +805,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/threatprotection:grid:rule?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/threatprotection:grid:rule?_return_fields=name%2Cruleset%2Csid&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +819,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-420-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-420-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-420-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-420-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-420-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-420-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-420-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-420-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-608-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-608-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-608-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-608-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-608-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-608-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-608-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-608-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-420-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-curl-tab" data-language="curl">
+<div id="tabs-608-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-608-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +841,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-420-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-python-tab" data-language="python">
+<div id="tabs-608-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-608-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +862,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-420-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-bash-tab" data-language="bash">
+<div id="tabs-608-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-608-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +879,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-420-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-420-powershell-tab" data-language="powershell">
+<div id="tabs-608-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-608-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -200,15 +898,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-609-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-609-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-609-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-609-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-609-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-609-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-609-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-609-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-609-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-609-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "config": {"value":"<config>"} }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-609-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-609-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "config": {"value":"<config>"}
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-609-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-609-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "config": {"value":"<config>"} }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-609-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-609-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "config": {"value":"<config>"}
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "threatprotection:grid:rule/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "allowed_actions": ["<allowed_actions>"]
   }
 ]
 ```
@@ -229,307 +999,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="threatprotection-grid-rule-threat-protection-custom-rule-object">
-
+<h1>threatprotection:grid:rule : Threat protection custom rule object.</h1>
 <p>This object provides information about the threat protection custom rule
 settings.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to threatprotection:grid:rule are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the threatprotection:grid:rule object reference has
-the following components:</p>
-<blockquote><ul>
-<li><p>The name of the threat protection ruleset the custom rule assigned to.</p></li>
-<li><p>The name of the threat protection custom rule with its rule config
-parameters concatenated.</p></li>
-<li><p>The sid of the threat protection custom rule.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>threatprotection:grid:rule/YXRwLmNsdXN0yb3BlcnRpZXMkMA:
-UDPAttackCounterMeasures:DDOSPrevention%3A:4916</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name, ruleset, sid</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>template</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="allowed-actions">
-<h3>allowed_actions</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.allowed_actions">
-allowed_actions</dt>
-<dd></dd></dl>
 
-<p>The list of allowed actions of the custom rule.</p>
-<p><strong>Type</strong></p>
-<p>Enum values array.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALERT</p></li>
-<li><p>DROP</p></li>
-<li><p>PASS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allowed_actions cannot be updated.</p>
-<p>allowed_actions cannot be written.</p>
-</section>
-<section id="category">
-<h3>category</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.category">
-category</dt>
-<dd></dd></dl>
 
-<p>The rule category the custom rule assigned to.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The category cannot be updated.</p>
-<p>category cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The human readable comment for the custom rule.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="config">
-<h3>config</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.config">
-config</dt>
-<dd></dd></dl>
-
-<p>The rule config of the template.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Threat protection rule configuration</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="description">
-<h3>description</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.description">
-description</dt>
-<dd></dd></dl>
-
-<p>The description of the custom rule.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The description cannot be updated.</p>
-<p>description cannot be written.</p>
-</section>
-<section id="disabled">
-<h3>disabled</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.disabled">
-disabled</dt>
-<dd></dd></dl>
-
-<p>Determines if the custom rule is disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="is-factory-reset-enabled">
-<h3>is_factory_reset_enabled</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.is_factory_reset_enabled">
-is_factory_reset_enabled</dt>
-<dd></dd></dl>
-
-<p>Determines if factory reset is enabled for the custom rule.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The is_factory_reset_enabled cannot be updated.</p>
-<p>is_factory_reset_enabled cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of the rule custom rule concatenated with its rule config
-parameters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="ruleset">
-<h3>ruleset</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.ruleset">
-ruleset</dt>
-<dd></dd></dl>
-
-<p>The version of the ruleset the custom rule assigned to.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The ruleset is part of the base object.</p>
-<p>The ruleset cannot be updated.</p>
-<p>ruleset cannot be written.</p>
-</section>
-<section id="sid">
-<h3>sid</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.sid">
-sid</dt>
-<dd></dd></dl>
-
-<p>The Rule ID.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The sid is part of the base object.</p>
-<p>The sid cannot be updated.</p>
-<p>sid cannot be written.</p>
-</section>
-<section id="template">
-<h3>template</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.template">
-template</dt>
-<dd></dd></dl>
-
-<p>The threat protection rule template used to create this rule.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="threatprotection:grid:rule.type">
-type</dt>
-<dd></dd></dl>
-
-<p>The type of the custom rule.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AUTO</p></li>
-<li><p>CUSTOM</p></li>
-<li><p>SYSTEM</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The type cannot be updated.</p>
-<p>type cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -637,5 +1116,4 @@ type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

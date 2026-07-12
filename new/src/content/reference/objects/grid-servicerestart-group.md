@@ -8,19 +8,23 @@ sourcePath: "objects/grid.servicerestart.group.html"
 permalink: "/reference/objects/grid-servicerestart-group/index.html"
 ---
 
+<span id="module-grid:servicerestart:group"></span><span id="grid-servicerestart-group-service-restart-group-object"></span>
+
 ## Purpose
 
 The Grid Service Restart Group object provides the following information about the restart: applicable services, members, restart order, and periodicity.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid:servicerestart:group` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid:servicerestart:group` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/grid:servicerestart:group` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/grid:servicerestart:group` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -33,16 +37,697 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `name`
 - `service`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to grid:servicerestart:group are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the Service Restart Group object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the Service Restart Group</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:servicerestart:group/ZG5zLmJpbmRfY25h:restartgroup1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`is_default`](#field-is-default) | Bool. | Optional/conditional | Yes | No | Yes |
+| [`last_updated_time`](#field-last-updated-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`members`](#field-members) | String array. | Optional/conditional | Yes | Yes | No |
+| [`mode`](#field-mode) | String. Valid values are: SEQUENTIAL SIMULTANEOUS | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`position`](#field-position) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`recurring_schedule`](#field-recurring-schedule) | A/An Restart Group Schedule struct. | Optional/conditional | Yes | Yes | No |
+| [`requests`](#field-requests) | A/An grid:servicerestart:request object array. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`service`](#field-service) | String. Valid values are: DHCP DNS | Required | Yes | Yes | Yes |
+| [`status`](#field-status) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="grid-servicerestart-group-comment"></span><span id="grid:servicerestart:group.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the Restart Group; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:group?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="grid-servicerestart-group-extattrs"></span><span id="grid:servicerestart:group.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:group?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-default">
+<span id="is-default"></span><span id="grid-servicerestart-group-is-default"></span><span id="grid:servicerestart:group.is_default"></span>
+
+<h3 id="field-is-default"><code>is_default</code></h3>
+
+<p>Determines if this Restart Group is the default group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The is_default cannot be updated.</p>
+<p>is_default cannot be written.</p></div>
+
+#### is_default Examples
+
+<div class="field-examples" data-field-example="field-is-default">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:group?is_default=%3Cis_default%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "is_default": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-updated-time">
+<span id="last-updated-time"></span><span id="grid-servicerestart-group-last-updated-time"></span><span id="grid:servicerestart:group.last_updated_time"></span>
+
+<h3 id="field-last-updated-time"><code>last_updated_time</code></h3>
+
+<p>The timestamp when the status of the latest request has changed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_updated_time cannot be updated.</p>
+<p>last_updated_time cannot be written.</p></div>
+
+#### last_updated_time Examples
+
+<div class="field-examples" data-field-example="field-last-updated-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "last_updated_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-members">
+<span id="members"></span><span id="grid-servicerestart-group-members"></span><span id="grid:servicerestart:group.members"></span>
+
+<h3 id="field-members"><code>members</code></h3>
+
+<p>The list of members belonging to the group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### members Examples
+
+<div class="field-examples" data-field-example="field-members">
+
+Request body example:
+
+```json
+{
+  "members": ["<members>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "members": ["<members>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mode">
+<span id="mode"></span><span id="grid-servicerestart-group-mode"></span><span id="grid:servicerestart:group.mode"></span>
+
+<h3 id="field-mode"><code>mode</code></h3>
+
+<p>The default restart method for this Restart Group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: SEQUENTIAL SIMULTANEOUS |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | SIMULTANEOUS |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>SIMULTANEOUS</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### mode Examples
+
+<div class="field-examples" data-field-example="field-mode">
+
+Request body example:
+
+```json
+{
+  "mode": "<mode>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "mode": "<mode>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="grid-servicerestart-group-name"></span><span id="grid:servicerestart:group.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of this Restart Group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:group?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-position">
+<span id="position"></span><span id="grid-servicerestart-group-position"></span><span id="grid:servicerestart:group.position"></span>
+
+<h3 id="field-position"><code>position</code></h3>
+
+<p>The order to restart.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The position cannot be updated.</p>
+<p>position cannot be written.</p></div>
+
+#### position Examples
+
+<div class="field-examples" data-field-example="field-position">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "position": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-recurring-schedule">
+<span id="recurring-schedule"></span><span id="grid-servicerestart-group-recurring-schedule"></span><span id="grid:servicerestart:group.recurring_schedule"></span>
+
+<h3 id="field-recurring-schedule"><code>recurring_schedule</code></h3>
+
+<p>The recurring schedule for restart of a group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Restart Group Schedule struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | See the Restart Group Schedule Setting struct for default values |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>See the Restart Group Schedule Setting struct for default values</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### recurring_schedule Examples
+
+<div class="field-examples" data-field-example="field-recurring-schedule">
+
+Request body example:
+
+```json
+{
+  "recurring_schedule": {"value":"<recurring_schedule>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "recurring_schedule": {"value":"<recurring_schedule>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-requests">
+<span id="requests"></span><span id="grid-servicerestart-group-requests"></span><span id="grid:servicerestart:group.requests"></span>
+
+<h3 id="field-requests"><code>requests</code></h3>
+
+<p>The list of requests associated with a restart group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An grid:servicerestart:request object array. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The requests cannot be updated.</p>
+<p>requests cannot be written.</p></div>
+
+#### requests Examples
+
+<div class="field-examples" data-field-example="field-requests">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "requests": ["<requests>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-service">
+<span id="service"></span><span id="grid-servicerestart-group-service"></span><span id="grid:servicerestart:group.service"></span>
+
+<h3 id="field-service"><code>service</code></h3>
+
+<p>The applicable service for this Restart Group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DHCP DNS |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The service is part of the base object.</p></div>
+
+#### service Examples
+
+<div class="field-examples" data-field-example="field-service">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:group?service=%3Cservice%3E
+```
+
+Request body example:
+
+```json
+{
+  "service": "<service>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "service": "<service>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="grid-servicerestart-group-status"></span><span id="grid:servicerestart:group.status"></span>
+
+<h3 id="field-status"><code>status</code></h3>
+
+<p>The restart status for a restart group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+
+#### status Examples
+
+<div class="field-examples" data-field-example="field-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group/<object-reference>",
+  "status": "<status>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-158-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-158-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-158-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-158-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-158-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-158-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-158-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-158-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-226-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-226-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-226-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-226-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-226-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-226-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-226-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-226-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-158-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-curl-tab" data-language="curl">
+<div id="tabs-226-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -52,11 +737,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:group?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:group?_return_fields=comment%2Cname%2Cservice&_max_results=25"
 ```
 
 </div>
-<div id="tabs-158-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-python-tab" data-language="python">
+<div id="tabs-226-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-python-tab" data-language="python">
 
 ```python
 import os
@@ -67,7 +752,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/grid:servicerestart:group"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name,service", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -81,7 +766,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-158-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-bash-tab" data-language="bash">
+<div id="tabs-226-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -94,13 +779,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:group?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:group?_return_fields=comment%2Cname%2Cservice&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-158-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-158-powershell-tab" data-language="powershell">
+<div id="tabs-226-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-226-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -108,7 +793,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid:servicerestart:group?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/grid:servicerestart:group?_return_fields=comment%2Cname%2Cservice&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -122,16 +807,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-159-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-159-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-159-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-159-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-159-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-159-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-159-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-159-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-227-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-227-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-227-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-227-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-227-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-227-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-227-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-227-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-159-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-curl-tab" data-language="curl">
+<div id="tabs-227-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -144,7 +829,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-159-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-python-tab" data-language="python">
+<div id="tabs-227-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +851,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-159-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-bash-tab" data-language="bash">
+<div id="tabs-227-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +868,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-159-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-159-powershell-tab" data-language="powershell">
+<div id="tabs-227-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -203,15 +888,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-228-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-228-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-228-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-228-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-228-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-228-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-228-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-228-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-228-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-228-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-228-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-228-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "grid:servicerestart:group/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -232,290 +989,17 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="grid-servicerestart-group-service-restart-group-object">
-
+<h1>grid:servicerestart:group : Service Restart Group object.</h1>
 <p>The Grid Service Restart Group object provides the following information
 about the restart: applicable services, members, restart order,
 and periodicity.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:servicerestart:group are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the Service Restart Group object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the Service Restart Group</p></li>
-</ul>
-</blockquote>
-<p>Example: grid:servicerestart:group/ZG5zLmJpbmRfY25h:restartgroup1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name, service</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>service</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for the Restart Group; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="is-default">
-<h3>is_default</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.is_default">
-is_default</dt>
-<dd></dd></dl>
 
-<p>Determines if this Restart Group is the default group.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The is_default cannot be updated.</p>
-<p>is_default cannot be written.</p>
-</section>
-<section id="last-updated-time">
-<h3>last_updated_time</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.last_updated_time">
-last_updated_time</dt>
-<dd></dd></dl>
-
-<p>The timestamp when the status of the latest request has changed.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_updated_time cannot be updated.</p>
-<p>last_updated_time cannot be written.</p>
-</section>
-<section id="members">
-<h3>members</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.members">
-members</dt>
-<dd></dd></dl>
-
-<p>The list of members belonging to the group.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="mode">
-<h3>mode</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.mode">
-mode</dt>
-<dd></dd></dl>
-
-<p>The default restart method for this Restart Group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>SEQUENTIAL</p></li>
-<li><p>SIMULTANEOUS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>SIMULTANEOUS</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of this Restart Group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="position">
-<h3>position</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.position">
-position</dt>
-<dd></dd></dl>
-
-<p>The order to restart.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The position cannot be updated.</p>
-<p>position cannot be written.</p>
-</section>
-<section id="recurring-schedule">
-<h3>recurring_schedule</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.recurring_schedule">
-recurring_schedule</dt>
-<dd></dd></dl>
-
-<p>The recurring schedule for restart of a group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Restart Group Schedule</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>See the Restart Group Schedule Setting struct for default values</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="requests">
-<h3>requests</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.requests">
-requests</dt>
-<dd></dd></dl>
-
-<p>The list of requests associated with a restart group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link">grid:servicerestart:request</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The requests cannot be updated.</p>
-<p>requests cannot be written.</p>
-</section>
-<section id="service">
-<h3>service</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.service">
-service</dt>
-<dd></dd></dl>
-
-<p>The applicable service for this Restart Group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DHCP</p></li>
-<li><p>DNS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The service is part of the base object.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group.status">
-status</dt>
-<dd></dd></dl>
-
-<p>The restart status for a restart group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -623,5 +1107,4 @@ status</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

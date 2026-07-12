@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,546 @@
       <div><dt>Source</dt><dd><code>objects/grid.servicerestart.request.changedobject.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-grid:servicerestart:request:changedobject"></span><span id="grid-servicerestart-request-changedobject-grid-service-restart-request-changed-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The Grid service restart request changed object provides information about changes that are waiting for the restart.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/grid:servicerestart:request:changedobject</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/grid:servicerestart:request:changedobject</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/grid:servicerestart:request:changedobject</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to grid:servicerestart:request:changedobject are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
+The <em>name</em> part of a Grid service restart request changed object
+reference has the following components:</p>
+<blockquote><ul>
+<li><p>The ‘changedobject’ string</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:servicerestart:request:changedobject/ZGldHdsvcmxMTk:changedobject</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-action"><code>action</code></a></td>
+<td>String. Valid values are: CALLED CREATED DELETED LOGIN_ALLOWED LOGIN_DENIED LOGOUT MESSAGE MODIFIED</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-changed-properties"><code>changed_properties</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-changed-time"><code>changed_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-object-name"><code>object_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-object-type"><code>object_type</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-user-name"><code>user_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-service"><code>service</code></a></td>
+<td>String. Valid values are: ALL DHCP DNS</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-source"><code>source</code></a></td>
+<td>String. This field supports nested return fields as described here .</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-action">
+<span id="action"></span><span id="grid-servicerestart-request-changedobject-action"></span><span id="grid:servicerestart:request:changedobject.action"></span>
+<h3 id="field-action"><code>action</code></h3>
+<p>The operation on the changed object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: CALLED CREATED DELETED LOGIN_ALLOWED LOGIN_DENIED LOGOUT MESSAGE MODIFIED</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The action is part of the base object.</p>
+<p>The action cannot be updated.</p>
+<p>action cannot be written.</p></div>
+<h4 id="action-examples" tabindex="-1"><a class="header-anchor" href="#action-examples"><span>action Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-action">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:request:changedobject/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"action"</span><span class="token operator">:</span> <span class="token string">"&lt;action>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-changed-properties">
+<span id="changed-properties"></span><span id="grid-servicerestart-request-changedobject-changed-properties"></span><span id="grid:servicerestart:request:changedobject.changed_properties"></span>
+<h3 id="field-changed-properties"><code>changed_properties</code></h3>
+<p>The list of changed properties in the object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The changed_properties is part of the base object.</p>
+<p>The changed_properties cannot be updated.</p>
+<p>changed_properties cannot be written.</p></div>
+<h4 id="changed_properties-examples" tabindex="-1"><a class="header-anchor" href="#changed_properties-examples"><span>changed_properties Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-changed-properties">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:request:changedobject/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"changed_properties"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;changed_properties>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-changed-time">
+<span id="changed-time"></span><span id="grid-servicerestart-request-changedobject-changed-time"></span><span id="grid:servicerestart:request:changedobject.changed_time"></span>
+<h3 id="field-changed-time"><code>changed_time</code></h3>
+<p>The time when the object was changed.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The changed_time is part of the base object.</p>
+<p>The changed_time cannot be updated.</p>
+<p>changed_time cannot be written.</p></div>
+<h4 id="changed_time-examples" tabindex="-1"><a class="header-anchor" href="#changed_time-examples"><span>changed_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-changed-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:request:changedobject/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"changed_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-object-name">
+<span id="object-name"></span><span id="grid-servicerestart-request-changedobject-object-name"></span><span id="grid:servicerestart:request:changedobject.object_name"></span>
+<h3 id="field-object-name"><code>object_name</code></h3>
+<p>The name of the changed object.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The object_name is part of the base object.</p>
+<p>The object_name cannot be updated.</p>
+<p>object_name cannot be written.</p></div>
+<h4 id="object_name-examples" tabindex="-1"><a class="header-anchor" href="#object_name-examples"><span>object_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-object-name">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:request:changedobject/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"object_name"</span><span class="token operator">:</span> <span class="token string">"&lt;object_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-object-type">
+<span id="object-type"></span><span id="grid-servicerestart-request-changedobject-object-type"></span><span id="grid:servicerestart:request:changedobject.object_type"></span>
+<h3 id="field-object-type"><code>object_type</code></h3>
+<p>The type of the changed object. This is undefined if the
+object is not supported.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The object_type is part of the base object.</p>
+<p>The object_type cannot be updated.</p>
+<p>object_type cannot be written.</p></div>
+<h4 id="object_type-examples" tabindex="-1"><a class="header-anchor" href="#object_type-examples"><span>object_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-object-type">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:request:changedobject/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"object_type"</span><span class="token operator">:</span> <span class="token string">"&lt;object_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-user-name">
+<span id="user-name"></span><span id="grid-servicerestart-request-changedobject-user-name"></span><span id="grid:servicerestart:request:changedobject.user_name"></span>
+<h3 id="field-user-name"><code>user_name</code></h3>
+<p>The name of the user who changed the object properties.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The user_name is part of the base object.</p>
+<p>The user_name cannot be updated.</p>
+<p>user_name cannot be written.</p></div>
+<h4 id="user_name-examples" tabindex="-1"><a class="header-anchor" href="#user_name-examples"><span>user_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-user-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:servicerestart:request:changedobject?user_name=%3Cuser_name%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:request:changedobject/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"user_name"</span><span class="token operator">:</span> <span class="token string">"&lt;user_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-service">
+<span id="service"></span><span id="grid-servicerestart-request-changedobject-service"></span><span id="grid:servicerestart:request:changedobject.service"></span>
+<h3 id="field-service"><code>service</code></h3>
+<p>The service that is waiting for restart.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: ALL DHCP DNS</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>service is a search-only field.</p></div>
+<h4 id="service-examples" tabindex="-1"><a class="header-anchor" href="#service-examples"><span>service Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-service">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:servicerestart:request:changedobject?service=%3Cservice%3E
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-source">
+<span id="source"></span><span id="grid-servicerestart-request-changedobject-source"></span><span id="grid:servicerestart:request:changedobject.source"></span>
+<h3 id="field-source"><code>source</code></h3>
+<p>The ref to source object (grid:servicerestart:group or member)
+of the changes.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>source is a search-only field.</p></div>
+<h4 id="source-examples" tabindex="-1"><a class="header-anchor" href="#source-examples"><span>source Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-source">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:servicerestart:request:changedobject?source=%3Csource%3E
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-162-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-162-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-162-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-162-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-162-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-162-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-162-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-162-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-230-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-230-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-230-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-230-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-230-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-230-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-162-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-curl-tab" data-language="curl">
+<div id="tabs-230-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +621,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields=action%2Cchanged_properties%2Cchanged_time%2Cobject_name&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-162-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-python-tab" data-language="python">
+<div id="tabs-230-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +632,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/grid:servicerestart:request:changedobject"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"action,changed_properties,changed_time,object_name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +644,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-162-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-bash-tab" data-language="bash">
+<div id="tabs-230-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +655,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields=action%2Cchanged_properties%2Cchanged_time%2Cobject_name&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-162-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-162-powershell-tab" data-language="powershell">
+<div id="tabs-230-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-230-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/grid:servicerestart:request:changedobject?_return_fields=action%2Cchanged_properties%2Cchanged_time%2Cobject_name&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +676,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<p>This object is documented as not supporting update operations in the current WAPI reference.</p>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:request:changedobject/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"action"</span><span class="token operator">:</span> <span class="token string">"&lt;action>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,205 +728,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="grid-servicerestart-request-changedobject-grid-service-restart-request-changed-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>grid:servicerestart:request:changedobject : Grid service restart request changed object.</h1>
 <p>The Grid service restart request changed object provides information
 about changes that are waiting for the restart.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:servicerestart:request:changedobject are <a href="../../../getting-started/overview/index.html">object references</a>.
-The <em>name</em> part of a Grid service restart request changed object
-reference has the following components:</p>
-<blockquote><ul>
-<li><p>The ‘changedobject’ string</p></li>
-</ul>
-</blockquote>
-<p>Example: grid:servicerestart:request:changedobject/ZGldHdsvcmxMTk:changedobject</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>action, changed_properties, changed_time, object_name, object_type, user_name</strong>.</p>
-<section id="action">
-<h3>action</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.action">
-action</dt>
-<dd></dd></dl>
-<p>The operation on the changed object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CALLED</p></li>
-<li><p>CREATED</p></li>
-<li><p>DELETED</p></li>
-<li><p>LOGIN_ALLOWED</p></li>
-<li><p>LOGIN_DENIED</p></li>
-<li><p>LOGOUT</p></li>
-<li><p>MESSAGE</p></li>
-<li><p>MODIFIED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The action is part of the base object.</p>
-<p>The action cannot be updated.</p>
-<p>action cannot be written.</p>
-</section>
-<section id="changed-properties">
-<h3>changed_properties</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.changed_properties">
-changed_properties</dt>
-<dd></dd></dl>
-<p>The list of changed properties in the object.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The changed_properties is part of the base object.</p>
-<p>The changed_properties cannot be updated.</p>
-<p>changed_properties cannot be written.</p>
-</section>
-<section id="changed-time">
-<h3>changed_time</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.changed_time">
-changed_time</dt>
-<dd></dd></dl>
-<p>The time when the object was changed.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The changed_time is part of the base object.</p>
-<p>The changed_time cannot be updated.</p>
-<p>changed_time cannot be written.</p>
-</section>
-<section id="object-name">
-<h3>object_name</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.object_name">
-object_name</dt>
-<dd></dd></dl>
-<p>The name of the changed object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The object_name is part of the base object.</p>
-<p>The object_name cannot be updated.</p>
-<p>object_name cannot be written.</p>
-</section>
-<section id="object-type">
-<h3>object_type</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.object_type">
-object_type</dt>
-<dd></dd></dl>
-<p>The type of the changed object. This is undefined if the
-object is not supported.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The object_type is part of the base object.</p>
-<p>The object_type cannot be updated.</p>
-<p>object_type cannot be written.</p>
-</section>
-<section id="user-name">
-<h3>user_name</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.user_name">
-user_name</dt>
-<dd></dd></dl>
-<p>The name of the user who changed the object properties.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The user_name is part of the base object.</p>
-<p>The user_name cannot be updated.</p>
-<p>user_name cannot be written.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="service">
-<h3>service</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.service">
-service</dt>
-<dd></dd></dl>
-<p>The service that is waiting for restart.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALL</p></li>
-<li><p>DHCP</p></li>
-<li><p>DNS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>service is a search-only field.</p>
-</section>
-<section id="source">
-<h3>source</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request:changedobject.source">
-source</dt>
-<dd></dd></dl>
-<p>The ref to source object (grid:servicerestart:group or member)
-of the changes.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>source is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -527,7 +824,6 @@ of the changes.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

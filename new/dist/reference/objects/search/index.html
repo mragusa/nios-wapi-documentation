@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,413 @@
       <div><dt>Source</dt><dd><code>objects/search.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-search"></span><span id="search-search-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The search object is used to perform global searches for multiple object types in the database. This object contains only search parameters and returns objects that match the search criteria. The returned objects are base objects for the respective object types.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/search</code></td>
-<td>Search or list objects of this type.</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/search</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/search</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p><strong>search</strong> objects are search only and will not be returned.
+They can not be referenced.</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="./index.html">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-address"><code>address</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-duid"><code>duid</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-fqdn"><code>fqdn</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-mac-address"><code>mac_address</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-objtype"><code>objtype</code></a></td>
+<td>String. Valid values are: All AllNetwork AllZone IPAMObjects ad_auth_service admingroup adminrole adminuser allendpoints allnsgroup approvalworkflow awsrte53taskgroup awsuser azurednstaskgroup azureuser bulkhost certificate:authservice ciscoise:notificationrule datacollectioncluster dhcpfailover dhcpoptionspace discovery:device discovery:deviceinterface discovery:memberproperties dns64group dtc:lbdn dtc:monitor:http dtc:monitor:icmp dtc:monitor:pdp dtc:monitor:sip dtc:monitor:snmp dtc:monitor:tcp dtc:pool dtc:server dtc:topology filterfingerprint filtermac filternac filteroption filterrelayagent fingerprint fixedaddress fixedaddresstemplate ftpuser gcpdnstaskgroup gcpuser gmcschedule grid:dhcpproperties grid:dns grid:filedistribution grid:servicerestart:group grid:threatinsight ipv6dhcpoptionspace ipv6filteroption ipv6fixedaddress ipv6fixedaddresstemplate ipv6network ipv6networkcontainer ipv6networktemplate ipv6range ipv6rangetemplate ipv6sharednetwork kerberoskey ldap_auth_service lease macfilteraddress mastergrid member member:dhcpproperties member:dns member:filedistribution member:threatprotection mgm:allrecords mgm:dhcpobjects mgm:discovery_data mgm:dnsview mgm:exclude mgm:grid mgm:host mgm:lease mgm:member mgm:network mgm:networkview mgm:zone msserver msserver:adsites:domain msserver:adsites:site msserver:dhcp msserver:dns mssuperscope multiregions namedacl natgroup network networkcontainer networktemplate networkuser networkview notification:rule nsgroup nsgroup:delegation nsgroup:forwardingmember nsgroup:forwardstubserver nsgroup:stubmember parentalcontrol:avp parentalcontrol:subscribersite radius:authservice range rangetemplate record:a record:aaaa record:alias record:caa record:cname record:dhcid record:dname record:dnskey record:ds record:host record:host_ipv4addr record:host_ipv6addr record:https record:mx record:naptr record:ns record:nsec record:nsec3param record:ptr record:rpz:a record:rpz:a:ipaddress record:rpz:aaaa record:rpz:aaaa:ipaddress record:rpz:cname record:rpz:cname:clientipaddress record:rpz:cname:clientipaddressdn record:rpz:cname:ipaddress record:rpz:cname:ipaddressdn record:rpz:https record:rpz:mx record:rpz:naptr record:rpz:ptr record:rpz:srv record:rpz:svcb record:rpz:txt record:rrsig record:srv record:svcb record:tlsa record:txt record:unknown rir:organization roaminghost ruleset saml:authservice sharednetwork sharedrecord:a sharedrecord:aaaa sharedrecord:cname sharedrecord:mx sharedrecord:srv sharedrecord:txt sharedrecordgroup snmpuser superhost tacacsplus:authservice tftpfiledir threatinsight:insight_allowlist threatinsight:moduleset threatprotection:profile upgradegroup vdiscoverytask view vlan vlanrange vlanview</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-search-string"><code>search_string</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="search-address"></span><span id="search.address"></span>
+<h3 id="field-address"><code>address</code></h3>
+<p>IP address is used as the search criterion.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>address is a search-only field.</p></div>
+<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-address">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/search?address=%3Caddress%3E
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-duid">
+<span id="duid"></span><span id="search-duid"></span><span id="search.duid"></span>
+<h3 id="field-duid"><code>duid</code></h3>
+<p>DUID is used as the search criterion.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>duid is a search-only field.</p></div>
+<h4 id="duid-examples" tabindex="-1"><a class="header-anchor" href="#duid-examples"><span>duid Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-duid">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/search?duid=%3Cduid%3E
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-fqdn">
+<span id="fqdn"></span><span id="search-fqdn"></span><span id="search.fqdn"></span>
+<h3 id="field-fqdn"><code>fqdn</code></h3>
+<p>FQDN is used as the search criterion. Note that the following special characters
+‘{}’, ‘[]’, ‘()’, and ‘+’ are not supported in the regular expression
+for an FQDN pattern search.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>fqdn is a search-only field.</p></div>
+<h4 id="fqdn-examples" tabindex="-1"><a class="header-anchor" href="#fqdn-examples"><span>fqdn Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-fqdn">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/search?fqdn=%3Cfqdn%3E
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-mac-address">
+<span id="mac-address"></span><span id="search-mac-address"></span><span id="search.mac_address"></span>
+<h3 id="field-mac-address"><code>mac_address</code></h3>
+<p>MAC address is used as the search criterion.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>mac_address is a search-only field.</p></div>
+<h4 id="mac_address-examples" tabindex="-1"><a class="header-anchor" href="#mac_address-examples"><span>mac_address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-mac-address">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/search?mac_address=%3Cmac_address%3E
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-objtype">
+<span id="objtype"></span><span id="search-objtype"></span><span id="search.objtype"></span>
+<h3 id="field-objtype"><code>objtype</code></h3>
+<p>Type of object to search for. If not specified, all object
+types will be searched.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: All AllNetwork AllZone IPAMObjects ad_auth_service admingroup adminrole adminuser allendpoints allnsgroup approvalworkflow awsrte53taskgroup awsuser azurednstaskgroup azureuser bulkhost certificate:authservice ciscoise:notificationrule datacollectioncluster dhcpfailover dhcpoptionspace discovery:device discovery:deviceinterface discovery:memberproperties dns64group dtc:lbdn dtc:monitor:http dtc:monitor:icmp dtc:monitor:pdp dtc:monitor:sip dtc:monitor:snmp dtc:monitor:tcp dtc:pool dtc:server dtc:topology filterfingerprint filtermac filternac filteroption filterrelayagent fingerprint fixedaddress fixedaddresstemplate ftpuser gcpdnstaskgroup gcpuser gmcschedule grid:dhcpproperties grid:dns grid:filedistribution grid:servicerestart:group grid:threatinsight ipv6dhcpoptionspace ipv6filteroption ipv6fixedaddress ipv6fixedaddresstemplate ipv6network ipv6networkcontainer ipv6networktemplate ipv6range ipv6rangetemplate ipv6sharednetwork kerberoskey ldap_auth_service lease macfilteraddress mastergrid member member:dhcpproperties member:dns member:filedistribution member:threatprotection mgm:allrecords mgm:dhcpobjects mgm:discovery_data mgm:dnsview mgm:exclude mgm:grid mgm:host mgm:lease mgm:member mgm:network mgm:networkview mgm:zone msserver msserver:adsites:domain msserver:adsites:site msserver:dhcp msserver:dns mssuperscope multiregions namedacl natgroup network networkcontainer networktemplate networkuser networkview notification:rule nsgroup nsgroup:delegation nsgroup:forwardingmember nsgroup:forwardstubserver nsgroup:stubmember parentalcontrol:avp parentalcontrol:subscribersite radius:authservice range rangetemplate record:a record:aaaa record:alias record:caa record:cname record:dhcid record:dname record:dnskey record:ds record:host record:host_ipv4addr record:host_ipv6addr record:https record:mx record:naptr record:ns record:nsec record:nsec3param record:ptr record:rpz:a record:rpz:a:ipaddress record:rpz:aaaa record:rpz:aaaa:ipaddress record:rpz:cname record:rpz:cname:clientipaddress record:rpz:cname:clientipaddressdn record:rpz:cname:ipaddress record:rpz:cname:ipaddressdn record:rpz:https record:rpz:mx record:rpz:naptr record:rpz:ptr record:rpz:srv record:rpz:svcb record:rpz:txt record:rrsig record:srv record:svcb record:tlsa record:txt record:unknown rir:organization roaminghost ruleset saml:authservice sharednetwork sharedrecord:a sharedrecord:aaaa sharedrecord:cname sharedrecord:mx sharedrecord:srv sharedrecord:txt sharedrecordgroup snmpuser superhost tacacsplus:authservice tftpfiledir threatinsight:insight_allowlist threatinsight:moduleset threatprotection:profile upgradegroup vdiscoverytask view vlan vlanrange vlanview</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>objtype is a search-only field.</p></div>
+<h4 id="objtype-examples" tabindex="-1"><a class="header-anchor" href="#objtype-examples"><span>objtype Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-objtype">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/search?objtype=%3Cobjtype%3E
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-search-string">
+<span id="search-string"></span><span id="search-search-string"></span><span id="search.search_string"></span>
+<h3 id="field-search-string"><code>search_string</code></h3>
+<p>Pattern to search for. In most cases, using regular expression (~=)
+will be the preferred method. Using equal match (=) matches only
+complete, not partial, fields.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>search_string is a search-only field.</p></div>
+<h4 id="search_string-examples" tabindex="-1"><a class="header-anchor" href="#search_string-examples"><span>search_string Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-search-string">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/search?search_string=%3Csearch_string%3E
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-380-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-380-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-380-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-380-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-380-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-380-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-380-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-380-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-550-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-550-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-550-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-550-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-550-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-550-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-550-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-550-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-380-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-curl-tab" data-language="curl">
+<div id="tabs-550-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-550-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +488,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/search?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/search?_return_fields=_ref&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-380-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-python-tab" data-language="python">
+<div id="tabs-550-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-550-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +499,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/search"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"_ref"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +511,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-380-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-bash-tab" data-language="bash">
+<div id="tabs-550-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-550-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +522,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/search?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/search?_return_fields=_ref&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-380-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-380-powershell-tab" data-language="powershell">
+<div id="tabs-550-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-550-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/search?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/search?_return_fields=_ref&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +543,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<p>This object is documented as not supporting update operations in the current WAPI reference.</p>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
-    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"search/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"search/&lt;object-reference>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,9 +594,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="search-search-object">
+<p>The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>search : Search object.</h1>
 <p>The <strong>search</strong> object is used to perform global searches for multiple object
 types in the database. This object contains only search parameters and
 returns objects that match the search criteria. The returned objects are
@@ -248,319 +605,6 @@ base objects for the respective object types.</p>
 <p>NOTE:
 Only one of the following can be used each time: ‘address’, ‘mac_address’,
 ‘duid’ or ‘fqdn’.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p><strong>search</strong> objects are search only and will not be returned.
-They can not be referenced.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="search.address">
-address</dt>
-<dd></dd></dl>
-<p>IP address is used as the search criterion.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>address is a search-only field.</p>
-</section>
-<section id="duid">
-<h3>duid</h3>
-<dl class="wapi attribute">
-<dt id="search.duid">
-duid</dt>
-<dd></dd></dl>
-<p>DUID is used as the search criterion.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>duid is a search-only field.</p>
-</section>
-<section id="fqdn">
-<h3>fqdn</h3>
-<dl class="wapi attribute">
-<dt id="search.fqdn">
-fqdn</dt>
-<dd></dd></dl>
-<p>FQDN is used as the search criterion. Note that the following special characters
-‘{}’, ‘[]’, ‘()’, and ‘+’ are not supported in the regular expression
-for an FQDN pattern search.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>fqdn is a search-only field.</p>
-</section>
-<section id="mac-address">
-<h3>mac_address</h3>
-<dl class="wapi attribute">
-<dt id="search.mac_address">
-mac_address</dt>
-<dd></dd></dl>
-<p>MAC address is used as the search criterion.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>mac_address is a search-only field.</p>
-</section>
-<section id="objtype">
-<h3>objtype</h3>
-<dl class="wapi attribute">
-<dt id="search.objtype">
-objtype</dt>
-<dd></dd></dl>
-<p>Type of object to search for. If not specified, all object
-types will be searched.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>All</p></li>
-<li><p>AllNetwork</p></li>
-<li><p>AllZone</p></li>
-<li><p>IPAMObjects</p></li>
-<li><p>ad_auth_service</p></li>
-<li><p>admingroup</p></li>
-<li><p>adminrole</p></li>
-<li><p>adminuser</p></li>
-<li><p>allendpoints</p></li>
-<li><p>allnsgroup</p></li>
-<li><p>approvalworkflow</p></li>
-<li><p>awsrte53taskgroup</p></li>
-<li><p>awsuser</p></li>
-<li><p>azurednstaskgroup</p></li>
-<li><p>azureuser</p></li>
-<li><p>bulkhost</p></li>
-<li><p>certificate:authservice</p></li>
-<li><p>ciscoise:notificationrule</p></li>
-<li><p>datacollectioncluster</p></li>
-<li><p>dhcpfailover</p></li>
-<li><p>dhcpoptionspace</p></li>
-<li><p>discovery:device</p></li>
-<li><p>discovery:deviceinterface</p></li>
-<li><p>discovery:memberproperties</p></li>
-<li><p>dns64group</p></li>
-<li><p>dtc:lbdn</p></li>
-<li><p>dtc:monitor:http</p></li>
-<li><p>dtc:monitor:icmp</p></li>
-<li><p>dtc:monitor:pdp</p></li>
-<li><p>dtc:monitor:sip</p></li>
-<li><p>dtc:monitor:snmp</p></li>
-<li><p>dtc:monitor:tcp</p></li>
-<li><p>dtc:pool</p></li>
-<li><p>dtc:server</p></li>
-<li><p>dtc:topology</p></li>
-<li><p>filterfingerprint</p></li>
-<li><p>filtermac</p></li>
-<li><p>filternac</p></li>
-<li><p>filteroption</p></li>
-<li><p>filterrelayagent</p></li>
-<li><p>fingerprint</p></li>
-<li><p>fixedaddress</p></li>
-<li><p>fixedaddresstemplate</p></li>
-<li><p>ftpuser</p></li>
-<li><p>gcpdnstaskgroup</p></li>
-<li><p>gcpuser</p></li>
-<li><p>gmcschedule</p></li>
-<li><p>grid:dhcpproperties</p></li>
-<li><p>grid:dns</p></li>
-<li><p>grid:filedistribution</p></li>
-<li><p>grid:servicerestart:group</p></li>
-<li><p>grid:threatinsight</p></li>
-<li><p>ipv6dhcpoptionspace</p></li>
-<li><p>ipv6filteroption</p></li>
-<li><p>ipv6fixedaddress</p></li>
-<li><p>ipv6fixedaddresstemplate</p></li>
-<li><p>ipv6network</p></li>
-<li><p>ipv6networkcontainer</p></li>
-<li><p>ipv6networktemplate</p></li>
-<li><p>ipv6range</p></li>
-<li><p>ipv6rangetemplate</p></li>
-<li><p>ipv6sharednetwork</p></li>
-<li><p>kerberoskey</p></li>
-<li><p>ldap_auth_service</p></li>
-<li><p>lease</p></li>
-<li><p>macfilteraddress</p></li>
-<li><p>mastergrid</p></li>
-<li><p>member</p></li>
-<li><p>member:dhcpproperties</p></li>
-<li><p>member:dns</p></li>
-<li><p>member:filedistribution</p></li>
-<li><p>member:threatprotection</p></li>
-<li><p>mgm:allrecords</p></li>
-<li><p>mgm:dhcpobjects</p></li>
-<li><p>mgm:discovery_data</p></li>
-<li><p>mgm:dnsview</p></li>
-<li><p>mgm:exclude</p></li>
-<li><p>mgm:grid</p></li>
-<li><p>mgm:host</p></li>
-<li><p>mgm:lease</p></li>
-<li><p>mgm:member</p></li>
-<li><p>mgm:network</p></li>
-<li><p>mgm:networkview</p></li>
-<li><p>mgm:zone</p></li>
-<li><p>msserver</p></li>
-<li><p>msserver:adsites:domain</p></li>
-<li><p>msserver:adsites:site</p></li>
-<li><p>msserver:dhcp</p></li>
-<li><p>msserver:dns</p></li>
-<li><p>mssuperscope</p></li>
-<li><p>multiregions</p></li>
-<li><p>namedacl</p></li>
-<li><p>natgroup</p></li>
-<li><p>network</p></li>
-<li><p>networkcontainer</p></li>
-<li><p>networktemplate</p></li>
-<li><p>networkuser</p></li>
-<li><p>networkview</p></li>
-<li><p>notification:rule</p></li>
-<li><p>nsgroup</p></li>
-<li><p>nsgroup:delegation</p></li>
-<li><p>nsgroup:forwardingmember</p></li>
-<li><p>nsgroup:forwardstubserver</p></li>
-<li><p>nsgroup:stubmember</p></li>
-<li><p>parentalcontrol:avp</p></li>
-<li><p>parentalcontrol:subscribersite</p></li>
-<li><p>radius:authservice</p></li>
-<li><p>range</p></li>
-<li><p>rangetemplate</p></li>
-<li><p>record:a</p></li>
-<li><p>record:aaaa</p></li>
-<li><p>record:alias</p></li>
-<li><p>record:caa</p></li>
-<li><p>record:cname</p></li>
-<li><p>record:dhcid</p></li>
-<li><p>record:dname</p></li>
-<li><p>record:dnskey</p></li>
-<li><p>record:ds</p></li>
-<li><p>record:host</p></li>
-<li><p>record:host_ipv4addr</p></li>
-<li><p>record:host_ipv6addr</p></li>
-<li><p>record:https</p></li>
-<li><p>record:mx</p></li>
-<li><p>record:naptr</p></li>
-<li><p>record:ns</p></li>
-<li><p>record:nsec</p></li>
-<li><p>record:nsec3param</p></li>
-<li><p>record:ptr</p></li>
-<li><p>record:rpz:a</p></li>
-<li><p>record:rpz:a:ipaddress</p></li>
-<li><p>record:rpz:aaaa</p></li>
-<li><p>record:rpz:aaaa:ipaddress</p></li>
-<li><p>record:rpz:cname</p></li>
-<li><p>record:rpz:cname:clientipaddress</p></li>
-<li><p>record:rpz:cname:clientipaddressdn</p></li>
-<li><p>record:rpz:cname:ipaddress</p></li>
-<li><p>record:rpz:cname:ipaddressdn</p></li>
-<li><p>record:rpz:https</p></li>
-<li><p>record:rpz:mx</p></li>
-<li><p>record:rpz:naptr</p></li>
-<li><p>record:rpz:ptr</p></li>
-<li><p>record:rpz:srv</p></li>
-<li><p>record:rpz:svcb</p></li>
-<li><p>record:rpz:txt</p></li>
-<li><p>record:rrsig</p></li>
-<li><p>record:srv</p></li>
-<li><p>record:svcb</p></li>
-<li><p>record:tlsa</p></li>
-<li><p>record:txt</p></li>
-<li><p>record:unknown</p></li>
-<li><p>rir:organization</p></li>
-<li><p>roaminghost</p></li>
-<li><p>ruleset</p></li>
-<li><p>saml:authservice</p></li>
-<li><p>sharednetwork</p></li>
-<li><p>sharedrecord:a</p></li>
-<li><p>sharedrecord:aaaa</p></li>
-<li><p>sharedrecord:cname</p></li>
-<li><p>sharedrecord:mx</p></li>
-<li><p>sharedrecord:srv</p></li>
-<li><p>sharedrecord:txt</p></li>
-<li><p>sharedrecordgroup</p></li>
-<li><p>snmpuser</p></li>
-<li><p>superhost</p></li>
-<li><p>tacacsplus:authservice</p></li>
-<li><p>tftpfiledir</p></li>
-<li><p>threatinsight:insight_allowlist</p></li>
-<li><p>threatinsight:moduleset</p></li>
-<li><p>threatprotection:profile</p></li>
-<li><p>upgradegroup</p></li>
-<li><p>vdiscoverytask</p></li>
-<li><p>view</p></li>
-<li><p>vlan</p></li>
-<li><p>vlanrange</p></li>
-<li><p>vlanview</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>objtype is a search-only field.</p>
-</section>
-<section id="search-string">
-<h3>search_string</h3>
-<dl class="wapi attribute">
-<dt id="search.search_string">
-search_string</dt>
-<dd></dd></dl>
-<p>Pattern to search for. In most cases, using regular expression (~=)
-will be the preferred method. Using equal match (=) matches only
-complete, not partial, fields.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>search_string is a search-only field.</p>
-</section>
-</section>
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>
 <table class="docutils align-default">
@@ -602,7 +646,6 @@ complete, not partial, fields.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

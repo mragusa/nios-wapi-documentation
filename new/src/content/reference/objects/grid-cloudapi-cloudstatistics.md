@@ -8,19 +8,19 @@ sourcePath: "objects/grid.cloudapi.cloudstatistics.html"
 permalink: "/reference/objects/grid-cloudapi-cloudstatistics/index.html"
 ---
 
+<span id="module-grid:cloudapi:cloudstatistics"></span><span id="grid-cloudapi-cloudstatistics-grid-cloud-statistics-object"></span>
+
 ## Purpose
 
 Represents the cloud statistics data.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid:cloudapi:cloudstatistics` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid:cloudapi:cloudstatistics` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/grid:cloudapi:cloudstatistics` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,426 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to grid:cloudapi:cloudstatistics are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Grid Cloud Statistics object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The “CloudStatistics” string</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:cloudapi:cloudstatistics/ZGldHdvcmtfdmlldyQxMTk:CloudStatistics</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`allocated_available_ratio`](#field-allocated-available-ratio) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`allocated_ip_count`](#field-allocated-ip-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`available_ip_count`](#field-available-ip-count) | String. | Optional/conditional | Yes | No | No |
+| [`fixed_ip_count`](#field-fixed-ip-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`floating_ip_count`](#field-floating-ip-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`tenant_count`](#field-tenant-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`tenant_ip_count`](#field-tenant-ip-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`tenant_vm_count`](#field-tenant-vm-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-allocated-available-ratio">
+<span id="allocated-available-ratio"></span><span id="grid-cloudapi-cloudstatistics-allocated-available-ratio"></span><span id="grid:cloudapi:cloudstatistics.allocated_available_ratio"></span>
+
+<h3 id="field-allocated-available-ratio"><code>allocated_available_ratio</code></h3>
+
+<p>Ratio of allocated vs. available IPs</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The allocated_available_ratio is part of the base object.</p>
+<p>The allocated_available_ratio cannot be updated.</p>
+<p>allocated_available_ratio cannot be written.</p></div>
+
+#### allocated_available_ratio Examples
+
+<div class="field-examples" data-field-example="field-allocated-available-ratio">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:cloudstatistics/<object-reference>",
+  "allocated_available_ratio": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-allocated-ip-count">
+<span id="allocated-ip-count"></span><span id="grid-cloudapi-cloudstatistics-allocated-ip-count"></span><span id="grid:cloudapi:cloudstatistics.allocated_ip_count"></span>
+
+<h3 id="field-allocated-ip-count"><code>allocated_ip_count</code></h3>
+
+<p>Total number of IPs allocated by tenants.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The allocated_ip_count is part of the base object.</p>
+<p>The allocated_ip_count cannot be updated.</p>
+<p>allocated_ip_count cannot be written.</p></div>
+
+#### allocated_ip_count Examples
+
+<div class="field-examples" data-field-example="field-allocated-ip-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:cloudstatistics/<object-reference>",
+  "allocated_ip_count": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-available-ip-count">
+<span id="available-ip-count"></span><span id="grid-cloudapi-cloudstatistics-available-ip-count"></span><span id="grid:cloudapi:cloudstatistics.available_ip_count"></span>
+
+<h3 id="field-available-ip-count"><code>available_ip_count</code></h3>
+
+<p>The total number of IP addresses available to tenants. Only IP
+addresses in networks that are within a delegation scope are counted.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The available_ip_count is part of the base object.</p>
+<p>The available_ip_count cannot be updated.</p>
+<p>available_ip_count cannot be written.</p></div>
+
+#### available_ip_count Examples
+
+<div class="field-examples" data-field-example="field-available-ip-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:cloudstatistics/<object-reference>",
+  "available_ip_count": "<available_ip_count>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-fixed-ip-count">
+<span id="fixed-ip-count"></span><span id="grid-cloudapi-cloudstatistics-fixed-ip-count"></span><span id="grid:cloudapi:cloudstatistics.fixed_ip_count"></span>
+
+<h3 id="field-fixed-ip-count"><code>fixed_ip_count</code></h3>
+
+<p>The total number of fixed IP addresses currently in use by all tenants
+in the system.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The fixed_ip_count is part of the base object.</p>
+<p>The fixed_ip_count cannot be updated.</p>
+<p>fixed_ip_count cannot be written.</p></div>
+
+#### fixed_ip_count Examples
+
+<div class="field-examples" data-field-example="field-fixed-ip-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:cloudstatistics/<object-reference>",
+  "fixed_ip_count": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-floating-ip-count">
+<span id="floating-ip-count"></span><span id="grid-cloudapi-cloudstatistics-floating-ip-count"></span><span id="grid:cloudapi:cloudstatistics.floating_ip_count"></span>
+
+<h3 id="field-floating-ip-count"><code>floating_ip_count</code></h3>
+
+<p>The total number of floating IP addresses currently in use by all
+tenants in the system.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The floating_ip_count is part of the base object.</p>
+<p>The floating_ip_count cannot be updated.</p>
+<p>floating_ip_count cannot be written.</p></div>
+
+#### floating_ip_count Examples
+
+<div class="field-examples" data-field-example="field-floating-ip-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:cloudstatistics/<object-reference>",
+  "floating_ip_count": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-tenant-count">
+<span id="tenant-count"></span><span id="grid-cloudapi-cloudstatistics-tenant-count"></span><span id="grid:cloudapi:cloudstatistics.tenant_count"></span>
+
+<h3 id="field-tenant-count"><code>tenant_count</code></h3>
+
+<p>Total number of tenant currently in the system.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The tenant_count is part of the base object.</p>
+<p>The tenant_count cannot be updated.</p>
+<p>tenant_count cannot be written.</p></div>
+
+#### tenant_count Examples
+
+<div class="field-examples" data-field-example="field-tenant-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:cloudstatistics/<object-reference>",
+  "tenant_count": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-tenant-ip-count">
+<span id="tenant-ip-count"></span><span id="grid-cloudapi-cloudstatistics-tenant-ip-count"></span><span id="grid:cloudapi:cloudstatistics.tenant_ip_count"></span>
+
+<h3 id="field-tenant-ip-count"><code>tenant_ip_count</code></h3>
+
+<p>The total number of IP addresses currently in use by all tenants in
+the system.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The tenant_ip_count is part of the base object.</p>
+<p>The tenant_ip_count cannot be updated.</p>
+<p>tenant_ip_count cannot be written.</p></div>
+
+#### tenant_ip_count Examples
+
+<div class="field-examples" data-field-example="field-tenant-ip-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:cloudstatistics/<object-reference>",
+  "tenant_ip_count": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-tenant-vm-count">
+<span id="tenant-vm-count"></span><span id="grid-cloudapi-cloudstatistics-tenant-vm-count"></span><span id="grid:cloudapi:cloudstatistics.tenant_vm_count"></span>
+
+<h3 id="field-tenant-vm-count"><code>tenant_vm_count</code></h3>
+
+<p>The total number of VMs currently in use by all tenants in the system.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The tenant_vm_count is part of the base object.</p>
+<p>The tenant_vm_count cannot be updated.</p>
+<p>tenant_vm_count cannot be written.</p></div>
+
+#### tenant_vm_count Examples
+
+<div class="field-examples" data-field-example="field-tenant-vm-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi:cloudstatistics/<object-reference>",
+  "tenant_vm_count": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-144-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-144-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-144-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-144-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-144-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-144-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-144-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-144-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-205-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-205-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-205-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-205-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-205-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-144-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-144-curl-tab" data-language="curl">
+<div id="tabs-205-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +461,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi:cloudstatistics?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi:cloudstatistics?_return_fields=allocated_available_ratio%2Callocated_ip_count%2Cavailable_ip_count%2Cfixed_ip_count&_max_results=25"
 ```
 
 </div>
-<div id="tabs-144-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-144-python-tab" data-language="python">
+<div id="tabs-205-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +476,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/grid:cloudapi:cloudstatistics"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "allocated_available_ratio,allocated_ip_count,available_ip_count,fixed_ip_count", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +490,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-144-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-144-bash-tab" data-language="bash">
+<div id="tabs-205-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +503,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi:cloudstatistics?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi:cloudstatistics?_return_fields=allocated_available_ratio%2Callocated_ip_count%2Cavailable_ip_count%2Cfixed_ip_count&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-144-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-144-powershell-tab" data-language="powershell">
+<div id="tabs-205-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +517,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid:cloudapi:cloudstatistics?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/grid:cloudapi:cloudstatistics?_return_fields=allocated_available_ratio%2Callocated_ip_count%2Cavailable_ip_count%2Cfixed_ip_count&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +531,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "grid:cloudapi:cloudstatistics/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "allocated_available_ratio": 10
   }
 ]
 ```
@@ -154,185 +570,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="grid-cloudapi-cloudstatistics-grid-cloud-statistics-object">
-
+<h1>grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.</h1>
 <p>Represents the cloud statistics data.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:cloudapi:cloudstatistics are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Grid Cloud Statistics object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The “CloudStatistics” string</p></li>
-</ul>
-</blockquote>
-<p>Example: grid:cloudapi:cloudstatistics/ZGldHdvcmtfdmlldyQxMTk:CloudStatistics</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>allocated_available_ratio, allocated_ip_count, available_ip_count, fixed_ip_count, floating_ip_count, tenant_count, tenant_ip_count, tenant_vm_count</strong>.</p>
-<section id="allocated-available-ratio">
-<h3>allocated_available_ratio</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi:cloudstatistics.allocated_available_ratio">
-allocated_available_ratio</dt>
-<dd></dd></dl>
 
-<p>Ratio of allocated vs. available IPs</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allocated_available_ratio is part of the base object.</p>
-<p>The allocated_available_ratio cannot be updated.</p>
-<p>allocated_available_ratio cannot be written.</p>
-</section>
-<section id="allocated-ip-count">
-<h3>allocated_ip_count</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi:cloudstatistics.allocated_ip_count">
-allocated_ip_count</dt>
-<dd></dd></dl>
 
-<p>Total number of IPs allocated by tenants.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allocated_ip_count is part of the base object.</p>
-<p>The allocated_ip_count cannot be updated.</p>
-<p>allocated_ip_count cannot be written.</p>
-</section>
-<section id="available-ip-count">
-<h3>available_ip_count</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi:cloudstatistics.available_ip_count">
-available_ip_count</dt>
-<dd></dd></dl>
 
-<p>The total number of IP addresses available to tenants. Only IP
-addresses in networks that are within a delegation scope are counted.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The available_ip_count is part of the base object.</p>
-<p>The available_ip_count cannot be updated.</p>
-<p>available_ip_count cannot be written.</p>
-</section>
-<section id="fixed-ip-count">
-<h3>fixed_ip_count</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi:cloudstatistics.fixed_ip_count">
-fixed_ip_count</dt>
-<dd></dd></dl>
-
-<p>The total number of fixed IP addresses currently in use by all tenants
-in the system.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The fixed_ip_count is part of the base object.</p>
-<p>The fixed_ip_count cannot be updated.</p>
-<p>fixed_ip_count cannot be written.</p>
-</section>
-<section id="floating-ip-count">
-<h3>floating_ip_count</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi:cloudstatistics.floating_ip_count">
-floating_ip_count</dt>
-<dd></dd></dl>
-
-<p>The total number of floating IP addresses currently in use by all
-tenants in the system.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The floating_ip_count is part of the base object.</p>
-<p>The floating_ip_count cannot be updated.</p>
-<p>floating_ip_count cannot be written.</p>
-</section>
-<section id="tenant-count">
-<h3>tenant_count</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi:cloudstatistics.tenant_count">
-tenant_count</dt>
-<dd></dd></dl>
-
-<p>Total number of tenant currently in the system.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The tenant_count is part of the base object.</p>
-<p>The tenant_count cannot be updated.</p>
-<p>tenant_count cannot be written.</p>
-</section>
-<section id="tenant-ip-count">
-<h3>tenant_ip_count</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi:cloudstatistics.tenant_ip_count">
-tenant_ip_count</dt>
-<dd></dd></dl>
-
-<p>The total number of IP addresses currently in use by all tenants in
-the system.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The tenant_ip_count is part of the base object.</p>
-<p>The tenant_ip_count cannot be updated.</p>
-<p>tenant_ip_count cannot be written.</p>
-</section>
-<section id="tenant-vm-count">
-<h3>tenant_vm_count</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi:cloudstatistics.tenant_vm_count">
-tenant_vm_count</dt>
-<dd></dd></dl>
-
-<p>The total number of VMs currently in use by all tenants in the system.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The tenant_vm_count is part of the base object.</p>
-<p>The tenant_vm_count cannot be updated.</p>
-<p>tenant_vm_count cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -412,5 +658,4 @@ tenant_vm_count</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

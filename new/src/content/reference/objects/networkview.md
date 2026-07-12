@@ -8,19 +8,23 @@ sourcePath: "objects/networkview.html"
 permalink: "/reference/objects/networkview/index.html"
 ---
 
+<span id="module-networkview"></span><span id="networkview-dhcp-networkview-object"></span>
+
 ## Purpose
 
 A network view is a single routing domain with its own networks and shared networks. A network view can contain both IPv4 and IPv6 networks. All networks must belong to a network view.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/networkview` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/networkview` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/networkview` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/networkview` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,872 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to networkview are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a network view object reference has the following components:</p>
+<blockquote><ul>
+<li><p>Name of network view</p></li>
+<li><p>Displays ‘true’ for the default network view, ‘false’ otherwise</p></li>
+</ul>
+</blockquote>
+<p>Example: networkview/ZG5zLm5ldHdvcmtfdmlldyQxMTk:networkview1/true</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>In addition the object does not support the following operations when managed on Cloud Platform members:</p>
+<ul>
+<li><p>Function calls</p></li>
+</ul>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`associated_dns_views`](#field-associated-dns-views) | String array. | Optional/conditional | Yes | No | No |
+| [`associated_members`](#field-associated-members) | A/An Network View Associated Members structure struct array. | Optional/conditional | Yes | No | No |
+| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`ddns_dns_view`](#field-ddns-dns-view) | String. | Optional/conditional | Yes | Yes | No |
+| [`ddns_zone_primaries`](#field-ddns-zone-primaries) | A/An Ddns Zone Primary struct array. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`federated_realms`](#field-federated-realms) | A/An Federated Realms struct array. | Optional/conditional | Yes | Yes | No |
+| [`internal_forward_zones`](#field-internal-forward-zones) | A/An zone_auth object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`is_default`](#field-is-default) | Bool. | Optional/conditional | Yes | No | Yes |
+| [`mgm_private`](#field-mgm-private) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`remote_forward_zones`](#field-remote-forward-zones) | A/An Remote DDNS Zone structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`remote_reverse_zones`](#field-remote-reverse-zones) | A/An Remote DDNS Zone structure struct array. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-associated-dns-views">
+<span id="associated-dns-views"></span><span id="networkview-associated-dns-views"></span><span id="networkview.associated_dns_views"></span>
+
+<h3 id="field-associated-dns-views"><code>associated_dns_views</code></h3>
+
+<p>The list of DNS views associated with this network view.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The associated_dns_views cannot be updated.</p>
+<p>associated_dns_views cannot be written.</p></div>
+
+#### associated_dns_views Examples
+
+<div class="field-examples" data-field-example="field-associated-dns-views">
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "associated_dns_views": ["<associated_dns_views>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-associated-members">
+<span id="associated-members"></span><span id="networkview-associated-members"></span><span id="networkview.associated_members"></span>
+
+<h3 id="field-associated-members"><code>associated_members</code></h3>
+
+<p>The list of members associated with a network view.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Network View Associated Members structure struct array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The associated_members cannot be updated.</p>
+<p>associated_members cannot be written.</p></div>
+
+#### associated_members Examples
+
+<div class="field-examples" data-field-example="field-associated-members">
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "associated_members": ["<associated_members>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cloud-info">
+<span id="cloud-info"></span><span id="networkview-cloud-info"></span><span id="networkview.cloud_info"></span>
+
+<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+
+<p>Structure containing all cloud API related information for this object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Cloud Information struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;authority_type&#39;: &#39;NONE&#39;, &#39;delegated_scope&#39;: &#39;NONE&#39;, &#39;owned_by_adaptor&#39;: False}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cloud_info Examples
+
+<div class="field-examples" data-field-example="field-cloud-info">
+
+Request body example:
+
+```json
+{
+  "cloud_info": {"value":"<cloud_info>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "cloud_info": {"value":"<cloud_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="networkview-comment"></span><span id="networkview.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the network view; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkview?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-dns-view">
+<span id="ddns-dns-view"></span><span id="networkview-ddns-dns-view"></span><span id="networkview.ddns_dns_view"></span>
+
+<h3 id="field-ddns-dns-view"><code>ddns_dns_view</code></h3>
+
+<p>DNS views that will receive the updates if you enable
+the appliance to send updates to Grid members.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | The default DNS view for this network view |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default DNS view for this network view</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_dns_view Examples
+
+<div class="field-examples" data-field-example="field-ddns-dns-view">
+
+Request body example:
+
+```json
+{
+  "ddns_dns_view": "<ddns_dns_view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "ddns_dns_view": "<ddns_dns_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-zone-primaries">
+<span id="ddns-zone-primaries"></span><span id="networkview-ddns-zone-primaries"></span><span id="networkview.ddns_zone_primaries"></span>
+
+<h3 id="field-ddns-zone-primaries"><code>ddns_zone_primaries</code></h3>
+
+<p>An array of <a href="/reference/structs/#struct-dhcpddns">Ddns Zone Primary</a> structs that
+lists the information of primary zone to wich DDNS updates should be
+sent.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Ddns Zone Primary struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_zone_primaries Examples
+
+<div class="field-examples" data-field-example="field-ddns-zone-primaries">
+
+Request body example:
+
+```json
+{
+  "ddns_zone_primaries": ["<ddns_zone_primaries>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "ddns_zone_primaries": ["<ddns_zone_primaries>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="networkview-extattrs"></span><span id="networkview.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkview?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-federated-realms">
+<span id="federated-realms"></span><span id="networkview-federated-realms"></span><span id="networkview.federated_realms"></span>
+
+<h3 id="field-federated-realms"><code>federated_realms</code></h3>
+
+<p>This field contains the federated realms associated to this network view</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Federated Realms struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### federated_realms Examples
+
+<div class="field-examples" data-field-example="field-federated-realms">
+
+Request body example:
+
+```json
+{
+  "federated_realms": ["<federated_realms>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "federated_realms": ["<federated_realms>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-internal-forward-zones">
+<span id="internal-forward-zones"></span><span id="networkview-internal-forward-zones"></span><span id="networkview.internal_forward_zones"></span>
+
+<h3 id="field-internal-forward-zones"><code>internal_forward_zones</code></h3>
+
+<p>The list of linked authoritative DNS zones.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An zone_auth object array. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### internal_forward_zones Examples
+
+<div class="field-examples" data-field-example="field-internal-forward-zones">
+
+Request body example:
+
+```json
+{
+  "internal_forward_zones": ["<internal_forward_zones>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "internal_forward_zones": ["<internal_forward_zones>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-default">
+<span id="is-default"></span><span id="networkview-is-default"></span><span id="networkview.is_default"></span>
+
+<h3 id="field-is-default"><code>is_default</code></h3>
+
+<p>The NIOS appliance provides one default network view. You can rename
+the default view and change its settings, but you cannot delete it.
+There must always be at least one network view in the appliance.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The is_default is part of the base object.</p>
+<p>The is_default cannot be updated.</p>
+<p>is_default cannot be written.</p></div>
+
+#### is_default Examples
+
+<div class="field-examples" data-field-example="field-is-default">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkview?is_default=%3Cis_default%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "is_default": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mgm-private">
+<span id="mgm-private"></span><span id="networkview-mgm-private"></span><span id="networkview.mgm_private"></span>
+
+<h3 id="field-mgm-private"><code>mgm_private</code></h3>
+
+<p>This field controls whether this object is synchronized with the
+Multi-Grid Master. If this field is set to True, objects are not
+synchronized.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### mgm_private Examples
+
+<div class="field-examples" data-field-example="field-mgm-private">
+
+Request body example:
+
+```json
+{
+  "mgm_private": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "mgm_private": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-ad-user-data">
+<span id="ms-ad-user-data"></span><span id="networkview-ms-ad-user-data"></span><span id="networkview.ms_ad_user_data"></span>
+
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+
+<p>The Microsoft Active Directory user related information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Active Directory User Data struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ms_ad_user_data cannot be updated.</p>
+<p>ms_ad_user_data cannot be written.</p></div>
+
+#### ms_ad_user_data Examples
+
+<div class="field-examples" data-field-example="field-ms-ad-user-data">
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "ms_ad_user_data": {"value":"<ms_ad_user_data>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="networkview-name"></span><span id="networkview.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>Name of the network view.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networkview?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-remote-forward-zones">
+<span id="remote-forward-zones"></span><span id="networkview-remote-forward-zones"></span><span id="networkview.remote_forward_zones"></span>
+
+<h3 id="field-remote-forward-zones"><code>remote_forward_zones</code></h3>
+
+<p>The list of forward-mapping zones to which the DHCP server sends
+the updates.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Remote DDNS Zone structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### remote_forward_zones Examples
+
+<div class="field-examples" data-field-example="field-remote-forward-zones">
+
+Request body example:
+
+```json
+{
+  "remote_forward_zones": ["<remote_forward_zones>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "remote_forward_zones": ["<remote_forward_zones>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-remote-reverse-zones">
+<span id="remote-reverse-zones"></span><span id="networkview-remote-reverse-zones"></span><span id="networkview.remote_reverse_zones"></span>
+
+<h3 id="field-remote-reverse-zones"><code>remote_reverse_zones</code></h3>
+
+<p>The list of reverse-mapping zones to which the DHCP server sends
+the updates.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Remote DDNS Zone structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### remote_reverse_zones Examples
+
+<div class="field-examples" data-field-example="field-remote-reverse-zones">
+
+Request body example:
+
+```json
+{
+  "remote_reverse_zones": ["<remote_reverse_zones>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networkview/<object-reference>",
+  "remote_reverse_zones": ["<remote_reverse_zones>"]
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-249-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-249-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-249-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-249-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-249-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-249-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-249-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-249-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-356-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-356-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-356-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-356-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-356-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-356-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-356-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-356-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-249-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-curl-tab" data-language="curl">
+<div id="tabs-356-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +911,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/networkview?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/networkview?_return_fields=comment%2Cis_default%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-249-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-python-tab" data-language="python">
+<div id="tabs-356-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +926,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/networkview"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,is_default,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +940,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-249-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-bash-tab" data-language="bash">
+<div id="tabs-356-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +953,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/networkview?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/networkview?_return_fields=comment%2Cis_default%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-249-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-249-powershell-tab" data-language="powershell">
+<div id="tabs-356-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-356-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +967,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/networkview?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/networkview?_return_fields=comment%2Cis_default%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +981,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-250-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-250-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-250-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-250-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-250-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-250-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-250-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-250-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-357-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-357-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-357-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-357-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-357-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-357-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-357-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-357-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-250-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-curl-tab" data-language="curl">
+<div id="tabs-357-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +1003,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-250-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-python-tab" data-language="python">
+<div id="tabs-357-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +1024,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-250-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-bash-tab" data-language="bash">
+<div id="tabs-357-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +1041,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-250-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-250-powershell-tab" data-language="powershell">
+<div id="tabs-357-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-357-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -200,15 +1060,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-358-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-358-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-358-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-358-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-358-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-358-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-358-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-358-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-358-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "cloud_info": {"value":"<cloud_info>"},   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-358-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "cloud_info": {"value":"<cloud_info>"},
+  "comment": "<comment>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-358-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "cloud_info": {"value":"<cloud_info>"},   "comment": "<comment>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-358-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-358-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "cloud_info": {"value":"<cloud_info>"},
+  "comment": "<comment>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "networkview/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "associated_dns_views": ["<associated_dns_views>"]
   }
 ]
 ```
@@ -229,334 +1161,17 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="networkview-dhcp-networkview-object">
-
+<h1>networkview : DHCP NetworkView object.</h1>
 <p>A network view is a single routing domain with its own networks and shared
 networks. A network view can contain both IPv4 and IPv6 networks. All networks
 must belong to a network view.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to networkview are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a network view object reference has the following components:</p>
-<blockquote><ul>
-<li><p>Name of network view</p></li>
-<li><p>Displays ‘true’ for the default network view, ‘false’ otherwise</p></li>
-</ul>
-</blockquote>
-<p>Example: networkview/ZG5zLm5ldHdvcmtfdmlldyQxMTk:networkview1/true</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>In addition the object does not support the following operations when managed on Cloud Platform members:</p>
-<ul>
-<li><p>Function calls</p></li>
-</ul>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, is_default, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="associated-dns-views">
-<h3>associated_dns_views</h3>
-<dl class="wapi attribute">
-<dt id="networkview.associated_dns_views">
-associated_dns_views</dt>
-<dd></dd></dl>
 
-<p>The list of DNS views associated with this network view.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The associated_dns_views cannot be updated.</p>
-<p>associated_dns_views cannot be written.</p>
-</section>
-<section id="associated-members">
-<h3>associated_members</h3>
-<dl class="wapi attribute">
-<dt id="networkview.associated_members">
-associated_members</dt>
-<dd></dd></dl>
 
-<p>The list of members associated with a network view.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Network View Associated Members structure</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The associated_members cannot be updated.</p>
-<p>associated_members cannot be written.</p>
-</section>
-<section id="cloud-info">
-<h3>cloud_info</h3>
-<dl class="wapi attribute">
-<dt id="networkview.cloud_info">
-cloud_info</dt>
-<dd></dd></dl>
 
-<p>Structure containing all cloud API related information for this object.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud Information</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;authority_type&#39;: &#39;NONE&#39;, &#39;delegated_scope&#39;: &#39;NONE&#39;, &#39;owned_by_adaptor&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="networkview.comment">
-comment</dt>
-<dd></dd></dl>
-
-<p>Comment for the network view; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="ddns-dns-view">
-<h3>ddns_dns_view</h3>
-<dl class="wapi attribute">
-<dt id="networkview.ddns_dns_view">
-ddns_dns_view</dt>
-<dd></dd></dl>
-
-<p>DNS views that will receive the updates if you enable
-the appliance to send updates to Grid members.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default DNS view for this network view</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ddns-zone-primaries">
-<h3>ddns_zone_primaries</h3>
-<dl class="wapi attribute">
-<dt id="networkview.ddns_zone_primaries">
-ddns_zone_primaries</dt>
-<dd></dd></dl>
-
-<p>An array of <a href="/reference/structs/">Ddns Zone Primary</a> structs that
-lists the information of primary zone to wich DDNS updates should be
-sent.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Ddns Zone Primary</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="networkview.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="federated-realms">
-<h3>federated_realms</h3>
-<dl class="wapi attribute">
-<dt id="networkview.federated_realms">
-federated_realms</dt>
-<dd></dd></dl>
-
-<p>This field contains the federated realms associated to this network view</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Federated Realms</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="internal-forward-zones">
-<h3>internal_forward_zones</h3>
-<dl class="wapi attribute">
-<dt id="networkview.internal_forward_zones">
-internal_forward_zones</dt>
-<dd></dd></dl>
-
-<p>The list of linked authoritative DNS zones.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link">zone_auth</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="is-default">
-<h3>is_default</h3>
-<dl class="wapi attribute">
-<dt id="networkview.is_default">
-is_default</dt>
-<dd></dd></dl>
-
-<p>The NIOS appliance provides one default network view. You can rename
-the default view and change its settings, but you cannot delete it.
-There must always be at least one network view in the appliance.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The is_default is part of the base object.</p>
-<p>The is_default cannot be updated.</p>
-<p>is_default cannot be written.</p>
-</section>
-<section id="mgm-private">
-<h3>mgm_private</h3>
-<dl class="wapi attribute">
-<dt id="networkview.mgm_private">
-mgm_private</dt>
-<dd></dd></dl>
-
-<p>This field controls whether this object is synchronized with the
-Multi-Grid Master. If this field is set to True, objects are not
-synchronized.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ms-ad-user-data">
-<h3>ms_ad_user_data</h3>
-<dl class="wapi attribute">
-<dt id="networkview.ms_ad_user_data">
-ms_ad_user_data</dt>
-<dd></dd></dl>
-
-<p>The Microsoft Active Directory user related information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Active Directory User Data</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_ad_user_data cannot be updated.</p>
-<p>ms_ad_user_data cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="networkview.name">
-name</dt>
-<dd></dd></dl>
-
-<p>Name of the network view.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="remote-forward-zones">
-<h3>remote_forward_zones</h3>
-<dl class="wapi attribute">
-<dt id="networkview.remote_forward_zones">
-remote_forward_zones</dt>
-<dd></dd></dl>
-
-<p>The list of forward-mapping zones to which the DHCP server sends
-the updates.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Remote DDNS Zone structure</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="remote-reverse-zones">
-<h3>remote_reverse_zones</h3>
-<dl class="wapi attribute">
-<dt id="networkview.remote_reverse_zones">
-remote_reverse_zones</dt>
-<dd></dd></dl>
-
-<p>The list of reverse-mapping zones to which the DHCP server sends
-the updates.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Remote DDNS Zone structure</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -685,5 +1300,4 @@ the updates.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

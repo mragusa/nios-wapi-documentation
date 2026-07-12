@@ -8,19 +8,23 @@ sourcePath: "objects/sharedrecordgroup.html"
 permalink: "/reference/objects/sharedrecordgroup/index.html"
 ---
 
+<span id="module-sharedrecordgroup"></span><span id="sharedrecordgroup-dns-shared-record-group-object"></span>
+
 ## Purpose
 
 A shared record group (SRG) is created to contain DNS shared records and share them between different zones. For example, if a group of DNS records needs to be in three different zones, you can include the records in a shared record group and assign the group to the three zones. For more information about shared record groups and shared records, please refer to Infoblox Administrator Guide.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/sharedrecordgroup` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/sharedrecordgroup` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/sharedrecordgroup` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/sharedrecordgroup` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,404 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to sharedrecordgroup are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DNS Shared Record Group object reference has
+the following components:</p>
+<blockquote><ul>
+<li><p>Name of the SRG</p></li>
+</ul>
+</blockquote>
+<p>Example: sharedrecordgroup/ZG5zLmJpbmRfY25h:srg_name</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`record_name_policy`](#field-record-name-policy) | String. | Optional/conditional | Yes | Yes | No |
+| [`use_record_name_policy`](#field-use-record-name-policy) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`zone_associations`](#field-zone-associations) | A/An Zone associations struct array. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="sharedrecordgroup-comment"></span><span id="sharedrecordgroup.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The descriptive comment of this shared record group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/sharedrecordgroup?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecordgroup/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="sharedrecordgroup-extattrs"></span><span id="sharedrecordgroup.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/sharedrecordgroup?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecordgroup/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="sharedrecordgroup-name"></span><span id="sharedrecordgroup.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of this shared record group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/sharedrecordgroup?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecordgroup/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-record-name-policy">
+<span id="record-name-policy"></span><span id="sharedrecordgroup-record-name-policy"></span><span id="sharedrecordgroup.record_name_policy"></span>
+
+<h3 id="field-record-name-policy"><code>record_name_policy</code></h3>
+
+<p>The record name policy of this shared record group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>record_name_policy is associated with the field <a href="/reference/objects/sharedrecordgroup/#sharedrecordgroup-use-record-name-policy">use_record_name_policy</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### record_name_policy Examples
+
+<div class="field-examples" data-field-example="field-record-name-policy">
+
+Request body example:
+
+```json
+{
+  "record_name_policy": "<record_name_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecordgroup/<object-reference>",
+  "record_name_policy": "<record_name_policy>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-record-name-policy">
+<span id="use-record-name-policy"></span><span id="sharedrecordgroup-use-record-name-policy"></span><span id="sharedrecordgroup.use_record_name_policy"></span>
+
+<h3 id="field-use-record-name-policy"><code>use_record_name_policy</code></h3>
+
+<p>Use flag for: record_name_policy</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_record_name_policy Examples
+
+<div class="field-examples" data-field-example="field-use-record-name-policy">
+
+Request body example:
+
+```json
+{
+  "use_record_name_policy": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecordgroup/<object-reference>",
+  "use_record_name_policy": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-zone-associations">
+<span id="zone-associations"></span><span id="sharedrecordgroup-zone-associations"></span><span id="sharedrecordgroup.zone_associations"></span>
+
+<h3 id="field-zone-associations"><code>zone_associations</code></h3>
+
+<p>The list of zones associated with this shared record group.
+Starting from NIOS-9.0.6, this field has been updated to a structure that
+includes FQDN and DNS view details.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Zone associations struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### zone_associations Examples
+
+<div class="field-examples" data-field-example="field-zone-associations">
+
+Request body example:
+
+```json
+{
+  "zone_associations": ["<zone_associations>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecordgroup/<object-reference>",
+  "zone_associations": ["<zone_associations>"]
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-395-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-395-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-395-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-395-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-395-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-395-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-395-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-395-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-572-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-572-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-572-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-572-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-572-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-572-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-572-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-572-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-395-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-curl-tab" data-language="curl">
+<div id="tabs-572-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-572-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +443,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/sharedrecordgroup?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/sharedrecordgroup?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-395-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-python-tab" data-language="python">
+<div id="tabs-572-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-572-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +458,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/sharedrecordgroup"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +472,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-395-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-bash-tab" data-language="bash">
+<div id="tabs-572-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-572-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +485,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/sharedrecordgroup?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/sharedrecordgroup?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-395-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-powershell-tab" data-language="powershell">
+<div id="tabs-572-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-572-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +499,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/sharedrecordgroup?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/sharedrecordgroup?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +513,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-396-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-396-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-396-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-396-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-396-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-396-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-396-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-396-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-573-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-573-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-573-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-573-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-573-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-573-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-573-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-573-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-396-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-396-curl-tab" data-language="curl">
+<div id="tabs-573-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-573-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +535,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-396-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-396-python-tab" data-language="python">
+<div id="tabs-573-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-573-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +556,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-396-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-396-bash-tab" data-language="bash">
+<div id="tabs-573-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-573-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +573,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-396-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-396-powershell-tab" data-language="powershell">
+<div id="tabs-573-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-573-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -200,15 +592,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-574-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-574-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-574-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-574-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-574-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-574-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-574-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-574-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-574-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-574-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-574-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-574-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-574-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-574-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-574-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-574-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "sharedrecordgroup/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -229,175 +693,20 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="sharedrecordgroup-dns-shared-record-group-object">
-
+<h1>sharedrecordgroup : DNS Shared Record Group object.</h1>
 <p>A shared record group (SRG) is created to contain DNS shared records
 and share them between different zones. For example, if a group of DNS
 records needs to be in three different zones, you can include the
 records in a shared record group and assign the group to the three zones.
 For more information about shared record groups and shared records,
 please refer to Infoblox Administrator Guide.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to sharedrecordgroup are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a DNS Shared Record Group object reference has
-the following components:</p>
-<blockquote><ul>
-<li><p>Name of the SRG</p></li>
-</ul>
-</blockquote>
-<p>Example: sharedrecordgroup/ZG5zLmJpbmRfY25h:srg_name</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecordgroup.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The descriptive comment of this shared record group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecordgroup.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecordgroup.name">
-name</dt>
-<dd></dd></dl>
 
-<p>The name of this shared record group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="record-name-policy">
-<h3>record_name_policy</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecordgroup.record_name_policy">
-record_name_policy</dt>
-<dd></dd></dl>
-
-<p>The record name policy of this shared record group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>record_name_policy is associated with the field <a href="#legacy-link">use_record_name_policy</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-record-name-policy">
-<h3>use_record_name_policy</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecordgroup.use_record_name_policy">
-use_record_name_policy</dt>
-<dd></dd></dl>
-
-<p>Use flag for: record_name_policy</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="zone-associations">
-<h3>zone_associations</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecordgroup.zone_associations">
-zone_associations</dt>
-<dd></dd></dl>
-
-<p>The list of zones associated with this shared record group.
-Starting from NIOS-9.0.6, this field has been updated to a structure that
-includes FQDN and DNS view details.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Zone associations</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -463,5 +772,4 @@ includes FQDN and DNS view details.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,554 @@
       <div><dt>Source</dt><dd><code>objects/scavengingtask.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-scavengingtask"></span><span id="scavengingtask-dns-scavenging-task-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The DNS scavenging task object provides information on scavenging process state.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/scavengingtask</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/scavengingtask</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/scavengingtask</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to scavengingtask are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
+The <em>name</em> part of a DNS scavenging task object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Task identifier</p></li>
+</ul>
+</blockquote>
+<p>Example: scavengingtask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-action"><code>action</code></a></td>
+<td>String. Valid values are: ANALYZE ANALYZE_RECLAIM RECLAIM RESET</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-associated-object"><code>associated_object</code></a></td>
+<td>String. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-end-time"><code>end_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-processed-records"><code>processed_records</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-reclaimable-records"><code>reclaimable_records</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-reclaimed-records"><code>reclaimed_records</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-start-time"><code>start_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status"><code>status</code></a></td>
+<td>String. Valid values are: COMPLETED CREATED ERROR RUNNING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-action">
+<span id="action"></span><span id="scavengingtask-action"></span><span id="scavengingtask.action"></span>
+<h3 id="field-action"><code>action</code></h3>
+<p>The scavenging action.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: ANALYZE ANALYZE_RECLAIM RECLAIM RESET</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The action is part of the base object.</p>
+<p>The action cannot be updated.</p>
+<p>action cannot be written.</p></div>
+<h4 id="action-examples" tabindex="-1"><a class="header-anchor" href="#action-examples"><span>action Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-action">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scavengingtask?action=%3Caction%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scavengingtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"action"</span><span class="token operator">:</span> <span class="token string">"&lt;action>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-associated-object">
+<span id="associated-object"></span><span id="scavengingtask-associated-object"></span><span id="scavengingtask.associated_object"></span>
+<h3 id="field-associated-object"><code>associated_object</code></h3>
+<p>The reference to the object associated with the scavenging task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The associated_object is part of the base object.</p>
+<p>The associated_object cannot be updated.</p>
+<p>associated_object cannot be written.</p></div>
+<h4 id="associated_object-examples" tabindex="-1"><a class="header-anchor" href="#associated_object-examples"><span>associated_object Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-associated-object">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scavengingtask?associated_object=%3Cassociated_object%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scavengingtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"associated_object"</span><span class="token operator">:</span> <span class="token string">"&lt;associated_object>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-end-time">
+<span id="end-time"></span><span id="scavengingtask-end-time"></span><span id="scavengingtask.end_time"></span>
+<h3 id="field-end-time"><code>end_time</code></h3>
+<p>The scavenging process end time.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The end_time cannot be updated.</p>
+<p>end_time cannot be written.</p></div>
+<h4 id="end_time-examples" tabindex="-1"><a class="header-anchor" href="#end_time-examples"><span>end_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-end-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scavengingtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"end_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-processed-records">
+<span id="processed-records"></span><span id="scavengingtask-processed-records"></span><span id="scavengingtask.processed_records"></span>
+<h3 id="field-processed-records"><code>processed_records</code></h3>
+<p>The number of processed during scavenging
+resource records.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The processed_records cannot be updated.</p>
+<p>processed_records cannot be written.</p></div>
+<h4 id="processed_records-examples" tabindex="-1"><a class="header-anchor" href="#processed_records-examples"><span>processed_records Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-processed-records">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scavengingtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"processed_records"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-reclaimable-records">
+<span id="reclaimable-records"></span><span id="scavengingtask-reclaimable-records"></span><span id="scavengingtask.reclaimable_records"></span>
+<h3 id="field-reclaimable-records"><code>reclaimable_records</code></h3>
+<p>The number of resource records that are allowed to be
+reclaimed during the scavenging process.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The reclaimable_records cannot be updated.</p>
+<p>reclaimable_records cannot be written.</p></div>
+<h4 id="reclaimable_records-examples" tabindex="-1"><a class="header-anchor" href="#reclaimable_records-examples"><span>reclaimable_records Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-reclaimable-records">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scavengingtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"reclaimable_records"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-reclaimed-records">
+<span id="reclaimed-records"></span><span id="scavengingtask-reclaimed-records"></span><span id="scavengingtask.reclaimed_records"></span>
+<h3 id="field-reclaimed-records"><code>reclaimed_records</code></h3>
+<p>The number of reclaimed during the scavenging process
+resource records.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The reclaimed_records cannot be updated.</p>
+<p>reclaimed_records cannot be written.</p></div>
+<h4 id="reclaimed_records-examples" tabindex="-1"><a class="header-anchor" href="#reclaimed_records-examples"><span>reclaimed_records Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-reclaimed-records">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scavengingtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"reclaimed_records"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-start-time">
+<span id="start-time"></span><span id="scavengingtask-start-time"></span><span id="scavengingtask.start_time"></span>
+<h3 id="field-start-time"><code>start_time</code></h3>
+<p>The scavenging process start time.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The start_time cannot be updated.</p>
+<p>start_time cannot be written.</p></div>
+<h4 id="start_time-examples" tabindex="-1"><a class="header-anchor" href="#start_time-examples"><span>start_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-start-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scavengingtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"start_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="scavengingtask-status"></span><span id="scavengingtask.status"></span>
+<h3 id="field-status"><code>status</code></h3>
+<p>The scavenging process status. This is a read-only attribute.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMPLETED CREATED ERROR RUNNING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status is part of the base object.</p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+<h4 id="status-examples" tabindex="-1"><a class="header-anchor" href="#status-examples"><span>status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/scavengingtask?status=%3Cstatus%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scavengingtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"&lt;status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-378-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-378-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-378-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-378-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-378-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-378-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-378-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-378-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-547-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-547-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-547-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-547-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-547-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-547-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-547-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-547-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-378-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-curl-tab" data-language="curl">
+<div id="tabs-547-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-547-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +629,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scavengingtask?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scavengingtask?_return_fields=action%2Cassociated_object%2Cstatus&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-378-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-python-tab" data-language="python">
+<div id="tabs-547-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-547-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +640,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/scavengingtask"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"action,associated_object,status"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +652,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-378-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-bash-tab" data-language="bash">
+<div id="tabs-547-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-547-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +663,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scavengingtask?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/scavengingtask?_return_fields=action%2Cassociated_object%2Cstatus&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-378-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-powershell-tab" data-language="powershell">
+<div id="tabs-547-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-547-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/scavengingtask?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/scavengingtask?_return_fields=action%2Cassociated_object%2Cstatus&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +684,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<p>This object is documented as not supporting update operations in the current WAPI reference.</p>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"scavengingtask/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"action"</span><span class="token operator">:</span> <span class="token string">"&lt;action>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,196 +736,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="scavengingtask-dns-scavenging-task-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>scavengingtask : DNS scavenging task object.</h1>
 <p>The DNS scavenging task object provides information on scavenging process
 state.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to scavengingtask are <a href="../../../getting-started/overview/index.html">object references</a>.
-The <em>name</em> part of a DNS scavenging task object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Task identifier</p></li>
-</ul>
-</blockquote>
-<p>Example: scavengingtask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>action, associated_object, status</strong>.</p>
-<section id="action">
-<h3>action</h3>
-<dl class="wapi attribute">
-<dt id="scavengingtask.action">
-action</dt>
-<dd></dd></dl>
-<p>The scavenging action.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ANALYZE</p></li>
-<li><p>ANALYZE_RECLAIM</p></li>
-<li><p>RECLAIM</p></li>
-<li><p>RESET</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The action is part of the base object.</p>
-<p>The action cannot be updated.</p>
-<p>action cannot be written.</p>
-</section>
-<section id="associated-object">
-<h3>associated_object</h3>
-<dl class="wapi attribute">
-<dt id="scavengingtask.associated_object">
-associated_object</dt>
-<dd></dd></dl>
-<p>The reference to the object associated with the scavenging task.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The associated_object is part of the base object.</p>
-<p>The associated_object cannot be updated.</p>
-<p>associated_object cannot be written.</p>
-</section>
-<section id="end-time">
-<h3>end_time</h3>
-<dl class="wapi attribute">
-<dt id="scavengingtask.end_time">
-end_time</dt>
-<dd></dd></dl>
-<p>The scavenging process end time.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The end_time cannot be updated.</p>
-<p>end_time cannot be written.</p>
-</section>
-<section id="processed-records">
-<h3>processed_records</h3>
-<dl class="wapi attribute">
-<dt id="scavengingtask.processed_records">
-processed_records</dt>
-<dd></dd></dl>
-<p>The number of processed during scavenging
-resource records.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The processed_records cannot be updated.</p>
-<p>processed_records cannot be written.</p>
-</section>
-<section id="reclaimable-records">
-<h3>reclaimable_records</h3>
-<dl class="wapi attribute">
-<dt id="scavengingtask.reclaimable_records">
-reclaimable_records</dt>
-<dd></dd></dl>
-<p>The number of resource records that are allowed to be
-reclaimed during the scavenging process.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The reclaimable_records cannot be updated.</p>
-<p>reclaimable_records cannot be written.</p>
-</section>
-<section id="reclaimed-records">
-<h3>reclaimed_records</h3>
-<dl class="wapi attribute">
-<dt id="scavengingtask.reclaimed_records">
-reclaimed_records</dt>
-<dd></dd></dl>
-<p>The number of reclaimed during the scavenging process
-resource records.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The reclaimed_records cannot be updated.</p>
-<p>reclaimed_records cannot be written.</p>
-</section>
-<section id="start-time">
-<h3>start_time</h3>
-<dl class="wapi attribute">
-<dt id="scavengingtask.start_time">
-start_time</dt>
-<dd></dd></dl>
-<p>The scavenging process start time.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The start_time cannot be updated.</p>
-<p>start_time cannot be written.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="scavengingtask.status">
-status</dt>
-<dd></dd></dl>
-<p>The scavenging process status. This is a read-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMPLETED</p></li>
-<li><p>CREATED</p></li>
-<li><p>ERROR</p></li>
-<li><p>RUNNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The status is part of the base object.</p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -506,7 +820,6 @@ status</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

@@ -8,19 +8,19 @@ sourcePath: "objects/request.html"
 permalink: "/reference/objects/request/index.html"
 ---
 
+<span id="module-request"></span><span id="request-wapi-handler-object"></span>
+
 ## Purpose
 
 This object allows the control of WAPI through a single entry point. The object supports only the POST method and does not support URI arguments.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/request` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/request` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| POST | `https://<host>/wapi/v2.13.7/request` | Submit a request-object body. This object does not create a persistent object reference. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,46 +32,73 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>This object does not support references.</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Function calls</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+The legacy reference does not document object member fields for this object.
+
+## Examples
+
+### Read Or Search Example
+
+This object does not support standard read/search operations in the legacy reference.
+
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-366-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-366-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-366-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-366-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-366-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-366-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-366-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-366-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-531-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-531-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-531-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-531-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-531-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-531-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-531-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-531-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-366-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-curl-tab" data-language="curl">
+<div id="tabs-531-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-531-curl-tab" data-language="curl">
 
 ```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/request?_return_fields%2B=comment&_max_results=25"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data '[   {     "method": "GET",     "object": "grid",     "args": {       "_return_fields": "name"     }   } ]'   "https://${WAPI_HOST}/wapi/v2.13.7/request"
 ```
 
 </div>
-<div id="tabs-366-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-python-tab" data-language="python">
+<div id="tabs-531-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-531-python-tab" data-language="python">
 
 ```python
 import os
 import requests
 
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+payload = [
+    {
+        "method": "GET",
+        "object": "grid",
+        "args": {"_return_fields": "name"},
+    }
+]
 
-url = f"https://{host}/wapi/v2.13.7/request"
-params = {"_return_fields+": "comment", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/request",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
     headers={"Accept": "application/json"},
     timeout=30,
 )
@@ -80,110 +107,31 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-366-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-bash-tab" data-language="bash">
+<div id="tabs-531-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-531-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+payload='[   {     "method": "GET",     "object": "grid",     "args": {       "_return_fields": "name"     }   } ]'
 
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/request?_return_fields%2B=comment&_max_results=25")
-
-printf '%s\n' "$response"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/request"
 ```
 
 </div>
-<div id="tabs-366-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-366-powershell-tab" data-language="powershell">
-
-```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
-$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
-
-$Uri = "https://$HostName/wapi/v2.13.7/request?_return_fields%2B=comment&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
-```
-
-</div>
-</div>
-
-## Create Example
-
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-367-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-367-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-367-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-367-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-367-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-367-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-367-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-367-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-367-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-curl-tab" data-language="curl">
-
-```bash
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Content-Type: application/json" \
-  --header "Accept: application/json" \
-  --request POST \
-  --data '{}' \
-  "https://${WAPI_HOST}/wapi/v2.13.7/request"
-```
-
-</div>
-<div id="tabs-367-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-python-tab" data-language="python">
-
-```python
-import os
-import requests
-
-payload = {}
-
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/request",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
-
-</div>
-<div id="tabs-367-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-payload='{}'
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Content-Type: application/json" \
-  --request POST \
-  --data "$payload" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/request"
-```
-
-</div>
-<div id="tabs-367-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-367-powershell-tab" data-language="powershell">
+<div id="tabs-531-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-531-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
-{}
+[
+  {
+    "method": "GET",
+    "object": "grid",
+    "args": {
+      "_return_fields": "name"
+    }
+  }
+]
 '@
 
 $Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/request"
@@ -196,15 +144,22 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful request-object POST calls return the result for each requested operation. The request object itself does not return a persistent object reference.
 
 ```json
 [
   {
-    "_ref": "request/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "method": "GET",
+    "object": "request",
+    "data": "<operation-result>"
   }
 ]
 ```
@@ -225,12 +180,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="request-wapi-handler-object">
-
+<h1>request : WAPI handler object.</h1>
 <p>This object allows the control of WAPI through a single entry point.
 The object supports only the POST method and does not support URI arguments.</p>
 <p><strong>Single object body requests</strong></p>
@@ -272,7 +226,7 @@ including scheduling and approval. Scheduling and approval specific options
 should be added to the arguments field of the request.</p>
 <p>Only HTTP methods (GET, PUT, DELETE and POST) are valid methods for the
 single object body requests.</p>
-<p>For a single object body request example, see <a href="/reference/request-body-samples/">the sample code section
+<p>For a single object body request example, see <a href="/reference/request-body-samples/#samplebody-single">the sample code section
 in the manual</a>.</p>
 <p><strong>Multiple object body requests</strong></p>
 <p>Multiple object body requests are composed of a list of single requests.
@@ -334,30 +288,10 @@ object body request can be set to these values:</p>
 </tr>
 </tbody>
 </table>
-<p>For a multiple object body request example, see <a href="/reference/request-body-samples/">the sample code
+<p>For a multiple object body request example, see <a href="/reference/request-body-samples/#samplebody-multi">the sample code
 section in the manual</a>.</p>
 <p>To save the extensible attribute value to the request state object, the
 ‘extattrs’ field must be specified in the ‘_return_fields’ argument.
 To select and save a specific extensible attribute, prefix the extensible
 attribute name with an asterisk (*).
-See <a href="/reference/request-body-samples/">an example in the manual</a>.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>This object does not support references.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Delete</p></li>
-<li><p>Read (retrieve)</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Function calls</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-</section>
+See <a href="/reference/request-body-samples/#samplebody-ea">an example in the manual</a>.</p>

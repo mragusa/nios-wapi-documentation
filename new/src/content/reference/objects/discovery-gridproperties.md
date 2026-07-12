@@ -8,19 +8,21 @@ sourcePath: "objects/discovery.gridproperties.html"
 permalink: "/reference/objects/discovery-gridproperties/index.html"
 ---
 
+<span id="module-discovery:gridproperties"></span><span id="discovery-gridproperties-the-grid-discovery-properties-object"></span>
+
 ## Purpose
 
 The object provides information about the Grid discovery properties.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/discovery:gridproperties` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/discovery:gridproperties` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/discovery:gridproperties` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,138 +34,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
 
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-65-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-65-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-65-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-65-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-65-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-65-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-65-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-65-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-65-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-curl-tab" data-language="curl">
+## Object References
 
-```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:gridproperties?_return_fields%2B=comment&_max_results=25"
-```
-
-</div>
-<div id="tabs-65-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-python-tab" data-language="python">
-
-```python
-import os
-import requests
-
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
-
-url = f"https://{host}/wapi/v2.13.7/discovery:gridproperties"
-params = {"_return_fields+": "comment", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
-
-</div>
-<div id="tabs-65-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:gridproperties?_return_fields%2B=comment&_max_results=25")
-
-printf '%s\n' "$response"
-```
-
-</div>
-<div id="tabs-65-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-65-powershell-tab" data-language="powershell">
-
-```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
-$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
-
-$Uri = "https://$HostName/wapi/v2.13.7/discovery:gridproperties?_return_fields%2B=comment&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
-```
-
-</div>
-</div>
-
-## Create Example
-
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
-
-## Success Response
-
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
-
-```json
-[
-  {
-    "_ref": "discovery:gridproperties/<object-reference>",
-    "comment": "Example object returned by WAPI"
-  }
-]
-```
-
-## Error Guidance
-
-| Status | Common Cause | Action |
-|---|---|---|
-| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
-| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
-| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
-| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
-| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
-
-## Pagination, Filtering, And Return Fields
-
-Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
-
-## Object Reference Handling
-
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
-
-## Migrated Reference
-
-<section id="discovery-gridproperties-the-grid-discovery-properties-object">
-
-<p>The object provides information about the Grid discovery properties.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to discovery:gridproperties are <a href="/getting-started/overview/">object references</a>.</p>
+<p>References to discovery:gridproperties are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the discovery:gridproperties object reference has the
 following components:</p>
 <blockquote><ul>
@@ -175,9 +50,9 @@ following components:</p>
 ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </dd>
 </dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
+
+## Restrictions
+
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -187,24 +62,59 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>grid_name</strong>.</p>
-<section id="advanced-polling-settings">
-<h3>advanced_polling_settings</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.advanced_polling_settings">
-advanced_polling_settings</dt>
-<dd></dd></dl>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`advanced_polling_settings`](#field-advanced-polling-settings) | A/An The advanced polling settings structure struct. | Optional/conditional | Yes | Yes | No |
+| [`advanced_sdn_polling_settings`](#field-advanced-sdn-polling-settings) | A/An The advanced SDN polling settings structure struct. | Optional/conditional | Yes | Yes | No |
+| [`advisor_settings`](#field-advisor-settings) | A/An Advisor Settings structure struct. | Optional/conditional | Yes | Yes | No |
+| [`auto_conversion_settings`](#field-auto-conversion-settings) | A/An This struct contains settings for automatic conversion struct array. | Optional/conditional | Yes | Yes | No |
+| [`basic_polling_settings`](#field-basic-polling-settings) | A/An Basic Poll Settings struct. | Optional/conditional | Yes | Yes | No |
+| [`basic_sdn_polling_settings`](#field-basic-sdn-polling-settings) | A/An Basic SDN Poll Settings struct. | Optional/conditional | Yes | Yes | No |
+| [`cli_credentials`](#field-cli-credentials) | A/An CLI credential struct array. | Optional/conditional | Yes | Yes | No |
+| [`device_hints`](#field-device-hints) | A/An This struct contains Device Hint struct array. | Optional/conditional | Yes | Yes | No |
+| [`discovery_blackout_setting`](#field-discovery-blackout-setting) | A/An Blackout Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_lookup_option`](#field-dns-lookup-option) | String. Valid values are: ALL INFRAONLY OFF | Optional/conditional | Yes | Yes | No |
+| [`dns_lookup_throttle`](#field-dns-lookup-throttle) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`enable_advisor`](#field-enable-advisor) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_auto_conversion`](#field-enable-auto-conversion) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_auto_updates`](#field-enable-auto-updates) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`grid_name`](#field-grid-name) | String. | Optional/conditional | Yes | No | No |
+| [`ignore_conflict_duration`](#field-ignore-conflict-duration) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`port_control_blackout_setting`](#field-port-control-blackout-setting) | A/An Blackout Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`ports`](#field-ports) | A/An The discovery port structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`same_port_control_discovery_blackout`](#field-same-port-control-discovery-blackout) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`snmpv1v2_credentials`](#field-snmpv1v2-credentials) | A/An SNMP Credential struct array. | Optional/conditional | Yes | Yes | No |
+| [`snmpv3_credentials`](#field-snmpv3-credentials) | A/An SNMP v3 Credential struct array. | Optional/conditional | Yes | Yes | No |
+| [`unmanaged_ips_limit`](#field-unmanaged-ips-limit) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`unmanaged_ips_timeout`](#field-unmanaged-ips-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`vrf_mapping_policy`](#field-vrf-mapping-policy) | String. Valid values are: NONE RULE_AND_INTERNAL_BASED RULE_BASED | Optional/conditional | Yes | Yes | No |
+| [`vrf_mapping_rules`](#field-vrf-mapping-rules) | A/An This struct contains VRF Mapping Rule struct array. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-advanced-polling-settings">
+<span id="advanced-polling-settings"></span><span id="discovery-gridproperties-advanced-polling-settings"></span><span id="discovery:gridproperties.advanced_polling_settings"></span>
+
+<h3 id="field-advanced-polling-settings"><code>advanced_polling_settings</code></h3>
 
 <p>Discovery advanced polling settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The advanced polling settings structure</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The advanced polling settings structure struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;arp_aggregate_limit&#39;: 30,
 &#39;arp_cache_refresh_interval&#39;: 300,
@@ -221,39 +131,111 @@ advanced_polling_settings</dt>
 &#39;syslog_ipam_events&#39;: False,
 &#39;syslog_network_events&#39;: True,
 &#39;tcp_scan_technique&#39;: &#39;SYN&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### advanced_polling_settings Examples
+
+<div class="field-examples" data-field-example="field-advanced-polling-settings">
+
+Request body example:
+
+```json
+{
+  "advanced_polling_settings": {"value":"<advanced_polling_settings>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "advanced_polling_settings": {"value":"<advanced_polling_settings>"}
+}
+```
+
+</div>
+
 </section>
-<section id="advanced-sdn-polling-settings">
-<h3>advanced_sdn_polling_settings</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.advanced_sdn_polling_settings">
-advanced_sdn_polling_settings</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-advanced-sdn-polling-settings">
+<span id="advanced-sdn-polling-settings"></span><span id="discovery-gridproperties-advanced-sdn-polling-settings"></span><span id="discovery:gridproperties.advanced_sdn_polling_settings"></span>
+
+<h3 id="field-advanced-sdn-polling-settings"><code>advanced_sdn_polling_settings</code></h3>
 
 <p>Discovery advanced polling settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The advanced SDN polling settings structure</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The advanced SDN polling settings structure struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;disable_sdn_discovery_outside_ipam&#39;: False,
 &#39;networks_mapping_policy&#39;: &#39;DISABLED&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### advanced_sdn_polling_settings Examples
+
+<div class="field-examples" data-field-example="field-advanced-sdn-polling-settings">
+
+Request body example:
+
+```json
+{
+  "advanced_sdn_polling_settings": {"value":"<advanced_sdn_polling_settings>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "advanced_sdn_polling_settings": {"value":"<advanced_sdn_polling_settings>"}
+}
+```
+
+</div>
+
 </section>
-<section id="advisor-settings">
-<h3>advisor_settings</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.advisor_settings">
-advisor_settings</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-advisor-settings">
+<span id="advisor-settings"></span><span id="discovery-gridproperties-advisor-settings"></span><span id="discovery:gridproperties.advisor_settings"></span>
+
+<h3 id="field-advisor-settings"><code>advisor_settings</code></h3>
 
 <p>Advisor settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Advisor Settings structure</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Advisor Settings structure struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;auth_type&#39;: &#39;TOKEN&#39;,
 &#39;enable_proxy&#39;: False,
@@ -261,38 +243,110 @@ advisor_settings</dt>
 &#39;execution_interval&#39;: 86400,
 &#39;min_severity&#39;: &#39;8.0&#39;,
 &#39;use_proxy_username_passwd&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### advisor_settings Examples
+
+<div class="field-examples" data-field-example="field-advisor-settings">
+
+Request body example:
+
+```json
+{
+  "advisor_settings": {"value":"<advisor_settings>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "advisor_settings": {"value":"<advisor_settings>"}
+}
+```
+
+</div>
+
 </section>
-<section id="auto-conversion-settings">
-<h3>auto_conversion_settings</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.auto_conversion_settings">
-auto_conversion_settings</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-auto-conversion-settings">
+<span id="auto-conversion-settings"></span><span id="discovery-gridproperties-auto-conversion-settings"></span><span id="discovery:gridproperties.auto_conversion_settings"></span>
+
+<h3 id="field-auto-conversion-settings"><code>auto_conversion_settings</code></h3>
 
 <p>Automatic conversion settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">This struct contains settings for automatic conversion</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An This struct contains settings for automatic conversion struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### auto_conversion_settings Examples
+
+<div class="field-examples" data-field-example="field-auto-conversion-settings">
+
+Request body example:
+
+```json
+{
+  "auto_conversion_settings": ["<auto_conversion_settings>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "auto_conversion_settings": ["<auto_conversion_settings>"]
+}
+```
+
+</div>
+
 </section>
-<section id="basic-polling-settings">
-<h3>basic_polling_settings</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.basic_polling_settings">
-basic_polling_settings</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-basic-polling-settings">
+<span id="basic-polling-settings"></span><span id="discovery-gridproperties-basic-polling-settings"></span><span id="discovery:gridproperties.basic_polling_settings"></span>
+
+<h3 id="field-basic-polling-settings"><code>basic_polling_settings</code></h3>
 
 <p>Discovery basic polling settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Basic Poll Settings</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Basic Poll Settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;auto_arp_refresh_before_switch_port_polling&#39;: True,
 &#39;cli_collection&#39;: True,
@@ -307,225 +361,683 @@ basic_polling_settings</dt>
 &#39;switch_port_data_collection_polling&#39;: &#39;PERIODIC&#39;,
 &#39;switch_port_data_collection_polling_interval&#39;: 3600,
 &#39;use_global_polling_frequency_modifier&#39;: True}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### basic_polling_settings Examples
+
+<div class="field-examples" data-field-example="field-basic-polling-settings">
+
+Request body example:
+
+```json
+{
+  "basic_polling_settings": {"value":"<basic_polling_settings>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "basic_polling_settings": {"value":"<basic_polling_settings>"}
+}
+```
+
+</div>
+
 </section>
-<section id="basic-sdn-polling-settings">
-<h3>basic_sdn_polling_settings</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.basic_sdn_polling_settings">
-basic_sdn_polling_settings</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-basic-sdn-polling-settings">
+<span id="basic-sdn-polling-settings"></span><span id="discovery-gridproperties-basic-sdn-polling-settings"></span><span id="discovery:gridproperties.basic_sdn_polling_settings"></span>
+
+<h3 id="field-basic-sdn-polling-settings"><code>basic_sdn_polling_settings</code></h3>
 
 <p>Discovery basic polling settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Basic SDN Poll Settings</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Basic SDN Poll Settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;end_host_polling&#39;: &#39;PERIODIC&#39;,
 &#39;end_host_polling_interval&#39;: 3600,
 &#39;sdn_discovery&#39;: True}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### basic_sdn_polling_settings Examples
+
+<div class="field-examples" data-field-example="field-basic-sdn-polling-settings">
+
+Request body example:
+
+```json
+{
+  "basic_sdn_polling_settings": {"value":"<basic_sdn_polling_settings>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "basic_sdn_polling_settings": {"value":"<basic_sdn_polling_settings>"}
+}
+```
+
+</div>
+
 </section>
-<section id="cli-credentials">
-<h3>cli_credentials</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.cli_credentials">
-cli_credentials</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-cli-credentials">
+<span id="cli-credentials"></span><span id="discovery-gridproperties-cli-credentials"></span><span id="discovery:gridproperties.cli_credentials"></span>
+
+<h3 id="field-cli-credentials"><code>cli_credentials</code></h3>
 
 <p>Discovery CLI credentials.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">CLI credential</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An CLI credential struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cli_credentials Examples
+
+<div class="field-examples" data-field-example="field-cli-credentials">
+
+Request body example:
+
+```json
+{
+  "cli_credentials": ["<cli_credentials>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "cli_credentials": ["<cli_credentials>"]
+}
+```
+
+</div>
+
 </section>
-<section id="device-hints">
-<h3>device_hints</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.device_hints">
-device_hints</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-device-hints">
+<span id="device-hints"></span><span id="discovery-gridproperties-device-hints"></span><span id="discovery:gridproperties.device_hints"></span>
+
+<h3 id="field-device-hints"><code>device_hints</code></h3>
 
 <p>Device Hints.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">This struct contains Device Hint</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An This struct contains Device Hint struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### device_hints Examples
+
+<div class="field-examples" data-field-example="field-device-hints">
+
+Request body example:
+
+```json
+{
+  "device_hints": ["<device_hints>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "device_hints": ["<device_hints>"]
+}
+```
+
+</div>
+
 </section>
-<section id="discovery-blackout-setting">
-<h3>discovery_blackout_setting</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.discovery_blackout_setting">
-discovery_blackout_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-discovery-blackout-setting">
+<span id="discovery-blackout-setting"></span><span id="discovery-gridproperties-discovery-blackout-setting"></span><span id="discovery:gridproperties.discovery_blackout_setting"></span>
+
+<h3 id="field-discovery-blackout-setting"><code>discovery_blackout_setting</code></h3>
 
 <p>Discovery blackout setting.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Blackout Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### discovery_blackout_setting Examples
+
+<div class="field-examples" data-field-example="field-discovery-blackout-setting">
+
+Request body example:
+
+```json
+{
+  "discovery_blackout_setting": {"value":"<discovery_blackout_setting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "discovery_blackout_setting": {"value":"<discovery_blackout_setting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="dns-lookup-option">
-<h3>dns_lookup_option</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.dns_lookup_option">
-dns_lookup_option</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-lookup-option">
+<span id="dns-lookup-option"></span><span id="discovery-gridproperties-dns-lookup-option"></span><span id="discovery:gridproperties.dns_lookup_option"></span>
+
+<h3 id="field-dns-lookup-option"><code>dns_lookup_option</code></h3>
 
 <p>The type of the devices the DNS processor operates on.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALL</p></li>
-<li><p>INFRAONLY</p></li>
-<li><p>OFF</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>INFRAONLY</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ALL INFRAONLY OFF |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | INFRAONLY |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>INFRAONLY</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_lookup_option Examples
+
+<div class="field-examples" data-field-example="field-dns-lookup-option">
+
+Request body example:
+
+```json
+{
+  "dns_lookup_option": "<dns_lookup_option>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "dns_lookup_option": "<dns_lookup_option>"
+}
+```
+
+</div>
+
 </section>
-<section id="dns-lookup-throttle">
-<h3>dns_lookup_throttle</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.dns_lookup_throttle">
-dns_lookup_throttle</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-lookup-throttle">
+<span id="dns-lookup-throttle"></span><span id="discovery-gridproperties-dns-lookup-throttle"></span><span id="discovery:gridproperties.dns_lookup_throttle"></span>
+
+<h3 id="field-dns-lookup-throttle"><code>dns_lookup_throttle</code></h3>
 
 <p>The percentage of available capacity the DNS processor operates at.</p>
 <p>Valid values are unsigned integer between 1 and 100, inclusive.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>100</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 100 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>100</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_lookup_throttle Examples
+
+<div class="field-examples" data-field-example="field-dns-lookup-throttle">
+
+Request body example:
+
+```json
+{
+  "dns_lookup_throttle": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "dns_lookup_throttle": 10
+}
+```
+
+</div>
+
 </section>
-<section id="enable-advisor">
-<h3>enable_advisor</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.enable_advisor">
-enable_advisor</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-advisor">
+<span id="enable-advisor"></span><span id="discovery-gridproperties-enable-advisor"></span><span id="discovery:gridproperties.enable_advisor"></span>
+
+<h3 id="field-enable-advisor"><code>enable_advisor</code></h3>
 
 <p>Advisor application enabled/disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_advisor Examples
+
+<div class="field-examples" data-field-example="field-enable-advisor">
+
+Request body example:
+
+```json
+{
+  "enable_advisor": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "enable_advisor": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-auto-conversion">
-<h3>enable_auto_conversion</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.enable_auto_conversion">
-enable_auto_conversion</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-auto-conversion">
+<span id="enable-auto-conversion"></span><span id="discovery-gridproperties-enable-auto-conversion"></span><span id="discovery:gridproperties.enable_auto_conversion"></span>
+
+<h3 id="field-enable-auto-conversion"><code>enable_auto_conversion</code></h3>
 
 <p>The flag that enables automatic conversion of discovered data.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_auto_conversion Examples
+
+<div class="field-examples" data-field-example="field-enable-auto-conversion">
+
+Request body example:
+
+```json
+{
+  "enable_auto_conversion": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "enable_auto_conversion": true
+}
+```
+
+</div>
+
 </section>
-<section id="enable-auto-updates">
-<h3>enable_auto_updates</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.enable_auto_updates">
-enable_auto_updates</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-auto-updates">
+<span id="enable-auto-updates"></span><span id="discovery-gridproperties-enable-auto-updates"></span><span id="discovery:gridproperties.enable_auto_updates"></span>
+
+<h3 id="field-enable-auto-updates"><code>enable_auto_updates</code></h3>
 
 <p>The flag that enables updating discovered data for managed objects.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_auto_updates Examples
+
+<div class="field-examples" data-field-example="field-enable-auto-updates">
+
+Request body example:
+
+```json
+{
+  "enable_auto_updates": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "enable_auto_updates": true
+}
+```
+
+</div>
+
 </section>
-<section id="grid-name">
-<h3>grid_name</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.grid_name">
-grid_name</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-grid-name">
+<span id="grid-name"></span><span id="discovery-gridproperties-grid-name"></span><span id="discovery:gridproperties.grid_name"></span>
+
+<h3 id="field-grid-name"><code>grid_name</code></h3>
 
 <p>The Grid name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
 <p>The grid_name is part of the base object.</p>
 <p>The grid_name cannot be updated.</p>
-<p>grid_name cannot be written.</p>
+<p>grid_name cannot be written.</p></div>
+
+#### grid_name Examples
+
+<div class="field-examples" data-field-example="field-grid-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "grid_name": "<grid_name>"
+}
+```
+
+</div>
+
 </section>
-<section id="ignore-conflict-duration">
-<h3>ignore_conflict_duration</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.ignore_conflict_duration">
-ignore_conflict_duration</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ignore-conflict-duration">
+<span id="ignore-conflict-duration"></span><span id="discovery-gridproperties-ignore-conflict-duration"></span><span id="discovery:gridproperties.ignore_conflict_duration"></span>
+
+<h3 id="field-ignore-conflict-duration"><code>ignore_conflict_duration</code></h3>
 
 <p>Determines the timeout to ignore the discovery conflict duration
 (in seconds).</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>86400</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 86400 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>86400</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ignore_conflict_duration Examples
+
+<div class="field-examples" data-field-example="field-ignore-conflict-duration">
+
+Request body example:
+
+```json
+{
+  "ignore_conflict_duration": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "ignore_conflict_duration": 10
+}
+```
+
+</div>
+
 </section>
-<section id="port-control-blackout-setting">
-<h3>port_control_blackout_setting</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.port_control_blackout_setting">
-port_control_blackout_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-port-control-blackout-setting">
+<span id="port-control-blackout-setting"></span><span id="discovery-gridproperties-port-control-blackout-setting"></span><span id="discovery:gridproperties.port_control_blackout_setting"></span>
+
+<h3 id="field-port-control-blackout-setting"><code>port_control_blackout_setting</code></h3>
 
 <p>Port control blackout setting.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Blackout Setting</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Blackout Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;enable_blackout&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### port_control_blackout_setting Examples
+
+<div class="field-examples" data-field-example="field-port-control-blackout-setting">
+
+Request body example:
+
+```json
+{
+  "port_control_blackout_setting": {"value":"<port_control_blackout_setting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "port_control_blackout_setting": {"value":"<port_control_blackout_setting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="ports">
-<h3>ports</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.ports">
-ports</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ports">
+<span id="ports"></span><span id="discovery-gridproperties-ports"></span><span id="discovery:gridproperties.ports"></span>
+
+<h3 id="field-ports"><code>ports</code></h3>
 
 <p>Ports to scan.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The discovery port structure</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The discovery port structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  [ {&#39;comment&#39;: &#39;tcpmux&#39;, &#39;port&#39;: 1, &#39;type&#39;: &#39;TCP&#39;},
 {&#39;comment&#39;: &#39;echo&#39;, &#39;port&#39;: 7, &#39;type&#39;: &#39;TCP&#39;},
@@ -571,138 +1083,619 @@ ports</dt>
 {&#39;comment&#39;: &#39;ircd&#39;, &#39;port&#39;: 6667, &#39;type&#39;: &#39;TCP&#39;},
 {&#39;comment&#39;: &#39;webcache&#39;, &#39;port&#39;: 8080, &#39;type&#39;: &#39;TCP&#39;},
 {&#39;comment&#39;: &#39;jetdirect&#39;, &#39;port&#39;: 9100, &#39;type&#39;: &#39;TCP&#39;}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ports Examples
+
+<div class="field-examples" data-field-example="field-ports">
+
+Request body example:
+
+```json
+{
+  "ports": ["<ports>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "ports": ["<ports>"]
+}
+```
+
+</div>
+
 </section>
-<section id="same-port-control-discovery-blackout">
-<h3>same_port_control_discovery_blackout</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.same_port_control_discovery_blackout">
-same_port_control_discovery_blackout</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-same-port-control-discovery-blackout">
+<span id="same-port-control-discovery-blackout"></span><span id="discovery-gridproperties-same-port-control-discovery-blackout"></span><span id="discovery:gridproperties.same_port_control_discovery_blackout"></span>
+
+<h3 id="field-same-port-control-discovery-blackout"><code>same_port_control_discovery_blackout</code></h3>
 
 <p>Determines if the same port control is used for discovery blackout.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### same_port_control_discovery_blackout Examples
+
+<div class="field-examples" data-field-example="field-same-port-control-discovery-blackout">
+
+Request body example:
+
+```json
+{
+  "same_port_control_discovery_blackout": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "same_port_control_discovery_blackout": true
+}
+```
+
+</div>
+
 </section>
-<section id="snmpv1v2-credentials">
-<h3>snmpv1v2_credentials</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.snmpv1v2_credentials">
-snmpv1v2_credentials</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-snmpv1v2-credentials">
+<span id="snmpv1v2-credentials"></span><span id="discovery-gridproperties-snmpv1v2-credentials"></span><span id="discovery:gridproperties.snmpv1v2_credentials"></span>
+
+<h3 id="field-snmpv1v2-credentials"><code>snmpv1v2_credentials</code></h3>
 
 <p>Discovery SNMP v1 and v2 credentials.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP Credential</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SNMP Credential struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### snmpv1v2_credentials Examples
+
+<div class="field-examples" data-field-example="field-snmpv1v2-credentials">
+
+Request body example:
+
+```json
+{
+  "snmpv1v2_credentials": ["<snmpv1v2_credentials>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "snmpv1v2_credentials": ["<snmpv1v2_credentials>"]
+}
+```
+
+</div>
+
 </section>
-<section id="snmpv3-credentials">
-<h3>snmpv3_credentials</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.snmpv3_credentials">
-snmpv3_credentials</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-snmpv3-credentials">
+<span id="snmpv3-credentials"></span><span id="discovery-gridproperties-snmpv3-credentials"></span><span id="discovery:gridproperties.snmpv3_credentials"></span>
+
+<h3 id="field-snmpv3-credentials"><code>snmpv3_credentials</code></h3>
 
 <p>Discovery SNMP v3 credentials.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP v3 Credential</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SNMP v3 Credential struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### snmpv3_credentials Examples
+
+<div class="field-examples" data-field-example="field-snmpv3-credentials">
+
+Request body example:
+
+```json
+{
+  "snmpv3_credentials": ["<snmpv3_credentials>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "snmpv3_credentials": ["<snmpv3_credentials>"]
+}
+```
+
+</div>
+
 </section>
-<section id="unmanaged-ips-limit">
-<h3>unmanaged_ips_limit</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.unmanaged_ips_limit">
-unmanaged_ips_limit</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-unmanaged-ips-limit">
+<span id="unmanaged-ips-limit"></span><span id="discovery-gridproperties-unmanaged-ips-limit"></span><span id="discovery:gridproperties.unmanaged_ips_limit"></span>
+
+<h3 id="field-unmanaged-ips-limit"><code>unmanaged_ips_limit</code></h3>
 
 <p>Limit of discovered unmanaged IP address which determines how
 frequently the user is notified about the new unmanaged IP address in
 a particular network.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>20</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 20 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>20</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### unmanaged_ips_limit Examples
+
+<div class="field-examples" data-field-example="field-unmanaged-ips-limit">
+
+Request body example:
+
+```json
+{
+  "unmanaged_ips_limit": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "unmanaged_ips_limit": 10
+}
+```
+
+</div>
+
 </section>
-<section id="unmanaged-ips-timeout">
-<h3>unmanaged_ips_timeout</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.unmanaged_ips_timeout">
-unmanaged_ips_timeout</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-unmanaged-ips-timeout">
+<span id="unmanaged-ips-timeout"></span><span id="discovery-gridproperties-unmanaged-ips-timeout"></span><span id="discovery:gridproperties.unmanaged_ips_timeout"></span>
+
+<h3 id="field-unmanaged-ips-timeout"><code>unmanaged_ips_timeout</code></h3>
 
 <p>Determines the timeout between two notifications (in seconds) about
 the new unmanaged IP address in a particular network. The value must
 be between 60 seconds and the number of seconds remaining to Jan 2038.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>300</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 300 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>300</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### unmanaged_ips_timeout Examples
+
+<div class="field-examples" data-field-example="field-unmanaged-ips-timeout">
+
+Request body example:
+
+```json
+{
+  "unmanaged_ips_timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "unmanaged_ips_timeout": 10
+}
+```
+
+</div>
+
 </section>
-<section id="vrf-mapping-policy">
-<h3>vrf_mapping_policy</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.vrf_mapping_policy">
-vrf_mapping_policy</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-vrf-mapping-policy">
+<span id="vrf-mapping-policy"></span><span id="discovery-gridproperties-vrf-mapping-policy"></span><span id="discovery:gridproperties.vrf_mapping_policy"></span>
+
+<h3 id="field-vrf-mapping-policy"><code>vrf_mapping_policy</code></h3>
 
 <p>The policy type used to define the behavior of the VRF mapping.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NONE</p></li>
-<li><p>RULE_AND_INTERNAL_BASED</p></li>
-<li><p>RULE_BASED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: NONE RULE_AND_INTERNAL_BASED RULE_BASED |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NONE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NONE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### vrf_mapping_policy Examples
+
+<div class="field-examples" data-field-example="field-vrf-mapping-policy">
+
+Request body example:
+
+```json
+{
+  "vrf_mapping_policy": "<vrf_mapping_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "vrf_mapping_policy": "<vrf_mapping_policy>"
+}
+```
+
+</div>
+
 </section>
-<section id="vrf-mapping-rules">
-<h3>vrf_mapping_rules</h3>
-<dl class="wapi attribute">
-<dt id="discovery:gridproperties.vrf_mapping_rules">
-vrf_mapping_rules</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-vrf-mapping-rules">
+<span id="vrf-mapping-rules"></span><span id="discovery-gridproperties-vrf-mapping-rules"></span><span id="discovery:gridproperties.vrf_mapping_rules"></span>
+
+<h3 id="field-vrf-mapping-rules"><code>vrf_mapping_rules</code></h3>
 
 <p>VRF mapping rules.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">This struct contains VRF Mapping Rule</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An This struct contains VRF Mapping Rule struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### vrf_mapping_rules Examples
+
+<div class="field-examples" data-field-example="field-vrf-mapping-rules">
+
+Request body example:
+
+```json
+{
+  "vrf_mapping_rules": ["<vrf_mapping_rules>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:gridproperties/<object-reference>",
+  "vrf_mapping_rules": ["<vrf_mapping_rules>"]
+}
+```
+
+</div>
+
 </section>
-</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-90-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-90-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-90-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-90-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-90-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-90-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-90-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-90-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-90-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:gridproperties?_return_fields=grid_name&_max_results=25"
+```
+
+</div>
+<div id="tabs-90-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/discovery:gridproperties"
+params = {"_return_fields": "grid_name", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-90-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:gridproperties?_return_fields=grid_name&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-90-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/discovery:gridproperties?_return_fields=grid_name&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-91-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-91-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-91-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-91-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-91-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-91-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-91-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-91-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-91-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "advanced_polling_settings": {"value":"<advanced_polling_settings>"},   "advanced_sdn_polling_settings": {"value":"<advanced_sdn_polling_settings>"} }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-91-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "advanced_polling_settings": {"value":"<advanced_polling_settings>"},
+  "advanced_sdn_polling_settings": {"value":"<advanced_sdn_polling_settings>"}
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-91-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "advanced_polling_settings": {"value":"<advanced_polling_settings>"},   "advanced_sdn_polling_settings": {"value":"<advanced_sdn_polling_settings>"} }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-91-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-91-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "advanced_polling_settings": {"value":"<advanced_polling_settings>"},
+  "advanced_sdn_polling_settings": {"value":"<advanced_sdn_polling_settings>"}
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "discovery:gridproperties/<object-reference>",
+    "advanced_polling_settings": {"value":"<advanced_polling_settings>"}
+  }
+]
+```
+
+## Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+## Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+## Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+## Additional Object-Specific Notes
+
+<h1>discovery:gridproperties : The Grid discovery properties object.</h1>
+<p>The object provides information about the Grid discovery properties.</p>
+
+
+
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="advisor-run-now">
-<h3>advisor_run_now</h3>
+<a id="discovery-gridproperties-advisor-run-now"></a><h3>advisor_run_now</h3>
 <p>This function is used to launch Advisor immediately</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -712,7 +1705,7 @@ vrf_mapping_rules</dt>
 OK if funccall succeeded, otherwise ERROR.</p>
 </section>
 <section id="advisor-test-connection">
-<h3>advisor_test_connection</h3>
+<a id="discovery-gridproperties-advisor-test-connection"></a><h3>advisor_test_connection</h3>
 <p>This function is used to test connection to Advisor central</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -756,7 +1749,7 @@ Result of the last execution attempt of Advisor</p>
 Timestamp of the Advisor last execution attempt’</p>
 </section>
 <section id="diagnostic">
-<h3>diagnostic</h3>
+<a id="discovery-gridproperties-diagnostic"></a><h3>diagnostic</h3>
 <p>This function is used to execute a discovery diagnostic to help
 determine why a specific device is presenting difficulties in
 discovery.</p>
@@ -794,7 +1787,7 @@ You must specify a discovery member or a network view.</p>
 The diagnostic session ID which can be used to retrieve status.</p>
 </section>
 <section id="diagnostic-status">
-<h3>diagnostic_status</h3>
+<a id="discovery-gridproperties-diagnostic-status"></a><h3>diagnostic_status</h3>
 <p>This function is used to retrieve diagnostic status.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1013,5 +2006,4 @@ The resulting text string.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

@@ -8,19 +8,23 @@ sourcePath: "objects/memberdfp.html"
 permalink: "/reference/objects/memberdfp/index.html"
 ---
 
+<span id="module-memberdfp"></span><span id="memberdfp-memberdfp-object"></span>
+
 ## Purpose
 
 This object represnts DFP fields at member level
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/memberdfp` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/memberdfp` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/memberdfp` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/memberdfp` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,263 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to memberdfp are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the DFP object reference has the following
+components:</p>
+<blockquote><blockquote><ul>
+<li><p>The name of the DFP object at member level.</p></li>
+</ul>
+</blockquote>
+<p>Example: “memberdfp/b25lLmVuZHBvaW50JDMzOQ:wintermute”</p>
+</blockquote>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`dfp_forward_first`](#field-dfp-forward-first) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`host_name`](#field-host-name) | String. | Optional/conditional | Yes | No | No |
+| [`is_dfp_override`](#field-is-dfp-override) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-dfp-forward-first">
+<span id="dfp-forward-first"></span><span id="memberdfp-dfp-forward-first"></span><span id="memberdfp.dfp_forward_first"></span>
+
+<h3 id="field-dfp-forward-first"><code>dfp_forward_first</code></h3>
+
+<p>Option to resolve DNS query if resolution over Active Trust Cloud failed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dfp_forward_first Examples
+
+<div class="field-examples" data-field-example="field-dfp-forward-first">
+
+Request body example:
+
+```json
+{
+  "dfp_forward_first": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "memberdfp/<object-reference>",
+  "dfp_forward_first": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="memberdfp-extattrs"></span><span id="memberdfp.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/memberdfp?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "memberdfp/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-host-name">
+<span id="host-name"></span><span id="memberdfp-host-name"></span><span id="memberdfp.host_name"></span>
+
+<h3 id="field-host-name"><code>host_name</code></h3>
+
+<p>Host name of the parent Member</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The host_name cannot be updated.</p>
+<p>host_name cannot be written.</p></div>
+
+#### host_name Examples
+
+<div class="field-examples" data-field-example="field-host-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "memberdfp/<object-reference>",
+  "host_name": "<host_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-dfp-override">
+<span id="is-dfp-override"></span><span id="memberdfp-is-dfp-override"></span><span id="memberdfp.is_dfp_override"></span>
+
+<h3 id="field-is-dfp-override"><code>is_dfp_override</code></h3>
+
+<p>DFP override lock’.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### is_dfp_override Examples
+
+<div class="field-examples" data-field-example="field-is-dfp-override">
+
+Request body example:
+
+```json
+{
+  "is_dfp_override": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "memberdfp/<object-reference>",
+  "is_dfp_override": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-222-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-222-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-222-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-222-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-222-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-222-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-222-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-222-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-317-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-317-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-317-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-317-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-317-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-317-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-317-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-317-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-222-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-222-curl-tab" data-language="curl">
+<div id="tabs-317-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +302,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/memberdfp?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/memberdfp?_return_fields=dfp_forward_first%2Cextattrs%2Chost_name%2Cis_dfp_override&_max_results=25"
 ```
 
 </div>
-<div id="tabs-222-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-222-python-tab" data-language="python">
+<div id="tabs-317-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +317,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/memberdfp"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "dfp_forward_first,extattrs,host_name,is_dfp_override", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +331,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-222-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-222-bash-tab" data-language="bash">
+<div id="tabs-317-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +344,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/memberdfp?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/memberdfp?_return_fields=dfp_forward_first%2Cextattrs%2Chost_name%2Cis_dfp_override&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-222-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-222-powershell-tab" data-language="powershell">
+<div id="tabs-317-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-317-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +358,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/memberdfp?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/memberdfp?_return_fields=dfp_forward_first%2Cextattrs%2Chost_name%2Cis_dfp_override&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +372,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-223-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-223-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-223-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-223-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-223-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-223-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-223-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-223-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-318-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-318-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-318-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-318-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-318-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-318-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-318-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-318-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-223-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-223-curl-tab" data-language="curl">
+<div id="tabs-318-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +394,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-223-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-223-python-tab" data-language="python">
+<div id="tabs-318-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-python-tab" data-language="python">
 
 ```python
 import os
@@ -162,7 +413,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-223-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-223-bash-tab" data-language="bash">
+<div id="tabs-318-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -179,7 +430,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-223-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-223-powershell-tab" data-language="powershell">
+<div id="tabs-318-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-318-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -196,15 +447,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-319-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-319-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-319-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-319-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-319-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-319-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-319-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-319-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-319-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "dfp_forward_first": true,   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-319-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "dfp_forward_first": True,
+  "extattrs": "<extattrs>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-319-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "dfp_forward_first": true,   "extattrs": "<extattrs>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-319-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-319-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "dfp_forward_first": true,
+  "extattrs": "<extattrs>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "memberdfp/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "dfp_forward_first": true
   }
 ]
 ```
@@ -225,105 +548,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="memberdfp-memberdfp-object">
-
+<h1>memberdfp : Memberdfp object.</h1>
 <p>This object represnts DFP fields at member level</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to memberdfp are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the DFP object reference has the following
-components:</p>
-<blockquote><blockquote><ul>
-<li><p>The name of the DFP object at member level.</p></li>
-</ul>
-</blockquote>
-<p>Example: “memberdfp/b25lLmVuZHBvaW50JDMzOQ:wintermute”</p>
-</blockquote>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<section id="dfp-forward-first">
-<h3>dfp_forward_first</h3>
-<dl class="wapi attribute">
-<dt id="memberdfp.dfp_forward_first">
-dfp_forward_first</dt>
-<dd></dd></dl>
 
-<p>Option to resolve DNS query if resolution over Active Trust Cloud failed.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="memberdfp.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="host-name">
-<h3>host_name</h3>
-<dl class="wapi attribute">
-<dt id="memberdfp.host_name">
-host_name</dt>
-<dd></dd></dl>
 
-<p>Host name of the parent Member</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The host_name cannot be updated.</p>
-<p>host_name cannot be written.</p>
-</section>
-<section id="is-dfp-override">
-<h3>is_dfp_override</h3>
-<dl class="wapi attribute">
-<dt id="memberdfp.is_dfp_override">
-is_dfp_override</dt>
-<dd></dd></dl>
-
-<p>DFP override lock’.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -375,5 +608,4 @@ is_dfp_override</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

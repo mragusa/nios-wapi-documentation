@@ -12,6 +12,8 @@ new/
     content/
       index.md
       getting-started/
+        methods.md
+        data-formats.md
       workflows/
       reference/
         objects/
@@ -33,6 +35,11 @@ new/
     audit-current-docs.mjs
     generate-content.mjs
     validate-links.mjs
+    check-core-parity.mjs
+    check-additional-parity.mjs
+    check-struct-parity.mjs
+    check-object-parity.mjs
+    check-example-patterns.mjs
     scan-secrets.mjs
     live-validate-schema.mjs
   dist/
@@ -46,12 +53,12 @@ new/
 
 1. Source Markdown and JSON data live under `new/src/`.
 2. Generation scripts read `current/10.113.21.71/wapidoc/` as immutable source input.
-3. Object metadata, field tables, restrictions, search-only fields, and existing descriptions are extracted into Markdown and JSON data.
+3. Static guide bodies and object metadata are generated from `new/scripts/generate-content.mjs`, while legacy object metadata, endpoint support, restrictions, normal fields, search-only fields, delete arguments, legacy anchors, and existing descriptions are extracted into Markdown and JSON data.
 4. Eleventy renders Markdown with layouts and reusable components into `new/dist/`.
 5. Static assets are copied into `new/dist/assets/`.
 6. An Eleventy transform rewrites local root-relative links and assets to page-relative paths for portable offline use.
 7. Pagefind indexes `new/dist/` for offline search when served through HTTP.
-8. Validation scripts scan generated HTML, internal links, assets, same-page anchors, offline portability, and secrets.
+8. Validation scripts scan generated HTML, internal links, assets, same-page anchors, offline portability, content parity, example safety, and secrets.
 
 ## Templates And Reusable Components
 
@@ -75,7 +82,23 @@ new/
 - `copy-code.js`: Copy buttons for code blocks.
 - `search.js`: Pagefind search integration.
 - `check-offline.mjs`: Generated-output portability checks for local links, runtime assets, dynamic imports, and hard-coded lab paths.
+- `check-core-parity.mjs`: Verifies required core-guide anchors, visible TOC headings, introduction topic links, and behavior phrases against legacy WAPI semantics.
+- `check-additional-parity.mjs`: Verifies migrated supplemental pages from legacy `additional/` content.
+- `check-struct-parity.mjs`: Verifies generated struct/member headings and legacy anchors.
+- `check-object-parity.mjs`: Compares all generated object pages with legacy object pages for required fields, field anchors, field examples, legacy aliases, duplicate IDs, metadata text, and endpoint restrictions.
+- `check-example-patterns.mjs`: Rejects legacy credentials, unsafe `curl -k1` usage, hard-coded lab hosts, collection-targeted PUT/DELETE examples, and object pages missing cURL, Python, Bash, or PowerShell examples.
 - `main.js`: Navigation, mobile sidebar, TOC behavior, and progressive enhancement.
+
+## Parity Validation Coverage
+
+- `npm run validate` includes Markdown, link, HTML, offline, core parity, supplemental parity, struct parity, object parity, example-pattern, accessibility, and secret checks.
+- Core parity currently validates 28 required anchors and behavior phrases, plus visible headings for legacy introduction topics and the Overview topic-link table.
+- Supplemental parity validates 5 generated pages derived from legacy `additional/` HTML.
+- Struct parity validates 1903 struct/member headings and anchors.
+- Object parity validates all 282 object pages and expects meaningful legacy body anchors to remain available in generated output.
+- Example validation requires every generated object page to include at least one object-level code-tab group covering cURL, Python, Bash, and PowerShell, including non-CRUD and function-only objects, plus a visible `Examples` heading, at least one visible operation example heading, and an on-page TOC container.
+- `generate-content.mjs` preserves legacy object/module aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, and full WAPI definition aliases while removing duplicate legacy wrappers from migrated object-specific notes.
+- The sanitizer only replaces credential contexts and test passwords; it must not replace product/company names in technical prose or anchors.
 
 ## Search Implementation
 

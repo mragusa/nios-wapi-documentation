@@ -8,19 +8,19 @@ sourcePath: "objects/discovery.status.html"
 permalink: "/reference/objects/discovery-status/index.html"
 ---
 
+<span id="module-discovery:status"></span><span id="discovery-status-discovery-status-object"></span>
+
 ## Purpose
 
 The discovery status of discovered data
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/discovery:status` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/discovery:status` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/discovery:status` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,979 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>This object does not support references.</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`address`](#field-address) | String. | Optional/conditional | Yes | No | Yes |
+| [`cli_collection_enabled`](#field-cli-collection-enabled) | Bool. | Optional/conditional | Yes | No | No |
+| [`cli_credential_info`](#field-cli-credential-info) | A/An Status information struct. | Optional/conditional | Yes | No | No |
+| [`existence_info`](#field-existence-info) | A/An Status information struct. | Optional/conditional | Yes | No | No |
+| [`fingerprint_enabled`](#field-fingerprint-enabled) | Bool. | Optional/conditional | Yes | No | No |
+| [`fingerprint_info`](#field-fingerprint-info) | A/An Status information struct. | Optional/conditional | Yes | No | No |
+| [`first_seen`](#field-first-seen) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`last_action`](#field-last-action) | String. | Optional/conditional | Yes | No | No |
+| [`last_seen`](#field-last-seen) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`last_timestamp`](#field-last-timestamp) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | Yes |
+| [`reachable_info`](#field-reachable-info) | A/An Status information struct. | Optional/conditional | Yes | No | No |
+| [`sdn_collection_enabled`](#field-sdn-collection-enabled) | Bool. | Optional/conditional | Yes | No | No |
+| [`sdn_collection_info`](#field-sdn-collection-info) | A/An Status information struct. | Optional/conditional | Yes | No | No |
+| [`snmp_collection_enabled`](#field-snmp-collection-enabled) | Bool. | Optional/conditional | Yes | No | No |
+| [`snmp_collection_info`](#field-snmp-collection-info) | A/An Status information struct. | Optional/conditional | Yes | No | No |
+| [`snmp_credential_info`](#field-snmp-credential-info) | A/An Status information struct. | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | String. Valid values are: ERROR NOT_REACHABLE OK | Optional/conditional | Yes | No | No |
+| [`type`](#field-type) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="discovery-status-address"></span><span id="discovery:status.address"></span>
+
+<h3 id="field-address"><code>address</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> or <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+
+#### address Examples
+
+<div class="field-examples" data-field-example="field-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:status?address=%3Caddress%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "address": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cli-collection-enabled">
+<span id="cli-collection-enabled"></span><span id="discovery-status-cli-collection-enabled"></span><span id="discovery:status.cli_collection_enabled"></span>
+
+<h3 id="field-cli-collection-enabled"><code>cli_collection_enabled</code></h3>
+
+<p>Indicates if CLI collection is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The cli_collection_enabled cannot be updated.</p>
+<p>cli_collection_enabled cannot be written.</p></div>
+
+#### cli_collection_enabled Examples
+
+<div class="field-examples" data-field-example="field-cli-collection-enabled">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "cli_collection_enabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cli-credential-info">
+<span id="cli-credential-info"></span><span id="discovery-status-cli-credential-info"></span><span id="discovery:status.cli_credential_info"></span>
+
+<h3 id="field-cli-credential-info"><code>cli_credential_info</code></h3>
+
+<p>The CLI credential status information of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Status information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The cli_credential_info cannot be updated.</p>
+<p>cli_credential_info cannot be written.</p></div>
+
+#### cli_credential_info Examples
+
+<div class="field-examples" data-field-example="field-cli-credential-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "cli_credential_info": {"value":"<cli_credential_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-existence-info">
+<span id="existence-info"></span><span id="discovery-status-existence-info"></span><span id="discovery:status.existence_info"></span>
+
+<h3 id="field-existence-info"><code>existence_info</code></h3>
+
+<p>The existence status information of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Status information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The existence_info cannot be updated.</p>
+<p>existence_info cannot be written.</p></div>
+
+#### existence_info Examples
+
+<div class="field-examples" data-field-example="field-existence-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "existence_info": {"value":"<existence_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-fingerprint-enabled">
+<span id="fingerprint-enabled"></span><span id="discovery-status-fingerprint-enabled"></span><span id="discovery:status.fingerprint_enabled"></span>
+
+<h3 id="field-fingerprint-enabled"><code>fingerprint_enabled</code></h3>
+
+<p>Indicates if DHCP finterprinting is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The fingerprint_enabled cannot be updated.</p>
+<p>fingerprint_enabled cannot be written.</p></div>
+
+#### fingerprint_enabled Examples
+
+<div class="field-examples" data-field-example="field-fingerprint-enabled">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "fingerprint_enabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-fingerprint-info">
+<span id="fingerprint-info"></span><span id="discovery-status-fingerprint-info"></span><span id="discovery:status.fingerprint_info"></span>
+
+<h3 id="field-fingerprint-info"><code>fingerprint_info</code></h3>
+
+<p>This DHCP finterprinting status information of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Status information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The fingerprint_info cannot be updated.</p>
+<p>fingerprint_info cannot be written.</p></div>
+
+#### fingerprint_info Examples
+
+<div class="field-examples" data-field-example="field-fingerprint-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "fingerprint_info": {"value":"<fingerprint_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-first-seen">
+<span id="first-seen"></span><span id="discovery-status-first-seen"></span><span id="discovery:status.first_seen"></span>
+
+<h3 id="field-first-seen"><code>first_seen</code></h3>
+
+<p>The timestamp when the device was first discovered.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The first_seen cannot be updated.</p>
+<p>first_seen cannot be written.</p></div>
+
+#### first_seen Examples
+
+<div class="field-examples" data-field-example="field-first-seen">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "first_seen": "<first_seen>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-action">
+<span id="last-action"></span><span id="discovery-status-last-action"></span><span id="discovery:status.last_action"></span>
+
+<h3 id="field-last-action"><code>last_action</code></h3>
+
+<p>The timestamp of the last detected interface property change.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_action cannot be updated.</p>
+<p>last_action cannot be written.</p></div>
+
+#### last_action Examples
+
+<div class="field-examples" data-field-example="field-last-action">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "last_action": "<last_action>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-seen">
+<span id="last-seen"></span><span id="discovery-status-last-seen"></span><span id="discovery:status.last_seen"></span>
+
+<h3 id="field-last-seen"><code>last_seen</code></h3>
+
+<p>The timestamp when the device was last discovered.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_seen cannot be updated.</p>
+<p>last_seen cannot be written.</p></div>
+
+#### last_seen Examples
+
+<div class="field-examples" data-field-example="field-last-seen">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "last_seen": "<last_seen>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-timestamp">
+<span id="last-timestamp"></span><span id="discovery-status-last-timestamp"></span><span id="discovery:status.last_timestamp"></span>
+
+<h3 id="field-last-timestamp"><code>last_timestamp</code></h3>
+
+<p>The timestamp of the last executed action for the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_timestamp cannot be updated.</p>
+<p>last_timestamp cannot be written.</p></div>
+
+#### last_timestamp Examples
+
+<div class="field-examples" data-field-example="field-last-timestamp">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "last_timestamp": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="discovery-status-name"></span><span id="discovery:status.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:status?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="discovery-status-network-view"></span><span id="discovery:status.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>The name of the network view in which this device resides.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:status?network_view=%3Cnetwork_view%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-reachable-info">
+<span id="reachable-info"></span><span id="discovery-status-reachable-info"></span><span id="discovery:status.reachable_info"></span>
+
+<h3 id="field-reachable-info"><code>reachable_info</code></h3>
+
+<p>The reachable status information of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Status information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The reachable_info cannot be updated.</p>
+<p>reachable_info cannot be written.</p></div>
+
+#### reachable_info Examples
+
+<div class="field-examples" data-field-example="field-reachable-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "reachable_info": {"value":"<reachable_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sdn-collection-enabled">
+<span id="sdn-collection-enabled"></span><span id="discovery-status-sdn-collection-enabled"></span><span id="discovery:status.sdn_collection_enabled"></span>
+
+<h3 id="field-sdn-collection-enabled"><code>sdn_collection_enabled</code></h3>
+
+<p>Indicate whether SDN collection enabled for the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The sdn_collection_enabled cannot be updated.</p>
+<p>sdn_collection_enabled cannot be written.</p></div>
+
+#### sdn_collection_enabled Examples
+
+<div class="field-examples" data-field-example="field-sdn-collection-enabled">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "sdn_collection_enabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sdn-collection-info">
+<span id="sdn-collection-info"></span><span id="discovery-status-sdn-collection-info"></span><span id="discovery:status.sdn_collection_info"></span>
+
+<h3 id="field-sdn-collection-info"><code>sdn_collection_info</code></h3>
+
+<p>Device SDN collection status information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Status information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The sdn_collection_info cannot be updated.</p>
+<p>sdn_collection_info cannot be written.</p></div>
+
+#### sdn_collection_info Examples
+
+<div class="field-examples" data-field-example="field-sdn-collection-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "sdn_collection_info": {"value":"<sdn_collection_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmp-collection-enabled">
+<span id="snmp-collection-enabled"></span><span id="discovery-status-snmp-collection-enabled"></span><span id="discovery:status.snmp_collection_enabled"></span>
+
+<h3 id="field-snmp-collection-enabled"><code>snmp_collection_enabled</code></h3>
+
+<p>Indicates if SNMP collection is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The snmp_collection_enabled cannot be updated.</p>
+<p>snmp_collection_enabled cannot be written.</p></div>
+
+#### snmp_collection_enabled Examples
+
+<div class="field-examples" data-field-example="field-snmp-collection-enabled">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "snmp_collection_enabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmp-collection-info">
+<span id="snmp-collection-info"></span><span id="discovery-status-snmp-collection-info"></span><span id="discovery:status.snmp_collection_info"></span>
+
+<h3 id="field-snmp-collection-info"><code>snmp_collection_info</code></h3>
+
+<p>The SNMP collection status information of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Status information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The snmp_collection_info cannot be updated.</p>
+<p>snmp_collection_info cannot be written.</p></div>
+
+#### snmp_collection_info Examples
+
+<div class="field-examples" data-field-example="field-snmp-collection-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "snmp_collection_info": {"value":"<snmp_collection_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmp-credential-info">
+<span id="snmp-credential-info"></span><span id="discovery-status-snmp-credential-info"></span><span id="discovery:status.snmp_credential_info"></span>
+
+<h3 id="field-snmp-credential-info"><code>snmp_credential_info</code></h3>
+
+<p>The SNMP credential status information of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Status information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The snmp_credential_info cannot be updated.</p>
+<p>snmp_credential_info cannot be written.</p></div>
+
+#### snmp_credential_info Examples
+
+<div class="field-examples" data-field-example="field-snmp-credential-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "snmp_credential_info": {"value":"<snmp_credential_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="discovery-status-status"></span><span id="discovery:status.status"></span>
+
+<h3 id="field-status"><code>status</code></h3>
+
+<p>The overall status of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ERROR NOT_REACHABLE OK |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status is part of the base object.</p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+
+#### status Examples
+
+<div class="field-examples" data-field-example="field-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "status": "<status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="discovery-status-type"></span><span id="discovery:status.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>The type of device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:status/<object-reference>",
+  "type": "<type>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-69-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-69-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-69-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-69-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-69-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-69-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-69-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-69-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-96-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-96-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-96-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-96-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-96-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-96-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-96-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-96-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-69-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-69-curl-tab" data-language="curl">
+<div id="tabs-96-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +1014,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:status?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:status?_return_fields=address%2Cname%2Cnetwork_view%2Cstatus&_max_results=25"
 ```
 
 </div>
-<div id="tabs-69-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-69-python-tab" data-language="python">
+<div id="tabs-96-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +1029,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/discovery:status"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "address,name,network_view,status", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +1043,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-69-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-69-bash-tab" data-language="bash">
+<div id="tabs-96-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +1056,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:status?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:status?_return_fields=address%2Cname%2Cnetwork_view%2Cstatus&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-69-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-69-powershell-tab" data-language="powershell">
+<div id="tabs-96-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-96-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +1070,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/discovery:status?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/discovery:status?_return_fields=address%2Cname%2Cnetwork_view%2Cstatus&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +1084,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "discovery:status/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "address": "192.0.2.10"
   }
 ]
 ```
@@ -154,382 +1123,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="discovery-status-discovery-status-object">
-
+<h1>discovery:status : Discovery Status object.</h1>
 <p>The discovery status of discovered data</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>This object does not support references.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>address, name, network_view, status</strong>.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.address">
-address</dt>
-<dd></dd></dl>
 
-<p>The <a href="/reference/glossary/">IPv4 Address</a> or <a href="/reference/glossary/">IPv6 Address</a> of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The address is part of the base object.</p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="cli-collection-enabled">
-<h3>cli_collection_enabled</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.cli_collection_enabled">
-cli_collection_enabled</dt>
-<dd></dd></dl>
 
-<p>Indicates if CLI collection is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cli_collection_enabled cannot be updated.</p>
-<p>cli_collection_enabled cannot be written.</p>
-</section>
-<section id="cli-credential-info">
-<h3>cli_credential_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.cli_credential_info">
-cli_credential_info</dt>
-<dd></dd></dl>
 
-<p>The CLI credential status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cli_credential_info cannot be updated.</p>
-<p>cli_credential_info cannot be written.</p>
-</section>
-<section id="existence-info">
-<h3>existence_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.existence_info">
-existence_info</dt>
-<dd></dd></dl>
-
-<p>The existence status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The existence_info cannot be updated.</p>
-<p>existence_info cannot be written.</p>
-</section>
-<section id="fingerprint-enabled">
-<h3>fingerprint_enabled</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.fingerprint_enabled">
-fingerprint_enabled</dt>
-<dd></dd></dl>
-
-<p>Indicates if DHCP finterprinting is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The fingerprint_enabled cannot be updated.</p>
-<p>fingerprint_enabled cannot be written.</p>
-</section>
-<section id="fingerprint-info">
-<h3>fingerprint_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.fingerprint_info">
-fingerprint_info</dt>
-<dd></dd></dl>
-
-<p>This DHCP finterprinting status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The fingerprint_info cannot be updated.</p>
-<p>fingerprint_info cannot be written.</p>
-</section>
-<section id="first-seen">
-<h3>first_seen</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.first_seen">
-first_seen</dt>
-<dd></dd></dl>
-
-<p>The timestamp when the device was first discovered.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The first_seen cannot be updated.</p>
-<p>first_seen cannot be written.</p>
-</section>
-<section id="last-action">
-<h3>last_action</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.last_action">
-last_action</dt>
-<dd></dd></dl>
-
-<p>The timestamp of the last detected interface property change.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_action cannot be updated.</p>
-<p>last_action cannot be written.</p>
-</section>
-<section id="last-seen">
-<h3>last_seen</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.last_seen">
-last_seen</dt>
-<dd></dd></dl>
-
-<p>The timestamp when the device was last discovered.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_seen cannot be updated.</p>
-<p>last_seen cannot be written.</p>
-</section>
-<section id="last-timestamp">
-<h3>last_timestamp</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.last_timestamp">
-last_timestamp</dt>
-<dd></dd></dl>
-
-<p>The timestamp of the last executed action for the device.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_timestamp cannot be updated.</p>
-<p>last_timestamp cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.network_view">
-network_view</dt>
-<dd></dd></dl>
-
-<p>The name of the network view in which this device resides.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network_view is part of the base object.</p>
-<p>The network_view cannot be updated.</p>
-<p>network_view cannot be written.</p>
-</section>
-<section id="reachable-info">
-<h3>reachable_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.reachable_info">
-reachable_info</dt>
-<dd></dd></dl>
-
-<p>The reachable status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The reachable_info cannot be updated.</p>
-<p>reachable_info cannot be written.</p>
-</section>
-<section id="sdn-collection-enabled">
-<h3>sdn_collection_enabled</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.sdn_collection_enabled">
-sdn_collection_enabled</dt>
-<dd></dd></dl>
-
-<p>Indicate whether SDN collection enabled for the device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The sdn_collection_enabled cannot be updated.</p>
-<p>sdn_collection_enabled cannot be written.</p>
-</section>
-<section id="sdn-collection-info">
-<h3>sdn_collection_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.sdn_collection_info">
-sdn_collection_info</dt>
-<dd></dd></dl>
-
-<p>Device SDN collection status information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The sdn_collection_info cannot be updated.</p>
-<p>sdn_collection_info cannot be written.</p>
-</section>
-<section id="snmp-collection-enabled">
-<h3>snmp_collection_enabled</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.snmp_collection_enabled">
-snmp_collection_enabled</dt>
-<dd></dd></dl>
-
-<p>Indicates if SNMP collection is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The snmp_collection_enabled cannot be updated.</p>
-<p>snmp_collection_enabled cannot be written.</p>
-</section>
-<section id="snmp-collection-info">
-<h3>snmp_collection_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.snmp_collection_info">
-snmp_collection_info</dt>
-<dd></dd></dl>
-
-<p>The SNMP collection status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The snmp_collection_info cannot be updated.</p>
-<p>snmp_collection_info cannot be written.</p>
-</section>
-<section id="snmp-credential-info">
-<h3>snmp_credential_info</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.snmp_credential_info">
-snmp_credential_info</dt>
-<dd></dd></dl>
-
-<p>The SNMP credential status information of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Status information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The snmp_credential_info cannot be updated.</p>
-<p>snmp_credential_info cannot be written.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.status">
-status</dt>
-<dd></dd></dl>
-
-<p>The overall status of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ERROR</p></li>
-<li><p>NOT_REACHABLE</p></li>
-<li><p>OK</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status is part of the base object.</p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="discovery:status.type">
-type</dt>
-<dd></dd></dl>
-
-<p>The type of device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The type cannot be updated.</p>
-<p>type cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -693,5 +1295,4 @@ type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

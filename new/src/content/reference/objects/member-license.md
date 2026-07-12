@@ -8,19 +8,21 @@ sourcePath: "objects/member.license.html"
 permalink: "/reference/objects/member-license/index.html"
 ---
 
+<span id="module-member:license"></span><span id="member-license-member-license-object"></span>
+
 ## Purpose
 
 This object represents the member license.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/member:license` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/member:license` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/member:license` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,460 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to member:license are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Member License object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Type of license e.g. DNS, DHCP.</p></li>
+<li><p>Kind of license - Static/Dynamic.</p></li>
+</ul>
+</blockquote>
+<p>Example: member:license/b25lLnByb2R1Y3RfbGljZW5zZSQwLGRoY3AsMA:DHCP/Static</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`expiration_status`](#field-expiration-status) | String. Valid values are: DELETED EXPIRED EXPIRING_SOON EXPIRING_VERY_SOON NOT_EXPIRED PERMANENT | Optional/conditional | Yes | No | No |
+| [`expiry_date`](#field-expiry-date) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`hwid`](#field-hwid) | String. | Optional/conditional | Yes | No | Yes |
+| [`key`](#field-key) | String. | Optional/conditional | Yes | No | Yes |
+| [`kind`](#field-kind) | String. Valid values are: Dynamic Gridwide Payg Static | Optional/conditional | Yes | No | Yes |
+| [`limit`](#field-limit) | String. | Optional/conditional | Yes | No | Yes |
+| [`limit_context`](#field-limit-context) | String. Valid values are: LEASES MODEL NONE TIER | Optional/conditional | Yes | No | No |
+| [`type`](#field-type) | String. Valid values are: ANYCAST CLOUD CLOUD_API DCA DDI_TRIAL DHCP DISCOVERY DNS DNSQRW DNS_CACHE_ACCEL DTC FIREEYE FLEX_GRID_ACTIVATION FLEX_GRID_ACTIVATION_MS FREQ_CONTROL GRID GRID_MAINTENANCE IPAM IPAM_FREEWARE LDAP LOAD_BALANCER MGM MSMGMT NIOS NIOS_MAINTENANCE NTP OEM QRD REPORTING REPORTING_SUB RPZ SECURITY_ECOSYSTEM SW_TP TAE TFTP THREAT_INSIGHT TP TP_SUB VNIOS | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-expiration-status">
+<span id="expiration-status"></span><span id="member-license-expiration-status"></span><span id="member:license.expiration_status"></span>
+
+<h3 id="field-expiration-status"><code>expiration_status</code></h3>
+
+<p>The license expiration status.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DELETED EXPIRED EXPIRING_SOON EXPIRING_VERY_SOON NOT_EXPIRED PERMANENT |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The expiration_status cannot be updated.</p>
+<p>expiration_status cannot be written.</p></div>
+
+#### expiration_status Examples
+
+<div class="field-examples" data-field-example="field-expiration-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "member:license/<object-reference>",
+  "expiration_status": "<expiration_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-expiry-date">
+<span id="expiry-date"></span><span id="member-license-expiry-date"></span><span id="member:license.expiry_date"></span>
+
+<h3 id="field-expiry-date"><code>expiry_date</code></h3>
+
+<p>The expiration timestamp of the license.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The expiry_date cannot be updated.</p>
+<p>expiry_date cannot be written.</p></div>
+
+#### expiry_date Examples
+
+<div class="field-examples" data-field-example="field-expiry-date">
+
+Response field example:
+
+```json
+{
+  "_ref": "member:license/<object-reference>",
+  "expiry_date": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-hwid">
+<span id="hwid"></span><span id="member-license-hwid"></span><span id="member:license.hwid"></span>
+
+<h3 id="field-hwid"><code>hwid</code></h3>
+
+<p>The hardware ID of the physical node on which
+the license is installed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The hwid cannot be updated.</p>
+<p>hwid cannot be written.</p></div>
+
+#### hwid Examples
+
+<div class="field-examples" data-field-example="field-hwid">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/member:license?hwid=%3Chwid%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "member:license/<object-reference>",
+  "hwid": "<hwid>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-key">
+<span id="key"></span><span id="member-license-key"></span><span id="member:license.key"></span>
+
+<h3 id="field-key"><code>key</code></h3>
+
+<p>License string.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The key cannot be updated.</p>
+<p>key cannot be written.</p></div>
+
+#### key Examples
+
+<div class="field-examples" data-field-example="field-key">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/member:license?key=%3Ckey%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "member:license/<object-reference>",
+  "key": "<key>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-kind">
+<span id="kind"></span><span id="member-license-kind"></span><span id="member:license.kind"></span>
+
+<h3 id="field-kind"><code>kind</code></h3>
+
+<p>The overall type of license: static or dynamic.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: Dynamic Gridwide Payg Static |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The kind cannot be updated.</p>
+<p>kind cannot be written.</p></div>
+
+#### kind Examples
+
+<div class="field-examples" data-field-example="field-kind">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/member:license?kind=%3Ckind%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "member:license/<object-reference>",
+  "kind": "<kind>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-limit">
+<span id="limit"></span><span id="member-license-limit"></span><span id="member:license.limit"></span>
+
+<h3 id="field-limit"><code>limit</code></h3>
+
+<p>The license limit value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The limit cannot be updated.</p>
+<p>limit cannot be written.</p></div>
+
+#### limit Examples
+
+<div class="field-examples" data-field-example="field-limit">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/member:license?limit=%3Climit%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "member:license/<object-reference>",
+  "limit": "<limit>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-limit-context">
+<span id="limit-context"></span><span id="member-license-limit-context"></span><span id="member:license.limit_context"></span>
+
+<h3 id="field-limit-context"><code>limit_context</code></h3>
+
+<p>The license limit context.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: LEASES MODEL NONE TIER |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The limit_context cannot be updated.</p>
+<p>limit_context cannot be written.</p></div>
+
+#### limit_context Examples
+
+<div class="field-examples" data-field-example="field-limit-context">
+
+Response field example:
+
+```json
+{
+  "_ref": "member:license/<object-reference>",
+  "limit_context": "<limit_context>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="member-license-type"></span><span id="member:license.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>The license type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ANYCAST CLOUD CLOUD_API DCA DDI_TRIAL DHCP DISCOVERY DNS DNSQRW DNS_CACHE_ACCEL DTC FIREEYE FLEX_GRID_ACTIVATION FLEX_GRID_ACTIVATION_MS FREQ_CONTROL GRID GRID_MAINTENANCE IPAM IPAM_FREEWARE LDAP LOAD_BALANCER MGM MSMGMT NIOS NIOS_MAINTENANCE NTP OEM QRD REPORTING REPORTING_SUB RPZ SECURITY_ECOSYSTEM SW_TP TAE TFTP THREAT_INSIGHT TP TP_SUB VNIOS |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/member:license?type=%3Ctype%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "member:license/<object-reference>",
+  "type": "<type>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-217-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-217-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-217-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-217-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-217-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-217-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-217-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-217-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-308-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-308-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-308-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-308-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-308-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-308-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-308-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-308-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-217-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-curl-tab" data-language="curl">
+<div id="tabs-308-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +497,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/member:license?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/member:license?_return_fields=type&_max_results=25"
 ```
 
 </div>
-<div id="tabs-217-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-python-tab" data-language="python">
+<div id="tabs-308-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +512,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/member:license"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "type", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +526,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-217-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-bash-tab" data-language="bash">
+<div id="tabs-308-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +539,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/member:license?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/member:license?_return_fields=type&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-217-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-217-powershell-tab" data-language="powershell">
+<div id="tabs-308-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-308-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +553,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/member:license?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/member:license?_return_fields=type&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +567,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "member:license/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "expiration_status": "<expiration_status>"
   }
 ]
 ```
@@ -154,262 +606,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="member-license-member-license-object">
-
+<h1>member:license : Member License object.</h1>
 <p>This object represents the member license.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to member:license are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Member License object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Type of license e.g. DNS, DHCP.</p></li>
-<li><p>Kind of license - Static/Dynamic.</p></li>
-</ul>
-</blockquote>
-<p>Example: member:license/b25lLnByb2R1Y3RfbGljZW5zZSQwLGRoY3AsMA:DHCP/Static</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>type</strong>.</p>
-<section id="expiration-status">
-<h3>expiration_status</h3>
-<dl class="wapi attribute">
-<dt id="member:license.expiration_status">
-expiration_status</dt>
-<dd></dd></dl>
 
-<p>The license expiration status.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DELETED</p></li>
-<li><p>EXPIRED</p></li>
-<li><p>EXPIRING_SOON</p></li>
-<li><p>EXPIRING_VERY_SOON</p></li>
-<li><p>NOT_EXPIRED</p></li>
-<li><p>PERMANENT</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The expiration_status cannot be updated.</p>
-<p>expiration_status cannot be written.</p>
-</section>
-<section id="expiry-date">
-<h3>expiry_date</h3>
-<dl class="wapi attribute">
-<dt id="member:license.expiry_date">
-expiry_date</dt>
-<dd></dd></dl>
 
-<p>The expiration timestamp of the license.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The expiry_date cannot be updated.</p>
-<p>expiry_date cannot be written.</p>
-</section>
-<section id="hwid">
-<h3>hwid</h3>
-<dl class="wapi attribute">
-<dt id="member:license.hwid">
-hwid</dt>
-<dd></dd></dl>
 
-<p>The hardware ID of the physical node on which
-the license is installed.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The hwid cannot be updated.</p>
-<p>hwid cannot be written.</p>
-</section>
-<section id="key">
-<h3>key</h3>
-<dl class="wapi attribute">
-<dt id="member:license.key">
-key</dt>
-<dd></dd></dl>
-
-<p>License string.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The key cannot be updated.</p>
-<p>key cannot be written.</p>
-</section>
-<section id="kind">
-<h3>kind</h3>
-<dl class="wapi attribute">
-<dt id="member:license.kind">
-kind</dt>
-<dd></dd></dl>
-
-<p>The overall type of license: static or dynamic.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>Dynamic</p></li>
-<li><p>Gridwide</p></li>
-<li><p>Payg</p></li>
-<li><p>Static</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The kind cannot be updated.</p>
-<p>kind cannot be written.</p>
-</section>
-<section id="limit">
-<h3>limit</h3>
-<dl class="wapi attribute">
-<dt id="member:license.limit">
-limit</dt>
-<dd></dd></dl>
-
-<p>The license limit value.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The limit cannot be updated.</p>
-<p>limit cannot be written.</p>
-</section>
-<section id="limit-context">
-<h3>limit_context</h3>
-<dl class="wapi attribute">
-<dt id="member:license.limit_context">
-limit_context</dt>
-<dd></dd></dl>
-
-<p>The license limit context.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>LEASES</p></li>
-<li><p>MODEL</p></li>
-<li><p>NONE</p></li>
-<li><p>TIER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The limit_context cannot be updated.</p>
-<p>limit_context cannot be written.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="member:license.type">
-type</dt>
-<dd></dd></dl>
-
-<p>The license type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ANYCAST</p></li>
-<li><p>CLOUD</p></li>
-<li><p>CLOUD_API</p></li>
-<li><p>DCA</p></li>
-<li><p>DDI_TRIAL</p></li>
-<li><p>DHCP</p></li>
-<li><p>DISCOVERY</p></li>
-<li><p>DNS</p></li>
-<li><p>DNSQRW</p></li>
-<li><p>DNS_CACHE_ACCEL</p></li>
-<li><p>DTC</p></li>
-<li><p>FIREEYE</p></li>
-<li><p>FLEX_GRID_ACTIVATION</p></li>
-<li><p>FLEX_GRID_ACTIVATION_MS</p></li>
-<li><p>FREQ_CONTROL</p></li>
-<li><p>GRID</p></li>
-<li><p>GRID_MAINTENANCE</p></li>
-<li><p>IPAM</p></li>
-<li><p>IPAM_FREEWARE</p></li>
-<li><p>LDAP</p></li>
-<li><p>LOAD_BALANCER</p></li>
-<li><p>MGM</p></li>
-<li><p>MSMGMT</p></li>
-<li><p>NIOS</p></li>
-<li><p>NIOS_MAINTENANCE</p></li>
-<li><p>NTP</p></li>
-<li><p>OEM</p></li>
-<li><p>QRD</p></li>
-<li><p>REPORTING</p></li>
-<li><p>REPORTING_SUB</p></li>
-<li><p>RPZ</p></li>
-<li><p>SECURITY_ECOSYSTEM</p></li>
-<li><p>SW_TP</p></li>
-<li><p>TAE</p></li>
-<li><p>TFTP</p></li>
-<li><p>THREAT_INSIGHT</p></li>
-<li><p>TP</p></li>
-<li><p>TP_SUB</p></li>
-<li><p>VNIOS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The type is part of the base object.</p>
-<p>The type cannot be updated.</p>
-<p>type cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -489,5 +694,4 @@ type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

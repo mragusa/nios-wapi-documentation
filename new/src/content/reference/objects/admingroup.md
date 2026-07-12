@@ -8,19 +8,23 @@ sourcePath: "objects/admingroup.html"
 permalink: "/reference/objects/admingroup/index.html"
 ---
 
+<span id="module-admingroup"></span><span id="admingroup-admin-group-object"></span>
+
 ## Purpose
 
 An Admin Group object creates and manages a local admin group on the Infoblox appliance. The privileges and properties that are set for the group apply to all the admin accounts that are assigned to the group.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/admingroup` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/admingroup` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/admingroup` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/admingroup` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,288 +36,146 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
 
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-8-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-8-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-8-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-8-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-8-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-8-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-8-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-8-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-8-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-curl-tab" data-language="curl">
+## Object References
 
-```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+<p>References to admingroup are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/admingroup?_return_fields%2B=comment&_max_results=25"
-```
+## Restrictions
 
-</div>
-<div id="tabs-8-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-python-tab" data-language="python">
-
-```python
-import os
-import requests
-
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
-
-url = f"https://{host}/wapi/v2.13.7/admingroup"
-params = {"_return_fields+": "comment", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
-
-</div>
-<div id="tabs-8-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/admingroup?_return_fields%2B=comment&_max_results=25")
-
-printf '%s\n' "$response"
-```
-
-</div>
-<div id="tabs-8-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-8-powershell-tab" data-language="powershell">
-
-```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
-$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
-
-$Uri = "https://$HostName/wapi/v2.13.7/admingroup?_return_fields%2B=comment&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
-```
-
-</div>
-</div>
-
-## Create Example
-
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-9-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-9-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-9-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-9-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-9-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-9-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-curl-tab" data-language="curl">
-
-```bash
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Content-Type: application/json" \
-  --header "Accept: application/json" \
-  --request POST \
-  --data '{   "name": "<name>" }' \
-  "https://${WAPI_HOST}/wapi/v2.13.7/admingroup"
-```
-
-</div>
-<div id="tabs-9-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-python-tab" data-language="python">
-
-```python
-import os
-import requests
-
-payload = {
-  "name": "<name>"
-}
-
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/admingroup",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
-
-</div>
-<div id="tabs-9-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-payload='{   "name": "<name>" }'
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Content-Type: application/json" \
-  --request POST \
-  --data "$payload" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/admingroup"
-```
-
-</div>
-<div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell">
-
-```powershell
-$Body = @'
-{
-  "name": "<name>"
-}
-'@
-
-$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/admingroup"
-$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
-
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
-```
-
-</div>
-</div>
-
-## Success Response
-
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
-
-```json
-[
-  {
-    "_ref": "admingroup/<object-reference>",
-    "comment": "Example object returned by WAPI"
-  }
-]
-```
-
-## Error Guidance
-
-| Status | Common Cause | Action |
-|---|---|---|
-| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
-| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
-| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
-| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
-| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
-
-## Pagination, Filtering, And Return Fields
-
-Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
-
-## Object Reference Handling
-
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
-
-## Migrated Reference
-
-<section id="admingroup-admin-group-object">
-
-<p>An Admin Group object creates and manages a local admin group
-on the Infoblox appliance. The privileges and properties
-that are set for the group apply to all the admin accounts
-that are assigned to the group.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to admingroup are <a href="/getting-started/overview/">object references</a>.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Scheduling</p></li>
 <li><p>CSV export</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="access-method">
-<h3>access_method</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.access_method">
-access_method</dt>
-<dd></dd></dl>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`access_method`](#field-access-method) | Enum values array. Valid values are: API CLI CLOUD_API GUI TAXII | Optional/conditional | Yes | Yes | No |
+| [`admin_set_commands`](#field-admin-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`admin_show_commands`](#field-admin-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`admin_toplevel_commands`](#field-admin-toplevel-commands) | A/An Toplevel commands struct. | Optional/conditional | Yes | Yes | No |
+| [`cloud_set_commands`](#field-cloud-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`cloud_show_commands`](#field-cloud-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`database_set_commands`](#field-database-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`database_show_commands`](#field-database-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`dhcp_set_commands`](#field-dhcp-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`dhcp_show_commands`](#field-dhcp-show-commands) | A/An show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`disable_concurrent_login`](#field-disable-concurrent-login) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dns_set_commands`](#field-dns-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_show_commands`](#field-dns-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`dns_toplevel_commands`](#field-dns-toplevel-commands) | A/An Toplevel commands struct. | Optional/conditional | Yes | Yes | No |
+| [`docker_set_commands`](#field-docker-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`docker_show_commands`](#field-docker-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`email_addresses`](#field-email-addresses) | String array. | Optional/conditional | Yes | Yes | No |
+| [`enable_restricted_user_access`](#field-enable-restricted-user-access) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`grid_set_commands`](#field-grid-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`grid_show_commands`](#field-grid-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`inactivity_lockout_setting`](#field-inactivity-lockout-setting) | A/An Inactivity Lockout settings struct. | Optional/conditional | Yes | Yes | No |
+| [`licensing_set_commands`](#field-licensing-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`licensing_show_commands`](#field-licensing-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`lockout_setting`](#field-lockout-setting) | A/An lockout_setting struct. | Optional/conditional | Yes | Yes | No |
+| [`machine_control_toplevel_commands`](#field-machine-control-toplevel-commands) | A/An Toplevel commands struct. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`networking_set_commands`](#field-networking-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`networking_show_commands`](#field-networking-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`password_setting`](#field-password-setting) | A/An Password settings struct. | Optional/conditional | Yes | Yes | No |
+| [`roles`](#field-roles) | String array. | Optional/conditional | Yes | Yes | Yes |
+| [`saml_setting`](#field-saml-setting) | A/An SAML settings struct. | Optional/conditional | Yes | Yes | No |
+| [`security_set_commands`](#field-security-set-commands) | A/An Set commands struct. | Optional/conditional | Yes | Yes | No |
+| [`security_show_commands`](#field-security-show-commands) | A/An Show commands struct. | Optional/conditional | Yes | Yes | No |
+| [`superuser`](#field-superuser) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`trouble_shooting_toplevel_commands`](#field-trouble-shooting-toplevel-commands) | A/An Toplevel commands struct. | Optional/conditional | Yes | Yes | No |
+| [`use_account_inactivity_lockout_enable`](#field-use-account-inactivity-lockout-enable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_disable_concurrent_login`](#field-use-disable-concurrent-login) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_lockout_setting`](#field-use-lockout-setting) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_password_setting`](#field-use-password-setting) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`user_access`](#field-user-access) | A/An Address ac struct array. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-access-method">
+<span id="access-method"></span><span id="admingroup-access-method"></span><span id="admingroup.access_method"></span>
+
+<h3 id="field-access-method"><code>access_method</code></h3>
 
 <p>Access methods specify whether an admin group can use the GUI and
 the API to access the appliance or to send Taxii messages to the
 appliance. Note that API includes both the
 Perl API and RESTful API.</p>
-<p><strong>Type</strong></p>
-<p>Enum values array.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>API</p></li>
-<li><p>CLI</p></li>
-<li><p>CLOUD_API</p></li>
-<li><p>GUI</p></li>
-<li><p>TAXII</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>[‘GUI’, ‘API’, ‘TAXII’, ‘CLI’]</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Enum values array. Valid values are: API CLI CLOUD_API GUI TAXII |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | [‘GUI’, ‘API’, ‘TAXII’, ‘CLI’] |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>[‘GUI’, ‘API’, ‘TAXII’, ‘CLI’]</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### access_method Examples
+
+<div class="field-examples" data-field-example="field-access-method">
+
+Request body example:
+
+```json
+{
+  "access_method": ["<access_method>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "access_method": ["<access_method>"]
+}
+```
+
+</div>
+
 </section>
-<section id="admin-set-commands">
-<h3>admin_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.admin_set_commands">
-admin_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-admin-set-commands">
+<span id="admin-set-commands"></span><span id="admingroup-admin-set-commands"></span><span id="admingroup.admin_set_commands"></span>
+
+<h3 id="field-admin-set-commands"><code>admin_set_commands</code></h3>
 
 <p>Admin set commands for the admin command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_admin_group_acl&#39;: False,
 &#39;set_analytics_database_dump&#39;: False,
@@ -353,21 +215,57 @@ admin_set_commands</dt>
 &#39;set_transfer_reporting_data&#39;: False,
 &#39;set_transfer_supportbundle&#39;: False,
 &#39;set_wred&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### admin_set_commands Examples
+
+<div class="field-examples" data-field-example="field-admin-set-commands">
+
+Request body example:
+
+```json
+{
+  "admin_set_commands": {"value":"<admin_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "admin_set_commands": {"value":"<admin_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="admin-show-commands">
-<h3>admin_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.admin_show_commands">
-admin_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-admin-show-commands">
+<span id="admin-show-commands"></span><span id="admingroup-admin-show-commands"></span><span id="admingroup.admin_show_commands"></span>
+
+<h3 id="field-admin-show-commands"><code>admin_show_commands</code></h3>
 
 <p>Admin show commands for the admin command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_admin_group_acl&#39;: False,
 &#39;show_analytics_database_dumps&#39;: False,
@@ -414,21 +312,57 @@ admin_show_commands</dt>
 &#39;show_version&#39;: False,
 &#39;show_wred_stats&#39;: False,
 &#39;show_wred_status&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### admin_show_commands Examples
+
+<div class="field-examples" data-field-example="field-admin-show-commands">
+
+Request body example:
+
+```json
+{
+  "admin_show_commands": {"value":"<admin_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "admin_show_commands": {"value":"<admin_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="admin-toplevel-commands">
-<h3>admin_toplevel_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.admin_toplevel_commands">
-admin_toplevel_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-admin-toplevel-commands">
+<span id="admin-toplevel-commands"></span><span id="admingroup-admin-toplevel-commands"></span><span id="admingroup.admin_toplevel_commands"></span>
+
+<h3 id="field-admin-toplevel-commands"><code>admin_toplevel_commands</code></h3>
 
 <p>Admin_toplevel commands for the admin command group</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Toplevel commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Toplevel commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;iostat&#39;: False,
 &#39;netstat&#39;: False,
@@ -438,79 +372,229 @@ admin_toplevel_commands</dt>
 &#39;synctime&#39;: False,
 &#39;tcpdump&#39;: False,
 &#39;vmstat&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### admin_toplevel_commands Examples
+
+<div class="field-examples" data-field-example="field-admin-toplevel-commands">
+
+Request body example:
+
+```json
+{
+  "admin_toplevel_commands": {"value":"<admin_toplevel_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "admin_toplevel_commands": {"value":"<admin_toplevel_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="cloud-set-commands">
-<h3>cloud_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.cloud_set_commands">
-cloud_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-cloud-set-commands">
+<span id="cloud-set-commands"></span><span id="admingroup-cloud-set-commands"></span><span id="admingroup.cloud_set_commands"></span>
+
+<h3 id="field-cloud-set-commands"><code>cloud_set_commands</code></h3>
 
 <p>Cloud set commands for the cloud command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_cloud_services_portal&#39;: False,
 &#39;set_cloud_services_portal_force_refresh&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cloud_set_commands Examples
+
+<div class="field-examples" data-field-example="field-cloud-set-commands">
+
+Request body example:
+
+```json
+{
+  "cloud_set_commands": {"value":"<cloud_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "cloud_set_commands": {"value":"<cloud_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="cloud-show-commands">
-<h3>cloud_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.cloud_show_commands">
-cloud_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-cloud-show-commands">
+<span id="cloud-show-commands"></span><span id="admingroup-cloud-show-commands"></span><span id="admingroup.cloud_show_commands"></span>
+
+<h3 id="field-cloud-show-commands"><code>cloud_show_commands</code></h3>
 
 <p>Cloud show commands for admin group</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;show_cloud_services_portal&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cloud_show_commands Examples
+
+<div class="field-examples" data-field-example="field-cloud-show-commands">
+
+Request body example:
+
+```json
+{
+  "cloud_show_commands": {"value":"<cloud_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "cloud_show_commands": {"value":"<cloud_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.comment">
-comment</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="admingroup-comment"></span><span id="admingroup.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
 
 <p>Comment for the Admin Group; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
 <p>The field is available for search via</p>
 <ul>
 <li><p>‘~=’ (regular expression)</p></li>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/admingroup?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
 </section>
-<section id="database-set-commands">
-<h3>database_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.database_set_commands">
-database_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-database-set-commands">
+<span id="database-set-commands"></span><span id="admingroup-database-set-commands"></span><span id="admingroup.database_set_commands"></span>
+
+<h3 id="field-database-set-commands"><code>database_set_commands</code></h3>
 
 <p>Database show commands for admin group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_circ_txn_trace&#39;: False,
 &#39;set_database_transfer&#39;: False,
@@ -520,21 +604,57 @@ database_set_commands</dt>
 &#39;set_debug_tools&#39;: False,
 &#39;set_named_max_journal_size&#39;: False,
 &#39;set_txn_trace&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### database_set_commands Examples
+
+<div class="field-examples" data-field-example="field-database-set-commands">
+
+Request body example:
+
+```json
+{
+  "database_set_commands": {"value":"<database_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "database_set_commands": {"value":"<database_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="database-show-commands">
-<h3>database_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.database_show_commands">
-database_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-database-show-commands">
+<span id="database-show-commands"></span><span id="admingroup-database-show-commands"></span><span id="admingroup.database_show_commands"></span>
+
+<h3 id="field-database-show-commands"><code>database_show_commands</code></h3>
 
 <p>Database show commands for the database command</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_backup&#39;: False,
 &#39;show_database_transfer_status&#39;: False,
@@ -543,91 +663,273 @@ database_show_commands</dt>
 &#39;show_ibdbstat&#39;: False,
 &#39;show_named_max_journal_size&#39;: False,
 &#39;show_txn_trace&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### database_show_commands Examples
+
+<div class="field-examples" data-field-example="field-database-show-commands">
+
+Request body example:
+
+```json
+{
+  "database_show_commands": {"value":"<database_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "database_show_commands": {"value":"<database_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="dhcp-set-commands">
-<h3>dhcp_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dhcp_set_commands">
-dhcp_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dhcp-set-commands">
+<span id="dhcp-set-commands"></span><span id="admingroup-dhcp-set-commands"></span><span id="admingroup.dhcp_set_commands"></span>
+
+<h3 id="field-dhcp-set-commands"><code>dhcp_set_commands</code></h3>
 
 <p>Dhcp set commands for the dhcp command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_dhcpd_recv_sock_buf_size&#39;: False,
 &#39;set_log_txn_id&#39;: False,
 &#39;set_overload_bootp&#39;: False,
 &#39;set_regenerate_dhcp_updater_keys&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dhcp_set_commands Examples
+
+<div class="field-examples" data-field-example="field-dhcp-set-commands">
+
+Request body example:
+
+```json
+{
+  "dhcp_set_commands": {"value":"<dhcp_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "dhcp_set_commands": {"value":"<dhcp_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="dhcp-show-commands">
-<h3>dhcp_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dhcp_show_commands">
-dhcp_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dhcp-show-commands">
+<span id="dhcp-show-commands"></span><span id="admingroup-dhcp-show-commands"></span><span id="admingroup.dhcp_show_commands"></span>
+
+<h3 id="field-dhcp-show-commands"><code>dhcp_show_commands</code></h3>
 
 <p>Dhcp show commands for the dhcp command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_dhcpd_recv_sock_buf_size&#39;: False,
 &#39;show_log_txn_id&#39;: False,
 &#39;show_overload_bootp&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dhcp_show_commands Examples
+
+<div class="field-examples" data-field-example="field-dhcp-show-commands">
+
+Request body example:
+
+```json
+{
+  "dhcp_show_commands": {"value":"<dhcp_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "dhcp_show_commands": {"value":"<dhcp_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.disable">
-disable</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="admingroup-disable"></span><span id="admingroup.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
 
 <p>Determines whether the Admin Group is disabled or not. When this is set
 to False, the Admin Group is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
 </section>
-<section id="disable-concurrent-login">
-<h3>disable_concurrent_login</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.disable_concurrent_login">
-disable_concurrent_login</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-disable-concurrent-login">
+<span id="disable-concurrent-login"></span><span id="admingroup-disable-concurrent-login"></span><span id="admingroup.disable_concurrent_login"></span>
+
+<h3 id="field-disable-concurrent-login"><code>disable_concurrent_login</code></h3>
 
 <p>Disable concurrent login feature</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable_concurrent_login Examples
+
+<div class="field-examples" data-field-example="field-disable-concurrent-login">
+
+Request body example:
+
+```json
+{
+  "disable_concurrent_login": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "disable_concurrent_login": true
+}
+```
+
+</div>
+
 </section>
-<section id="dns-set-commands">
-<h3>dns_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dns_set_commands">
-dns_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-set-commands">
+<span id="dns-set-commands"></span><span id="admingroup-dns-set-commands"></span><span id="admingroup.dns_set_commands"></span>
+
+<h3 id="field-dns-set-commands"><code>dns_set_commands</code></h3>
 
 <p>Dns set commands for the dns command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_allow_query_domain&#39;: False,
 &#39;set_dns&#39;: False,
@@ -644,21 +946,57 @@ dns_set_commands</dt>
 &#39;set_ms_sticky_ip&#39;: False,
 &#39;set_restart_anycast_with_dns_restart&#39;: False,
 &#39;set_rpz_add_soa&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_set_commands Examples
+
+<div class="field-examples" data-field-example="field-dns-set-commands">
+
+Request body example:
+
+```json
+{
+  "dns_set_commands": {"value":"<dns_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "dns_set_commands": {"value":"<dns_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="dns-show-commands">
-<h3>dns_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dns_show_commands">
-dns_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-show-commands">
+<span id="dns-show-commands"></span><span id="admingroup-dns-show-commands"></span><span id="admingroup.dns_show_commands"></span>
+
+<h3 id="field-dns-show-commands"><code>dns_show_commands</code></h3>
 
 <p>Dns show commands for the dns command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_allow_query_domain&#39;: False,
 &#39;show_allow_query_domain_views&#39;: False,
@@ -677,124 +1015,384 @@ dns_show_commands</dt>
 &#39;show_query_capture&#39;: False,
 &#39;show_restart_anycast_with_dns_restart&#39;: False,
 &#39;show_rpz_add_soa&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_show_commands Examples
+
+<div class="field-examples" data-field-example="field-dns-show-commands">
+
+Request body example:
+
+```json
+{
+  "dns_show_commands": {"value":"<dns_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "dns_show_commands": {"value":"<dns_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="dns-toplevel-commands">
-<h3>dns_toplevel_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.dns_toplevel_commands">
-dns_toplevel_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-dns-toplevel-commands">
+<span id="dns-toplevel-commands"></span><span id="admingroup-dns-toplevel-commands"></span><span id="admingroup.dns_toplevel_commands"></span>
+
+<h3 id="field-dns-toplevel-commands"><code>dns_toplevel_commands</code></h3>
 
 <p>Dns toplevel commands for the dns command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Toplevel commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Toplevel commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;ddns_add&#39;: False,
 &#39;ddns_delete&#39;: False,
 &#39;delete&#39;: False,
 &#39;dns_a_record_delete&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dns_toplevel_commands Examples
+
+<div class="field-examples" data-field-example="field-dns-toplevel-commands">
+
+Request body example:
+
+```json
+{
+  "dns_toplevel_commands": {"value":"<dns_toplevel_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "dns_toplevel_commands": {"value":"<dns_toplevel_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="docker-set-commands">
-<h3>docker_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.docker_set_commands">
-docker_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-docker-set-commands">
+<span id="docker-set-commands"></span><span id="admingroup-docker-set-commands"></span><span id="admingroup.docker_set_commands"></span>
+
+<h3 id="field-docker-set-commands"><code>docker_set_commands</code></h3>
 
 <p>Docker set commands for the dcoker command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;set_docker_bridge&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### docker_set_commands Examples
+
+<div class="field-examples" data-field-example="field-docker-set-commands">
+
+Request body example:
+
+```json
+{
+  "docker_set_commands": {"value":"<docker_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "docker_set_commands": {"value":"<docker_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="docker-show-commands">
-<h3>docker_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.docker_show_commands">
-docker_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-docker-show-commands">
+<span id="docker-show-commands"></span><span id="admingroup-docker-show-commands"></span><span id="admingroup.docker_show_commands"></span>
+
+<h3 id="field-docker-show-commands"><code>docker_show_commands</code></h3>
 
 <p>Docker show commands for the dcoker command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;show_docker_bridge&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### docker_show_commands Examples
+
+<div class="field-examples" data-field-example="field-docker-show-commands">
+
+Request body example:
+
+```json
+{
+  "docker_show_commands": {"value":"<docker_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "docker_show_commands": {"value":"<docker_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="email-addresses">
-<h3>email_addresses</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.email_addresses">
-email_addresses</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-email-addresses">
+<span id="email-addresses"></span><span id="admingroup-email-addresses"></span><span id="admingroup.email_addresses"></span>
+
+<h3 id="field-email-addresses"><code>email_addresses</code></h3>
 
 <p>The e-mail addresses for the Admin Group.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### email_addresses Examples
+
+<div class="field-examples" data-field-example="field-email-addresses">
+
+Request body example:
+
+```json
+{
+  "email_addresses": ["<email_addresses>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "email_addresses": ["<email_addresses>"]
+}
+```
+
+</div>
+
 </section>
-<section id="enable-restricted-user-access">
-<h3>enable_restricted_user_access</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.enable_restricted_user_access">
-enable_restricted_user_access</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-enable-restricted-user-access">
+<span id="enable-restricted-user-access"></span><span id="admingroup-enable-restricted-user-access"></span><span id="admingroup.enable_restricted_user_access"></span>
+
+<h3 id="field-enable-restricted-user-access"><code>enable_restricted_user_access</code></h3>
 
 <p>Determines whether the restrictions will be applied to the admin
 connector level for users of this Admin Group.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_restricted_user_access Examples
+
+<div class="field-examples" data-field-example="field-enable-restricted-user-access">
+
+Request body example:
+
+```json
+{
+  "enable_restricted_user_access": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "enable_restricted_user_access": true
+}
+```
+
+</div>
+
 </section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.extattrs">
-extattrs</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="admingroup-extattrs"></span><span id="admingroup.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
 
 <p>Extensible attributes associated with the object.</p>
 <p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/admingroup?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
 </section>
-<section id="grid-set-commands">
-<h3>grid_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.grid_set_commands">
-grid_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-grid-set-commands">
+<span id="grid-set-commands"></span><span id="admingroup-grid-set-commands"></span><span id="admingroup.grid_set_commands"></span>
+
+<h3 id="field-grid-set-commands"><code>grid_set_commands</code></h3>
 
 <p>Grid set commands for the grid command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_default_revert_window&#39;: False,
 &#39;set_dscp&#39;: False,
@@ -804,162 +1402,455 @@ grid_set_commands</dt>
 &#39;set_promote_master&#39;: False,
 &#39;set_revert_grid&#39;: False,
 &#39;set_token&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### grid_set_commands Examples
+
+<div class="field-examples" data-field-example="field-grid-set-commands">
+
+Request body example:
+
+```json
+{
+  "grid_set_commands": {"value":"<grid_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "grid_set_commands": {"value":"<grid_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="grid-show-commands">
-<h3>grid_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.grid_show_commands">
-grid_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-grid-show-commands">
+<span id="grid-show-commands"></span><span id="admingroup-grid-show-commands"></span><span id="admingroup.grid_show_commands"></span>
+
+<h3 id="field-grid-show-commands"><code>grid_show_commands</code></h3>
 
 <p>Show commands for the grid command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;show_token&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### grid_show_commands Examples
+
+<div class="field-examples" data-field-example="field-grid-show-commands">
+
+Request body example:
+
+```json
+{
+  "grid_show_commands": {"value":"<grid_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "grid_show_commands": {"value":"<grid_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="inactivity-lockout-setting">
-<h3>inactivity_lockout_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.inactivity_lockout_setting">
-inactivity_lockout_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-inactivity-lockout-setting">
+<span id="inactivity-lockout-setting"></span><span id="admingroup-inactivity-lockout-setting"></span><span id="admingroup.inactivity_lockout_setting"></span>
+
+<h3 id="field-inactivity-lockout-setting"><code>inactivity_lockout_setting</code></h3>
 
 <p>The Admin group inactivity lockout settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Inactivity Lockout settings</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Inactivity Lockout settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;account_inactivity_lockout_enable&#39;: False,
 &#39;inactive_days&#39;: 30,
 &#39;reactivate_via_remote_console_enable&#39;: True,
 &#39;reactivate_via_serial_console_enable&#39;: True,
 &#39;reminder_days&#39;: 15}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>inactivity_lockout_setting is associated with the field <a href="#legacy-link">use_account_inactivity_lockout_enable</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>inactivity_lockout_setting is associated with the field <a href="/reference/objects/admingroup/#admingroup-use-account-inactivity-lockout-enable">use_account_inactivity_lockout_enable</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### inactivity_lockout_setting Examples
+
+<div class="field-examples" data-field-example="field-inactivity-lockout-setting">
+
+Request body example:
+
+```json
+{
+  "inactivity_lockout_setting": {"value":"<inactivity_lockout_setting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "inactivity_lockout_setting": {"value":"<inactivity_lockout_setting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="licensing-set-commands">
-<h3>licensing_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.licensing_set_commands">
-licensing_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-licensing-set-commands">
+<span id="licensing-set-commands"></span><span id="admingroup-licensing-set-commands"></span><span id="admingroup.licensing_set_commands"></span>
+
+<h3 id="field-licensing-set-commands"><code>licensing_set_commands</code></h3>
 
 <p>Set commands for the licensing command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_license&#39;: False,
 &#39;set_reporting_reset_license&#39;: False,
 &#39;set_temp_license&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### licensing_set_commands Examples
+
+<div class="field-examples" data-field-example="field-licensing-set-commands">
+
+Request body example:
+
+```json
+{
+  "licensing_set_commands": {"value":"<licensing_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "licensing_set_commands": {"value":"<licensing_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="licensing-show-commands">
-<h3>licensing_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.licensing_show_commands">
-licensing_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-licensing-show-commands">
+<span id="licensing-show-commands"></span><span id="admingroup-licensing-show-commands"></span><span id="admingroup.licensing_show_commands"></span>
+
+<h3 id="field-licensing-show-commands"><code>licensing_show_commands</code></h3>
 
 <p>Show commands for the licensing command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_license&#39;: False,
 &#39;show_license_pool_container&#39;: False,
 &#39;show_license_uid&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### licensing_show_commands Examples
+
+<div class="field-examples" data-field-example="field-licensing-show-commands">
+
+Request body example:
+
+```json
+{
+  "licensing_show_commands": {"value":"<licensing_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "licensing_show_commands": {"value":"<licensing_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="lockout-setting">
-<h3>lockout_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.lockout_setting">
-lockout_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-lockout-setting">
+<span id="lockout-setting"></span><span id="admingroup-lockout-setting"></span><span id="admingroup.lockout_setting"></span>
+
+<h3 id="field-lockout-setting"><code>lockout_setting</code></h3>
 
 <p>This struct specifies security policy settings
 in admin group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">lockout_setting</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An lockout_setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;enable_sequential_failed_login_attempts_lockout&#39;: False,
 &#39;failed_lockout_duration&#39;: 5,
 &#39;never_unlock_user&#39;: False,
 &#39;sequential_attempts&#39;: 5}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>lockout_setting is associated with the field <a href="#legacy-link">use_lockout_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>lockout_setting is associated with the field <a href="/reference/objects/admingroup/#admingroup-use-lockout-setting">use_lockout_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### lockout_setting Examples
+
+<div class="field-examples" data-field-example="field-lockout-setting">
+
+Request body example:
+
+```json
+{
+  "lockout_setting": {"value":"<lockout_setting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "lockout_setting": {"value":"<lockout_setting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="machine-control-toplevel-commands">
-<h3>machine_control_toplevel_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.machine_control_toplevel_commands">
-machine_control_toplevel_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-machine-control-toplevel-commands">
+<span id="machine-control-toplevel-commands"></span><span id="admingroup-machine-control-toplevel-commands"></span><span id="admingroup.machine_control_toplevel_commands"></span>
+
+<h3 id="field-machine-control-toplevel-commands"><code>machine_control_toplevel_commands</code></h3>
 
 <p>Machine control toplevel commands for the machine control command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Toplevel commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Toplevel commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;reboot&#39;: False, &#39;reset&#39;: False, &#39;restart&#39;: False, &#39;shutdown&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### machine_control_toplevel_commands Examples
+
+<div class="field-examples" data-field-example="field-machine-control-toplevel-commands">
+
+Request body example:
+
+```json
+{
+  "machine_control_toplevel_commands": {"value":"<machine_control_toplevel_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "machine_control_toplevel_commands": {"value":"<machine_control_toplevel_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.name">
-name</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="admingroup-name"></span><span id="admingroup.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
 
 <p>The name of the Admin Group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
 <p>The field is available for search via</p>
 <ul>
 <li><p>‘~=’ (regular expression)</p></li>
 <li><p>‘=’ (exact equality)</p></li>
 <li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/admingroup?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
 </section>
-<section id="networking-set-commands">
-<h3>networking_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.networking_set_commands">
-networking_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-networking-set-commands">
+<span id="networking-set-commands"></span><span id="admingroup-networking-set-commands"></span><span id="admingroup.networking_set_commands"></span>
+
+<h3 id="field-networking-set-commands"><code>networking_set_commands</code></h3>
 
 <p>Set commands for the networking command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_connection_limit&#39;: False,
 &#39;set_interface&#39;: False,
@@ -980,21 +1871,57 @@ networking_set_commands</dt>
 &#39;set_tcp_timestamps&#39;: False,
 &#39;set_traffic_capture&#39;: False,
 &#39;set_wins_forwarding&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### networking_set_commands Examples
+
+<div class="field-examples" data-field-example="field-networking-set-commands">
+
+Request body example:
+
+```json
+{
+  "networking_set_commands": {"value":"<networking_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "networking_set_commands": {"value":"<networking_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="networking-show-commands">
-<h3>networking_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.networking_show_commands">
-networking_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-networking-show-commands">
+<span id="networking-show-commands"></span><span id="admingroup-networking-show-commands"></span><span id="admingroup.networking_show_commands"></span>
+
+<h3 id="field-networking-show-commands"><code>networking_show_commands</code></h3>
 
 <p>Show commands for the networking command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_connection_limit&#39;: False,
 &#39;show_connections&#39;: False,
@@ -1024,75 +1951,226 @@ networking_show_commands</dt>
 &#39;show_traffic_capture_status&#39;: False,
 &#39;show_trafficfiles&#39;: False,
 &#39;show_wins_forwarding&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### networking_show_commands Examples
+
+<div class="field-examples" data-field-example="field-networking-show-commands">
+
+Request body example:
+
+```json
+{
+  "networking_show_commands": {"value":"<networking_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "networking_show_commands": {"value":"<networking_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="password-setting">
-<h3>password_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.password_setting">
-password_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-password-setting">
+<span id="password-setting"></span><span id="admingroup-password-setting"></span><span id="admingroup.password_setting"></span>
+
+<h3 id="field-password-setting"><code>password_setting</code></h3>
 
 <p>The Admin Group password settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Password settings</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Password settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;expire_days&#39;: 30, &#39;expire_enable&#39;: False, &#39;reminder_days&#39;: 15}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>password_setting is associated with the field <a href="#legacy-link">use_password_setting</a> (see <a href="/reference/glossary/">use flag</a>).</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>password_setting is associated with the field <a href="/reference/objects/admingroup/#admingroup-use-password-setting">use_password_setting</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### password_setting Examples
+
+<div class="field-examples" data-field-example="field-password-setting">
+
+Request body example:
+
+```json
+{
+  "password_setting": {"value":"<password_setting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "password_setting": {"value":"<password_setting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="roles">
-<h3>roles</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.roles">
-roles</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-roles">
+<span id="roles"></span><span id="admingroup-roles"></span><span id="admingroup.roles"></span>
+
+<h3 id="field-roles"><code>roles</code></h3>
 
 <p>The names of roles this Admin Group applies to.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
 <p>The field is available for search via</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
-</ul>
+</ul></div>
+
+
+
+#### roles Examples
+
+<div class="field-examples" data-field-example="field-roles">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/admingroup?roles=%3Croles%3E
+```
+
+Request body example:
+
+```json
+{
+  "roles": ["<roles>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "roles": ["<roles>"]
+}
+```
+
+</div>
+
 </section>
-<section id="saml-setting">
-<h3>saml_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.saml_setting">
-saml_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-saml-setting">
+<span id="saml-setting"></span><span id="admingroup-saml-setting"></span><span id="admingroup.saml_setting"></span>
+
+<h3 id="field-saml-setting"><code>saml_setting</code></h3>
 
 <p>The Admin Group SAML settings.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SAML settings</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SAML settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>{&#39;auto_create_user&#39;: False, &#39;persist_auto_created_user&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### saml_setting Examples
+
+<div class="field-examples" data-field-example="field-saml-setting">
+
+Request body example:
+
+```json
+{
+  "saml_setting": {"value":"<saml_setting>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "saml_setting": {"value":"<saml_setting>"}
+}
+```
+
+</div>
+
 </section>
-<section id="security-set-commands">
-<h3>security_set_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.security_set_commands">
-security_set_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-security-set-commands">
+<span id="security-set-commands"></span><span id="admingroup-security-set-commands"></span><span id="admingroup.security_set_commands"></span>
+
+<h3 id="field-security-set-commands"><code>security_set_commands</code></h3>
 
 <p>Set commands for the security command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Set commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Set commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;set_adp&#39;: False,
 &#39;set_apache_https_cert&#39;: False,
@@ -1109,21 +2187,57 @@ security_set_commands</dt>
 &#39;set_support_access&#39;: False,
 &#39;set_support_timeout&#39;: False,
 &#39;set_update_rabbitmq_password&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### security_set_commands Examples
+
+<div class="field-examples" data-field-example="field-security-set-commands">
+
+Request body example:
+
+```json
+{
+  "security_set_commands": {"value":"<security_set_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "security_set_commands": {"value":"<security_set_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="security-show-commands">
-<h3>security_show_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.security_show_commands">
-security_show_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-security-show-commands">
+<span id="security-show-commands"></span><span id="admingroup-security-show-commands"></span><span id="admingroup.security_show_commands"></span>
+
+<h3 id="field-security-show-commands"><code>security_show_commands</code></h3>
 
 <p>Show commands for the security command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Show commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Show commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;show_cc_mode&#39;: False,
 &#39;show_certificate_auth_admins&#39;: False,
@@ -1136,41 +2250,120 @@ security_show_commands</dt>
 &#39;show_support_access&#39;: False,
 &#39;show_support_timeout&#39;: False,
 &#39;show_vpn_cert_dates&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### security_show_commands Examples
+
+<div class="field-examples" data-field-example="field-security-show-commands">
+
+Request body example:
+
+```json
+{
+  "security_show_commands": {"value":"<security_show_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "security_show_commands": {"value":"<security_show_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="superuser">
-<h3>superuser</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.superuser">
-superuser</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-superuser">
+<span id="superuser"></span><span id="admingroup-superuser"></span><span id="admingroup.superuser"></span>
+
+<h3 id="field-superuser"><code>superuser</code></h3>
 
 <p>Determines whether this Admin Group is a superuser group.
 A superuser group can perform all operations on the appliance,
 and can view and configure all types of data.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
 <p>The field is available for search via</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
-</ul>
+</ul></div>
+
+
+
+#### superuser Examples
+
+<div class="field-examples" data-field-example="field-superuser">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/admingroup?superuser=%3Csuperuser%3E
+```
+
+Request body example:
+
+```json
+{
+  "superuser": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "superuser": true
+}
+```
+
+</div>
+
 </section>
-<section id="trouble-shooting-toplevel-commands">
-<h3>trouble_shooting_toplevel_commands</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.trouble_shooting_toplevel_commands">
-trouble_shooting_toplevel_commands</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-trouble-shooting-toplevel-commands">
+<span id="trouble-shooting-toplevel-commands"></span><span id="admingroup-trouble-shooting-toplevel-commands"></span><span id="admingroup.trouble_shooting_toplevel_commands"></span>
+
+<h3 id="field-trouble-shooting-toplevel-commands"><code>trouble_shooting_toplevel_commands</code></h3>
 
 <p>Toplevel commands for the troubleshooting command group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Toplevel commands</a> struct.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Toplevel commands struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  { &#39;console&#39;: False,
 &#39;dig&#39;: False,
@@ -1182,89 +2375,584 @@ trouble_shooting_toplevel_commands</dt>
 &#39;strace&#39;: False,
 &#39;traceroute&#39;: False,
 &#39;traffic_capture&#39;: False}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### trouble_shooting_toplevel_commands Examples
+
+<div class="field-examples" data-field-example="field-trouble-shooting-toplevel-commands">
+
+Request body example:
+
+```json
+{
+  "trouble_shooting_toplevel_commands": {"value":"<trouble_shooting_toplevel_commands>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "trouble_shooting_toplevel_commands": {"value":"<trouble_shooting_toplevel_commands>"}
+}
+```
+
+</div>
+
 </section>
-<section id="use-account-inactivity-lockout-enable">
-<h3>use_account_inactivity_lockout_enable</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.use_account_inactivity_lockout_enable">
-use_account_inactivity_lockout_enable</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-use-account-inactivity-lockout-enable">
+<span id="use-account-inactivity-lockout-enable"></span><span id="admingroup-use-account-inactivity-lockout-enable"></span><span id="admingroup.use_account_inactivity_lockout_enable"></span>
+
+<h3 id="field-use-account-inactivity-lockout-enable"><code>use_account_inactivity_lockout_enable</code></h3>
 
 <p>This is the use flag for account inactivity lockout settings.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_account_inactivity_lockout_enable Examples
+
+<div class="field-examples" data-field-example="field-use-account-inactivity-lockout-enable">
+
+Request body example:
+
+```json
+{
+  "use_account_inactivity_lockout_enable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "use_account_inactivity_lockout_enable": true
+}
+```
+
+</div>
+
 </section>
-<section id="use-disable-concurrent-login">
-<h3>use_disable_concurrent_login</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.use_disable_concurrent_login">
-use_disable_concurrent_login</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-use-disable-concurrent-login">
+<span id="use-disable-concurrent-login"></span><span id="admingroup-use-disable-concurrent-login"></span><span id="admingroup.use_disable_concurrent_login"></span>
+
+<h3 id="field-use-disable-concurrent-login"><code>use_disable_concurrent_login</code></h3>
 
 <p>Whether to override grid concurrent login</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_disable_concurrent_login Examples
+
+<div class="field-examples" data-field-example="field-use-disable-concurrent-login">
+
+Request body example:
+
+```json
+{
+  "use_disable_concurrent_login": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "use_disable_concurrent_login": true
+}
+```
+
+</div>
+
 </section>
-<section id="use-lockout-setting">
-<h3>use_lockout_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.use_lockout_setting">
-use_lockout_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-use-lockout-setting">
+<span id="use-lockout-setting"></span><span id="admingroup-use-lockout-setting"></span><span id="admingroup.use_lockout_setting"></span>
+
+<h3 id="field-use-lockout-setting"><code>use_lockout_setting</code></h3>
 
 <p>Whether to override grid sequential lockout setting</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_lockout_setting Examples
+
+<div class="field-examples" data-field-example="field-use-lockout-setting">
+
+Request body example:
+
+```json
+{
+  "use_lockout_setting": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "use_lockout_setting": true
+}
+```
+
+</div>
+
 </section>
-<section id="use-password-setting">
-<h3>use_password_setting</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.use_password_setting">
-use_password_setting</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-use-password-setting">
+<span id="use-password-setting"></span><span id="admingroup-use-password-setting"></span><span id="admingroup.use_password_setting"></span>
+
+<h3 id="field-use-password-setting"><code>use_password_setting</code></h3>
 
 <p>Whether grid password expiry
 setting should be override.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_password_setting Examples
+
+<div class="field-examples" data-field-example="field-use-password-setting">
+
+Request body example:
+
+```json
+{
+  "use_password_setting": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "use_password_setting": true
+}
+```
+
+</div>
+
 </section>
-<section id="user-access">
-<h3>user_access</h3>
-<dl class="wapi attribute">
-<dt id="admingroup.user_access">
-user_access</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-user-access">
+<span id="user-access"></span><span id="admingroup-user-access"></span><span id="admingroup.user_access"></span>
+
+<h3 id="field-user-access"><code>user_access</code></h3>
 
 <p>The access control items for this Admin Group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Address ac</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Address ac struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### user_access Examples
+
+<div class="field-examples" data-field-example="field-user-access">
+
+Request body example:
+
+```json
+{
+  "user_access": ["<user_access>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "admingroup/<object-reference>",
+  "user_access": ["<user_access>"]
+}
+```
+
+</div>
+
 </section>
-</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-9-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-9-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-9-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-9-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-9-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-9-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-9-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/admingroup?_return_fields=comment%2Cname&_max_results=25"
+```
+
+</div>
+<div id="tabs-9-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/admingroup"
+params = {"_return_fields": "comment,name", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-9-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/admingroup?_return_fields=comment%2Cname&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-9-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-9-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/admingroup?_return_fields=comment%2Cname&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-10-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-10-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-10-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-10-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-10-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-10-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-10-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-10-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-10-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data '{   "name": "<name>" }' \
+  "https://${WAPI_HOST}/wapi/v2.13.7/admingroup"
+```
+
+</div>
+<div id="tabs-10-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "name": "<name>"
+}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/admingroup",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-10-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "name": "<name>" }'
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/admingroup"
+```
+
+</div>
+<div id="tabs-10-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-10-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "name": "<name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/admingroup"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-11-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-11-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-11-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-11-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-11-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-11-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-11-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-11-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-11-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "access_method": ["<access_method>"],   "admin_set_commands": {"value":"<admin_set_commands>"} }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-11-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "access_method": ["<access_method>"],
+  "admin_set_commands": {"value":"<admin_set_commands>"}
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-11-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "access_method": ["<access_method>"],   "admin_set_commands": {"value":"<admin_set_commands>"} }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-11-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-11-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "access_method": ["<access_method>"],
+  "admin_set_commands": {"value":"<admin_set_commands>"}
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "admingroup/<object-reference>",
+    "access_method": ["<access_method>"]
+  }
+]
+```
+
+## Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+## Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+## Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+## Additional Object-Specific Notes
+
+<h1>admingroup : Admin Group object.</h1>
+<p>An Admin Group object creates and manages a local admin group
+on the Infoblox appliance. The privileges and properties
+that are set for the group apply to all the admin accounts
+that are assigned to the group.</p>
+
+
+
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -1589,5 +3277,4 @@ user_access</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

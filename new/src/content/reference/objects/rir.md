@@ -8,19 +8,21 @@ sourcePath: "objects/rir.html"
 permalink: "/reference/objects/rir/index.html"
 ---
 
+<span id="module-rir"></span><span id="rir-regional-internet-registry-object"></span>
+
 ## Purpose
 
 An RIR is an entity that manages the Internet number resources, which include IP addresses and autonomous system numbers, within a specific region of the world. RIRs use SWIP (Shared WHOIS Project) or RWhois (Referral WHOIS) servers to provide address allocation information for IP address blocks. Typically, an RIR determines the address blocks to be allocated for specific organizations (typically ISPs), while an ISP manages the allocated address blocks, associated organizations and corresponding RIR registrations. An organization can determine when to request for more address data with their RIRs every few months.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/rir` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/rir` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/rir` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,391 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to rir are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the rir object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The name of the RIR</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>rir/ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:RIPE</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`communication_mode`](#field-communication-mode) | String. Valid values are: API EMAIL NONE | Optional/conditional | Yes | Yes | No |
+| [`email`](#field-email) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Valid values are: RIPE | Optional/conditional | Yes | Yes | Yes |
+| [`url`](#field-url) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`use_email`](#field-use-email) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_url`](#field-use-url) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-communication-mode">
+<span id="communication-mode"></span><span id="rir-communication-mode"></span><span id="rir.communication_mode"></span>
+
+<h3 id="field-communication-mode"><code>communication_mode</code></h3>
+
+<p>The communication mode for RIR.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: API EMAIL NONE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | API |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>API</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The communication_mode is part of the base object.</p></div>
+
+#### communication_mode Examples
+
+<div class="field-examples" data-field-example="field-communication-mode">
+
+Request body example:
+
+```json
+{
+  "communication_mode": "<communication_mode>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir/<object-reference>",
+  "communication_mode": "<communication_mode>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-email">
+<span id="email"></span><span id="rir-email"></span><span id="rir.email"></span>
+
+<h3 id="field-email"><code>email</code></h3>
+
+<p>The e-mail address for RIR.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>email is associated with the field <a href="/reference/objects/rir/#rir-use-email">use_email</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p>
+<p>The email is part of the base object.</p></div>
+
+#### email Examples
+
+<div class="field-examples" data-field-example="field-email">
+
+Request body example:
+
+```json
+{
+  "email": "<email>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir/<object-reference>",
+  "email": "<email>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="rir-name"></span><span id="rir.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of RIR.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: RIPE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | RIPE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>RIPE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/rir?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-url">
+<span id="url"></span><span id="rir-url"></span><span id="rir.url"></span>
+
+<h3 id="field-url"><code>url</code></h3>
+
+<p>The WebAPI URL for RIR.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>url is associated with the field <a href="/reference/objects/rir/#rir-use-url">use_url</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p>
+<p>The url is part of the base object.</p></div>
+
+#### url Examples
+
+<div class="field-examples" data-field-example="field-url">
+
+Request body example:
+
+```json
+{
+  "url": "<url>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir/<object-reference>",
+  "url": "<url>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-email">
+<span id="use-email"></span><span id="rir-use-email"></span><span id="rir.use_email"></span>
+
+<h3 id="field-use-email"><code>use_email</code></h3>
+
+<p>Use flag for: email</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_email Examples
+
+<div class="field-examples" data-field-example="field-use-email">
+
+Request body example:
+
+```json
+{
+  "use_email": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir/<object-reference>",
+  "use_email": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-url">
+<span id="use-url"></span><span id="rir-use-url"></span><span id="rir.use_url"></span>
+
+<h3 id="field-use-url"><code>use_url</code></h3>
+
+<p>Use flag for: url</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_url Examples
+
+<div class="field-examples" data-field-example="field-use-url">
+
+Request body example:
+
+```json
+{
+  "use_url": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir/<object-reference>",
+  "use_url": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-369-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-369-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-369-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-369-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-369-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-369-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-369-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-369-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-533-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-533-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-533-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-533-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-533-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-533-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-533-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-533-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-369-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-curl-tab" data-language="curl">
+<div id="tabs-533-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-533-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +428,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/rir?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/rir?_return_fields=communication_mode%2Cemail%2Cname%2Curl&_max_results=25"
 ```
 
 </div>
-<div id="tabs-369-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-python-tab" data-language="python">
+<div id="tabs-533-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-533-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +443,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/rir"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "communication_mode,email,name,url", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +457,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-369-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-bash-tab" data-language="bash">
+<div id="tabs-533-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-533-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +470,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/rir?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/rir?_return_fields=communication_mode%2Cemail%2Cname%2Curl&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-369-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-369-powershell-tab" data-language="powershell">
+<div id="tabs-533-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-533-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +484,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/rir?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/rir?_return_fields=communication_mode%2Cemail%2Cname%2Curl&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +498,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-534-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-534-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-534-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-534-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-534-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-534-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-534-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-534-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-534-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-534-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "communication_mode": "<communication_mode>",   "email": "<email>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-534-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-534-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "communication_mode": "<communication_mode>",
+  "email": "<email>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-534-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-534-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "communication_mode": "<communication_mode>",   "email": "<email>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-534-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-534-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "communication_mode": "<communication_mode>",
+  "email": "<email>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "rir/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "communication_mode": "<communication_mode>"
   }
 ]
 ```
@@ -154,12 +603,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="rir-regional-internet-registry-object">
-
+<h1>rir : Regional Internet Registry object.</h1>
 <p>An RIR is an entity that manages the Internet number resources, which
 include IP addresses and autonomous system numbers, within a specific
 region of the world. RIRs use SWIP (Shared WHOIS Project) or RWhois
@@ -172,157 +620,9 @@ request for more address data with their RIRs every few months.</p>
 <p>The RIR object is used to configure Infoblox Grid communication settings
 to send registration update to RIPE (Reseaux IP Europeens) database as
 often as RIR data is updated on NIOS.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to rir are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the rir object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The name of the RIR</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>rir/ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:RIPE</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>communication_mode, email, name, url</strong>.</p>
-<section id="communication-mode">
-<h3>communication_mode</h3>
-<dl class="wapi attribute">
-<dt id="rir.communication_mode">
-communication_mode</dt>
-<dd></dd></dl>
 
-<p>The communication mode for RIR.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>API</p></li>
-<li><p>EMAIL</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>API</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The communication_mode is part of the base object.</p>
-</section>
-<section id="email">
-<h3>email</h3>
-<dl class="wapi attribute">
-<dt id="rir.email">
-email</dt>
-<dd></dd></dl>
 
-<p>The e-mail address for RIR.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>email is associated with the field <a href="#legacy-link">use_email</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-<p>The email is part of the base object.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="rir.name">
-name</dt>
-<dd></dd></dl>
 
-<p>The name of RIR.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>RIPE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>RIPE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="url">
-<h3>url</h3>
-<dl class="wapi attribute">
-<dt id="rir.url">
-url</dt>
-<dd></dd></dl>
-
-<p>The WebAPI URL for RIR.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>url is associated with the field <a href="#legacy-link">use_url</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-<p>The url is part of the base object.</p>
-</section>
-<section id="use-email">
-<h3>use_email</h3>
-<dl class="wapi attribute">
-<dt id="rir.use_email">
-use_email</dt>
-<dd></dd></dl>
-
-<p>Use flag for: email</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-url">
-<h3>use_url</h3>
-<dl class="wapi attribute">
-<dt id="rir.use_url">
-use_url</dt>
-<dd></dd></dl>
-
-<p>Use flag for: url</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -388,5 +688,4 @@ use_url</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

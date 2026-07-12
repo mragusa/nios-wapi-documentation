@@ -8,19 +8,23 @@ sourcePath: "objects/parentalcontrol.avp.html"
 permalink: "/reference/objects/parentalcontrol-avp/index.html"
 ---
 
+<span id="module-parentalcontrol:avp"></span><span id="parentalcontrol-avp-the-parental-control-avp-object"></span>
+
 ## Purpose
 
 The accounting attribute value pair object is used to extract accounting information from accounting protocols logs.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/parentalcontrol:avp` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/parentalcontrol:avp` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/parentalcontrol:avp` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/parentalcontrol:avp` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -36,16 +40,562 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `vendor_id`
 - `vendor_type`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to parentalcontrol:avp are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the parentalcontrol:avp object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the AVP.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>parentalcontrol:avp/
+b25lLmltY19hY2NvdW50aW5nX2F2cCR0ZXRyYW5vZGU:tetranode</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`domain_types`](#field-domain-types) | Enum values array. Valid values are: ANCILLARY IP_SPACE_DIS NAS_CONTEXT SUBS_ID | Optional/conditional | Yes | Yes | No |
+| [`is_restricted`](#field-is-restricted) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
+| [`type`](#field-type) | Unsigned integer. | Required | Yes | Yes | No |
+| [`user_defined`](#field-user-defined) | Bool. | Optional/conditional | Yes | No | No |
+| [`value_type`](#field-value-type) | String. Valid values are: BYTE DATE INTEGER INTEGER64 IPADDR IPV6ADDR IPV6IFID IPV6PREFIX OCTETS SHORT STRING | Required | Yes | Yes | No |
+| [`vendor_id`](#field-vendor-id) | Unsigned integer. | Required | Yes | Yes | Yes |
+| [`vendor_type`](#field-vendor-type) | Unsigned integer. | Required | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="parentalcontrol-avp-comment"></span><span id="parentalcontrol:avp.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The comment for the AVP.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:avp?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:avp/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-domain-types">
+<span id="domain-types"></span><span id="parentalcontrol-avp-domain-types"></span><span id="parentalcontrol:avp.domain_types"></span>
+
+<h3 id="field-domain-types"><code>domain_types</code></h3>
+
+<p>The list of domains applicable to AVP.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Enum values array. Valid values are: ANCILLARY IP_SPACE_DIS NAS_CONTEXT SUBS_ID |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### domain_types Examples
+
+<div class="field-examples" data-field-example="field-domain-types">
+
+Request body example:
+
+```json
+{
+  "domain_types": ["<domain_types>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:avp/<object-reference>",
+  "domain_types": ["<domain_types>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-restricted">
+<span id="is-restricted"></span><span id="parentalcontrol-avp-is-restricted"></span><span id="parentalcontrol:avp.is_restricted"></span>
+
+<h3 id="field-is-restricted"><code>is_restricted</code></h3>
+
+<p>Determines if AVP is restricted to domains.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### is_restricted Examples
+
+<div class="field-examples" data-field-example="field-is-restricted">
+
+Request body example:
+
+```json
+{
+  "is_restricted": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:avp/<object-reference>",
+  "is_restricted": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="parentalcontrol-avp-name"></span><span id="parentalcontrol:avp.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of AVP.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:avp?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:avp/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="parentalcontrol-avp-type"></span><span id="parentalcontrol:avp.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>The type of AVP as per RFC 2865/2866.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The type is part of the base object.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Request body example:
+
+```json
+{
+  "type": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:avp/<object-reference>",
+  "type": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-user-defined">
+<span id="user-defined"></span><span id="parentalcontrol-avp-user-defined"></span><span id="parentalcontrol:avp.user_defined"></span>
+
+<h3 id="field-user-defined"><code>user_defined</code></h3>
+
+<p>Determines if AVP was defined by user.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The user_defined cannot be updated.</p>
+<p>user_defined cannot be written.</p></div>
+
+#### user_defined Examples
+
+<div class="field-examples" data-field-example="field-user-defined">
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:avp/<object-reference>",
+  "user_defined": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-value-type">
+<span id="value-type"></span><span id="parentalcontrol-avp-value-type"></span><span id="parentalcontrol:avp.value_type"></span>
+
+<h3 id="field-value-type"><code>value_type</code></h3>
+
+<p>The type of value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: BYTE DATE INTEGER INTEGER64 IPADDR IPV6ADDR IPV6IFID IPV6PREFIX OCTETS SHORT STRING |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The value_type is part of the base object.</p></div>
+
+#### value_type Examples
+
+<div class="field-examples" data-field-example="field-value-type">
+
+Request body example:
+
+```json
+{
+  "value_type": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:avp/<object-reference>",
+  "value_type": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vendor-id">
+<span id="vendor-id"></span><span id="parentalcontrol-avp-vendor-id"></span><span id="parentalcontrol:avp.vendor_id"></span>
+
+<h3 id="field-vendor-id"><code>vendor_id</code></h3>
+
+<p>The vendor ID as per RFC 2865/2866.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify vendor_id when type is 26.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### vendor_id Examples
+
+<div class="field-examples" data-field-example="field-vendor-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:avp?vendor_id=%3Cvendor_id%3E
+```
+
+Request body example:
+
+```json
+{
+  "vendor_id": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:avp/<object-reference>",
+  "vendor_id": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vendor-type">
+<span id="vendor-type"></span><span id="parentalcontrol-avp-vendor-type"></span><span id="parentalcontrol:avp.vendor_type"></span>
+
+<h3 id="field-vendor-type"><code>vendor_type</code></h3>
+
+<p>The vendor type as per RFC 2865/2866.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify vendor_type when type is 26.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### vendor_type Examples
+
+<div class="field-examples" data-field-example="field-vendor-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:avp?vendor_type=%3Cvendor_type%3E
+```
+
+Request body example:
+
+```json
+{
+  "vendor_type": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:avp/<object-reference>",
+  "vendor_type": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-269-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-269-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-269-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-269-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-269-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-269-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-269-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-269-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-388-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-388-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-388-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-388-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-388-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-388-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-388-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-388-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-269-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-curl-tab" data-language="curl">
+<div id="tabs-388-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-388-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -55,11 +605,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:avp?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:avp?_return_fields=name%2Ctype%2Cvalue_type&_max_results=25"
 ```
 
 </div>
-<div id="tabs-269-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-python-tab" data-language="python">
+<div id="tabs-388-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-388-python-tab" data-language="python">
 
 ```python
 import os
@@ -70,7 +620,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/parentalcontrol:avp"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name,type,value_type", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -84,7 +634,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-269-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-bash-tab" data-language="bash">
+<div id="tabs-388-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-388-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -97,13 +647,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:avp?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:avp?_return_fields=name%2Ctype%2Cvalue_type&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-269-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-269-powershell-tab" data-language="powershell">
+<div id="tabs-388-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-388-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -111,7 +661,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/parentalcontrol:avp?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/parentalcontrol:avp?_return_fields=name%2Ctype%2Cvalue_type&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -125,16 +675,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-270-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-270-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-270-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-270-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-270-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-270-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-270-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-270-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-389-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-389-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-389-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-389-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-389-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-389-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-389-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-389-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-270-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-curl-tab" data-language="curl">
+<div id="tabs-389-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -147,7 +697,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-270-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-python-tab" data-language="python">
+<div id="tabs-389-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +722,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-270-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-bash-tab" data-language="bash">
+<div id="tabs-389-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +739,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-270-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-270-powershell-tab" data-language="powershell">
+<div id="tabs-389-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-389-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -212,15 +762,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-390-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-390-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-390-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-390-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-390-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-390-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-390-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-390-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-390-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "domain_types": ["<domain_types>"] }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-390-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "domain_types": ["<domain_types>"]
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-390-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "domain_types": ["<domain_types>"] }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-390-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-390-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "domain_types": ["<domain_types>"]
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "parentalcontrol:avp/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -241,256 +863,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="parentalcontrol-avp-the-parental-control-avp-object">
-
+<h1>parentalcontrol:avp : The parental control AVP object.</h1>
 <p>The accounting attribute value pair object is used to extract
 accounting information from accounting protocols logs.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to parentalcontrol:avp are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the parentalcontrol:avp object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of the AVP.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>parentalcontrol:avp/
-b25lLmltY19hY2NvdW50aW5nX2F2cCR0ZXRyYW5vZGU:tetranode</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name, type, value_type</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>type</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>value_type</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>vendor_id</p></td>
-<td><p>You must specify vendor_id when type is 26.</p></td>
-</tr>
-<tr class="row-even"><td><p>vendor_type</p></td>
-<td><p>You must specify vendor_type when type is 26.</p></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:avp.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The comment for the AVP.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="domain-types">
-<h3>domain_types</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:avp.domain_types">
-domain_types</dt>
-<dd></dd></dl>
 
-<p>The list of domains applicable to AVP.</p>
-<p><strong>Type</strong></p>
-<p>Enum values array.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ANCILLARY</p></li>
-<li><p>IP_SPACE_DIS</p></li>
-<li><p>NAS_CONTEXT</p></li>
-<li><p>SUBS_ID</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="is-restricted">
-<h3>is_restricted</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:avp.is_restricted">
-is_restricted</dt>
-<dd></dd></dl>
 
-<p>Determines if AVP is restricted to domains.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:avp.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of AVP.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:avp.type">
-type</dt>
-<dd></dd></dl>
-
-<p>The type of AVP as per RFC 2865/2866.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The type is part of the base object.</p>
-</section>
-<section id="user-defined">
-<h3>user_defined</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:avp.user_defined">
-user_defined</dt>
-<dd></dd></dl>
-
-<p>Determines if AVP was defined by user.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The user_defined cannot be updated.</p>
-<p>user_defined cannot be written.</p>
-</section>
-<section id="value-type">
-<h3>value_type</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:avp.value_type">
-value_type</dt>
-<dd></dd></dl>
-
-<p>The type of value.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>BYTE</p></li>
-<li><p>DATE</p></li>
-<li><p>INTEGER</p></li>
-<li><p>INTEGER64</p></li>
-<li><p>IPADDR</p></li>
-<li><p>IPV6ADDR</p></li>
-<li><p>IPV6IFID</p></li>
-<li><p>IPV6PREFIX</p></li>
-<li><p>OCTETS</p></li>
-<li><p>SHORT</p></li>
-<li><p>STRING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The value_type is part of the base object.</p>
-</section>
-<section id="vendor-id">
-<h3>vendor_id</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:avp.vendor_id">
-vendor_id</dt>
-<dd></dd></dl>
-
-<p>The vendor ID as per RFC 2865/2866.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>You must specify vendor_id when type is 26.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="vendor-type">
-<h3>vendor_type</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:avp.vendor_type">
-vendor_type</dt>
-<dd></dd></dl>
-
-<p>The vendor type as per RFC 2865/2866.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>You must specify vendor_type when type is 26.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -578,5 +960,4 @@ vendor_type</dt>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>

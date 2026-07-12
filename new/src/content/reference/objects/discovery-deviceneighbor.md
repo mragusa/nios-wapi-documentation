@@ -8,19 +8,20 @@ sourcePath: "objects/discovery.deviceneighbor.html"
 permalink: "/reference/objects/discovery-deviceneighbor/index.html"
 ---
 
+<span id="module-discovery:deviceneighbor"></span><span id="discovery-deviceneighbor-device-neighbor-object"></span>
+
 ## Purpose
 
 The neighbor associated with the device discovered by Network Automation.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/discovery:deviceneighbor` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/discovery:deviceneighbor` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/discovery:deviceneighbor` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,383 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to discovery:deviceneighbor are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Discovery Device Neighbor object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the device neighbor</p></li>
+<li><p>Name of the network view</p></li>
+</ul>
+</blockquote>
+<p>Example: discovery:deviceneighbor/ZG5zLmJpbmRfY25h:deviceneighbor/myview</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`address`](#field-address) | String. | Optional/conditional | Yes | No | No |
+| [`address_ref`](#field-address-ref) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`device`](#field-device) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
+| [`interface`](#field-interface) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`mac`](#field-mac) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`vlan_infos`](#field-vlan-infos) | A/An VLAN information struct array. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="discovery-deviceneighbor-address"></span><span id="discovery:deviceneighbor.address"></span>
+
+<h3 id="field-address"><code>address</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> or <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> of the device
+neighbor.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+
+#### address Examples
+
+<div class="field-examples" data-field-example="field-address">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:deviceneighbor/<object-reference>",
+  "address": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-address-ref">
+<span id="address-ref"></span><span id="discovery-deviceneighbor-address-ref"></span><span id="discovery:deviceneighbor.address_ref"></span>
+
+<h3 id="field-address-ref"><code>address_ref</code></h3>
+
+<p>The ref to the management IP address of the device neighbor.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address_ref is part of the base object.</p>
+<p>The address_ref cannot be updated.</p>
+<p>address_ref cannot be written.</p></div>
+
+#### address_ref Examples
+
+<div class="field-examples" data-field-example="field-address-ref">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:deviceneighbor/<object-reference>",
+  "address_ref": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device">
+<span id="device"></span><span id="discovery-deviceneighbor-device"></span><span id="discovery:deviceneighbor.device"></span>
+
+<h3 id="field-device"><code>device</code></h3>
+
+<p>The ref to the device to which the device neighbor belongs.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The device cannot be updated.</p>
+<p>device cannot be written.</p></div>
+
+#### device Examples
+
+<div class="field-examples" data-field-example="field-device">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:deviceneighbor?device=%3Cdevice%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:deviceneighbor/<object-reference>",
+  "device": "<device>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-interface">
+<span id="interface"></span><span id="discovery-deviceneighbor-interface"></span><span id="discovery:deviceneighbor.interface"></span>
+
+<h3 id="field-interface"><code>interface</code></h3>
+
+<p>The ref to the interface to which the device neighbor belongs.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The interface cannot be updated.</p>
+<p>interface cannot be written.</p></div>
+
+#### interface Examples
+
+<div class="field-examples" data-field-example="field-interface">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:deviceneighbor/<object-reference>",
+  "interface": "<interface>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mac">
+<span id="mac"></span><span id="discovery-deviceneighbor-mac"></span><span id="discovery:deviceneighbor.mac"></span>
+
+<h3 id="field-mac"><code>mac</code></h3>
+
+<p>The MAC address of the device neighbor.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The mac is part of the base object.</p>
+<p>The mac cannot be updated.</p>
+<p>mac cannot be written.</p></div>
+
+#### mac Examples
+
+<div class="field-examples" data-field-example="field-mac">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:deviceneighbor/<object-reference>",
+  "mac": "<mac>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="discovery-deviceneighbor-name"></span><span id="discovery:deviceneighbor.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the device neighbor.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:deviceneighbor/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vlan-infos">
+<span id="vlan-infos"></span><span id="discovery-deviceneighbor-vlan-infos"></span><span id="discovery:deviceneighbor.vlan_infos"></span>
+
+<h3 id="field-vlan-infos"><code>vlan_infos</code></h3>
+
+<p>The list of VLAN information associated with the device neighbor.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An VLAN information struct array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The vlan_infos cannot be updated.</p>
+<p>vlan_infos cannot be written.</p></div>
+
+#### vlan_infos Examples
+
+<div class="field-examples" data-field-example="field-vlan-infos">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:deviceneighbor/<object-reference>",
+  "vlan_infos": ["<vlan_infos>"]
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-62-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-62-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-62-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-62-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-62-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-62-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-62-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-62-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-87-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-87-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-87-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-87-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-87-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-87-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-87-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-87-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-62-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-curl-tab" data-language="curl">
+<div id="tabs-87-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +419,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:deviceneighbor?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:deviceneighbor?_return_fields=address%2Caddress_ref%2Cmac%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-62-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-python-tab" data-language="python">
+<div id="tabs-87-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +434,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/discovery:deviceneighbor"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "address,address_ref,mac,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +448,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-62-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-bash-tab" data-language="bash">
+<div id="tabs-87-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +461,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:deviceneighbor?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:deviceneighbor?_return_fields=address%2Caddress_ref%2Cmac%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-62-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-62-powershell-tab" data-language="powershell">
+<div id="tabs-87-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-87-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +475,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/discovery:deviceneighbor?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/discovery:deviceneighbor?_return_fields=address%2Caddress_ref%2Cmac%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +489,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "discovery:deviceneighbor/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "address": "192.0.2.10"
   }
 ]
 ```
@@ -154,12 +528,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="discovery-deviceneighbor-device-neighbor-object">
-
+<h1>discovery:deviceneighbor : Device Neighbor object.</h1>
 <p>The neighbor associated with the device discovered by Network Automation.</p>
 <section id="note">
 <h2>Note</h2>
@@ -171,163 +544,9 @@ for the object’s fields. For example, ‘mac’ and ‘vlan_infos’ will not 
 returned. These values can be retrieved by fetching the discovery:device
 object and using nested return fields for the ‘neighbors’ field.</p>
 </section>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to discovery:deviceneighbor are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Discovery Device Neighbor object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the device neighbor</p></li>
-<li><p>Name of the network view</p></li>
-</ul>
-</blockquote>
-<p>Example: discovery:deviceneighbor/ZG5zLmJpbmRfY25h:deviceneighbor/myview</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>address, address_ref, mac, name</strong>.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="discovery:deviceneighbor.address">
-address</dt>
-<dd></dd></dl>
 
-<p>The <a href="/reference/glossary/">IPv4 Address</a> or <a href="/reference/glossary/">IPv6 Address</a> of the device
-neighbor.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The address is part of the base object.</p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="address-ref">
-<h3>address_ref</h3>
-<dl class="wapi attribute">
-<dt id="discovery:deviceneighbor.address_ref">
-address_ref</dt>
-<dd></dd></dl>
 
-<p>The ref to the management IP address of the device neighbor.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The address_ref is part of the base object.</p>
-<p>The address_ref cannot be updated.</p>
-<p>address_ref cannot be written.</p>
-</section>
-<section id="device">
-<h3>device</h3>
-<dl class="wapi attribute">
-<dt id="discovery:deviceneighbor.device">
-device</dt>
-<dd></dd></dl>
 
-<p>The ref to the device to which the device neighbor belongs.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The device cannot be updated.</p>
-<p>device cannot be written.</p>
-</section>
-<section id="interface">
-<h3>interface</h3>
-<dl class="wapi attribute">
-<dt id="discovery:deviceneighbor.interface">
-interface</dt>
-<dd></dd></dl>
-
-<p>The ref to the interface to which the device neighbor belongs.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The interface cannot be updated.</p>
-<p>interface cannot be written.</p>
-</section>
-<section id="mac">
-<h3>mac</h3>
-<dl class="wapi attribute">
-<dt id="discovery:deviceneighbor.mac">
-mac</dt>
-<dd></dd></dl>
-
-<p>The MAC address of the device neighbor.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The mac is part of the base object.</p>
-<p>The mac cannot be updated.</p>
-<p>mac cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="discovery:deviceneighbor.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of the device neighbor.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="vlan-infos">
-<h3>vlan_infos</h3>
-<dl class="wapi attribute">
-<dt id="discovery:deviceneighbor.vlan_infos">
-vlan_infos</dt>
-<dd></dd></dl>
-
-<p>The list of VLAN information associated with the device neighbor.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">VLAN information</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The vlan_infos cannot be updated.</p>
-<p>vlan_infos cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -400,5 +619,4 @@ vlan_infos</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

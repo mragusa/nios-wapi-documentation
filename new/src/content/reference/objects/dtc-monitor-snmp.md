@@ -8,19 +8,23 @@ sourcePath: "objects/dtc.monitor.snmp.html"
 permalink: "/reference/objects/dtc-monitor-snmp/index.html"
 ---
 
+<span id="module-dtc:monitor:snmp"></span><span id="dtc-monitor-snmp-dtc-snmp-monitor-object"></span>
+
 ## Purpose
 
 The DTC SNMP Health Monitor determines the health of SNMP servers, such as SNMP Proxies and Session Border Controllers, and SNMP gateways by issuing SNMP options to a server and examining the response sent by the server. The service is considered available if the returned response matches the expected response.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:monitor:snmp` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:monitor:snmp` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:monitor:snmp` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/dtc:monitor:snmp` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,848 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:monitor:snmp are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DTC SNMP monitor object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of DTC SNMP monitor</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:monitor:snmp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCSnmp1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`community`](#field-community) | String. | Optional/conditional | Yes | Yes | No |
+| [`context`](#field-context) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`engine_id`](#field-engine-id) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`interval`](#field-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`oids`](#field-oids) | A/An DTC SNMP Monitor OID struct array. | Optional/conditional | Yes | Yes | No |
+| [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`retry_down`](#field-retry-down) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`retry_up`](#field-retry-up) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`timeout`](#field-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`user`](#field-user) | String. | Optional/conditional | Yes | Yes | No |
+| [`version`](#field-version) | String. Valid values are: V1 V2C V3 | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-monitor-snmp-comment"></span><span id="dtc:monitor:snmp.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for this DTC monitor; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor:snmp?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-community">
+<span id="community"></span><span id="dtc-monitor-snmp-community"></span><span id="dtc:monitor:snmp.community"></span>
+
+<h3 id="field-community"><code>community</code></h3>
+
+<p>The SNMP community string for SNMP authentication.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | public |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>public</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### community Examples
+
+<div class="field-examples" data-field-example="field-community">
+
+Request body example:
+
+```json
+{
+  "community": "<community>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "community": "<community>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-context">
+<span id="context"></span><span id="dtc-monitor-snmp-context"></span><span id="dtc:monitor:snmp.context"></span>
+
+<h3 id="field-context"><code>context</code></h3>
+
+<p>The SNMPv3 context.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### context Examples
+
+<div class="field-examples" data-field-example="field-context">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor:snmp?context=%3Ccontext%3E
+```
+
+Request body example:
+
+```json
+{
+  "context": "<context>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "context": "<context>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-engine-id">
+<span id="engine-id"></span><span id="dtc-monitor-snmp-engine-id"></span><span id="dtc:monitor:snmp.engine_id"></span>
+
+<h3 id="field-engine-id"><code>engine_id</code></h3>
+
+<p>The SNMPv3 engine identifier.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### engine_id Examples
+
+<div class="field-examples" data-field-example="field-engine-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor:snmp?engine_id=%3Cengine_id%3E
+```
+
+Request body example:
+
+```json
+{
+  "engine_id": "<engine_id>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "engine_id": "<engine_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="dtc-monitor-snmp-extattrs"></span><span id="dtc:monitor:snmp.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor:snmp?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-interval">
+<span id="interval"></span><span id="dtc-monitor-snmp-interval"></span><span id="dtc:monitor:snmp.interval"></span>
+
+<h3 id="field-interval"><code>interval</code></h3>
+
+<p>The interval for TCP health check.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 5 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>5</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### interval Examples
+
+<div class="field-examples" data-field-example="field-interval">
+
+Request body example:
+
+```json
+{
+  "interval": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "interval": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dtc-monitor-snmp-name"></span><span id="dtc:monitor:snmp.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The display name for this DTC monitor.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor:snmp?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-oids">
+<span id="oids"></span><span id="dtc-monitor-snmp-oids"></span><span id="dtc:monitor:snmp.oids"></span>
+
+<h3 id="field-oids"><code>oids</code></h3>
+
+<p>A list of OIDs for SNMP monitoring.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DTC SNMP Monitor OID struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### oids Examples
+
+<div class="field-examples" data-field-example="field-oids">
+
+Request body example:
+
+```json
+{
+  "oids": ["<oids>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "oids": ["<oids>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-port">
+<span id="port"></span><span id="dtc-monitor-snmp-port"></span><span id="dtc:monitor:snmp.port"></span>
+
+<h3 id="field-port"><code>port</code></h3>
+
+<p>The port value for SNMP requests.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 161 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>161</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### port Examples
+
+<div class="field-examples" data-field-example="field-port">
+
+Request body example:
+
+```json
+{
+  "port": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "port": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-retry-down">
+<span id="retry-down"></span><span id="dtc-monitor-snmp-retry-down"></span><span id="dtc:monitor:snmp.retry_down"></span>
+
+<h3 id="field-retry-down"><code>retry_down</code></h3>
+
+<p>The value of how many times the server should appear as down
+to be treated as dead after it was alive.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### retry_down Examples
+
+<div class="field-examples" data-field-example="field-retry-down">
+
+Request body example:
+
+```json
+{
+  "retry_down": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "retry_down": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-retry-up">
+<span id="retry-up"></span><span id="dtc-monitor-snmp-retry-up"></span><span id="dtc:monitor:snmp.retry_up"></span>
+
+<h3 id="field-retry-up"><code>retry_up</code></h3>
+
+<p>The value of how many times the server should appear as up
+to be treated as alive after it was dead.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### retry_up Examples
+
+<div class="field-examples" data-field-example="field-retry-up">
+
+Request body example:
+
+```json
+{
+  "retry_up": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "retry_up": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-timeout">
+<span id="timeout"></span><span id="dtc-monitor-snmp-timeout"></span><span id="dtc:monitor:snmp.timeout"></span>
+
+<h3 id="field-timeout"><code>timeout</code></h3>
+
+<p>The timeout for TCP health check in seconds.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 15 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>15</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### timeout Examples
+
+<div class="field-examples" data-field-example="field-timeout">
+
+Request body example:
+
+```json
+{
+  "timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "timeout": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-user">
+<span id="user"></span><span id="dtc-monitor-snmp-user"></span><span id="dtc:monitor:snmp.user"></span>
+
+<h3 id="field-user"><code>user</code></h3>
+
+<p>The SNMPv3 user setting.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### user Examples
+
+<div class="field-examples" data-field-example="field-user">
+
+Request body example:
+
+```json
+{
+  "user": "<user>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "user": "<user>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-version">
+<span id="version"></span><span id="dtc-monitor-snmp-version"></span><span id="dtc:monitor:snmp.version"></span>
+
+<h3 id="field-version"><code>version</code></h3>
+
+<p>The SNMP protocol version for the SNMP health check.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: V1 V2C V3 |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | V2C |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>V2C</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### version Examples
+
+<div class="field-examples" data-field-example="field-version">
+
+Request body example:
+
+```json
+{
+  "version": "<version>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor:snmp/<object-reference>",
+  "version": "<version>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-89-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-89-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-89-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-89-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-89-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-89-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-89-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-89-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-124-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-124-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-124-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-124-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-124-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-124-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-124-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-124-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-89-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-curl-tab" data-language="curl">
+<div id="tabs-124-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +887,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor:snmp?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor:snmp?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-89-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-python-tab" data-language="python">
+<div id="tabs-124-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +902,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:monitor:snmp"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +916,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-89-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-bash-tab" data-language="bash">
+<div id="tabs-124-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +929,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor:snmp?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor:snmp?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-89-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-89-powershell-tab" data-language="powershell">
+<div id="tabs-124-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-124-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +943,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:monitor:snmp?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:monitor:snmp?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +957,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-90-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-90-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-90-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-90-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-90-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-90-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-90-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-90-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-125-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-125-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-125-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-125-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-125-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-125-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-125-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-125-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-90-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-curl-tab" data-language="curl">
+<div id="tabs-125-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-125-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +979,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-90-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-python-tab" data-language="python">
+<div id="tabs-125-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-125-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +1000,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-90-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-bash-tab" data-language="bash">
+<div id="tabs-125-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-125-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +1017,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-90-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-90-powershell-tab" data-language="powershell">
+<div id="tabs-125-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-125-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -200,15 +1036,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-126-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-126-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-126-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-126-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-126-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-126-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-126-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-126-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-126-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-126-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "community": "<community>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-126-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-126-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "community": "<community>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-126-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-126-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "community": "<community>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-126-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-126-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "community": "<community>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:monitor:snmp/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -229,312 +1137,18 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-monitor-snmp-dtc-snmp-monitor-object">
-
+<h1>dtc:monitor:snmp : DTC SNMP monitor object.</h1>
 <p>The DTC SNMP Health Monitor determines the health of SNMP servers, such as SNMP
 Proxies and Session Border Controllers, and SNMP gateways by issuing SNMP
 options to a server and examining the response sent by the server. The service
 is considered available if the returned response matches the expected response.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:monitor:snmp are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a DTC SNMP monitor object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of DTC SNMP monitor</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:monitor:snmp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCSnmp1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for this DTC monitor; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="community">
-<h3>community</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.community">
-community</dt>
-<dd></dd></dl>
 
-<p>The SNMP community string for SNMP authentication.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>public</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="context">
-<h3>context</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.context">
-context</dt>
-<dd></dd></dl>
 
-<p>The SNMPv3 context.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="engine-id">
-<h3>engine_id</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.engine_id">
-engine_id</dt>
-<dd></dd></dl>
-
-<p>The SNMPv3 engine identifier.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="interval">
-<h3>interval</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.interval">
-interval</dt>
-<dd></dd></dl>
-
-<p>The interval for TCP health check.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>5</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The display name for this DTC monitor.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="oids">
-<h3>oids</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.oids">
-oids</dt>
-<dd></dd></dl>
-
-<p>A list of OIDs for SNMP monitoring.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DTC SNMP Monitor OID</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="port">
-<h3>port</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.port">
-port</dt>
-<dd></dd></dl>
-
-<p>The port value for SNMP requests.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>161</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="retry-down">
-<h3>retry_down</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.retry_down">
-retry_down</dt>
-<dd></dd></dl>
-
-<p>The value of how many times the server should appear as down
-to be treated as dead after it was alive.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="retry-up">
-<h3>retry_up</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.retry_up">
-retry_up</dt>
-<dd></dd></dl>
-
-<p>The value of how many times the server should appear as up
-to be treated as alive after it was dead.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="timeout">
-<h3>timeout</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.timeout">
-timeout</dt>
-<dd></dd></dl>
-
-<p>The timeout for TCP health check in seconds.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>15</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="user">
-<h3>user</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.user">
-user</dt>
-<dd></dd></dl>
-
-<p>The SNMPv3 user setting.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="version">
-<h3>version</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor:snmp.version">
-version</dt>
-<dd></dd></dl>
-
-<p>The SNMP protocol version for the SNMP health check.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>V1</p></li>
-<li><p>V2C</p></li>
-<li><p>V3</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>V2C</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -656,5 +1270,4 @@ version</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

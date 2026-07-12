@@ -14,7 +14,8 @@
       "domain_controllers",
       "name",
       "timeout"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "admingroup : Admin Group object.",
@@ -28,7 +29,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 43
   },
   {
     "title": "adminrole : Admin Role object.",
@@ -42,7 +44,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "adminuser : Admin User object.",
@@ -58,7 +61,8 @@
       "admin_groups",
       "name",
       "password"
-    ]
+    ],
+    "fieldCount": 18
   },
   {
     "title": "allendpoints : All Endpoints object.",
@@ -70,7 +74,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "allnsgroup : All NS Group object.",
@@ -82,7 +87,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 3
   },
   {
     "title": "allrecords : AllRecords object.",
@@ -94,7 +100,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 14
   },
   {
     "title": "allrpzrecords : DNS All RPZ Records object.",
@@ -106,7 +113,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 12
   },
   {
     "title": "approvalworkflow : The approval workflow object.",
@@ -121,7 +129,8 @@
     "requiredFields": [
       "approval_group",
       "submitter_group"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "authpolicy : The authentication policy object.",
@@ -133,7 +142,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 4
   },
   {
     "title": "awsrte53taskgroup : AWS Route53 task group object.",
@@ -151,7 +161,8 @@
       "grid_member",
       "name",
       "network_view"
-    ]
+    ],
+    "fieldCount": 16
   },
   {
     "title": "awsuser : AWS User object.",
@@ -168,7 +179,8 @@
       "account_id",
       "name",
       "secret_access_key"
-    ]
+    ],
+    "fieldCount": 8
   },
   {
     "title": "azurednstaskgroup : Azure DNS task group object.",
@@ -186,7 +198,8 @@
       "grid_member",
       "name",
       "network_view"
-    ]
+    ],
+    "fieldCount": 14
   },
   {
     "title": "azureuser : Azure User object.",
@@ -203,7 +216,8 @@
       "client_secret_key",
       "name",
       "tenant_id"
-    ]
+    ],
+    "fieldCount": 6
   },
   {
     "title": "bfdtemplate : BFD template object.",
@@ -217,7 +231,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "bulkhost : Bulkhost object.",
@@ -234,7 +249,8 @@
       "prefix",
       "start_addr",
       "zone"
-    ]
+    ],
+    "fieldCount": 19
   },
   {
     "title": "bulkhostnametemplate : The bulk host name template object.",
@@ -249,7 +265,8 @@
     "requiredFields": [
       "template_format",
       "template_name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "cacertificate : CA Certificate object.",
@@ -261,7 +278,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "capacityreport : Grid member capacity report object.",
@@ -273,7 +291,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "captiveportal : Captive portal object.",
@@ -285,7 +304,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 30
   },
   {
     "title": "certificate:authservice : Certificate authentication service object.",
@@ -300,7 +320,8 @@
     "requiredFields": [
       "ca_certificates",
       "name"
-    ]
+    ],
+    "fieldCount": 17
   },
   {
     "title": "csvimporttask : CSV Import task object.",
@@ -312,7 +333,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 15
   },
   {
     "title": "datacollectioncluster : DATA collection cluster object.",
@@ -324,7 +346,8 @@
     "canCreate": true,
     "canUpdate": true,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "db_objects : The DB Objects object.",
@@ -336,7 +359,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 8
   },
   {
     "title": "dbsnapshot : The DBSnapshot WAPI object.",
@@ -348,7 +372,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "ddns:principalcluster:group : DDNS Principal Cluster Group object.",
@@ -362,7 +387,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 3
   },
   {
     "title": "ddns:principalcluster : DDNS Principal Cluster object.",
@@ -377,7 +403,8 @@
     "requiredFields": [
       "group",
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "deleted_objects : The Deleted Objects object.",
@@ -389,7 +416,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 1
   },
   {
     "title": "dhcp:statistics : DHCP Statistics object.",
@@ -401,7 +429,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "dhcpfailover : DHCP Failover Association object.",
@@ -421,7 +450,8 @@
       "primary_server_type",
       "secondary",
       "secondary_server_type"
-    ]
+    ],
+    "fieldCount": 32
   },
   {
     "title": "dhcpoptiondefinition : DHCP option definition object.",
@@ -437,7 +467,8 @@
       "code",
       "name",
       "type"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "dhcpoptionspace : DHCP option space object.",
@@ -451,7 +482,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "discovery:credentialgroup : The Credential group object.",
@@ -463,7 +495,8 @@
     "canCreate": true,
     "canUpdate": true,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 1
   },
   {
     "title": "discovery:device : Discovery Device object.",
@@ -475,7 +508,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 38
   },
   {
     "title": "discovery:devicecomponent : Device Component object.",
@@ -487,7 +521,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "discovery:deviceinterface : Device Interface object.",
@@ -499,7 +534,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 45
   },
   {
     "title": "discovery:deviceneighbor : Device Neighbor object.",
@@ -511,7 +547,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "discovery:devicesupportbundle : Device support bundle object.",
@@ -523,7 +560,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 4
   },
   {
     "title": "discovery:diagnostictask : The discovery diagnostic task object.",
@@ -535,7 +573,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "discovery:gridproperties : The Grid discovery properties object.",
@@ -547,7 +586,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 25
   },
   {
     "title": "discovery : Discovery object.",
@@ -559,7 +599,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 0
   },
   {
     "title": "discovery:memberproperties : The Grid discovery member properties object.",
@@ -571,7 +612,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 16
   },
   {
     "title": "discovery:sdnnetwork : The SDN network object.",
@@ -583,7 +625,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 4
   },
   {
     "title": "discovery:status : Discovery Status object.",
@@ -595,7 +638,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 20
   },
   {
     "title": "discovery:vrf : The VRF object.",
@@ -607,7 +651,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 5
   },
   {
     "title": "discoverytask : The discovery task object.",
@@ -619,7 +664,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 21
   },
   {
     "title": "distributionschedule : Distribution schedule object.",
@@ -631,7 +677,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 4
   },
   {
     "title": "dns64group : DNS64 synthesis group object.",
@@ -645,7 +692,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 9
   },
   {
     "title": "dtc:allrecords : DTC AllRecords object.",
@@ -657,7 +705,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "dtc:certificate : DTC Certificate object.",
@@ -669,7 +718,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "dtc : DTC object.",
@@ -681,7 +731,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 0
   },
   {
     "title": "dtc:lbdn : DTC LBDN object.",
@@ -698,7 +749,8 @@
       "name",
       "pools",
       "topology"
-    ]
+    ],
+    "fieldCount": 18
   },
   {
     "title": "dtc:monitor : DTC monitor object.",
@@ -710,7 +762,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 10
   },
   {
     "title": "dtc:monitor:http : DTC HTTP monitor object.",
@@ -724,7 +777,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 23
   },
   {
     "title": "dtc:monitor:icmp : DTC ICMP monitor object.",
@@ -738,7 +792,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "dtc:monitor:pdp : DTC PDP monitor object.",
@@ -752,7 +807,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 8
   },
   {
     "title": "dtc:monitor:sip : DTC SIP monitor object.",
@@ -766,7 +822,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 15
   },
   {
     "title": "dtc:monitor:snmp : DTC SNMP monitor object.",
@@ -780,7 +837,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 14
   },
   {
     "title": "dtc:monitor:tcp : DTC TCP monitor object.",
@@ -795,7 +853,8 @@
     "requiredFields": [
       "name",
       "port"
-    ]
+    ],
+    "fieldCount": 8
   },
   {
     "title": "dtc:object : DTC object.",
@@ -807,7 +866,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 12
   },
   {
     "title": "dtc:pool : DTC Pool object.",
@@ -824,7 +884,8 @@
       "lb_preferred_method",
       "name",
       "servers"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "dtc:record:a : DTC A Record object.",
@@ -839,7 +900,8 @@
     "requiredFields": [
       "dtc_server",
       "ipv4addr"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "dtc:record:aaaa : DTC AAAA Record object.",
@@ -854,7 +916,8 @@
     "requiredFields": [
       "dtc_server",
       "ipv6addr"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "dtc:record:cname : DTC CNAME Record object.",
@@ -869,7 +932,8 @@
     "requiredFields": [
       "canonical",
       "dtc_server"
-    ]
+    ],
+    "fieldCount": 8
   },
   {
     "title": "dtc:record:naptr : DTC NAPTR Record object.",
@@ -886,7 +950,8 @@
       "order",
       "preference",
       "replacement"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "dtc:record:srv : DTC SRV Record object.",
@@ -904,7 +969,8 @@
       "priority",
       "target",
       "weight"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "dtc:server : DTC Server object.",
@@ -919,7 +985,8 @@
     "requiredFields": [
       "host",
       "name"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "dtc:topology : DTC Topology object.",
@@ -933,7 +1000,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "dtc:topology:label : DTC Topology Label object.",
@@ -945,7 +1013,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "dtc:topology:rule : DTC Topology Rule object.",
@@ -959,7 +1028,8 @@
     "canDelete": false,
     "requiredFields": [
       "dest_type"
-    ]
+    ],
+    "fieldCount": 6
   },
   {
     "title": "dxl:endpoint : The Data Exchange Layer endpoint object.",
@@ -977,7 +1047,8 @@
       "client_certificate_token",
       "name",
       "outbound_member_type"
-    ]
+    ],
+    "fieldCount": 19
   },
   {
     "title": "extensibleattributedef : Extensible Attribute Definition object.",
@@ -992,7 +1063,8 @@
     "requiredFields": [
       "name",
       "type"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "federatedrealms : Federated realms object.",
@@ -1004,7 +1076,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "fedipamop : Federated IPAM operations object.",
@@ -1016,7 +1089,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 0
   },
   {
     "title": "fileop : File operations object.",
@@ -1028,7 +1102,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 0
   },
   {
     "title": "filterfingerprint : DHCP Fingerprint Filter object.",
@@ -1043,7 +1118,8 @@
     "requiredFields": [
       "fingerprint",
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "filtermac : DHCP MAC Address Filter object.",
@@ -1057,7 +1133,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "filternac : DHCP NAC Filter object.",
@@ -1071,7 +1148,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 6
   },
   {
     "title": "filteroption : DHCP filter option object.",
@@ -1085,7 +1163,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "filterrelayagent : The filter relay agent object.",
@@ -1109,7 +1188,8 @@
       "remote_id_name",
       "remote_id_substring_length",
       "remote_id_substring_offset"
-    ]
+    ],
+    "fieldCount": 13
   },
   {
     "title": "fingerprint : DHCP Fingerprint object.",
@@ -1127,7 +1207,8 @@
       "name",
       "option_sequence",
       "vendor_id"
-    ]
+    ],
+    "fieldCount": 9
   },
   {
     "title": "fixedaddress : DHCP Fixed Address object.",
@@ -1145,7 +1226,8 @@
       "dhcp_client_identifier",
       "ipv4addr",
       "mac"
-    ]
+    ],
+    "fieldCount": 155
   },
   {
     "title": "fixedaddresstemplate : The fixed address template object.",
@@ -1159,7 +1241,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 27
   },
   {
     "title": "ftpuser : FTP user object.",
@@ -1176,7 +1259,8 @@
       "home_dir",
       "password",
       "username"
-    ]
+    ],
+    "fieldCount": 6
   },
   {
     "title": "gcpdnstaskgroup : Gcp DNS task group object.",
@@ -1194,7 +1278,8 @@
       "grid_member",
       "name",
       "network_view"
-    ]
+    ],
+    "fieldCount": 15
   },
   {
     "title": "gcpuser : GCP User object.",
@@ -1208,7 +1293,8 @@
     "canDelete": true,
     "requiredFields": [
       "user_name"
-    ]
+    ],
+    "fieldCount": 14
   },
   {
     "title": "gmcgroup : GMC group object.",
@@ -1222,7 +1308,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 6
   },
   {
     "title": "gmcschedule : GMC schedule object.",
@@ -1234,7 +1321,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "grid:cloudapi:cloudstatistics : Grid Cloud Statistics object.",
@@ -1246,7 +1334,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 8
   },
   {
     "title": "grid:cloudapi : Grid Cloud API object.",
@@ -1258,7 +1347,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 4
   },
   {
     "title": "grid:cloudapi:tenant : Grid Cloud API Tenant object.",
@@ -1270,7 +1360,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 8
   },
   {
     "title": "grid:cloudapi:vm : Grid Cloud API vm object.",
@@ -1282,7 +1373,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 23
   },
   {
     "title": "grid:cloudapi:vmaddress : Grid Cloud API VM address object.",
@@ -1294,7 +1386,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 40
   },
   {
     "title": "grid:dashboard : Grid Dashboard object.",
@@ -1306,7 +1399,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 14
   },
   {
     "title": "grid:dhcpproperties : Grid DHCP properties object.",
@@ -1318,7 +1412,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 84
   },
   {
     "title": "grid:dns : Grid DNS properties object.",
@@ -1330,7 +1425,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 150
   },
   {
     "title": "grid:filedistribution : Grid file distribution object.",
@@ -1342,7 +1438,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "grid : Grid object.",
@@ -1354,7 +1451,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 59
   },
   {
     "title": "grid:license_pool : Grid License Pool object.",
@@ -1366,7 +1464,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 11
   },
   {
     "title": "grid:license_pool_container : Grid License Pool Container object.",
@@ -1378,7 +1477,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "grid:maxminddbinfo : Topology DB Info object.",
@@ -1390,7 +1490,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "grid:member:cloudapi : Member Cloud API object.",
@@ -1402,7 +1503,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 11
   },
   {
     "title": "grid:servicerestart:group : Service Restart Group object.",
@@ -1417,7 +1519,8 @@
     "requiredFields": [
       "name",
       "service"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "grid:servicerestart:group:order : Restart Group Order object.",
@@ -1431,7 +1534,8 @@
     "canDelete": false,
     "requiredFields": [
       "groups"
-    ]
+    ],
+    "fieldCount": 1
   },
   {
     "title": "grid:servicerestart:request:changedobject : Grid service restart request changed object.",
@@ -1443,7 +1547,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 8
   },
   {
     "title": "grid:servicerestart:request : Restart Request object.",
@@ -1455,7 +1560,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 10
   },
   {
     "title": "grid:servicerestart:status : Restart Status object.",
@@ -1467,7 +1573,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 12
   },
   {
     "title": "grid:threatinsight : Grid threat insight object.",
@@ -1479,7 +1586,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 22
   },
   {
     "title": "grid:threatprotection : The Grid threat protection object.",
@@ -1491,7 +1599,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 15
   },
   {
     "title": "grid:x509certificate : X509Certificate object.",
@@ -1503,7 +1612,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 5
   },
   {
     "title": "hostnamerewritepolicy : Hostname rewrite policy object.",
@@ -1519,7 +1629,8 @@
       "name",
       "replacement_character",
       "valid_characters"
-    ]
+    ],
+    "fieldCount": 5
   },
   {
     "title": "hsm:allgroups : All Hardware Security Module groups object.",
@@ -1531,7 +1642,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 1
   },
   {
     "title": "hsm:entrustnshieldgroup : The Entrust nShield Harware Security Module group object.",
@@ -1549,7 +1661,8 @@
       "key_server_ip",
       "name",
       "pass_phrase"
-    ]
+    ],
+    "fieldCount": 9
   },
   {
     "title": "hsm:safenetgroup : The Hardware Security Module SafeNet group object.",
@@ -1566,7 +1679,8 @@
       "hsm_version",
       "name",
       "pass_phrase"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "hsm:thalesgroup : The Thales Harware Security Module group object.",
@@ -1584,7 +1698,8 @@
       "name",
       "pass_phrase",
       "thales_hsm"
-    ]
+    ],
+    "fieldCount": 9
   },
   {
     "title": "hsm:thaleslunagroup : The Hardware Security Module Thales Luna group object.",
@@ -1601,7 +1716,8 @@
       "name",
       "pass_phrase",
       "thalesluna"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "ipam:statistics : IPAM statistics object.",
@@ -1613,7 +1729,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 8
   },
   {
     "title": "ipv4address : IPAM IPv4Address object.",
@@ -1625,7 +1742,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 117
   },
   {
     "title": "ipv6address : IPAM IPv6Address object.",
@@ -1637,7 +1755,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 114
   },
   {
     "title": "ipv6dhcpoptiondefinition : DHCP IPv6 option definition object.",
@@ -1653,7 +1772,8 @@
       "code",
       "name",
       "type"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "ipv6dhcpoptionspace : DHCP IPv6 option space object.",
@@ -1668,7 +1788,8 @@
     "requiredFields": [
       "enterprise_number",
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "ipv6filteroption : DHCP filter option object.",
@@ -1682,7 +1803,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 8
   },
   {
     "title": "ipv6fixedaddress : DHCP IPv6 Fixed Address object.",
@@ -1700,7 +1822,8 @@
       "ipv6prefix",
       "ipv6prefix_bits",
       "mac_address"
-    ]
+    ],
+    "fieldCount": 140
   },
   {
     "title": "ipv6fixedaddresstemplate : The IPv6 fixed address template object.",
@@ -1714,7 +1837,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 17
   },
   {
     "title": "ipv6network : DHCP IPv6Network object.",
@@ -1728,7 +1852,8 @@
     "canDelete": true,
     "requiredFields": [
       "network"
-    ]
+    ],
+    "fieldCount": 83
   },
   {
     "title": "ipv6networkcontainer : DHCP IPv6NetworkContainer object.",
@@ -1742,7 +1867,8 @@
     "canDelete": true,
     "requiredFields": [
       "network"
-    ]
+    ],
+    "fieldCount": 64
   },
   {
     "title": "ipv6networktemplate : DHCP IPv6 network template object.",
@@ -1757,7 +1883,8 @@
     "requiredFields": [
       "cidr",
       "name"
-    ]
+    ],
+    "fieldCount": 44
   },
   {
     "title": "ipv6range : DHCP IPv6 Range object.",
@@ -1776,7 +1903,8 @@
       "ipv6_start_prefix",
       "network",
       "start_addr"
-    ]
+    ],
+    "fieldCount": 37
   },
   {
     "title": "ipv6rangetemplate : IPv6 DHCP Range template object.",
@@ -1792,7 +1920,8 @@
       "name",
       "number_of_addresses",
       "offset"
-    ]
+    ],
+    "fieldCount": 14
   },
   {
     "title": "ipv6sharednetwork : DHCP IPv6 Shared Network object.",
@@ -1807,7 +1936,8 @@
     "requiredFields": [
       "name",
       "networks"
-    ]
+    ],
+    "fieldCount": 31
   },
   {
     "title": "kerberoskey : Kerberos key object.",
@@ -1819,7 +1949,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "ldap_auth_service : The LDAP authentication service object.",
@@ -1838,7 +1969,8 @@
       "retries",
       "servers",
       "timeout"
-    ]
+    ],
+    "fieldCount": 13
   },
   {
     "title": "lease : DHCP Lease object.",
@@ -1850,7 +1982,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 130
   },
   {
     "title": "license:gridwide : Gridwide license object.",
@@ -1862,7 +1995,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "localuser:authservice : Local user authentication service object.",
@@ -1874,7 +2008,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 3
   },
   {
     "title": "macfilteraddress : MAC Filter Address object.",
@@ -1889,7 +2024,8 @@
     "requiredFields": [
       "filter",
       "mac"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "mastergrid : Master Grid object.",
@@ -1901,7 +2037,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 16
   },
   {
     "title": "member:dhcpproperties : Member DHCP properties object.",
@@ -1913,7 +2050,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 149
   },
   {
     "title": "member:dns : Member DNS object.",
@@ -1925,7 +2063,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 205
   },
   {
     "title": "member:filedistribution : Grid member file distribution object.",
@@ -1937,7 +2076,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 21
   },
   {
     "title": "member : Member object.",
@@ -1953,7 +2093,8 @@
       "host_name",
       "ipv6_setting",
       "vip_setting"
-    ]
+    ],
+    "fieldCount": 85
   },
   {
     "title": "member:license : Member License object.",
@@ -1965,7 +2106,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 8
   },
   {
     "title": "member:parentalcontrol : Member mobile security properties object.",
@@ -1977,7 +2119,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "member:threatinsight : Grid member threat insight object.",
@@ -1989,7 +2132,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "member:threatprotection : Member threat protection object.",
@@ -2001,7 +2145,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 21
   },
   {
     "title": "membercloudsync : MemberCloudSync object.",
@@ -2013,7 +2158,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "memberdfp : Memberdfp object.",
@@ -2025,7 +2171,8 @@
     "canCreate": true,
     "canUpdate": true,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 4
   },
   {
     "title": "msserver:adsites:domain : Active Directory Domain object.",
@@ -2037,7 +2184,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "msserver:adsites:site : Active Directory Site object.",
@@ -2052,7 +2200,8 @@
     "requiredFields": [
       "domain",
       "name"
-    ]
+    ],
+    "fieldCount": 3
   },
   {
     "title": "msserver:dhcp : Microsoft Server DHCP properties object.",
@@ -2064,7 +2213,8 @@
     "canCreate": true,
     "canUpdate": true,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 21
   },
   {
     "title": "msserver:dns : Microsoft Server DNS properties object.",
@@ -2076,7 +2226,8 @@
     "canCreate": true,
     "canUpdate": true,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 8
   },
   {
     "title": "msserver : Microsoft Server object.",
@@ -2090,7 +2241,8 @@
     "canDelete": true,
     "requiredFields": [
       "address"
-    ]
+    ],
+    "fieldCount": 32
   },
   {
     "title": "mssuperscope : Microsoft DHCP superscope object.",
@@ -2105,7 +2257,8 @@
     "requiredFields": [
       "name",
       "ranges"
-    ]
+    ],
+    "fieldCount": 15
   },
   {
     "title": "multiregions : MultiRegions object.",
@@ -2117,7 +2270,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 3
   },
   {
     "title": "namedacl : Named ACL object.",
@@ -2131,7 +2285,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 5
   },
   {
     "title": "natgroup : Network Address Translation group object.",
@@ -2145,7 +2300,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 2
   },
   {
     "title": "network : DHCP Network object.",
@@ -2159,7 +2315,8 @@
     "canDelete": true,
     "requiredFields": [
       "network"
-    ]
+    ],
+    "fieldCount": 124
   },
   {
     "title": "network_discovery : Network discovery object.",
@@ -2171,7 +2328,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 0
   },
   {
     "title": "networkcontainer : DHCP Network Container object.",
@@ -2185,7 +2343,8 @@
     "canDelete": true,
     "requiredFields": [
       "network"
-    ]
+    ],
+    "fieldCount": 98
   },
   {
     "title": "networktemplate : DHCP Network template object.",
@@ -2200,7 +2359,8 @@
     "requiredFields": [
       "name",
       "netmask"
-    ]
+    ],
+    "fieldCount": 70
   },
   {
     "title": "networkuser : Network User object.",
@@ -2220,7 +2380,8 @@
       "logon_id",
       "name",
       "network_view"
-    ]
+    ],
+    "fieldCount": 16
   },
   {
     "title": "networkview : DHCP NetworkView object.",
@@ -2234,7 +2395,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 15
   },
   {
     "title": "notification:rest:endpoint : The notification RESTful endpoint object.",
@@ -2250,7 +2412,8 @@
       "name",
       "outbound_member_type",
       "uri"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "notification:rest:template : The notification REST template object.",
@@ -2262,7 +2425,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 10
   },
   {
     "title": "notification:rule : Notification rule object.",
@@ -2280,7 +2444,8 @@
       "name",
       "notification_action",
       "notification_target"
-    ]
+    ],
+    "fieldCount": 18
   },
   {
     "title": "nsgroup:delegation : NS group delegation object.",
@@ -2295,7 +2460,8 @@
     "requiredFields": [
       "delegate_to",
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "nsgroup:forwardingmember : Forwarding Member Name Server Group object.",
@@ -2310,7 +2476,8 @@
     "requiredFields": [
       "forwarding_servers",
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "nsgroup:forwardstubserver : Forward Stub Server Name Server Group object.",
@@ -2325,7 +2492,8 @@
     "requiredFields": [
       "external_servers",
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "nsgroup : DNS name server group object.",
@@ -2339,7 +2507,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "nsgroup:stubmember : Stub Member Name Server Group object.",
@@ -2354,7 +2523,8 @@
     "requiredFields": [
       "name",
       "stub_members"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "orderedranges : Ordered DHCP ranges object.",
@@ -2366,7 +2536,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "orderedresponsepolicyzones : Ordered Response Policy Zones object.",
@@ -2378,7 +2549,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "outbound:cloudclient : OutBoundCloudClient object.",
@@ -2392,7 +2564,8 @@
     "canDelete": false,
     "requiredFields": [
       "grid_member"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "parentalcontrol:avp : The parental control AVP object.",
@@ -2410,7 +2583,8 @@
       "value_type",
       "vendor_id",
       "vendor_type"
-    ]
+    ],
+    "fieldCount": 9
   },
   {
     "title": "parentalcontrol:blockingpolicy : Parental control blocking policy object.",
@@ -2425,7 +2599,8 @@
     "requiredFields": [
       "name",
       "value"
-    ]
+    ],
+    "fieldCount": 2
   },
   {
     "title": "parentalcontrol:subscriber : The parental control subscriber object.",
@@ -2437,7 +2612,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 28
   },
   {
     "title": "parentalcontrol:subscriberrecord : Parental control subscriber record object.",
@@ -2456,7 +2632,8 @@
       "prefix",
       "site",
       "subscriber_id"
-    ]
+    ],
+    "fieldCount": 25
   },
   {
     "title": "parentalcontrol:subscribersite : Subscriber site parental control properties object.",
@@ -2470,7 +2647,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 30
   },
   {
     "title": "permission : Permissions object.",
@@ -2488,7 +2666,8 @@
       "permission",
       "resource_type",
       "role"
-    ]
+    ],
+    "fieldCount": 5
   },
   {
     "title": "pxgrid:endpoint : The PXGrid endpoint object.",
@@ -2506,7 +2685,8 @@
       "name",
       "outbound_member_type",
       "subscribe_settings"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "radius:authservice : The RADIUS authentication service object.",
@@ -2521,7 +2701,8 @@
     "requiredFields": [
       "name",
       "servers"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "range : DHCP Range object.",
@@ -2536,7 +2717,8 @@
     "requiredFields": [
       "end_addr",
       "start_addr"
-    ]
+    ],
+    "fieldCount": 96
   },
   {
     "title": "rangetemplate : DHCP Range template object.",
@@ -2552,7 +2734,8 @@
       "name",
       "number_of_addresses",
       "offset"
-    ]
+    ],
+    "fieldCount": 63
   },
   {
     "title": "record:a : DNS A record object.",
@@ -2567,7 +2750,8 @@
     "requiredFields": [
       "ipv4addr",
       "name"
-    ]
+    ],
+    "fieldCount": 118
   },
   {
     "title": "record:aaaa : DNS AAAA record object.",
@@ -2582,7 +2766,8 @@
     "requiredFields": [
       "ipv6addr",
       "name"
-    ]
+    ],
+    "fieldCount": 119
   },
   {
     "title": "record:alias : DNS Alias record object.",
@@ -2598,7 +2783,8 @@
       "name",
       "target_name",
       "target_type"
-    ]
+    ],
+    "fieldCount": 16
   },
   {
     "title": "record:caa : DNS CAA record object.",
@@ -2615,7 +2801,8 @@
       "ca_tag",
       "ca_value",
       "name"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "record:cname : DNS CNAME record object.",
@@ -2630,7 +2817,8 @@
     "requiredFields": [
       "canonical",
       "name"
-    ]
+    ],
+    "fieldCount": 21
   },
   {
     "title": "record:dhcid : DNS DHCID record object.",
@@ -2642,7 +2830,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 9
   },
   {
     "title": "record:dname : DNS DNAME record object.",
@@ -2657,7 +2846,8 @@
     "requiredFields": [
       "name",
       "target"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "record:dnskey : DNS DNSKEY record object.",
@@ -2669,7 +2859,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 14
   },
   {
     "title": "record:ds : DNS DS record object.",
@@ -2681,7 +2872,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 15
   },
   {
     "title": "record:dtclbdn : DTC LBDN object.",
@@ -2693,7 +2885,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 9
   },
   {
     "title": "record:host : DNS Host record object.",
@@ -2709,7 +2902,8 @@
       "ipv4addrs",
       "ipv6addrs",
       "name"
-    ]
+    ],
+    "fieldCount": 41
   },
   {
     "title": "record:host_ipv4addr : IPv4 Host address object.",
@@ -2723,7 +2917,8 @@
     "canDelete": false,
     "requiredFields": [
       "ipv4addr"
-    ]
+    ],
+    "fieldCount": 126
   },
   {
     "title": "record:host_ipv6addr : IPv6 Host address object.",
@@ -2740,7 +2935,8 @@
       "ipv6prefix",
       "ipv6prefix_bits",
       "mac"
-    ]
+    ],
+    "fieldCount": 125
   },
   {
     "title": "record:https : DNS HTTPS record object.",
@@ -2756,7 +2952,8 @@
       "name",
       "priority",
       "target_name"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "record:mx : DNS MX record object.",
@@ -2772,7 +2969,8 @@
       "mail_exchanger",
       "name",
       "preference"
-    ]
+    ],
+    "fieldCount": 22
   },
   {
     "title": "record:naptr : DNS NAPTR record object.",
@@ -2789,7 +2987,8 @@
       "order",
       "preference",
       "replacement"
-    ]
+    ],
+    "fieldCount": 24
   },
   {
     "title": "record:ns : DNS NS record object.",
@@ -2805,7 +3004,8 @@
       "addresses",
       "name",
       "nameserver"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "record:nsec : DNS NSEC record object.",
@@ -2817,7 +3017,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 13
   },
   {
     "title": "record:nsec3 : DNS NSEC3 record object.",
@@ -2829,7 +3030,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 16
   },
   {
     "title": "record:nsec3param : DNS NSEC3 record object.",
@@ -2841,7 +3043,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 14
   },
   {
     "title": "record:ptr : DNS PTR record object.",
@@ -2858,7 +3061,8 @@
       "ipv6addr",
       "name",
       "ptrdname"
-    ]
+    ],
+    "fieldCount": 120
   },
   {
     "title": "record:rpz:a : Response Policy Zone Substitute A Record Rule object.",
@@ -2874,7 +3078,8 @@
       "ipv4addr",
       "name",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "record:rpz:a:ipaddress : Response Policy Zone Substitute IPv4 Address Rule object.",
@@ -2890,7 +3095,8 @@
       "ipv4addr",
       "name",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "record:rpz:aaaa : Response Policy Zone Substitute AAAA Record Rule object.",
@@ -2906,7 +3112,8 @@
       "ipv6addr",
       "name",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "record:rpz:aaaa:ipaddress : Response Policy Zone Substitute IPv6 Address Rule object.",
@@ -2922,7 +3129,8 @@
       "ipv6addr",
       "name",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "record:rpz:cname:clientipaddress : DNS RPZ CNAMEClientIpAddress record object.",
@@ -2938,7 +3146,8 @@
       "canonical",
       "name",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "record:rpz:cname:clientipaddressdn : Substitute Domain Name Based on Client IP Address rule object.",
@@ -2954,7 +3163,8 @@
       "canonical",
       "name",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "record:rpz:cname : DNS Response Policy Zone CNAME record object.",
@@ -2970,7 +3180,8 @@
       "canonical",
       "name",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "record:rpz:cname:ipaddress : DNS RPZ CNAMEIpAddress record object.",
@@ -2986,7 +3197,8 @@
       "canonical",
       "name",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "record:rpz:cname:ipaddressdn : Substitute Domain Name Based on IP Address rule object.",
@@ -3002,7 +3214,8 @@
       "canonical",
       "name",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "record:rpz:https : Response Policy Zone Substitute HTTPS Record Rule object.",
@@ -3019,7 +3232,8 @@
       "priority",
       "rp_zone",
       "target_name"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "record:rpz:mx : Response Policy Zone Substitute MX Record Rule object.",
@@ -3036,7 +3250,8 @@
       "name",
       "preference",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "record:rpz:naptr : Response Policy Zone Substitute NAPTR Record Rule object.",
@@ -3054,7 +3269,8 @@
       "preference",
       "replacement",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 16
   },
   {
     "title": "record:rpz:ptr : Response Policy Zone Substitute PTR Record Rule object.",
@@ -3072,7 +3288,8 @@
       "name",
       "ptrdname",
       "rp_zone"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "record:rpz:srv : Response Policy Zone Substitute SRV Record Rule object.",
@@ -3091,7 +3308,8 @@
       "rp_zone",
       "target",
       "weight"
-    ]
+    ],
+    "fieldCount": 13
   },
   {
     "title": "record:rpz:svcb : Response Policy Zone Substitute SVCB Record Rule object.",
@@ -3108,7 +3326,8 @@
       "priority",
       "rp_zone",
       "target_name"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "record:rpz:txt : Response Policy Zone Substitute TXT Record Rule object.",
@@ -3124,7 +3343,8 @@
       "name",
       "rp_zone",
       "text"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "record:rrsig : DNS RRSIG record object.",
@@ -3136,7 +3356,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 20
   },
   {
     "title": "record:srv : DNS SRV record object.",
@@ -3154,7 +3375,8 @@
       "priority",
       "target",
       "weight"
-    ]
+    ],
+    "fieldCount": 24
   },
   {
     "title": "record:svcb : DNS SVCB record object.",
@@ -3170,7 +3392,8 @@
       "name",
       "priority",
       "target_name"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "record:tlsa : DNS TLSA record object.",
@@ -3188,7 +3411,8 @@
       "matched_type",
       "name",
       "selector"
-    ]
+    ],
+    "fieldCount": 16
   },
   {
     "title": "record:txt : DNS TXT record object.",
@@ -3203,7 +3427,8 @@
     "requiredFields": [
       "name",
       "text"
-    ]
+    ],
+    "fieldCount": 20
   },
   {
     "title": "record:unknown : DNS UNKNOWN record object.",
@@ -3219,7 +3444,8 @@
       "name",
       "record_type",
       "subfield_values"
-    ]
+    ],
+    "fieldCount": 17
   },
   {
     "title": "recordnamepolicy : Record name policy object.",
@@ -3234,7 +3460,8 @@
     "requiredFields": [
       "name",
       "regex"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "request : WAPI handler object.",
@@ -3246,7 +3473,8 @@
     "canCreate": true,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 0
   },
   {
     "title": "restartservicestatus : Restart service status object.",
@@ -3258,7 +3486,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 4
   },
   {
     "title": "rir : Regional Internet Registry object.",
@@ -3270,7 +3499,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "rir:organization : Regional Internet Registry organization object.",
@@ -3290,7 +3520,8 @@
       "password",
       "rir",
       "sender_email"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "roaminghost : DHCP Roaming Host object.",
@@ -3309,7 +3540,8 @@
       "mac",
       "match_client",
       "name"
-    ]
+    ],
+    "fieldCount": 53
   },
   {
     "title": "ruleset : DNS Ruleset object.",
@@ -3324,7 +3556,8 @@
     "requiredFields": [
       "name",
       "type"
-    ]
+    ],
+    "fieldCount": 5
   },
   {
     "title": "saml:authservice : SAML authentication service object.",
@@ -3339,7 +3572,8 @@
     "requiredFields": [
       "idp",
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "scavengingtask : DNS scavenging task object.",
@@ -3351,7 +3585,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 8
   },
   {
     "title": "scheduledtask : Scheduled Task object.",
@@ -3363,7 +3598,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 26
   },
   {
     "title": "search : Search object.",
@@ -3375,7 +3611,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "sharednetwork : DHCP Shared Network object.",
@@ -3390,7 +3627,8 @@
     "requiredFields": [
       "name",
       "networks"
-    ]
+    ],
+    "fieldCount": 51
   },
   {
     "title": "sharedrecord:a : DNS Shared A record object.",
@@ -3406,7 +3644,8 @@
       "ipv4addr",
       "name",
       "shared_record_group"
-    ]
+    ],
+    "fieldCount": 9
   },
   {
     "title": "sharedrecord:aaaa : DNS Shared AAAA record object.",
@@ -3422,7 +3661,8 @@
       "ipv6addr",
       "name",
       "shared_record_group"
-    ]
+    ],
+    "fieldCount": 9
   },
   {
     "title": "sharedrecord:cname : DNS Shared CNAME record object.",
@@ -3438,7 +3678,8 @@
       "canonical",
       "name",
       "shared_record_group"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "sharedrecord:mx : DNS Shared MX record object.",
@@ -3455,7 +3696,8 @@
       "name",
       "preference",
       "shared_record_group"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "sharedrecord:srv : DNS Shared SRV record object.",
@@ -3474,7 +3716,8 @@
       "shared_record_group",
       "target",
       "weight"
-    ]
+    ],
+    "fieldCount": 13
   },
   {
     "title": "sharedrecord:txt : DNS Shared TXT record object.",
@@ -3490,7 +3733,8 @@
       "name",
       "shared_record_group",
       "text"
-    ]
+    ],
+    "fieldCount": 9
   },
   {
     "title": "sharedrecordgroup : DNS Shared Record Group object.",
@@ -3504,7 +3748,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 6
   },
   {
     "title": "smartfolder:children : Smart Folder children object.",
@@ -3516,7 +3761,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "smartfolder:global : Global Smart Folder object.",
@@ -3530,7 +3776,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "smartfolder:personal : Personal Smart Folder object.",
@@ -3544,7 +3791,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 5
   },
   {
     "title": "snmpuser : SNMP user object.",
@@ -3562,7 +3810,8 @@
       "name",
       "privacy_password",
       "privacy_protocol"
-    ]
+    ],
+    "fieldCount": 8
   },
   {
     "title": "superhost : SuperHost object.",
@@ -3576,7 +3825,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "superhostchild : Super Host Child object.",
@@ -3588,7 +3838,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 11
   },
   {
     "title": "syslog:endpoint : The syslog endpoint object.",
@@ -3603,7 +3854,8 @@
     "requiredFields": [
       "name",
       "outbound_member_type"
-    ]
+    ],
+    "fieldCount": 11
   },
   {
     "title": "tacacsplus:authservice : The TACACS+ authentication service object.",
@@ -3618,7 +3870,8 @@
     "requiredFields": [
       "name",
       "servers"
-    ]
+    ],
+    "fieldCount": 8
   },
   {
     "title": "taxii : Taxii Member object.",
@@ -3630,7 +3883,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 5
   },
   {
     "title": "tftpfiledir : TFTP file or directory object.",
@@ -3645,7 +3899,8 @@
     "requiredFields": [
       "name",
       "type"
-    ]
+    ],
+    "fieldCount": 7
   },
   {
     "title": "threatinsight:allowlist : Threat insight allowlist object.",
@@ -3659,7 +3914,8 @@
     "canDelete": true,
     "requiredFields": [
       "fqdn"
-    ]
+    ],
+    "fieldCount": 4
   },
   {
     "title": "threatinsight:cloudclient : Threat Insight Cloud Client object.",
@@ -3671,7 +3927,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 4
   },
   {
     "title": "threatinsight:insight_allowlist : Threat insight allowlist object.",
@@ -3683,7 +3940,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 1
   },
   {
     "title": "threatinsight:moduleset : Threat insight module set object.",
@@ -3695,7 +3953,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 1
   },
   {
     "title": "threatprotection:grid:rule : Threat protection custom rule object.",
@@ -3709,7 +3968,8 @@
     "canDelete": true,
     "requiredFields": [
       "template"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "threatprotection:profile : The Threat Protection profile object.",
@@ -3723,7 +3983,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "threatprotection:profile:rule : Threat Protection Profile Rule object.",
@@ -3735,7 +3996,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "threatprotection:rule : Member Threat Protection Rule object.",
@@ -3747,7 +4009,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "threatprotection:rulecategory : Threat protection rule category object.",
@@ -3759,7 +4022,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 3
   },
   {
     "title": "threatprotection:ruleset : The Grid threat protection ruleset object.",
@@ -3771,7 +4035,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": true,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "threatprotection:ruletemplate : Threat protection rule template object.",
@@ -3783,7 +4048,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 7
   },
   {
     "title": "threatprotection:statistics : Threat protection statistics object.",
@@ -3795,7 +4061,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 2
   },
   {
     "title": "upgradegroup : Upgrade group object.",
@@ -3809,7 +4076,8 @@
     "canDelete": true,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 10
   },
   {
     "title": "upgradeschedule : Upgrade schedule object.",
@@ -3821,7 +4089,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 4
   },
   {
     "title": "upgradestatus : The upgrade status object.",
@@ -3833,7 +4102,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 46
   },
   {
     "title": "userprofile : User profile object.",
@@ -3845,7 +4115,8 @@
     "canCreate": false,
     "canUpdate": true,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 18
   },
   {
     "title": "vdiscoverytask : Discovery task object.",
@@ -3880,7 +4151,8 @@
       "update_metadata",
       "use_identity",
       "username"
-    ]
+    ],
+    "fieldCount": 47
   },
   {
     "title": "view : DNS View object.",
@@ -3894,7 +4166,8 @@
     "canDelete": false,
     "requiredFields": [
       "name"
-    ]
+    ],
+    "fieldCount": 83
   },
   {
     "title": "vlan : VLAN object.",
@@ -3910,7 +4183,8 @@
       "id",
       "name",
       "parent"
-    ]
+    ],
+    "fieldCount": 12
   },
   {
     "title": "vlanrange : VLAN Range object.",
@@ -3929,7 +4203,8 @@
       "start_vlan_id",
       "vlan_name_prefix",
       "vlan_view"
-    ]
+    ],
+    "fieldCount": 9
   },
   {
     "title": "vlanview : VLAN View object.",
@@ -3947,7 +4222,8 @@
       "pre_create_vlan",
       "start_vlan_id",
       "vlan_name_prefix"
-    ]
+    ],
+    "fieldCount": 8
   },
   {
     "title": "zone_auth : DNS Authoritative Zone object.",
@@ -3961,7 +4237,8 @@
     "canDelete": true,
     "requiredFields": [
       "fqdn"
-    ]
+    ],
+    "fieldCount": 118
   },
   {
     "title": "zone_auth_discrepancy : Zone discrepancy information object.",
@@ -3973,7 +4250,8 @@
     "canCreate": false,
     "canUpdate": false,
     "canDelete": false,
-    "requiredFields": []
+    "requiredFields": [],
+    "fieldCount": 6
   },
   {
     "title": "zone_delegated : DNS Delegated Zone object.",
@@ -3987,7 +4265,8 @@
     "canDelete": true,
     "requiredFields": [
       "fqdn"
-    ]
+    ],
+    "fieldCount": 27
   },
   {
     "title": "zone_forward : DNS Forward Zone object.",
@@ -4001,7 +4280,8 @@
     "canDelete": true,
     "requiredFields": [
       "fqdn"
-    ]
+    ],
+    "fieldCount": 28
   },
   {
     "title": "zone_rp : DNS Response Policy Zone object.",
@@ -4016,7 +4296,8 @@
     "requiredFields": [
       "fqdn",
       "substitute_name"
-    ]
+    ],
+    "fieldCount": 49
   },
   {
     "title": "zone_stub : DNS Stub Zone object.",
@@ -4031,6 +4312,7 @@
     "requiredFields": [
       "fqdn",
       "stub_from"
-    ]
+    ],
+    "fieldCount": 35
   }
 ]

@@ -4,7 +4,7 @@ title: "Pagination, Filtering, and Sorting"
 description: "How to control large WAPI result sets."
 section: "Guide"
 ---
-Use search parameters and return-field controls to limit response size.
+Use search parameters and return-field controls to limit response size. For complete GET semantics, see [Methods](/getting-started/methods/#get).
 
 | Option | Purpose |
 |---|---|
@@ -14,6 +14,8 @@ Use search parameters and return-field controls to limit response size.
 | `_paging=1` | Enable paged results. |
 | `_return_as_object=1` | Return an object containing `result` and optional `next_page_id`. |
 | `_page_id` | Fetch the next page using the previous `next_page_id`. |
+
+Repeated `_return_fields` options are equivalent to one comma-separated list. Search conditions are combined with AND. Search modifiers are documented on [Methods](/getting-started/methods/#search-conditions).
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
@@ -32,7 +34,7 @@ Use search parameters and return-field controls to limit response size.
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/record:a?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:a?_return_fields=_ref&_max_results=25"
 ```
 
 </div>
@@ -47,7 +49,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/record:a"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "_ref", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -74,7 +76,7 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/record:a?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:a?_return_fields=_ref&_max_results=25")
 
 printf '%s\n' "$response"
 ```
@@ -88,7 +90,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/record:a?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/record:a?_return_fields=_ref&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }

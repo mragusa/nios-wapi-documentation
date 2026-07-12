@@ -8,19 +8,20 @@ sourcePath: "objects/discovery.sdnnetwork.html"
 permalink: "/reference/objects/discovery-sdnnetwork/index.html"
 ---
 
+<span id="module-discovery:sdnnetwork"></span><span id="discovery-sdnnetwork-the-sdn-network-object"></span>
+
 ## Purpose
 
 This object provides information about the SDN networks. They are the elements of address space hierarchy discovered on SDN/SDWAN controllers
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/discovery:sdnnetwork` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/discovery:sdnnetwork` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/discovery:sdnnetwork` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,265 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to discovery:sdnnetwork are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the discovery:sdnnetwork object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the SDN network</p></li>
+</ul>
+</blockquote>
+<p>Example: discovery:sdnnetwork/Li5zZG5fbmV0d29yayQyMTQzOQ:DeLab%2FLyoli</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`first_seen`](#field-first-seen) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | Yes |
+| [`source_sdn_config`](#field-source-sdn-config) | String. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-first-seen">
+<span id="first-seen"></span><span id="discovery-sdnnetwork-first-seen"></span><span id="discovery:sdnnetwork.first_seen"></span>
+
+<h3 id="field-first-seen"><code>first_seen</code></h3>
+
+<p>Timestamp when this SDN network was first discovered.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The first_seen cannot be updated.</p>
+<p>first_seen cannot be written.</p></div>
+
+#### first_seen Examples
+
+<div class="field-examples" data-field-example="field-first-seen">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:sdnnetwork/<object-reference>",
+  "first_seen": "<first_seen>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="discovery-sdnnetwork-name"></span><span id="discovery:sdnnetwork.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the SDN network.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:sdnnetwork?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:sdnnetwork/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="discovery-sdnnetwork-network-view"></span><span id="discovery:sdnnetwork.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>The name of the network view assigned to this SDN network.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:sdnnetwork?network_view=%3Cnetwork_view%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:sdnnetwork/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-source-sdn-config">
+<span id="source-sdn-config"></span><span id="discovery-sdnnetwork-source-sdn-config"></span><span id="discovery:sdnnetwork.source_sdn_config"></span>
+
+<h3 id="field-source-sdn-config"><code>source_sdn_config</code></h3>
+
+<p>Name of SDN configuration this network belongs to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The source_sdn_config is part of the base object.</p>
+<p>The source_sdn_config cannot be updated.</p>
+<p>source_sdn_config cannot be written.</p></div>
+
+#### source_sdn_config Examples
+
+<div class="field-examples" data-field-example="field-source-sdn-config">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:sdnnetwork?source_sdn_config=%3Csource_sdn_config%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:sdnnetwork/<object-reference>",
+  "source_sdn_config": "<source_sdn_config>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-68-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-68-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-68-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-68-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-68-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-68-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-95-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-95-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-95-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-95-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-95-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-95-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-95-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-95-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-68-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-curl-tab" data-language="curl">
+<div id="tabs-95-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +301,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:sdnnetwork?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:sdnnetwork?_return_fields=name%2Cnetwork_view%2Csource_sdn_config&_max_results=25"
 ```
 
 </div>
-<div id="tabs-68-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-python-tab" data-language="python">
+<div id="tabs-95-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +316,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/discovery:sdnnetwork"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name,network_view,source_sdn_config", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +330,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-68-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-bash-tab" data-language="bash">
+<div id="tabs-95-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +343,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:sdnnetwork?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:sdnnetwork?_return_fields=name%2Cnetwork_view%2Csource_sdn_config&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-68-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-68-powershell-tab" data-language="powershell">
+<div id="tabs-95-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +357,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/discovery:sdnnetwork?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/discovery:sdnnetwork?_return_fields=name%2Cnetwork_view%2Csource_sdn_config&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +371,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "discovery:sdnnetwork/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "first_seen": "<first_seen>"
   }
 ]
 ```
@@ -154,125 +410,17 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="discovery-sdnnetwork-the-sdn-network-object">
-
+<h1>discovery:sdnnetwork : The SDN network object.</h1>
 <p>This object provides information about the SDN networks.
 They are the elements of address space hierarchy
 discovered on SDN/SDWAN controllers</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to discovery:sdnnetwork are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the discovery:sdnnetwork object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the SDN network</p></li>
-</ul>
-</blockquote>
-<p>Example: discovery:sdnnetwork/Li5zZG5fbmV0d29yayQyMTQzOQ:DeLab%2FLyoli</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name, network_view, source_sdn_config</strong>.</p>
-<section id="first-seen">
-<h3>first_seen</h3>
-<dl class="wapi attribute">
-<dt id="discovery:sdnnetwork.first_seen">
-first_seen</dt>
-<dd></dd></dl>
 
-<p>Timestamp when this SDN network was first discovered.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The first_seen cannot be updated.</p>
-<p>first_seen cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="discovery:sdnnetwork.name">
-name</dt>
-<dd></dd></dl>
 
-<p>The name of the SDN network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="discovery:sdnnetwork.network_view">
-network_view</dt>
-<dd></dd></dl>
 
-<p>The name of the network view assigned to this SDN network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network_view is part of the base object.</p>
-<p>The network_view cannot be updated.</p>
-<p>network_view cannot be written.</p>
-</section>
-<section id="source-sdn-config">
-<h3>source_sdn_config</h3>
-<dl class="wapi attribute">
-<dt id="discovery:sdnnetwork.source_sdn_config">
-source_sdn_config</dt>
-<dd></dd></dl>
-
-<p>Name of SDN configuration this network belongs to.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The source_sdn_config is part of the base object.</p>
-<p>The source_sdn_config cannot be updated.</p>
-<p>source_sdn_config cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -324,5 +472,4 @@ source_sdn_config</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

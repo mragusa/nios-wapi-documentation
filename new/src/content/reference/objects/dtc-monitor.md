@@ -8,19 +8,19 @@ sourcePath: "objects/dtc.monitor.html"
 permalink: "/reference/objects/dtc-monitor/index.html"
 ---
 
+<span id="module-dtc:monitor"></span><span id="dtc-monitor-dtc-monitor-object"></span>
+
 ## Purpose
 
 The DTC Monitor object is used to determine the health of a server by evaluating the response to a health request.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:monitor` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:monitor` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:monitor` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,542 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:monitor are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a DTC monitor object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the DTC monitor</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:monitor/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCTcp1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`interval`](#field-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`monitor`](#field-monitor) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`retry_down`](#field-retry-down) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`retry_up`](#field-retry-up) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`timeout`](#field-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`type`](#field-type) | String. Valid values are: HTTP ICMP PDP SIP SNMP TCP | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-monitor-comment"></span><span id="dtc:monitor.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for this DTC monitor; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor?comment=%3Ccomment%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="dtc-monitor-extattrs"></span><span id="dtc:monitor.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor?extattrs=%3Cextattrs%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-interval">
+<span id="interval"></span><span id="dtc-monitor-interval"></span><span id="dtc:monitor.interval"></span>
+
+<h3 id="field-interval"><code>interval</code></h3>
+
+<p>The interval for a health check.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### interval Examples
+
+<div class="field-examples" data-field-example="field-interval">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "interval": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-monitor">
+<span id="monitor"></span><span id="dtc-monitor-monitor"></span><span id="dtc:monitor.monitor"></span>
+
+<h3 id="field-monitor"><code>monitor</code></h3>
+
+<p>The actual monitor object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### monitor Examples
+
+<div class="field-examples" data-field-example="field-monitor">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "monitor": "<monitor>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dtc-monitor-name"></span><span id="dtc:monitor.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The display name for this DTC monitor.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:monitor?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-port">
+<span id="port"></span><span id="dtc-monitor-port"></span><span id="dtc:monitor.port"></span>
+
+<h3 id="field-port"><code>port</code></h3>
+
+<p>The health monitor port value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### port Examples
+
+<div class="field-examples" data-field-example="field-port">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "port": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-retry-down">
+<span id="retry-down"></span><span id="dtc-monitor-retry-down"></span><span id="dtc:monitor.retry_down"></span>
+
+<h3 id="field-retry-down"><code>retry_down</code></h3>
+
+<p>The number of how many times the server should appear as “DOWN” to be
+treated as dead after it was alive.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### retry_down Examples
+
+<div class="field-examples" data-field-example="field-retry-down">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "retry_down": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-retry-up">
+<span id="retry-up"></span><span id="dtc-monitor-retry-up"></span><span id="dtc:monitor.retry_up"></span>
+
+<h3 id="field-retry-up"><code>retry_up</code></h3>
+
+<p>The number of many times the server should appear as “UP” to be treated
+as alive after it was dead.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### retry_up Examples
+
+<div class="field-examples" data-field-example="field-retry-up">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "retry_up": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-timeout">
+<span id="timeout"></span><span id="dtc-monitor-timeout"></span><span id="dtc:monitor.timeout"></span>
+
+<h3 id="field-timeout"><code>timeout</code></h3>
+
+<p>The timeout for a health check.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### timeout Examples
+
+<div class="field-examples" data-field-example="field-timeout">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "timeout": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="dtc-monitor-type"></span><span id="dtc:monitor.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>The request transport type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: HTTP ICMP PDP SIP SNMP TCP |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The type is part of the base object.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:monitor/<object-reference>",
+  "type": "<type>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-80-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-80-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-80-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-80-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-80-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-80-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-80-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-80-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-111-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-111-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-111-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-111-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-111-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-111-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-111-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-111-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-80-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-curl-tab" data-language="curl">
+<div id="tabs-111-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +577,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor?_return_fields=comment%2Cname%2Ctype&_max_results=25"
 ```
 
 </div>
-<div id="tabs-80-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-python-tab" data-language="python">
+<div id="tabs-111-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +592,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:monitor"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name,type", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +606,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-80-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-bash-tab" data-language="bash">
+<div id="tabs-111-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +619,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:monitor?_return_fields=comment%2Cname%2Ctype&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-80-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-80-powershell-tab" data-language="powershell">
+<div id="tabs-111-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-111-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +633,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:monitor?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:monitor?_return_fields=comment%2Cname%2Ctype&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +647,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:monitor/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -154,231 +686,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-monitor-dtc-monitor-object">
-
+<h1>dtc:monitor : DTC monitor object.</h1>
 <p>The DTC Monitor object is used to determine the health of a server
 by evaluating the response to a health request.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:monitor are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of a DTC monitor object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of the DTC monitor</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:monitor/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCTcp1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name, type</strong>.</p>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for this DTC monitor; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="interval">
-<h3>interval</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.interval">
-interval</dt>
-<dd></dd></dl>
 
-<p>The interval for a health check.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="monitor">
-<h3>monitor</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.monitor">
-monitor</dt>
-<dd></dd></dl>
-
-<p>The actual monitor object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The display name for this DTC monitor.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="port">
-<h3>port</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.port">
-port</dt>
-<dd></dd></dl>
-
-<p>The health monitor port value.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="retry-down">
-<h3>retry_down</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.retry_down">
-retry_down</dt>
-<dd></dd></dl>
-
-<p>The number of how many times the server should appear as “DOWN” to be
-treated as dead after it was alive.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="retry-up">
-<h3>retry_up</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.retry_up">
-retry_up</dt>
-<dd></dd></dl>
-
-<p>The number of many times the server should appear as “UP” to be treated
-as alive after it was dead.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="timeout">
-<h3>timeout</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.timeout">
-timeout</dt>
-<dd></dd></dl>
-
-<p>The timeout for a health check.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="dtc:monitor.type">
-type</dt>
-<dd></dd></dl>
-
-<p>The request transport type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>HTTP</p></li>
-<li><p>ICMP</p></li>
-<li><p>PDP</p></li>
-<li><p>SIP</p></li>
-<li><p>SNMP</p></li>
-<li><p>TCP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The type is part of the base object.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -472,5 +789,4 @@ type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

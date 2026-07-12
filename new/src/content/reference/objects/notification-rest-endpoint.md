@@ -8,19 +8,23 @@ sourcePath: "objects/notification.rest.endpoint.html"
 permalink: "/reference/objects/notification-rest-endpoint/index.html"
 ---
 
+<span id="module-notification:rest:endpoint"></span><span id="notification-rest-endpoint-the-notification-restful-endpoint-object"></span>
+
 ## Purpose
 
 The notification REST endpoint object represents settings of particular REST API endpoint.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/notification:rest:endpoint` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/notification:rest:endpoint` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/notification:rest:endpoint` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/notification:rest:endpoint` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -34,16 +38,1137 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `outbound_member_type`
 - `uri`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to notification:rest:endpoint are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the notification:rest:endpoint object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of an endpoint.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>notification:rest:endpoint/b25lLmVuZHBvaW50JDMzOQ:wintermute</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`client_certificate_subject`](#field-client-certificate-subject) | String. | Optional/conditional | Yes | No | No |
+| [`client_certificate_token`](#field-client-certificate-token) | String. | Optional/conditional | No | Yes | No |
+| [`client_certificate_valid_from`](#field-client-certificate-valid-from) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`client_certificate_valid_to`](#field-client-certificate-valid-to) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`log_level`](#field-log-level) | String. Valid values are: DEBUG ERROR INFO WARNING | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`outbound_member_type`](#field-outbound-member-type) | String. Valid values are: GM MEMBER | Required | Yes | Yes | Yes |
+| [`outbound_members`](#field-outbound-members) | String array. | Optional/conditional | Yes | Yes | No |
+| [`password`](#field-password) | String. | Optional/conditional | No | Yes | No |
+| [`server_cert_validation`](#field-server-cert-validation) | String. Valid values are: CA_CERT CA_CERT_NO_HOSTNAME NO_VALIDATION | Optional/conditional | Yes | Yes | No |
+| [`sync_disabled`](#field-sync-disabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`template_instance`](#field-template-instance) | A/An Notification REST template instance struct. | Optional/conditional | Yes | Yes | No |
+| [`timeout`](#field-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`uri`](#field-uri) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`username`](#field-username) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`vendor_identifier`](#field-vendor-identifier) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`wapi_user_name`](#field-wapi-user-name) | String. | Optional/conditional | Yes | Yes | No |
+| [`wapi_user_password`](#field-wapi-user-password) | String. | Optional/conditional | No | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-client-certificate-subject">
+<span id="client-certificate-subject"></span><span id="notification-rest-endpoint-client-certificate-subject"></span><span id="notification:rest:endpoint.client_certificate_subject"></span>
+
+<h3 id="field-client-certificate-subject"><code>client_certificate_subject</code></h3>
+
+<p>The client certificate subject of a notification REST endpoint.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The client_certificate_subject cannot be updated.</p>
+<p>client_certificate_subject cannot be written.</p></div>
+
+#### client_certificate_subject Examples
+
+<div class="field-examples" data-field-example="field-client-certificate-subject">
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "client_certificate_subject": "<client_certificate_subject>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-client-certificate-token">
+<span id="client-certificate-token"></span><span id="notification-rest-endpoint-client-certificate-token"></span><span id="notification:rest:endpoint.client_certificate_token"></span>
+
+<h3 id="field-client-certificate-token"><code>client_certificate_token</code></h3>
+
+<p>The token returned by <a href="/reference/objects/fileop/#fileop-uploadinit">the uploadinit function call in object fileop</a>
+for a notification REST endpoit client certificate.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>client_certificate_token is not readable.</p></div>
+
+#### client_certificate_token Examples
+
+<div class="field-examples" data-field-example="field-client-certificate-token">
+
+Request body example:
+
+```json
+{
+  "client_certificate_token": "<client_certificate_token>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-client-certificate-valid-from">
+<span id="client-certificate-valid-from"></span><span id="notification-rest-endpoint-client-certificate-valid-from"></span><span id="notification:rest:endpoint.client_certificate_valid_from"></span>
+
+<h3 id="field-client-certificate-valid-from"><code>client_certificate_valid_from</code></h3>
+
+<p>The timestamp when client certificate for a notification REST endpoint
+was created.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The client_certificate_valid_from cannot be updated.</p>
+<p>client_certificate_valid_from cannot be written.</p></div>
+
+#### client_certificate_valid_from Examples
+
+<div class="field-examples" data-field-example="field-client-certificate-valid-from">
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "client_certificate_valid_from": "<client_certificate_valid_from>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-client-certificate-valid-to">
+<span id="client-certificate-valid-to"></span><span id="notification-rest-endpoint-client-certificate-valid-to"></span><span id="notification:rest:endpoint.client_certificate_valid_to"></span>
+
+<h3 id="field-client-certificate-valid-to"><code>client_certificate_valid_to</code></h3>
+
+<p>The timestamp when client certificate for a notification REST endpoint
+expires.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The client_certificate_valid_to cannot be updated.</p>
+<p>client_certificate_valid_to cannot be written.</p></div>
+
+#### client_certificate_valid_to Examples
+
+<div class="field-examples" data-field-example="field-client-certificate-valid-to">
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "client_certificate_valid_to": "<client_certificate_valid_to>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="notification-rest-endpoint-comment"></span><span id="notification:rest:endpoint.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The comment of a notification REST endpoint.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="notification-rest-endpoint-extattrs"></span><span id="notification:rest:endpoint.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rest:endpoint?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-log-level">
+<span id="log-level"></span><span id="notification-rest-endpoint-log-level"></span><span id="notification:rest:endpoint.log_level"></span>
+
+<h3 id="field-log-level"><code>log_level</code></h3>
+
+<p>The log level for a notification REST endpoint.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DEBUG ERROR INFO WARNING |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | WARNING |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>WARNING</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### log_level Examples
+
+<div class="field-examples" data-field-example="field-log-level">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rest:endpoint?log_level=%3Clog_level%3E
+```
+
+Request body example:
+
+```json
+{
+  "log_level": "<log_level>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "log_level": "<log_level>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="notification-rest-endpoint-name"></span><span id="notification:rest:endpoint.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of a notification REST endpoint.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rest:endpoint?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-outbound-member-type">
+<span id="outbound-member-type"></span><span id="notification-rest-endpoint-outbound-member-type"></span><span id="notification:rest:endpoint.outbound_member_type"></span>
+
+<h3 id="field-outbound-member-type"><code>outbound_member_type</code></h3>
+
+<p>The outbound member which will generate an event.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: GM MEMBER |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The outbound_member_type is part of the base object.</p></div>
+
+#### outbound_member_type Examples
+
+<div class="field-examples" data-field-example="field-outbound-member-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rest:endpoint?outbound_member_type=%3Coutbound_member_type%3E
+```
+
+Request body example:
+
+```json
+{
+  "outbound_member_type": "<outbound_member_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "outbound_member_type": "<outbound_member_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-outbound-members">
+<span id="outbound-members"></span><span id="notification-rest-endpoint-outbound-members"></span><span id="notification:rest:endpoint.outbound_members"></span>
+
+<h3 id="field-outbound-members"><code>outbound_members</code></h3>
+
+<p>The list of members for outbound events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### outbound_members Examples
+
+<div class="field-examples" data-field-example="field-outbound-members">
+
+Request body example:
+
+```json
+{
+  "outbound_members": ["<outbound_members>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "outbound_members": ["<outbound_members>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-password">
+<span id="password"></span><span id="notification-rest-endpoint-password"></span><span id="notification:rest:endpoint.password"></span>
+
+<h3 id="field-password"><code>password</code></h3>
+
+<p>The password of the user that can log into a notification REST
+endpoint.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>password is not readable.</p></div>
+
+#### password Examples
+
+<div class="field-examples" data-field-example="field-password">
+
+Request body example:
+
+```json
+{
+  "password": "<password>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-server-cert-validation">
+<span id="server-cert-validation"></span><span id="notification-rest-endpoint-server-cert-validation"></span><span id="notification:rest:endpoint.server_cert_validation"></span>
+
+<h3 id="field-server-cert-validation"><code>server_cert_validation</code></h3>
+
+<p>The server certificate validation type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CA_CERT CA_CERT_NO_HOSTNAME NO_VALIDATION |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | CA_CERT |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>CA_CERT</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### server_cert_validation Examples
+
+<div class="field-examples" data-field-example="field-server-cert-validation">
+
+Request body example:
+
+```json
+{
+  "server_cert_validation": "<server_cert_validation>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "server_cert_validation": "<server_cert_validation>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sync-disabled">
+<span id="sync-disabled"></span><span id="notification-rest-endpoint-sync-disabled"></span><span id="notification:rest:endpoint.sync_disabled"></span>
+
+<h3 id="field-sync-disabled"><code>sync_disabled</code></h3>
+
+<p>Determines if the sync process is disabled for a
+notification REST endpoint.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### sync_disabled Examples
+
+<div class="field-examples" data-field-example="field-sync-disabled">
+
+Request body example:
+
+```json
+{
+  "sync_disabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "sync_disabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-template-instance">
+<span id="template-instance"></span><span id="notification-rest-endpoint-template-instance"></span><span id="notification:rest:endpoint.template_instance"></span>
+
+<h3 id="field-template-instance"><code>template_instance</code></h3>
+
+<p>The notification REST template instance. The parameters of
+REST API endpoint template instance are prohibited to change.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Notification REST template instance struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### template_instance Examples
+
+<div class="field-examples" data-field-example="field-template-instance">
+
+Request body example:
+
+```json
+{
+  "template_instance": {"value":"<template_instance>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "template_instance": {"value":"<template_instance>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-timeout">
+<span id="timeout"></span><span id="notification-rest-endpoint-timeout"></span><span id="notification:rest:endpoint.timeout"></span>
+
+<h3 id="field-timeout"><code>timeout</code></h3>
+
+<p>The timeout of session management (in seconds).</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 30 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>30</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### timeout Examples
+
+<div class="field-examples" data-field-example="field-timeout">
+
+Request body example:
+
+```json
+{
+  "timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "timeout": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-uri">
+<span id="uri"></span><span id="notification-rest-endpoint-uri"></span><span id="notification:rest:endpoint.uri"></span>
+
+<h3 id="field-uri"><code>uri</code></h3>
+
+<p>The URI of a notification REST endpoint.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The uri is part of the base object.</p></div>
+
+#### uri Examples
+
+<div class="field-examples" data-field-example="field-uri">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rest:endpoint?uri=%3Curi%3E
+```
+
+Request body example:
+
+```json
+{
+  "uri": "<uri>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "uri": "<uri>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-username">
+<span id="username"></span><span id="notification-rest-endpoint-username"></span><span id="notification:rest:endpoint.username"></span>
+
+<h3 id="field-username"><code>username</code></h3>
+
+<p>The username of the user that can log into a notification REST
+endpoint.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### username Examples
+
+<div class="field-examples" data-field-example="field-username">
+
+Request body example:
+
+```json
+{
+  "username": "<username>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "username": "<username>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vendor-identifier">
+<span id="vendor-identifier"></span><span id="notification-rest-endpoint-vendor-identifier"></span><span id="notification:rest:endpoint.vendor_identifier"></span>
+
+<h3 id="field-vendor-identifier"><code>vendor_identifier</code></h3>
+
+<p>The vendor identifier.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### vendor_identifier Examples
+
+<div class="field-examples" data-field-example="field-vendor-identifier">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rest:endpoint?vendor_identifier=%3Cvendor_identifier%3E
+```
+
+Request body example:
+
+```json
+{
+  "vendor_identifier": "<vendor_identifier>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "vendor_identifier": "<vendor_identifier>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-wapi-user-name">
+<span id="wapi-user-name"></span><span id="notification-rest-endpoint-wapi-user-name"></span><span id="notification:rest:endpoint.wapi_user_name"></span>
+
+<h3 id="field-wapi-user-name"><code>wapi_user_name</code></h3>
+
+<p>The user name for WAPI integration.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### wapi_user_name Examples
+
+<div class="field-examples" data-field-example="field-wapi-user-name">
+
+Request body example:
+
+```json
+{
+  "wapi_user_name": "<wapi_user_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:endpoint/<object-reference>",
+  "wapi_user_name": "<wapi_user_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-wapi-user-password">
+<span id="wapi-user-password"></span><span id="notification-rest-endpoint-wapi-user-password"></span><span id="notification:rest:endpoint.wapi_user_password"></span>
+
+<h3 id="field-wapi-user-password"><code>wapi_user_password</code></h3>
+
+<p>The user password for WAPI integration.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>wapi_user_password is not readable.</p></div>
+
+#### wapi_user_password Examples
+
+<div class="field-examples" data-field-example="field-wapi-user-password">
+
+Request body example:
+
+```json
+{
+  "wapi_user_password": "<wapi_user_password>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-251-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-251-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-251-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-251-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-251-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-251-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-251-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-251-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-359-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-359-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-359-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-359-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-359-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-359-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-359-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-359-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-251-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-curl-tab" data-language="curl">
+<div id="tabs-359-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -53,11 +1178,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rest:endpoint?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rest:endpoint?_return_fields=name%2Coutbound_member_type%2Curi&_max_results=25"
 ```
 
 </div>
-<div id="tabs-251-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-python-tab" data-language="python">
+<div id="tabs-359-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-python-tab" data-language="python">
 
 ```python
 import os
@@ -68,7 +1193,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/notification:rest:endpoint"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name,outbound_member_type,uri", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -82,7 +1207,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-251-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-bash-tab" data-language="bash">
+<div id="tabs-359-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -95,13 +1220,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rest:endpoint?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rest:endpoint?_return_fields=name%2Coutbound_member_type%2Curi&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-251-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-251-powershell-tab" data-language="powershell">
+<div id="tabs-359-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-359-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -109,7 +1234,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/notification:rest:endpoint?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/notification:rest:endpoint?_return_fields=name%2Coutbound_member_type%2Curi&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -123,16 +1248,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-252-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-252-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-252-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-252-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-252-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-360-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-360-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-360-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-360-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-360-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-360-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-360-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-360-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-252-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-curl-tab" data-language="curl">
+<div id="tabs-360-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -145,7 +1270,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-252-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-python-tab" data-language="python">
+<div id="tabs-360-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +1293,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-252-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-bash-tab" data-language="bash">
+<div id="tabs-360-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +1310,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-252-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-powershell-tab" data-language="powershell">
+<div id="tabs-360-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -206,15 +1331,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-361-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-361-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-361-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-361-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-361-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-361-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-361-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-361-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-361-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "client_certificate_token": "<client_certificate_token>",   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-361-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "client_certificate_token": "<client_certificate_token>",
+  "comment": "<comment>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-361-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "client_certificate_token": "<client_certificate_token>",   "comment": "<comment>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-361-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "client_certificate_token": "<client_certificate_token>",
+  "comment": "<comment>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "notification:rest:endpoint/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "client_certificate_subject": "<client_certificate_subject>"
   }
 ]
 ```
@@ -235,445 +1432,20 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="notification-rest-endpoint-the-notification-restful-endpoint-object">
-
+<h1>notification:rest:endpoint : The notification RESTful endpoint object.</h1>
 <p>The notification REST endpoint object represents settings of
 particular REST API endpoint.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to notification:rest:endpoint are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the notification:rest:endpoint object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of an endpoint.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>notification:rest:endpoint/b25lLmVuZHBvaW50JDMzOQ:wintermute</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name, outbound_member_type, uri</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>outbound_member_type</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>uri</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="client-certificate-subject">
-<h3>client_certificate_subject</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.client_certificate_subject">
-client_certificate_subject</dt>
-<dd></dd></dl>
 
-<p>The client certificate subject of a notification REST endpoint.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The client_certificate_subject cannot be updated.</p>
-<p>client_certificate_subject cannot be written.</p>
-</section>
-<section id="client-certificate-token">
-<h3>client_certificate_token</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.client_certificate_token">
-client_certificate_token</dt>
-<dd></dd></dl>
 
-<p>The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>
-for a notification REST endpoit client certificate.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>client_certificate_token is not readable.</p>
-</section>
-<section id="client-certificate-valid-from">
-<h3>client_certificate_valid_from</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.client_certificate_valid_from">
-client_certificate_valid_from</dt>
-<dd></dd></dl>
 
-<p>The timestamp when client certificate for a notification REST endpoint
-was created.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The client_certificate_valid_from cannot be updated.</p>
-<p>client_certificate_valid_from cannot be written.</p>
-</section>
-<section id="client-certificate-valid-to">
-<h3>client_certificate_valid_to</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.client_certificate_valid_to">
-client_certificate_valid_to</dt>
-<dd></dd></dl>
-
-<p>The timestamp when client certificate for a notification REST endpoint
-expires.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The client_certificate_valid_to cannot be updated.</p>
-<p>client_certificate_valid_to cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.comment">
-comment</dt>
-<dd></dd></dl>
-
-<p>The comment of a notification REST endpoint.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="log-level">
-<h3>log_level</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.log_level">
-log_level</dt>
-<dd></dd></dl>
-
-<p>The log level for a notification REST endpoint.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DEBUG</p></li>
-<li><p>ERROR</p></li>
-<li><p>INFO</p></li>
-<li><p>WARNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>WARNING</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of a notification REST endpoint.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="outbound-member-type">
-<h3>outbound_member_type</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.outbound_member_type">
-outbound_member_type</dt>
-<dd></dd></dl>
-
-<p>The outbound member which will generate an event.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>GM</p></li>
-<li><p>MEMBER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The outbound_member_type is part of the base object.</p>
-</section>
-<section id="outbound-members">
-<h3>outbound_members</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.outbound_members">
-outbound_members</dt>
-<dd></dd></dl>
-
-<p>The list of members for outbound events.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="password">
-<h3>password</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.password">
-password</dt>
-<dd></dd></dl>
-
-<p>The password of the user that can log into a notification REST
-endpoint.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>password is not readable.</p>
-</section>
-<section id="server-cert-validation">
-<h3>server_cert_validation</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.server_cert_validation">
-server_cert_validation</dt>
-<dd></dd></dl>
-
-<p>The server certificate validation type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CA_CERT</p></li>
-<li><p>CA_CERT_NO_HOSTNAME</p></li>
-<li><p>NO_VALIDATION</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>CA_CERT</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="sync-disabled">
-<h3>sync_disabled</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.sync_disabled">
-sync_disabled</dt>
-<dd></dd></dl>
-
-<p>Determines if the sync process is disabled for a
-notification REST endpoint.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="template-instance">
-<h3>template_instance</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.template_instance">
-template_instance</dt>
-<dd></dd></dl>
-
-<p>The notification REST template instance. The parameters of
-REST API endpoint template instance are prohibited to change.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Notification REST template instance</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="timeout">
-<h3>timeout</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.timeout">
-timeout</dt>
-<dd></dd></dl>
-
-<p>The timeout of session management (in seconds).</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>30</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="uri">
-<h3>uri</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.uri">
-uri</dt>
-<dd></dd></dl>
-
-<p>The URI of a notification REST endpoint.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The uri is part of the base object.</p>
-</section>
-<section id="username">
-<h3>username</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.username">
-username</dt>
-<dd></dd></dl>
-
-<p>The username of the user that can log into a notification REST
-endpoint.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="vendor-identifier">
-<h3>vendor_identifier</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.vendor_identifier">
-vendor_identifier</dt>
-<dd></dd></dl>
-
-<p>The vendor identifier.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="wapi-user-name">
-<h3>wapi_user_name</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.wapi_user_name">
-wapi_user_name</dt>
-<dd></dd></dl>
-
-<p>The user name for WAPI integration.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="wapi-user-password">
-<h3>wapi_user_password</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:endpoint.wapi_user_password">
-wapi_user_password</dt>
-<dd></dd></dl>
-
-<p>The user password for WAPI integration.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>wapi_user_password is not readable.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="clear-outbound-worker-log">
-<h3>clear_outbound_worker_log</h3>
+<a id="notification-rest-endpoint-clear-outbound-worker-log"></a><h3>clear_outbound_worker_log</h3>
 <p>Use this function to clear the outbound worker log for the endpoint.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -685,7 +1457,7 @@ The error message.</p>
 The overall status of clearing procedure.</p>
 </section>
 <section id="test-connection">
-<h3>test_connection</h3>
+<a id="notification-rest-endpoint-test-connection"></a><h3>test_connection</h3>
 <p>Test connectivity to the REST API endpoint.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -860,5 +1632,4 @@ The overall status of connectivity test.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

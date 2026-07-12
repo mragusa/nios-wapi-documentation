@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,45 +74,47 @@
       <div><dt>Source</dt><dd><code>objects/zone_rp.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-zone_rp"></span><span id="zone-rp-dns-response-policy-zone-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>DNS RPZs (Response Policy Zones), a technology developed by ISC (Internet System Consortium) for allowing reputable sources to dynamically communicate domain name reputation so you can implement policy controls for DNS lookups. You can configure RPZs and define RPZ rules to block DNS resolution for malicious or unauthorized domain names, or redirect clients to a walled garden by substituting responses. You can assign actions to RPZ rules. For example, abc.com can have an action of pass thru or substitute (domain) with the domain xyz.com. You can also configure a Grid member to act as a lead secondary that receives RPZ updates from external reputation sources and redistributes the updates to other Grid members.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/zone_rp</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/zone_rp</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>POST</td>
-<td><code>/wapi/v2.13.7/zone_rp</code></td>
-<td>Create an object when required fields are supplied.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/zone_rp</code></td>
+<td>Create operation against the object collection. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Delete an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Delete operation against an existing object reference. Request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
@@ -119,15 +123,3137 @@
 <li><code>fqdn</code></li>
 <li><code>substitute_name</code></li>
 </ul>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<dl>
+<dt>References to zone_rp are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</dt><dd><p>The <em>name</em> part of a DNS Response Policy Zone object reference has
+the following components:</p>
+<blockquote><ul>
+<li><p>FQDN of the zone</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: zone_rp/ZG5zLmJpbmRfY25h:some.name.com/myview</p>
+</dd>
+</dl>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-address"><code>address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-comment"><code>comment</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-disable"><code>disable</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-display-domain"><code>display_domain</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dns-soa-email"><code>dns_soa_email</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-extattrs"><code>extattrs</code></a></td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-external-primaries"><code>external_primaries</code></a></td>
+<td>A/An External Server struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-external-secondaries"><code>external_secondaries</code></a></td>
+<td>A/An External Server struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-fireeye-rule-mapping"><code>fireeye_rule_mapping</code></a></td>
+<td>A/An Fireeye Rule Mapping struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-fqdn"><code>fqdn</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-grid-primary"><code>grid_primary</code></a></td>
+<td>A/An Member Server struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-grid-secondaries"><code>grid_secondaries</code></a></td>
+<td>A/An Member Server struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-locked"><code>locked</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-locked-by"><code>locked_by</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-log-rpz"><code>log_rpz</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-mask-prefix"><code>mask_prefix</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-member-soa-mnames"><code>member_soa_mnames</code></a></td>
+<td>A/An Per-master SOA MNAME Information struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-member-soa-serials"><code>member_soa_serials</code></a></td>
+<td>A/An Per-master SOA Serial Information struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-network-view"><code>network_view</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ns-group"><code>ns_group</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-parent"><code>parent</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-prefix"><code>prefix</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-primary-type"><code>primary_type</code></a></td>
+<td>String. Valid values are: External Grid None</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-record-name-policy"><code>record_name_policy</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rpz-drop-ip-rule-enabled"><code>rpz_drop_ip_rule_enabled</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rpz-drop-ip-rule-min-prefix-length-ipv4"><code>rpz_drop_ip_rule_min_prefix_length_ipv4</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rpz-drop-ip-rule-min-prefix-length-ipv6"><code>rpz_drop_ip_rule_min_prefix_length_ipv6</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rpz-last-updated-time"><code>rpz_last_updated_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rpz-policy"><code>rpz_policy</code></a></td>
+<td>String. Valid values are: DISABLED GIVEN NODATA NXDOMAIN PASSTHRU SUBSTITUTE</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rpz-priority"><code>rpz_priority</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rpz-priority-end"><code>rpz_priority_end</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rpz-severity"><code>rpz_severity</code></a></td>
+<td>String. Valid values are: CRITICAL INFORMATIONAL MAJOR WARNING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-rpz-type"><code>rpz_type</code></a></td>
+<td>String. Valid values are: FEED FIREEYE LOCAL</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-set-soa-serial-number"><code>set_soa_serial_number</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-soa-default-ttl"><code>soa_default_ttl</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-soa-email"><code>soa_email</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-soa-expire"><code>soa_expire</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-soa-negative-ttl"><code>soa_negative_ttl</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-soa-refresh"><code>soa_refresh</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-soa-retry"><code>soa_retry</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-soa-serial-number"><code>soa_serial_number</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-substitute-name"><code>substitute_name</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Required</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-external-primary"><code>use_external_primary</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-grid-zone-timer"><code>use_grid_zone_timer</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-log-rpz"><code>use_log_rpz</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-record-name-policy"><code>use_record_name_policy</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-rpz-drop-ip-rule"><code>use_rpz_drop_ip_rule</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-soa-email"><code>use_soa_email</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-view"><code>view</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="zone-rp-address"></span><span id="zone_rp.address"></span>
+<h3 id="field-address"><code>address</code></h3>
+<p>The IP address of the server that is serving this zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-address">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="zone-rp-comment"></span><span id="zone_rp.comment"></span>
+<h3 id="field-comment"><code>comment</code></h3>
+<p>Comment for the zone; maximum 256 characters.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-comment">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_rp?comment=%3Ccomment%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="zone-rp-disable"></span><span id="zone_rp.disable"></span>
+<h3 id="field-disable"><code>disable</code></h3>
+<p>Determines whether a zone is disabled or
+not. When this is set to False, the zone is enabled.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="disable-examples" tabindex="-1"><a class="header-anchor" href="#disable-examples"><span>disable Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-disable">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"disable"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"disable"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-display-domain">
+<span id="display-domain"></span><span id="zone-rp-display-domain"></span><span id="zone_rp.display_domain"></span>
+<h3 id="field-display-domain"><code>display_domain</code></h3>
+<p>The displayed name of the DNS zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The display_domain cannot be updated.</p>
+<p>display_domain cannot be written.</p></div>
+<h4 id="display_domain-examples" tabindex="-1"><a class="header-anchor" href="#display_domain-examples"><span>display_domain Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-display-domain">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"display_domain"</span><span class="token operator">:</span> <span class="token string">"&lt;display_domain>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-dns-soa-email">
+<span id="dns-soa-email"></span><span id="zone-rp-dns-soa-email"></span><span id="zone_rp.dns_soa_email"></span>
+<h3 id="field-dns-soa-email"><code>dns_soa_email</code></h3>
+<p>The SOA email for the zone in punycode format.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The dns_soa_email cannot be updated.</p>
+<p>dns_soa_email cannot be written.</p></div>
+<h4 id="dns_soa_email-examples" tabindex="-1"><a class="header-anchor" href="#dns_soa_email-examples"><span>dns_soa_email Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dns-soa-email">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dns_soa_email"</span><span class="token operator">:</span> <span class="token string">"&lt;dns_soa_email>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="zone-rp-extattrs"></span><span id="zone_rp.extattrs"></span>
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-extattrs">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_rp?extattrs=%3Cextattrs%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-external-primaries">
+<span id="external-primaries"></span><span id="zone-rp-external-primaries"></span><span id="zone_rp.external_primaries"></span>
+<h3 id="field-external-primaries"><code>external_primaries</code></h3>
+<p>The list of external primary servers.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An External Server struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="external_primaries-examples" tabindex="-1"><a class="header-anchor" href="#external_primaries-examples"><span>external_primaries Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-external-primaries">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"external_primaries"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;external_primaries>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"external_primaries"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;external_primaries>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-external-secondaries">
+<span id="external-secondaries"></span><span id="zone-rp-external-secondaries"></span><span id="zone_rp.external_secondaries"></span>
+<h3 id="field-external-secondaries"><code>external_secondaries</code></h3>
+<p>The list of external secondary servers.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An External Server struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="external_secondaries-examples" tabindex="-1"><a class="header-anchor" href="#external_secondaries-examples"><span>external_secondaries Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-external-secondaries">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"external_secondaries"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;external_secondaries>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"external_secondaries"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;external_secondaries>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-fireeye-rule-mapping">
+<span id="fireeye-rule-mapping"></span><span id="zone-rp-fireeye-rule-mapping"></span><span id="zone_rp.fireeye_rule_mapping"></span>
+<h3 id="field-fireeye-rule-mapping"><code>fireeye_rule_mapping</code></h3>
+<p>Rules to map fireeye alerts.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Fireeye Rule Mapping struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>undefined</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="fireeye_rule_mapping-examples" tabindex="-1"><a class="header-anchor" href="#fireeye_rule_mapping-examples"><span>fireeye_rule_mapping Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-fireeye-rule-mapping">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"fireeye_rule_mapping"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;fireeye_rule_mapping>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"fireeye_rule_mapping"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;fireeye_rule_mapping>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-fqdn">
+<span id="fqdn"></span><span id="zone-rp-fqdn"></span><span id="zone_rp.fqdn"></span>
+<h3 id="field-fqdn"><code>fqdn</code></h3>
+<p>The name of this DNS zone in <a href="../../glossary/index.html#glossary-fqdn">FQDN</a>
+format.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required on creation.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The fqdn is part of the base object.</p>
+<p>The fqdn cannot be updated.</p></div>
+<h4 id="fqdn-examples" tabindex="-1"><a class="header-anchor" href="#fqdn-examples"><span>fqdn Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-fqdn">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_rp?fqdn=%3Cfqdn%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"fqdn"</span><span class="token operator">:</span> <span class="token string">"&lt;fqdn>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"fqdn"</span><span class="token operator">:</span> <span class="token string">"&lt;fqdn>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-grid-primary">
+<span id="grid-primary"></span><span id="zone-rp-grid-primary"></span><span id="zone_rp.grid_primary"></span>
+<h3 id="field-grid-primary"><code>grid_primary</code></h3>
+<p>The grid primary servers for this zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Member Server struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="grid_primary-examples" tabindex="-1"><a class="header-anchor" href="#grid_primary-examples"><span>grid_primary Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-grid-primary">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"grid_primary"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;grid_primary>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"grid_primary"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;grid_primary>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-grid-secondaries">
+<span id="grid-secondaries"></span><span id="zone-rp-grid-secondaries"></span><span id="zone_rp.grid_secondaries"></span>
+<h3 id="field-grid-secondaries"><code>grid_secondaries</code></h3>
+<p>The list with Grid members that
+are secondary servers for this zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Member Server struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="grid_secondaries-examples" tabindex="-1"><a class="header-anchor" href="#grid_secondaries-examples"><span>grid_secondaries Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-grid-secondaries">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"grid_secondaries"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;grid_secondaries>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"grid_secondaries"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;grid_secondaries>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-locked">
+<span id="locked"></span><span id="zone-rp-locked"></span><span id="zone_rp.locked"></span>
+<h3 id="field-locked"><code>locked</code></h3>
+<p>If you enable this flag, other administrators cannot make
+conflicting changes. This is for administration
+purposes only. The zone will continue to serve DNS data even
+when it is locked.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="locked-examples" tabindex="-1"><a class="header-anchor" href="#locked-examples"><span>locked Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-locked">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"locked"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"locked"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-locked-by">
+<span id="locked-by"></span><span id="zone-rp-locked-by"></span><span id="zone_rp.locked_by"></span>
+<h3 id="field-locked-by"><code>locked_by</code></h3>
+<p>The name of a superuser or the administrator who locked this zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The locked_by cannot be updated.</p>
+<p>locked_by cannot be written.</p></div>
+<h4 id="locked_by-examples" tabindex="-1"><a class="header-anchor" href="#locked_by-examples"><span>locked_by Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-locked-by">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"locked_by"</span><span class="token operator">:</span> <span class="token string">"&lt;locked_by>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-log-rpz">
+<span id="log-rpz"></span><span id="zone-rp-log-rpz"></span><span id="zone_rp.log_rpz"></span>
+<h3 id="field-log-rpz"><code>log_rpz</code></h3>
+<p>Determines whether RPZ logging enabled or not at zone level.
+When this is set to False, the logging is disabled.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>True</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>log_rpz is associated with the field <a href="./index.html#zone-rp-use-log-rpz">use_log_rpz</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="log_rpz-examples" tabindex="-1"><a class="header-anchor" href="#log_rpz-examples"><span>log_rpz Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-log-rpz">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"log_rpz"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"log_rpz"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-mask-prefix">
+<span id="mask-prefix"></span><span id="zone-rp-mask-prefix"></span><span id="zone_rp.mask_prefix"></span>
+<h3 id="field-mask-prefix"><code>mask_prefix</code></h3>
+<p>IPv4 Netmask or IPv6 prefix for this zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The mask_prefix cannot be updated.</p>
+<p>mask_prefix cannot be written.</p></div>
+<h4 id="mask_prefix-examples" tabindex="-1"><a class="header-anchor" href="#mask_prefix-examples"><span>mask_prefix Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-mask-prefix">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"mask_prefix"</span><span class="token operator">:</span> <span class="token string">"&lt;mask_prefix>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-member-soa-mnames">
+<span id="member-soa-mnames"></span><span id="zone-rp-member-soa-mnames"></span><span id="zone_rp.member_soa_mnames"></span>
+<h3 id="field-member-soa-mnames"><code>member_soa_mnames</code></h3>
+<p>The list of per-member SOA MNAME information.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Per-master SOA MNAME Information struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="member_soa_mnames-examples" tabindex="-1"><a class="header-anchor" href="#member_soa_mnames-examples"><span>member_soa_mnames Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-member-soa-mnames">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"member_soa_mnames"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;member_soa_mnames>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"member_soa_mnames"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;member_soa_mnames>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-member-soa-serials">
+<span id="member-soa-serials"></span><span id="zone-rp-member-soa-serials"></span><span id="zone_rp.member_soa_serials"></span>
+<h3 id="field-member-soa-serials"><code>member_soa_serials</code></h3>
+<p>The list of per-member SOA serial information.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Per-master SOA Serial Information struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The member_soa_serials cannot be updated.</p>
+<p>member_soa_serials cannot be written.</p></div>
+<h4 id="member_soa_serials-examples" tabindex="-1"><a class="header-anchor" href="#member_soa_serials-examples"><span>member_soa_serials Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-member-soa-serials">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"member_soa_serials"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;member_soa_serials>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="zone-rp-network-view"></span><span id="zone_rp.network_view"></span>
+<h3 id="field-network-view"><code>network_view</code></h3>
+<p>The name of the network view in which this zone resides.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-network-view">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"network_view"</span><span class="token operator">:</span> <span class="token string">"&lt;network_view>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ns-group">
+<span id="ns-group"></span><span id="zone-rp-ns-group"></span><span id="zone_rp.ns_group"></span>
+<h3 id="field-ns-group"><code>ns_group</code></h3>
+<p>The name server group that serves DNS for this zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ns_group-examples" tabindex="-1"><a class="header-anchor" href="#ns_group-examples"><span>ns_group Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ns-group">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ns_group"</span><span class="token operator">:</span> <span class="token string">"&lt;ns_group>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ns_group"</span><span class="token operator">:</span> <span class="token string">"&lt;ns_group>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-parent">
+<span id="parent"></span><span id="zone-rp-parent"></span><span id="zone_rp.parent"></span>
+<h3 id="field-parent"><code>parent</code></h3>
+<p>The parent zone of this zone.</p>
+<p>Note that when searching for reverse zones, the “in-addr.arpa”
+notation should be used.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The parent cannot be updated.</p>
+<p>parent cannot be written.</p></div>
+<h4 id="parent-examples" tabindex="-1"><a class="header-anchor" href="#parent-examples"><span>parent Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-parent">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_rp?parent=%3Cparent%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"parent"</span><span class="token operator">:</span> <span class="token string">"&lt;parent>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-prefix">
+<span id="prefix"></span><span id="zone-rp-prefix"></span><span id="zone_rp.prefix"></span>
+<h3 id="field-prefix"><code>prefix</code></h3>
+<p>The RFC2317 prefix value of this DNS zone.</p>
+<p>Use this field only when the netmask is greater than 24 bits; that
+is, for a mask between 25 and 31 bits. Enter a prefix, such as the
+name of the allocated address block. The prefix can be alphanumeric
+characters, such as 128/26 , 128-189 , or sub-B.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="prefix-examples" tabindex="-1"><a class="header-anchor" href="#prefix-examples"><span>prefix Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-prefix">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"prefix"</span><span class="token operator">:</span> <span class="token string">"&lt;prefix>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"prefix"</span><span class="token operator">:</span> <span class="token string">"&lt;prefix>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-primary-type">
+<span id="primary-type"></span><span id="zone-rp-primary-type"></span><span id="zone_rp.primary_type"></span>
+<h3 id="field-primary-type"><code>primary_type</code></h3>
+<p>The type of the primary server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: External Grid None</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The primary_type cannot be updated.</p>
+<p>primary_type cannot be written.</p></div>
+<h4 id="primary_type-examples" tabindex="-1"><a class="header-anchor" href="#primary_type-examples"><span>primary_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-primary-type">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"primary_type"</span><span class="token operator">:</span> <span class="token string">"&lt;primary_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-record-name-policy">
+<span id="record-name-policy"></span><span id="zone-rp-record-name-policy"></span><span id="zone_rp.record_name_policy"></span>
+<h3 id="field-record-name-policy"><code>record_name_policy</code></h3>
+<p>The hostname policy for records under this zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>record_name_policy is associated with the field <a href="./index.html#zone-rp-use-record-name-policy">use_record_name_policy</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="record_name_policy-examples" tabindex="-1"><a class="header-anchor" href="#record_name_policy-examples"><span>record_name_policy Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-record-name-policy">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"record_name_policy"</span><span class="token operator">:</span> <span class="token string">"&lt;record_name_policy>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"record_name_policy"</span><span class="token operator">:</span> <span class="token string">"&lt;record_name_policy>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rpz-drop-ip-rule-enabled">
+<span id="rpz-drop-ip-rule-enabled"></span><span id="zone-rp-rpz-drop-ip-rule-enabled"></span><span id="zone_rp.rpz_drop_ip_rule_enabled"></span>
+<h3 id="field-rpz-drop-ip-rule-enabled"><code>rpz_drop_ip_rule_enabled</code></h3>
+<p>Enables the appliance to ignore RPZ-IP triggers with prefix lengths
+less than the specified minimum prefix length.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>rpz_drop_ip_rule_enabled is associated with the field <a href="./index.html#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="rpz_drop_ip_rule_enabled-examples" tabindex="-1"><a class="header-anchor" href="#rpz_drop_ip_rule_enabled-examples"><span>rpz_drop_ip_rule_enabled Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rpz-drop-ip-rule-enabled">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rpz_drop_ip_rule_enabled"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rpz_drop_ip_rule_enabled"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rpz-drop-ip-rule-min-prefix-length-ipv4">
+<span id="rpz-drop-ip-rule-min-prefix-length-ipv4"></span><span id="zone-rp-rpz-drop-ip-rule-min-prefix-length-ipv4"></span><span id="zone_rp.rpz_drop_ip_rule_min_prefix_length_ipv4"></span>
+<h3 id="field-rpz-drop-ip-rule-min-prefix-length-ipv4"><code>rpz_drop_ip_rule_min_prefix_length_ipv4</code></h3>
+<p>The minimum prefix length for IPv4 RPZ-IP triggers. The appliance
+ignores RPZ-IP triggers with prefix lengths less than the specified
+minimum IPv4 prefix length.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>29</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>29</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="./index.html#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="rpz_drop_ip_rule_min_prefix_length_ipv4-examples" tabindex="-1"><a class="header-anchor" href="#rpz_drop_ip_rule_min_prefix_length_ipv4-examples"><span>rpz_drop_ip_rule_min_prefix_length_ipv4 Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv4">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rpz_drop_ip_rule_min_prefix_length_ipv4"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rpz_drop_ip_rule_min_prefix_length_ipv4"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rpz-drop-ip-rule-min-prefix-length-ipv6">
+<span id="rpz-drop-ip-rule-min-prefix-length-ipv6"></span><span id="zone-rp-rpz-drop-ip-rule-min-prefix-length-ipv6"></span><span id="zone_rp.rpz_drop_ip_rule_min_prefix_length_ipv6"></span>
+<h3 id="field-rpz-drop-ip-rule-min-prefix-length-ipv6"><code>rpz_drop_ip_rule_min_prefix_length_ipv6</code></h3>
+<p>The minimum prefix length for IPv6 RPZ-IP triggers. The appliance
+ignores RPZ-IP triggers with prefix lengths less than the specified
+minimum IPv6 prefix length.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>112</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>112</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="./index.html#zone-rp-use-rpz-drop-ip-rule">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="rpz_drop_ip_rule_min_prefix_length_ipv6-examples" tabindex="-1"><a class="header-anchor" href="#rpz_drop_ip_rule_min_prefix_length_ipv6-examples"><span>rpz_drop_ip_rule_min_prefix_length_ipv6 Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rpz-drop-ip-rule-min-prefix-length-ipv6">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rpz_drop_ip_rule_min_prefix_length_ipv6"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rpz_drop_ip_rule_min_prefix_length_ipv6"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rpz-last-updated-time">
+<span id="rpz-last-updated-time"></span><span id="zone-rp-rpz-last-updated-time"></span><span id="zone_rp.rpz_last_updated_time"></span>
+<h3 id="field-rpz-last-updated-time"><code>rpz_last_updated_time</code></h3>
+<p>The timestamp of the last update for zone data.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The rpz_last_updated_time cannot be updated.</p>
+<p>rpz_last_updated_time cannot be written.</p></div>
+<h4 id="rpz_last_updated_time-examples" tabindex="-1"><a class="header-anchor" href="#rpz_last_updated_time-examples"><span>rpz_last_updated_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rpz-last-updated-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rpz_last_updated_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rpz-policy">
+<span id="rpz-policy"></span><span id="zone-rp-rpz-policy"></span><span id="zone_rp.rpz_policy"></span>
+<h3 id="field-rpz-policy"><code>rpz_policy</code></h3>
+<p>The response policy zone override policy.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: DISABLED GIVEN NODATA NXDOMAIN PASSTHRU SUBSTITUTE</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>GIVEN</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>GIVEN</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="rpz_policy-examples" tabindex="-1"><a class="header-anchor" href="#rpz_policy-examples"><span>rpz_policy Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rpz-policy">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rpz_policy"</span><span class="token operator">:</span> <span class="token string">"&lt;rpz_policy>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rpz_policy"</span><span class="token operator">:</span> <span class="token string">"&lt;rpz_policy>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rpz-priority">
+<span id="rpz-priority"></span><span id="zone-rp-rpz-priority"></span><span id="zone_rp.rpz_priority"></span>
+<h3 id="field-rpz-priority"><code>rpz_priority</code></h3>
+<p>The priority of this response policy zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The rpz_priority cannot be updated.</p>
+<p>rpz_priority cannot be written.</p></div>
+<h4 id="rpz_priority-examples" tabindex="-1"><a class="header-anchor" href="#rpz_priority-examples"><span>rpz_priority Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rpz-priority">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rpz_priority"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rpz-priority-end">
+<span id="rpz-priority-end"></span><span id="zone-rp-rpz-priority-end"></span><span id="zone_rp.rpz_priority_end"></span>
+<h3 id="field-rpz-priority-end"><code>rpz_priority_end</code></h3>
+<p>This number is for UI to identify the end of qualified
+zone list.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The rpz_priority_end cannot be updated.</p>
+<p>rpz_priority_end cannot be written.</p></div>
+<h4 id="rpz_priority_end-examples" tabindex="-1"><a class="header-anchor" href="#rpz_priority_end-examples"><span>rpz_priority_end Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rpz-priority-end">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rpz_priority_end"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rpz-severity">
+<span id="rpz-severity"></span><span id="zone-rp-rpz-severity"></span><span id="zone_rp.rpz_severity"></span>
+<h3 id="field-rpz-severity"><code>rpz_severity</code></h3>
+<p>The severity of this response policy zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: CRITICAL INFORMATIONAL MAJOR WARNING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>MAJOR</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>MAJOR</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="rpz_severity-examples" tabindex="-1"><a class="header-anchor" href="#rpz_severity-examples"><span>rpz_severity Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rpz-severity">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rpz_severity"</span><span class="token operator">:</span> <span class="token string">"&lt;rpz_severity>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rpz_severity"</span><span class="token operator">:</span> <span class="token string">"&lt;rpz_severity>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-rpz-type">
+<span id="rpz-type"></span><span id="zone-rp-rpz-type"></span><span id="zone_rp.rpz_type"></span>
+<h3 id="field-rpz-type"><code>rpz_type</code></h3>
+<p>The type of rpz zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: FEED FIREEYE LOCAL</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>LOCAL</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>LOCAL</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The rpz_type cannot be updated.</p></div>
+<h4 id="rpz_type-examples" tabindex="-1"><a class="header-anchor" href="#rpz_type-examples"><span>rpz_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-rpz-type">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"rpz_type"</span><span class="token operator">:</span> <span class="token string">"&lt;rpz_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"rpz_type"</span><span class="token operator">:</span> <span class="token string">"&lt;rpz_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-set-soa-serial-number">
+<span id="set-soa-serial-number"></span><span id="zone-rp-set-soa-serial-number"></span><span id="zone_rp.set_soa_serial_number"></span>
+<h3 id="field-set-soa-serial-number"><code>set_soa_serial_number</code></h3>
+<p>The serial number in the SOA record incrementally changes every
+time the record is modified. The Infoblox appliance allows you
+to change the serial number (in the SOA record) for the primary
+server so it is higher than the secondary server, thereby
+ensuring zone transfers come from the primary server (as they
+should). To change the serial number you need to set a new value
+at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>set_soa_serial_number is not readable.</p></div>
+<h4 id="set_soa_serial_number-examples" tabindex="-1"><a class="header-anchor" href="#set_soa_serial_number-examples"><span>set_soa_serial_number Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-set-soa-serial-number">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"set_soa_serial_number"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-soa-default-ttl">
+<span id="soa-default-ttl"></span><span id="zone-rp-soa-default-ttl"></span><span id="zone_rp.soa_default_ttl"></span>
+<h3 id="field-soa-default-ttl"><code>soa_default_ttl</code></h3>
+<p>The Time to Live (TTL) value of the SOA record of this zone.
+This value is the number of seconds that data is cached.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>soa_default_ttl is associated with the field <a href="./index.html#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="soa_default_ttl-examples" tabindex="-1"><a class="header-anchor" href="#soa_default_ttl-examples"><span>soa_default_ttl Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-soa-default-ttl">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"soa_default_ttl"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"soa_default_ttl"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-soa-email">
+<span id="soa-email"></span><span id="zone-rp-soa-email"></span><span id="zone_rp.soa_email"></span>
+<h3 id="field-soa-email"><code>soa_email</code></h3>
+<p>The SOA email value for this zone.
+This value can be in unicode format.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>soa_email is associated with the field <a href="./index.html#zone-rp-use-soa-email">use_soa_email</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="soa_email-examples" tabindex="-1"><a class="header-anchor" href="#soa_email-examples"><span>soa_email Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-soa-email">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"soa_email"</span><span class="token operator">:</span> <span class="token string">"&lt;soa_email>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"soa_email"</span><span class="token operator">:</span> <span class="token string">"&lt;soa_email>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-soa-expire">
+<span id="soa-expire"></span><span id="zone-rp-soa-expire"></span><span id="zone_rp.soa_expire"></span>
+<h3 id="field-soa-expire"><code>soa_expire</code></h3>
+<p>This setting defines the amount of time, in seconds, after which
+the secondary server stops giving out answers about the zone
+because the zone data is too old to be useful. The default is
+one week.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>soa_expire is associated with the field <a href="./index.html#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="soa_expire-examples" tabindex="-1"><a class="header-anchor" href="#soa_expire-examples"><span>soa_expire Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-soa-expire">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"soa_expire"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"soa_expire"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-soa-negative-ttl">
+<span id="soa-negative-ttl"></span><span id="zone-rp-soa-negative-ttl"></span><span id="zone_rp.soa_negative_ttl"></span>
+<h3 id="field-soa-negative-ttl"><code>soa_negative_ttl</code></h3>
+<p>The negative Time to Live (TTL) value of the SOA of the zone
+indicates how long a secondary server can cache data for “Does
+Not Respond” responses.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>soa_negative_ttl is associated with the field <a href="./index.html#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="soa_negative_ttl-examples" tabindex="-1"><a class="header-anchor" href="#soa_negative_ttl-examples"><span>soa_negative_ttl Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-soa-negative-ttl">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"soa_negative_ttl"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"soa_negative_ttl"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-soa-refresh">
+<span id="soa-refresh"></span><span id="zone-rp-soa-refresh"></span><span id="zone_rp.soa_refresh"></span>
+<h3 id="field-soa-refresh"><code>soa_refresh</code></h3>
+<p>This indicates the interval at which a secondary server sends a
+message to the primary server for a zone to check that its data
+is current, and retrieve fresh data if it is not.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>soa_refresh is associated with the field <a href="./index.html#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="soa_refresh-examples" tabindex="-1"><a class="header-anchor" href="#soa_refresh-examples"><span>soa_refresh Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-soa-refresh">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"soa_refresh"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"soa_refresh"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-soa-retry">
+<span id="soa-retry"></span><span id="zone-rp-soa-retry"></span><span id="zone_rp.soa_retry"></span>
+<h3 id="field-soa-retry"><code>soa_retry</code></h3>
+<p>This indicates how long a secondary server must wait before
+attempting to recontact the primary server after a connection
+failure between the two servers occurs.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>soa_retry is associated with the field <a href="./index.html#zone-rp-use-grid-zone-timer">use_grid_zone_timer</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="soa_retry-examples" tabindex="-1"><a class="header-anchor" href="#soa_retry-examples"><span>soa_retry Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-soa-retry">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"soa_retry"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"soa_retry"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-soa-serial-number">
+<span id="soa-serial-number"></span><span id="zone-rp-soa-serial-number"></span><span id="zone_rp.soa_serial_number"></span>
+<h3 id="field-soa-serial-number"><code>soa_serial_number</code></h3>
+<p>The serial number in the SOA record incrementally changes every
+time the record is modified. The Infoblox appliance allows you
+to change the serial number (in the SOA record) for the primary
+server so it is higher than the secondary server, thereby
+ensuring zone transfers come from the primary server (as they
+should). To change the serial number you need to set a new value
+at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="soa_serial_number-examples" tabindex="-1"><a class="header-anchor" href="#soa_serial_number-examples"><span>soa_serial_number Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-soa-serial-number">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"soa_serial_number"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"soa_serial_number"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-substitute-name">
+<span id="substitute-name"></span><span id="zone-rp-substitute-name"></span><span id="zone_rp.substitute_name"></span>
+<h3 id="field-substitute-name"><code>substitute_name</code></h3>
+<p>The canonical name of redirect target in substitute policy of
+response policy zone.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Required on create</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The field is required only when rpz_policy is set to SUBSTITUTE.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="substitute_name-examples" tabindex="-1"><a class="header-anchor" href="#substitute_name-examples"><span>substitute_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-substitute-name">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"substitute_name"</span><span class="token operator">:</span> <span class="token string">"&lt;substitute_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"substitute_name"</span><span class="token operator">:</span> <span class="token string">"&lt;substitute_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-external-primary">
+<span id="use-external-primary"></span><span id="zone-rp-use-external-primary"></span><span id="zone_rp.use_external_primary"></span>
+<h3 id="field-use-external-primary"><code>use_external_primary</code></h3>
+<p>This flag controls whether the zone is using an external
+primary.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_external_primary-examples" tabindex="-1"><a class="header-anchor" href="#use_external_primary-examples"><span>use_external_primary Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-external-primary">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_external_primary"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_external_primary"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-grid-zone-timer">
+<span id="use-grid-zone-timer"></span><span id="zone-rp-use-grid-zone-timer"></span><span id="zone_rp.use_grid_zone_timer"></span>
+<h3 id="field-use-grid-zone-timer"><code>use_grid_zone_timer</code></h3>
+<p>Use flag for: soa_default_ttl
+, soa_expire, soa_negative_ttl, soa_refresh, soa_retry</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_grid_zone_timer-examples" tabindex="-1"><a class="header-anchor" href="#use_grid_zone_timer-examples"><span>use_grid_zone_timer Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-grid-zone-timer">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_grid_zone_timer"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_grid_zone_timer"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-log-rpz">
+<span id="use-log-rpz"></span><span id="zone-rp-use-log-rpz"></span><span id="zone_rp.use_log_rpz"></span>
+<h3 id="field-use-log-rpz"><code>use_log_rpz</code></h3>
+<p>Use flag for: log_rpz</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_log_rpz-examples" tabindex="-1"><a class="header-anchor" href="#use_log_rpz-examples"><span>use_log_rpz Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-log-rpz">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_log_rpz"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_log_rpz"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-record-name-policy">
+<span id="use-record-name-policy"></span><span id="zone-rp-use-record-name-policy"></span><span id="zone_rp.use_record_name_policy"></span>
+<h3 id="field-use-record-name-policy"><code>use_record_name_policy</code></h3>
+<p>Use flag for: record_name_policy</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_record_name_policy-examples" tabindex="-1"><a class="header-anchor" href="#use_record_name_policy-examples"><span>use_record_name_policy Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-record-name-policy">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_record_name_policy"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_record_name_policy"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-rpz-drop-ip-rule">
+<span id="use-rpz-drop-ip-rule"></span><span id="zone-rp-use-rpz-drop-ip-rule"></span><span id="zone_rp.use_rpz_drop_ip_rule"></span>
+<h3 id="field-use-rpz-drop-ip-rule"><code>use_rpz_drop_ip_rule</code></h3>
+<p>Use flag for: rpz_drop_ip_rule_enabled
+, rpz_drop_ip_rule_min_prefix_length_ipv4, rpz_drop_ip_rule_min_prefix_length_ipv6</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_rpz_drop_ip_rule-examples" tabindex="-1"><a class="header-anchor" href="#use_rpz_drop_ip_rule-examples"><span>use_rpz_drop_ip_rule Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-rpz-drop-ip-rule">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_rpz_drop_ip_rule"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_rpz_drop_ip_rule"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-soa-email">
+<span id="use-soa-email"></span><span id="zone-rp-use-soa-email"></span><span id="zone_rp.use_soa_email"></span>
+<h3 id="field-use-soa-email"><code>use_soa_email</code></h3>
+<p>Use flag for: soa_email</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>None</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>None</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_soa_email-examples" tabindex="-1"><a class="header-anchor" href="#use_soa_email-examples"><span>use_soa_email Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-soa-email">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_soa_email"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_soa_email"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-view">
+<span id="view"></span><span id="zone-rp-view"></span><span id="zone_rp.view"></span>
+<h3 id="field-view"><code>view</code></h3>
+<p>The name of the DNS view in which the zone resides.
+Example “external”.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>The default DNS view</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>The default DNS view</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The view is part of the base object.</p></div>
+<h4 id="view-examples" tabindex="-1"><a class="header-anchor" href="#view-examples"><span>view Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-view">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/zone_rp?view=%3Cview%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"view"</span><span class="token operator">:</span> <span class="token string">"&lt;view>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"view"</span><span class="token operator">:</span> <span class="token string">"&lt;view>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-450-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-450-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-450-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-450-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-450-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-450-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-450-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-450-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-654-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-654-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-654-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-654-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-654-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-654-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-654-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-654-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-450-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-curl-tab" data-language="curl">
+<div id="tabs-654-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-654-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -135,9 +3261,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_rp?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_rp?_return_fields=fqdn%2Cview&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-450-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-python-tab" data-language="python">
+<div id="tabs-654-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-654-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -146,7 +3272,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/zone_rp"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"fqdn,view"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -158,7 +3284,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-450-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-bash-tab" data-language="bash">
+<div id="tabs-654-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-654-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -169,17 +3295,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_rp?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_rp?_return_fields=fqdn%2Cview&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-450-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-450-powershell-tab" data-language="powershell">
+<div id="tabs-654-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-654-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/zone_rp?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/zone_rp?_return_fields=fqdn%2Cview&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -190,15 +3316,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-451-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-451-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-451-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-451-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-451-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-451-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-451-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-451-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-655-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-655-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-655-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-655-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-655-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-655-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-655-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-655-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-451-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-curl-tab" data-language="curl">
+<div id="tabs-655-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-655-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -207,7 +3333,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{   "fqdn": "&lt;fqdn>",   "substitute_name": "&lt;substitute_name>" }'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_rp"</span>
 </code></pre></div>
-<div id="tabs-451-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-python-tab" data-language="python">
+<div id="tabs-655-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-655-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -225,7 +3351,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-451-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-bash-tab" data-language="bash">
+<div id="tabs-655-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-655-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -238,7 +3364,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/zone_rp"</span>
 </code></pre></div>
-<div id="tabs-451-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-451-powershell-tab" data-language="powershell">
+<div id="tabs-655-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-655-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {
   "fqdn": "&lt;fqdn>",
@@ -253,12 +3379,64 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
 </code></pre></div>
 </div>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-656-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-656-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-656-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-656-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-656-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-656-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-656-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-656-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-656-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-656-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-656-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-656-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"&lt;comment>"</span><span class="token punctuation">,</span>
+  <span class="token string">"disable"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-656-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-656-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "comment": "&lt;comment>",   "disable": true }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-656-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-656-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "comment": "&lt;comment>",
+  "disable": true
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"zone_rp/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -301,9 +3479,9 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="zone-rp-dns-response-policy-zone-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>zone_rp : DNS Response Policy Zone object.</h1>
 <p>DNS RPZs (Response Policy Zones), a technology developed by ISC (Internet
 System Consortium) for allowing reputable sources to dynamically communicate
 domain name reputation so you can implement policy controls for DNS lookups.
@@ -314,910 +3492,10 @@ abc.com can have an action of pass thru or substitute (domain) with the domain
 xyz.com. You can also configure a Grid member to act as a lead secondary that
 receives RPZ updates from external reputation sources and redistributes the
 updates to other Grid members.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<dl>
-<dt>References to zone_rp are <a href="../../../getting-started/overview/index.html">object references</a>.</dt><dd><p>The <em>name</em> part of a DNS Response Policy Zone object reference has
-the following components:</p>
-<blockquote><ul>
-<li><p>FQDN of the zone</p></li>
-<li><p>Name of the view</p></li>
-</ul>
-</blockquote>
-<p>Example: zone_rp/ZG5zLmJpbmRfY25h:some.name.com/myview</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>fqdn, view</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>fqdn</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>substitute_name</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-</tbody>
-</table>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.address">
-address</dt>
-<dd></dd></dl>
-<p>The IP address of the server that is serving this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.comment">
-comment</dt>
-<dd></dd></dl>
-<p>Comment for the zone; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.disable">
-disable</dt>
-<dd></dd></dl>
-<p>Determines whether a zone is disabled or
-not. When this is set to False, the zone is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="display-domain">
-<h3>display_domain</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.display_domain">
-display_domain</dt>
-<dd></dd></dl>
-<p>The displayed name of the DNS zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The display_domain cannot be updated.</p>
-<p>display_domain cannot be written.</p>
-</section>
-<section id="dns-soa-email">
-<h3>dns_soa_email</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.dns_soa_email">
-dns_soa_email</dt>
-<dd></dd></dl>
-<p>The SOA email for the zone in punycode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dns_soa_email cannot be updated.</p>
-<p>dns_soa_email cannot be written.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-</section>
-<section id="external-primaries">
-<h3>external_primaries</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.external_primaries">
-external_primaries</dt>
-<dd></dd></dl>
-<p>The list of external primary servers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">External Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="external-secondaries">
-<h3>external_secondaries</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.external_secondaries">
-external_secondaries</dt>
-<dd></dd></dl>
-<p>The list of external secondary servers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">External Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="fireeye-rule-mapping">
-<h3>fireeye_rule_mapping</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.fireeye_rule_mapping">
-fireeye_rule_mapping</dt>
-<dd></dd></dl>
-<p>Rules to map fireeye alerts.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Fireeye Rule Mapping</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="fqdn">
-<h3>fqdn</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.fqdn">
-fqdn</dt>
-<dd></dd></dl>
-<p>The name of this DNS zone in <a href="../../glossary/index.html">FQDN</a>
-format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The fqdn is part of the base object.</p>
-<p>The fqdn cannot be updated.</p>
-</section>
-<section id="grid-primary">
-<h3>grid_primary</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.grid_primary">
-grid_primary</dt>
-<dd></dd></dl>
-<p>The grid primary servers for this zone.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Member Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="grid-secondaries">
-<h3>grid_secondaries</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.grid_secondaries">
-grid_secondaries</dt>
-<dd></dd></dl>
-<p>The list with Grid members that
-are secondary servers for this zone.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Member Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="locked">
-<h3>locked</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.locked">
-locked</dt>
-<dd></dd></dl>
-<p>If you enable this flag, other administrators cannot make
-conflicting changes. This is for administration
-purposes only. The zone will continue to serve DNS data even
-when it is locked.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="locked-by">
-<h3>locked_by</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.locked_by">
-locked_by</dt>
-<dd></dd></dl>
-<p>The name of a superuser or the administrator who locked this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The locked_by cannot be updated.</p>
-<p>locked_by cannot be written.</p>
-</section>
-<section id="log-rpz">
-<h3>log_rpz</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.log_rpz">
-log_rpz</dt>
-<dd></dd></dl>
-<p>Determines whether RPZ logging enabled or not at zone level.
-When this is set to False, the logging is disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>log_rpz is associated with the field <a href="#migrated-reference">use_log_rpz</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="mask-prefix">
-<h3>mask_prefix</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.mask_prefix">
-mask_prefix</dt>
-<dd></dd></dl>
-<p>IPv4 Netmask or IPv6 prefix for this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The mask_prefix cannot be updated.</p>
-<p>mask_prefix cannot be written.</p>
-</section>
-<section id="member-soa-mnames">
-<h3>member_soa_mnames</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.member_soa_mnames">
-member_soa_mnames</dt>
-<dd></dd></dl>
-<p>The list of per-member SOA MNAME information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Per-master SOA MNAME Information</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="member-soa-serials">
-<h3>member_soa_serials</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.member_soa_serials">
-member_soa_serials</dt>
-<dd></dd></dl>
-<p>The list of per-member SOA serial information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Per-master SOA Serial Information</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The member_soa_serials cannot be updated.</p>
-<p>member_soa_serials cannot be written.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.network_view">
-network_view</dt>
-<dd></dd></dl>
-<p>The name of the network view in which this zone resides.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The network_view cannot be updated.</p>
-<p>network_view cannot be written.</p>
-</section>
-<section id="ns-group">
-<h3>ns_group</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.ns_group">
-ns_group</dt>
-<dd></dd></dl>
-<p>The name server group that serves DNS for this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="parent">
-<h3>parent</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.parent">
-parent</dt>
-<dd></dd></dl>
-<p>The parent zone of this zone.</p>
-<p>Note that when searching for reverse zones, the “in-addr.arpa”
-notation should be used.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The parent cannot be updated.</p>
-<p>parent cannot be written.</p>
-</section>
-<section id="prefix">
-<h3>prefix</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.prefix">
-prefix</dt>
-<dd></dd></dl>
-<p>The RFC2317 prefix value of this DNS zone.</p>
-<p>Use this field only when the netmask is greater than 24 bits; that
-is, for a mask between 25 and 31 bits. Enter a prefix, such as the
-name of the allocated address block. The prefix can be alphanumeric
-characters, such as 128/26 , 128-189 , or sub-B.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="primary-type">
-<h3>primary_type</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.primary_type">
-primary_type</dt>
-<dd></dd></dl>
-<p>The type of the primary server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>External</p></li>
-<li><p>Grid</p></li>
-<li><p>None</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The primary_type cannot be updated.</p>
-<p>primary_type cannot be written.</p>
-</section>
-<section id="record-name-policy">
-<h3>record_name_policy</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.record_name_policy">
-record_name_policy</dt>
-<dd></dd></dl>
-<p>The hostname policy for records under this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>record_name_policy is associated with the field <a href="#migrated-reference">use_record_name_policy</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="rpz-drop-ip-rule-enabled">
-<h3>rpz_drop_ip_rule_enabled</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.rpz_drop_ip_rule_enabled">
-rpz_drop_ip_rule_enabled</dt>
-<dd></dd></dl>
-<p>Enables the appliance to ignore RPZ-IP triggers with prefix lengths
-less than the specified minimum prefix length.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_enabled is associated with the field <a href="#migrated-reference">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="rpz-drop-ip-rule-min-prefix-length-ipv4">
-<h3>rpz_drop_ip_rule_min_prefix_length_ipv4</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.rpz_drop_ip_rule_min_prefix_length_ipv4">
-rpz_drop_ip_rule_min_prefix_length_ipv4</dt>
-<dd></dd></dl>
-<p>The minimum prefix length for IPv4 RPZ-IP triggers. The appliance
-ignores RPZ-IP triggers with prefix lengths less than the specified
-minimum IPv4 prefix length.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>29</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_min_prefix_length_ipv4 is associated with the field <a href="#migrated-reference">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="rpz-drop-ip-rule-min-prefix-length-ipv6">
-<h3>rpz_drop_ip_rule_min_prefix_length_ipv6</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.rpz_drop_ip_rule_min_prefix_length_ipv6">
-rpz_drop_ip_rule_min_prefix_length_ipv6</dt>
-<dd></dd></dl>
-<p>The minimum prefix length for IPv6 RPZ-IP triggers. The appliance
-ignores RPZ-IP triggers with prefix lengths less than the specified
-minimum IPv6 prefix length.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>112</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>rpz_drop_ip_rule_min_prefix_length_ipv6 is associated with the field <a href="#migrated-reference">use_rpz_drop_ip_rule</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="rpz-last-updated-time">
-<h3>rpz_last_updated_time</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.rpz_last_updated_time">
-rpz_last_updated_time</dt>
-<dd></dd></dl>
-<p>The timestamp of the last update for zone data.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_last_updated_time cannot be updated.</p>
-<p>rpz_last_updated_time cannot be written.</p>
-</section>
-<section id="rpz-policy">
-<h3>rpz_policy</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.rpz_policy">
-rpz_policy</dt>
-<dd></dd></dl>
-<p>The response policy zone override policy.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DISABLED</p></li>
-<li><p>GIVEN</p></li>
-<li><p>NODATA</p></li>
-<li><p>NXDOMAIN</p></li>
-<li><p>PASSTHRU</p></li>
-<li><p>SUBSTITUTE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>GIVEN</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="rpz-priority">
-<h3>rpz_priority</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.rpz_priority">
-rpz_priority</dt>
-<dd></dd></dl>
-<p>The priority of this response policy zone.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_priority cannot be updated.</p>
-<p>rpz_priority cannot be written.</p>
-</section>
-<section id="rpz-priority-end">
-<h3>rpz_priority_end</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.rpz_priority_end">
-rpz_priority_end</dt>
-<dd></dd></dl>
-<p>This number is for UI to identify the end of qualified
-zone list.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_priority_end cannot be updated.</p>
-<p>rpz_priority_end cannot be written.</p>
-</section>
-<section id="rpz-severity">
-<h3>rpz_severity</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.rpz_severity">
-rpz_severity</dt>
-<dd></dd></dl>
-<p>The severity of this response policy zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CRITICAL</p></li>
-<li><p>INFORMATIONAL</p></li>
-<li><p>MAJOR</p></li>
-<li><p>WARNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>MAJOR</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="rpz-type">
-<h3>rpz_type</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.rpz_type">
-rpz_type</dt>
-<dd></dd></dl>
-<p>The type of rpz zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FEED</p></li>
-<li><p>FIREEYE</p></li>
-<li><p>LOCAL</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>LOCAL</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_type cannot be updated.</p>
-</section>
-<section id="set-soa-serial-number">
-<h3>set_soa_serial_number</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.set_soa_serial_number">
-set_soa_serial_number</dt>
-<dd></dd></dl>
-<p>The serial number in the SOA record incrementally changes every
-time the record is modified. The Infoblox appliance allows you
-to change the serial number (in the SOA record) for the primary
-server so it is higher than the secondary server, thereby
-ensuring zone transfers come from the primary server (as they
-should). To change the serial number you need to set a new value
-at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>set_soa_serial_number is not readable.</p>
-</section>
-<section id="soa-default-ttl">
-<h3>soa_default_ttl</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.soa_default_ttl">
-soa_default_ttl</dt>
-<dd></dd></dl>
-<p>The Time to Live (TTL) value of the SOA record of this zone.
-This value is the number of seconds that data is cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>soa_default_ttl is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="soa-email">
-<h3>soa_email</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.soa_email">
-soa_email</dt>
-<dd></dd></dl>
-<p>The SOA email value for this zone.
-This value can be in unicode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>soa_email is associated with the field <a href="#migrated-reference">use_soa_email</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="soa-expire">
-<h3>soa_expire</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.soa_expire">
-soa_expire</dt>
-<dd></dd></dl>
-<p>This setting defines the amount of time, in seconds, after which
-the secondary server stops giving out answers about the zone
-because the zone data is too old to be useful. The default is
-one week.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>soa_expire is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="soa-negative-ttl">
-<h3>soa_negative_ttl</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.soa_negative_ttl">
-soa_negative_ttl</dt>
-<dd></dd></dl>
-<p>The negative Time to Live (TTL) value of the SOA of the zone
-indicates how long a secondary server can cache data for “Does
-Not Respond” responses.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>soa_negative_ttl is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="soa-refresh">
-<h3>soa_refresh</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.soa_refresh">
-soa_refresh</dt>
-<dd></dd></dl>
-<p>This indicates the interval at which a secondary server sends a
-message to the primary server for a zone to check that its data
-is current, and retrieve fresh data if it is not.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>soa_refresh is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="soa-retry">
-<h3>soa_retry</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.soa_retry">
-soa_retry</dt>
-<dd></dd></dl>
-<p>This indicates how long a secondary server must wait before
-attempting to recontact the primary server after a connection
-failure between the two servers occurs.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>soa_retry is associated with the field <a href="#migrated-reference">use_grid_zone_timer</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="soa-serial-number">
-<h3>soa_serial_number</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.soa_serial_number">
-soa_serial_number</dt>
-<dd></dd></dl>
-<p>The serial number in the SOA record incrementally changes every
-time the record is modified. The Infoblox appliance allows you
-to change the serial number (in the SOA record) for the primary
-server so it is higher than the secondary server, thereby
-ensuring zone transfers come from the primary server (as they
-should). To change the serial number you need to set a new value
-at “soa_serial_number” and pass “set_soa_serial_number” as True.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="substitute-name">
-<h3>substitute_name</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.substitute_name">
-substitute_name</dt>
-<dd></dd></dl>
-<p>The canonical name of redirect target in substitute policy of
-response policy zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when rpz_policy is set to SUBSTITUTE.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-external-primary">
-<h3>use_external_primary</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.use_external_primary">
-use_external_primary</dt>
-<dd></dd></dl>
-<p>This flag controls whether the zone is using an external
-primary.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-grid-zone-timer">
-<h3>use_grid_zone_timer</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.use_grid_zone_timer">
-use_grid_zone_timer</dt>
-<dd></dd></dl>
-<p>Use flag for: soa_default_ttl
-, soa_expire, soa_negative_ttl, soa_refresh, soa_retry</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-log-rpz">
-<h3>use_log_rpz</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.use_log_rpz">
-use_log_rpz</dt>
-<dd></dd></dl>
-<p>Use flag for: log_rpz</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-record-name-policy">
-<h3>use_record_name_policy</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.use_record_name_policy">
-use_record_name_policy</dt>
-<dd></dd></dl>
-<p>Use flag for: record_name_policy</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-rpz-drop-ip-rule">
-<h3>use_rpz_drop_ip_rule</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.use_rpz_drop_ip_rule">
-use_rpz_drop_ip_rule</dt>
-<dd></dd></dl>
-<p>Use flag for: rpz_drop_ip_rule_enabled
-, rpz_drop_ip_rule_min_prefix_length_ipv4, rpz_drop_ip_rule_min_prefix_length_ipv6</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-soa-email">
-<h3>use_soa_email</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.use_soa_email">
-use_soa_email</dt>
-<dd></dd></dl>
-<p>Use flag for: soa_email</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>None</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="view">
-<h3>view</h3>
-<dl class="wapi attribute">
-<dt id="zone_rp.view">
-view</dt>
-<dd></dd></dl>
-<p>The name of the DNS view in which the zone resides.
-Example “external”.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default DNS view</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The view is part of the base object.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="copy-rpz-records">
-<h3>copy_rpz_records</h3>
+<a id="zone-rp-copy-rpz-records"></a><h3>copy_rpz_records</h3>
 <p>Copy RPZ records (rules) between DNS views.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -1240,7 +3518,7 @@ The default value is “None”.</p>
 <p><strong>None</strong></p>
 </section>
 <section id="lock-unlock-zone">
-<h3>lock_unlock_zone</h3>
+<a id="zone-rp-lock-unlock-zone"></a><h3>lock_unlock_zone</h3>
 <p>This function is used to lock or unlock a zone to prevent
 other administrators from making conflicting changes.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1618,7 +3896,6 @@ The operation to perform.</p>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>
 
 </article>

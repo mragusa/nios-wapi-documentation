@@ -4,7 +4,7 @@ title: "Authentication"
 description: "Authentication requirements and safe credential handling."
 section: "Guide"
 ---
-WAPI supports HTTP Basic authentication and certificate-based authentication. Use HTTPS for all requests.
+WAPI supports HTTP Basic authentication and certificate-based authentication. It supports the same underlying username/password authentication methods that NIOS supports. All WAPI users must have permissions that grant access to the API.
 
 <div class="callout security"><strong>Security note:</strong> Store credentials in a password manager or runtime secret store. Use environment variables only for local examples and avoid committing shell history, logs, or generated output that contains credentials.</div>
 
@@ -25,7 +25,7 @@ WAPI supports HTTP Basic authentication and certificate-based authentication. Us
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=_ref&_max_results=25"
 ```
 
 </div>
@@ -40,7 +40,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/grid"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "_ref", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -67,7 +67,7 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=_ref&_max_results=25")
 
 printf '%s\n' "$response"
 ```
@@ -81,7 +81,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/grid?_return_fields=_ref&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -97,4 +97,4 @@ catch {
 
 ## Logout
 
-If your client stores the `ibapauth` cookie from an authenticated session, invalidate it by sending a POST request to `/wapi/v2.13.7/logout`.
+Clients can reuse an authenticated connection by sending the `ibapauth` cookie returned after initial authentication. If your client stores this cookie, invalidate it by sending a POST request to `/wapi/v2.13.7/logout`.

@@ -8,19 +8,23 @@ sourcePath: "objects/ldap_auth_service.html"
 permalink: "/reference/objects/ldap-auth-service/index.html"
 ---
 
+<span id="module-ldap_auth_service"></span><span id="ldap-auth-service-the-ldap-authentication-service-object"></span>
+
 ## Purpose
 
 LDAP (Lightweight Directory Access Protocol) is an internet protocol for accessing distributed directory services. The appliance can authenticate admin accounts by verifying user names and passwords against LDAP. This object is used to configure the LDAP authentication service.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/ldap_auth_service` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/ldap_auth_service` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/ldap_auth_service` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/ldap_auth_service` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -37,16 +41,784 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `servers`
 - `timeout`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to ldap_auth_service are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the LDAP authentication service object has following
+components:</p>
+<blockquote><ul>
+<li><p>The name of the LDAP authentication service</p></li>
+</ul>
+</blockquote>
+<p>Example: ldap_auth_service/ZG5zLm5ldHdvcmtfdmlldyQxMTk:LDAPAuth</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ea_mapping`](#field-ea-mapping) | A/An The LDAP extensible attribute mapping struct array. | Optional/conditional | Yes | Yes | No |
+| [`ldap_group_attribute`](#field-ldap-group-attribute) | String. | Optional/conditional | Yes | Yes | No |
+| [`ldap_group_authentication_type`](#field-ldap-group-authentication-type) | String. Valid values are: GROUP_ATTRIBUTE POSIX_GROUP | Optional/conditional | Yes | Yes | No |
+| [`ldap_user_attribute`](#field-ldap-user-attribute) | String. | Required | Yes | Yes | No |
+| [`mode`](#field-mode) | String. Valid values are: ORDERED_LIST ROUND_ROBIN | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
+| [`recovery_interval`](#field-recovery-interval) | Unsigned integer. | Required | Yes | Yes | No |
+| [`retries`](#field-retries) | Unsigned integer. | Required | Yes | Yes | No |
+| [`search_scope`](#field-search-scope) | String. Valid values are: BASE ONELEVEL SUBTREE | Optional/conditional | Yes | Yes | Yes |
+| [`servers`](#field-servers) | A/An The LDAP server structure struct array. | Required | Yes | Yes | No |
+| [`timeout`](#field-timeout) | Unsigned integer. | Required | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="ldap-auth-service-comment"></span><span id="ldap_auth_service.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The LDAP descriptive comment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ldap_auth_service?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="ldap-auth-service-disable"></span><span id="ldap_auth_service.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if the LDAP authentication service is disabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The disable is part of the base object.</p></div>
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ea-mapping">
+<span id="ea-mapping"></span><span id="ldap-auth-service-ea-mapping"></span><span id="ldap_auth_service.ea_mapping"></span>
+
+<h3 id="field-ea-mapping"><code>ea_mapping</code></h3>
+
+<p>The mapping LDAP fields to extensible attributes.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The LDAP extensible attribute mapping struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ea_mapping Examples
+
+<div class="field-examples" data-field-example="field-ea-mapping">
+
+Request body example:
+
+```json
+{
+  "ea_mapping": ["<ea_mapping>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "ea_mapping": ["<ea_mapping>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ldap-group-attribute">
+<span id="ldap-group-attribute"></span><span id="ldap-auth-service-ldap-group-attribute"></span><span id="ldap_auth_service.ldap_group_attribute"></span>
+
+<h3 id="field-ldap-group-attribute"><code>ldap_group_attribute</code></h3>
+
+<p>The name of the LDAP attribute that defines group membership.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | memberOf |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>memberOf</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ldap_group_attribute Examples
+
+<div class="field-examples" data-field-example="field-ldap-group-attribute">
+
+Request body example:
+
+```json
+{
+  "ldap_group_attribute": "<ldap_group_attribute>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "ldap_group_attribute": "<ldap_group_attribute>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ldap-group-authentication-type">
+<span id="ldap-group-authentication-type"></span><span id="ldap-auth-service-ldap-group-authentication-type"></span><span id="ldap_auth_service.ldap_group_authentication_type"></span>
+
+<h3 id="field-ldap-group-authentication-type"><code>ldap_group_authentication_type</code></h3>
+
+<p>The LDAP group authentication type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: GROUP_ATTRIBUTE POSIX_GROUP |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | GROUP_ATTRIBUTE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>GROUP_ATTRIBUTE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ldap_group_authentication_type Examples
+
+<div class="field-examples" data-field-example="field-ldap-group-authentication-type">
+
+Request body example:
+
+```json
+{
+  "ldap_group_authentication_type": "<ldap_group_authentication_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "ldap_group_authentication_type": "<ldap_group_authentication_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ldap-user-attribute">
+<span id="ldap-user-attribute"></span><span id="ldap-auth-service-ldap-user-attribute"></span><span id="ldap_auth_service.ldap_user_attribute"></span>
+
+<h3 id="field-ldap-user-attribute"><code>ldap_user_attribute</code></h3>
+
+<p>The LDAP userid attribute that is used for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ldap_user_attribute is part of the base object.</p></div>
+
+#### ldap_user_attribute Examples
+
+<div class="field-examples" data-field-example="field-ldap-user-attribute">
+
+Request body example:
+
+```json
+{
+  "ldap_user_attribute": "<ldap_user_attribute>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "ldap_user_attribute": "<ldap_user_attribute>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mode">
+<span id="mode"></span><span id="ldap-auth-service-mode"></span><span id="ldap_auth_service.mode"></span>
+
+<h3 id="field-mode"><code>mode</code></h3>
+
+<p>The LDAP authentication mode.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ORDERED_LIST ROUND_ROBIN |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | ORDERED_LIST |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>ORDERED_LIST</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The mode is part of the base object.</p></div>
+
+#### mode Examples
+
+<div class="field-examples" data-field-example="field-mode">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ldap_auth_service?mode=%3Cmode%3E
+```
+
+Request body example:
+
+```json
+{
+  "mode": ["<mode>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "mode": ["<mode>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="ldap-auth-service-name"></span><span id="ldap_auth_service.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The LDAP authentication service name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ldap_auth_service?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-recovery-interval">
+<span id="recovery-interval"></span><span id="ldap-auth-service-recovery-interval"></span><span id="ldap_auth_service.recovery_interval"></span>
+
+<h3 id="field-recovery-interval"><code>recovery_interval</code></h3>
+
+<p>The period of time in seconds to wait before trying to contact a LDAP
+server that has been marked as ‘DOWN’.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### recovery_interval Examples
+
+<div class="field-examples" data-field-example="field-recovery-interval">
+
+Request body example:
+
+```json
+{
+  "recovery_interval": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "recovery_interval": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-retries">
+<span id="retries"></span><span id="ldap-auth-service-retries"></span><span id="ldap_auth_service.retries"></span>
+
+<h3 id="field-retries"><code>retries</code></h3>
+
+<p>The maximum number of LDAP authentication attempts.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### retries Examples
+
+<div class="field-examples" data-field-example="field-retries">
+
+Request body example:
+
+```json
+{
+  "retries": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "retries": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-search-scope">
+<span id="search-scope"></span><span id="ldap-auth-service-search-scope"></span><span id="ldap_auth_service.search_scope"></span>
+
+<h3 id="field-search-scope"><code>search_scope</code></h3>
+
+<p>The starting point of the LDAP search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: BASE ONELEVEL SUBTREE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | ONELEVEL |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>ONELEVEL</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### search_scope Examples
+
+<div class="field-examples" data-field-example="field-search-scope">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ldap_auth_service?search_scope=%3Csearch_scope%3E
+```
+
+Request body example:
+
+```json
+{
+  "search_scope": "<search_scope>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "search_scope": "<search_scope>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-servers">
+<span id="servers"></span><span id="ldap-auth-service-servers"></span><span id="ldap_auth_service.servers"></span>
+
+<h3 id="field-servers"><code>servers</code></h3>
+
+<p>The list of LDAP servers used for authentication.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The LDAP server structure struct array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### servers Examples
+
+<div class="field-examples" data-field-example="field-servers">
+
+Request body example:
+
+```json
+{
+  "servers": ["<servers>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "servers": ["<servers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-timeout">
+<span id="timeout"></span><span id="ldap-auth-service-timeout"></span><span id="ldap_auth_service.timeout"></span>
+
+<h3 id="field-timeout"><code>timeout</code></h3>
+
+<p>The LDAP authentication timeout in seconds.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### timeout Examples
+
+<div class="field-examples" data-field-example="field-timeout">
+
+Request body example:
+
+```json
+{
+  "timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ldap_auth_service/<object-reference>",
+  "timeout": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-204-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-204-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-204-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-204-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-204-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-204-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-204-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-204-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-289-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-289-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-289-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-289-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-289-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-289-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-289-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-289-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-204-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-curl-tab" data-language="curl">
+<div id="tabs-289-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -56,11 +828,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ldap_auth_service?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/ldap_auth_service?_return_fields=comment%2Cdisable%2Cldap_user_attribute%2Cmode&_max_results=25"
 ```
 
 </div>
-<div id="tabs-204-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-python-tab" data-language="python">
+<div id="tabs-289-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-python-tab" data-language="python">
 
 ```python
 import os
@@ -71,7 +843,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/ldap_auth_service"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,disable,ldap_user_attribute,mode", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -85,7 +857,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-204-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-bash-tab" data-language="bash">
+<div id="tabs-289-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -98,13 +870,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ldap_auth_service?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/ldap_auth_service?_return_fields=comment%2Cdisable%2Cldap_user_attribute%2Cmode&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-204-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-204-powershell-tab" data-language="powershell">
+<div id="tabs-289-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-289-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -112,7 +884,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/ldap_auth_service?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/ldap_auth_service?_return_fields=comment%2Cdisable%2Cldap_user_attribute%2Cmode&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -126,16 +898,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-205-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-205-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-205-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-205-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-205-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-205-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-290-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-290-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-290-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-290-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-290-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-290-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-290-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-290-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-205-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-curl-tab" data-language="curl">
+<div id="tabs-290-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-290-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -148,7 +920,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-205-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-python-tab" data-language="python">
+<div id="tabs-290-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-290-python-tab" data-language="python">
 
 ```python
 import os
@@ -174,7 +946,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-205-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-bash-tab" data-language="bash">
+<div id="tabs-290-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-290-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -191,7 +963,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-205-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-205-powershell-tab" data-language="powershell">
+<div id="tabs-290-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-290-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -215,15 +987,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-291-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-291-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-291-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-291-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-291-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-291-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-291-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-291-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-291-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-291-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "disable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-291-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-291-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "disable": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-291-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-291-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "disable": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-291-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-291-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "disable": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "ldap_auth_service/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -244,331 +1088,28 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="ldap-auth-service-the-ldap-authentication-service-object">
-
+<h1>ldap_auth_service : The LDAP authentication service object.</h1>
 <p>LDAP (Lightweight Directory Access Protocol) is an internet protocol for
 accessing distributed directory services. The appliance can authenticate
 admin accounts by verifying user names and passwords against LDAP. This
 object is used to configure the LDAP authentication service.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to ldap_auth_service are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the LDAP authentication service object has following
-components:</p>
-<blockquote><ul>
-<li><p>The name of the LDAP authentication service</p></li>
-</ul>
-</blockquote>
-<p>Example: ldap_auth_service/ZG5zLm5ldHdvcmtfdmlldyQxMTk:LDAPAuth</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, disable, ldap_user_attribute, mode, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>ldap_user_attribute</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>recovery_interval</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>retries</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>servers</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>timeout</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The LDAP descriptive comment.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>Determines if the LDAP authentication service is disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The disable is part of the base object.</p>
-</section>
-<section id="ea-mapping">
-<h3>ea_mapping</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.ea_mapping">
-ea_mapping</dt>
-<dd></dd></dl>
 
-<p>The mapping LDAP fields to extensible attributes.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The LDAP extensible attribute mapping</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ldap-group-attribute">
-<h3>ldap_group_attribute</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.ldap_group_attribute">
-ldap_group_attribute</dt>
-<dd></dd></dl>
-
-<p>The name of the LDAP attribute that defines group membership.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>memberOf</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ldap-group-authentication-type">
-<h3>ldap_group_authentication_type</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.ldap_group_authentication_type">
-ldap_group_authentication_type</dt>
-<dd></dd></dl>
-
-<p>The LDAP group authentication type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>GROUP_ATTRIBUTE</p></li>
-<li><p>POSIX_GROUP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>GROUP_ATTRIBUTE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ldap-user-attribute">
-<h3>ldap_user_attribute</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.ldap_user_attribute">
-ldap_user_attribute</dt>
-<dd></dd></dl>
-
-<p>The LDAP userid attribute that is used for search.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ldap_user_attribute is part of the base object.</p>
-</section>
-<section id="mode">
-<h3>mode</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.mode">
-mode</dt>
-<dd></dd></dl>
-
-<p>The LDAP authentication mode.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ORDERED_LIST</p></li>
-<li><p>ROUND_ROBIN</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>ORDERED_LIST</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The mode is part of the base object.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The LDAP authentication service name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="recovery-interval">
-<h3>recovery_interval</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.recovery_interval">
-recovery_interval</dt>
-<dd></dd></dl>
-
-<p>The period of time in seconds to wait before trying to contact a LDAP
-server that has been marked as ‘DOWN’.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="retries">
-<h3>retries</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.retries">
-retries</dt>
-<dd></dd></dl>
-
-<p>The maximum number of LDAP authentication attempts.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="search-scope">
-<h3>search_scope</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.search_scope">
-search_scope</dt>
-<dd></dd></dl>
-
-<p>The starting point of the LDAP search.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>BASE</p></li>
-<li><p>ONELEVEL</p></li>
-<li><p>SUBTREE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>ONELEVEL</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="servers">
-<h3>servers</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.servers">
-servers</dt>
-<dd></dd></dl>
-
-<p>The list of LDAP servers used for authentication.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The LDAP server structure</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="timeout">
-<h3>timeout</h3>
-<dl class="wapi attribute">
-<dt id="ldap_auth_service.timeout">
-timeout</dt>
-<dd></dd></dl>
-
-<p>The LDAP authentication timeout in seconds.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="check-ldap-server-settings">
-<h3>check_ldap_server_settings</h3>
+<a id="ldap-auth-service-check-ldap-server-settings"></a><h3>check_ldap_server_settings</h3>
 <p>Test connectivity to LDAP server.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>ldap_authservice</strong> ( String. )
 The name of the parent LDAP authentication service.</p>
-<p><strong>ldap_server</strong> ( A/An <a href="/reference/structs/">The LDAP server structure</a> struct. ). This parameter is mandatory.
+<p><strong>ldap_server</strong> ( A/An <a href="/reference/structs/#struct-ldap-server">The LDAP server structure</a> struct. ). This parameter is mandatory.
 The LDAP server which will be tested. The ‘disable’ flag is ignored.</p>
 <p><strong>timeout</strong> ( Unsigned integer. )
 The timeout in seconds.
@@ -694,5 +1235,4 @@ The overall status of the test.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

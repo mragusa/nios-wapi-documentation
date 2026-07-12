@@ -8,19 +8,21 @@ sourcePath: "objects/discovery.memberproperties.html"
 permalink: "/reference/objects/discovery-memberproperties/index.html"
 ---
 
+<span id="module-discovery:memberproperties"></span><span id="discovery-memberproperties-the-grid-discovery-member-properties-object"></span>
+
 ## Purpose
 
 The object provides information about the Grid member discovery properties.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/discovery:memberproperties` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/discovery:memberproperties` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/discovery:memberproperties` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,919 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to discovery:memberproperties are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the discovery:memberproperties object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the discovery member.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>discovery:memberproperties/
+ZGlzY292ZXJ5Lm1lbWJlcl9kaXNjb3ZlcnlfcHJvcGVydGllcyQxMg:
+test_discovery.com</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`address`](#field-address) | String. | Optional/conditional | Yes | No | No |
+| [`cli_credentials`](#field-cli-credentials) | A/An CLI credential struct array. | Optional/conditional | Yes | Yes | No |
+| [`default_seed_routers`](#field-default-seed-routers) | A/An The seed router structure struct array. | Optional/conditional | Yes | No | No |
+| [`discovery_member`](#field-discovery-member) | String. | Optional/conditional | Yes | No | Yes |
+| [`enable_service`](#field-enable-service) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`gateway_seed_routers`](#field-gateway-seed-routers) | A/An The seed router structure struct array. | Optional/conditional | Yes | No | No |
+| [`is_sa`](#field-is-sa) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`role`](#field-role) | String. Valid values are: DNM DNP NONE | Optional/conditional | Yes | Yes | Yes |
+| [`scan_interfaces`](#field-scan-interfaces) | A/An The discovery scan interface structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`sdn_configs`](#field-sdn-configs) | A/An The SDN/SDWAN configuration structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`seed_routers`](#field-seed-routers) | A/An The seed router structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`snmpv1v2_credentials`](#field-snmpv1v2-credentials) | A/An SNMP Credential struct array. | Optional/conditional | Yes | Yes | No |
+| [`snmpv3_credentials`](#field-snmpv3-credentials) | A/An SNMP v3 Credential struct array. | Optional/conditional | Yes | Yes | No |
+| [`use_cli_credentials`](#field-use-cli-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_snmpv1v2_credentials`](#field-use-snmpv1v2-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_snmpv3_credentials`](#field-use-snmpv3-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="discovery-memberproperties-address"></span><span id="discovery:memberproperties.address"></span>
+
+<h3 id="field-address"><code>address</code></h3>
+
+<p>The Grid member address IP address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+
+#### address Examples
+
+<div class="field-examples" data-field-example="field-address">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "address": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cli-credentials">
+<span id="cli-credentials"></span><span id="discovery-memberproperties-cli-credentials"></span><span id="discovery:memberproperties.cli_credentials"></span>
+
+<h3 id="field-cli-credentials"><code>cli_credentials</code></h3>
+
+<p>Discovery CLI credentials.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An CLI credential struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | The default values is inherited from the Grid |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default values is inherited from the Grid</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>cli_credentials is associated with the field <a href="/reference/objects/discovery-memberproperties/#discovery-memberproperties-use-cli-credentials">use_cli_credentials</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### cli_credentials Examples
+
+<div class="field-examples" data-field-example="field-cli-credentials">
+
+Request body example:
+
+```json
+{
+  "cli_credentials": ["<cli_credentials>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "cli_credentials": ["<cli_credentials>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-default-seed-routers">
+<span id="default-seed-routers"></span><span id="discovery-memberproperties-default-seed-routers"></span><span id="discovery:memberproperties.default_seed_routers"></span>
+
+<h3 id="field-default-seed-routers"><code>default_seed_routers</code></h3>
+
+<p>Default seed routers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The seed router structure struct array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The default_seed_routers cannot be updated.</p>
+<p>default_seed_routers cannot be written.</p></div>
+
+#### default_seed_routers Examples
+
+<div class="field-examples" data-field-example="field-default-seed-routers">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "default_seed_routers": ["<default_seed_routers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovery-member">
+<span id="discovery-member"></span><span id="discovery-memberproperties-discovery-member"></span><span id="discovery:memberproperties.discovery_member"></span>
+
+<h3 id="field-discovery-member"><code>discovery_member</code></h3>
+
+<p>The name of the network discovery Grid member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The discovery_member is part of the base object.</p>
+<p>The discovery_member cannot be updated.</p>
+<p>discovery_member cannot be written.</p></div>
+
+#### discovery_member Examples
+
+<div class="field-examples" data-field-example="field-discovery-member">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:memberproperties?discovery_member=%3Cdiscovery_member%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "discovery_member": "<discovery_member>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-service">
+<span id="enable-service"></span><span id="discovery-memberproperties-enable-service"></span><span id="discovery:memberproperties.enable_service"></span>
+
+<h3 id="field-enable-service"><code>enable_service</code></h3>
+
+<p>Determines if the discovery service is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### enable_service Examples
+
+<div class="field-examples" data-field-example="field-enable-service">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:memberproperties?enable_service=%3Cenable_service%3E
+```
+
+Request body example:
+
+```json
+{
+  "enable_service": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "enable_service": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-gateway-seed-routers">
+<span id="gateway-seed-routers"></span><span id="discovery-memberproperties-gateway-seed-routers"></span><span id="discovery:memberproperties.gateway_seed_routers"></span>
+
+<h3 id="field-gateway-seed-routers"><code>gateway_seed_routers</code></h3>
+
+<p>Gateway seed routers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The seed router structure struct array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The gateway_seed_routers cannot be updated.</p>
+<p>gateway_seed_routers cannot be written.</p></div>
+
+#### gateway_seed_routers Examples
+
+<div class="field-examples" data-field-example="field-gateway-seed-routers">
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "gateway_seed_routers": ["<gateway_seed_routers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-sa">
+<span id="is-sa"></span><span id="discovery-memberproperties-is-sa"></span><span id="discovery:memberproperties.is_sa"></span>
+
+<h3 id="field-is-sa"><code>is_sa</code></h3>
+
+<p>Determines if the standalone mode for discovery network monitor is
+enabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### is_sa Examples
+
+<div class="field-examples" data-field-example="field-is-sa">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:memberproperties?is_sa=%3Cis_sa%3E
+```
+
+Request body example:
+
+```json
+{
+  "is_sa": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "is_sa": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-role">
+<span id="role"></span><span id="discovery-memberproperties-role"></span><span id="discovery:memberproperties.role"></span>
+
+<h3 id="field-role"><code>role</code></h3>
+
+<p>Discovery member role.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DNM DNP NONE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | The default values could be ‘DNM’ or ‘DNP, its value depends on member creation order |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default values could be ‘DNM’ or ‘DNP, its value depends on member creation order</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### role Examples
+
+<div class="field-examples" data-field-example="field-role">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discovery:memberproperties?role=%3Crole%3E
+```
+
+Request body example:
+
+```json
+{
+  "role": "<role>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "role": "<role>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-scan-interfaces">
+<span id="scan-interfaces"></span><span id="discovery-memberproperties-scan-interfaces"></span><span id="discovery:memberproperties.scan_interfaces"></span>
+
+<h3 id="field-scan-interfaces"><code>scan_interfaces</code></h3>
+
+<p>Discovery networks to which the member is assigned.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The discovery scan interface structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>[{&#39;network_view&#39;: &#39;default&#39;, &#39;scan_virtual_ip&#39;: None, &#39;type&#39;: &#39;LAN1&#39;}]
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### scan_interfaces Examples
+
+<div class="field-examples" data-field-example="field-scan-interfaces">
+
+Request body example:
+
+```json
+{
+  "scan_interfaces": ["<scan_interfaces>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "scan_interfaces": ["<scan_interfaces>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sdn-configs">
+<span id="sdn-configs"></span><span id="discovery-memberproperties-sdn-configs"></span><span id="discovery:memberproperties.sdn_configs"></span>
+
+<h3 id="field-sdn-configs"><code>sdn_configs</code></h3>
+
+<p>List of SDN/SDWAN controller configurations.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The SDN/SDWAN configuration structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### sdn_configs Examples
+
+<div class="field-examples" data-field-example="field-sdn-configs">
+
+Request body example:
+
+```json
+{
+  "sdn_configs": ["<sdn_configs>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "sdn_configs": ["<sdn_configs>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-seed-routers">
+<span id="seed-routers"></span><span id="discovery-memberproperties-seed-routers"></span><span id="discovery:memberproperties.seed_routers"></span>
+
+<h3 id="field-seed-routers"><code>seed_routers</code></h3>
+
+<p>Seed routers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The seed router structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### seed_routers Examples
+
+<div class="field-examples" data-field-example="field-seed-routers">
+
+Request body example:
+
+```json
+{
+  "seed_routers": ["<seed_routers>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "seed_routers": ["<seed_routers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmpv1v2-credentials">
+<span id="snmpv1v2-credentials"></span><span id="discovery-memberproperties-snmpv1v2-credentials"></span><span id="discovery:memberproperties.snmpv1v2_credentials"></span>
+
+<h3 id="field-snmpv1v2-credentials"><code>snmpv1v2_credentials</code></h3>
+
+<p>Discovery SNMP v1 and v2 credentials.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SNMP Credential struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | The default values is inherited from the Grid |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default values is inherited from the Grid</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>snmpv1v2_credentials is associated with the field <a href="/reference/objects/discovery-memberproperties/#discovery-memberproperties-use-snmpv1v2-credentials">use_snmpv1v2_credentials</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### snmpv1v2_credentials Examples
+
+<div class="field-examples" data-field-example="field-snmpv1v2-credentials">
+
+Request body example:
+
+```json
+{
+  "snmpv1v2_credentials": ["<snmpv1v2_credentials>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "snmpv1v2_credentials": ["<snmpv1v2_credentials>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmpv3-credentials">
+<span id="snmpv3-credentials"></span><span id="discovery-memberproperties-snmpv3-credentials"></span><span id="discovery:memberproperties.snmpv3_credentials"></span>
+
+<h3 id="field-snmpv3-credentials"><code>snmpv3_credentials</code></h3>
+
+<p>Discovery SNMP v3 credentials.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SNMP v3 Credential struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | The default values is inherited from the Grid |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default values is inherited from the Grid</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>snmpv3_credentials is associated with the field <a href="/reference/objects/discovery-memberproperties/#discovery-memberproperties-use-snmpv3-credentials">use_snmpv3_credentials</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### snmpv3_credentials Examples
+
+<div class="field-examples" data-field-example="field-snmpv3-credentials">
+
+Request body example:
+
+```json
+{
+  "snmpv3_credentials": ["<snmpv3_credentials>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "snmpv3_credentials": ["<snmpv3_credentials>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-cli-credentials">
+<span id="use-cli-credentials"></span><span id="discovery-memberproperties-use-cli-credentials"></span><span id="discovery:memberproperties.use_cli_credentials"></span>
+
+<h3 id="field-use-cli-credentials"><code>use_cli_credentials</code></h3>
+
+<p>Use flag for: cli_credentials</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_cli_credentials Examples
+
+<div class="field-examples" data-field-example="field-use-cli-credentials">
+
+Request body example:
+
+```json
+{
+  "use_cli_credentials": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "use_cli_credentials": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-snmpv1v2-credentials">
+<span id="use-snmpv1v2-credentials"></span><span id="discovery-memberproperties-use-snmpv1v2-credentials"></span><span id="discovery:memberproperties.use_snmpv1v2_credentials"></span>
+
+<h3 id="field-use-snmpv1v2-credentials"><code>use_snmpv1v2_credentials</code></h3>
+
+<p>Use flag for: snmpv1v2_credentials</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_snmpv1v2_credentials Examples
+
+<div class="field-examples" data-field-example="field-use-snmpv1v2-credentials">
+
+Request body example:
+
+```json
+{
+  "use_snmpv1v2_credentials": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "use_snmpv1v2_credentials": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-snmpv3-credentials">
+<span id="use-snmpv3-credentials"></span><span id="discovery-memberproperties-use-snmpv3-credentials"></span><span id="discovery:memberproperties.use_snmpv3_credentials"></span>
+
+<h3 id="field-use-snmpv3-credentials"><code>use_snmpv3_credentials</code></h3>
+
+<p>Use flag for: snmpv3_credentials</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_snmpv3_credentials Examples
+
+<div class="field-examples" data-field-example="field-use-snmpv3-credentials">
+
+Request body example:
+
+```json
+{
+  "use_snmpv3_credentials": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discovery:memberproperties/<object-reference>",
+  "use_snmpv3_credentials": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-67-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-67-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-67-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-67-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-67-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-67-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-67-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-67-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-93-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-93-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-93-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-93-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-93-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-93-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-93-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-93-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-67-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-curl-tab" data-language="curl">
+<div id="tabs-93-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +956,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:memberproperties?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:memberproperties?_return_fields=discovery_member&_max_results=25"
 ```
 
 </div>
-<div id="tabs-67-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-python-tab" data-language="python">
+<div id="tabs-93-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +971,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/discovery:memberproperties"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "discovery_member", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +985,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-67-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-bash-tab" data-language="bash">
+<div id="tabs-93-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +998,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:memberproperties?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/discovery:memberproperties?_return_fields=discovery_member&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-67-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-67-powershell-tab" data-language="powershell">
+<div id="tabs-93-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +1012,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/discovery:memberproperties?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/discovery:memberproperties?_return_fields=discovery_member&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +1026,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-94-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-94-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-94-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-94-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-94-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-94-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-94-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-94-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-94-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "cli_credentials": ["<cli_credentials>"],   "enable_service": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-94-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "cli_credentials": ["<cli_credentials>"],
+  "enable_service": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-94-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "cli_credentials": ["<cli_credentials>"],   "enable_service": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-94-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "cli_credentials": ["<cli_credentials>"],
+  "enable_service": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "discovery:memberproperties/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "address": "192.0.2.10"
   }
 ]
 ```
@@ -154,325 +1131,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="discovery-memberproperties-the-grid-discovery-member-properties-object">
-
+<h1>discovery:memberproperties : The Grid discovery member properties object.</h1>
 <p>The object provides information about the Grid member discovery properties.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to discovery:memberproperties are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the discovery:memberproperties object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of the discovery member.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>discovery:memberproperties/
-ZGlzY292ZXJ5Lm1lbWJlcl9kaXNjb3ZlcnlfcHJvcGVydGllcyQxMg:
-test_discovery.com</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>discovery_member</strong>.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.address">
-address</dt>
-<dd></dd></dl>
 
-<p>The Grid member address IP address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="cli-credentials">
-<h3>cli_credentials</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.cli_credentials">
-cli_credentials</dt>
-<dd></dd></dl>
 
-<p>Discovery CLI credentials.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">CLI credential</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default values is inherited from the Grid</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>cli_credentials is associated with the field <a href="#legacy-link">use_cli_credentials</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="default-seed-routers">
-<h3>default_seed_routers</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.default_seed_routers">
-default_seed_routers</dt>
-<dd></dd></dl>
 
-<p>Default seed routers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The seed router structure</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The default_seed_routers cannot be updated.</p>
-<p>default_seed_routers cannot be written.</p>
-</section>
-<section id="discovery-member">
-<h3>discovery_member</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.discovery_member">
-discovery_member</dt>
-<dd></dd></dl>
-
-<p>The name of the network discovery Grid member.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The discovery_member is part of the base object.</p>
-<p>The discovery_member cannot be updated.</p>
-<p>discovery_member cannot be written.</p>
-</section>
-<section id="enable-service">
-<h3>enable_service</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.enable_service">
-enable_service</dt>
-<dd></dd></dl>
-
-<p>Determines if the discovery service is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="gateway-seed-routers">
-<h3>gateway_seed_routers</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.gateway_seed_routers">
-gateway_seed_routers</dt>
-<dd></dd></dl>
-
-<p>Gateway seed routers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The seed router structure</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The gateway_seed_routers cannot be updated.</p>
-<p>gateway_seed_routers cannot be written.</p>
-</section>
-<section id="is-sa">
-<h3>is_sa</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.is_sa">
-is_sa</dt>
-<dd></dd></dl>
-
-<p>Determines if the standalone mode for discovery network monitor is
-enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="role">
-<h3>role</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.role">
-role</dt>
-<dd></dd></dl>
-
-<p>Discovery member role.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DNM</p></li>
-<li><p>DNP</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default values could be ‘DNM’ or ‘DNP, its value depends on member creation order</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="scan-interfaces">
-<h3>scan_interfaces</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.scan_interfaces">
-scan_interfaces</dt>
-<dd></dd></dl>
-
-<p>Discovery networks to which the member is assigned.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The discovery scan interface structure</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>[{&#39;network_view&#39;: &#39;default&#39;, &#39;scan_virtual_ip&#39;: None, &#39;type&#39;: &#39;LAN1&#39;}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="sdn-configs">
-<h3>sdn_configs</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.sdn_configs">
-sdn_configs</dt>
-<dd></dd></dl>
-
-<p>List of SDN/SDWAN controller configurations.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The SDN/SDWAN configuration structure</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="seed-routers">
-<h3>seed_routers</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.seed_routers">
-seed_routers</dt>
-<dd></dd></dl>
-
-<p>Seed routers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The seed router structure</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="snmpv1v2-credentials">
-<h3>snmpv1v2_credentials</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.snmpv1v2_credentials">
-snmpv1v2_credentials</dt>
-<dd></dd></dl>
-
-<p>Discovery SNMP v1 and v2 credentials.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP Credential</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default values is inherited from the Grid</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>snmpv1v2_credentials is associated with the field <a href="#legacy-link">use_snmpv1v2_credentials</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="snmpv3-credentials">
-<h3>snmpv3_credentials</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.snmpv3_credentials">
-snmpv3_credentials</dt>
-<dd></dd></dl>
-
-<p>Discovery SNMP v3 credentials.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP v3 Credential</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default values is inherited from the Grid</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>snmpv3_credentials is associated with the field <a href="#legacy-link">use_snmpv3_credentials</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-cli-credentials">
-<h3>use_cli_credentials</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.use_cli_credentials">
-use_cli_credentials</dt>
-<dd></dd></dl>
-
-<p>Use flag for: cli_credentials</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-snmpv1v2-credentials">
-<h3>use_snmpv1v2_credentials</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.use_snmpv1v2_credentials">
-use_snmpv1v2_credentials</dt>
-<dd></dd></dl>
-
-<p>Use flag for: snmpv1v2_credentials</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-snmpv3-credentials">
-<h3>use_snmpv3_credentials</h3>
-<dl class="wapi attribute">
-<dt id="discovery:memberproperties.use_snmpv3_credentials">
-use_snmpv3_credentials</dt>
-<dd></dd></dl>
-
-<p>Use flag for: snmpv3_credentials</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -608,5 +1275,4 @@ use_snmpv3_credentials</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

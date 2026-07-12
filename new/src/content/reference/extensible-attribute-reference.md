@@ -7,7 +7,7 @@ section: "Reference"
 <div class="callout warning"><strong>Legacy source:</strong> This section preserves migrated reference material from the original generated documentation. New workflow pages use placeholder credentials and modern example standards.</div>
 
 <section id="valid-values-for-extensible-attributes">
-<h1>Valid values for extensible attributes</h1>
+<a id="extattrs-values"></a><h1>Valid values for extensible attributes</h1>
 <p>Extensible attributes are sets of name/value pairs associated with an
 object. The name and the type of value are defined in the extensible
 attribute definition.</p>
@@ -26,7 +26,7 @@ name/value dictionary pairs.</p>
 <p>where each attribute has a valid type described by its name.</p>
 </section>
 <section id="extensible-attributes-inheritance">
-<h1>Extensible attributes inheritance</h1>
+<a id="extattrs-inheritance"></a><h1>Extensible attributes inheritance</h1>
 <p>If inheritance is enabled for this extensible attribute, the following
 fields are supported in the extensible attribute value object:</p>
 <pre class="code-block"><code>&quot;attr&quot;: {
@@ -103,7 +103,7 @@ extensible attribute added, which is inherited from its parent.</p>
 </section>
 </section>
 <section id="extensible-attributes-search">
-<h1>Extensible attributes search</h1>
+<a id="extattrs-search"></a><h1>Extensible attributes search</h1>
 <p>Extensible attributes require a special search syntax. Searches for
 extensible attributes are sent by prefixing the extensible attribute
 name with an asterisk (*). Standard search suffixes can be applied to
@@ -115,7 +115,7 @@ should be sent to the server as follows (using HTTP GET):</p>
 </code></pre>
 </section>
 <section id="extensible-attributes-update">
-<h1>Extensible attributes update</h1>
+<a id="extattrs-update"></a><h1>Extensible attributes update</h1>
 <p>The extensible attributes field allows +/- to be specified as part of the field
 name while updating the object, which will respectively add/modify or remove
 the specified extensible attribute. The appliance returns an error when

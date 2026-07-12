@@ -8,19 +8,21 @@ sourcePath: "objects/captiveportal.html"
 permalink: "/reference/objects/captiveportal/index.html"
 ---
 
+<span id="module-captiveportal"></span><span id="captiveportal-captive-portal-object"></span>
+
 ## Purpose
 
 This object represents the captive portal configuration.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/captiveportal` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/captiveportal` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/captiveportal` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,1654 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to captiveportal are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a captive portal object reference has the following
+components:</p>
+<ul>
+<li><p>The name of the member on which captive portal is located.</p></li>
+</ul>
+<p>Example: captiveportal/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member.com</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`authn_server_group`](#field-authn-server-group) | String. | Optional/conditional | Yes | Yes | No |
+| [`company_name`](#field-company-name) | String. | Optional/conditional | Yes | Yes | No |
+| [`enable_syslog_auth_failure`](#field-enable-syslog-auth-failure) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_syslog_auth_success`](#field-enable-syslog-auth-success) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_user_type`](#field-enable-user-type) | String. Valid values are: AUTHENTICATED BOTH GUEST | Optional/conditional | Yes | Yes | No |
+| [`encryption`](#field-encryption) | String. Valid values are: NONE SSL | Optional/conditional | Yes | Yes | No |
+| [`files`](#field-files) | A/An Captive portal file struct array. | Optional/conditional | Yes | Yes | No |
+| [`guest_custom_field1_name`](#field-guest-custom-field1-name) | String. | Optional/conditional | Yes | Yes | No |
+| [`guest_custom_field1_required`](#field-guest-custom-field1-required) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`guest_custom_field2_name`](#field-guest-custom-field2-name) | String. | Optional/conditional | Yes | Yes | No |
+| [`guest_custom_field2_required`](#field-guest-custom-field2-required) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`guest_custom_field3_name`](#field-guest-custom-field3-name) | String. | Optional/conditional | Yes | Yes | No |
+| [`guest_custom_field3_required`](#field-guest-custom-field3-required) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`guest_custom_field4_name`](#field-guest-custom-field4-name) | String. | Optional/conditional | Yes | Yes | No |
+| [`guest_custom_field4_required`](#field-guest-custom-field4-required) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`guest_email_required`](#field-guest-email-required) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`guest_first_name_required`](#field-guest-first-name-required) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`guest_last_name_required`](#field-guest-last-name-required) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`guest_middle_name_required`](#field-guest-middle-name-required) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`guest_phone_required`](#field-guest-phone-required) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`helpdesk_message`](#field-helpdesk-message) | String. | Optional/conditional | Yes | Yes | No |
+| [`listen_address_ip`](#field-listen-address-ip) | String. | Optional/conditional | Yes | Yes | No |
+| [`listen_address_type`](#field-listen-address-type) | String. Valid values are: IP LAN2 VIP | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
+| [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | Yes | No |
+| [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`service_enabled`](#field-service-enabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`syslog_auth_failure_level`](#field-syslog-auth-failure-level) | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING | Optional/conditional | Yes | Yes | No |
+| [`syslog_auth_success_level`](#field-syslog-auth-success-level) | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING | Optional/conditional | Yes | Yes | No |
+| [`welcome_message`](#field-welcome-message) | String. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-authn-server-group">
+<span id="authn-server-group"></span><span id="captiveportal-authn-server-group"></span><span id="captiveportal.authn_server_group"></span>
+
+<h3 id="field-authn-server-group"><code>authn_server_group</code></h3>
+
+<p>The authentication server group assigned to
+this captive portal.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### authn_server_group Examples
+
+<div class="field-examples" data-field-example="field-authn-server-group">
+
+Request body example:
+
+```json
+{
+  "authn_server_group": "<authn_server_group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "authn_server_group": "<authn_server_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-company-name">
+<span id="company-name"></span><span id="captiveportal-company-name"></span><span id="captiveportal.company_name"></span>
+
+<h3 id="field-company-name"><code>company_name</code></h3>
+
+<p>The company name that appears in the guest registration page.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### company_name Examples
+
+<div class="field-examples" data-field-example="field-company-name">
+
+Request body example:
+
+```json
+{
+  "company_name": "<company_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "company_name": "<company_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-syslog-auth-failure">
+<span id="enable-syslog-auth-failure"></span><span id="captiveportal-enable-syslog-auth-failure"></span><span id="captiveportal.enable_syslog_auth_failure"></span>
+
+<h3 id="field-enable-syslog-auth-failure"><code>enable_syslog_auth_failure</code></h3>
+
+<p>Determines if authentication failures are logged to syslog or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_syslog_auth_failure Examples
+
+<div class="field-examples" data-field-example="field-enable-syslog-auth-failure">
+
+Request body example:
+
+```json
+{
+  "enable_syslog_auth_failure": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "enable_syslog_auth_failure": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-syslog-auth-success">
+<span id="enable-syslog-auth-success"></span><span id="captiveportal-enable-syslog-auth-success"></span><span id="captiveportal.enable_syslog_auth_success"></span>
+
+<h3 id="field-enable-syslog-auth-success"><code>enable_syslog_auth_success</code></h3>
+
+<p>Determines if successful authentications are logged to syslog or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_syslog_auth_success Examples
+
+<div class="field-examples" data-field-example="field-enable-syslog-auth-success">
+
+Request body example:
+
+```json
+{
+  "enable_syslog_auth_success": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "enable_syslog_auth_success": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-user-type">
+<span id="enable-user-type"></span><span id="captiveportal-enable-user-type"></span><span id="captiveportal.enable_user_type"></span>
+
+<h3 id="field-enable-user-type"><code>enable_user_type</code></h3>
+
+<p>The type of user to be enabled for the captive portal.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AUTHENTICATED BOTH GUEST |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | AUTHENTICATED |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>AUTHENTICATED</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_user_type Examples
+
+<div class="field-examples" data-field-example="field-enable-user-type">
+
+Request body example:
+
+```json
+{
+  "enable_user_type": "<enable_user_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "enable_user_type": "<enable_user_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-encryption">
+<span id="encryption"></span><span id="captiveportal-encryption"></span><span id="captiveportal.encryption"></span>
+
+<h3 id="field-encryption"><code>encryption</code></h3>
+
+<p>The encryption the captive portal uses.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: NONE SSL |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NONE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NONE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### encryption Examples
+
+<div class="field-examples" data-field-example="field-encryption">
+
+Request body example:
+
+```json
+{
+  "encryption": "<encryption>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "encryption": "<encryption>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-files">
+<span id="files"></span><span id="captiveportal-files"></span><span id="captiveportal.files"></span>
+
+<h3 id="field-files"><code>files</code></h3>
+
+<p>The list of files associated with the captive portal.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Captive portal file struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### files Examples
+
+<div class="field-examples" data-field-example="field-files">
+
+Request body example:
+
+```json
+{
+  "files": ["<files>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "files": ["<files>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-custom-field1-name">
+<span id="guest-custom-field1-name"></span><span id="captiveportal-guest-custom-field1-name"></span><span id="captiveportal.guest_custom_field1_name"></span>
+
+<h3 id="field-guest-custom-field1-name"><code>guest_custom_field1_name</code></h3>
+
+<p>The name of the custom field that you are adding to the
+guest registration page.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_custom_field1_name Examples
+
+<div class="field-examples" data-field-example="field-guest-custom-field1-name">
+
+Request body example:
+
+```json
+{
+  "guest_custom_field1_name": "<guest_custom_field1_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_custom_field1_name": "<guest_custom_field1_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-custom-field1-required">
+<span id="guest-custom-field1-required"></span><span id="captiveportal-guest-custom-field1-required"></span><span id="captiveportal.guest_custom_field1_required"></span>
+
+<h3 id="field-guest-custom-field1-required"><code>guest_custom_field1_required</code></h3>
+
+<p>Determines if the custom field is required or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_custom_field1_required Examples
+
+<div class="field-examples" data-field-example="field-guest-custom-field1-required">
+
+Request body example:
+
+```json
+{
+  "guest_custom_field1_required": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_custom_field1_required": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-custom-field2-name">
+<span id="guest-custom-field2-name"></span><span id="captiveportal-guest-custom-field2-name"></span><span id="captiveportal.guest_custom_field2_name"></span>
+
+<h3 id="field-guest-custom-field2-name"><code>guest_custom_field2_name</code></h3>
+
+<p>The name of the custom field that you are adding to
+the guest registration page.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_custom_field2_name Examples
+
+<div class="field-examples" data-field-example="field-guest-custom-field2-name">
+
+Request body example:
+
+```json
+{
+  "guest_custom_field2_name": "<guest_custom_field2_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_custom_field2_name": "<guest_custom_field2_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-custom-field2-required">
+<span id="guest-custom-field2-required"></span><span id="captiveportal-guest-custom-field2-required"></span><span id="captiveportal.guest_custom_field2_required"></span>
+
+<h3 id="field-guest-custom-field2-required"><code>guest_custom_field2_required</code></h3>
+
+<p>Determines if the custom field is required or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_custom_field2_required Examples
+
+<div class="field-examples" data-field-example="field-guest-custom-field2-required">
+
+Request body example:
+
+```json
+{
+  "guest_custom_field2_required": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_custom_field2_required": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-custom-field3-name">
+<span id="guest-custom-field3-name"></span><span id="captiveportal-guest-custom-field3-name"></span><span id="captiveportal.guest_custom_field3_name"></span>
+
+<h3 id="field-guest-custom-field3-name"><code>guest_custom_field3_name</code></h3>
+
+<p>The name of the custom field that you are adding
+to the guest registration page.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_custom_field3_name Examples
+
+<div class="field-examples" data-field-example="field-guest-custom-field3-name">
+
+Request body example:
+
+```json
+{
+  "guest_custom_field3_name": "<guest_custom_field3_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_custom_field3_name": "<guest_custom_field3_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-custom-field3-required">
+<span id="guest-custom-field3-required"></span><span id="captiveportal-guest-custom-field3-required"></span><span id="captiveportal.guest_custom_field3_required"></span>
+
+<h3 id="field-guest-custom-field3-required"><code>guest_custom_field3_required</code></h3>
+
+<p>Determines if the custom field is required or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_custom_field3_required Examples
+
+<div class="field-examples" data-field-example="field-guest-custom-field3-required">
+
+Request body example:
+
+```json
+{
+  "guest_custom_field3_required": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_custom_field3_required": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-custom-field4-name">
+<span id="guest-custom-field4-name"></span><span id="captiveportal-guest-custom-field4-name"></span><span id="captiveportal.guest_custom_field4_name"></span>
+
+<h3 id="field-guest-custom-field4-name"><code>guest_custom_field4_name</code></h3>
+
+<p>The name of the custom field that you are adding to the
+guest registration page.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_custom_field4_name Examples
+
+<div class="field-examples" data-field-example="field-guest-custom-field4-name">
+
+Request body example:
+
+```json
+{
+  "guest_custom_field4_name": "<guest_custom_field4_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_custom_field4_name": "<guest_custom_field4_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-custom-field4-required">
+<span id="guest-custom-field4-required"></span><span id="captiveportal-guest-custom-field4-required"></span><span id="captiveportal.guest_custom_field4_required"></span>
+
+<h3 id="field-guest-custom-field4-required"><code>guest_custom_field4_required</code></h3>
+
+<p>Determines if the custom field is required or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_custom_field4_required Examples
+
+<div class="field-examples" data-field-example="field-guest-custom-field4-required">
+
+Request body example:
+
+```json
+{
+  "guest_custom_field4_required": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_custom_field4_required": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-email-required">
+<span id="guest-email-required"></span><span id="captiveportal-guest-email-required"></span><span id="captiveportal.guest_email_required"></span>
+
+<h3 id="field-guest-email-required"><code>guest_email_required</code></h3>
+
+<p>Determines if the email address of the guest is required or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_email_required Examples
+
+<div class="field-examples" data-field-example="field-guest-email-required">
+
+Request body example:
+
+```json
+{
+  "guest_email_required": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_email_required": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-first-name-required">
+<span id="guest-first-name-required"></span><span id="captiveportal-guest-first-name-required"></span><span id="captiveportal.guest_first_name_required"></span>
+
+<h3 id="field-guest-first-name-required"><code>guest_first_name_required</code></h3>
+
+<p>Determines if the first name of the guest is required or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_first_name_required Examples
+
+<div class="field-examples" data-field-example="field-guest-first-name-required">
+
+Request body example:
+
+```json
+{
+  "guest_first_name_required": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_first_name_required": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-last-name-required">
+<span id="guest-last-name-required"></span><span id="captiveportal-guest-last-name-required"></span><span id="captiveportal.guest_last_name_required"></span>
+
+<h3 id="field-guest-last-name-required"><code>guest_last_name_required</code></h3>
+
+<p>Determines if the last name of the guest is required or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_last_name_required Examples
+
+<div class="field-examples" data-field-example="field-guest-last-name-required">
+
+Request body example:
+
+```json
+{
+  "guest_last_name_required": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_last_name_required": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-middle-name-required">
+<span id="guest-middle-name-required"></span><span id="captiveportal-guest-middle-name-required"></span><span id="captiveportal.guest_middle_name_required"></span>
+
+<h3 id="field-guest-middle-name-required"><code>guest_middle_name_required</code></h3>
+
+<p>Determines if the middle name of the guest is required or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_middle_name_required Examples
+
+<div class="field-examples" data-field-example="field-guest-middle-name-required">
+
+Request body example:
+
+```json
+{
+  "guest_middle_name_required": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_middle_name_required": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-guest-phone-required">
+<span id="guest-phone-required"></span><span id="captiveportal-guest-phone-required"></span><span id="captiveportal.guest_phone_required"></span>
+
+<h3 id="field-guest-phone-required"><code>guest_phone_required</code></h3>
+
+<p>Determines if the phone number of the guest is required or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### guest_phone_required Examples
+
+<div class="field-examples" data-field-example="field-guest-phone-required">
+
+Request body example:
+
+```json
+{
+  "guest_phone_required": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "guest_phone_required": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-helpdesk-message">
+<span id="helpdesk-message"></span><span id="captiveportal-helpdesk-message"></span><span id="captiveportal.helpdesk_message"></span>
+
+<h3 id="field-helpdesk-message"><code>helpdesk_message</code></h3>
+
+<p>The helpdesk message that appears in the guest registration page.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### helpdesk_message Examples
+
+<div class="field-examples" data-field-example="field-helpdesk-message">
+
+Request body example:
+
+```json
+{
+  "helpdesk_message": "<helpdesk_message>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "helpdesk_message": "<helpdesk_message>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-listen-address-ip">
+<span id="listen-address-ip"></span><span id="captiveportal-listen-address-ip"></span><span id="captiveportal.listen_address_ip"></span>
+
+<h3 id="field-listen-address-ip"><code>listen_address_ip</code></h3>
+
+<p>Determines the IP address on which the captive portal listens.
+Valid if listen address type is ‘IP’.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### listen_address_ip Examples
+
+<div class="field-examples" data-field-example="field-listen-address-ip">
+
+Request body example:
+
+```json
+{
+  "listen_address_ip": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "listen_address_ip": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-listen-address-type">
+<span id="listen-address-type"></span><span id="captiveportal-listen-address-type"></span><span id="captiveportal.listen_address_type"></span>
+
+<h3 id="field-listen-address-type"><code>listen_address_type</code></h3>
+
+<p>Determines the type of the IP address on which the captive portal
+listens.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: IP LAN2 VIP |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | VIP |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>VIP</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### listen_address_type Examples
+
+<div class="field-examples" data-field-example="field-listen-address-type">
+
+Request body example:
+
+```json
+{
+  "listen_address_type": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "listen_address_type": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="captiveportal-name"></span><span id="captiveportal.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The hostname of the Grid member that hosts the captive portal.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/captiveportal?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="captiveportal-network-view"></span><span id="captiveportal.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>The network view of the captive portal.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | default |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>default</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Request body example:
+
+```json
+{
+  "network_view": "<network_view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-port">
+<span id="port"></span><span id="captiveportal-port"></span><span id="captiveportal.port"></span>
+
+<h3 id="field-port"><code>port</code></h3>
+
+<p>The TCP port used by the Captive Portal service. The port is required
+when the Captive Portal service is enabled.
+Valid values are between 1 and 63999. Please note that setting
+the port number to 80 or 443 might impact performance.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 4433 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>4433</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### port Examples
+
+<div class="field-examples" data-field-example="field-port">
+
+Request body example:
+
+```json
+{
+  "port": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "port": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-service-enabled">
+<span id="service-enabled"></span><span id="captiveportal-service-enabled"></span><span id="captiveportal.service_enabled"></span>
+
+<h3 id="field-service-enabled"><code>service_enabled</code></h3>
+
+<p>Determines if the captive portal service is enabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### service_enabled Examples
+
+<div class="field-examples" data-field-example="field-service-enabled">
+
+Request body example:
+
+```json
+{
+  "service_enabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "service_enabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-syslog-auth-failure-level">
+<span id="syslog-auth-failure-level"></span><span id="captiveportal-syslog-auth-failure-level"></span><span id="captiveportal.syslog_auth_failure_level"></span>
+
+<h3 id="field-syslog-auth-failure-level"><code>syslog_auth_failure_level</code></h3>
+
+<p>The syslog level at which authentication failures are logged.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | INFO |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>INFO</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### syslog_auth_failure_level Examples
+
+<div class="field-examples" data-field-example="field-syslog-auth-failure-level">
+
+Request body example:
+
+```json
+{
+  "syslog_auth_failure_level": "<syslog_auth_failure_level>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "syslog_auth_failure_level": "<syslog_auth_failure_level>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-syslog-auth-success-level">
+<span id="syslog-auth-success-level"></span><span id="captiveportal-syslog-auth-success-level"></span><span id="captiveportal.syslog_auth_success_level"></span>
+
+<h3 id="field-syslog-auth-success-level"><code>syslog_auth_success_level</code></h3>
+
+<p>The syslog level at which successful authentications are logged.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ALERT CRIT DEBUG EMERG ERR INFO NOTICE WARNING |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | INFO |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>INFO</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### syslog_auth_success_level Examples
+
+<div class="field-examples" data-field-example="field-syslog-auth-success-level">
+
+Request body example:
+
+```json
+{
+  "syslog_auth_success_level": "<syslog_auth_success_level>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "syslog_auth_success_level": "<syslog_auth_success_level>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-welcome-message">
+<span id="welcome-message"></span><span id="captiveportal-welcome-message"></span><span id="captiveportal.welcome_message"></span>
+
+<h3 id="field-welcome-message"><code>welcome_message</code></h3>
+
+<p>The welcome message that appears in the guest registration page.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### welcome_message Examples
+
+<div class="field-examples" data-field-example="field-welcome-message">
+
+Request body example:
+
+```json
+{
+  "welcome_message": "<welcome_message>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "captiveportal/<object-reference>",
+  "welcome_message": "<welcome_message>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-37-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-37-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-37-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-37-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-37-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-37-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-37-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-37-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-50-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-50-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-50-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-50-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-50-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-50-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-50-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-50-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-37-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-curl-tab" data-language="curl">
+<div id="tabs-50-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +1691,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/captiveportal?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/captiveportal?_return_fields=name&_max_results=25"
 ```
 
 </div>
-<div id="tabs-37-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-python-tab" data-language="python">
+<div id="tabs-50-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +1706,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/captiveportal"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +1720,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-37-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-bash-tab" data-language="bash">
+<div id="tabs-50-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +1733,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/captiveportal?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/captiveportal?_return_fields=name&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-37-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-powershell-tab" data-language="powershell">
+<div id="tabs-50-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-50-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +1747,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/captiveportal?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/captiveportal?_return_fields=name&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +1761,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-51-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-51-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-51-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-51-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-51-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-51-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-51-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-51-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-51-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "authn_server_group": "<authn_server_group>",   "company_name": "<company_name>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-51-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "authn_server_group": "<authn_server_group>",
+  "company_name": "<company_name>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-51-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "authn_server_group": "<authn_server_group>",   "company_name": "<company_name>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-51-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-51-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "authn_server_group": "<authn_server_group>",
+  "company_name": "<company_name>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "captiveportal/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "authn_server_group": "<authn_server_group>"
   }
 ]
 ```
@@ -154,558 +1866,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="captiveportal-captive-portal-object">
-
+<h1>captiveportal : Captive portal object.</h1>
 <p>This object represents the captive portal configuration.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to captiveportal are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a captive portal object reference has the following
-components:</p>
-<ul>
-<li><p>The name of the member on which captive portal is located.</p></li>
-</ul>
-<p>Example: captiveportal/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member.com</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name</strong>.</p>
-<section id="authn-server-group">
-<h3>authn_server_group</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.authn_server_group">
-authn_server_group</dt>
-<dd></dd></dl>
 
-<p>The authentication server group assigned to
-this captive portal.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="company-name">
-<h3>company_name</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.company_name">
-company_name</dt>
-<dd></dd></dl>
 
-<p>The company name that appears in the guest registration page.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-syslog-auth-failure">
-<h3>enable_syslog_auth_failure</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.enable_syslog_auth_failure">
-enable_syslog_auth_failure</dt>
-<dd></dd></dl>
 
-<p>Determines if authentication failures are logged to syslog or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-syslog-auth-success">
-<h3>enable_syslog_auth_success</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.enable_syslog_auth_success">
-enable_syslog_auth_success</dt>
-<dd></dd></dl>
-
-<p>Determines if successful authentications are logged to syslog or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-user-type">
-<h3>enable_user_type</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.enable_user_type">
-enable_user_type</dt>
-<dd></dd></dl>
-
-<p>The type of user to be enabled for the captive portal.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AUTHENTICATED</p></li>
-<li><p>BOTH</p></li>
-<li><p>GUEST</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>AUTHENTICATED</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="encryption">
-<h3>encryption</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.encryption">
-encryption</dt>
-<dd></dd></dl>
-
-<p>The encryption the captive portal uses.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NONE</p></li>
-<li><p>SSL</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="files">
-<h3>files</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.files">
-files</dt>
-<dd></dd></dl>
-
-<p>The list of files associated with the captive portal.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Captive portal file</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-custom-field1-name">
-<h3>guest_custom_field1_name</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_custom_field1_name">
-guest_custom_field1_name</dt>
-<dd></dd></dl>
-
-<p>The name of the custom field that you are adding to the
-guest registration page.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-custom-field1-required">
-<h3>guest_custom_field1_required</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_custom_field1_required">
-guest_custom_field1_required</dt>
-<dd></dd></dl>
-
-<p>Determines if the custom field is required or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-custom-field2-name">
-<h3>guest_custom_field2_name</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_custom_field2_name">
-guest_custom_field2_name</dt>
-<dd></dd></dl>
-
-<p>The name of the custom field that you are adding to
-the guest registration page.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-custom-field2-required">
-<h3>guest_custom_field2_required</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_custom_field2_required">
-guest_custom_field2_required</dt>
-<dd></dd></dl>
-
-<p>Determines if the custom field is required or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-custom-field3-name">
-<h3>guest_custom_field3_name</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_custom_field3_name">
-guest_custom_field3_name</dt>
-<dd></dd></dl>
-
-<p>The name of the custom field that you are adding
-to the guest registration page.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-custom-field3-required">
-<h3>guest_custom_field3_required</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_custom_field3_required">
-guest_custom_field3_required</dt>
-<dd></dd></dl>
-
-<p>Determines if the custom field is required or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-custom-field4-name">
-<h3>guest_custom_field4_name</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_custom_field4_name">
-guest_custom_field4_name</dt>
-<dd></dd></dl>
-
-<p>The name of the custom field that you are adding to the
-guest registration page.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-custom-field4-required">
-<h3>guest_custom_field4_required</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_custom_field4_required">
-guest_custom_field4_required</dt>
-<dd></dd></dl>
-
-<p>Determines if the custom field is required or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-email-required">
-<h3>guest_email_required</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_email_required">
-guest_email_required</dt>
-<dd></dd></dl>
-
-<p>Determines if the email address of the guest is required or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-first-name-required">
-<h3>guest_first_name_required</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_first_name_required">
-guest_first_name_required</dt>
-<dd></dd></dl>
-
-<p>Determines if the first name of the guest is required or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-last-name-required">
-<h3>guest_last_name_required</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_last_name_required">
-guest_last_name_required</dt>
-<dd></dd></dl>
-
-<p>Determines if the last name of the guest is required or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-middle-name-required">
-<h3>guest_middle_name_required</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_middle_name_required">
-guest_middle_name_required</dt>
-<dd></dd></dl>
-
-<p>Determines if the middle name of the guest is required or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="guest-phone-required">
-<h3>guest_phone_required</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.guest_phone_required">
-guest_phone_required</dt>
-<dd></dd></dl>
-
-<p>Determines if the phone number of the guest is required or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="helpdesk-message">
-<h3>helpdesk_message</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.helpdesk_message">
-helpdesk_message</dt>
-<dd></dd></dl>
-
-<p>The helpdesk message that appears in the guest registration page.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="listen-address-ip">
-<h3>listen_address_ip</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.listen_address_ip">
-listen_address_ip</dt>
-<dd></dd></dl>
-
-<p>Determines the IP address on which the captive portal listens.
-Valid if listen address type is ‘IP’.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="listen-address-type">
-<h3>listen_address_type</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.listen_address_type">
-listen_address_type</dt>
-<dd></dd></dl>
-
-<p>Determines the type of the IP address on which the captive portal
-listens.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>IP</p></li>
-<li><p>LAN2</p></li>
-<li><p>VIP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>VIP</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The hostname of the Grid member that hosts the captive portal.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.network_view">
-network_view</dt>
-<dd></dd></dl>
-
-<p>The network view of the captive portal.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>default</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="port">
-<h3>port</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.port">
-port</dt>
-<dd></dd></dl>
-
-<p>The TCP port used by the Captive Portal service. The port is required
-when the Captive Portal service is enabled.
-Valid values are between 1 and 63999. Please note that setting
-the port number to 80 or 443 might impact performance.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>4433</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="service-enabled">
-<h3>service_enabled</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.service_enabled">
-service_enabled</dt>
-<dd></dd></dl>
-
-<p>Determines if the captive portal service is enabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="syslog-auth-failure-level">
-<h3>syslog_auth_failure_level</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.syslog_auth_failure_level">
-syslog_auth_failure_level</dt>
-<dd></dd></dl>
-
-<p>The syslog level at which authentication failures are logged.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALERT</p></li>
-<li><p>CRIT</p></li>
-<li><p>DEBUG</p></li>
-<li><p>EMERG</p></li>
-<li><p>ERR</p></li>
-<li><p>INFO</p></li>
-<li><p>NOTICE</p></li>
-<li><p>WARNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>INFO</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="syslog-auth-success-level">
-<h3>syslog_auth_success_level</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.syslog_auth_success_level">
-syslog_auth_success_level</dt>
-<dd></dd></dl>
-
-<p>The syslog level at which successful authentications are logged.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALERT</p></li>
-<li><p>CRIT</p></li>
-<li><p>DEBUG</p></li>
-<li><p>EMERG</p></li>
-<li><p>ERR</p></li>
-<li><p>INFO</p></li>
-<li><p>NOTICE</p></li>
-<li><p>WARNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>INFO</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="welcome-message">
-<h3>welcome_message</h3>
-<dl class="wapi attribute">
-<dt id="captiveportal.welcome_message">
-welcome_message</dt>
-<dd></dd></dl>
-
-<p>The welcome message that appears in the guest registration page.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -939,5 +2108,4 @@ welcome_message</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

@@ -4,13 +4,15 @@ title: "Infoblox WAPI Documentation"
 description: "Modernized offline documentation for Infoblox WAPI 2.13.7."
 section: "Home"
 ---
-This documentation set modernizes the existing WAPI reference into Markdown-backed static HTML with responsive navigation, offline search, language-specific examples, copy controls, and light/dark themes.
+Infoblox WAPI is a REST-style web API that uses HTTP methods for operations and supports JSON and XML input and output. This documentation set modernizes the WAPI 2.13.7 reference into Markdown-backed static HTML with responsive navigation, offline search, language-specific examples, copy controls, and light/dark themes.
 
 ## Start Here
 
 - [Overview](/getting-started/overview/)
 - [Authentication](/getting-started/authentication/)
 - [Transport and TLS](/getting-started/transport-and-tls/)
+- [Methods](/getting-started/methods/)
+- [Data formats](/getting-started/data-formats/)
 - [Errors](/getting-started/errors/)
 - [Pagination, filtering, and sorting](/getting-started/pagination-filtering-sorting/)
 - [Object references](/getting-started/object-references/)

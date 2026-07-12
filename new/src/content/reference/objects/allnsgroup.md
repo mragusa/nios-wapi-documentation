@@ -8,19 +8,20 @@ sourcePath: "objects/allnsgroup.html"
 permalink: "/reference/objects/allnsgroup/index.html"
 ---
 
+<span id="module-allnsgroup"></span><span id="allnsgroup-all-ns-group-object"></span>
+
 ## Purpose
 
 The All NS Groups object is a generic name server group object that provides information about all name server groups.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/allnsgroup` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/allnsgroup` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/allnsgroup` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,222 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to allnsgroup are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the All NS Group object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the name server group</p></li>
+<li><p>Type of the name server group</p></li>
+</ul>
+</blockquote>
+<p>Example: allnsgroup/ZG5zLm5zX2dyb3VwJG5zZzE:nsg1/AUTH</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`type`](#field-type) | String. Valid values are: AUTH DELEGATION FORWARDING_MEMBER FORWARD_STUB_SERVER STUB_MEMBER | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="allnsgroup-comment"></span><span id="allnsgroup.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The comment for the name server group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/allnsgroup?comment=%3Ccomment%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "allnsgroup/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="allnsgroup-name"></span><span id="allnsgroup.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the name server group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/allnsgroup?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "allnsgroup/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="allnsgroup-type"></span><span id="allnsgroup.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>The type of the name server group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AUTH DELEGATION FORWARDING_MEMBER FORWARD_STUB_SERVER STUB_MEMBER |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/allnsgroup?type=%3Ctype%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "allnsgroup/<object-reference>",
+  "type": "<type>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-15-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-15-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-15-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-15-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-15-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-15-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-15-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-15-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-19-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-19-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-19-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-19-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-19-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-19-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-19-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-19-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-15-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-15-curl-tab" data-language="curl">
+<div id="tabs-19-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +258,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/allnsgroup?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/allnsgroup?_return_fields=name%2Ctype&_max_results=25"
 ```
 
 </div>
-<div id="tabs-15-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-15-python-tab" data-language="python">
+<div id="tabs-19-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +273,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/allnsgroup"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name,type", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +287,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-15-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-15-bash-tab" data-language="bash">
+<div id="tabs-19-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +300,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/allnsgroup?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/allnsgroup?_return_fields=name%2Ctype&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-15-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-15-powershell-tab" data-language="powershell">
+<div id="tabs-19-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +314,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/allnsgroup?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/allnsgroup?_return_fields=name%2Ctype&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +328,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "allnsgroup/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -154,121 +367,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="allnsgroup-all-ns-group-object">
-
+<h1>allnsgroup : All NS Group object.</h1>
 <p>The All NS Groups object is a generic name server group object that
 provides information about all name server groups.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to allnsgroup are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the All NS Group object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the name server group</p></li>
-<li><p>Type of the name server group</p></li>
-</ul>
-</blockquote>
-<p>Example: allnsgroup/ZG5zLm5zX2dyb3VwJG5zZzE:nsg1/AUTH</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name, type</strong>.</p>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="allnsgroup.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The comment for the name server group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment cannot be updated.</p>
-<p>comment cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="allnsgroup.name">
-name</dt>
-<dd></dd></dl>
 
-<p>The name of the name server group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="allnsgroup.type">
-type</dt>
-<dd></dd></dl>
 
-<p>The type of the name server group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AUTH</p></li>
-<li><p>DELEGATION</p></li>
-<li><p>FORWARDING_MEMBER</p></li>
-<li><p>FORWARD_STUB_SERVER</p></li>
-<li><p>STUB_MEMBER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The type is part of the base object.</p>
-<p>The type cannot be updated.</p>
-<p>type cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -313,5 +421,4 @@ type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

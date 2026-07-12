@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,1894 @@
       <div><dt>Source</dt><dd><code>objects/parentalcontrol.subscriber.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-parentalcontrol:subscriber"></span><span id="parentalcontrol-subscriber-the-parental-control-subscriber-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The parental control subscriber properties contains user defined RADIUS subscriber information which will be used by DNS/RPZ for reporting and logging violations.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/parentalcontrol:subscriber</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/parentalcontrol:subscriber</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/parentalcontrol:subscriber</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to parentalcontrol:subscriber are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the parentalcontrol:subscriber object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of AVP used as a subscriber.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>parentalcontrol:subscriber/
+b25lLmltY19zdWJzY3JpYmVyX3NlY3VyZV9wcm9wZXJ0aWVzJDA:IMSI</p>
+</dd>
+</dl>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-alt-subscriber-id"><code>alt_subscriber_id</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-alt-subscriber-id-regexp"><code>alt_subscriber_id_regexp</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-alt-subscriber-id-subexpression"><code>alt_subscriber_id_subexpression</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ancillaries"><code>ancillaries</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cat-acctname"><code>cat_acctname</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cat-password"><code>cat_password</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cat-update-frequency"><code>cat_update_frequency</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-category-url"><code>category_url</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-enable-mgmt-only-nas"><code>enable_mgmt_only_nas</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-enable-parental-control"><code>enable_parental_control</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-interim-accounting-interval"><code>interim_accounting_interval</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ip-anchors"><code>ip_anchors</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ip-space-disc-regexp"><code>ip_space_disc_regexp</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ip-space-disc-subexpression"><code>ip_space_disc_subexpression</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ip-space-discriminator"><code>ip_space_discriminator</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-local-id"><code>local_id</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-local-id-regexp"><code>local_id_regexp</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-local-id-subexpression"><code>local_id_subexpression</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-log-guest-lookups"><code>log_guest_lookups</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-nas-context-info"><code>nas_context_info</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-pc-zone-name"><code>pc_zone_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-proxy-password"><code>proxy_password</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-proxy-url"><code>proxy_url</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-proxy-username"><code>proxy_username</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-subscriber-id"><code>subscriber_id</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-subscriber-id-regexp"><code>subscriber_id_regexp</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-subscriber-id-subexpression"><code>subscriber_id_subexpression</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-zvelo-update-failure-in-days"><code>zvelo_update_failure_in_days</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-alt-subscriber-id">
+<span id="alt-subscriber-id"></span><span id="parentalcontrol-subscriber-alt-subscriber-id"></span><span id="parentalcontrol:subscriber.alt_subscriber_id"></span>
+<h3 id="field-alt-subscriber-id"><code>alt_subscriber_id</code></h3>
+<p>The name of AVP to be used as an alternate
+subscriber ID for fixed lines.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The alt_subscriber_id is part of the base object.</p></div>
+<h4 id="alt_subscriber_id-examples" tabindex="-1"><a class="header-anchor" href="#alt_subscriber_id-examples"><span>alt_subscriber_id Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-alt-subscriber-id">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/parentalcontrol:subscriber?alt_subscriber_id=%3Calt_subscriber_id%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"alt_subscriber_id"</span><span class="token operator">:</span> <span class="token string">"&lt;alt_subscriber_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"alt_subscriber_id"</span><span class="token operator">:</span> <span class="token string">"&lt;alt_subscriber_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-alt-subscriber-id-regexp">
+<span id="alt-subscriber-id-regexp"></span><span id="parentalcontrol-subscriber-alt-subscriber-id-regexp"></span><span id="parentalcontrol:subscriber.alt_subscriber_id_regexp"></span>
+<h3 id="field-alt-subscriber-id-regexp"><code>alt_subscriber_id_regexp</code></h3>
+<p>A character string to control aspects of rewriting of the fields.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="alt_subscriber_id_regexp-examples" tabindex="-1"><a class="header-anchor" href="#alt_subscriber_id_regexp-examples"><span>alt_subscriber_id_regexp Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-alt-subscriber-id-regexp">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"alt_subscriber_id_regexp"</span><span class="token operator">:</span> <span class="token string">"&lt;alt_subscriber_id_regexp>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"alt_subscriber_id_regexp"</span><span class="token operator">:</span> <span class="token string">"&lt;alt_subscriber_id_regexp>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-alt-subscriber-id-subexpression">
+<span id="alt-subscriber-id-subexpression"></span><span id="parentalcontrol-subscriber-alt-subscriber-id-subexpression"></span><span id="parentalcontrol:subscriber.alt_subscriber_id_subexpression"></span>
+<h3 id="field-alt-subscriber-id-subexpression"><code>alt_subscriber_id_subexpression</code></h3>
+<p>The subexpression indicates which subexpression to extract.
+If zero, then the text matching the entire regular expression
+is extracted. If non-zero, then the regex must contain
+at least that many sub-expression groups. It takes values from 0 to 8.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>0</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="alt_subscriber_id_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#alt_subscriber_id_subexpression-examples"><span>alt_subscriber_id_subexpression Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-alt-subscriber-id-subexpression">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"alt_subscriber_id_subexpression"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"alt_subscriber_id_subexpression"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ancillaries">
+<span id="ancillaries"></span><span id="parentalcontrol-subscriber-ancillaries"></span><span id="parentalcontrol:subscriber.ancillaries"></span>
+<h3 id="field-ancillaries"><code>ancillaries</code></h3>
+<p>The list of ordered AVP Ancillary Fields.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ancillaries-examples" tabindex="-1"><a class="header-anchor" href="#ancillaries-examples"><span>ancillaries Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ancillaries">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ancillaries"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;ancillaries>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ancillaries"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;ancillaries>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cat-acctname">
+<span id="cat-acctname"></span><span id="parentalcontrol-subscriber-cat-acctname"></span><span id="parentalcontrol:subscriber.cat_acctname"></span>
+<h3 id="field-cat-acctname"><code>cat_acctname</code></h3>
+<p>Category content account name using the categorization service.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="cat_acctname-examples" tabindex="-1"><a class="header-anchor" href="#cat_acctname-examples"><span>cat_acctname Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cat-acctname">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"cat_acctname"</span><span class="token operator">:</span> <span class="token string">"&lt;cat_acctname>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cat_acctname"</span><span class="token operator">:</span> <span class="token string">"&lt;cat_acctname>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cat-password">
+<span id="cat-password"></span><span id="parentalcontrol-subscriber-cat-password"></span><span id="parentalcontrol:subscriber.cat_password"></span>
+<h3 id="field-cat-password"><code>cat_password</code></h3>
+<p>Category content account password to access the categorization service.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>CSg@vBz!rx7A</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>CSg&#64;vBz!rx7A</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="cat_password-examples" tabindex="-1"><a class="header-anchor" href="#cat_password-examples"><span>cat_password Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cat-password">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"cat_password"</span><span class="token operator">:</span> <span class="token string">"&lt;cat_password>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cat_password"</span><span class="token operator">:</span> <span class="token string">"&lt;cat_password>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cat-update-frequency">
+<span id="cat-update-frequency"></span><span id="parentalcontrol-subscriber-cat-update-frequency"></span><span id="parentalcontrol:subscriber.cat_update_frequency"></span>
+<h3 id="field-cat-update-frequency"><code>cat_update_frequency</code></h3>
+<p>Category content updates every number of hours.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>24</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>24</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="cat_update_frequency-examples" tabindex="-1"><a class="header-anchor" href="#cat_update_frequency-examples"><span>cat_update_frequency Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cat-update-frequency">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"cat_update_frequency"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cat_update_frequency"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-category-url">
+<span id="category-url"></span><span id="parentalcontrol-subscriber-category-url"></span><span id="parentalcontrol:subscriber.category_url"></span>
+<h3 id="field-category-url"><code>category_url</code></h3>
+<p>Category content vendor url to download category data from and upload
+feedback to, configure for parental control.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>https://dl</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>https://dl.zvelo.com/</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="category_url-examples" tabindex="-1"><a class="header-anchor" href="#category_url-examples"><span>category_url Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-category-url">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"category_url"</span><span class="token operator">:</span> <span class="token string">"&lt;category_url>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"category_url"</span><span class="token operator">:</span> <span class="token string">"&lt;category_url>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-enable-mgmt-only-nas">
+<span id="enable-mgmt-only-nas"></span><span id="parentalcontrol-subscriber-enable-mgmt-only-nas"></span><span id="parentalcontrol:subscriber.enable_mgmt_only_nas"></span>
+<h3 id="field-enable-mgmt-only-nas"><code>enable_mgmt_only_nas</code></h3>
+<p>Determines if NAS RADIUS traffic is accepted over MGMT only.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="enable_mgmt_only_nas-examples" tabindex="-1"><a class="header-anchor" href="#enable_mgmt_only_nas-examples"><span>enable_mgmt_only_nas Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-enable-mgmt-only-nas">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"enable_mgmt_only_nas"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"enable_mgmt_only_nas"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-enable-parental-control">
+<span id="enable-parental-control"></span><span id="parentalcontrol-subscriber-enable-parental-control"></span><span id="parentalcontrol:subscriber.enable_parental_control"></span>
+<h3 id="field-enable-parental-control"><code>enable_parental_control</code></h3>
+<p>Determines if parental control is enabled.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="enable_parental_control-examples" tabindex="-1"><a class="header-anchor" href="#enable_parental_control-examples"><span>enable_parental_control Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-enable-parental-control">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"enable_parental_control"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"enable_parental_control"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-interim-accounting-interval">
+<span id="interim-accounting-interval"></span><span id="parentalcontrol-subscriber-interim-accounting-interval"></span><span id="parentalcontrol:subscriber.interim_accounting_interval"></span>
+<h3 id="field-interim-accounting-interval"><code>interim_accounting_interval</code></h3>
+<p>The time for collector to be fully populated.</p>
+<p>Valid values are from 1 to 65535.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>720</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>720</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="interim_accounting_interval-examples" tabindex="-1"><a class="header-anchor" href="#interim_accounting_interval-examples"><span>interim_accounting_interval Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-interim-accounting-interval">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"interim_accounting_interval"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"interim_accounting_interval"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ip-anchors">
+<span id="ip-anchors"></span><span id="parentalcontrol-subscriber-ip-anchors"></span><span id="parentalcontrol:subscriber.ip_anchors"></span>
+<h3 id="field-ip-anchors"><code>ip_anchors</code></h3>
+<p>The ordered list of IP Anchors AVPs. The list content cannot be
+changed, but the order of elements.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>[‘Framed-IPv6-Address’, ‘Framed-IPv6-Prefix’, ‘Delegated-IPv6-Prefix’]</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>[‘Framed-IPv6-Address’, ‘Framed-IPv6-Prefix’, ‘Delegated-IPv6-Prefix’]</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ip_anchors-examples" tabindex="-1"><a class="header-anchor" href="#ip_anchors-examples"><span>ip_anchors Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ip-anchors">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ip_anchors"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;ip_anchors>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ip_anchors"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;ip_anchors>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ip-space-disc-regexp">
+<span id="ip-space-disc-regexp"></span><span id="parentalcontrol-subscriber-ip-space-disc-regexp"></span><span id="parentalcontrol:subscriber.ip_space_disc_regexp"></span>
+<h3 id="field-ip-space-disc-regexp"><code>ip_space_disc_regexp</code></h3>
+<p>A character string to control aspects of rewriting of the fields.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ip_space_disc_regexp-examples" tabindex="-1"><a class="header-anchor" href="#ip_space_disc_regexp-examples"><span>ip_space_disc_regexp Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ip-space-disc-regexp">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ip_space_disc_regexp"</span><span class="token operator">:</span> <span class="token string">"&lt;ip_space_disc_regexp>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ip_space_disc_regexp"</span><span class="token operator">:</span> <span class="token string">"&lt;ip_space_disc_regexp>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ip-space-disc-subexpression">
+<span id="ip-space-disc-subexpression"></span><span id="parentalcontrol-subscriber-ip-space-disc-subexpression"></span><span id="parentalcontrol:subscriber.ip_space_disc_subexpression"></span>
+<h3 id="field-ip-space-disc-subexpression"><code>ip_space_disc_subexpression</code></h3>
+<p>The subexpression indicates which subexpression to extract.
+If zero, then the text matching the entire regular expression
+is extracted. If non-zero, then the regex must contain
+at least that many sub-expression groups. It takes values from 0 to 8.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>0</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ip_space_disc_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#ip_space_disc_subexpression-examples"><span>ip_space_disc_subexpression Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ip-space-disc-subexpression">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ip_space_disc_subexpression"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ip_space_disc_subexpression"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ip-space-discriminator">
+<span id="ip-space-discriminator"></span><span id="parentalcontrol-subscriber-ip-space-discriminator"></span><span id="parentalcontrol:subscriber.ip_space_discriminator"></span>
+<h3 id="field-ip-space-discriminator"><code>ip_space_discriminator</code></h3>
+<p>The name of AVP to be used as IP address discriminator.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ip_space_discriminator-examples" tabindex="-1"><a class="header-anchor" href="#ip_space_discriminator-examples"><span>ip_space_discriminator Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ip-space-discriminator">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ip_space_discriminator"</span><span class="token operator">:</span> <span class="token string">"&lt;ip_space_discriminator>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ip_space_discriminator"</span><span class="token operator">:</span> <span class="token string">"&lt;ip_space_discriminator>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-local-id">
+<span id="local-id"></span><span id="parentalcontrol-subscriber-local-id"></span><span id="parentalcontrol:subscriber.local_id"></span>
+<h3 id="field-local-id"><code>local_id</code></h3>
+<p>The name of AVP to be used as local ID.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The local_id is part of the base object.</p></div>
+<h4 id="local_id-examples" tabindex="-1"><a class="header-anchor" href="#local_id-examples"><span>local_id Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-local-id">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/parentalcontrol:subscriber?local_id=%3Clocal_id%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"local_id"</span><span class="token operator">:</span> <span class="token string">"&lt;local_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"local_id"</span><span class="token operator">:</span> <span class="token string">"&lt;local_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-local-id-regexp">
+<span id="local-id-regexp"></span><span id="parentalcontrol-subscriber-local-id-regexp"></span><span id="parentalcontrol:subscriber.local_id_regexp"></span>
+<h3 id="field-local-id-regexp"><code>local_id_regexp</code></h3>
+<p>A character string to control aspects of rewriting of the fields.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="local_id_regexp-examples" tabindex="-1"><a class="header-anchor" href="#local_id_regexp-examples"><span>local_id_regexp Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-local-id-regexp">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"local_id_regexp"</span><span class="token operator">:</span> <span class="token string">"&lt;local_id_regexp>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"local_id_regexp"</span><span class="token operator">:</span> <span class="token string">"&lt;local_id_regexp>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-local-id-subexpression">
+<span id="local-id-subexpression"></span><span id="parentalcontrol-subscriber-local-id-subexpression"></span><span id="parentalcontrol:subscriber.local_id_subexpression"></span>
+<h3 id="field-local-id-subexpression"><code>local_id_subexpression</code></h3>
+<p>The subexpression indicates which subexpression to extract.
+If zero, then the text matching the entire regular expression
+is extracted. If non-zero, then the regex must contain
+at least that many sub-expression groups. It takes values from 0 to 8.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>0</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="local_id_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#local_id_subexpression-examples"><span>local_id_subexpression Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-local-id-subexpression">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"local_id_subexpression"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"local_id_subexpression"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-log-guest-lookups">
+<span id="log-guest-lookups"></span><span id="parentalcontrol-subscriber-log-guest-lookups"></span><span id="parentalcontrol:subscriber.log_guest_lookups"></span>
+<h3 id="field-log-guest-lookups"><code>log_guest_lookups</code></h3>
+<dl>
+<dt>CEF log all guest lookups, will produce two logs in</dt><dd><p>case of a violation.</p>
+</dd>
+</dl>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="log_guest_lookups-examples" tabindex="-1"><a class="header-anchor" href="#log_guest_lookups-examples"><span>log_guest_lookups Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-log-guest-lookups">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"log_guest_lookups"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"log_guest_lookups"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-nas-context-info">
+<span id="nas-context-info"></span><span id="parentalcontrol-subscriber-nas-context-info"></span><span id="parentalcontrol:subscriber.nas_context_info"></span>
+<h3 id="field-nas-context-info"><code>nas_context_info</code></h3>
+<p>NAS contextual information AVP.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>NAS-PORT</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>NAS-PORT</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="nas_context_info-examples" tabindex="-1"><a class="header-anchor" href="#nas_context_info-examples"><span>nas_context_info Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-nas-context-info">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"nas_context_info"</span><span class="token operator">:</span> <span class="token string">"&lt;nas_context_info>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"nas_context_info"</span><span class="token operator">:</span> <span class="token string">"&lt;nas_context_info>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-pc-zone-name">
+<span id="pc-zone-name"></span><span id="parentalcontrol-subscriber-pc-zone-name"></span><span id="parentalcontrol:subscriber.pc_zone_name"></span>
+<h3 id="field-pc-zone-name"><code>pc_zone_name</code></h3>
+<p>The SOA to store parental control records.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="pc_zone_name-examples" tabindex="-1"><a class="header-anchor" href="#pc_zone_name-examples"><span>pc_zone_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-pc-zone-name">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"pc_zone_name"</span><span class="token operator">:</span> <span class="token string">"&lt;pc_zone_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"pc_zone_name"</span><span class="token operator">:</span> <span class="token string">"&lt;pc_zone_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-proxy-password">
+<span id="proxy-password"></span><span id="parentalcontrol-subscriber-proxy-password"></span><span id="parentalcontrol:subscriber.proxy_password"></span>
+<h3 id="field-proxy-password"><code>proxy_password</code></h3>
+<p>Proxy server password used for authentication.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="proxy_password-examples" tabindex="-1"><a class="header-anchor" href="#proxy_password-examples"><span>proxy_password Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-proxy-password">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"proxy_password"</span><span class="token operator">:</span> <span class="token string">"&lt;proxy_password>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"proxy_password"</span><span class="token operator">:</span> <span class="token string">"&lt;proxy_password>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-proxy-url">
+<span id="proxy-url"></span><span id="parentalcontrol-subscriber-proxy-url"></span><span id="parentalcontrol:subscriber.proxy_url"></span>
+<h3 id="field-proxy-url"><code>proxy_url</code></h3>
+<p>Proxy url to download category data from and upload
+feedback to, configure for parental control. The default value
+‘None’ is no longer valid as it match url regex pattern
+“^http|https://”. The new default value does not get saved in
+database, but rather used for comparision with object created
+in unit test cases.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>http://dummyproxy</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>http://dummyproxy.com:4444</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="proxy_url-examples" tabindex="-1"><a class="header-anchor" href="#proxy_url-examples"><span>proxy_url Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-proxy-url">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"proxy_url"</span><span class="token operator">:</span> <span class="token string">"&lt;proxy_url>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"proxy_url"</span><span class="token operator">:</span> <span class="token string">"&lt;proxy_url>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-proxy-username">
+<span id="proxy-username"></span><span id="parentalcontrol-subscriber-proxy-username"></span><span id="parentalcontrol:subscriber.proxy_username"></span>
+<h3 id="field-proxy-username"><code>proxy_username</code></h3>
+<p>Proxy server username used for authentication.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="proxy_username-examples" tabindex="-1"><a class="header-anchor" href="#proxy_username-examples"><span>proxy_username Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-proxy-username">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"proxy_username"</span><span class="token operator">:</span> <span class="token string">"&lt;proxy_username>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"proxy_username"</span><span class="token operator">:</span> <span class="token string">"&lt;proxy_username>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subscriber-id">
+<span id="subscriber-id"></span><span id="parentalcontrol-subscriber-subscriber-id"></span><span id="parentalcontrol:subscriber.subscriber_id"></span>
+<h3 id="field-subscriber-id"><code>subscriber_id</code></h3>
+<p>The name of AVP to be used as a subscriber.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>Calling-Station-Id</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>Calling-Station-Id</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The subscriber_id is part of the base object.</p></div>
+<h4 id="subscriber_id-examples" tabindex="-1"><a class="header-anchor" href="#subscriber_id-examples"><span>subscriber_id Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subscriber-id">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/parentalcontrol:subscriber?subscriber_id=%3Csubscriber_id%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"subscriber_id"</span><span class="token operator">:</span> <span class="token string">"&lt;subscriber_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subscriber_id"</span><span class="token operator">:</span> <span class="token string">"&lt;subscriber_id>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subscriber-id-regexp">
+<span id="subscriber-id-regexp"></span><span id="parentalcontrol-subscriber-subscriber-id-regexp"></span><span id="parentalcontrol:subscriber.subscriber_id_regexp"></span>
+<h3 id="field-subscriber-id-regexp"><code>subscriber_id_regexp</code></h3>
+<p>A character string to control aspects of rewriting of the fields.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="subscriber_id_regexp-examples" tabindex="-1"><a class="header-anchor" href="#subscriber_id_regexp-examples"><span>subscriber_id_regexp Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subscriber-id-regexp">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"subscriber_id_regexp"</span><span class="token operator">:</span> <span class="token string">"&lt;subscriber_id_regexp>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subscriber_id_regexp"</span><span class="token operator">:</span> <span class="token string">"&lt;subscriber_id_regexp>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subscriber-id-subexpression">
+<span id="subscriber-id-subexpression"></span><span id="parentalcontrol-subscriber-subscriber-id-subexpression"></span><span id="parentalcontrol:subscriber.subscriber_id_subexpression"></span>
+<h3 id="field-subscriber-id-subexpression"><code>subscriber_id_subexpression</code></h3>
+<p>The subexpression indicates which subexpression to extract.
+If zero, then the text matching the entire regular expression
+is extracted. If non-zero, then the regex must contain
+at least that many sub-expression groups. It takes values from 0 to 8.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>0</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="subscriber_id_subexpression-examples" tabindex="-1"><a class="header-anchor" href="#subscriber_id_subexpression-examples"><span>subscriber_id_subexpression Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subscriber-id-subexpression">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"subscriber_id_subexpression"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subscriber_id_subexpression"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-zvelo-update-failure-in-days">
+<span id="zvelo-update-failure-in-days"></span><span id="parentalcontrol-subscriber-zvelo-update-failure-in-days"></span><span id="parentalcontrol:subscriber.zvelo_update_failure_in_days"></span>
+<h3 id="field-zvelo-update-failure-in-days"><code>zvelo_update_failure_in_days</code></h3>
+<p>Number of days since zvelo DB failed to update.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The zvelo_update_failure_in_days cannot be updated.</p>
+<p>zvelo_update_failure_in_days cannot be written.</p></div>
+<h4 id="zvelo_update_failure_in_days-examples" tabindex="-1"><a class="header-anchor" href="#zvelo_update_failure_in_days-examples"><span>zvelo_update_failure_in_days Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-zvelo-update-failure-in-days">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"zvelo_update_failure_in_days"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-273-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-273-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-273-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-273-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-273-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-273-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-273-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-273-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-394-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-394-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-394-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-394-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-394-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-394-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-394-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-394-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-273-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-curl-tab" data-language="curl">
+<div id="tabs-394-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +1969,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/parentalcontrol:subscriber?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/parentalcontrol:subscriber?_return_fields=alt_subscriber_id%2Clocal_id%2Csubscriber_id&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-273-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-python-tab" data-language="python">
+<div id="tabs-394-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +1980,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/parentalcontrol:subscriber"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"alt_subscriber_id,local_id,subscriber_id"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +1992,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-273-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-bash-tab" data-language="bash">
+<div id="tabs-394-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +2003,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/parentalcontrol:subscriber?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/parentalcontrol:subscriber?_return_fields=alt_subscriber_id%2Clocal_id%2Csubscriber_id&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-273-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-273-powershell-tab" data-language="powershell">
+<div id="tabs-394-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-394-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/parentalcontrol:subscriber?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/parentalcontrol:subscriber?_return_fields=alt_subscriber_id%2Clocal_id%2Csubscriber_id&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +2024,66 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-395-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-395-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-395-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-395-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-395-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-395-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-395-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-395-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-395-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "alt_subscriber_id": "&lt;alt_subscriber_id>",   "alt_subscriber_id_regexp": "&lt;alt_subscriber_id_regexp>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-395-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"alt_subscriber_id"</span><span class="token punctuation">:</span> <span class="token string">"&lt;alt_subscriber_id>"</span><span class="token punctuation">,</span>
+  <span class="token string">"alt_subscriber_id_regexp"</span><span class="token punctuation">:</span> <span class="token string">"&lt;alt_subscriber_id_regexp>"</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-395-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "alt_subscriber_id": "&lt;alt_subscriber_id>",   "alt_subscriber_id_regexp": "&lt;alt_subscriber_id_regexp>" }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-395-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-395-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "alt_subscriber_id": "&lt;alt_subscriber_id>",
+  "alt_subscriber_id_regexp": "&lt;alt_subscriber_id_regexp>"
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"parentalcontrol:subscriber/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"alt_subscriber_id"</span><span class="token operator">:</span> <span class="token string">"&lt;alt_subscriber_id>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,477 +2126,12 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="parentalcontrol-subscriber-the-parental-control-subscriber-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>parentalcontrol:subscriber : The parental control subscriber object.</h1>
 <p>The parental control subscriber properties contains user defined RADIUS
 subscriber information which will be used by DNS/RPZ for reporting
 and logging violations.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to parentalcontrol:subscriber are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
-<p>The <em>name</em> part of the parentalcontrol:subscriber object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of AVP used as a subscriber.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>parentalcontrol:subscriber/
-b25lLmltY19zdWJzY3JpYmVyX3NlY3VyZV9wcm9wZXJ0aWVzJDA:IMSI</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>alt_subscriber_id, local_id, subscriber_id</strong>.</p>
-<section id="alt-subscriber-id">
-<h3>alt_subscriber_id</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.alt_subscriber_id">
-alt_subscriber_id</dt>
-<dd></dd></dl>
-<p>The name of AVP to be used as an alternate
-subscriber ID for fixed lines.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The alt_subscriber_id is part of the base object.</p>
-</section>
-<section id="alt-subscriber-id-regexp">
-<h3>alt_subscriber_id_regexp</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.alt_subscriber_id_regexp">
-alt_subscriber_id_regexp</dt>
-<dd></dd></dl>
-<p>A character string to control aspects of rewriting of the fields.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="alt-subscriber-id-subexpression">
-<h3>alt_subscriber_id_subexpression</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.alt_subscriber_id_subexpression">
-alt_subscriber_id_subexpression</dt>
-<dd></dd></dl>
-<p>The subexpression indicates which subexpression to extract.
-If zero, then the text matching the entire regular expression
-is extracted. If non-zero, then the regex must contain
-at least that many sub-expression groups. It takes values from 0 to 8.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ancillaries">
-<h3>ancillaries</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.ancillaries">
-ancillaries</dt>
-<dd></dd></dl>
-<p>The list of ordered AVP Ancillary Fields.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="cat-acctname">
-<h3>cat_acctname</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.cat_acctname">
-cat_acctname</dt>
-<dd></dd></dl>
-<p>Category content account name using the categorization service.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="cat-password">
-<h3>cat_password</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.cat_password">
-cat_password</dt>
-<dd></dd></dl>
-<p>Category content account password to access the categorization service.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>CSg&#64;vBz!rx7A</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="cat-update-frequency">
-<h3>cat_update_frequency</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.cat_update_frequency">
-cat_update_frequency</dt>
-<dd></dd></dl>
-<p>Category content updates every number of hours.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>24</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="category-url">
-<h3>category_url</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.category_url">
-category_url</dt>
-<dd></dd></dl>
-<p>Category content vendor url to download category data from and upload
-feedback to, configure for parental control.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>https://dl.zvelo.com/</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-mgmt-only-nas">
-<h3>enable_mgmt_only_nas</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.enable_mgmt_only_nas">
-enable_mgmt_only_nas</dt>
-<dd></dd></dl>
-<p>Determines if NAS RADIUS traffic is accepted over MGMT only.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-parental-control">
-<h3>enable_parental_control</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.enable_parental_control">
-enable_parental_control</dt>
-<dd></dd></dl>
-<p>Determines if parental control is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="interim-accounting-interval">
-<h3>interim_accounting_interval</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.interim_accounting_interval">
-interim_accounting_interval</dt>
-<dd></dd></dl>
-<p>The time for collector to be fully populated.</p>
-<p>Valid values are from 1 to 65535.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>720</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ip-anchors">
-<h3>ip_anchors</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.ip_anchors">
-ip_anchors</dt>
-<dd></dd></dl>
-<p>The ordered list of IP Anchors AVPs. The list content cannot be
-changed, but the order of elements.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>[‘Framed-IPv6-Address’, ‘Framed-IPv6-Prefix’, ‘Delegated-IPv6-Prefix’]</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ip-space-disc-regexp">
-<h3>ip_space_disc_regexp</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.ip_space_disc_regexp">
-ip_space_disc_regexp</dt>
-<dd></dd></dl>
-<p>A character string to control aspects of rewriting of the fields.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ip-space-disc-subexpression">
-<h3>ip_space_disc_subexpression</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.ip_space_disc_subexpression">
-ip_space_disc_subexpression</dt>
-<dd></dd></dl>
-<p>The subexpression indicates which subexpression to extract.
-If zero, then the text matching the entire regular expression
-is extracted. If non-zero, then the regex must contain
-at least that many sub-expression groups. It takes values from 0 to 8.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ip-space-discriminator">
-<h3>ip_space_discriminator</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.ip_space_discriminator">
-ip_space_discriminator</dt>
-<dd></dd></dl>
-<p>The name of AVP to be used as IP address discriminator.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="local-id">
-<h3>local_id</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.local_id">
-local_id</dt>
-<dd></dd></dl>
-<p>The name of AVP to be used as local ID.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The local_id is part of the base object.</p>
-</section>
-<section id="local-id-regexp">
-<h3>local_id_regexp</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.local_id_regexp">
-local_id_regexp</dt>
-<dd></dd></dl>
-<p>A character string to control aspects of rewriting of the fields.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="local-id-subexpression">
-<h3>local_id_subexpression</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.local_id_subexpression">
-local_id_subexpression</dt>
-<dd></dd></dl>
-<p>The subexpression indicates which subexpression to extract.
-If zero, then the text matching the entire regular expression
-is extracted. If non-zero, then the regex must contain
-at least that many sub-expression groups. It takes values from 0 to 8.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="log-guest-lookups">
-<h3>log_guest_lookups</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.log_guest_lookups">
-log_guest_lookups</dt>
-<dd></dd></dl>
-<dl>
-<dt>CEF log all guest lookups, will produce two logs in</dt><dd><p>case of a violation.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="nas-context-info">
-<h3>nas_context_info</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.nas_context_info">
-nas_context_info</dt>
-<dd></dd></dl>
-<p>NAS contextual information AVP.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NAS-PORT</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="pc-zone-name">
-<h3>pc_zone_name</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.pc_zone_name">
-pc_zone_name</dt>
-<dd></dd></dl>
-<p>The SOA to store parental control records.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="proxy-password">
-<h3>proxy_password</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.proxy_password">
-proxy_password</dt>
-<dd></dd></dl>
-<p>Proxy server password used for authentication.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="proxy-url">
-<h3>proxy_url</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.proxy_url">
-proxy_url</dt>
-<dd></dd></dl>
-<p>Proxy url to download category data from and upload
-feedback to, configure for parental control. The default value
-‘None’ is no longer valid as it match url regex pattern
-“^http|https://”. The new default value does not get saved in
-database, but rather used for comparision with object created
-in unit test cases.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>http://dummyproxy.com:4444</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="proxy-username">
-<h3>proxy_username</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.proxy_username">
-proxy_username</dt>
-<dd></dd></dl>
-<p>Proxy server username used for authentication.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="subscriber-id">
-<h3>subscriber_id</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.subscriber_id">
-subscriber_id</dt>
-<dd></dd></dl>
-<p>The name of AVP to be used as a subscriber.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>Calling-Station-Id</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The subscriber_id is part of the base object.</p>
-</section>
-<section id="subscriber-id-regexp">
-<h3>subscriber_id_regexp</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.subscriber_id_regexp">
-subscriber_id_regexp</dt>
-<dd></dd></dl>
-<p>A character string to control aspects of rewriting of the fields.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="subscriber-id-subexpression">
-<h3>subscriber_id_subexpression</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.subscriber_id_subexpression">
-subscriber_id_subexpression</dt>
-<dd></dd></dl>
-<p>The subexpression indicates which subexpression to extract.
-If zero, then the text matching the entire regular expression
-is extracted. If non-zero, then the regex must contain
-at least that many sub-expression groups. It takes values from 0 to 8.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="zvelo-update-failure-in-days">
-<h3>zvelo_update_failure_in_days</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriber.zvelo_update_failure_in_days">
-zvelo_update_failure_in_days</dt>
-<dd></dd></dl>
-<p>Number of days since zvelo DB failed to update.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The zvelo_update_failure_in_days cannot be updated.</p>
-<p>zvelo_update_failure_in_days cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -927,7 +2351,6 @@ zvelo_update_failure_in_days</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

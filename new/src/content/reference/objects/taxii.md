@@ -8,19 +8,21 @@ sourcePath: "objects/taxii.html"
 permalink: "/reference/objects/taxii/index.html"
 ---
 
+<span id="module-taxii"></span><span id="taxii-taxii-member-object"></span>
+
 ## Purpose
 
 The Taxii Member object provides information about Taxii service configuration such as the start/stop flag and RPZ (Response Policy Zone) configuration.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/taxii` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/taxii` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/taxii` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,329 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to taxii are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Taxii Member object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The name of the Taxii Member object.</p></li>
+</ul>
+</blockquote>
+<p>Example: taxii/ZGldHdvcmtfdmlldyQxMTk:taxii2</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`enable_service`](#field-enable-service) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ipv4addr`](#field-ipv4addr) | String. | Optional/conditional | Yes | No | Yes |
+| [`ipv6addr`](#field-ipv6addr) | String. | Optional/conditional | Yes | No | Yes |
+| [`name`](#field-name) | String. | Optional/conditional | Yes | No | Yes |
+| [`taxii_rpz_config`](#field-taxii-rpz-config) | A/An Taxii Member RPZ Configuration struct array. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-enable-service">
+<span id="enable-service"></span><span id="taxii-enable-service"></span><span id="taxii.enable_service"></span>
+
+<h3 id="field-enable-service"><code>enable_service</code></h3>
+
+<p>Indicates whether the Taxii service is running on the
+given member or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_service Examples
+
+<div class="field-examples" data-field-example="field-enable-service">
+
+Request body example:
+
+```json
+{
+  "enable_service": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "taxii/<object-reference>",
+  "enable_service": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv4addr">
+<span id="ipv4addr"></span><span id="taxii-ipv4addr"></span><span id="taxii.ipv4addr"></span>
+
+<h3 id="field-ipv4addr"><code>ipv4addr</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> of the Grid member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ipv4addr is part of the base object.</p>
+<p>The ipv4addr cannot be updated.</p>
+<p>ipv4addr cannot be written.</p></div>
+
+#### ipv4addr Examples
+
+<div class="field-examples" data-field-example="field-ipv4addr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/taxii?ipv4addr=%3Cipv4addr%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "taxii/<object-reference>",
+  "ipv4addr": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv6addr">
+<span id="ipv6addr"></span><span id="taxii-ipv6addr"></span><span id="taxii.ipv6addr"></span>
+
+<h3 id="field-ipv6addr"><code>ipv6addr</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> of the Grid member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ipv6addr is part of the base object.</p>
+<p>The ipv6addr cannot be updated.</p>
+<p>ipv6addr cannot be written.</p></div>
+
+#### ipv6addr Examples
+
+<div class="field-examples" data-field-example="field-ipv6addr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/taxii?ipv6addr=%3Cipv6addr%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "taxii/<object-reference>",
+  "ipv6addr": "2001:db8::10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="taxii-name"></span><span id="taxii.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the Taxii Member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/taxii?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "taxii/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-taxii-rpz-config">
+<span id="taxii-rpz-config"></span><span id="taxii-taxii-rpz-config"></span><span id="taxii.taxii_rpz_config"></span>
+
+<h3 id="field-taxii-rpz-config"><code>taxii_rpz_config</code></h3>
+
+<p>Taxii service RPZ configuration list.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Taxii Member RPZ Configuration struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### taxii_rpz_config Examples
+
+<div class="field-examples" data-field-example="field-taxii-rpz-config">
+
+Request body example:
+
+```json
+{
+  "taxii_rpz_config": ["<taxii_rpz_config>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "taxii/<object-reference>",
+  "taxii_rpz_config": ["<taxii_rpz_config>"]
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-411-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-411-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-411-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-411-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-411-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-411-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-411-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-411-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-595-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-595-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-595-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-595-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-595-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-595-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-595-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-595-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-411-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-411-curl-tab" data-language="curl">
+<div id="tabs-595-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-595-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +366,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/taxii?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/taxii?_return_fields=ipv4addr%2Cipv6addr%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-411-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-411-python-tab" data-language="python">
+<div id="tabs-595-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-595-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +381,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/taxii"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "ipv4addr,ipv6addr,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +395,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-411-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-411-bash-tab" data-language="bash">
+<div id="tabs-595-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-595-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +408,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/taxii?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/taxii?_return_fields=ipv4addr%2Cipv6addr%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-411-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-411-powershell-tab" data-language="powershell">
+<div id="tabs-595-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-595-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +422,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/taxii?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/taxii?_return_fields=ipv4addr%2Cipv6addr%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +436,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-596-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-596-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-596-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-596-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-596-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-596-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-596-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-596-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-596-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-596-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "enable_service": true,   "taxii_rpz_config": ["<taxii_rpz_config>"] }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-596-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-596-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "enable_service": True,
+  "taxii_rpz_config": ["<taxii_rpz_config>"]
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-596-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-596-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "enable_service": true,   "taxii_rpz_config": ["<taxii_rpz_config>"] }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-596-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-596-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "enable_service": true,
+  "taxii_rpz_config": ["<taxii_rpz_config>"]
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "taxii/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "enable_service": true
   }
 ]
 ```
@@ -154,142 +541,17 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="taxii-taxii-member-object">
-
+<h1>taxii : Taxii Member object.</h1>
 <p>The Taxii Member object provides information about Taxii service
 configuration such as the start/stop flag and RPZ
 (Response Policy Zone) configuration.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to taxii are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Taxii Member object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The name of the Taxii Member object.</p></li>
-</ul>
-</blockquote>
-<p>Example: taxii/ZGldHdvcmtfdmlldyQxMTk:taxii2</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>ipv4addr, ipv6addr, name</strong>.</p>
-<section id="enable-service">
-<h3>enable_service</h3>
-<dl class="wapi attribute">
-<dt id="taxii.enable_service">
-enable_service</dt>
-<dd></dd></dl>
 
-<p>Indicates whether the Taxii service is running on the
-given member or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ipv4addr">
-<h3>ipv4addr</h3>
-<dl class="wapi attribute">
-<dt id="taxii.ipv4addr">
-ipv4addr</dt>
-<dd></dd></dl>
 
-<p>The <a href="/reference/glossary/">IPv4 Address</a> of the Grid member.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The ipv4addr is part of the base object.</p>
-<p>The ipv4addr cannot be updated.</p>
-<p>ipv4addr cannot be written.</p>
-</section>
-<section id="ipv6addr">
-<h3>ipv6addr</h3>
-<dl class="wapi attribute">
-<dt id="taxii.ipv6addr">
-ipv6addr</dt>
-<dd></dd></dl>
 
-<p>The <a href="/reference/glossary/">IPv6 Address</a> of the Grid member.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The ipv6addr is part of the base object.</p>
-<p>The ipv6addr cannot be updated.</p>
-<p>ipv6addr cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="taxii.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of the Taxii Member.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="taxii-rpz-config">
-<h3>taxii_rpz_config</h3>
-<dl class="wapi attribute">
-<dt id="taxii.taxii_rpz_config">
-taxii_rpz_config</dt>
-<dd></dd></dl>
-
-<p>Taxii service RPZ configuration list.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Taxii Member RPZ Configuration</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -348,5 +610,4 @@ taxii_rpz_config</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

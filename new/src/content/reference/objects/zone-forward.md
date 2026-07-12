@@ -8,19 +8,23 @@ sourcePath: "objects/zone_forward.html"
 permalink: "/reference/objects/zone-forward/index.html"
 ---
 
+<span id="module-zone_forward"></span><span id="zone-forward-dns-forward-zone-object"></span>
+
 ## Purpose
 
 When you want to forward queries for data in a particular zone, define the zone as a forward zone and specify one or more name servers that can resolve queries for the zone. For example, define a forward zone so that the NIOS appliance forwards queries about a partners internal site to a name server, which the partner hosts, configured just for other partners to access.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/zone_forward` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/zone_forward` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/zone_forward` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/zone_forward` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,1570 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `fqdn`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to zone_forward are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DNS Forward Zone object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>FQDN of the zone</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: zone_forward/ZG5zLmhvc3QkLZhd3QuaDE:zone.com/default</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`address`](#field-address) | String. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`disable_ns_generation`](#field-disable-ns-generation) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`display_domain`](#field-display-domain) | String. | Optional/conditional | Yes | No | No |
+| [`dns_fqdn`](#field-dns-fqdn) | String. | Optional/conditional | Yes | No | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`external_ns_group`](#field-external-ns-group) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`forward_to`](#field-forward-to) | A/An External Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`forwarders_only`](#field-forwarders-only) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`forwarding_servers`](#field-forwarding-servers) | A/An Forwarding Member Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`fqdn`](#field-fqdn) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`locked`](#field-locked) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`locked_by`](#field-locked-by) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`mask_prefix`](#field-mask-prefix) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`mgm_private`](#field-mgm-private) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`mgm_private_overridable`](#field-mgm-private-overridable) | Bool. | Optional/conditional | Yes | No | No |
+| [`ms_ad_integrated`](#field-ms-ad-integrated) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ms_ddns_mode`](#field-ms-ddns-mode) | String. Valid values are: ANY NONE SECURE | Optional/conditional | Yes | Yes | No |
+| [`ms_managed`](#field-ms-managed) | String. Valid values are: AUTH_BOTH AUTH_PRIMARY AUTH_SECONDARY NONE STUB | Optional/conditional | Yes | No | No |
+| [`ms_read_only`](#field-ms-read-only) | Bool. | Optional/conditional | Yes | No | No |
+| [`ms_sync_master_name`](#field-ms-sync-master-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`ns_group`](#field-ns-group) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`parent`](#field-parent) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`prefix`](#field-prefix) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`using_srg_associations`](#field-using-srg-associations) | Bool. | Optional/conditional | Yes | No | No |
+| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`zone_format`](#field-zone-format) | String. Valid values are: FORWARD IPV4 IPV6 | Optional/conditional | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="zone-forward-address"></span><span id="zone_forward.address"></span>
+
+<h3 id="field-address"><code>address</code></h3>
+
+<p>The IP address of the server that is serving this zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+
+#### address Examples
+
+<div class="field-examples" data-field-example="field-address">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "address": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="zone-forward-comment"></span><span id="zone_forward.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the zone; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/zone_forward?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="zone-forward-disable"></span><span id="zone_forward.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines whether a zone is disabled or
+not. When this is set to False, the zone is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable-ns-generation">
+<span id="disable-ns-generation"></span><span id="zone-forward-disable-ns-generation"></span><span id="zone_forward.disable_ns_generation"></span>
+
+<h3 id="field-disable-ns-generation"><code>disable_ns_generation</code></h3>
+
+<p>Determines whether a auto-generation of NS records
+in parent zone is disabled or not. When this is set
+to False, the auto-generation is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable_ns_generation Examples
+
+<div class="field-examples" data-field-example="field-disable-ns-generation">
+
+Request body example:
+
+```json
+{
+  "disable_ns_generation": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "disable_ns_generation": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-display-domain">
+<span id="display-domain"></span><span id="zone-forward-display-domain"></span><span id="zone_forward.display_domain"></span>
+
+<h3 id="field-display-domain"><code>display_domain</code></h3>
+
+<p>The displayed name of the DNS zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The display_domain cannot be updated.</p>
+<p>display_domain cannot be written.</p></div>
+
+#### display_domain Examples
+
+<div class="field-examples" data-field-example="field-display-domain">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "display_domain": "<display_domain>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-fqdn">
+<span id="dns-fqdn"></span><span id="zone-forward-dns-fqdn"></span><span id="zone_forward.dns_fqdn"></span>
+
+<h3 id="field-dns-fqdn"><code>dns_fqdn</code></h3>
+
+<p>The name of this DNS zone in punycode format.
+For a reverse zone, this is in “address/cidr” format. For other
+zones, this is in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format in punycode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dns_fqdn cannot be updated.</p>
+<p>dns_fqdn cannot be written.</p></div>
+
+#### dns_fqdn Examples
+
+<div class="field-examples" data-field-example="field-dns-fqdn">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "dns_fqdn": "<dns_fqdn>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="zone-forward-extattrs"></span><span id="zone_forward.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/zone_forward?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-external-ns-group">
+<span id="external-ns-group"></span><span id="zone-forward-external-ns-group"></span><span id="zone_forward.external_ns_group"></span>
+
+<h3 id="field-external-ns-group"><code>external_ns_group</code></h3>
+
+<p>A forward stub server name server group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The external_ns_group is part of the base object.</p></div>
+
+#### external_ns_group Examples
+
+<div class="field-examples" data-field-example="field-external-ns-group">
+
+Request body example:
+
+```json
+{
+  "external_ns_group": "<external_ns_group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "external_ns_group": "<external_ns_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-forward-to">
+<span id="forward-to"></span><span id="zone-forward-forward-to"></span><span id="zone_forward.forward_to"></span>
+
+<h3 id="field-forward-to"><code>forward_to</code></h3>
+
+<p>The information for the remote name servers to which
+you want the Infoblox appliance to forward queries
+for a specified domain name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An External Server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The forward_to is part of the base object.</p></div>
+
+#### forward_to Examples
+
+<div class="field-examples" data-field-example="field-forward-to">
+
+Request body example:
+
+```json
+{
+  "forward_to": ["<forward_to>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "forward_to": ["<forward_to>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-forwarders-only">
+<span id="forwarders-only"></span><span id="zone-forward-forwarders-only"></span><span id="zone_forward.forwarders_only"></span>
+
+<h3 id="field-forwarders-only"><code>forwarders_only</code></h3>
+
+<p>Determines if the appliance sends queries to forwarders only,
+and not to other internal or Internet root servers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### forwarders_only Examples
+
+<div class="field-examples" data-field-example="field-forwarders-only">
+
+Request body example:
+
+```json
+{
+  "forwarders_only": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "forwarders_only": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-forwarding-servers">
+<span id="forwarding-servers"></span><span id="zone-forward-forwarding-servers"></span><span id="zone_forward.forwarding_servers"></span>
+
+<h3 id="field-forwarding-servers"><code>forwarding_servers</code></h3>
+
+<p>The information for the Grid members to
+which you want the Infoblox appliance to forward
+queries for a specified domain name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Forwarding Member Server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### forwarding_servers Examples
+
+<div class="field-examples" data-field-example="field-forwarding-servers">
+
+Request body example:
+
+```json
+{
+  "forwarding_servers": ["<forwarding_servers>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "forwarding_servers": ["<forwarding_servers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-fqdn">
+<span id="fqdn"></span><span id="zone-forward-fqdn"></span><span id="zone_forward.fqdn"></span>
+
+<h3 id="field-fqdn"><code>fqdn</code></h3>
+
+<p>The name of this DNS zone. For a reverse zone, this is in
+“address/cidr” format. For other zones, this is in <a href="/reference/glossary/#glossary-fqdn">FQDN</a>
+format.
+This value can be in unicode format.</p>
+<p>Note that for a reverse zone, the corresponding zone_format value
+should be set.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The fqdn is part of the base object.</p>
+<p>The fqdn cannot be updated.</p></div>
+
+#### fqdn Examples
+
+<div class="field-examples" data-field-example="field-fqdn">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/zone_forward?fqdn=%3Cfqdn%3E
+```
+
+Request body example:
+
+```json
+{
+  "fqdn": "<fqdn>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "fqdn": "<fqdn>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-locked">
+<span id="locked"></span><span id="zone-forward-locked"></span><span id="zone_forward.locked"></span>
+
+<h3 id="field-locked"><code>locked</code></h3>
+
+<p>If you enable this flag, other administrators cannot make
+conflicting changes. This is for administration
+purposes only. The zone will continue to serve DNS data even
+when it is locked.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### locked Examples
+
+<div class="field-examples" data-field-example="field-locked">
+
+Request body example:
+
+```json
+{
+  "locked": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "locked": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-locked-by">
+<span id="locked-by"></span><span id="zone-forward-locked-by"></span><span id="zone_forward.locked_by"></span>
+
+<h3 id="field-locked-by"><code>locked_by</code></h3>
+
+<p>The name of a superuser or the administrator who locked this zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The locked_by cannot be updated.</p>
+<p>locked_by cannot be written.</p></div>
+
+#### locked_by Examples
+
+<div class="field-examples" data-field-example="field-locked-by">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "locked_by": "<locked_by>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mask-prefix">
+<span id="mask-prefix"></span><span id="zone-forward-mask-prefix"></span><span id="zone_forward.mask_prefix"></span>
+
+<h3 id="field-mask-prefix"><code>mask_prefix</code></h3>
+
+<p>IPv4 Netmask or IPv6 prefix for this zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The mask_prefix cannot be updated.</p>
+<p>mask_prefix cannot be written.</p></div>
+
+#### mask_prefix Examples
+
+<div class="field-examples" data-field-example="field-mask-prefix">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "mask_prefix": "<mask_prefix>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mgm-private">
+<span id="mgm-private"></span><span id="zone-forward-mgm-private"></span><span id="zone_forward.mgm_private"></span>
+
+<h3 id="field-mgm-private"><code>mgm_private</code></h3>
+
+<p>This field controls whether this object is synchronized with the
+Multi-Grid Master. If this field is set to True, objects are not
+synchronized.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### mgm_private Examples
+
+<div class="field-examples" data-field-example="field-mgm-private">
+
+Request body example:
+
+```json
+{
+  "mgm_private": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "mgm_private": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mgm-private-overridable">
+<span id="mgm-private-overridable"></span><span id="zone-forward-mgm-private-overridable"></span><span id="zone_forward.mgm_private_overridable"></span>
+
+<h3 id="field-mgm-private-overridable"><code>mgm_private_overridable</code></h3>
+
+<p>This field is assumed to be True unless filled by any conforming
+objects, such as Network, IPv6 Network, Network Container, IPv6 Network
+Container, and Network View. This value is set to False if mgm_private
+is set to True in the parent object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The mgm_private_overridable cannot be updated.</p>
+<p>mgm_private_overridable cannot be written.</p></div>
+
+#### mgm_private_overridable Examples
+
+<div class="field-examples" data-field-example="field-mgm-private-overridable">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "mgm_private_overridable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-ad-integrated">
+<span id="ms-ad-integrated"></span><span id="zone-forward-ms-ad-integrated"></span><span id="zone_forward.ms_ad_integrated"></span>
+
+<h3 id="field-ms-ad-integrated"><code>ms_ad_integrated</code></h3>
+
+<p>The flag that determines whether Active Directory is
+integrated or not. This field is valid only when ms_managed
+is “STUB”, “AUTH_PRIMARY”, or “AUTH_BOTH”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ms_ad_integrated Examples
+
+<div class="field-examples" data-field-example="field-ms-ad-integrated">
+
+Request body example:
+
+```json
+{
+  "ms_ad_integrated": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "ms_ad_integrated": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-ddns-mode">
+<span id="ms-ddns-mode"></span><span id="zone-forward-ms-ddns-mode"></span><span id="zone_forward.ms_ddns_mode"></span>
+
+<h3 id="field-ms-ddns-mode"><code>ms_ddns_mode</code></h3>
+
+<p>Determines whether an Active Directory-integrated zone with a
+Microsoft DNS server as primary allows dynamic updates. Valid
+values are:</p>
+<p>“SECURE” if the zone allows secure updates only.</p>
+<p>“NONE” if the zone forbids dynamic updates.</p>
+<p>“ANY” if the zone accepts both secure and nonsecure updates.</p>
+<p>This field is valid only if ms_managed is either “AUTH_PRIMARY”
+or “AUTH_BOTH”. If the flag ms_ad_integrated is false, the
+value “SECURE” is not allowed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ANY NONE SECURE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NONE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NONE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ms_ddns_mode Examples
+
+<div class="field-examples" data-field-example="field-ms-ddns-mode">
+
+Request body example:
+
+```json
+{
+  "ms_ddns_mode": "<ms_ddns_mode>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "ms_ddns_mode": "<ms_ddns_mode>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-managed">
+<span id="ms-managed"></span><span id="zone-forward-ms-managed"></span><span id="zone_forward.ms_managed"></span>
+
+<h3 id="field-ms-managed"><code>ms_managed</code></h3>
+
+<p>The flag that indicates whether the zone is assigned to a
+Microsoft DNS server. This flag returns the authoritative
+name server type of the Microsoft DNS server. Valid values are:</p>
+<p>“NONE” if the zone is not assigned to any Microsoft DNS server.</p>
+<p>“STUB” if the zone is assigned to a Microsoft DNS server as a
+stub zone.</p>
+<p>“AUTH_PRIMARY” if only the primary server of the zone is a
+Microsoft DNS server.</p>
+<p>“AUTH_SECONDARY” if only the secondary server of the zone is a
+Microsoft DNS server.</p>
+<p>“AUTH_BOTH” if both the primary and secondary servers of the zone
+are Microsoft DNS servers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AUTH_BOTH AUTH_PRIMARY AUTH_SECONDARY NONE STUB |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ms_managed cannot be updated.</p>
+<p>ms_managed cannot be written.</p></div>
+
+#### ms_managed Examples
+
+<div class="field-examples" data-field-example="field-ms-managed">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "ms_managed": "<ms_managed>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-read-only">
+<span id="ms-read-only"></span><span id="zone-forward-ms-read-only"></span><span id="zone_forward.ms_read_only"></span>
+
+<h3 id="field-ms-read-only"><code>ms_read_only</code></h3>
+
+<p>Determines if a Grid member manages the zone served by a
+Microsoft DNS server in read-only mode. This flag is true
+when a Grid member manages the zone in read-only mode, false
+otherwise.</p>
+<p>When the zone has the ms_read_only flag set to True, no
+changes can be made to this zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ms_read_only cannot be updated.</p>
+<p>ms_read_only cannot be written.</p></div>
+
+#### ms_read_only Examples
+
+<div class="field-examples" data-field-example="field-ms-read-only">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "ms_read_only": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-sync-master-name">
+<span id="ms-sync-master-name"></span><span id="zone-forward-ms-sync-master-name"></span><span id="zone_forward.ms_sync_master_name"></span>
+
+<h3 id="field-ms-sync-master-name"><code>ms_sync_master_name</code></h3>
+
+<p>The name of MS synchronization master for this zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ms_sync_master_name cannot be updated.</p>
+<p>ms_sync_master_name cannot be written.</p></div>
+
+#### ms_sync_master_name Examples
+
+<div class="field-examples" data-field-example="field-ms-sync-master-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "ms_sync_master_name": "<ms_sync_master_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ns-group">
+<span id="ns-group"></span><span id="zone-forward-ns-group"></span><span id="zone_forward.ns_group"></span>
+
+<h3 id="field-ns-group"><code>ns_group</code></h3>
+
+<p>A forwarding member name server group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ns_group Examples
+
+<div class="field-examples" data-field-example="field-ns-group">
+
+Request body example:
+
+```json
+{
+  "ns_group": "<ns_group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "ns_group": "<ns_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-parent">
+<span id="parent"></span><span id="zone-forward-parent"></span><span id="zone_forward.parent"></span>
+
+<h3 id="field-parent"><code>parent</code></h3>
+
+<p>The parent zone of this zone.</p>
+<p>Note that when searching for reverse zones, the “in-addr.arpa”
+notation should be used.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The parent cannot be updated.</p>
+<p>parent cannot be written.</p></div>
+
+#### parent Examples
+
+<div class="field-examples" data-field-example="field-parent">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/zone_forward?parent=%3Cparent%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "parent": "<parent>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-prefix">
+<span id="prefix"></span><span id="zone-forward-prefix"></span><span id="zone_forward.prefix"></span>
+
+<h3 id="field-prefix"><code>prefix</code></h3>
+
+<p>The RFC2317 prefix value of this DNS zone.</p>
+<p>Use this field only when the netmask is greater than 24 bits; that
+is, for a mask between 25 and 31 bits. Enter a prefix, such as the
+name of the allocated address block. The prefix can be alphanumeric
+characters, such as 128/26 , 128-189 , or sub-B.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### prefix Examples
+
+<div class="field-examples" data-field-example="field-prefix">
+
+Request body example:
+
+```json
+{
+  "prefix": "<prefix>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "prefix": "<prefix>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-using-srg-associations">
+<span id="using-srg-associations"></span><span id="zone-forward-using-srg-associations"></span><span id="zone_forward.using_srg_associations"></span>
+
+<h3 id="field-using-srg-associations"><code>using_srg_associations</code></h3>
+
+<p>This is true if the zone is associated with a shared
+record group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The using_srg_associations cannot be updated.</p>
+<p>using_srg_associations cannot be written.</p></div>
+
+#### using_srg_associations Examples
+
+<div class="field-examples" data-field-example="field-using-srg-associations">
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "using_srg_associations": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-view">
+<span id="view"></span><span id="zone-forward-view"></span><span id="zone_forward.view"></span>
+
+<h3 id="field-view"><code>view</code></h3>
+
+<p>The name of the DNS view in which the zone resides.
+Example “external”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | The default DNS view |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default DNS view</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The view is part of the base object.</p></div>
+
+#### view Examples
+
+<div class="field-examples" data-field-example="field-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/zone_forward?view=%3Cview%3E
+```
+
+Request body example:
+
+```json
+{
+  "view": "<view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "view": "<view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-zone-format">
+<span id="zone-format"></span><span id="zone-forward-zone-format"></span><span id="zone_forward.zone_format"></span>
+
+<h3 id="field-zone-format"><code>zone_format</code></h3>
+
+<p>Determines the format of this zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FORWARD IPV4 IPV6 |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | FORWARD |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>FORWARD</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The zone_format cannot be updated.</p></div>
+
+#### zone_format Examples
+
+<div class="field-examples" data-field-example="field-zone-format">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/zone_forward?zone_format=%3Czone_format%3E
+```
+
+Request body example:
+
+```json
+{
+  "zone_format": "<zone_format>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "zone_forward/<object-reference>",
+  "zone_format": "<zone_format>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-448-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-448-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-448-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-448-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-448-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-448-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-448-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-448-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-651-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-651-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-651-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-651-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-651-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-651-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-651-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-651-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-448-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-curl-tab" data-language="curl">
+<div id="tabs-651-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-651-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +1609,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/zone_forward?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/zone_forward?_return_fields=external_ns_group%2Cforward_to%2Cfqdn%2Cview&_max_results=25"
 ```
 
 </div>
-<div id="tabs-448-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-python-tab" data-language="python">
+<div id="tabs-651-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-651-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +1624,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/zone_forward"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "external_ns_group,forward_to,fqdn,view", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +1638,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-448-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-bash-tab" data-language="bash">
+<div id="tabs-651-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-651-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +1651,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/zone_forward?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/zone_forward?_return_fields=external_ns_group%2Cforward_to%2Cfqdn%2Cview&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-448-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-448-powershell-tab" data-language="powershell">
+<div id="tabs-651-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-651-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +1665,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/zone_forward?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/zone_forward?_return_fields=external_ns_group%2Cforward_to%2Cfqdn%2Cview&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +1679,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-449-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-449-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-449-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-449-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-449-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-449-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-449-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-449-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-652-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-652-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-652-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-652-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-652-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-652-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-652-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-652-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-449-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-curl-tab" data-language="curl">
+<div id="tabs-652-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-652-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +1701,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-449-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-python-tab" data-language="python">
+<div id="tabs-652-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-652-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +1722,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-449-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-bash-tab" data-language="bash">
+<div id="tabs-652-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-652-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +1739,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-449-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-449-powershell-tab" data-language="powershell">
+<div id="tabs-652-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-652-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -200,15 +1758,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-653-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-653-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-653-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-653-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-653-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-653-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-653-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-653-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-653-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-653-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "disable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-653-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-653-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "disable": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-653-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-653-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "disable": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-653-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-653-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "disable": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "zone_forward/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "address": "192.0.2.10"
   }
 ]
 ```
@@ -229,625 +1859,24 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="zone-forward-dns-forward-zone-object">
-
+<h1>zone_forward : DNS Forward Zone object.</h1>
 <p>When you want to forward queries for data in a particular zone, define the
 zone as a forward zone and specify one or more name servers that can
 resolve queries for the zone. For example, define a forward zone so that
 the NIOS appliance forwards queries about a partners internal site to a
 name server, which the partner hosts, configured just for other partners
 to access.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to zone_forward are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a DNS Forward Zone object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>FQDN of the zone</p></li>
-<li><p>Name of the view</p></li>
-</ul>
-</blockquote>
-<p>Example: zone_forward/ZG5zLmhvc3QkLZhd3QuaDE:zone.com/default</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>external_ns_group, forward_to, fqdn, view</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>fqdn</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.address">
-address</dt>
-<dd></dd></dl>
 
-<p>The IP address of the server that is serving this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for the zone; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>Determines whether a zone is disabled or
-not. When this is set to False, the zone is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="disable-ns-generation">
-<h3>disable_ns_generation</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.disable_ns_generation">
-disable_ns_generation</dt>
-<dd></dd></dl>
-
-<p>Determines whether a auto-generation of NS records
-in parent zone is disabled or not. When this is set
-to False, the auto-generation is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="display-domain">
-<h3>display_domain</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.display_domain">
-display_domain</dt>
-<dd></dd></dl>
-
-<p>The displayed name of the DNS zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The display_domain cannot be updated.</p>
-<p>display_domain cannot be written.</p>
-</section>
-<section id="dns-fqdn">
-<h3>dns_fqdn</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.dns_fqdn">
-dns_fqdn</dt>
-<dd></dd></dl>
-
-<p>The name of this DNS zone in punycode format.
-For a reverse zone, this is in “address/cidr” format. For other
-zones, this is in <a href="/reference/glossary/">FQDN</a> format in punycode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dns_fqdn cannot be updated.</p>
-<p>dns_fqdn cannot be written.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="external-ns-group">
-<h3>external_ns_group</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.external_ns_group">
-external_ns_group</dt>
-<dd></dd></dl>
-
-<p>A forward stub server name server group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The external_ns_group is part of the base object.</p>
-</section>
-<section id="forward-to">
-<h3>forward_to</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.forward_to">
-forward_to</dt>
-<dd></dd></dl>
-
-<p>The information for the remote name servers to which
-you want the Infoblox appliance to forward queries
-for a specified domain name.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The forward_to is part of the base object.</p>
-</section>
-<section id="forwarders-only">
-<h3>forwarders_only</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.forwarders_only">
-forwarders_only</dt>
-<dd></dd></dl>
-
-<p>Determines if the appliance sends queries to forwarders only,
-and not to other internal or Internet root servers.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="forwarding-servers">
-<h3>forwarding_servers</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.forwarding_servers">
-forwarding_servers</dt>
-<dd></dd></dl>
-
-<p>The information for the Grid members to
-which you want the Infoblox appliance to forward
-queries for a specified domain name.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Forwarding Member Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="fqdn">
-<h3>fqdn</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.fqdn">
-fqdn</dt>
-<dd></dd></dl>
-
-<p>The name of this DNS zone. For a reverse zone, this is in
-“address/cidr” format. For other zones, this is in <a href="/reference/glossary/">FQDN</a>
-format.
-This value can be in unicode format.</p>
-<p>Note that for a reverse zone, the corresponding zone_format value
-should be set.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The fqdn is part of the base object.</p>
-<p>The fqdn cannot be updated.</p>
-</section>
-<section id="locked">
-<h3>locked</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.locked">
-locked</dt>
-<dd></dd></dl>
-
-<p>If you enable this flag, other administrators cannot make
-conflicting changes. This is for administration
-purposes only. The zone will continue to serve DNS data even
-when it is locked.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="locked-by">
-<h3>locked_by</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.locked_by">
-locked_by</dt>
-<dd></dd></dl>
-
-<p>The name of a superuser or the administrator who locked this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The locked_by cannot be updated.</p>
-<p>locked_by cannot be written.</p>
-</section>
-<section id="mask-prefix">
-<h3>mask_prefix</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.mask_prefix">
-mask_prefix</dt>
-<dd></dd></dl>
-
-<p>IPv4 Netmask or IPv6 prefix for this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The mask_prefix cannot be updated.</p>
-<p>mask_prefix cannot be written.</p>
-</section>
-<section id="mgm-private">
-<h3>mgm_private</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.mgm_private">
-mgm_private</dt>
-<dd></dd></dl>
-
-<p>This field controls whether this object is synchronized with the
-Multi-Grid Master. If this field is set to True, objects are not
-synchronized.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="mgm-private-overridable">
-<h3>mgm_private_overridable</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.mgm_private_overridable">
-mgm_private_overridable</dt>
-<dd></dd></dl>
-
-<p>This field is assumed to be True unless filled by any conforming
-objects, such as Network, IPv6 Network, Network Container, IPv6 Network
-Container, and Network View. This value is set to False if mgm_private
-is set to True in the parent object.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The mgm_private_overridable cannot be updated.</p>
-<p>mgm_private_overridable cannot be written.</p>
-</section>
-<section id="ms-ad-integrated">
-<h3>ms_ad_integrated</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.ms_ad_integrated">
-ms_ad_integrated</dt>
-<dd></dd></dl>
-
-<p>The flag that determines whether Active Directory is
-integrated or not. This field is valid only when ms_managed
-is “STUB”, “AUTH_PRIMARY”, or “AUTH_BOTH”.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ms-ddns-mode">
-<h3>ms_ddns_mode</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.ms_ddns_mode">
-ms_ddns_mode</dt>
-<dd></dd></dl>
-
-<p>Determines whether an Active Directory-integrated zone with a
-Microsoft DNS server as primary allows dynamic updates. Valid
-values are:</p>
-<p>“SECURE” if the zone allows secure updates only.</p>
-<p>“NONE” if the zone forbids dynamic updates.</p>
-<p>“ANY” if the zone accepts both secure and nonsecure updates.</p>
-<p>This field is valid only if ms_managed is either “AUTH_PRIMARY”
-or “AUTH_BOTH”. If the flag ms_ad_integrated is false, the
-value “SECURE” is not allowed.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ANY</p></li>
-<li><p>NONE</p></li>
-<li><p>SECURE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ms-managed">
-<h3>ms_managed</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.ms_managed">
-ms_managed</dt>
-<dd></dd></dl>
-
-<p>The flag that indicates whether the zone is assigned to a
-Microsoft DNS server. This flag returns the authoritative
-name server type of the Microsoft DNS server. Valid values are:</p>
-<p>“NONE” if the zone is not assigned to any Microsoft DNS server.</p>
-<p>“STUB” if the zone is assigned to a Microsoft DNS server as a
-stub zone.</p>
-<p>“AUTH_PRIMARY” if only the primary server of the zone is a
-Microsoft DNS server.</p>
-<p>“AUTH_SECONDARY” if only the secondary server of the zone is a
-Microsoft DNS server.</p>
-<p>“AUTH_BOTH” if both the primary and secondary servers of the zone
-are Microsoft DNS servers.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AUTH_BOTH</p></li>
-<li><p>AUTH_PRIMARY</p></li>
-<li><p>AUTH_SECONDARY</p></li>
-<li><p>NONE</p></li>
-<li><p>STUB</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_managed cannot be updated.</p>
-<p>ms_managed cannot be written.</p>
-</section>
-<section id="ms-read-only">
-<h3>ms_read_only</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.ms_read_only">
-ms_read_only</dt>
-<dd></dd></dl>
-
-<p>Determines if a Grid member manages the zone served by a
-Microsoft DNS server in read-only mode. This flag is true
-when a Grid member manages the zone in read-only mode, false
-otherwise.</p>
-<p>When the zone has the ms_read_only flag set to True, no
-changes can be made to this zone.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_read_only cannot be updated.</p>
-<p>ms_read_only cannot be written.</p>
-</section>
-<section id="ms-sync-master-name">
-<h3>ms_sync_master_name</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.ms_sync_master_name">
-ms_sync_master_name</dt>
-<dd></dd></dl>
-
-<p>The name of MS synchronization master for this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_sync_master_name cannot be updated.</p>
-<p>ms_sync_master_name cannot be written.</p>
-</section>
-<section id="ns-group">
-<h3>ns_group</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.ns_group">
-ns_group</dt>
-<dd></dd></dl>
-
-<p>A forwarding member name server group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="parent">
-<h3>parent</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.parent">
-parent</dt>
-<dd></dd></dl>
-
-<p>The parent zone of this zone.</p>
-<p>Note that when searching for reverse zones, the “in-addr.arpa”
-notation should be used.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The parent cannot be updated.</p>
-<p>parent cannot be written.</p>
-</section>
-<section id="prefix">
-<h3>prefix</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.prefix">
-prefix</dt>
-<dd></dd></dl>
-
-<p>The RFC2317 prefix value of this DNS zone.</p>
-<p>Use this field only when the netmask is greater than 24 bits; that
-is, for a mask between 25 and 31 bits. Enter a prefix, such as the
-name of the allocated address block. The prefix can be alphanumeric
-characters, such as 128/26 , 128-189 , or sub-B.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="using-srg-associations">
-<h3>using_srg_associations</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.using_srg_associations">
-using_srg_associations</dt>
-<dd></dd></dl>
-
-<p>This is true if the zone is associated with a shared
-record group.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The using_srg_associations cannot be updated.</p>
-<p>using_srg_associations cannot be written.</p>
-</section>
-<section id="view">
-<h3>view</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.view">
-view</dt>
-<dd></dd></dl>
-
-<p>The name of the DNS view in which the zone resides.
-Example “external”.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default DNS view</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The view is part of the base object.</p>
-</section>
-<section id="zone-format">
-<h3>zone_format</h3>
-<dl class="wapi attribute">
-<dt id="zone_forward.zone_format">
-zone_format</dt>
-<dd></dd></dl>
-
-<p>Determines the format of this zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FORWARD</p></li>
-<li><p>IPV4</p></li>
-<li><p>IPV6</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>FORWARD</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The zone_format cannot be updated.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="lock-unlock-zone">
-<h3>lock_unlock_zone</h3>
+<a id="zone-forward-lock-unlock-zone"></a><h3>lock_unlock_zone</h3>
 <p>This function is used to lock or unlock a zone to prevent
 other administrators from making conflicting changes.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -1077,5 +2106,4 @@ The operation to perform.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

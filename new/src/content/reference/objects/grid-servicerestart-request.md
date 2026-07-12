@@ -8,19 +8,20 @@ sourcePath: "objects/grid.servicerestart.request.html"
 permalink: "/reference/objects/grid-servicerestart-request/index.html"
 ---
 
+<span id="module-grid:servicerestart:request"></span><span id="grid-servicerestart-request-restart-request-object"></span>
+
 ## Purpose
 
 The Restart Request object provides information and statistics about the service restart routine for the Service Restart Group.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid:servicerestart:request` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid:servicerestart:request` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/grid:servicerestart:request` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,526 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to grid:servicerestart:request are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the name server request object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the member to restart</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:servicerestart:request/ZG5zLmJpbmRfY25h:infoblox.com</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`error`](#field-error) | String. | Optional/conditional | Yes | No | No |
+| [`forced`](#field-forced) | Bool. | Optional/conditional | Yes | No | No |
+| [`group`](#field-group) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`last_updated_time`](#field-last-updated-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
+| [`needed`](#field-needed) | String. Valid values are: CHECKING FAILURE NO UNKNOWN YES | Optional/conditional | Yes | No | No |
+| [`order`](#field-order) | Integer. | Optional/conditional | Yes | No | No |
+| [`result`](#field-result) | String. Valid values are: FAILURE NORESTART SUCCESS TIMEOUT | Optional/conditional | Yes | No | No |
+| [`service`](#field-service) | String. Valid values are: DHCPV4 DHCPV6 DNS | Optional/conditional | Yes | No | No |
+| [`state`](#field-state) | String. Valid values are: FINISHED NEW PROCESSING QUEUED | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-error">
+<span id="error"></span><span id="grid-servicerestart-request-error"></span><span id="grid:servicerestart:request.error"></span>
+
+<h3 id="field-error"><code>error</code></h3>
+
+<p>The error message if restart has failed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The error is part of the base object.</p>
+<p>The error cannot be updated.</p>
+<p>error cannot be written.</p></div>
+
+#### error Examples
+
+<div class="field-examples" data-field-example="field-error">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "error": "<error>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-forced">
+<span id="forced"></span><span id="grid-servicerestart-request-forced"></span><span id="grid:servicerestart:request.forced"></span>
+
+<h3 id="field-forced"><code>forced</code></h3>
+
+<p>Indicates if this is a force restart.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The forced cannot be updated.</p>
+<p>forced cannot be written.</p></div>
+
+#### forced Examples
+
+<div class="field-examples" data-field-example="field-forced">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "forced": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-group">
+<span id="group"></span><span id="grid-servicerestart-request-group"></span><span id="grid:servicerestart:request.group"></span>
+
+<h3 id="field-group"><code>group</code></h3>
+
+<p>The name of the Restart Group associated with the request.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The group is part of the base object.</p>
+<p>The group cannot be updated.</p>
+<p>group cannot be written.</p></div>
+
+#### group Examples
+
+<div class="field-examples" data-field-example="field-group">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:request?group=%3Cgroup%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "group": "<group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-updated-time">
+<span id="last-updated-time"></span><span id="grid-servicerestart-request-last-updated-time"></span><span id="grid:servicerestart:request.last_updated_time"></span>
+
+<h3 id="field-last-updated-time"><code>last_updated_time</code></h3>
+
+<p>The timestamp when the status of the request has changed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_updated_time cannot be updated.</p>
+<p>last_updated_time cannot be written.</p></div>
+
+#### last_updated_time Examples
+
+<div class="field-examples" data-field-example="field-last-updated-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "last_updated_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-member">
+<span id="member"></span><span id="grid-servicerestart-request-member"></span><span id="grid:servicerestart:request.member"></span>
+
+<h3 id="field-member"><code>member</code></h3>
+
+<p>The member to restart.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The member cannot be updated.</p>
+<p>member cannot be written.</p></div>
+
+#### member Examples
+
+<div class="field-examples" data-field-example="field-member">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/grid:servicerestart:request?member=%3Cmember%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "member": "<member>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-needed">
+<span id="needed"></span><span id="grid-servicerestart-request-needed"></span><span id="grid:servicerestart:request.needed"></span>
+
+<h3 id="field-needed"><code>needed</code></h3>
+
+<p>Indicates if restart is needed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CHECKING FAILURE NO UNKNOWN YES |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The needed cannot be updated.</p>
+<p>needed cannot be written.</p></div>
+
+#### needed Examples
+
+<div class="field-examples" data-field-example="field-needed">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "needed": "<needed>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-order">
+<span id="order"></span><span id="grid-servicerestart-request-order"></span><span id="grid:servicerestart:request.order"></span>
+
+<h3 id="field-order"><code>order</code></h3>
+
+<p>The order to restart.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The order cannot be updated.</p>
+<p>order cannot be written.</p></div>
+
+#### order Examples
+
+<div class="field-examples" data-field-example="field-order">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "order": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-result">
+<span id="result"></span><span id="grid-servicerestart-request-result"></span><span id="grid:servicerestart:request.result"></span>
+
+<h3 id="field-result"><code>result</code></h3>
+
+<p>The result of the restart operation.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FAILURE NORESTART SUCCESS TIMEOUT |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The result is part of the base object.</p>
+<p>The result cannot be updated.</p>
+<p>result cannot be written.</p></div>
+
+#### result Examples
+
+<div class="field-examples" data-field-example="field-result">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "result": "<result>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-service">
+<span id="service"></span><span id="grid-servicerestart-request-service"></span><span id="grid:servicerestart:request.service"></span>
+
+<h3 id="field-service"><code>service</code></h3>
+
+<p>The service to restart.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DHCPV4 DHCPV6 DNS |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The service cannot be updated.</p>
+<p>service cannot be written.</p></div>
+
+#### service Examples
+
+<div class="field-examples" data-field-example="field-service">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "service": "<service>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-state">
+<span id="state"></span><span id="grid-servicerestart-request-state"></span><span id="grid:servicerestart:request.state"></span>
+
+<h3 id="field-state"><code>state</code></h3>
+
+<p>The state of the request.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FINISHED NEW PROCESSING QUEUED |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The state is part of the base object.</p>
+<p>The state cannot be updated.</p>
+<p>state cannot be written.</p></div>
+
+#### state Examples
+
+<div class="field-examples" data-field-example="field-state">
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:request/<object-reference>",
+  "state": "<state>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-163-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-163-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-163-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-163-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-163-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-163-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-163-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-163-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-231-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-231-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-231-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-231-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-231-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-231-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-231-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-231-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-163-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-163-curl-tab" data-language="curl">
+<div id="tabs-231-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +562,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:request?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:request?_return_fields=error%2Cgroup%2Cresult%2Cstate&_max_results=25"
 ```
 
 </div>
-<div id="tabs-163-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-163-python-tab" data-language="python">
+<div id="tabs-231-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +577,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/grid:servicerestart:request"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "error,group,result,state", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +591,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-163-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-163-bash-tab" data-language="bash">
+<div id="tabs-231-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +604,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:request?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:request?_return_fields=error%2Cgroup%2Cresult%2Cstate&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-163-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-163-powershell-tab" data-language="powershell">
+<div id="tabs-231-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-231-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +618,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid:servicerestart:request?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/grid:servicerestart:request?_return_fields=error%2Cgroup%2Cresult%2Cstate&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +632,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "grid:servicerestart:request/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "error": "<error>"
   }
 ]
 ```
@@ -154,253 +671,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="grid-servicerestart-request-restart-request-object">
-
+<h1>grid:servicerestart:request : Restart Request object.</h1>
 <p>The Restart Request object provides information and statistics about the
 service restart routine for the Service Restart Group.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:servicerestart:request are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the name server request object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the member to restart</p></li>
-</ul>
-</blockquote>
-<p>Example: grid:servicerestart:request/ZG5zLmJpbmRfY25h:<WAPI_PASSWORD>.com</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>error, group, result, state</strong>.</p>
-<section id="error">
-<h3>error</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.error">
-error</dt>
-<dd></dd></dl>
 
-<p>The error message if restart has failed.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The error is part of the base object.</p>
-<p>The error cannot be updated.</p>
-<p>error cannot be written.</p>
-</section>
-<section id="forced">
-<h3>forced</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.forced">
-forced</dt>
-<dd></dd></dl>
 
-<p>Indicates if this is a force restart.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The forced cannot be updated.</p>
-<p>forced cannot be written.</p>
-</section>
-<section id="group">
-<h3>group</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.group">
-group</dt>
-<dd></dd></dl>
 
-<p>The name of the Restart Group associated with the request.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The group is part of the base object.</p>
-<p>The group cannot be updated.</p>
-<p>group cannot be written.</p>
-</section>
-<section id="last-updated-time">
-<h3>last_updated_time</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.last_updated_time">
-last_updated_time</dt>
-<dd></dd></dl>
-
-<p>The timestamp when the status of the request has changed.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_updated_time cannot be updated.</p>
-<p>last_updated_time cannot be written.</p>
-</section>
-<section id="member">
-<h3>member</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.member">
-member</dt>
-<dd></dd></dl>
-
-<p>The member to restart.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The member cannot be updated.</p>
-<p>member cannot be written.</p>
-</section>
-<section id="needed">
-<h3>needed</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.needed">
-needed</dt>
-<dd></dd></dl>
-
-<p>Indicates if restart is needed.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CHECKING</p></li>
-<li><p>FAILURE</p></li>
-<li><p>NO</p></li>
-<li><p>UNKNOWN</p></li>
-<li><p>YES</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The needed cannot be updated.</p>
-<p>needed cannot be written.</p>
-</section>
-<section id="order">
-<h3>order</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.order">
-order</dt>
-<dd></dd></dl>
-
-<p>The order to restart.</p>
-<p><strong>Type</strong></p>
-<p>Integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The order cannot be updated.</p>
-<p>order cannot be written.</p>
-</section>
-<section id="result">
-<h3>result</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.result">
-result</dt>
-<dd></dd></dl>
-
-<p>The result of the restart operation.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FAILURE</p></li>
-<li><p>NORESTART</p></li>
-<li><p>SUCCESS</p></li>
-<li><p>TIMEOUT</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The result is part of the base object.</p>
-<p>The result cannot be updated.</p>
-<p>result cannot be written.</p>
-</section>
-<section id="service">
-<h3>service</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.service">
-service</dt>
-<dd></dd></dl>
-
-<p>The service to restart.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DHCPV4</p></li>
-<li><p>DHCPV6</p></li>
-<li><p>DNS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The service cannot be updated.</p>
-<p>service cannot be written.</p>
-</section>
-<section id="state">
-<h3>state</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:request.state">
-state</dt>
-<dd></dd></dl>
-
-<p>The state of the request.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FINISHED</p></li>
-<li><p>NEW</p></li>
-<li><p>PROCESSING</p></li>
-<li><p>QUEUED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The state is part of the base object.</p>
-<p>The state cannot be updated.</p>
-<p>state cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -494,5 +774,4 @@ state</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

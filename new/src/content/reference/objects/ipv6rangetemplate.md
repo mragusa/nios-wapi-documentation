@@ -8,19 +8,23 @@ sourcePath: "objects/ipv6rangetemplate.html"
 permalink: "/reference/objects/ipv6rangetemplate/index.html"
 ---
 
+<span id="module-ipv6rangetemplate"></span><span id="ipv6rangetemplate-ipv6-dhcp-range-template-object"></span>
+
 ## Purpose
 
 The IPv6 range template used to create an IPv6 range object in a quick and consistent way. The DHCP IPv6 range created from the DHCP IPv6 range template will inherit the properties defined in this template.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/ipv6rangetemplate` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/ipv6rangetemplate` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/ipv6rangetemplate` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/ipv6rangetemplate` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -34,16 +38,861 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `number_of_addresses`
 - `offset`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to ipv6rangetemplate are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the IPv6 DHCP Range template object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the IPv6 DHCP Range template.</p></li>
+</ul>
+</blockquote>
+<p>Example: ipv6rangetemplate/ZG5zLmJpbmRfY25h:templatename</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`cloud_api_compatible`](#field-cloud-api-compatible) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`delegated_member`](#field-delegated-member) | A/An Grid member serving DHCP struct. | Optional/conditional | Yes | Yes | No |
+| [`exclude`](#field-exclude) | A/An Exclusion range template struct array. | Optional/conditional | Yes | Yes | No |
+| [`logic_filter_rules`](#field-logic-filter-rules) | A/An Logic Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`member`](#field-member) | A/An Grid member serving DHCP struct. | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`number_of_addresses`](#field-number-of-addresses) | Unsigned integer. | Required | Yes | Yes | No |
+| [`offset`](#field-offset) | Unsigned integer. | Required | Yes | Yes | No |
+| [`option_filter_rules`](#field-option-filter-rules) | A/An Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`recycle_leases`](#field-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`server_association_type`](#field-server-association-type) | String. Valid values are: FAILOVER MEMBER MS_FAILOVER MS_SERVER NONE | Optional/conditional | Yes | Yes | Yes |
+| [`use_logic_filter_rules`](#field-use-logic-filter-rules) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_recycle_leases`](#field-use-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-cloud-api-compatible">
+<span id="cloud-api-compatible"></span><span id="ipv6rangetemplate-cloud-api-compatible"></span><span id="ipv6rangetemplate.cloud_api_compatible"></span>
+
+<h3 id="field-cloud-api-compatible"><code>cloud_api_compatible</code></h3>
+
+<p>Determines whether the IPv6 DHCP range template can be used to create
+network objects in a cloud-computing deployment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cloud_api_compatible Examples
+
+<div class="field-examples" data-field-example="field-cloud-api-compatible">
+
+Request body example:
+
+```json
+{
+  "cloud_api_compatible": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "cloud_api_compatible": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="ipv6rangetemplate-comment"></span><span id="ipv6rangetemplate.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The IPv6 DHCP range template descriptive comment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6rangetemplate?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-delegated-member">
+<span id="delegated-member"></span><span id="ipv6rangetemplate-delegated-member"></span><span id="ipv6rangetemplate.delegated_member"></span>
+
+<h3 id="field-delegated-member"><code>delegated_member</code></h3>
+
+<p>The vConnector member that the object should be delegated to when
+created from the IPv6 DHCP range template.
+I assume that vConnector refers to VMware vConnector.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid member serving DHCP struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### delegated_member Examples
+
+<div class="field-examples" data-field-example="field-delegated-member">
+
+Request body example:
+
+```json
+{
+  "delegated_member": {"value":"<delegated_member>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "delegated_member": {"value":"<delegated_member>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-exclude">
+<span id="exclude"></span><span id="ipv6rangetemplate-exclude"></span><span id="ipv6rangetemplate.exclude"></span>
+
+<h3 id="field-exclude"><code>exclude</code></h3>
+
+<p>These are ranges of IPv6 addresses that the appliance does not use to
+assign to clients. You can use these excluded addresses as static
+IPv6 addresses. They contain the start and end addresses of the
+excluded range, and optionally, information about this excluded
+range.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Exclusion range template struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### exclude Examples
+
+<div class="field-examples" data-field-example="field-exclude">
+
+Request body example:
+
+```json
+{
+  "exclude": ["<exclude>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "exclude": ["<exclude>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-logic-filter-rules">
+<span id="logic-filter-rules"></span><span id="ipv6rangetemplate-logic-filter-rules"></span><span id="ipv6rangetemplate.logic_filter_rules"></span>
+
+<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code></h3>
+
+<p>This field contains the logic filters to be applied on this IPv6 range.</p>
+<p>This list corresponds to the match rules that are written to the DHCPv6
+configuration file.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Logic Filter rule struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>logic_filter_rules is associated with the field <a href="/reference/objects/ipv6rangetemplate/#ipv6rangetemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### logic_filter_rules Examples
+
+<div class="field-examples" data-field-example="field-logic-filter-rules">
+
+Request body example:
+
+```json
+{
+  "logic_filter_rules": ["<logic_filter_rules>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "logic_filter_rules": ["<logic_filter_rules>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-member">
+<span id="member"></span><span id="ipv6rangetemplate-member"></span><span id="ipv6rangetemplate.member"></span>
+
+<h3 id="field-member"><code>member</code></h3>
+
+<p>The member that will provide service for the IPv6 DHCP range.</p>
+<p>Set <a href="/reference/objects/ipv6rangetemplate/#ipv6rangetemplate-server-association-type">server_association_type</a> to ‘MEMBER’ if you want the
+server specified here to serve the range. For searching by this
+field, use an HTTP method that contains a body (POST or
+PUT) with <a href="/reference/structs/#struct-msdhcpserver">MS DHCP server structure</a> and the
+request should have option _method=GET.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid member serving DHCP struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### member Examples
+
+<div class="field-examples" data-field-example="field-member">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6rangetemplate?member=%3Cmember%3E
+```
+
+Request body example:
+
+```json
+{
+  "member": {"value":"<member>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "member": {"value":"<member>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="ipv6rangetemplate-name"></span><span id="ipv6rangetemplate.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>Name of the IPv6 DHCP range template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6rangetemplate?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-number-of-addresses">
+<span id="number-of-addresses"></span><span id="ipv6rangetemplate-number-of-addresses"></span><span id="ipv6rangetemplate.number_of_addresses"></span>
+
+<h3 id="field-number-of-addresses"><code>number_of_addresses</code></h3>
+
+<p>The number of addresses for the IPv6 DHCP range.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The number_of_addresses is part of the base object.</p></div>
+
+#### number_of_addresses Examples
+
+<div class="field-examples" data-field-example="field-number-of-addresses">
+
+Request body example:
+
+```json
+{
+  "number_of_addresses": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "number_of_addresses": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-offset">
+<span id="offset"></span><span id="ipv6rangetemplate-offset"></span><span id="ipv6rangetemplate.offset"></span>
+
+<h3 id="field-offset"><code>offset</code></h3>
+
+<p>The start address offset for the IPv6 DHCP range.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The offset is part of the base object.</p></div>
+
+#### offset Examples
+
+<div class="field-examples" data-field-example="field-offset">
+
+Request body example:
+
+```json
+{
+  "offset": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "offset": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-option-filter-rules">
+<span id="option-filter-rules"></span><span id="ipv6rangetemplate-option-filter-rules"></span><span id="ipv6rangetemplate.option_filter_rules"></span>
+
+<h3 id="field-option-filter-rules"><code>option_filter_rules</code></h3>
+
+<p>This field contains the Option filters to be applied to this IPv6 range.
+The appliance uses the matching rules of these filters to select the
+address range from which it assigns a lease.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Filter rule struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### option_filter_rules Examples
+
+<div class="field-examples" data-field-example="field-option-filter-rules">
+
+Request body example:
+
+```json
+{
+  "option_filter_rules": ["<option_filter_rules>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "option_filter_rules": ["<option_filter_rules>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-recycle-leases">
+<span id="recycle-leases"></span><span id="ipv6rangetemplate-recycle-leases"></span><span id="ipv6rangetemplate.recycle_leases"></span>
+
+<h3 id="field-recycle-leases"><code>recycle_leases</code></h3>
+
+<p>Determines whether the leases are kept in Recycle Bin until one week
+after expiry. If this is set to False, the leases are permanently
+deleted.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>recycle_leases is associated with the field <a href="/reference/objects/ipv6rangetemplate/#ipv6rangetemplate-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### recycle_leases Examples
+
+<div class="field-examples" data-field-example="field-recycle-leases">
+
+Request body example:
+
+```json
+{
+  "recycle_leases": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "recycle_leases": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-server-association-type">
+<span id="server-association-type"></span><span id="ipv6rangetemplate-server-association-type"></span><span id="ipv6rangetemplate.server_association_type"></span>
+
+<h3 id="field-server-association-type"><code>server_association_type</code></h3>
+
+<p>The type of server that is going to serve the IPv6 DHCP range.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FAILOVER MEMBER MS_FAILOVER MS_SERVER NONE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | NONE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NONE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### server_association_type Examples
+
+<div class="field-examples" data-field-example="field-server-association-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6rangetemplate?server_association_type=%3Cserver_association_type%3E
+```
+
+Request body example:
+
+```json
+{
+  "server_association_type": "<server_association_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "server_association_type": "<server_association_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-logic-filter-rules">
+<span id="use-logic-filter-rules"></span><span id="ipv6rangetemplate-use-logic-filter-rules"></span><span id="ipv6rangetemplate.use_logic_filter_rules"></span>
+
+<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code></h3>
+
+<p>Use flag for: logic_filter_rules</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_logic_filter_rules Examples
+
+<div class="field-examples" data-field-example="field-use-logic-filter-rules">
+
+Request body example:
+
+```json
+{
+  "use_logic_filter_rules": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "use_logic_filter_rules": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-recycle-leases">
+<span id="use-recycle-leases"></span><span id="ipv6rangetemplate-use-recycle-leases"></span><span id="ipv6rangetemplate.use_recycle_leases"></span>
+
+<h3 id="field-use-recycle-leases"><code>use_recycle_leases</code></h3>
+
+<p>Use flag for: recycle_leases</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_recycle_leases Examples
+
+<div class="field-examples" data-field-example="field-use-recycle-leases">
+
+Request body example:
+
+```json
+{
+  "use_recycle_leases": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6rangetemplate/<object-reference>",
+  "use_recycle_leases": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-199-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-199-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-199-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-199-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-199-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-199-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-199-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-199-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-282-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-282-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-282-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-282-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-282-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-282-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-282-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-282-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-199-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-curl-tab" data-language="curl">
+<div id="tabs-282-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -53,11 +902,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6rangetemplate?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6rangetemplate?_return_fields=comment%2Cname%2Cnumber_of_addresses%2Coffset&_max_results=25"
 ```
 
 </div>
-<div id="tabs-199-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-python-tab" data-language="python">
+<div id="tabs-282-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-python-tab" data-language="python">
 
 ```python
 import os
@@ -68,7 +917,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/ipv6rangetemplate"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name,number_of_addresses,offset", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -82,7 +931,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-199-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-bash-tab" data-language="bash">
+<div id="tabs-282-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -95,13 +944,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6rangetemplate?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6rangetemplate?_return_fields=comment%2Cname%2Cnumber_of_addresses%2Coffset&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-199-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-199-powershell-tab" data-language="powershell">
+<div id="tabs-282-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-282-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -109,7 +958,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/ipv6rangetemplate?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/ipv6rangetemplate?_return_fields=comment%2Cname%2Cnumber_of_addresses%2Coffset&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -123,16 +972,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-200-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-200-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-200-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-200-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-200-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-200-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-200-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-200-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-283-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-283-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-283-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-283-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-283-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-283-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-283-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-283-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-200-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-curl-tab" data-language="curl">
+<div id="tabs-283-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -145,7 +994,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-200-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-python-tab" data-language="python">
+<div id="tabs-283-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +1017,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-200-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-bash-tab" data-language="bash">
+<div id="tabs-283-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +1034,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-200-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-200-powershell-tab" data-language="powershell">
+<div id="tabs-283-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-283-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -206,15 +1055,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-284-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-284-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-284-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-284-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-284-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-284-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-284-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-284-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-284-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "cloud_api_compatible": true,   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-284-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "cloud_api_compatible": True,
+  "comment": "<comment>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-284-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "cloud_api_compatible": true,   "comment": "<comment>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-284-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-284-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "cloud_api_compatible": true,
+  "comment": "<comment>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "ipv6rangetemplate/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "cloud_api_compatible": true
   }
 ]
 ```
@@ -235,338 +1156,17 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="ipv6rangetemplate-ipv6-dhcp-range-template-object">
-
+<h1>ipv6rangetemplate : IPv6 DHCP Range template object.</h1>
 <p>The IPv6 range template used to create an IPv6 range object in a quick and
 consistent way. The DHCP IPv6 range created from the DHCP IPv6 range
 template will inherit the properties defined in this template.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to ipv6rangetemplate are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the IPv6 DHCP Range template object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the IPv6 DHCP Range template.</p></li>
-</ul>
-</blockquote>
-<p>Example: ipv6rangetemplate/ZG5zLmJpbmRfY25h:templatename</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name, number_of_addresses, offset</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>number_of_addresses</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>offset</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="cloud-api-compatible">
-<h3>cloud_api_compatible</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.cloud_api_compatible">
-cloud_api_compatible</dt>
-<dd></dd></dl>
 
-<p>Determines whether the IPv6 DHCP range template can be used to create
-network objects in a cloud-computing deployment.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The IPv6 DHCP range template descriptive comment.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="delegated-member">
-<h3>delegated_member</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.delegated_member">
-delegated_member</dt>
-<dd></dd></dl>
 
-<p>The vConnector member that the object should be delegated to when
-created from the IPv6 DHCP range template.
-I assume that vConnector refers to VMware vConnector.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid member serving DHCP</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="exclude">
-<h3>exclude</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.exclude">
-exclude</dt>
-<dd></dd></dl>
-
-<p>These are ranges of IPv6 addresses that the appliance does not use to
-assign to clients. You can use these excluded addresses as static
-IPv6 addresses. They contain the start and end addresses of the
-excluded range, and optionally, information about this excluded
-range.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Exclusion range template</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="logic-filter-rules">
-<h3>logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.logic_filter_rules">
-logic_filter_rules</dt>
-<dd></dd></dl>
-
-<p>This field contains the logic filters to be applied on this IPv6 range.</p>
-<p>This list corresponds to the match rules that are written to the DHCPv6
-configuration file.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Logic Filter rule</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="member">
-<h3>member</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.member">
-member</dt>
-<dd></dd></dl>
-
-<p>The member that will provide service for the IPv6 DHCP range.</p>
-<p>Set <a href="#legacy-link">server_association_type</a> to ‘MEMBER’ if you want the
-server specified here to serve the range. For searching by this
-field, use an HTTP method that contains a body (POST or
-PUT) with <a href="/reference/structs/">MS DHCP server structure</a> and the
-request should have option _method=GET.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid member serving DHCP</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.name">
-name</dt>
-<dd></dd></dl>
-
-<p>Name of the IPv6 DHCP range template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="number-of-addresses">
-<h3>number_of_addresses</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.number_of_addresses">
-number_of_addresses</dt>
-<dd></dd></dl>
-
-<p>The number of addresses for the IPv6 DHCP range.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The number_of_addresses is part of the base object.</p>
-</section>
-<section id="offset">
-<h3>offset</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.offset">
-offset</dt>
-<dd></dd></dl>
-
-<p>The start address offset for the IPv6 DHCP range.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The offset is part of the base object.</p>
-</section>
-<section id="option-filter-rules">
-<h3>option_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.option_filter_rules">
-option_filter_rules</dt>
-<dd></dd></dl>
-
-<p>This field contains the Option filters to be applied to this IPv6 range.
-The appliance uses the matching rules of these filters to select the
-address range from which it assigns a lease.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Filter rule</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="recycle-leases">
-<h3>recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.recycle_leases">
-recycle_leases</dt>
-<dd></dd></dl>
-
-<p>Determines whether the leases are kept in Recycle Bin until one week
-after expiry. If this is set to False, the leases are permanently
-deleted.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="server-association-type">
-<h3>server_association_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.server_association_type">
-server_association_type</dt>
-<dd></dd></dl>
-
-<p>The type of server that is going to serve the IPv6 DHCP range.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FAILOVER</p></li>
-<li><p>MEMBER</p></li>
-<li><p>MS_FAILOVER</p></li>
-<li><p>MS_SERVER</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="use-logic-filter-rules">
-<h3>use_logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.use_logic_filter_rules">
-use_logic_filter_rules</dt>
-<dd></dd></dl>
-
-<p>Use flag for: logic_filter_rules</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-recycle-leases">
-<h3>use_recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="ipv6rangetemplate.use_recycle_leases">
-use_recycle_leases</dt>
-<dd></dd></dl>
-
-<p>Use flag for: recycle_leases</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -688,5 +1288,4 @@ use_recycle_leases</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

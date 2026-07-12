@@ -8,19 +8,19 @@ sourcePath: "objects/capacityreport.html"
 permalink: "/reference/objects/capacityreport/index.html"
 ---
 
+<span id="module-capacityreport"></span><span id="capacityreport-grid-member-capacity-report-object"></span>
+
 ## Purpose
 
 The capacity report object provides information about the object count, interface count, and other memory usage statistics for a Grid member.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/capacityreport` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/capacityreport` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/capacityreport` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,383 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to capacityreport are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a capacity report reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The capacity report member host name.</p></li>
+</ul>
+</blockquote>
+<p>Example: capacityreport/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member1.x</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`hardware_type`](#field-hardware-type) | String. | Optional/conditional | Yes | No | No |
+| [`max_capacity`](#field-max-capacity) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`object_counts`](#field-object-counts) | A/An Type count struct struct array. | Optional/conditional | Yes | No | No |
+| [`percent_used`](#field-percent-used) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`role`](#field-role) | String. | Optional/conditional | Yes | No | No |
+| [`total_objects`](#field-total-objects) | Unsigned integer. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-hardware-type">
+<span id="hardware-type"></span><span id="capacityreport-hardware-type"></span><span id="capacityreport.hardware_type"></span>
+
+<h3 id="field-hardware-type"><code>hardware_type</code></h3>
+
+<p>Hardware type of a Grid member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The hardware_type cannot be updated.</p>
+<p>hardware_type cannot be written.</p></div>
+
+#### hardware_type Examples
+
+<div class="field-examples" data-field-example="field-hardware-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "capacityreport/<object-reference>",
+  "hardware_type": "<hardware_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-max-capacity">
+<span id="max-capacity"></span><span id="capacityreport-max-capacity"></span><span id="capacityreport.max_capacity"></span>
+
+<h3 id="field-max-capacity"><code>max_capacity</code></h3>
+
+<p>The maximum amount of capacity available for the Grid member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The max_capacity cannot be updated.</p>
+<p>max_capacity cannot be written.</p></div>
+
+#### max_capacity Examples
+
+<div class="field-examples" data-field-example="field-max-capacity">
+
+Response field example:
+
+```json
+{
+  "_ref": "capacityreport/<object-reference>",
+  "max_capacity": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="capacityreport-name"></span><span id="capacityreport.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The Grid member name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/capacityreport?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "capacityreport/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-object-counts">
+<span id="object-counts"></span><span id="capacityreport-object-counts"></span><span id="capacityreport.object_counts"></span>
+
+<h3 id="field-object-counts"><code>object_counts</code></h3>
+
+<p>A list of instance counts for object types created on the
+Grid member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Type count struct struct array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The object_counts cannot be updated.</p>
+<p>object_counts cannot be written.</p></div>
+
+#### object_counts Examples
+
+<div class="field-examples" data-field-example="field-object-counts">
+
+Response field example:
+
+```json
+{
+  "_ref": "capacityreport/<object-reference>",
+  "object_counts": ["<object_counts>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-percent-used">
+<span id="percent-used"></span><span id="capacityreport-percent-used"></span><span id="capacityreport.percent_used"></span>
+
+<h3 id="field-percent-used"><code>percent_used</code></h3>
+
+<p>The percentage of the capacity in use by the Grid member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The percent_used is part of the base object.</p>
+<p>The percent_used cannot be updated.</p>
+<p>percent_used cannot be written.</p></div>
+
+#### percent_used Examples
+
+<div class="field-examples" data-field-example="field-percent-used">
+
+Response field example:
+
+```json
+{
+  "_ref": "capacityreport/<object-reference>",
+  "percent_used": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-role">
+<span id="role"></span><span id="capacityreport-role"></span><span id="capacityreport.role"></span>
+
+<h3 id="field-role"><code>role</code></h3>
+
+<p>The Grid member role.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The role is part of the base object.</p>
+<p>The role cannot be updated.</p>
+<p>role cannot be written.</p></div>
+
+#### role Examples
+
+<div class="field-examples" data-field-example="field-role">
+
+Response field example:
+
+```json
+{
+  "_ref": "capacityreport/<object-reference>",
+  "role": "<role>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-total-objects">
+<span id="total-objects"></span><span id="capacityreport-total-objects"></span><span id="capacityreport.total_objects"></span>
+
+<h3 id="field-total-objects"><code>total_objects</code></h3>
+
+<p>The total number of objects created by the Grid member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The total_objects cannot be updated.</p>
+<p>total_objects cannot be written.</p></div>
+
+#### total_objects Examples
+
+<div class="field-examples" data-field-example="field-total-objects">
+
+Response field example:
+
+```json
+{
+  "_ref": "capacityreport/<object-reference>",
+  "total_objects": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-36-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-36-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-36-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-36-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-36-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-36-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-36-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-36-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-49-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-49-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-49-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-49-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-49-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-49-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-49-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-49-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-36-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-curl-tab" data-language="curl">
+<div id="tabs-49-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-49-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +418,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/capacityreport?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/capacityreport?_return_fields=name%2Cpercent_used%2Crole&_max_results=25"
 ```
 
 </div>
-<div id="tabs-36-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-python-tab" data-language="python">
+<div id="tabs-49-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-49-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +433,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/capacityreport"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name,percent_used,role", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +447,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-36-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-bash-tab" data-language="bash">
+<div id="tabs-49-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-49-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +460,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/capacityreport?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/capacityreport?_return_fields=name%2Cpercent_used%2Crole&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-36-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-powershell-tab" data-language="powershell">
+<div id="tabs-49-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-49-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +474,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/capacityreport?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/capacityreport?_return_fields=name%2Cpercent_used%2Crole&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +488,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "capacityreport/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "hardware_type": "<hardware_type>"
   }
 ]
 ```
@@ -154,167 +527,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="capacityreport-grid-member-capacity-report-object">
-
+<h1>capacityreport : Grid member capacity report object.</h1>
 <p>The capacity report object provides information about the object count,
 interface count, and other memory usage statistics for a Grid member.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to capacityreport are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of a capacity report reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The capacity report member host name.</p></li>
-</ul>
-</blockquote>
-<p>Example: capacityreport/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member1.x</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name, percent_used, role</strong>.</p>
-<section id="hardware-type">
-<h3>hardware_type</h3>
-<dl class="wapi attribute">
-<dt id="capacityreport.hardware_type">
-hardware_type</dt>
-<dd></dd></dl>
 
-<p>Hardware type of a Grid member.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The hardware_type cannot be updated.</p>
-<p>hardware_type cannot be written.</p>
-</section>
-<section id="max-capacity">
-<h3>max_capacity</h3>
-<dl class="wapi attribute">
-<dt id="capacityreport.max_capacity">
-max_capacity</dt>
-<dd></dd></dl>
 
-<p>The maximum amount of capacity available for the Grid member.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The max_capacity cannot be updated.</p>
-<p>max_capacity cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="capacityreport.name">
-name</dt>
-<dd></dd></dl>
 
-<p>The Grid member name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="object-counts">
-<h3>object_counts</h3>
-<dl class="wapi attribute">
-<dt id="capacityreport.object_counts">
-object_counts</dt>
-<dd></dd></dl>
-
-<p>A list of instance counts for object types created on the
-Grid member.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Type count struct</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The object_counts cannot be updated.</p>
-<p>object_counts cannot be written.</p>
-</section>
-<section id="percent-used">
-<h3>percent_used</h3>
-<dl class="wapi attribute">
-<dt id="capacityreport.percent_used">
-percent_used</dt>
-<dd></dd></dl>
-
-<p>The percentage of the capacity in use by the Grid member.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The percent_used is part of the base object.</p>
-<p>The percent_used cannot be updated.</p>
-<p>percent_used cannot be written.</p>
-</section>
-<section id="role">
-<h3>role</h3>
-<dl class="wapi attribute">
-<dt id="capacityreport.role">
-role</dt>
-<dd></dd></dl>
-
-<p>The Grid member role.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The role is part of the base object.</p>
-<p>The role cannot be updated.</p>
-<p>role cannot be written.</p>
-</section>
-<section id="total-objects">
-<h3>total_objects</h3>
-<dl class="wapi attribute">
-<dt id="capacityreport.total_objects">
-total_objects</dt>
-<dd></dd></dl>
-
-<p>The total number of objects created by the Grid member.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The total_objects cannot be updated.</p>
-<p>total_objects cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -387,5 +609,4 @@ total_objects</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

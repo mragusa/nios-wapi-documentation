@@ -8,19 +8,23 @@ sourcePath: "objects/dtc.record.srv.html"
 permalink: "/reference/objects/dtc-record-srv/index.html"
 ---
 
+<span id="module-dtc:record:srv"></span><span id="dtc-record-srv-dtc-srv-record-object"></span>
+
 ## Purpose
 
 A DTC SRV object represents a DNS Traffic Control (DTC SRV) resource record. This resource record provides information on available services.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:record:srv` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:record:srv` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:record:srv` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/dtc:record:srv` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -36,16 +40,677 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `target`
 - `weight`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:record:srv are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the DTC SRV Record object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the DTC Server object with which the record is associated</p></li>
+<li><p>The name of the DTC SRV record, service, protocol, and domain.</p></li>
+<li><p>The port of the DTC SRV record.</p></li>
+<li><p>The priority of the DTC SRV record.</p></li>
+<li><p>The weight of the DTC SRV record.</p></li>
+<li><p>The target of the DTC SRV record.</p></li>
+</ul>
+</blockquote>
+<p>Example:
+dtc:record:srv/ZG5zLmJf5h:dtcserver/_http._tcp.test.com/7888/12/13/trgt.com</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dtc_server`](#field-dtc-server) | String. | Required | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`port`](#field-port) | Unsigned integer. | Required | Yes | Yes | Yes |
+| [`priority`](#field-priority) | Unsigned integer. | Required | Yes | Yes | Yes |
+| [`target`](#field-target) | String. | Required | Yes | Yes | Yes |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`weight`](#field-weight) | Unsigned integer. | Required | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-record-srv-comment"></span><span id="dtc:record:srv.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the record; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:srv?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="dtc-record-srv-disable"></span><span id="dtc:record:srv.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if the record is disabled or not.
+False means that the record is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dtc-server">
+<span id="dtc-server"></span><span id="dtc-record-srv-dtc-server"></span><span id="dtc:record:srv.dtc_server"></span>
+
+<h3 id="field-dtc-server"><code>dtc_server</code></h3>
+
+<p>The name of the DTC Server object with which the DTC record
+is associated.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dtc_server is part of the base object.</p>
+<p>The dtc_server cannot be updated.</p></div>
+
+#### dtc_server Examples
+
+<div class="field-examples" data-field-example="field-dtc-server">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:srv?dtc_server=%3Cdtc_server%3E
+```
+
+Request body example:
+
+```json
+{
+  "dtc_server": "<dtc_server>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "dtc_server": "<dtc_server>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dtc-record-srv-name"></span><span id="dtc:record:srv.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name for an SRV record in unicode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:srv?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-port">
+<span id="port"></span><span id="dtc-record-srv-port"></span><span id="dtc:record:srv.port"></span>
+
+<h3 id="field-port"><code>port</code></h3>
+
+<p>The port of the SRV record. Valid values are
+from 0 to 65535 (inclusive), in <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The port is part of the base object.</p></div>
+
+#### port Examples
+
+<div class="field-examples" data-field-example="field-port">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:srv?port=%3Cport%3E
+```
+
+Request body example:
+
+```json
+{
+  "port": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "port": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-priority">
+<span id="priority"></span><span id="dtc-record-srv-priority"></span><span id="dtc:record:srv.priority"></span>
+
+<h3 id="field-priority"><code>priority</code></h3>
+
+<p>The priority of the SRV record. Valid values are
+from 0 to 65535 (inclusive), in <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The priority is part of the base object.</p></div>
+
+#### priority Examples
+
+<div class="field-examples" data-field-example="field-priority">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:srv?priority=%3Cpriority%3E
+```
+
+Request body example:
+
+```json
+{
+  "priority": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "priority": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-target">
+<span id="target"></span><span id="dtc-record-srv-target"></span><span id="dtc:record:srv.target"></span>
+
+<h3 id="field-target"><code>target</code></h3>
+
+<p>The target of the SRV record in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format.
+This value can be in unicode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The target is part of the base object.</p></div>
+
+#### target Examples
+
+<div class="field-examples" data-field-example="field-target">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:srv?target=%3Ctarget%3E
+```
+
+Request body example:
+
+```json
+{
+  "target": "<target>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "target": "<target>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="dtc-record-srv-ttl"></span><span id="dtc:record:srv.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time to Live (TTL) value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/dtc-record-srv/#dtc-record-srv-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="dtc-record-srv-use-ttl"></span><span id="dtc:record:srv.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-weight">
+<span id="weight"></span><span id="dtc-record-srv-weight"></span><span id="dtc:record:srv.weight"></span>
+
+<h3 id="field-weight"><code>weight</code></h3>
+
+<p>The weight of the SRV record. Valid values are
+from 0 to 65535 (inclusive), in <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The weight is part of the base object.</p></div>
+
+#### weight Examples
+
+<div class="field-examples" data-field-example="field-weight">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:record:srv?weight=%3Cweight%3E
+```
+
+Request body example:
+
+```json
+{
+  "weight": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:record:srv/<object-reference>",
+  "weight": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-104-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-104-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-104-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-104-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-104-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-104-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-104-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-104-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-146-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-146-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-146-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-146-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-146-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-146-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-146-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-146-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-104-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-104-curl-tab" data-language="curl">
+<div id="tabs-146-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -55,11 +720,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:srv?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:srv?_return_fields=dtc_server%2Cname%2Cport%2Cpriority&_max_results=25"
 ```
 
 </div>
-<div id="tabs-104-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-104-python-tab" data-language="python">
+<div id="tabs-146-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-python-tab" data-language="python">
 
 ```python
 import os
@@ -70,7 +735,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:record:srv"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "dtc_server,name,port,priority", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -84,7 +749,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-104-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-104-bash-tab" data-language="bash">
+<div id="tabs-146-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -97,13 +762,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:srv?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:record:srv?_return_fields=dtc_server%2Cname%2Cport%2Cpriority&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-104-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-104-powershell-tab" data-language="powershell">
+<div id="tabs-146-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-146-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -111,7 +776,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:record:srv?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:record:srv?_return_fields=dtc_server%2Cname%2Cport%2Cpriority&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -125,16 +790,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-105-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-105-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-105-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-105-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-105-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-105-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-105-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-105-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-147-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-147-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-147-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-147-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-147-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-147-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-147-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-147-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-105-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-105-curl-tab" data-language="curl">
+<div id="tabs-147-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -147,7 +812,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-105-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-105-python-tab" data-language="python">
+<div id="tabs-147-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +837,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-105-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-105-bash-tab" data-language="bash">
+<div id="tabs-147-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +854,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-105-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-105-powershell-tab" data-language="powershell">
+<div id="tabs-147-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-147-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -212,15 +877,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-148-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-148-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-148-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-148-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-148-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-148-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-148-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-148-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-148-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "disable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-148-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "disable": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-148-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "disable": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-148-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-148-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "disable": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:record:srv/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -241,287 +978,20 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-record-srv-dtc-srv-record-object">
-
+<h1>dtc:record:srv : DTC SRV Record object.</h1>
 <p>A DTC SRV object represents a DNS Traffic Control (DTC SRV) resource
 record. This resource record provides information on available services.</p>
 <section id="note">
 <h2>Note</h2>
 <p>Parameter dtc_server is required for object searches.</p>
 </section>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:record:srv are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the DTC SRV Record object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of the DTC Server object with which the record is associated</p></li>
-<li><p>The name of the DTC SRV record, service, protocol, and domain.</p></li>
-<li><p>The port of the DTC SRV record.</p></li>
-<li><p>The priority of the DTC SRV record.</p></li>
-<li><p>The weight of the DTC SRV record.</p></li>
-<li><p>The target of the DTC SRV record.</p></li>
-</ul>
-</blockquote>
-<p>Example:
-dtc:record:srv/ZG5zLmJf5h:dtcserver/_http._tcp.test.com/7888/12/13/trgt.com</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>dtc_server, name, port, priority, target, weight</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>dtc_server</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>port</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>priority</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>target</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>weight</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for the record; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>Determines if the record is disabled or not.
-False means that the record is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="dtc-server">
-<h3>dtc_server</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.dtc_server">
-dtc_server</dt>
-<dd></dd></dl>
 
-<p>The name of the DTC Server object with which the DTC record
-is associated.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The dtc_server is part of the base object.</p>
-<p>The dtc_server cannot be updated.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name for an SRV record in unicode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="port">
-<h3>port</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.port">
-port</dt>
-<dd></dd></dl>
-
-<p>The port of the SRV record. Valid values are
-from 0 to 65535 (inclusive), in <a href="/reference/glossary/">32-bit unsigned integer</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The port is part of the base object.</p>
-</section>
-<section id="priority">
-<h3>priority</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.priority">
-priority</dt>
-<dd></dd></dl>
-
-<p>The priority of the SRV record. Valid values are
-from 0 to 65535 (inclusive), in <a href="/reference/glossary/">32-bit unsigned integer</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The priority is part of the base object.</p>
-</section>
-<section id="target">
-<h3>target</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.target">
-target</dt>
-<dd></dd></dl>
-
-<p>The target of the SRV record in <a href="/reference/glossary/">FQDN</a> format.
-This value can be in unicode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The target is part of the base object.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The Time to Live (TTL) value.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-ttl">
-<h3>use_ttl</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.use_ttl">
-use_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="weight">
-<h3>weight</h3>
-<dl class="wapi attribute">
-<dt id="dtc:record:srv.weight">
-weight</dt>
-<dd></dd></dl>
-
-<p>The weight of the SRV record. Valid values are
-from 0 to 65535 (inclusive), in <a href="/reference/glossary/">32-bit unsigned integer</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The weight is part of the base object.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -615,5 +1085,4 @@ from 0 to 65535 (inclusive), in <a href="/reference/glossary/">32-bit unsigned i
 </tr>
 </tbody>
 </table>
-</section>
 </section>

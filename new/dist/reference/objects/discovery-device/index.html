@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,2313 @@
       <div><dt>Source</dt><dd><code>objects/discovery.device.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-discovery:device"></span><span id="discovery-device-discovery-device-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The devices discovered by Network Automation</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/discovery:device</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/discovery:device</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/discovery:device</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to discovery:device are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
+The <em>name</em> part of a Discovery Device object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the device</p></li>
+<li><p>Name of the network view</p></li>
+</ul>
+</blockquote>
+<p>Example: discovery:device/ZG5zLmJpbmRfY25h:somedevice/mynview</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-address"><code>address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-address-ref"><code>address_ref</code></a></td>
+<td>String. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-available-mgmt-ips"><code>available_mgmt_ips</code></a></td>
+<td>String array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-admin-status-ind"><code>cap_admin_status_ind</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-admin-status-na-reason"><code>cap_admin_status_na_reason</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-description-ind"><code>cap_description_ind</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-description-na-reason"><code>cap_description_na_reason</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-net-deprovisioning-ind"><code>cap_net_deprovisioning_ind</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-net-deprovisioning-na-reason"><code>cap_net_deprovisioning_na_reason</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-net-provisioning-ind"><code>cap_net_provisioning_ind</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-net-provisioning-na-reason"><code>cap_net_provisioning_na_reason</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-net-vlan-provisioning-ind"><code>cap_net_vlan_provisioning_ind</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-net-vlan-provisioning-na-reason"><code>cap_net_vlan_provisioning_na_reason</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-vlan-assignment-ind"><code>cap_vlan_assignment_ind</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-vlan-assignment-na-reason"><code>cap_vlan_assignment_na_reason</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-voice-vlan-ind"><code>cap_voice_vlan_ind</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-cap-voice-vlan-na-reason"><code>cap_voice_vlan_na_reason</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-chassis-serial-number"><code>chassis_serial_number</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-description"><code>description</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-extattrs"><code>extattrs</code></a></td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-interfaces"><code>interfaces</code></a></td>
+<td>A/An discovery:deviceinterface object array. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-location"><code>location</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-model"><code>model</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-ms-ad-user-data"><code>ms_ad_user_data</code></a></td>
+<td>A/An Active Directory User Data struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-name"><code>name</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-neighbors"><code>neighbors</code></a></td>
+<td>A/An discovery:deviceneighbor object array. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-network"><code>network</code></a></td>
+<td>String. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-network-infos"><code>network_infos</code></a></td>
+<td>A/An Network info struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-network-view"><code>network_view</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-networks"><code>networks</code></a></td>
+<td>An array of the following objects: network , networkcontainer , ipv6network . This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-os-version"><code>os_version</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-port-stats"><code>port_stats</code></a></td>
+<td>A/An Port statistics struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-privileged-polling"><code>privileged_polling</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-type"><code>type</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-user-defined-mgmt-ip"><code>user_defined_mgmt_ip</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vendor"><code>vendor</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-vlan-infos"><code>vlan_infos</code></a></td>
+<td>A/An VLAN information struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-discovery-member"><code>discovery_member</code></a></td>
+<td>String.</td>
+<td>Search-only</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="discovery-device-address"></span><span id="discovery:device.address"></span>
+<h3 id="field-address"><code>address</code></h3>
+<p>The <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> or <a href="../../glossary/index.html#glossary-ipv6addr">IPv6 Address</a> of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-address">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?address=%3Caddress%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-address-ref">
+<span id="address-ref"></span><span id="discovery-device-address-ref"></span><span id="discovery:device.address_ref"></span>
+<h3 id="field-address-ref"><code>address_ref</code></h3>
+<p>The ref to management IP address of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The address_ref cannot be updated.</p>
+<p>address_ref cannot be written.</p></div>
+<h4 id="address_ref-examples" tabindex="-1"><a class="header-anchor" href="#address_ref-examples"><span>address_ref Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-address-ref">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"address_ref"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-available-mgmt-ips">
+<span id="available-mgmt-ips"></span><span id="discovery-device-available-mgmt-ips"></span><span id="discovery:device.available_mgmt_ips"></span>
+<h3 id="field-available-mgmt-ips"><code>available_mgmt_ips</code></h3>
+<p>The list of available management IPs for the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The available_mgmt_ips cannot be updated.</p>
+<p>available_mgmt_ips cannot be written.</p></div>
+<h4 id="available_mgmt_ips-examples" tabindex="-1"><a class="header-anchor" href="#available_mgmt_ips-examples"><span>available_mgmt_ips Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-available-mgmt-ips">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"available_mgmt_ips"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;available_mgmt_ips>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-admin-status-ind">
+<span id="cap-admin-status-ind"></span><span id="discovery-device-cap-admin-status-ind"></span><span id="discovery:device.cap_admin_status_ind"></span>
+<h3 id="field-cap-admin-status-ind"><code>cap_admin_status_ind</code></h3>
+<p>Determines whether to modify the admin status of an interface
+of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_admin_status_ind cannot be updated.</p>
+<p>cap_admin_status_ind cannot be written.</p></div>
+<h4 id="cap_admin_status_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_admin_status_ind-examples"><span>cap_admin_status_ind Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-admin-status-ind">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_admin_status_ind"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-admin-status-na-reason">
+<span id="cap-admin-status-na-reason"></span><span id="discovery-device-cap-admin-status-na-reason"></span><span id="discovery:device.cap_admin_status_na_reason"></span>
+<h3 id="field-cap-admin-status-na-reason"><code>cap_admin_status_na_reason</code></h3>
+<p>The reason that the edit admin status action is not available.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_admin_status_na_reason cannot be updated.</p>
+<p>cap_admin_status_na_reason cannot be written.</p></div>
+<h4 id="cap_admin_status_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_admin_status_na_reason-examples"><span>cap_admin_status_na_reason Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-admin-status-na-reason">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_admin_status_na_reason"</span><span class="token operator">:</span> <span class="token string">"&lt;cap_admin_status_na_reason>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-description-ind">
+<span id="cap-description-ind"></span><span id="discovery-device-cap-description-ind"></span><span id="discovery:device.cap_description_ind"></span>
+<h3 id="field-cap-description-ind"><code>cap_description_ind</code></h3>
+<p>Determines whether to modify the description of an interface
+on the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_description_ind cannot be updated.</p>
+<p>cap_description_ind cannot be written.</p></div>
+<h4 id="cap_description_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_description_ind-examples"><span>cap_description_ind Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-description-ind">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_description_ind"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-description-na-reason">
+<span id="cap-description-na-reason"></span><span id="discovery-device-cap-description-na-reason"></span><span id="discovery:device.cap_description_na_reason"></span>
+<h3 id="field-cap-description-na-reason"><code>cap_description_na_reason</code></h3>
+<p>The reason that the edit description action is not available.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_description_na_reason cannot be updated.</p>
+<p>cap_description_na_reason cannot be written.</p></div>
+<h4 id="cap_description_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_description_na_reason-examples"><span>cap_description_na_reason Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-description-na-reason">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_description_na_reason"</span><span class="token operator">:</span> <span class="token string">"&lt;cap_description_na_reason>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-net-deprovisioning-ind">
+<span id="cap-net-deprovisioning-ind"></span><span id="discovery-device-cap-net-deprovisioning-ind"></span><span id="discovery:device.cap_net_deprovisioning_ind"></span>
+<h3 id="field-cap-net-deprovisioning-ind"><code>cap_net_deprovisioning_ind</code></h3>
+<p>Determines whether to deprovision a network from interfaces
+of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_net_deprovisioning_ind cannot be updated.</p>
+<p>cap_net_deprovisioning_ind cannot be written.</p></div>
+<h4 id="cap_net_deprovisioning_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_deprovisioning_ind-examples"><span>cap_net_deprovisioning_ind Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-net-deprovisioning-ind">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_net_deprovisioning_ind"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-net-deprovisioning-na-reason">
+<span id="cap-net-deprovisioning-na-reason"></span><span id="discovery-device-cap-net-deprovisioning-na-reason"></span><span id="discovery:device.cap_net_deprovisioning_na_reason"></span>
+<h3 id="field-cap-net-deprovisioning-na-reason"><code>cap_net_deprovisioning_na_reason</code></h3>
+<p>The reason that the deprovision a network from interfaces of this
+device is not available.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_net_deprovisioning_na_reason cannot be updated.</p>
+<p>cap_net_deprovisioning_na_reason cannot be written.</p></div>
+<h4 id="cap_net_deprovisioning_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_deprovisioning_na_reason-examples"><span>cap_net_deprovisioning_na_reason Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-net-deprovisioning-na-reason">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_net_deprovisioning_na_reason"</span><span class="token operator">:</span> <span class="token string">"&lt;cap_net_deprovisioning_na_reason>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-net-provisioning-ind">
+<span id="cap-net-provisioning-ind"></span><span id="discovery-device-cap-net-provisioning-ind"></span><span id="discovery:device.cap_net_provisioning_ind"></span>
+<h3 id="field-cap-net-provisioning-ind"><code>cap_net_provisioning_ind</code></h3>
+<p>Determines whether to modify the network associated to an
+interface of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_net_provisioning_ind cannot be updated.</p>
+<p>cap_net_provisioning_ind cannot be written.</p></div>
+<h4 id="cap_net_provisioning_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_provisioning_ind-examples"><span>cap_net_provisioning_ind Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-net-provisioning-ind">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_net_provisioning_ind"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-net-provisioning-na-reason">
+<span id="cap-net-provisioning-na-reason"></span><span id="discovery-device-cap-net-provisioning-na-reason"></span><span id="discovery:device.cap_net_provisioning_na_reason"></span>
+<h3 id="field-cap-net-provisioning-na-reason"><code>cap_net_provisioning_na_reason</code></h3>
+<p>The reason that network provisioning is not available.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_net_provisioning_na_reason cannot be updated.</p>
+<p>cap_net_provisioning_na_reason cannot be written.</p></div>
+<h4 id="cap_net_provisioning_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_provisioning_na_reason-examples"><span>cap_net_provisioning_na_reason Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-net-provisioning-na-reason">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_net_provisioning_na_reason"</span><span class="token operator">:</span> <span class="token string">"&lt;cap_net_provisioning_na_reason>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-net-vlan-provisioning-ind">
+<span id="cap-net-vlan-provisioning-ind"></span><span id="discovery-device-cap-net-vlan-provisioning-ind"></span><span id="discovery:device.cap_net_vlan_provisioning_ind"></span>
+<h3 id="field-cap-net-vlan-provisioning-ind"><code>cap_net_vlan_provisioning_ind</code></h3>
+<p>Determines whether to create a VLAN and then provision a network
+to the interface of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_net_vlan_provisioning_ind cannot be updated.</p>
+<p>cap_net_vlan_provisioning_ind cannot be written.</p></div>
+<h4 id="cap_net_vlan_provisioning_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_vlan_provisioning_ind-examples"><span>cap_net_vlan_provisioning_ind Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-net-vlan-provisioning-ind">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_net_vlan_provisioning_ind"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-net-vlan-provisioning-na-reason">
+<span id="cap-net-vlan-provisioning-na-reason"></span><span id="discovery-device-cap-net-vlan-provisioning-na-reason"></span><span id="discovery:device.cap_net_vlan_provisioning_na_reason"></span>
+<h3 id="field-cap-net-vlan-provisioning-na-reason"><code>cap_net_vlan_provisioning_na_reason</code></h3>
+<p>The reason that network provisioning on VLAN is not available.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_net_vlan_provisioning_na_reason cannot be updated.</p>
+<p>cap_net_vlan_provisioning_na_reason cannot be written.</p></div>
+<h4 id="cap_net_vlan_provisioning_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_net_vlan_provisioning_na_reason-examples"><span>cap_net_vlan_provisioning_na_reason Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-net-vlan-provisioning-na-reason">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_net_vlan_provisioning_na_reason"</span><span class="token operator">:</span> <span class="token string">"&lt;cap_net_vlan_provisioning_na_reason>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-vlan-assignment-ind">
+<span id="cap-vlan-assignment-ind"></span><span id="discovery-device-cap-vlan-assignment-ind"></span><span id="discovery:device.cap_vlan_assignment_ind"></span>
+<h3 id="field-cap-vlan-assignment-ind"><code>cap_vlan_assignment_ind</code></h3>
+<p>Determines whether to modify the VLAN assignement of an
+interface of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_vlan_assignment_ind cannot be updated.</p>
+<p>cap_vlan_assignment_ind cannot be written.</p></div>
+<h4 id="cap_vlan_assignment_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_vlan_assignment_ind-examples"><span>cap_vlan_assignment_ind Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-vlan-assignment-ind">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_vlan_assignment_ind"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-vlan-assignment-na-reason">
+<span id="cap-vlan-assignment-na-reason"></span><span id="discovery-device-cap-vlan-assignment-na-reason"></span><span id="discovery:device.cap_vlan_assignment_na_reason"></span>
+<h3 id="field-cap-vlan-assignment-na-reason"><code>cap_vlan_assignment_na_reason</code></h3>
+<p>The reason that VLAN assignment action is not available.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_vlan_assignment_na_reason cannot be updated.</p>
+<p>cap_vlan_assignment_na_reason cannot be written.</p></div>
+<h4 id="cap_vlan_assignment_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_vlan_assignment_na_reason-examples"><span>cap_vlan_assignment_na_reason Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-vlan-assignment-na-reason">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_vlan_assignment_na_reason"</span><span class="token operator">:</span> <span class="token string">"&lt;cap_vlan_assignment_na_reason>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-voice-vlan-ind">
+<span id="cap-voice-vlan-ind"></span><span id="discovery-device-cap-voice-vlan-ind"></span><span id="discovery:device.cap_voice_vlan_ind"></span>
+<h3 id="field-cap-voice-vlan-ind"><code>cap_voice_vlan_ind</code></h3>
+<p>Determines whether to modify the voice VLAN assignment of an
+interface of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_voice_vlan_ind cannot be updated.</p>
+<p>cap_voice_vlan_ind cannot be written.</p></div>
+<h4 id="cap_voice_vlan_ind-examples" tabindex="-1"><a class="header-anchor" href="#cap_voice_vlan_ind-examples"><span>cap_voice_vlan_ind Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-voice-vlan-ind">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_voice_vlan_ind"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-cap-voice-vlan-na-reason">
+<span id="cap-voice-vlan-na-reason"></span><span id="discovery-device-cap-voice-vlan-na-reason"></span><span id="discovery:device.cap_voice_vlan_na_reason"></span>
+<h3 id="field-cap-voice-vlan-na-reason"><code>cap_voice_vlan_na_reason</code></h3>
+<p>The reason that voice VLAN assignment action is not available.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The cap_voice_vlan_na_reason cannot be updated.</p>
+<p>cap_voice_vlan_na_reason cannot be written.</p></div>
+<h4 id="cap_voice_vlan_na_reason-examples" tabindex="-1"><a class="header-anchor" href="#cap_voice_vlan_na_reason-examples"><span>cap_voice_vlan_na_reason Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-cap-voice-vlan-na-reason">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"cap_voice_vlan_na_reason"</span><span class="token operator">:</span> <span class="token string">"&lt;cap_voice_vlan_na_reason>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-chassis-serial-number">
+<span id="chassis-serial-number"></span><span id="discovery-device-chassis-serial-number"></span><span id="discovery:device.chassis_serial_number"></span>
+<h3 id="field-chassis-serial-number"><code>chassis_serial_number</code></h3>
+<p>The device chassis serial number.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The chassis_serial_number cannot be updated.</p>
+<p>chassis_serial_number cannot be written.</p></div>
+<h4 id="chassis_serial_number-examples" tabindex="-1"><a class="header-anchor" href="#chassis_serial_number-examples"><span>chassis_serial_number Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-chassis-serial-number">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?chassis_serial_number=%3Cchassis_serial_number%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"chassis_serial_number"</span><span class="token operator">:</span> <span class="token string">"&lt;chassis_serial_number>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-description">
+<span id="description"></span><span id="discovery-device-description"></span><span id="discovery:device.description"></span>
+<h3 id="field-description"><code>description</code></h3>
+<p>The description of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The description cannot be updated.</p>
+<p>description cannot be written.</p></div>
+<h4 id="description-examples" tabindex="-1"><a class="header-anchor" href="#description-examples"><span>description Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-description">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"&lt;description>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="discovery-device-extattrs"></span><span id="discovery:device.extattrs"></span>
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="../../extensible-attribute-reference/index.html#extattrs-values">the following information</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>For how to search extensible attributes, see <a href="../../extensible-attribute-reference/index.html#extattrs-search">the following information</a>.</p></div>
+<h4 id="extattrs-examples" tabindex="-1"><a class="header-anchor" href="#extattrs-examples"><span>extattrs Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-extattrs">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?extattrs=%3Cextattrs%3E
+</code></pre><p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"extattrs"</span><span class="token operator">:</span> <span class="token string">"&lt;extattrs>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-interfaces">
+<span id="interfaces"></span><span id="discovery-device-interfaces"></span><span id="discovery:device.interfaces"></span>
+<h3 id="field-interfaces"><code>interfaces</code></h3>
+<p>List of the device interfaces.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An discovery:deviceinterface object array. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The interfaces cannot be updated.</p>
+<p>interfaces cannot be written.</p></div>
+<h4 id="interfaces-examples" tabindex="-1"><a class="header-anchor" href="#interfaces-examples"><span>interfaces Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-interfaces">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"interfaces"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;interfaces>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-location">
+<span id="location"></span><span id="discovery-device-location"></span><span id="discovery:device.location"></span>
+<h3 id="field-location"><code>location</code></h3>
+<p>The location of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The location cannot be updated.</p>
+<p>location cannot be written.</p></div>
+<h4 id="location-examples" tabindex="-1"><a class="header-anchor" href="#location-examples"><span>location Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-location">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?location=%3Clocation%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"location"</span><span class="token operator">:</span> <span class="token string">"&lt;location>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-model">
+<span id="model"></span><span id="discovery-device-model"></span><span id="discovery:device.model"></span>
+<h3 id="field-model"><code>model</code></h3>
+<p>The model name of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The model cannot be updated.</p>
+<p>model cannot be written.</p></div>
+<h4 id="model-examples" tabindex="-1"><a class="header-anchor" href="#model-examples"><span>model Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-model">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?model=%3Cmodel%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"model"</span><span class="token operator">:</span> <span class="token string">"&lt;model>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ms-ad-user-data">
+<span id="ms-ad-user-data"></span><span id="discovery-device-ms-ad-user-data"></span><span id="discovery:device.ms_ad_user_data"></span>
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+<p>The Microsoft Active Directory user related information.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Active Directory User Data struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ms_ad_user_data cannot be updated.</p>
+<p>ms_ad_user_data cannot be written.</p></div>
+<h4 id="ms_ad_user_data-examples" tabindex="-1"><a class="header-anchor" href="#ms_ad_user_data-examples"><span>ms_ad_user_data Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ms-ad-user-data">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ms_ad_user_data"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;ms_ad_user_data>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="discovery-device-name"></span><span id="discovery:device.name"></span>
+<h3 id="field-name"><code>name</code></h3>
+<p>The name of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+<h4 id="name-examples" tabindex="-1"><a class="header-anchor" href="#name-examples"><span>name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-name">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?name=%3Cname%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"&lt;name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-neighbors">
+<span id="neighbors"></span><span id="discovery-device-neighbors"></span><span id="discovery:device.neighbors"></span>
+<h3 id="field-neighbors"><code>neighbors</code></h3>
+<p>List of the device neighbors.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An discovery:deviceneighbor object array. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The neighbors cannot be updated.</p>
+<p>neighbors cannot be written.</p></div>
+<h4 id="neighbors-examples" tabindex="-1"><a class="header-anchor" href="#neighbors-examples"><span>neighbors Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-neighbors">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"neighbors"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;neighbors>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-network">
+<span id="network"></span><span id="discovery-device-network"></span><span id="discovery:device.network"></span>
+<h3 id="field-network"><code>network</code></h3>
+<p>The ref to the network to which belongs the management IP address
+belongs.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The network cannot be updated.</p>
+<p>network cannot be written.</p></div>
+<h4 id="network-examples" tabindex="-1"><a class="header-anchor" href="#network-examples"><span>network Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-network">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"network"</span><span class="token operator">:</span> <span class="token string">"192.0.2.0/24"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-network-infos">
+<span id="network-infos"></span><span id="discovery-device-network-infos"></span><span id="discovery:device.network_infos"></span>
+<h3 id="field-network-infos"><code>network_infos</code></h3>
+<p>The list of networks to which the device interfaces belong.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Network info struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The network_infos cannot be updated.</p>
+<p>network_infos cannot be written.</p></div>
+<h4 id="network_infos-examples" tabindex="-1"><a class="header-anchor" href="#network_infos-examples"><span>network_infos Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-network-infos">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"network_infos"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;network_infos>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="discovery-device-network-view"></span><span id="discovery:device.network_view"></span>
+<h3 id="field-network-view"><code>network_view</code></h3>
+<p>The name of the network view in which this device resides.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-network-view">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?network_view=%3Cnetwork_view%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"network_view"</span><span class="token operator">:</span> <span class="token string">"&lt;network_view>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-networks">
+<span id="networks"></span><span id="discovery-device-networks"></span><span id="discovery:device.networks"></span>
+<h3 id="field-networks"><code>networks</code></h3>
+<p>The list of networks to which the device interfaces belong.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>An array of the following objects: network , networkcontainer , ipv6network . This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The networks cannot be updated.</p>
+<p>networks cannot be written.</p></div>
+<h4 id="networks-examples" tabindex="-1"><a class="header-anchor" href="#networks-examples"><span>networks Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-networks">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"networks"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;networks>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-os-version">
+<span id="os-version"></span><span id="discovery-device-os-version"></span><span id="discovery:device.os_version"></span>
+<h3 id="field-os-version"><code>os_version</code></h3>
+<p>The Operating System version running on the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The os_version cannot be updated.</p>
+<p>os_version cannot be written.</p></div>
+<h4 id="os_version-examples" tabindex="-1"><a class="header-anchor" href="#os_version-examples"><span>os_version Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-os-version">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?os_version=%3Cos_version%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"os_version"</span><span class="token operator">:</span> <span class="token string">"&lt;os_version>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-port-stats">
+<span id="port-stats"></span><span id="discovery-device-port-stats"></span><span id="discovery:device.port_stats"></span>
+<h3 id="field-port-stats"><code>port_stats</code></h3>
+<p>The port statistics of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Port statistics struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The port_stats cannot be updated.</p>
+<p>port_stats cannot be written.</p></div>
+<h4 id="port_stats-examples" tabindex="-1"><a class="header-anchor" href="#port_stats-examples"><span>port_stats Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-port-stats">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"port_stats"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;port_stats>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-privileged-polling">
+<span id="privileged-polling"></span><span id="discovery-device-privileged-polling"></span><span id="discovery:device.privileged_polling"></span>
+<h3 id="field-privileged-polling"><code>privileged_polling</code></h3>
+<p>A flag indicated that NI should send enable command
+when interacting with device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>undefined</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="privileged_polling-examples" tabindex="-1"><a class="header-anchor" href="#privileged_polling-examples"><span>privileged_polling Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-privileged-polling">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"privileged_polling"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"privileged_polling"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="discovery-device-type"></span><span id="discovery:device.type"></span>
+<h3 id="field-type"><code>type</code></h3>
+<p>The type of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+<h4 id="type-examples" tabindex="-1"><a class="header-anchor" href="#type-examples"><span>type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-type">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?type=%3Ctype%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"&lt;type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-user-defined-mgmt-ip">
+<span id="user-defined-mgmt-ip"></span><span id="discovery-device-user-defined-mgmt-ip"></span><span id="discovery:device.user_defined_mgmt_ip"></span>
+<h3 id="field-user-defined-mgmt-ip"><code>user_defined_mgmt_ip</code></h3>
+<p>User-defined management IP address of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>undefined</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="user_defined_mgmt_ip-examples" tabindex="-1"><a class="header-anchor" href="#user_defined_mgmt_ip-examples"><span>user_defined_mgmt_ip Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-user-defined-mgmt-ip">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"user_defined_mgmt_ip"</span><span class="token operator">:</span> <span class="token string">"&lt;user_defined_mgmt_ip>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"user_defined_mgmt_ip"</span><span class="token operator">:</span> <span class="token string">"&lt;user_defined_mgmt_ip>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vendor">
+<span id="vendor"></span><span id="discovery-device-vendor"></span><span id="discovery:device.vendor"></span>
+<h3 id="field-vendor"><code>vendor</code></h3>
+<p>The vendor name of the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vendor cannot be updated.</p>
+<p>vendor cannot be written.</p></div>
+<h4 id="vendor-examples" tabindex="-1"><a class="header-anchor" href="#vendor-examples"><span>vendor Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vendor">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?vendor=%3Cvendor%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vendor"</span><span class="token operator">:</span> <span class="token string">"&lt;vendor>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vlan-infos">
+<span id="vlan-infos"></span><span id="discovery-device-vlan-infos"></span><span id="discovery:device.vlan_infos"></span>
+<h3 id="field-vlan-infos"><code>vlan_infos</code></h3>
+<p>The list of VLAN information associated with the device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An VLAN information struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The vlan_infos cannot be updated.</p>
+<p>vlan_infos cannot be written.</p></div>
+<h4 id="vlan_infos-examples" tabindex="-1"><a class="header-anchor" href="#vlan_infos-examples"><span>vlan_infos Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vlan-infos">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vlan_infos"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;vlan_infos>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-discovery-member">
+<span id="discovery-member"></span><span id="discovery-device-discovery-member"></span><span id="discovery:device.discovery_member"></span>
+<h3 id="field-discovery-member"><code>discovery_member</code></h3>
+<p>The member that will run discovery for this Device.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>discovery_member is a search-only field.</p></div>
+<h4 id="discovery_member-examples" tabindex="-1"><a class="header-anchor" href="#discovery_member-examples"><span>discovery_member Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-discovery-member">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discovery:device?discovery_member=%3Cdiscovery_member%3E
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-59-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-59-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-59-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-59-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-59-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-59-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-59-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-59-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-82-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-82-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-82-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-82-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-82-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-82-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-82-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-82-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-59-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-curl-tab" data-language="curl">
+<div id="tabs-82-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +2388,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery:device?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery:device?_return_fields=address%2Cname%2Cnetwork_view&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-59-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-python-tab" data-language="python">
+<div id="tabs-82-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +2399,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/discovery:device"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"address,name,network_view"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +2411,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-59-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-bash-tab" data-language="bash">
+<div id="tabs-82-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +2422,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery:device?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discovery:device?_return_fields=address%2Cname%2Cnetwork_view&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-59-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-59-powershell-tab" data-language="powershell">
+<div id="tabs-82-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-82-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/discovery:device?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/discovery:device?_return_fields=address%2Cname%2Cnetwork_view&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +2443,66 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-83-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-83-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-83-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-83-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-83-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-83-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-83-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-83-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-83-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-83-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "extattrs": "&lt;extattrs>",   "privileged_polling": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-83-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-83-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"extattrs"</span><span class="token punctuation">:</span> <span class="token string">"&lt;extattrs>"</span><span class="token punctuation">,</span>
+  <span class="token string">"privileged_polling"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-83-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-83-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "extattrs": "&lt;extattrs>",   "privileged_polling": true }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-83-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-83-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "extattrs": "&lt;extattrs>",
+  "privileged_polling": true
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discovery:device/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,690 +2545,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="discovery-device-discovery-device-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>discovery:device : Discovery Device object.</h1>
 <p>The devices discovered by Network Automation</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to discovery:device are <a href="../../../getting-started/overview/index.html">object references</a>.
-The <em>name</em> part of a Discovery Device object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of the device</p></li>
-<li><p>Name of the network view</p></li>
-</ul>
-</blockquote>
-<p>Example: discovery:device/ZG5zLmJpbmRfY25h:somedevice/mynview</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>address, name, network_view</strong>.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.address">
-address</dt>
-<dd></dd></dl>
-<p>The <a href="../../glossary/index.html">IPv4 Address</a> or <a href="../../glossary/index.html">IPv6 Address</a> of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The address is part of the base object.</p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="address-ref">
-<h3>address_ref</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.address_ref">
-address_ref</dt>
-<dd></dd></dl>
-<p>The ref to management IP address of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The address_ref cannot be updated.</p>
-<p>address_ref cannot be written.</p>
-</section>
-<section id="available-mgmt-ips">
-<h3>available_mgmt_ips</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.available_mgmt_ips">
-available_mgmt_ips</dt>
-<dd></dd></dl>
-<p>The list of available management IPs for the device.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The available_mgmt_ips cannot be updated.</p>
-<p>available_mgmt_ips cannot be written.</p>
-</section>
-<section id="cap-admin-status-ind">
-<h3>cap_admin_status_ind</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_admin_status_ind">
-cap_admin_status_ind</dt>
-<dd></dd></dl>
-<p>Determines whether to modify the admin status of an interface
-of the device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_admin_status_ind cannot be updated.</p>
-<p>cap_admin_status_ind cannot be written.</p>
-</section>
-<section id="cap-admin-status-na-reason">
-<h3>cap_admin_status_na_reason</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_admin_status_na_reason">
-cap_admin_status_na_reason</dt>
-<dd></dd></dl>
-<p>The reason that the edit admin status action is not available.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_admin_status_na_reason cannot be updated.</p>
-<p>cap_admin_status_na_reason cannot be written.</p>
-</section>
-<section id="cap-description-ind">
-<h3>cap_description_ind</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_description_ind">
-cap_description_ind</dt>
-<dd></dd></dl>
-<p>Determines whether to modify the description of an interface
-on the device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_description_ind cannot be updated.</p>
-<p>cap_description_ind cannot be written.</p>
-</section>
-<section id="cap-description-na-reason">
-<h3>cap_description_na_reason</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_description_na_reason">
-cap_description_na_reason</dt>
-<dd></dd></dl>
-<p>The reason that the edit description action is not available.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_description_na_reason cannot be updated.</p>
-<p>cap_description_na_reason cannot be written.</p>
-</section>
-<section id="cap-net-deprovisioning-ind">
-<h3>cap_net_deprovisioning_ind</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_net_deprovisioning_ind">
-cap_net_deprovisioning_ind</dt>
-<dd></dd></dl>
-<p>Determines whether to deprovision a network from interfaces
-of the device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_net_deprovisioning_ind cannot be updated.</p>
-<p>cap_net_deprovisioning_ind cannot be written.</p>
-</section>
-<section id="cap-net-deprovisioning-na-reason">
-<h3>cap_net_deprovisioning_na_reason</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_net_deprovisioning_na_reason">
-cap_net_deprovisioning_na_reason</dt>
-<dd></dd></dl>
-<p>The reason that the deprovision a network from interfaces of this
-device is not available.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_net_deprovisioning_na_reason cannot be updated.</p>
-<p>cap_net_deprovisioning_na_reason cannot be written.</p>
-</section>
-<section id="cap-net-provisioning-ind">
-<h3>cap_net_provisioning_ind</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_net_provisioning_ind">
-cap_net_provisioning_ind</dt>
-<dd></dd></dl>
-<p>Determines whether to modify the network associated to an
-interface of the device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_net_provisioning_ind cannot be updated.</p>
-<p>cap_net_provisioning_ind cannot be written.</p>
-</section>
-<section id="cap-net-provisioning-na-reason">
-<h3>cap_net_provisioning_na_reason</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_net_provisioning_na_reason">
-cap_net_provisioning_na_reason</dt>
-<dd></dd></dl>
-<p>The reason that network provisioning is not available.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_net_provisioning_na_reason cannot be updated.</p>
-<p>cap_net_provisioning_na_reason cannot be written.</p>
-</section>
-<section id="cap-net-vlan-provisioning-ind">
-<h3>cap_net_vlan_provisioning_ind</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_net_vlan_provisioning_ind">
-cap_net_vlan_provisioning_ind</dt>
-<dd></dd></dl>
-<p>Determines whether to create a VLAN and then provision a network
-to the interface of the device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_net_vlan_provisioning_ind cannot be updated.</p>
-<p>cap_net_vlan_provisioning_ind cannot be written.</p>
-</section>
-<section id="cap-net-vlan-provisioning-na-reason">
-<h3>cap_net_vlan_provisioning_na_reason</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_net_vlan_provisioning_na_reason">
-cap_net_vlan_provisioning_na_reason</dt>
-<dd></dd></dl>
-<p>The reason that network provisioning on VLAN is not available.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_net_vlan_provisioning_na_reason cannot be updated.</p>
-<p>cap_net_vlan_provisioning_na_reason cannot be written.</p>
-</section>
-<section id="cap-vlan-assignment-ind">
-<h3>cap_vlan_assignment_ind</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_vlan_assignment_ind">
-cap_vlan_assignment_ind</dt>
-<dd></dd></dl>
-<p>Determines whether to modify the VLAN assignement of an
-interface of the device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_vlan_assignment_ind cannot be updated.</p>
-<p>cap_vlan_assignment_ind cannot be written.</p>
-</section>
-<section id="cap-vlan-assignment-na-reason">
-<h3>cap_vlan_assignment_na_reason</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_vlan_assignment_na_reason">
-cap_vlan_assignment_na_reason</dt>
-<dd></dd></dl>
-<p>The reason that VLAN assignment action is not available.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_vlan_assignment_na_reason cannot be updated.</p>
-<p>cap_vlan_assignment_na_reason cannot be written.</p>
-</section>
-<section id="cap-voice-vlan-ind">
-<h3>cap_voice_vlan_ind</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_voice_vlan_ind">
-cap_voice_vlan_ind</dt>
-<dd></dd></dl>
-<p>Determines whether to modify the voice VLAN assignment of an
-interface of the device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_voice_vlan_ind cannot be updated.</p>
-<p>cap_voice_vlan_ind cannot be written.</p>
-</section>
-<section id="cap-voice-vlan-na-reason">
-<h3>cap_voice_vlan_na_reason</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.cap_voice_vlan_na_reason">
-cap_voice_vlan_na_reason</dt>
-<dd></dd></dl>
-<p>The reason that voice VLAN assignment action is not available.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cap_voice_vlan_na_reason cannot be updated.</p>
-<p>cap_voice_vlan_na_reason cannot be written.</p>
-</section>
-<section id="chassis-serial-number">
-<h3>chassis_serial_number</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.chassis_serial_number">
-chassis_serial_number</dt>
-<dd></dd></dl>
-<p>The device chassis serial number.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The chassis_serial_number cannot be updated.</p>
-<p>chassis_serial_number cannot be written.</p>
-</section>
-<section id="description">
-<h3>description</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.description">
-description</dt>
-<dd></dd></dl>
-<p>The description of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The description cannot be updated.</p>
-<p>description cannot be written.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="../../../workflows/extensible-attributes/index.html">the following information</a>.</p>
-</section>
-<section id="interfaces">
-<h3>interfaces</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.interfaces">
-interfaces</dt>
-<dd></dd></dl>
-<p>List of the device interfaces.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#migrated-reference">discovery:deviceinterface</a> object array.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The interfaces cannot be updated.</p>
-<p>interfaces cannot be written.</p>
-</section>
-<section id="location">
-<h3>location</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.location">
-location</dt>
-<dd></dd></dl>
-<p>The location of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The location cannot be updated.</p>
-<p>location cannot be written.</p>
-</section>
-<section id="model">
-<h3>model</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.model">
-model</dt>
-<dd></dd></dl>
-<p>The model name of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The model cannot be updated.</p>
-<p>model cannot be written.</p>
-</section>
-<section id="ms-ad-user-data">
-<h3>ms_ad_user_data</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.ms_ad_user_data">
-ms_ad_user_data</dt>
-<dd></dd></dl>
-<p>The Microsoft Active Directory user related information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Active Directory User Data</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_ad_user_data cannot be updated.</p>
-<p>ms_ad_user_data cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.name">
-name</dt>
-<dd></dd></dl>
-<p>The name of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="neighbors">
-<h3>neighbors</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.neighbors">
-neighbors</dt>
-<dd></dd></dl>
-<p>List of the device neighbors.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#migrated-reference">discovery:deviceneighbor</a> object array.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The neighbors cannot be updated.</p>
-<p>neighbors cannot be written.</p>
-</section>
-<section id="network">
-<h3>network</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.network">
-network</dt>
-<dd></dd></dl>
-<p>The ref to the network to which belongs the management IP address
-belongs.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The network cannot be updated.</p>
-<p>network cannot be written.</p>
-</section>
-<section id="network-infos">
-<h3>network_infos</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.network_infos">
-network_infos</dt>
-<dd></dd></dl>
-<p>The list of networks to which the device interfaces belong.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Network info</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The network_infos cannot be updated.</p>
-<p>network_infos cannot be written.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.network_view">
-network_view</dt>
-<dd></dd></dl>
-<p>The name of the network view in which this device resides.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network_view is part of the base object.</p>
-<p>The network_view cannot be updated.</p>
-<p>network_view cannot be written.</p>
-</section>
-<section id="networks">
-<h3>networks</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.networks">
-networks</dt>
-<dd></dd></dl>
-<p>The list of networks to which the device interfaces belong.</p>
-<p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#migrated-reference">network</a>, <a href="#migrated-reference">networkcontainer</a>, <a href="#migrated-reference">ipv6network</a>.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The networks cannot be updated.</p>
-<p>networks cannot be written.</p>
-</section>
-<section id="os-version">
-<h3>os_version</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.os_version">
-os_version</dt>
-<dd></dd></dl>
-<p>The Operating System version running on the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The os_version cannot be updated.</p>
-<p>os_version cannot be written.</p>
-</section>
-<section id="port-stats">
-<h3>port_stats</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.port_stats">
-port_stats</dt>
-<dd></dd></dl>
-<p>The port statistics of the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Port statistics</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The port_stats cannot be updated.</p>
-<p>port_stats cannot be written.</p>
-</section>
-<section id="privileged-polling">
-<h3>privileged_polling</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.privileged_polling">
-privileged_polling</dt>
-<dd></dd></dl>
-<p>A flag indicated that NI should send enable command
-when interacting with device.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.type">
-type</dt>
-<dd></dd></dl>
-<p>The type of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The type cannot be updated.</p>
-<p>type cannot be written.</p>
-</section>
-<section id="user-defined-mgmt-ip">
-<h3>user_defined_mgmt_ip</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.user_defined_mgmt_ip">
-user_defined_mgmt_ip</dt>
-<dd></dd></dl>
-<p>User-defined management IP address of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="vendor">
-<h3>vendor</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.vendor">
-vendor</dt>
-<dd></dd></dl>
-<p>The vendor name of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The vendor cannot be updated.</p>
-<p>vendor cannot be written.</p>
-</section>
-<section id="vlan-infos">
-<h3>vlan_infos</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.vlan_infos">
-vlan_infos</dt>
-<dd></dd></dl>
-<p>The list of VLAN information associated with the device.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">VLAN information</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The vlan_infos cannot be updated.</p>
-<p>vlan_infos cannot be written.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="discovery-member">
-<h3>discovery_member</h3>
-<dl class="wapi attribute">
-<dt id="discovery:device.discovery_member">
-discovery_member</dt>
-<dd></dd></dl>
-<p>The member that will run discovery for this Device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovery_member is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -1225,7 +2853,6 @@ discovery_member</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

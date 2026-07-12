@@ -8,19 +8,23 @@ sourcePath: "objects/parentalcontrol.subscribersite.html"
 permalink: "/reference/objects/parentalcontrol-subscribersite/index.html"
 ---
 
+<span id="module-parentalcontrol:subscribersite"></span><span id="parentalcontrol-subscribersite-subscriber-site-parental-control-properties-object"></span>
+
 ## Purpose
 
 This object represents a set of parental control properties for subscriber site.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/parentalcontrol:subscribersite` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/parentalcontrol:subscribersite` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,1745 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to parentalcontrol:subscribersite are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the parentalcontrol:subscribersite object reference
+has the following components:</p>
+<blockquote><ul>
+<li><p>The name of the site.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>parentalcontrol:subscribersite/ZG5zLm5ldHdvcmtfdmlldyQxMTk:wintermute</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`abss`](#field-abss) | A/An Parental control additional blocking server(ABS) struct array. | Optional/conditional | Yes | Yes | No |
+| [`api_members`](#field-api-members) | A/An Site member parental control settings struct array. | Optional/conditional | Yes | Yes | No |
+| [`api_port`](#field-api-port) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`block_size`](#field-block-size) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`blocking_ipv4_vip1`](#field-blocking-ipv4-vip1) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`blocking_ipv4_vip2`](#field-blocking-ipv4-vip2) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`blocking_ipv6_vip1`](#field-blocking-ipv6-vip1) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`blocking_ipv6_vip2`](#field-blocking-ipv6-vip2) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`dca_sub_bw_list`](#field-dca-sub-bw-list) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dca_sub_query_count`](#field-dca-sub-query-count) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_gcp_precedence_over_allowed_list`](#field-enable-gcp-precedence-over-allowed-list) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_global_allow_list_rpz`](#field-enable-global-allow-list-rpz) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_global_content_policy`](#field-enable-global-content-policy) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_rpz_filtering_bypass`](#field-enable-rpz-filtering-bypass) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`first_port`](#field-first-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`global_allow_list_rpz`](#field-global-allow-list-rpz) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`global_content_policy_bit_numbers`](#field-global-content-policy-bit-numbers) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`maximum_subscribers`](#field-maximum-subscribers) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`members`](#field-members) | A/An Site member parental control settings struct array. | Optional/conditional | Yes | Yes | No |
+| [`msps`](#field-msps) | A/An Parental control managed service provider (MSP) service struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
+| [`nas_gateways`](#field-nas-gateways) | A/An NAS gateway mobile security settings struct array. | Optional/conditional | Yes | Yes | No |
+| [`nas_port`](#field-nas-port) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`proxy_rpz_passthru`](#field-proxy-rpz-passthru) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`spms`](#field-spms) | A/An Parental control policy management service (SPM) struct array. | Optional/conditional | Yes | Yes | No |
+| [`stop_anycast`](#field-stop-anycast) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`strict_nat`](#field-strict-nat) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`subscriber_collection_type`](#field-subscriber-collection-type) | String. Valid values are: API RADIUS | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-abss">
+<span id="abss"></span><span id="parentalcontrol-subscribersite-abss"></span><span id="parentalcontrol:subscribersite.abss"></span>
+
+<h3 id="field-abss"><code>abss</code></h3>
+
+<p>The list of ABS for the site.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Parental control additional blocking server(ABS) struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### abss Examples
+
+<div class="field-examples" data-field-example="field-abss">
+
+Request body example:
+
+```json
+{
+  "abss": ["<abss>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "abss": ["<abss>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-api-members">
+<span id="api-members"></span><span id="parentalcontrol-subscribersite-api-members"></span><span id="parentalcontrol:subscribersite.api_members"></span>
+
+<h3 id="field-api-members"><code>api_members</code></h3>
+
+<p>The list of API members for the site.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Site member parental control settings struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### api_members Examples
+
+<div class="field-examples" data-field-example="field-api-members">
+
+Request body example:
+
+```json
+{
+  "api_members": ["<api_members>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "api_members": ["<api_members>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-api-port">
+<span id="api-port"></span><span id="parentalcontrol-subscribersite-api-port"></span><span id="parentalcontrol:subscribersite.api_port"></span>
+
+<h3 id="field-api-port"><code>api_port</code></h3>
+
+<p>The port number for gRPC API server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The api_port cannot be updated.</p>
+<p>api_port cannot be written.</p></div>
+
+#### api_port Examples
+
+<div class="field-examples" data-field-example="field-api-port">
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "api_port": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-block-size">
+<span id="block-size"></span><span id="parentalcontrol-subscribersite-block-size"></span><span id="parentalcontrol:subscribersite.block_size"></span>
+
+<h3 id="field-block-size"><code>block_size</code></h3>
+
+<p>The size of the Deterministic NAT block-size.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 0 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>0</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The block_size is part of the base object.</p></div>
+
+#### block_size Examples
+
+<div class="field-examples" data-field-example="field-block-size">
+
+Request body example:
+
+```json
+{
+  "block_size": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "block_size": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-blocking-ipv4-vip1">
+<span id="blocking-ipv4-vip1"></span><span id="parentalcontrol-subscribersite-blocking-ipv4-vip1"></span><span id="parentalcontrol:subscribersite.blocking_ipv4_vip1"></span>
+
+<h3 id="field-blocking-ipv4-vip1"><code>blocking_ipv4_vip1</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> of the blocking server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### blocking_ipv4_vip1 Examples
+
+<div class="field-examples" data-field-example="field-blocking-ipv4-vip1">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite?blocking_ipv4_vip1=%3Cblocking_ipv4_vip1%3E
+```
+
+Request body example:
+
+```json
+{
+  "blocking_ipv4_vip1": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "blocking_ipv4_vip1": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-blocking-ipv4-vip2">
+<span id="blocking-ipv4-vip2"></span><span id="parentalcontrol-subscribersite-blocking-ipv4-vip2"></span><span id="parentalcontrol:subscribersite.blocking_ipv4_vip2"></span>
+
+<h3 id="field-blocking-ipv4-vip2"><code>blocking_ipv4_vip2</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> of the blocking server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### blocking_ipv4_vip2 Examples
+
+<div class="field-examples" data-field-example="field-blocking-ipv4-vip2">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite?blocking_ipv4_vip2=%3Cblocking_ipv4_vip2%3E
+```
+
+Request body example:
+
+```json
+{
+  "blocking_ipv4_vip2": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "blocking_ipv4_vip2": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-blocking-ipv6-vip1">
+<span id="blocking-ipv6-vip1"></span><span id="parentalcontrol-subscribersite-blocking-ipv6-vip1"></span><span id="parentalcontrol:subscribersite.blocking_ipv6_vip1"></span>
+
+<h3 id="field-blocking-ipv6-vip1"><code>blocking_ipv6_vip1</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> of the blocking server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### blocking_ipv6_vip1 Examples
+
+<div class="field-examples" data-field-example="field-blocking-ipv6-vip1">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite?blocking_ipv6_vip1=%3Cblocking_ipv6_vip1%3E
+```
+
+Request body example:
+
+```json
+{
+  "blocking_ipv6_vip1": "2001:db8::10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "blocking_ipv6_vip1": "2001:db8::10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-blocking-ipv6-vip2">
+<span id="blocking-ipv6-vip2"></span><span id="parentalcontrol-subscribersite-blocking-ipv6-vip2"></span><span id="parentalcontrol:subscribersite.blocking_ipv6_vip2"></span>
+
+<h3 id="field-blocking-ipv6-vip2"><code>blocking_ipv6_vip2</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> of the blocking server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### blocking_ipv6_vip2 Examples
+
+<div class="field-examples" data-field-example="field-blocking-ipv6-vip2">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite?blocking_ipv6_vip2=%3Cblocking_ipv6_vip2%3E
+```
+
+Request body example:
+
+```json
+{
+  "blocking_ipv6_vip2": "2001:db8::10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "blocking_ipv6_vip2": "2001:db8::10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="parentalcontrol-subscribersite-comment"></span><span id="parentalcontrol:subscribersite.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The human readable comment for the site.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dca-sub-bw-list">
+<span id="dca-sub-bw-list"></span><span id="parentalcontrol-subscribersite-dca-sub-bw-list"></span><span id="parentalcontrol:subscribersite.dca_sub_bw_list"></span>
+
+<h3 id="field-dca-sub-bw-list"><code>dca_sub_bw_list</code></h3>
+
+<p>Enable/disable the DCA subscriber B/W list support.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dca_sub_bw_list is part of the base object.</p></div>
+
+#### dca_sub_bw_list Examples
+
+<div class="field-examples" data-field-example="field-dca-sub-bw-list">
+
+Request body example:
+
+```json
+{
+  "dca_sub_bw_list": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "dca_sub_bw_list": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dca-sub-query-count">
+<span id="dca-sub-query-count"></span><span id="parentalcontrol-subscribersite-dca-sub-query-count"></span><span id="parentalcontrol:subscribersite.dca_sub_query_count"></span>
+
+<h3 id="field-dca-sub-query-count"><code>dca_sub_query_count</code></h3>
+
+<p>Enable/disable the DCA subscriber query count.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dca_sub_query_count is part of the base object.</p></div>
+
+#### dca_sub_query_count Examples
+
+<div class="field-examples" data-field-example="field-dca-sub-query-count">
+
+Request body example:
+
+```json
+{
+  "dca_sub_query_count": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "dca_sub_query_count": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-gcp-precedence-over-allowed-list">
+<span id="enable-gcp-precedence-over-allowed-list"></span><span id="parentalcontrol-subscribersite-enable-gcp-precedence-over-allowed-list"></span><span id="parentalcontrol:subscribersite.enable_gcp_precedence_over_allowed_list"></span>
+
+<h3 id="field-enable-gcp-precedence-over-allowed-list"><code>enable_gcp_precedence_over_allowed_list</code></h3>
+
+<p>Enable/disable global content filter policy over allowed list.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The enable_gcp_precedence_over_allowed_list is part of the base object.</p></div>
+
+#### enable_gcp_precedence_over_allowed_list Examples
+
+<div class="field-examples" data-field-example="field-enable-gcp-precedence-over-allowed-list">
+
+Request body example:
+
+```json
+{
+  "enable_gcp_precedence_over_allowed_list": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "enable_gcp_precedence_over_allowed_list": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-global-allow-list-rpz">
+<span id="enable-global-allow-list-rpz"></span><span id="parentalcontrol-subscribersite-enable-global-allow-list-rpz"></span><span id="parentalcontrol:subscribersite.enable_global_allow_list_rpz"></span>
+
+<h3 id="field-enable-global-allow-list-rpz"><code>enable_global_allow_list_rpz</code></h3>
+
+<p>Enable/disable global allow list RPZ setting.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The enable_global_allow_list_rpz is part of the base object.</p></div>
+
+#### enable_global_allow_list_rpz Examples
+
+<div class="field-examples" data-field-example="field-enable-global-allow-list-rpz">
+
+Request body example:
+
+```json
+{
+  "enable_global_allow_list_rpz": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "enable_global_allow_list_rpz": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-global-content-policy">
+<span id="enable-global-content-policy"></span><span id="parentalcontrol-subscribersite-enable-global-content-policy"></span><span id="parentalcontrol:subscribersite.enable_global_content_policy"></span>
+
+<h3 id="field-enable-global-content-policy"><code>enable_global_content_policy</code></h3>
+
+<p>Enable/disable global content policy setting.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The enable_global_content_policy is part of the base object.</p></div>
+
+#### enable_global_content_policy Examples
+
+<div class="field-examples" data-field-example="field-enable-global-content-policy">
+
+Request body example:
+
+```json
+{
+  "enable_global_content_policy": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "enable_global_content_policy": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-rpz-filtering-bypass">
+<span id="enable-rpz-filtering-bypass"></span><span id="parentalcontrol-subscribersite-enable-rpz-filtering-bypass"></span><span id="parentalcontrol:subscribersite.enable_rpz_filtering_bypass"></span>
+
+<h3 id="field-enable-rpz-filtering-bypass"><code>enable_rpz_filtering_bypass</code></h3>
+
+<p>Enable/disable Subscriber Secure Policy Bypass for Allowed list.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The enable_rpz_filtering_bypass is part of the base object.</p></div>
+
+#### enable_rpz_filtering_bypass Examples
+
+<div class="field-examples" data-field-example="field-enable-rpz-filtering-bypass">
+
+Request body example:
+
+```json
+{
+  "enable_rpz_filtering_bypass": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "enable_rpz_filtering_bypass": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="parentalcontrol-subscribersite-extattrs"></span><span id="parentalcontrol:subscribersite.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-first-port">
+<span id="first-port"></span><span id="parentalcontrol-subscribersite-first-port"></span><span id="parentalcontrol:subscribersite.first_port"></span>
+
+<h3 id="field-first-port"><code>first_port</code></h3>
+
+<p>The start of the first Deterministic block.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1024 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1024</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The first_port is part of the base object.</p></div>
+
+#### first_port Examples
+
+<div class="field-examples" data-field-example="field-first-port">
+
+Request body example:
+
+```json
+{
+  "first_port": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "first_port": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-global-allow-list-rpz">
+<span id="global-allow-list-rpz"></span><span id="parentalcontrol-subscribersite-global-allow-list-rpz"></span><span id="parentalcontrol:subscribersite.global_allow_list_rpz"></span>
+
+<h3 id="field-global-allow-list-rpz"><code>global_allow_list_rpz</code></h3>
+
+<p>Global allow list RPZ index. Valid values are between 0 and 63.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The global_allow_list_rpz is part of the base object.</p></div>
+
+#### global_allow_list_rpz Examples
+
+<div class="field-examples" data-field-example="field-global-allow-list-rpz">
+
+Request body example:
+
+```json
+{
+  "global_allow_list_rpz": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "global_allow_list_rpz": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-global-content-policy-bit-numbers">
+<span id="global-content-policy-bit-numbers"></span><span id="parentalcontrol-subscribersite-global-content-policy-bit-numbers"></span><span id="parentalcontrol:subscribersite.global_content_policy_bit_numbers"></span>
+
+<h3 id="field-global-content-policy-bit-numbers"><code>global_content_policy_bit_numbers</code></h3>
+
+<p>Global content filter policy bit numbers in range of 0 to 127.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### global_content_policy_bit_numbers Examples
+
+<div class="field-examples" data-field-example="field-global-content-policy-bit-numbers">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite?global_content_policy_bit_numbers=%3Cglobal_content_policy_bit_numbers%3E
+```
+
+Request body example:
+
+```json
+{
+  "global_content_policy_bit_numbers": "<global_content_policy_bit_numbers>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "global_content_policy_bit_numbers": "<global_content_policy_bit_numbers>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-maximum-subscribers">
+<span id="maximum-subscribers"></span><span id="parentalcontrol-subscribersite-maximum-subscribers"></span><span id="parentalcontrol:subscribersite.maximum_subscribers"></span>
+
+<h3 id="field-maximum-subscribers"><code>maximum_subscribers</code></h3>
+
+<p>The max number of subscribers for the site.
+It is used to configure the cache size.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1000000 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1000000</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### maximum_subscribers Examples
+
+<div class="field-examples" data-field-example="field-maximum-subscribers">
+
+Request body example:
+
+```json
+{
+  "maximum_subscribers": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "maximum_subscribers": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-members">
+<span id="members"></span><span id="parentalcontrol-subscribersite-members"></span><span id="parentalcontrol:subscribersite.members"></span>
+
+<h3 id="field-members"><code>members</code></h3>
+
+<p>The list of members for the site.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Site member parental control settings struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### members Examples
+
+<div class="field-examples" data-field-example="field-members">
+
+Request body example:
+
+```json
+{
+  "members": ["<members>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "members": ["<members>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-msps">
+<span id="msps"></span><span id="parentalcontrol-subscribersite-msps"></span><span id="parentalcontrol:subscribersite.msps"></span>
+
+<h3 id="field-msps"><code>msps</code></h3>
+
+<p>The list of MSP for the site.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Parental control managed service provider (MSP) service struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### msps Examples
+
+<div class="field-examples" data-field-example="field-msps">
+
+Request body example:
+
+```json
+{
+  "msps": ["<msps>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "msps": ["<msps>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="parentalcontrol-subscribersite-name"></span><span id="parentalcontrol:subscribersite.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the site.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscribersite?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-nas-gateways">
+<span id="nas-gateways"></span><span id="parentalcontrol-subscribersite-nas-gateways"></span><span id="parentalcontrol:subscribersite.nas_gateways"></span>
+
+<h3 id="field-nas-gateways"><code>nas_gateways</code></h3>
+
+<p>The list of accounting log servers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An NAS gateway mobile security settings struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nas_gateways Examples
+
+<div class="field-examples" data-field-example="field-nas-gateways">
+
+Request body example:
+
+```json
+{
+  "nas_gateways": ["<nas_gateways>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "nas_gateways": ["<nas_gateways>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-nas-port">
+<span id="nas-port"></span><span id="parentalcontrol-subscribersite-nas-port"></span><span id="parentalcontrol:subscribersite.nas_port"></span>
+
+<h3 id="field-nas-port"><code>nas_port</code></h3>
+
+<p>The port number to reach the collector.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1813 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1813</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nas_port Examples
+
+<div class="field-examples" data-field-example="field-nas-port">
+
+Request body example:
+
+```json
+{
+  "nas_port": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "nas_port": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-proxy-rpz-passthru">
+<span id="proxy-rpz-passthru"></span><span id="parentalcontrol-subscribersite-proxy-rpz-passthru"></span><span id="parentalcontrol:subscribersite.proxy_rpz_passthru"></span>
+
+<h3 id="field-proxy-rpz-passthru"><code>proxy_rpz_passthru</code></h3>
+
+<p>Enforce the global proxy list.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### proxy_rpz_passthru Examples
+
+<div class="field-examples" data-field-example="field-proxy-rpz-passthru">
+
+Request body example:
+
+```json
+{
+  "proxy_rpz_passthru": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "proxy_rpz_passthru": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-spms">
+<span id="spms"></span><span id="parentalcontrol-subscribersite-spms"></span><span id="parentalcontrol:subscribersite.spms"></span>
+
+<h3 id="field-spms"><code>spms</code></h3>
+
+<p>The list of SPM for the site.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Parental control policy management service (SPM) struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### spms Examples
+
+<div class="field-examples" data-field-example="field-spms">
+
+Request body example:
+
+```json
+{
+  "spms": ["<spms>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "spms": ["<spms>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-stop-anycast">
+<span id="stop-anycast"></span><span id="parentalcontrol-subscribersite-stop-anycast"></span><span id="parentalcontrol:subscribersite.stop_anycast"></span>
+
+<h3 id="field-stop-anycast"><code>stop_anycast</code></h3>
+
+<p>Stop the anycast service when the subscriber service is in the interim state.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The stop_anycast is part of the base object.</p></div>
+
+#### stop_anycast Examples
+
+<div class="field-examples" data-field-example="field-stop-anycast">
+
+Request body example:
+
+```json
+{
+  "stop_anycast": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "stop_anycast": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-strict-nat">
+<span id="strict-nat"></span><span id="parentalcontrol-subscribersite-strict-nat"></span><span id="parentalcontrol:subscribersite.strict_nat"></span>
+
+<h3 id="field-strict-nat"><code>strict_nat</code></h3>
+
+<p>Restrict subscriber cache entries to NATed clients.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The strict_nat is part of the base object.</p></div>
+
+#### strict_nat Examples
+
+<div class="field-examples" data-field-example="field-strict-nat">
+
+Request body example:
+
+```json
+{
+  "strict_nat": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "strict_nat": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-subscriber-collection-type">
+<span id="subscriber-collection-type"></span><span id="parentalcontrol-subscribersite-subscriber-collection-type"></span><span id="parentalcontrol:subscribersite.subscriber_collection_type"></span>
+
+<h3 id="field-subscriber-collection-type"><code>subscriber_collection_type</code></h3>
+
+<p>Subscriber collection type either RADIUS or API.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: API RADIUS |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | RADIUS |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>RADIUS</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### subscriber_collection_type Examples
+
+<div class="field-examples" data-field-example="field-subscriber-collection-type">
+
+Request body example:
+
+```json
+{
+  "subscriber_collection_type": "<subscriber_collection_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscribersite/<object-reference>",
+  "subscriber_collection_type": "<subscriber_collection_type>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-276-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-276-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-276-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-276-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-276-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-399-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-399-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-399-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-399-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-399-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-399-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-399-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-399-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-276-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-curl-tab" data-language="curl">
+<div id="tabs-399-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-399-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +1784,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:subscribersite?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:subscribersite?_return_fields=block_size%2Cdca_sub_bw_list%2Cdca_sub_query_count%2Cenable_gcp_precedence_over_allowed_list&_max_results=25"
 ```
 
 </div>
-<div id="tabs-276-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-python-tab" data-language="python">
+<div id="tabs-399-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-399-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +1799,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/parentalcontrol:subscribersite"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "block_size,dca_sub_bw_list,dca_sub_query_count,enable_gcp_precedence_over_allowed_list", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +1813,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-276-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-bash-tab" data-language="bash">
+<div id="tabs-399-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-399-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +1826,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:subscribersite?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:subscribersite?_return_fields=block_size%2Cdca_sub_bw_list%2Cdca_sub_query_count%2Cenable_gcp_precedence_over_allowed_list&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-276-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-powershell-tab" data-language="powershell">
+<div id="tabs-399-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-399-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +1840,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/parentalcontrol:subscribersite?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/parentalcontrol:subscribersite?_return_fields=block_size%2Cdca_sub_bw_list%2Cdca_sub_query_count%2Cenable_gcp_precedence_over_allowed_list&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +1854,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-277-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-277-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-277-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-277-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-277-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-400-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-400-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-400-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-400-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-400-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-400-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-400-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-400-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-277-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-curl-tab" data-language="curl">
+<div id="tabs-400-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +1876,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-277-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-python-tab" data-language="python">
+<div id="tabs-400-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +1897,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-277-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-bash-tab" data-language="bash">
+<div id="tabs-400-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +1914,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-277-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-powershell-tab" data-language="powershell">
+<div id="tabs-400-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-400-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -200,15 +1933,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-401-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-401-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-401-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-401-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-401-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-401-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-401-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-401-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-401-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "abss": ["<abss>"],   "api_members": ["<api_members>"] }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-401-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "abss": ["<abss>"],
+  "api_members": ["<api_members>"]
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-401-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "abss": ["<abss>"],   "api_members": ["<api_members>"] }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-401-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-401-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "abss": ["<abss>"],
+  "api_members": ["<api_members>"]
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "parentalcontrol:subscribersite/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "abss": ["<abss>"]
   }
 ]
 ```
@@ -229,590 +2034,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="parentalcontrol-subscribersite-subscriber-site-parental-control-properties-object">
-
+<h1>parentalcontrol:subscribersite : Subscriber site parental control properties object.</h1>
 <p>This object represents a set of parental control properties for
 subscriber site.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to parentalcontrol:subscribersite are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the parentalcontrol:subscribersite object reference
-has the following components:</p>
-<blockquote><ul>
-<li><p>The name of the site.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>parentalcontrol:subscribersite/ZG5zLm5ldHdvcmtfdmlldyQxMTk:wintermute</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>block_size, dca_sub_bw_list, dca_sub_query_count, enable_gcp_precedence_over_allowed_list, enable_global_allow_list_rpz, enable_global_content_policy, enable_rpz_filtering_bypass, first_port, global_allow_list_rpz, name, stop_anycast, strict_nat</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="abss">
-<h3>abss</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.abss">
-abss</dt>
-<dd></dd></dl>
 
-<p>The list of ABS for the site.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Parental control additional blocking server(ABS)</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="api-members">
-<h3>api_members</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.api_members">
-api_members</dt>
-<dd></dd></dl>
 
-<p>The list of API members for the site.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Site member parental control settings</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="api-port">
-<h3>api_port</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.api_port">
-api_port</dt>
-<dd></dd></dl>
 
-<p>The port number for gRPC API server.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The api_port cannot be updated.</p>
-<p>api_port cannot be written.</p>
-</section>
-<section id="block-size">
-<h3>block_size</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.block_size">
-block_size</dt>
-<dd></dd></dl>
-
-<p>The size of the Deterministic NAT block-size.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The block_size is part of the base object.</p>
-</section>
-<section id="blocking-ipv4-vip1">
-<h3>blocking_ipv4_vip1</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.blocking_ipv4_vip1">
-blocking_ipv4_vip1</dt>
-<dd></dd></dl>
-
-<p>The <a href="/reference/glossary/">IPv4 Address</a> of the blocking server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="blocking-ipv4-vip2">
-<h3>blocking_ipv4_vip2</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.blocking_ipv4_vip2">
-blocking_ipv4_vip2</dt>
-<dd></dd></dl>
-
-<p>The <a href="/reference/glossary/">IPv4 Address</a> of the blocking server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="blocking-ipv6-vip1">
-<h3>blocking_ipv6_vip1</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.blocking_ipv6_vip1">
-blocking_ipv6_vip1</dt>
-<dd></dd></dl>
-
-<p>The <a href="/reference/glossary/">IPv6 Address</a> of the blocking server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="blocking-ipv6-vip2">
-<h3>blocking_ipv6_vip2</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.blocking_ipv6_vip2">
-blocking_ipv6_vip2</dt>
-<dd></dd></dl>
-
-<p>The <a href="/reference/glossary/">IPv6 Address</a> of the blocking server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.comment">
-comment</dt>
-<dd></dd></dl>
-
-<p>The human readable comment for the site.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="dca-sub-bw-list">
-<h3>dca_sub_bw_list</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.dca_sub_bw_list">
-dca_sub_bw_list</dt>
-<dd></dd></dl>
-
-<p>Enable/disable the DCA subscriber B/W list support.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dca_sub_bw_list is part of the base object.</p>
-</section>
-<section id="dca-sub-query-count">
-<h3>dca_sub_query_count</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.dca_sub_query_count">
-dca_sub_query_count</dt>
-<dd></dd></dl>
-
-<p>Enable/disable the DCA subscriber query count.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dca_sub_query_count is part of the base object.</p>
-</section>
-<section id="enable-gcp-precedence-over-allowed-list">
-<h3>enable_gcp_precedence_over_allowed_list</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.enable_gcp_precedence_over_allowed_list">
-enable_gcp_precedence_over_allowed_list</dt>
-<dd></dd></dl>
-
-<p>Enable/disable global content filter policy over allowed list.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The enable_gcp_precedence_over_allowed_list is part of the base object.</p>
-</section>
-<section id="enable-global-allow-list-rpz">
-<h3>enable_global_allow_list_rpz</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.enable_global_allow_list_rpz">
-enable_global_allow_list_rpz</dt>
-<dd></dd></dl>
-
-<p>Enable/disable global allow list RPZ setting.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The enable_global_allow_list_rpz is part of the base object.</p>
-</section>
-<section id="enable-global-content-policy">
-<h3>enable_global_content_policy</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.enable_global_content_policy">
-enable_global_content_policy</dt>
-<dd></dd></dl>
-
-<p>Enable/disable global content policy setting.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The enable_global_content_policy is part of the base object.</p>
-</section>
-<section id="enable-rpz-filtering-bypass">
-<h3>enable_rpz_filtering_bypass</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.enable_rpz_filtering_bypass">
-enable_rpz_filtering_bypass</dt>
-<dd></dd></dl>
-
-<p>Enable/disable Subscriber Secure Policy Bypass for Allowed list.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The enable_rpz_filtering_bypass is part of the base object.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="first-port">
-<h3>first_port</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.first_port">
-first_port</dt>
-<dd></dd></dl>
-
-<p>The start of the first Deterministic block.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1024</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The first_port is part of the base object.</p>
-</section>
-<section id="global-allow-list-rpz">
-<h3>global_allow_list_rpz</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.global_allow_list_rpz">
-global_allow_list_rpz</dt>
-<dd></dd></dl>
-
-<p>Global allow list RPZ index. Valid values are between 0 and 63.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The global_allow_list_rpz is part of the base object.</p>
-</section>
-<section id="global-content-policy-bit-numbers">
-<h3>global_content_policy_bit_numbers</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.global_content_policy_bit_numbers">
-global_content_policy_bit_numbers</dt>
-<dd></dd></dl>
-
-<p>Global content filter policy bit numbers in range of 0 to 127.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="maximum-subscribers">
-<h3>maximum_subscribers</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.maximum_subscribers">
-maximum_subscribers</dt>
-<dd></dd></dl>
-
-<p>The max number of subscribers for the site.
-It is used to configure the cache size.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1000000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="members">
-<h3>members</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.members">
-members</dt>
-<dd></dd></dl>
-
-<p>The list of members for the site.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Site member parental control settings</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="msps">
-<h3>msps</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.msps">
-msps</dt>
-<dd></dd></dl>
-
-<p>The list of MSP for the site.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Parental control managed service provider (MSP) service</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of the site.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-</section>
-<section id="nas-gateways">
-<h3>nas_gateways</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.nas_gateways">
-nas_gateways</dt>
-<dd></dd></dl>
-
-<p>The list of accounting log servers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">NAS gateway mobile security settings</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="nas-port">
-<h3>nas_port</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.nas_port">
-nas_port</dt>
-<dd></dd></dl>
-
-<p>The port number to reach the collector.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1813</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="proxy-rpz-passthru">
-<h3>proxy_rpz_passthru</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.proxy_rpz_passthru">
-proxy_rpz_passthru</dt>
-<dd></dd></dl>
-
-<p>Enforce the global proxy list.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="spms">
-<h3>spms</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.spms">
-spms</dt>
-<dd></dd></dl>
-
-<p>The list of SPM for the site.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Parental control policy management service (SPM)</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="stop-anycast">
-<h3>stop_anycast</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.stop_anycast">
-stop_anycast</dt>
-<dd></dd></dl>
-
-<p>Stop the anycast service when the subscriber service is in the interim state.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The stop_anycast is part of the base object.</p>
-</section>
-<section id="strict-nat">
-<h3>strict_nat</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.strict_nat">
-strict_nat</dt>
-<dd></dd></dl>
-
-<p>Restrict subscriber cache entries to NATed clients.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The strict_nat is part of the base object.</p>
-</section>
-<section id="subscriber-collection-type">
-<h3>subscriber_collection_type</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscribersite.subscriber_collection_type">
-subscriber_collection_type</dt>
-<dd></dd></dl>
-
-<p>Subscriber collection type either RADIUS or API.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>API</p></li>
-<li><p>RADIUS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>RADIUS</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -1046,5 +2277,4 @@ subscriber_collection_type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

@@ -8,19 +8,23 @@ sourcePath: "objects/parentalcontrol.subscriberrecord.html"
 permalink: "/reference/objects/parentalcontrol-subscriberrecord/index.html"
 ---
 
+<span id="module-parentalcontrol:subscriberrecord"></span><span id="parentalcontrol-subscriberrecord-parental-control-subscriber-record-object"></span>
+
 ## Purpose
 
 This object represents a set of parental control properties for subscriber record.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/parentalcontrol:subscriberrecord` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/parentalcontrol:subscriberrecord` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/parentalcontrol:subscriberrecord` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/parentalcontrol:subscriberrecord` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -37,16 +41,1458 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `site`
 - `subscriber_id`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to parentalcontrol:subscriberrecord are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>IP/Prefix/LocalId/IPSD</em> part of the subscriberrecord object
+reference has the following components:</p>
+<blockquote><ul>
+<li><p>IP: IP Address of the subscriberrecord.</p></li>
+<li><p>Prefix: Prefix length for IP Address of the subscriberrecord.</p></li>
+<li><p>LocalId: Local Id of the subscriberrecord.</p></li>
+<li><p>IPSD: IP Address Space Discriminator of the subscriberrecord.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><dl>
+<dt>“parentalcontrol:subscriberrecord/</dt><dd><dl>
+<dt>MTAuMTAuMTAuMTAkMzIkYTBiMGMwZDBlMGYwJEJMUg:10.10.10.10/32/</dt><dd><p>a0b0c0d0e0f0/BLR”</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`accounting_session_id`](#field-accounting-session-id) | String. | Optional/conditional | Yes | Yes | No |
+| [`alt_ip_addr`](#field-alt-ip-addr) | String. | Optional/conditional | Yes | Yes | No |
+| [`ans0`](#field-ans0) | String. | Optional/conditional | Yes | Yes | No |
+| [`ans1`](#field-ans1) | String. | Optional/conditional | Yes | Yes | No |
+| [`ans2`](#field-ans2) | String. | Optional/conditional | Yes | Yes | No |
+| [`ans3`](#field-ans3) | String. | Optional/conditional | Yes | Yes | No |
+| [`ans4`](#field-ans4) | String. | Optional/conditional | Yes | Yes | No |
+| [`black_list`](#field-black-list) | String. | Optional/conditional | Yes | Yes | No |
+| [`bwflag`](#field-bwflag) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dynamic_category_policy`](#field-dynamic-category-policy) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`flags`](#field-flags) | String. | Optional/conditional | Yes | Yes | No |
+| [`ip_addr`](#field-ip-addr) | String. | Required | Yes | Yes | Yes |
+| [`ipsd`](#field-ipsd) | String. | Required | Yes | Yes | Yes |
+| [`localid`](#field-localid) | String. | Required | Yes | Yes | Yes |
+| [`nas_contextual`](#field-nas-contextual) | String. | Optional/conditional | Yes | Yes | No |
+| [`op_code`](#field-op-code) | String. | Optional/conditional | Yes | Yes | No |
+| [`parental_control_policy`](#field-parental-control-policy) | String. | Optional/conditional | Yes | Yes | No |
+| [`prefix`](#field-prefix) | Unsigned integer. | Required | Yes | Yes | Yes |
+| [`proxy_all`](#field-proxy-all) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`site`](#field-site) | String. | Required | Yes | Yes | Yes |
+| [`subscriber_id`](#field-subscriber-id) | String. | Required | Yes | Yes | Yes |
+| [`subscriber_secure_policy`](#field-subscriber-secure-policy) | String. | Optional/conditional | Yes | Yes | No |
+| [`unknown_category_policy`](#field-unknown-category-policy) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`white_list`](#field-white-list) | String. | Optional/conditional | Yes | Yes | No |
+| [`wpc_category_policy`](#field-wpc-category-policy) | String. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-accounting-session-id">
+<span id="accounting-session-id"></span><span id="parentalcontrol-subscriberrecord-accounting-session-id"></span><span id="parentalcontrol:subscriberrecord.accounting_session_id"></span>
+
+<h3 id="field-accounting-session-id"><code>accounting_session_id</code></h3>
+
+<p>accounting_session_id</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The accounting_session_id is part of the base object.</p></div>
+
+#### accounting_session_id Examples
+
+<div class="field-examples" data-field-example="field-accounting-session-id">
+
+Request body example:
+
+```json
+{
+  "accounting_session_id": "<accounting_session_id>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "accounting_session_id": "<accounting_session_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-alt-ip-addr">
+<span id="alt-ip-addr"></span><span id="parentalcontrol-subscriberrecord-alt-ip-addr"></span><span id="parentalcontrol:subscriberrecord.alt_ip_addr"></span>
+
+<h3 id="field-alt-ip-addr"><code>alt_ip_addr</code></h3>
+
+<p>alt_ip_addr</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### alt_ip_addr Examples
+
+<div class="field-examples" data-field-example="field-alt-ip-addr">
+
+Request body example:
+
+```json
+{
+  "alt_ip_addr": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "alt_ip_addr": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ans0">
+<span id="ans0"></span><span id="parentalcontrol-subscriberrecord-ans0"></span><span id="parentalcontrol:subscriberrecord.ans0"></span>
+
+<h3 id="field-ans0"><code>ans0</code></h3>
+
+<p>ans0</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ans0 Examples
+
+<div class="field-examples" data-field-example="field-ans0">
+
+Request body example:
+
+```json
+{
+  "ans0": "<ans0>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "ans0": "<ans0>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ans1">
+<span id="ans1"></span><span id="parentalcontrol-subscriberrecord-ans1"></span><span id="parentalcontrol:subscriberrecord.ans1"></span>
+
+<h3 id="field-ans1"><code>ans1</code></h3>
+
+<p>ans1</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ans1 Examples
+
+<div class="field-examples" data-field-example="field-ans1">
+
+Request body example:
+
+```json
+{
+  "ans1": "<ans1>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "ans1": "<ans1>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ans2">
+<span id="ans2"></span><span id="parentalcontrol-subscriberrecord-ans2"></span><span id="parentalcontrol:subscriberrecord.ans2"></span>
+
+<h3 id="field-ans2"><code>ans2</code></h3>
+
+<p>ans2</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ans2 Examples
+
+<div class="field-examples" data-field-example="field-ans2">
+
+Request body example:
+
+```json
+{
+  "ans2": "<ans2>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "ans2": "<ans2>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ans3">
+<span id="ans3"></span><span id="parentalcontrol-subscriberrecord-ans3"></span><span id="parentalcontrol:subscriberrecord.ans3"></span>
+
+<h3 id="field-ans3"><code>ans3</code></h3>
+
+<p>ans3</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ans3 Examples
+
+<div class="field-examples" data-field-example="field-ans3">
+
+Request body example:
+
+```json
+{
+  "ans3": "<ans3>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "ans3": "<ans3>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ans4">
+<span id="ans4"></span><span id="parentalcontrol-subscriberrecord-ans4"></span><span id="parentalcontrol:subscriberrecord.ans4"></span>
+
+<h3 id="field-ans4"><code>ans4</code></h3>
+
+<p>ans4</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ans4 Examples
+
+<div class="field-examples" data-field-example="field-ans4">
+
+Request body example:
+
+```json
+{
+  "ans4": "<ans4>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "ans4": "<ans4>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-black-list">
+<span id="black-list"></span><span id="parentalcontrol-subscriberrecord-black-list"></span><span id="parentalcontrol:subscriberrecord.black_list"></span>
+
+<h3 id="field-black-list"><code>black_list</code></h3>
+
+<p>black_list</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### black_list Examples
+
+<div class="field-examples" data-field-example="field-black-list">
+
+Request body example:
+
+```json
+{
+  "black_list": "<black_list>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "black_list": "<black_list>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-bwflag">
+<span id="bwflag"></span><span id="parentalcontrol-subscriberrecord-bwflag"></span><span id="parentalcontrol:subscriberrecord.bwflag"></span>
+
+<h3 id="field-bwflag"><code>bwflag</code></h3>
+
+<p>bwflag</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### bwflag Examples
+
+<div class="field-examples" data-field-example="field-bwflag">
+
+Request body example:
+
+```json
+{
+  "bwflag": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "bwflag": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dynamic-category-policy">
+<span id="dynamic-category-policy"></span><span id="parentalcontrol-subscriberrecord-dynamic-category-policy"></span><span id="parentalcontrol:subscriberrecord.dynamic_category_policy"></span>
+
+<h3 id="field-dynamic-category-policy"><code>dynamic_category_policy</code></h3>
+
+<p>dynamic_category_policy</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### dynamic_category_policy Examples
+
+<div class="field-examples" data-field-example="field-dynamic-category-policy">
+
+Request body example:
+
+```json
+{
+  "dynamic_category_policy": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "dynamic_category_policy": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-flags">
+<span id="flags"></span><span id="parentalcontrol-subscriberrecord-flags"></span><span id="parentalcontrol:subscriberrecord.flags"></span>
+
+<h3 id="field-flags"><code>flags</code></h3>
+
+<p>flags</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### flags Examples
+
+<div class="field-examples" data-field-example="field-flags">
+
+Request body example:
+
+```json
+{
+  "flags": "<flags>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "flags": "<flags>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ip-addr">
+<span id="ip-addr"></span><span id="parentalcontrol-subscriberrecord-ip-addr"></span><span id="parentalcontrol:subscriberrecord.ip_addr"></span>
+
+<h3 id="field-ip-addr"><code>ip_addr</code></h3>
+
+<p>ip_addr</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ip_addr is part of the base object.</p></div>
+
+#### ip_addr Examples
+
+<div class="field-examples" data-field-example="field-ip-addr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscriberrecord?ip_addr=%3Cip_addr%3E
+```
+
+Request body example:
+
+```json
+{
+  "ip_addr": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "ip_addr": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipsd">
+<span id="ipsd"></span><span id="parentalcontrol-subscriberrecord-ipsd"></span><span id="parentalcontrol:subscriberrecord.ipsd"></span>
+
+<h3 id="field-ipsd"><code>ipsd</code></h3>
+
+<p>ipsd</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ipsd is part of the base object.</p></div>
+
+#### ipsd Examples
+
+<div class="field-examples" data-field-example="field-ipsd">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscriberrecord?ipsd=%3Cipsd%3E
+```
+
+Request body example:
+
+```json
+{
+  "ipsd": "<ipsd>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "ipsd": "<ipsd>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-localid">
+<span id="localid"></span><span id="parentalcontrol-subscriberrecord-localid"></span><span id="parentalcontrol:subscriberrecord.localid"></span>
+
+<h3 id="field-localid"><code>localid</code></h3>
+
+<p>localid</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The localid is part of the base object.</p></div>
+
+#### localid Examples
+
+<div class="field-examples" data-field-example="field-localid">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscriberrecord?localid=%3Clocalid%3E
+```
+
+Request body example:
+
+```json
+{
+  "localid": "<localid>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "localid": "<localid>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-nas-contextual">
+<span id="nas-contextual"></span><span id="parentalcontrol-subscriberrecord-nas-contextual"></span><span id="parentalcontrol:subscriberrecord.nas_contextual"></span>
+
+<h3 id="field-nas-contextual"><code>nas_contextual</code></h3>
+
+<p>nas_contextual</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### nas_contextual Examples
+
+<div class="field-examples" data-field-example="field-nas-contextual">
+
+Request body example:
+
+```json
+{
+  "nas_contextual": "<nas_contextual>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "nas_contextual": "<nas_contextual>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-op-code">
+<span id="op-code"></span><span id="parentalcontrol-subscriberrecord-op-code"></span><span id="parentalcontrol:subscriberrecord.op_code"></span>
+
+<h3 id="field-op-code"><code>op_code</code></h3>
+
+<p>op_code</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### op_code Examples
+
+<div class="field-examples" data-field-example="field-op-code">
+
+Request body example:
+
+```json
+{
+  "op_code": "<op_code>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "op_code": "<op_code>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-parental-control-policy">
+<span id="parental-control-policy"></span><span id="parentalcontrol-subscriberrecord-parental-control-policy"></span><span id="parentalcontrol:subscriberrecord.parental_control_policy"></span>
+
+<h3 id="field-parental-control-policy"><code>parental_control_policy</code></h3>
+
+<p>parental_control_policy</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### parental_control_policy Examples
+
+<div class="field-examples" data-field-example="field-parental-control-policy">
+
+Request body example:
+
+```json
+{
+  "parental_control_policy": "<parental_control_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "parental_control_policy": "<parental_control_policy>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-prefix">
+<span id="prefix"></span><span id="parentalcontrol-subscriberrecord-prefix"></span><span id="parentalcontrol:subscriberrecord.prefix"></span>
+
+<h3 id="field-prefix"><code>prefix</code></h3>
+
+<p>prefix</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The prefix is part of the base object.</p></div>
+
+#### prefix Examples
+
+<div class="field-examples" data-field-example="field-prefix">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscriberrecord?prefix=%3Cprefix%3E
+```
+
+Request body example:
+
+```json
+{
+  "prefix": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "prefix": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-proxy-all">
+<span id="proxy-all"></span><span id="parentalcontrol-subscriberrecord-proxy-all"></span><span id="parentalcontrol:subscriberrecord.proxy_all"></span>
+
+<h3 id="field-proxy-all"><code>proxy_all</code></h3>
+
+<p>proxy_all</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### proxy_all Examples
+
+<div class="field-examples" data-field-example="field-proxy-all">
+
+Request body example:
+
+```json
+{
+  "proxy_all": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "proxy_all": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-site">
+<span id="site"></span><span id="parentalcontrol-subscriberrecord-site"></span><span id="parentalcontrol:subscriberrecord.site"></span>
+
+<h3 id="field-site"><code>site</code></h3>
+
+<p>site</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The site is part of the base object.</p></div>
+
+#### site Examples
+
+<div class="field-examples" data-field-example="field-site">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscriberrecord?site=%3Csite%3E
+```
+
+Request body example:
+
+```json
+{
+  "site": "<site>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "site": "<site>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-subscriber-id">
+<span id="subscriber-id"></span><span id="parentalcontrol-subscriberrecord-subscriber-id"></span><span id="parentalcontrol:subscriberrecord.subscriber_id"></span>
+
+<h3 id="field-subscriber-id"><code>subscriber_id</code></h3>
+
+<p>subscriber_id</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The subscriber_id is part of the base object.</p></div>
+
+#### subscriber_id Examples
+
+<div class="field-examples" data-field-example="field-subscriber-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/parentalcontrol:subscriberrecord?subscriber_id=%3Csubscriber_id%3E
+```
+
+Request body example:
+
+```json
+{
+  "subscriber_id": "<subscriber_id>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "subscriber_id": "<subscriber_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-subscriber-secure-policy">
+<span id="subscriber-secure-policy"></span><span id="parentalcontrol-subscriberrecord-subscriber-secure-policy"></span><span id="parentalcontrol:subscriberrecord.subscriber_secure_policy"></span>
+
+<h3 id="field-subscriber-secure-policy"><code>subscriber_secure_policy</code></h3>
+
+<p>subscriber_secure_policy</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### subscriber_secure_policy Examples
+
+<div class="field-examples" data-field-example="field-subscriber-secure-policy">
+
+Request body example:
+
+```json
+{
+  "subscriber_secure_policy": "<subscriber_secure_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "subscriber_secure_policy": "<subscriber_secure_policy>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-unknown-category-policy">
+<span id="unknown-category-policy"></span><span id="parentalcontrol-subscriberrecord-unknown-category-policy"></span><span id="parentalcontrol:subscriberrecord.unknown_category_policy"></span>
+
+<h3 id="field-unknown-category-policy"><code>unknown_category_policy</code></h3>
+
+<p>unknown_category_policy</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### unknown_category_policy Examples
+
+<div class="field-examples" data-field-example="field-unknown-category-policy">
+
+Request body example:
+
+```json
+{
+  "unknown_category_policy": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "unknown_category_policy": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-white-list">
+<span id="white-list"></span><span id="parentalcontrol-subscriberrecord-white-list"></span><span id="parentalcontrol:subscriberrecord.white_list"></span>
+
+<h3 id="field-white-list"><code>white_list</code></h3>
+
+<p>white_list</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### white_list Examples
+
+<div class="field-examples" data-field-example="field-white-list">
+
+Request body example:
+
+```json
+{
+  "white_list": "<white_list>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "white_list": "<white_list>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-wpc-category-policy">
+<span id="wpc-category-policy"></span><span id="parentalcontrol-subscriberrecord-wpc-category-policy"></span><span id="parentalcontrol:subscriberrecord.wpc_category_policy"></span>
+
+<h3 id="field-wpc-category-policy"><code>wpc_category_policy</code></h3>
+
+<p>wpc_category_policy</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### wpc_category_policy Examples
+
+<div class="field-examples" data-field-example="field-wpc-category-policy">
+
+Request body example:
+
+```json
+{
+  "wpc_category_policy": "<wpc_category_policy>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
+  "wpc_category_policy": "<wpc_category_policy>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-274-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-274-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-274-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-274-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-274-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-274-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-274-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-274-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-396-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-396-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-396-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-396-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-396-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-396-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-396-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-396-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-274-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-274-curl-tab" data-language="curl">
+<div id="tabs-396-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-396-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -56,11 +1502,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:subscriberrecord?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:subscriberrecord?_return_fields=accounting_session_id%2Cip_addr%2Cipsd%2Clocalid&_max_results=25"
 ```
 
 </div>
-<div id="tabs-274-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-274-python-tab" data-language="python">
+<div id="tabs-396-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-396-python-tab" data-language="python">
 
 ```python
 import os
@@ -71,7 +1517,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/parentalcontrol:subscriberrecord"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "accounting_session_id,ip_addr,ipsd,localid", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -85,7 +1531,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-274-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-274-bash-tab" data-language="bash">
+<div id="tabs-396-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-396-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -98,13 +1544,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:subscriberrecord?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/parentalcontrol:subscriberrecord?_return_fields=accounting_session_id%2Cip_addr%2Cipsd%2Clocalid&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-274-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-274-powershell-tab" data-language="powershell">
+<div id="tabs-396-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-396-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -112,7 +1558,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/parentalcontrol:subscriberrecord?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/parentalcontrol:subscriberrecord?_return_fields=accounting_session_id%2Cip_addr%2Cipsd%2Clocalid&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -126,16 +1572,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-275-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-275-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-275-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-275-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-275-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-275-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-275-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-275-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-397-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-397-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-397-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-397-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-397-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-397-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-397-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-397-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-275-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-275-curl-tab" data-language="curl">
+<div id="tabs-397-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -148,7 +1594,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-275-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-275-python-tab" data-language="python">
+<div id="tabs-397-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-python-tab" data-language="python">
 
 ```python
 import os
@@ -174,7 +1620,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-275-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-275-bash-tab" data-language="bash">
+<div id="tabs-397-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -191,7 +1637,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-275-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-275-powershell-tab" data-language="powershell">
+<div id="tabs-397-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -215,15 +1661,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-398-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-398-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-398-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-398-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-398-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-398-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-398-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-398-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-398-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-398-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "accounting_session_id": "<accounting_session_id>",   "alt_ip_addr": "192.0.2.10" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-398-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-398-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "accounting_session_id": "<accounting_session_id>",
+  "alt_ip_addr": "192.0.2.10"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-398-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-398-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "accounting_session_id": "<accounting_session_id>",   "alt_ip_addr": "192.0.2.10" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-398-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-398-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "accounting_session_id": "<accounting_session_id>",
+  "alt_ip_addr": "192.0.2.10"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "parentalcontrol:subscriberrecord/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "accounting_session_id": "<accounting_session_id>"
   }
 ]
 ```
@@ -244,502 +1762,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="parentalcontrol-subscriberrecord-parental-control-subscriber-record-object">
-
+<h1>parentalcontrol:subscriberrecord : Parental control subscriber record object.</h1>
 <p>This object represents a set of parental control properties for
 subscriber record.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to parentalcontrol:subscriberrecord are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>IP/Prefix/LocalId/IPSD</em> part of the subscriberrecord object
-reference has the following components:</p>
-<blockquote><ul>
-<li><p>IP: IP Address of the subscriberrecord.</p></li>
-<li><p>Prefix: Prefix length for IP Address of the subscriberrecord.</p></li>
-<li><p>LocalId: Local Id of the subscriberrecord.</p></li>
-<li><p>IPSD: IP Address Space Discriminator of the subscriberrecord.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><dl>
-<dt>“parentalcontrol:subscriberrecord/</dt><dd><dl>
-<dt>MTAuMTAuMTAuMTAkMzIkYTBiMGMwZDBlMGYwJEJMUg:10.10.10.10/32/</dt><dd><p>a0b0c0d0e0f0/BLR”</p>
-</dd>
-</dl>
-</dd>
-</dl>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>accounting_session_id, ip_addr, ipsd, localid, prefix, site, subscriber_id</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>ip_addr</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>ipsd</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>localid</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>prefix</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>site</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>subscriber_id</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="accounting-session-id">
-<h3>accounting_session_id</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.accounting_session_id">
-accounting_session_id</dt>
-<dd></dd></dl>
 
-<p>accounting_session_id</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The accounting_session_id is part of the base object.</p>
-</section>
-<section id="alt-ip-addr">
-<h3>alt_ip_addr</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.alt_ip_addr">
-alt_ip_addr</dt>
-<dd></dd></dl>
 
-<p>alt_ip_addr</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ans0">
-<h3>ans0</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.ans0">
-ans0</dt>
-<dd></dd></dl>
 
-<p>ans0</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ans1">
-<h3>ans1</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.ans1">
-ans1</dt>
-<dd></dd></dl>
-
-<p>ans1</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ans2">
-<h3>ans2</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.ans2">
-ans2</dt>
-<dd></dd></dl>
-
-<p>ans2</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ans3">
-<h3>ans3</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.ans3">
-ans3</dt>
-<dd></dd></dl>
-
-<p>ans3</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ans4">
-<h3>ans4</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.ans4">
-ans4</dt>
-<dd></dd></dl>
-
-<p>ans4</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="black-list">
-<h3>black_list</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.black_list">
-black_list</dt>
-<dd></dd></dl>
-
-<p>black_list</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="bwflag">
-<h3>bwflag</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.bwflag">
-bwflag</dt>
-<dd></dd></dl>
-
-<p>bwflag</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="dynamic-category-policy">
-<h3>dynamic_category_policy</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.dynamic_category_policy">
-dynamic_category_policy</dt>
-<dd></dd></dl>
-
-<p>dynamic_category_policy</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="flags">
-<h3>flags</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.flags">
-flags</dt>
-<dd></dd></dl>
-
-<p>flags</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ip-addr">
-<h3>ip_addr</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.ip_addr">
-ip_addr</dt>
-<dd></dd></dl>
-
-<p>ip_addr</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The ip_addr is part of the base object.</p>
-</section>
-<section id="ipsd">
-<h3>ipsd</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.ipsd">
-ipsd</dt>
-<dd></dd></dl>
-
-<p>ipsd</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The ipsd is part of the base object.</p>
-</section>
-<section id="localid">
-<h3>localid</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.localid">
-localid</dt>
-<dd></dd></dl>
-
-<p>localid</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The localid is part of the base object.</p>
-</section>
-<section id="nas-contextual">
-<h3>nas_contextual</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.nas_contextual">
-nas_contextual</dt>
-<dd></dd></dl>
-
-<p>nas_contextual</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="op-code">
-<h3>op_code</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.op_code">
-op_code</dt>
-<dd></dd></dl>
-
-<p>op_code</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="parental-control-policy">
-<h3>parental_control_policy</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.parental_control_policy">
-parental_control_policy</dt>
-<dd></dd></dl>
-
-<p>parental_control_policy</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="prefix">
-<h3>prefix</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.prefix">
-prefix</dt>
-<dd></dd></dl>
-
-<p>prefix</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The prefix is part of the base object.</p>
-</section>
-<section id="proxy-all">
-<h3>proxy_all</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.proxy_all">
-proxy_all</dt>
-<dd></dd></dl>
-
-<p>proxy_all</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="site">
-<h3>site</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.site">
-site</dt>
-<dd></dd></dl>
-
-<p>site</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The site is part of the base object.</p>
-</section>
-<section id="subscriber-id">
-<h3>subscriber_id</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.subscriber_id">
-subscriber_id</dt>
-<dd></dd></dl>
-
-<p>subscriber_id</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The subscriber_id is part of the base object.</p>
-</section>
-<section id="subscriber-secure-policy">
-<h3>subscriber_secure_policy</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.subscriber_secure_policy">
-subscriber_secure_policy</dt>
-<dd></dd></dl>
-
-<p>subscriber_secure_policy</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="unknown-category-policy">
-<h3>unknown_category_policy</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.unknown_category_policy">
-unknown_category_policy</dt>
-<dd></dd></dl>
-
-<p>unknown_category_policy</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="white-list">
-<h3>white_list</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.white_list">
-white_list</dt>
-<dd></dd></dl>
-
-<p>white_list</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="wpc-category-policy">
-<h3>wpc_category_policy</h3>
-<dl class="wapi attribute">
-<dt id="parentalcontrol:subscriberrecord.wpc_category_policy">
-wpc_category_policy</dt>
-<dd></dd></dl>
-
-<p>wpc_category_policy</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -938,5 +1970,4 @@ wpc_category_policy</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

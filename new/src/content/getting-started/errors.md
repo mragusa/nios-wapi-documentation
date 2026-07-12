@@ -4,7 +4,9 @@ title: "Errors and Status Codes"
 description: "Representative WAPI success and failure responses."
 section: "Guide"
 ---
-WAPI returns HTTP status codes for success and failure. Error response bodies are JSON even if a different return format was requested.
+<h2 id="error-handling">Error Handling</h2>
+
+WAPI returns HTTP status codes for success and failure. All errors return a status code of 400 or higher. Error response bodies are JSON even if a different return format was requested.
 
 | Status | Meaning | Typical Cause |
 |---|---|---|
@@ -15,6 +17,17 @@ WAPI returns HTTP status codes for success and failure. Error response bodies ar
 | 403 | Forbidden | Authenticated user lacks permission. |
 | 404 | Not Found | Object reference does not exist. |
 | 500 | Server Error | Appliance-side failure. |
+
+4xx codes refer to errors caused by the request or request data. 5xx codes refer to server or internal errors that are not normally caused by valid client requests.
+
+The returned message conforms to JSON. The first line of the body contains the text `Error`, an error type, and an error message. A client that only displays a short error description can show the first returned line.
+
+| Field | Meaning |
+|---|---|
+| `Error` | Error type followed by an explanation after `:`. |
+| `code` | Symbolic error code. |
+| `text` | Explanation of the error. |
+| `trace` | Debug trace from the server, present only when debug is enabled. |
 
 ~~~json
 {

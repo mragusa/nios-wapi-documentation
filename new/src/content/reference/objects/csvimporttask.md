@@ -8,19 +8,21 @@ sourcePath: "objects/csvimporttask.html"
 permalink: "/reference/objects/csvimporttask/index.html"
 ---
 
+<span id="module-csvimporttask"></span><span id="csvimporttask-csv-import-task-object"></span>
+
 ## Purpose
 
 This object represents a CSV import task, if the task was created but not started by an import operation, it can be started by modifying it and assigning the value ‘START’ to the ‘action’ field.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/csvimporttask` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/csvimporttask` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/csvimporttask` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,779 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to csvimporttask are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a csvimporttask object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The import id.</p></li>
+</ul>
+</blockquote>
+<p>Example: csvimporttask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`action`](#field-action) | String. Valid values are: SAVE START | Optional/conditional | No | Yes | No |
+| [`admin_name`](#field-admin-name) | String. | Optional/conditional | Yes | No | No |
+| [`end_time`](#field-end-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`file_name`](#field-file-name) | String. | Optional/conditional | Yes | No | No |
+| [`file_size`](#field-file-size) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`import_id`](#field-import-id) | Unsigned integer. | Optional/conditional | Yes | No | Yes |
+| [`lines_failed`](#field-lines-failed) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`lines_processed`](#field-lines-processed) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`lines_warning`](#field-lines-warning) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`on_error`](#field-on-error) | String. Valid values are: CONTINUE STOP | Optional/conditional | Yes | Yes | No |
+| [`operation`](#field-operation) | String. Valid values are: CUSTOM DELETE INSERT REPLACE UPDATE | Optional/conditional | Yes | Yes | No |
+| [`separator`](#field-separator) | String. Valid values are: COMMA SEMICOLON SPACE TAB | Optional/conditional | Yes | No | No |
+| [`start_time`](#field-start-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | String. Valid values are: COMPLETED FAILED PENDING RUNNING STOPPED TEST_COMPLETED TEST_FAILED TEST_RUNNING TEST_STOPPED UPLOADED | Optional/conditional | Yes | No | No |
+| [`update_method`](#field-update-method) | String. Valid values are: MERGE OVERRIDE | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-action">
+<span id="action"></span><span id="csvimporttask-action"></span><span id="csvimporttask.action"></span>
+
+<h3 id="field-action"><code>action</code></h3>
+
+<p>The action to execute.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: SAVE START |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | START |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>START</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>action is not readable.</p></div>
+
+#### action Examples
+
+<div class="field-examples" data-field-example="field-action">
+
+Request body example:
+
+```json
+{
+  "action": "<action>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-admin-name">
+<span id="admin-name"></span><span id="csvimporttask-admin-name"></span><span id="csvimporttask.admin_name"></span>
+
+<h3 id="field-admin-name"><code>admin_name</code></h3>
+
+<p>The login name of the administrator.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The admin_name is part of the base object.</p>
+<p>The admin_name cannot be updated.</p>
+<p>admin_name cannot be written.</p></div>
+
+#### admin_name Examples
+
+<div class="field-examples" data-field-example="field-admin-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "admin_name": "<admin_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-end-time">
+<span id="end-time"></span><span id="csvimporttask-end-time"></span><span id="csvimporttask.end_time"></span>
+
+<h3 id="field-end-time"><code>end_time</code></h3>
+
+<p>The end time of this import operation.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The end_time is part of the base object.</p>
+<p>The end_time cannot be updated.</p>
+<p>end_time cannot be written.</p></div>
+
+#### end_time Examples
+
+<div class="field-examples" data-field-example="field-end-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "end_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-file-name">
+<span id="file-name"></span><span id="csvimporttask-file-name"></span><span id="csvimporttask.file_name"></span>
+
+<h3 id="field-file-name"><code>file_name</code></h3>
+
+<p>The name of the file used for the import operation.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The file_name is part of the base object.</p>
+<p>The file_name cannot be updated.</p>
+<p>file_name cannot be written.</p></div>
+
+#### file_name Examples
+
+<div class="field-examples" data-field-example="field-file-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "file_name": "<file_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-file-size">
+<span id="file-size"></span><span id="csvimporttask-file-size"></span><span id="csvimporttask.file_size"></span>
+
+<h3 id="field-file-size"><code>file_size</code></h3>
+
+<p>The size of the file used for the import operation.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The file_size is part of the base object.</p>
+<p>The file_size cannot be updated.</p>
+<p>file_size cannot be written.</p></div>
+
+#### file_size Examples
+
+<div class="field-examples" data-field-example="field-file-size">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "file_size": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-import-id">
+<span id="import-id"></span><span id="csvimporttask-import-id"></span><span id="csvimporttask.import_id"></span>
+
+<h3 id="field-import-id"><code>import_id</code></h3>
+
+<p>The ID of the current import task.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The import_id is part of the base object.</p>
+<p>The import_id cannot be updated.</p>
+<p>import_id cannot be written.</p></div>
+
+#### import_id Examples
+
+<div class="field-examples" data-field-example="field-import-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/csvimporttask?import_id=%3Cimport_id%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "import_id": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lines-failed">
+<span id="lines-failed"></span><span id="csvimporttask-lines-failed"></span><span id="csvimporttask.lines_failed"></span>
+
+<h3 id="field-lines-failed"><code>lines_failed</code></h3>
+
+<p>The number of lines that encountered an error.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The lines_failed is part of the base object.</p>
+<p>The lines_failed cannot be updated.</p>
+<p>lines_failed cannot be written.</p></div>
+
+#### lines_failed Examples
+
+<div class="field-examples" data-field-example="field-lines-failed">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "lines_failed": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lines-processed">
+<span id="lines-processed"></span><span id="csvimporttask-lines-processed"></span><span id="csvimporttask.lines_processed"></span>
+
+<h3 id="field-lines-processed"><code>lines_processed</code></h3>
+
+<p>The number of lines that have been processed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The lines_processed is part of the base object.</p>
+<p>The lines_processed cannot be updated.</p>
+<p>lines_processed cannot be written.</p></div>
+
+#### lines_processed Examples
+
+<div class="field-examples" data-field-example="field-lines-processed">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "lines_processed": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lines-warning">
+<span id="lines-warning"></span><span id="csvimporttask-lines-warning"></span><span id="csvimporttask.lines_warning"></span>
+
+<h3 id="field-lines-warning"><code>lines_warning</code></h3>
+
+<p>The number of lines that encountered a warning.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The lines_warning is part of the base object.</p>
+<p>The lines_warning cannot be updated.</p>
+<p>lines_warning cannot be written.</p></div>
+
+#### lines_warning Examples
+
+<div class="field-examples" data-field-example="field-lines-warning">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "lines_warning": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-on-error">
+<span id="on-error"></span><span id="csvimporttask-on-error"></span><span id="csvimporttask.on_error"></span>
+
+<h3 id="field-on-error"><code>on_error</code></h3>
+
+<p>The action to take when an error is encountered.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CONTINUE STOP |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | STOP |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>STOP</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The on_error is part of the base object.</p></div>
+
+#### on_error Examples
+
+<div class="field-examples" data-field-example="field-on-error">
+
+Request body example:
+
+```json
+{
+  "on_error": "<on_error>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "on_error": "<on_error>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-operation">
+<span id="operation"></span><span id="csvimporttask-operation"></span><span id="csvimporttask.operation"></span>
+
+<h3 id="field-operation"><code>operation</code></h3>
+
+<p>The operation to execute.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CUSTOM DELETE INSERT REPLACE UPDATE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | INSERT |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>INSERT</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The operation is part of the base object.</p></div>
+
+#### operation Examples
+
+<div class="field-examples" data-field-example="field-operation">
+
+Request body example:
+
+```json
+{
+  "operation": "<operation>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "operation": "<operation>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-separator">
+<span id="separator"></span><span id="csvimporttask-separator"></span><span id="csvimporttask.separator"></span>
+
+<h3 id="field-separator"><code>separator</code></h3>
+
+<p>The separator to be used for the data in the CSV file.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: COMMA SEMICOLON SPACE TAB |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The separator is part of the base object.</p>
+<p>The separator cannot be updated.</p>
+<p>separator cannot be written.</p></div>
+
+#### separator Examples
+
+<div class="field-examples" data-field-example="field-separator">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "separator": "<separator>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-start-time">
+<span id="start-time"></span><span id="csvimporttask-start-time"></span><span id="csvimporttask.start_time"></span>
+
+<h3 id="field-start-time"><code>start_time</code></h3>
+
+<p>The start time of the import operation.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The start_time is part of the base object.</p>
+<p>The start_time cannot be updated.</p>
+<p>start_time cannot be written.</p></div>
+
+#### start_time Examples
+
+<div class="field-examples" data-field-example="field-start-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "start_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="csvimporttask-status"></span><span id="csvimporttask.status"></span>
+
+<h3 id="field-status"><code>status</code></h3>
+
+<p>The status of the import operation</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: COMPLETED FAILED PENDING RUNNING STOPPED TEST_COMPLETED TEST_FAILED TEST_RUNNING TEST_STOPPED UPLOADED |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status is part of the base object.</p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+
+#### status Examples
+
+<div class="field-examples" data-field-example="field-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "status": "<status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-update-method">
+<span id="update-method"></span><span id="csvimporttask-update-method"></span><span id="csvimporttask.update_method"></span>
+
+<h3 id="field-update-method"><code>update_method</code></h3>
+
+<p>The update method to be used for the operation.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: MERGE OVERRIDE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | OVERRIDE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>OVERRIDE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The update_method is part of the base object.</p></div>
+
+#### update_method Examples
+
+<div class="field-examples" data-field-example="field-update-method">
+
+Request body example:
+
+```json
+{
+  "update_method": "2026-01-01T00:00:00Z"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "csvimporttask/<object-reference>",
+  "update_method": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-40-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-40-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-40-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-40-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-40-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-40-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-40-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-40-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-55-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-55-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-55-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-55-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-55-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-55-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-55-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-55-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-40-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-curl-tab" data-language="curl">
+<div id="tabs-55-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-55-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +816,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/csvimporttask?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/csvimporttask?_return_fields=admin_name%2Cend_time%2Cfile_name%2Cfile_size&_max_results=25"
 ```
 
 </div>
-<div id="tabs-40-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-python-tab" data-language="python">
+<div id="tabs-55-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-55-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +831,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/csvimporttask"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "admin_name,end_time,file_name,file_size", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +845,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-40-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-bash-tab" data-language="bash">
+<div id="tabs-55-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-55-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +858,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/csvimporttask?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/csvimporttask?_return_fields=admin_name%2Cend_time%2Cfile_name%2Cfile_size&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-40-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-40-powershell-tab" data-language="powershell">
+<div id="tabs-55-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-55-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +872,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/csvimporttask?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/csvimporttask?_return_fields=admin_name%2Cend_time%2Cfile_name%2Cfile_size&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +886,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-56-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-56-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-56-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-56-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-56-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-56-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-56-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-56-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-56-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-56-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "action": "<action>",   "on_error": "<on_error>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-56-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-56-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "action": "<action>",
+  "on_error": "<on_error>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-56-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-56-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "action": "<action>",   "on_error": "<on_error>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-56-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-56-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "action": "<action>",
+  "on_error": "<on_error>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "csvimporttask/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "admin_name": "<admin_name>"
   }
 ]
 ```
@@ -154,363 +991,21 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="csvimporttask-csv-import-task-object">
-
+<h1>csvimporttask : CSV Import task object.</h1>
 <p>This object represents a CSV import task, if the task was created
 but not started by an import operation, it can be started by modifying
 it and assigning the value ‘START’ to the ‘action’ field.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to csvimporttask are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a csvimporttask object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The import id.</p></li>
-</ul>
-</blockquote>
-<p>Example: csvimporttask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>admin_name, end_time, file_name, file_size, import_id, lines_failed, lines_processed, lines_warning, on_error, operation, separator, start_time, status, update_method</strong>.</p>
-<section id="action">
-<h3>action</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.action">
-action</dt>
-<dd></dd></dl>
 
-<p>The action to execute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>SAVE</p></li>
-<li><p>START</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>START</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>action is not readable.</p>
-</section>
-<section id="admin-name">
-<h3>admin_name</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.admin_name">
-admin_name</dt>
-<dd></dd></dl>
 
-<p>The login name of the administrator.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The admin_name is part of the base object.</p>
-<p>The admin_name cannot be updated.</p>
-<p>admin_name cannot be written.</p>
-</section>
-<section id="end-time">
-<h3>end_time</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.end_time">
-end_time</dt>
-<dd></dd></dl>
 
-<p>The end time of this import operation.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The end_time is part of the base object.</p>
-<p>The end_time cannot be updated.</p>
-<p>end_time cannot be written.</p>
-</section>
-<section id="file-name">
-<h3>file_name</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.file_name">
-file_name</dt>
-<dd></dd></dl>
-
-<p>The name of the file used for the import operation.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The file_name is part of the base object.</p>
-<p>The file_name cannot be updated.</p>
-<p>file_name cannot be written.</p>
-</section>
-<section id="file-size">
-<h3>file_size</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.file_size">
-file_size</dt>
-<dd></dd></dl>
-
-<p>The size of the file used for the import operation.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The file_size is part of the base object.</p>
-<p>The file_size cannot be updated.</p>
-<p>file_size cannot be written.</p>
-</section>
-<section id="import-id">
-<h3>import_id</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.import_id">
-import_id</dt>
-<dd></dd></dl>
-
-<p>The ID of the current import task.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The import_id is part of the base object.</p>
-<p>The import_id cannot be updated.</p>
-<p>import_id cannot be written.</p>
-</section>
-<section id="lines-failed">
-<h3>lines_failed</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.lines_failed">
-lines_failed</dt>
-<dd></dd></dl>
-
-<p>The number of lines that encountered an error.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The lines_failed is part of the base object.</p>
-<p>The lines_failed cannot be updated.</p>
-<p>lines_failed cannot be written.</p>
-</section>
-<section id="lines-processed">
-<h3>lines_processed</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.lines_processed">
-lines_processed</dt>
-<dd></dd></dl>
-
-<p>The number of lines that have been processed.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The lines_processed is part of the base object.</p>
-<p>The lines_processed cannot be updated.</p>
-<p>lines_processed cannot be written.</p>
-</section>
-<section id="lines-warning">
-<h3>lines_warning</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.lines_warning">
-lines_warning</dt>
-<dd></dd></dl>
-
-<p>The number of lines that encountered a warning.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The lines_warning is part of the base object.</p>
-<p>The lines_warning cannot be updated.</p>
-<p>lines_warning cannot be written.</p>
-</section>
-<section id="on-error">
-<h3>on_error</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.on_error">
-on_error</dt>
-<dd></dd></dl>
-
-<p>The action to take when an error is encountered.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CONTINUE</p></li>
-<li><p>STOP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>STOP</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The on_error is part of the base object.</p>
-</section>
-<section id="operation">
-<h3>operation</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.operation">
-operation</dt>
-<dd></dd></dl>
-
-<p>The operation to execute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CUSTOM</p></li>
-<li><p>DELETE</p></li>
-<li><p>INSERT</p></li>
-<li><p>REPLACE</p></li>
-<li><p>UPDATE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>INSERT</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The operation is part of the base object.</p>
-</section>
-<section id="separator">
-<h3>separator</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.separator">
-separator</dt>
-<dd></dd></dl>
-
-<p>The separator to be used for the data in the CSV file.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMMA</p></li>
-<li><p>SEMICOLON</p></li>
-<li><p>SPACE</p></li>
-<li><p>TAB</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The separator is part of the base object.</p>
-<p>The separator cannot be updated.</p>
-<p>separator cannot be written.</p>
-</section>
-<section id="start-time">
-<h3>start_time</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.start_time">
-start_time</dt>
-<dd></dd></dl>
-
-<p>The start time of the import operation.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The start_time is part of the base object.</p>
-<p>The start_time cannot be updated.</p>
-<p>start_time cannot be written.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.status">
-status</dt>
-<dd></dd></dl>
-
-<p>The status of the import operation</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMPLETED</p></li>
-<li><p>FAILED</p></li>
-<li><p>PENDING</p></li>
-<li><p>RUNNING</p></li>
-<li><p>STOPPED</p></li>
-<li><p>TEST_COMPLETED</p></li>
-<li><p>TEST_FAILED</p></li>
-<li><p>TEST_RUNNING</p></li>
-<li><p>TEST_STOPPED</p></li>
-<li><p>UPLOADED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status is part of the base object.</p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-<section id="update-method">
-<h3>update_method</h3>
-<dl class="wapi attribute">
-<dt id="csvimporttask.update_method">
-update_method</dt>
-<dd></dd></dl>
-
-<p>The update method to be used for the operation.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>MERGE</p></li>
-<li><p>OVERRIDE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>OVERRIDE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The update_method is part of the base object.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="stop">
-<h3>stop</h3>
+<a id="csvimporttask-stop"></a><h3>stop</h3>
 <p>This function stops the current CSV import task.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -647,5 +1142,4 @@ update_method</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

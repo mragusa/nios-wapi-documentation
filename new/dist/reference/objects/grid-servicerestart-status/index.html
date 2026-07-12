@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,776 @@
       <div><dt>Source</dt><dd><code>objects/grid.servicerestart.status.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-grid:servicerestart:status"></span><span id="grid-servicerestart-status-restart-status-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The Restart Status object provides information and statistics about service restart routine for the Grid or Service Restart Group.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/grid:servicerestart:status</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/grid:servicerestart:status</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/grid:servicerestart:status</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to grid:servicerestart:status are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the name server group status object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the Grid or Service Restart Group</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:servicerestart:status/ZG5zLmJpbmRfY25h:restartgroup1</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-failures"><code>failures</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-finished"><code>finished</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-grouped"><code>grouped</code></a></td>
+<td>String. Valid values are: GRID GROUP</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-needed-restart"><code>needed_restart</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-no-restart"><code>no_restart</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-parent"><code>parent</code></a></td>
+<td>String. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-pending"><code>pending</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-pending-restart"><code>pending_restart</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-processing"><code>processing</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-restarting"><code>restarting</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-success"><code>success</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-timeouts"><code>timeouts</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-failures">
+<span id="failures"></span><span id="grid-servicerestart-status-failures"></span><span id="grid:servicerestart:status.failures"></span>
+<h3 id="field-failures"><code>failures</code></h3>
+<p>The number of failed requests.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The failures is part of the base object.</p>
+<p>The failures cannot be updated.</p>
+<p>failures cannot be written.</p></div>
+<h4 id="failures-examples" tabindex="-1"><a class="header-anchor" href="#failures-examples"><span>failures Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-failures">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"failures"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-finished">
+<span id="finished"></span><span id="grid-servicerestart-status-finished"></span><span id="grid:servicerestart:status.finished"></span>
+<h3 id="field-finished"><code>finished</code></h3>
+<p>The number of finished requests.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The finished is part of the base object.</p>
+<p>The finished cannot be updated.</p>
+<p>finished cannot be written.</p></div>
+<h4 id="finished-examples" tabindex="-1"><a class="header-anchor" href="#finished-examples"><span>finished Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-finished">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"finished"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-grouped">
+<span id="grouped"></span><span id="grid-servicerestart-status-grouped"></span><span id="grid:servicerestart:status.grouped"></span>
+<h3 id="field-grouped"><code>grouped</code></h3>
+<p>The type of grouping.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: GRID GROUP</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The grouped is part of the base object.</p>
+<p>The grouped cannot be updated.</p>
+<p>grouped cannot be written.</p></div>
+<h4 id="grouped-examples" tabindex="-1"><a class="header-anchor" href="#grouped-examples"><span>grouped Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-grouped">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"grouped"</span><span class="token operator">:</span> <span class="token string">"&lt;grouped>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-needed-restart">
+<span id="needed-restart"></span><span id="grid-servicerestart-status-needed-restart"></span><span id="grid:servicerestart:status.needed_restart"></span>
+<h3 id="field-needed-restart"><code>needed_restart</code></h3>
+<p>The number of created yet unprocessed requests for restart.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The needed_restart is part of the base object.</p>
+<p>The needed_restart cannot be updated.</p>
+<p>needed_restart cannot be written.</p></div>
+<h4 id="needed_restart-examples" tabindex="-1"><a class="header-anchor" href="#needed_restart-examples"><span>needed_restart Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-needed-restart">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"needed_restart"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-no-restart">
+<span id="no-restart"></span><span id="grid-servicerestart-status-no-restart"></span><span id="grid:servicerestart:status.no_restart"></span>
+<h3 id="field-no-restart"><code>no_restart</code></h3>
+<p>The number of requests that did not require a restart.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The no_restart is part of the base object.</p>
+<p>The no_restart cannot be updated.</p>
+<p>no_restart cannot be written.</p></div>
+<h4 id="no_restart-examples" tabindex="-1"><a class="header-anchor" href="#no_restart-examples"><span>no_restart Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-no-restart">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"no_restart"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-parent">
+<span id="parent"></span><span id="grid-servicerestart-status-parent"></span><span id="grid:servicerestart:status.parent"></span>
+<h3 id="field-parent"><code>parent</code></h3>
+<p>A reference to the grid or grid:servicerestart:group object associated
+with the request.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The parent is part of the base object.</p>
+<p>The parent cannot be updated.</p>
+<p>parent cannot be written.</p></div>
+<h4 id="parent-examples" tabindex="-1"><a class="header-anchor" href="#parent-examples"><span>parent Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-parent">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:servicerestart:status?parent=%3Cparent%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"parent"</span><span class="token operator">:</span> <span class="token string">"&lt;parent>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-pending">
+<span id="pending"></span><span id="grid-servicerestart-status-pending"></span><span id="grid:servicerestart:status.pending"></span>
+<h3 id="field-pending"><code>pending</code></h3>
+<p>The number of requests that are pending a restart.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The pending is part of the base object.</p>
+<p>The pending cannot be updated.</p>
+<p>pending cannot be written.</p></div>
+<h4 id="pending-examples" tabindex="-1"><a class="header-anchor" href="#pending-examples"><span>pending Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-pending">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"pending"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-pending-restart">
+<span id="pending-restart"></span><span id="grid-servicerestart-status-pending-restart"></span><span id="grid:servicerestart:status.pending_restart"></span>
+<h3 id="field-pending-restart"><code>pending_restart</code></h3>
+<p>The number of forced or needed requests pending for restart.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The pending_restart is part of the base object.</p>
+<p>The pending_restart cannot be updated.</p>
+<p>pending_restart cannot be written.</p></div>
+<h4 id="pending_restart-examples" tabindex="-1"><a class="header-anchor" href="#pending_restart-examples"><span>pending_restart Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-pending-restart">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"pending_restart"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-processing">
+<span id="processing"></span><span id="grid-servicerestart-status-processing"></span><span id="grid:servicerestart:status.processing"></span>
+<h3 id="field-processing"><code>processing</code></h3>
+<p>The number of not forced and not needed requests pending for restart.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The processing is part of the base object.</p>
+<p>The processing cannot be updated.</p>
+<p>processing cannot be written.</p></div>
+<h4 id="processing-examples" tabindex="-1"><a class="header-anchor" href="#processing-examples"><span>processing Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-processing">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"processing"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-restarting">
+<span id="restarting"></span><span id="grid-servicerestart-status-restarting"></span><span id="grid:servicerestart:status.restarting"></span>
+<h3 id="field-restarting"><code>restarting</code></h3>
+<p>The number of service restarts for corresponding members.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The restarting is part of the base object.</p>
+<p>The restarting cannot be updated.</p>
+<p>restarting cannot be written.</p></div>
+<h4 id="restarting-examples" tabindex="-1"><a class="header-anchor" href="#restarting-examples"><span>restarting Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-restarting">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"restarting"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-success">
+<span id="success"></span><span id="grid-servicerestart-status-success"></span><span id="grid:servicerestart:status.success"></span>
+<h3 id="field-success"><code>success</code></h3>
+<p>The number of requests associated with successful restarts.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The success is part of the base object.</p>
+<p>The success cannot be updated.</p>
+<p>success cannot be written.</p></div>
+<h4 id="success-examples" tabindex="-1"><a class="header-anchor" href="#success-examples"><span>success Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-success">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"success"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-timeouts">
+<span id="timeouts"></span><span id="grid-servicerestart-status-timeouts"></span><span id="grid:servicerestart:status.timeouts"></span>
+<h3 id="field-timeouts"><code>timeouts</code></h3>
+<p>The number of timeout requests.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The timeouts is part of the base object.</p>
+<p>The timeouts cannot be updated.</p>
+<p>timeouts cannot be written.</p></div>
+<h4 id="timeouts-examples" tabindex="-1"><a class="header-anchor" href="#timeouts-examples"><span>timeouts Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-timeouts">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"timeouts"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-164-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-164-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-164-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-164-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-164-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-164-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-164-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-164-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-232-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-232-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-232-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-232-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-232-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-232-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-232-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-232-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-164-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-164-curl-tab" data-language="curl">
+<div id="tabs-232-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +851,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:servicerestart:status?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:servicerestart:status?_return_fields=failures%2Cfinished%2Cgrouped%2Cneeded_restart&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-164-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-164-python-tab" data-language="python">
+<div id="tabs-232-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +862,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/grid:servicerestart:status"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"failures,finished,grouped,needed_restart"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +874,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-164-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-164-bash-tab" data-language="bash">
+<div id="tabs-232-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +885,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:servicerestart:status?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:servicerestart:status?_return_fields=failures%2Cfinished%2Cgrouped%2Cneeded_restart&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-164-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-164-powershell-tab" data-language="powershell">
+<div id="tabs-232-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-232-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/grid:servicerestart:status?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/grid:servicerestart:status?_return_fields=failures%2Cfinished%2Cgrouped%2Cneeded_restart&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +906,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<p>This object is documented as not supporting update operations in the current WAPI reference.</p>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:servicerestart:status/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"failures"</span><span class="token operator">:</span> <span class="token number">10</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,247 +958,11 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="grid-servicerestart-status-restart-status-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>grid:servicerestart:status : Restart Status object.</h1>
 <p>The Restart Status object provides information and statistics about service
 restart routine for the Grid or Service Restart Group.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:servicerestart:status are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
-<p>The <em>name</em> part of the name server group status object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the Grid or Service Restart Group</p></li>
-</ul>
-</blockquote>
-<p>Example: grid:servicerestart:status/ZG5zLmJpbmRfY25h:restartgroup1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>failures, finished, grouped, needed_restart, no_restart, parent, pending, pending_restart, processing, restarting, success, timeouts</strong>.</p>
-<section id="failures">
-<h3>failures</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.failures">
-failures</dt>
-<dd></dd></dl>
-<p>The number of failed requests.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The failures is part of the base object.</p>
-<p>The failures cannot be updated.</p>
-<p>failures cannot be written.</p>
-</section>
-<section id="finished">
-<h3>finished</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.finished">
-finished</dt>
-<dd></dd></dl>
-<p>The number of finished requests.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The finished is part of the base object.</p>
-<p>The finished cannot be updated.</p>
-<p>finished cannot be written.</p>
-</section>
-<section id="grouped">
-<h3>grouped</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.grouped">
-grouped</dt>
-<dd></dd></dl>
-<p>The type of grouping.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>GRID</p></li>
-<li><p>GROUP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The grouped is part of the base object.</p>
-<p>The grouped cannot be updated.</p>
-<p>grouped cannot be written.</p>
-</section>
-<section id="needed-restart">
-<h3>needed_restart</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.needed_restart">
-needed_restart</dt>
-<dd></dd></dl>
-<p>The number of created yet unprocessed requests for restart.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The needed_restart is part of the base object.</p>
-<p>The needed_restart cannot be updated.</p>
-<p>needed_restart cannot be written.</p>
-</section>
-<section id="no-restart">
-<h3>no_restart</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.no_restart">
-no_restart</dt>
-<dd></dd></dl>
-<p>The number of requests that did not require a restart.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The no_restart is part of the base object.</p>
-<p>The no_restart cannot be updated.</p>
-<p>no_restart cannot be written.</p>
-</section>
-<section id="parent">
-<h3>parent</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.parent">
-parent</dt>
-<dd></dd></dl>
-<p>A reference to the grid or grid:servicerestart:group object associated
-with the request.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The parent is part of the base object.</p>
-<p>The parent cannot be updated.</p>
-<p>parent cannot be written.</p>
-</section>
-<section id="pending">
-<h3>pending</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.pending">
-pending</dt>
-<dd></dd></dl>
-<p>The number of requests that are pending a restart.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The pending is part of the base object.</p>
-<p>The pending cannot be updated.</p>
-<p>pending cannot be written.</p>
-</section>
-<section id="pending-restart">
-<h3>pending_restart</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.pending_restart">
-pending_restart</dt>
-<dd></dd></dl>
-<p>The number of forced or needed requests pending for restart.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The pending_restart is part of the base object.</p>
-<p>The pending_restart cannot be updated.</p>
-<p>pending_restart cannot be written.</p>
-</section>
-<section id="processing">
-<h3>processing</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.processing">
-processing</dt>
-<dd></dd></dl>
-<p>The number of not forced and not needed requests pending for restart.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The processing is part of the base object.</p>
-<p>The processing cannot be updated.</p>
-<p>processing cannot be written.</p>
-</section>
-<section id="restarting">
-<h3>restarting</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.restarting">
-restarting</dt>
-<dd></dd></dl>
-<p>The number of service restarts for corresponding members.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The restarting is part of the base object.</p>
-<p>The restarting cannot be updated.</p>
-<p>restarting cannot be written.</p>
-</section>
-<section id="success">
-<h3>success</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.success">
-success</dt>
-<dd></dd></dl>
-<p>The number of requests associated with successful restarts.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The success is part of the base object.</p>
-<p>The success cannot be updated.</p>
-<p>success cannot be written.</p>
-</section>
-<section id="timeouts">
-<h3>timeouts</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:status.timeouts">
-timeouts</dt>
-<dd></dd></dl>
-<p>The number of timeout requests.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The timeouts is part of the base object.</p>
-<p>The timeouts cannot be updated.</p>
-<p>timeouts cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -585,7 +1070,6 @@ timeouts</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

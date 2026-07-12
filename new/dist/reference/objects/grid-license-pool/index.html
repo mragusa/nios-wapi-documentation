@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,735 @@
       <div><dt>Source</dt><dd><code>objects/grid.license_pool.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-grid:license_pool"></span><span id="grid-license-pool-grid-license-pool-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>This object represents the Grid license pool.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/grid:license_pool</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/grid:license_pool</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/grid:license_pool</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to grid:license_pool are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
+The <em>name</em> part of a Grid License Pool object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Type of License</p></li>
+<li><p>Model of Appliance</p></li>
+<li><p>License pool limit</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:license_pool/b25lLmxpY2Vuc2VfcG9vbCRkaGNwLjEw:DHCP/IB-VM-1410/100</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-assigned"><code>assigned</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-expiration-status"><code>expiration_status</code></a></td>
+<td>String. Valid values are: DELETED EXPIRED EXPIRING_SOON EXPIRING_VERY_SOON NOT_EXPIRED PERMANENT</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-expiry-date"><code>expiry_date</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-installed"><code>installed</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-key"><code>key</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-limit"><code>limit</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-limit-context"><code>limit_context</code></a></td>
+<td>String. Valid values are: LEASES MODEL NONE TIER</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-model"><code>model</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-subpools"><code>subpools</code></a></td>
+<td>A/An Licese sub-pool settings struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-temp-assigned"><code>temp_assigned</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-type"><code>type</code></a></td>
+<td>String. Valid values are: ANYCAST CLOUD CLOUD_API DCA DDI_TRIAL DHCP DISCOVERY DNS DNSQRW DNS_CACHE_ACCEL DTC FIREEYE FLEX_GRID_ACTIVATION FLEX_GRID_ACTIVATION_MS FREQ_CONTROL GRID GRID_MAINTENANCE IPAM IPAM_FREEWARE LDAP LOAD_BALANCER MGM MSMGMT NIOS NIOS_MAINTENANCE NTP OEM QRD REPORTING REPORTING_SUB RPZ SECURITY_ECOSYSTEM SW_TP TAE TFTP THREAT_INSIGHT TP TP_SUB VNIOS</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-assigned">
+<span id="assigned"></span><span id="grid-license-pool-assigned"></span><span id="grid:license_pool.assigned"></span>
+<h3 id="field-assigned"><code>assigned</code></h3>
+<p>The number of dynamic licenses allocated to vNIOS appliances.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The assigned cannot be updated.</p>
+<p>assigned cannot be written.</p></div>
+<h4 id="assigned-examples" tabindex="-1"><a class="header-anchor" href="#assigned-examples"><span>assigned Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-assigned">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"assigned"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-expiration-status">
+<span id="expiration-status"></span><span id="grid-license-pool-expiration-status"></span><span id="grid:license_pool.expiration_status"></span>
+<h3 id="field-expiration-status"><code>expiration_status</code></h3>
+<p>The license expiration status.</p>
+<blockquote><ul>
+<li><p>DELETED            - The temporary license has been deleted.</p></li>
+<li><p>EXPIRED            - License/Pool has reached the expiry date.</p></li>
+<li><p>EXPIRING_SOON      - License/Pool expires in 31-90 days.</p></li>
+<li><p>EXPIRING_VERY_SOON - License/Pool expires in 30 days or earlier.</p></li>
+<li><p>NOT_EXPIRED        - License/Pool has not expired.</p></li>
+<li><p>PERMANENT          - License/Pool does not expire.</p></li>
+</ul>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: DELETED EXPIRED EXPIRING_SOON EXPIRING_VERY_SOON NOT_EXPIRED PERMANENT</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The expiration_status cannot be updated.</p>
+<p>expiration_status cannot be written.</p></div>
+<h4 id="expiration_status-examples" tabindex="-1"><a class="header-anchor" href="#expiration_status-examples"><span>expiration_status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-expiration-status">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"expiration_status"</span><span class="token operator">:</span> <span class="token string">"&lt;expiration_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-expiry-date">
+<span id="expiry-date"></span><span id="grid-license-pool-expiry-date"></span><span id="grid:license_pool.expiry_date"></span>
+<h3 id="field-expiry-date"><code>expiry_date</code></h3>
+<p>The expiration timestamp of the license.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The expiry_date cannot be updated.</p>
+<p>expiry_date cannot be written.</p></div>
+<h4 id="expiry_date-examples" tabindex="-1"><a class="header-anchor" href="#expiry_date-examples"><span>expiry_date Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-expiry-date">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"expiry_date"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-installed">
+<span id="installed"></span><span id="grid-license-pool-installed"></span><span id="grid:license_pool.installed"></span>
+<h3 id="field-installed"><code>installed</code></h3>
+<p>The total number of dynamic licenses allowed for this license pool.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The installed cannot be updated.</p>
+<p>installed cannot be written.</p></div>
+<h4 id="installed-examples" tabindex="-1"><a class="header-anchor" href="#installed-examples"><span>installed Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-installed">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"installed"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-key">
+<span id="key"></span><span id="grid-license-pool-key"></span><span id="grid:license_pool.key"></span>
+<h3 id="field-key"><code>key</code></h3>
+<p>The license string for the license pool.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The key cannot be updated.</p>
+<p>key cannot be written.</p></div>
+<h4 id="key-examples" tabindex="-1"><a class="header-anchor" href="#key-examples"><span>key Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-key">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:license_pool?key=%3Ckey%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"key"</span><span class="token operator">:</span> <span class="token string">"&lt;key>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-limit">
+<span id="limit"></span><span id="grid-license-pool-limit"></span><span id="grid:license_pool.limit"></span>
+<h3 id="field-limit"><code>limit</code></h3>
+<p>The limitation of dynamic license that can
+be allocated from the license pool.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The limit cannot be updated.</p>
+<p>limit cannot be written.</p></div>
+<h4 id="limit-examples" tabindex="-1"><a class="header-anchor" href="#limit-examples"><span>limit Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-limit">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:license_pool?limit=%3Climit%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"limit"</span><span class="token operator">:</span> <span class="token string">"&lt;limit>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-limit-context">
+<span id="limit-context"></span><span id="grid-license-pool-limit-context"></span><span id="grid:license_pool.limit_context"></span>
+<h3 id="field-limit-context"><code>limit_context</code></h3>
+<p>The license limit context.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: LEASES MODEL NONE TIER</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The limit_context cannot be updated.</p>
+<p>limit_context cannot be written.</p></div>
+<h4 id="limit_context-examples" tabindex="-1"><a class="header-anchor" href="#limit_context-examples"><span>limit_context Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-limit-context">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"limit_context"</span><span class="token operator">:</span> <span class="token string">"&lt;limit_context>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-model">
+<span id="model"></span><span id="grid-license-pool-model"></span><span id="grid:license_pool.model"></span>
+<h3 id="field-model"><code>model</code></h3>
+<p>The supported vNIOS virtual appliance model.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The model cannot be updated.</p>
+<p>model cannot be written.</p></div>
+<h4 id="model-examples" tabindex="-1"><a class="header-anchor" href="#model-examples"><span>model Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-model">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:license_pool?model=%3Cmodel%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"model"</span><span class="token operator">:</span> <span class="token string">"&lt;model>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subpools">
+<span id="subpools"></span><span id="grid-license-pool-subpools"></span><span id="grid:license_pool.subpools"></span>
+<h3 id="field-subpools"><code>subpools</code></h3>
+<p>The license pool subpools.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Licese sub-pool settings struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The subpools cannot be updated.</p>
+<p>subpools cannot be written.</p></div>
+<h4 id="subpools-examples" tabindex="-1"><a class="header-anchor" href="#subpools-examples"><span>subpools Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subpools">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subpools"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;subpools>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-temp-assigned">
+<span id="temp-assigned"></span><span id="grid-license-pool-temp-assigned"></span><span id="grid:license_pool.temp_assigned"></span>
+<h3 id="field-temp-assigned"><code>temp_assigned</code></h3>
+<p>The total number of temporary dynamic licenses
+allocated to vNIOS appliances.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The temp_assigned cannot be updated.</p>
+<p>temp_assigned cannot be written.</p></div>
+<h4 id="temp_assigned-examples" tabindex="-1"><a class="header-anchor" href="#temp_assigned-examples"><span>temp_assigned Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-temp-assigned">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"temp_assigned"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="grid-license-pool-type"></span><span id="grid:license_pool.type"></span>
+<h3 id="field-type"><code>type</code></h3>
+<p>The license type.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: ANYCAST CLOUD CLOUD_API DCA DDI_TRIAL DHCP DISCOVERY DNS DNSQRW DNS_CACHE_ACCEL DTC FIREEYE FLEX_GRID_ACTIVATION FLEX_GRID_ACTIVATION_MS FREQ_CONTROL GRID GRID_MAINTENANCE IPAM IPAM_FREEWARE LDAP LOAD_BALANCER MGM MSMGMT NIOS NIOS_MAINTENANCE NTP OEM QRD REPORTING REPORTING_SUB RPZ SECURITY_ECOSYSTEM SW_TP TAE TFTP THREAT_INSIGHT TP TP_SUB VNIOS</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+<h4 id="type-examples" tabindex="-1"><a class="header-anchor" href="#type-examples"><span>type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-type">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/grid:license_pool?type=%3Ctype%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"&lt;type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-154-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-154-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-154-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-154-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-154-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-154-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-154-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-154-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-221-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-221-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-221-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-221-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-221-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-221-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-221-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-221-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-154-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-154-curl-tab" data-language="curl">
+<div id="tabs-221-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +810,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:license_pool?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:license_pool?_return_fields=type&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-154-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-154-python-tab" data-language="python">
+<div id="tabs-221-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +821,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/grid:license_pool"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"type"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +833,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-154-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-154-bash-tab" data-language="bash">
+<div id="tabs-221-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +844,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:license_pool?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/grid:license_pool?_return_fields=type&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-154-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-154-powershell-tab" data-language="powershell">
+<div id="tabs-221-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-221-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/grid:license_pool?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/grid:license_pool?_return_fields=type&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +865,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<p>This object is documented as not supporting update operations in the current WAPI reference.</p>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"grid:license_pool/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"assigned"</span><span class="token operator">:</span> <span class="token number">10</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,296 +917,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="grid-license-pool-grid-license-pool-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>grid:license_pool : Grid License Pool object.</h1>
 <p>This object represents the Grid license pool.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:license_pool are <a href="../../../getting-started/overview/index.html">object references</a>.
-The <em>name</em> part of a Grid License Pool object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Type of License</p></li>
-<li><p>Model of Appliance</p></li>
-<li><p>License pool limit</p></li>
-</ul>
-</blockquote>
-<p>Example: grid:license_pool/b25lLmxpY2Vuc2VfcG9vbCRkaGNwLjEw:DHCP/IB-VM-1410/100</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>type</strong>.</p>
-<section id="assigned">
-<h3>assigned</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.assigned">
-assigned</dt>
-<dd></dd></dl>
-<p>The number of dynamic licenses allocated to vNIOS appliances.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The assigned cannot be updated.</p>
-<p>assigned cannot be written.</p>
-</section>
-<section id="expiration-status">
-<h3>expiration_status</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.expiration_status">
-expiration_status</dt>
-<dd></dd></dl>
-<p>The license expiration status.</p>
-<blockquote><ul>
-<li><p>DELETED            - The temporary license has been deleted.</p></li>
-<li><p>EXPIRED            - License/Pool has reached the expiry date.</p></li>
-<li><p>EXPIRING_SOON      - License/Pool expires in 31-90 days.</p></li>
-<li><p>EXPIRING_VERY_SOON - License/Pool expires in 30 days or earlier.</p></li>
-<li><p>NOT_EXPIRED        - License/Pool has not expired.</p></li>
-<li><p>PERMANENT          - License/Pool does not expire.</p></li>
-</ul>
-</blockquote>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DELETED</p></li>
-<li><p>EXPIRED</p></li>
-<li><p>EXPIRING_SOON</p></li>
-<li><p>EXPIRING_VERY_SOON</p></li>
-<li><p>NOT_EXPIRED</p></li>
-<li><p>PERMANENT</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The expiration_status cannot be updated.</p>
-<p>expiration_status cannot be written.</p>
-</section>
-<section id="expiry-date">
-<h3>expiry_date</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.expiry_date">
-expiry_date</dt>
-<dd></dd></dl>
-<p>The expiration timestamp of the license.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The expiry_date cannot be updated.</p>
-<p>expiry_date cannot be written.</p>
-</section>
-<section id="installed">
-<h3>installed</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.installed">
-installed</dt>
-<dd></dd></dl>
-<p>The total number of dynamic licenses allowed for this license pool.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The installed cannot be updated.</p>
-<p>installed cannot be written.</p>
-</section>
-<section id="key">
-<h3>key</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.key">
-key</dt>
-<dd></dd></dl>
-<p>The license string for the license pool.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The key cannot be updated.</p>
-<p>key cannot be written.</p>
-</section>
-<section id="limit">
-<h3>limit</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.limit">
-limit</dt>
-<dd></dd></dl>
-<p>The limitation of dynamic license that can
-be allocated from the license pool.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The limit cannot be updated.</p>
-<p>limit cannot be written.</p>
-</section>
-<section id="limit-context">
-<h3>limit_context</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.limit_context">
-limit_context</dt>
-<dd></dd></dl>
-<p>The license limit context.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>LEASES</p></li>
-<li><p>MODEL</p></li>
-<li><p>NONE</p></li>
-<li><p>TIER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The limit_context cannot be updated.</p>
-<p>limit_context cannot be written.</p>
-</section>
-<section id="model">
-<h3>model</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.model">
-model</dt>
-<dd></dd></dl>
-<p>The supported vNIOS virtual appliance model.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The model cannot be updated.</p>
-<p>model cannot be written.</p>
-</section>
-<section id="subpools">
-<h3>subpools</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.subpools">
-subpools</dt>
-<dd></dd></dl>
-<p>The license pool subpools.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Licese sub-pool settings</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The subpools cannot be updated.</p>
-<p>subpools cannot be written.</p>
-</section>
-<section id="temp-assigned">
-<h3>temp_assigned</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.temp_assigned">
-temp_assigned</dt>
-<dd></dd></dl>
-<p>The total number of temporary dynamic licenses
-allocated to vNIOS appliances.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The temp_assigned cannot be updated.</p>
-<p>temp_assigned cannot be written.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="grid:license_pool.type">
-type</dt>
-<dd></dd></dl>
-<p>The license type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ANYCAST</p></li>
-<li><p>CLOUD</p></li>
-<li><p>CLOUD_API</p></li>
-<li><p>DCA</p></li>
-<li><p>DDI_TRIAL</p></li>
-<li><p>DHCP</p></li>
-<li><p>DISCOVERY</p></li>
-<li><p>DNS</p></li>
-<li><p>DNSQRW</p></li>
-<li><p>DNS_CACHE_ACCEL</p></li>
-<li><p>DTC</p></li>
-<li><p>FIREEYE</p></li>
-<li><p>FLEX_GRID_ACTIVATION</p></li>
-<li><p>FLEX_GRID_ACTIVATION_MS</p></li>
-<li><p>FREQ_CONTROL</p></li>
-<li><p>GRID</p></li>
-<li><p>GRID_MAINTENANCE</p></li>
-<li><p>IPAM</p></li>
-<li><p>IPAM_FREEWARE</p></li>
-<li><p>LDAP</p></li>
-<li><p>LOAD_BALANCER</p></li>
-<li><p>MGM</p></li>
-<li><p>MSMGMT</p></li>
-<li><p>NIOS</p></li>
-<li><p>NIOS_MAINTENANCE</p></li>
-<li><p>NTP</p></li>
-<li><p>OEM</p></li>
-<li><p>QRD</p></li>
-<li><p>REPORTING</p></li>
-<li><p>REPORTING_SUB</p></li>
-<li><p>RPZ</p></li>
-<li><p>SECURITY_ECOSYSTEM</p></li>
-<li><p>SW_TP</p></li>
-<li><p>TAE</p></li>
-<li><p>TFTP</p></li>
-<li><p>THREAT_INSIGHT</p></li>
-<li><p>TP</p></li>
-<li><p>TP_SUB</p></li>
-<li><p>VNIOS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The type is part of the base object.</p>
-<p>The type cannot be updated.</p>
-<p>type cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -627,7 +1021,6 @@ type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

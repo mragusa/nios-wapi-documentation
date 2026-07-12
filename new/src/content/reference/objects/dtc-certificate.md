@@ -8,19 +8,20 @@ sourcePath: "objects/dtc.certificate.html"
 permalink: "/reference/objects/dtc-certificate/index.html"
 ---
 
+<span id="module-dtc:certificate"></span><span id="dtc-certificate-dtc-certificate-object"></span>
+
 ## Purpose
 
 These are DTC health monitor certificates.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:certificate` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:certificate` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:certificate` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,376 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:certificate are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the DTC Certificate object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of DTC Certificate</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:certificate/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCcert1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`certificate`](#field-certificate) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`in_use`](#field-in-use) | Bool. | Optional/conditional | Yes | No | No |
+| [`certificate.issuer`](#field-certificate-issuer) | String. | Search-only | No | No | Yes |
+| [`certificate.serial`](#field-certificate-serial) | String. | Search-only | No | No | Yes |
+| [`certificate.subject`](#field-certificate-subject) | String. | Search-only | No | No | Yes |
+| [`certificate.valid_not_after`](#field-certificate-valid-not-after) | Timestamp. | Search-only | No | No | Yes |
+| [`certificate.valid_not_before`](#field-certificate-valid-not-before) | Timestamp. | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-certificate">
+<span id="certificate"></span><span id="dtc-certificate-certificate"></span><span id="dtc:certificate.certificate"></span>
+
+<h3 id="field-certificate"><code>certificate</code></h3>
+
+<p>Reference to underlying X509Certificate.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The certificate cannot be updated.</p>
+<p>certificate cannot be written.</p></div>
+
+#### certificate Examples
+
+<div class="field-examples" data-field-example="field-certificate">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:certificate/<object-reference>",
+  "certificate": "<certificate>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-in-use">
+<span id="in-use"></span><span id="dtc-certificate-in-use"></span><span id="dtc:certificate.in_use"></span>
+
+<h3 id="field-in-use"><code>in_use</code></h3>
+
+<p>Determines whether the certificate is in use or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The in_use cannot be updated.</p>
+<p>in_use cannot be written.</p></div>
+
+#### in_use Examples
+
+<div class="field-examples" data-field-example="field-in-use">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:certificate/<object-reference>",
+  "in_use": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-certificate-issuer">
+<span id="certificate-issuer"></span><span id="dtc-certificate-certificate-issuer"></span><span id="dtc:certificate.certificate.issuer"></span>
+
+<h3 id="field-certificate-issuer"><code>certificate.issuer</code></h3>
+
+<p>The issuer of the certificate to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>certificate.issuer is a search-only field.</p></div>
+
+#### certificate.issuer Examples
+
+<div class="field-examples" data-field-example="field-certificate-issuer">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:certificate?certificate.issuer=%3Ccertificate.issuer%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-certificate-serial">
+<span id="certificate-serial"></span><span id="dtc-certificate-certificate-serial"></span><span id="dtc:certificate.certificate.serial"></span>
+
+<h3 id="field-certificate-serial"><code>certificate.serial</code></h3>
+
+<p>The serial number of the certificate to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>certificate.serial is a search-only field.</p></div>
+
+#### certificate.serial Examples
+
+<div class="field-examples" data-field-example="field-certificate-serial">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:certificate?certificate.serial=%3Ccertificate.serial%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-certificate-subject">
+<span id="certificate-subject"></span><span id="dtc-certificate-certificate-subject"></span><span id="dtc:certificate.certificate.subject"></span>
+
+<h3 id="field-certificate-subject"><code>certificate.subject</code></h3>
+
+<p>The Distinguished Name of the certificate to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>certificate.subject is a search-only field.</p></div>
+
+#### certificate.subject Examples
+
+<div class="field-examples" data-field-example="field-certificate-subject">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:certificate?certificate.subject=%3Ccertificate.subject%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-certificate-valid-not-after">
+<span id="certificate-valid-not-after"></span><span id="dtc-certificate-certificate-valid-not-after"></span><span id="dtc:certificate.certificate.valid_not_after"></span>
+
+<h3 id="field-certificate-valid-not-after"><code>certificate.valid_not_after</code></h3>
+
+<p>The expiry date of the certificate to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>certificate.valid_not_after is a search-only field.</p></div>
+
+#### certificate.valid_not_after Examples
+
+<div class="field-examples" data-field-example="field-certificate-valid-not-after">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:certificate?certificate.valid_not_after=%3Ccertificate.valid_not_after%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-certificate-valid-not-before">
+<span id="certificate-valid-not-before"></span><span id="dtc-certificate-certificate-valid-not-before"></span><span id="dtc:certificate.certificate.valid_not_before"></span>
+
+<h3 id="field-certificate-valid-not-before"><code>certificate.valid_not_before</code></h3>
+
+<p>The validity start date of the certificate to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>certificate.valid_not_before is a search-only field.</p></div>
+
+#### certificate.valid_not_before Examples
+
+<div class="field-examples" data-field-example="field-certificate-valid-not-before">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:certificate?certificate.valid_not_before=%3Ccertificate.valid_not_before%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-76-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-76-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-76-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-76-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-76-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-76-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-76-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-76-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-106-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-106-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-106-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-106-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-106-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-106-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-106-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-106-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-76-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-76-curl-tab" data-language="curl">
+<div id="tabs-106-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +412,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:certificate?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:certificate?_return_fields=certificate%2Cin_use&_max_results=25"
 ```
 
 </div>
-<div id="tabs-76-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-76-python-tab" data-language="python">
+<div id="tabs-106-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +427,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:certificate"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "certificate,in_use", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +441,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-76-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-76-bash-tab" data-language="bash">
+<div id="tabs-106-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +454,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:certificate?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:certificate?_return_fields=certificate%2Cin_use&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-76-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-76-powershell-tab" data-language="powershell">
+<div id="tabs-106-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +468,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:certificate?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:certificate?_return_fields=certificate%2Cin_use&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +482,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:certificate/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "certificate": "<certificate>"
   }
 ]
 ```
@@ -154,183 +521,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-certificate-dtc-certificate-object">
-
+<h1>dtc:certificate : DTC Certificate object.</h1>
 <p>These are DTC health monitor certificates.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:certificate are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the DTC Certificate object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of DTC Certificate</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:certificate/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCcert1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<section id="certificate">
-<h3>certificate</h3>
-<dl class="wapi attribute">
-<dt id="dtc:certificate.certificate">
-certificate</dt>
-<dd></dd></dl>
 
-<p>Reference to underlying X509Certificate.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The certificate cannot be updated.</p>
-<p>certificate cannot be written.</p>
-</section>
-<section id="in-use">
-<h3>in_use</h3>
-<dl class="wapi attribute">
-<dt id="dtc:certificate.in_use">
-in_use</dt>
-<dd></dd></dl>
 
-<p>Determines whether the certificate is in use or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The in_use cannot be updated.</p>
-<p>in_use cannot be written.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="certificate-issuer">
-<h3>certificate.issuer</h3>
-<dl class="wapi attribute">
-<dt id="dtc:certificate.certificate.issuer">
-certificate.issuer</dt>
-<dd></dd></dl>
 
-<p>The issuer of the certificate to search for.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>certificate.issuer is a search-only field.</p>
-</section>
-<section id="certificate-serial">
-<h3>certificate.serial</h3>
-<dl class="wapi attribute">
-<dt id="dtc:certificate.certificate.serial">
-certificate.serial</dt>
-<dd></dd></dl>
 
-<p>The serial number of the certificate to search for.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>certificate.serial is a search-only field.</p>
-</section>
-<section id="certificate-subject">
-<h3>certificate.subject</h3>
-<dl class="wapi attribute">
-<dt id="dtc:certificate.certificate.subject">
-certificate.subject</dt>
-<dd></dd></dl>
-
-<p>The Distinguished Name of the certificate to search for.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>certificate.subject is a search-only field.</p>
-</section>
-<section id="certificate-valid-not-after">
-<h3>certificate.valid_not_after</h3>
-<dl class="wapi attribute">
-<dt id="dtc:certificate.certificate.valid_not_after">
-certificate.valid_not_after</dt>
-<dd></dd></dl>
-
-<p>The expiry date of the certificate to search for.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>certificate.valid_not_after is a search-only field.</p>
-</section>
-<section id="certificate-valid-not-before">
-<h3>certificate.valid_not_before</h3>
-<dl class="wapi attribute">
-<dt id="dtc:certificate.certificate.valid_not_before">
-certificate.valid_not_before</dt>
-<dd></dd></dl>
-
-<p>The validity start date of the certificate to search for.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>certificate.valid_not_before is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -406,5 +606,4 @@ certificate.valid_not_before</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

@@ -8,19 +8,23 @@ sourcePath: "objects/bulkhost.html"
 permalink: "/reference/objects/bulkhost/index.html"
 ---
 
+<span id="module-bulkhost"></span><span id="bulkhost-bulkhost-object"></span>
+
 ## Purpose
 
 If you need to add a large number of hosts, you can have the Infoblox appliance add them as a group and automatically assign host names based on a range of IP addresses and name format applied to it. This group of hosts is referred to as a BulkHost. The Infoblox appliance uses the name space bulk-xx-xx-xx-xx for bulk host, so this name should not be used for CNAMEs and host aliases because doing so causes conflicts. Before adding a bulk host, make sure that no CNAMEs or host aliases uses this name.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/bulkhost` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/bulkhost` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/bulkhost` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/bulkhost` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -35,16 +39,1129 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `start_addr`
 - `zone`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to bulkhost are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the bulkhost object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>name of the zone associated with a bulkhost object.</p></li>
+<li><p>prefix of the bulkhost object.</p></li>
+<li><p>start IP address of the bulkhost object.</p></li>
+<li><p>end IP address of the bulkhost object.</p></li>
+</ul>
+</blockquote>
+<p>Example:
+bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`dns_prefix`](#field-dns-prefix) | String. | Optional/conditional | Yes | No | No |
+| [`end_addr`](#field-end-addr) | String. | Required | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`last_queried`](#field-last-queried) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`name_template`](#field-name-template) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | No |
+| [`policy`](#field-policy) | String. | Optional/conditional | Yes | No | No |
+| [`prefix`](#field-prefix) | String. | Required | Yes | Yes | Yes |
+| [`reverse`](#field-reverse) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`start_addr`](#field-start-addr) | String. | Required | Yes | Yes | Yes |
+| [`template_format`](#field-template-format) | String. | Optional/conditional | Yes | No | No |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | Yes |
+| [`use_name_template`](#field-use-name-template) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`view`](#field-view) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`zone`](#field-zone) | String. | Required | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-cloud-info">
+<span id="cloud-info"></span><span id="bulkhost-cloud-info"></span><span id="bulkhost.cloud_info"></span>
+
+<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+
+<p>The cloud API related information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Cloud Information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p></div>
+
+#### cloud_info Examples
+
+<div class="field-examples" data-field-example="field-cloud-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "cloud_info": {"value":"<cloud_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="bulkhost-comment"></span><span id="bulkhost.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The descriptive comment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="bulkhost-disable"></span><span id="bulkhost.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>The disable flag of a DNS BulkHost record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?disable=%3Cdisable%3E
+```
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-prefix">
+<span id="dns-prefix"></span><span id="bulkhost-dns-prefix"></span><span id="bulkhost.dns_prefix"></span>
+
+<h3 id="field-dns-prefix"><code>dns_prefix</code></h3>
+
+<p>The prefix, in punycode format, for the bulk host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dns_prefix cannot be updated.</p>
+<p>dns_prefix cannot be written.</p></div>
+
+#### dns_prefix Examples
+
+<div class="field-examples" data-field-example="field-dns-prefix">
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "dns_prefix": "<dns_prefix>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-end-addr">
+<span id="end-addr"></span><span id="bulkhost-end-addr"></span><span id="bulkhost.end_addr"></span>
+
+<h3 id="field-end-addr"><code>end_addr</code></h3>
+
+<p>The last IP address in the address range for the bulk host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### end_addr Examples
+
+<div class="field-examples" data-field-example="field-end-addr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?end_addr=%3Cend_addr%3E
+```
+
+Request body example:
+
+```json
+{
+  "end_addr": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "end_addr": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="bulkhost-extattrs"></span><span id="bulkhost.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-queried">
+<span id="last-queried"></span><span id="bulkhost-last-queried"></span><span id="bulkhost.last_queried"></span>
+
+<h3 id="field-last-queried"><code>last_queried</code></h3>
+
+<p>The time of the last DNS query in <a href="/reference/glossary/#glossary-epoch">Epoch seconds</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_queried cannot be updated.</p>
+<p>last_queried cannot be written.</p></div>
+
+#### last_queried Examples
+
+<div class="field-examples" data-field-example="field-last-queried">
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "last_queried": "<last_queried>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name-template">
+<span id="name-template"></span><span id="bulkhost-name-template"></span><span id="bulkhost.name_template"></span>
+
+<h3 id="field-name-template"><code>name_template</code></h3>
+
+<p>The bulk host name template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>name_template is associated with the field <a href="/reference/objects/bulkhost/#bulkhost-use-name-template">use_name_template</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### name_template Examples
+
+<div class="field-examples" data-field-example="field-name-template">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?name_template=%3Cname_template%3E
+```
+
+Request body example:
+
+```json
+{
+  "name_template": "<name_template>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "name_template": "<name_template>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="bulkhost-network-view"></span><span id="bulkhost.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>The network view associated with the bulk host view.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-policy">
+<span id="policy"></span><span id="bulkhost-policy"></span><span id="bulkhost.policy"></span>
+
+<h3 id="field-policy"><code>policy</code></h3>
+
+<p>The hostname policy for records under the bulk host parent zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The policy cannot be updated.</p>
+<p>policy cannot be written.</p></div>
+
+#### policy Examples
+
+<div class="field-examples" data-field-example="field-policy">
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "policy": "<policy>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-prefix">
+<span id="prefix"></span><span id="bulkhost-prefix"></span><span id="bulkhost.prefix"></span>
+
+<h3 id="field-prefix"><code>prefix</code></h3>
+
+<p>The prefix for the bulk host. The prefix is the name
+(or a series of characters) inserted at the beginning
+of each host name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The prefix is part of the base object.</p></div>
+
+#### prefix Examples
+
+<div class="field-examples" data-field-example="field-prefix">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?prefix=%3Cprefix%3E
+```
+
+Request body example:
+
+```json
+{
+  "prefix": "<prefix>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "prefix": "<prefix>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-reverse">
+<span id="reverse"></span><span id="bulkhost-reverse"></span><span id="bulkhost.reverse"></span>
+
+<h3 id="field-reverse"><code>reverse</code></h3>
+
+<p>The reverse flag of the BulkHost record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### reverse Examples
+
+<div class="field-examples" data-field-example="field-reverse">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?reverse=%3Creverse%3E
+```
+
+Request body example:
+
+```json
+{
+  "reverse": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "reverse": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-start-addr">
+<span id="start-addr"></span><span id="bulkhost-start-addr"></span><span id="bulkhost.start_addr"></span>
+
+<h3 id="field-start-addr"><code>start_addr</code></h3>
+
+<p>The first IP address in the address range for the bulk host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### start_addr Examples
+
+<div class="field-examples" data-field-example="field-start-addr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?start_addr=%3Cstart_addr%3E
+```
+
+Request body example:
+
+```json
+{
+  "start_addr": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "start_addr": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-template-format">
+<span id="template-format"></span><span id="bulkhost-template-format"></span><span id="bulkhost.template_format"></span>
+
+<h3 id="field-template-format"><code>template_format</code></h3>
+
+<p>The bulk host name template format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The template_format cannot be updated.</p>
+<p>template_format cannot be written.</p></div>
+
+#### template_format Examples
+
+<div class="field-examples" data-field-example="field-template-format">
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "template_format": "<template_format>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="bulkhost-ttl"></span><span id="bulkhost.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time to Live (TTL) value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/bulkhost/#bulkhost-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?ttl=%3Cttl%3E
+```
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-name-template">
+<span id="use-name-template"></span><span id="bulkhost-use-name-template"></span><span id="bulkhost.use_name_template"></span>
+
+<h3 id="field-use-name-template"><code>use_name_template</code></h3>
+
+<p>Use flag for: name_template</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### use_name_template Examples
+
+<div class="field-examples" data-field-example="field-use-name-template">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?use_name_template=%3Cuse_name_template%3E
+```
+
+Request body example:
+
+```json
+{
+  "use_name_template": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "use_name_template": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="bulkhost-use-ttl"></span><span id="bulkhost.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-view">
+<span id="view"></span><span id="bulkhost-view"></span><span id="bulkhost.view"></span>
+
+<h3 id="field-view"><code>view</code></h3>
+
+<p>The view for the bulk host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### view Examples
+
+<div class="field-examples" data-field-example="field-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?view=%3Cview%3E
+```
+
+Request body example:
+
+```json
+{
+  "view": "<view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "view": "<view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-zone">
+<span id="zone"></span><span id="bulkhost-zone"></span><span id="bulkhost.zone"></span>
+
+<h3 id="field-zone"><code>zone</code></h3>
+
+<p>The zone name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### zone Examples
+
+<div class="field-examples" data-field-example="field-zone">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/bulkhost?zone=%3Czone%3E
+```
+
+Request body example:
+
+```json
+{
+  "zone": "<zone>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "bulkhost/<object-reference>",
+  "zone": "<zone>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-31-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-31-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-31-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-31-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-31-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-31-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-31-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-31-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-42-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-42-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-42-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-42-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-42-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-42-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-42-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-42-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-31-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-curl-tab" data-language="curl">
+<div id="tabs-42-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -54,11 +1171,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/bulkhost?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/bulkhost?_return_fields=comment%2Cprefix&_max_results=25"
 ```
 
 </div>
-<div id="tabs-31-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-python-tab" data-language="python">
+<div id="tabs-42-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-python-tab" data-language="python">
 
 ```python
 import os
@@ -69,7 +1186,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/bulkhost"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,prefix", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -83,7 +1200,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-31-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-bash-tab" data-language="bash">
+<div id="tabs-42-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -96,13 +1213,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/bulkhost?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/bulkhost?_return_fields=comment%2Cprefix&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-31-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-31-powershell-tab" data-language="powershell">
+<div id="tabs-42-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-42-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -110,7 +1227,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/bulkhost?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/bulkhost?_return_fields=comment%2Cprefix&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -124,16 +1241,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-32-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-32-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-32-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-32-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-32-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-32-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-32-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-32-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-43-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-43-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-43-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-43-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-43-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-43-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-43-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-43-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-32-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-curl-tab" data-language="curl">
+<div id="tabs-43-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-43-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -146,7 +1263,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-32-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-python-tab" data-language="python">
+<div id="tabs-43-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-43-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +1287,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-32-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-bash-tab" data-language="bash">
+<div id="tabs-43-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-43-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +1304,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-32-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-32-powershell-tab" data-language="powershell">
+<div id="tabs-43-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-43-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -209,15 +1326,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-44-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-44-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-44-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-44-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-44-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-44-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-44-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-44-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-44-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "disable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-44-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "disable": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-44-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "disable": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-44-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "disable": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "bulkhost/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "cloud_info": {"value":"<cloud_info>"}
   }
 ]
 ```
@@ -238,12 +1427,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="bulkhost-bulkhost-object">
-
+<h1>bulkhost : Bulkhost object.</h1>
 <p>If you need to add a large number of hosts, you can have the Infoblox
 appliance add them as a group and automatically assign host names based
 on a range of IP addresses and name format applied to it.
@@ -252,404 +1440,9 @@ The Infoblox appliance uses the name space bulk-xx-xx-xx-xx
 for bulk host, so this name should not be used for CNAMEs and host
 aliases because doing so causes conflicts. Before adding a bulk host,
 make sure that no CNAMEs or host aliases uses this name.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to bulkhost are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the bulkhost object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>name of the zone associated with a bulkhost object.</p></li>
-<li><p>prefix of the bulkhost object.</p></li>
-<li><p>start IP address of the bulkhost object.</p></li>
-<li><p>end IP address of the bulkhost object.</p></li>
-</ul>
-</blockquote>
-<p>Example:
-bulkhost/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:zone.com/prefix/1.1.1.1/1.1.1.3</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, prefix</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>end_addr</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>prefix</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>start_addr</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>zone</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="cloud-info">
-<h3>cloud_info</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.cloud_info">
-cloud_info</dt>
-<dd></dd></dl>
 
-<p>The cloud API related information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud Information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cloud_info cannot be updated.</p>
-<p>cloud_info cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The descriptive comment.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>The disable flag of a DNS BulkHost record.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="dns-prefix">
-<h3>dns_prefix</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.dns_prefix">
-dns_prefix</dt>
-<dd></dd></dl>
-
-<p>The prefix, in punycode format, for the bulk host.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dns_prefix cannot be updated.</p>
-<p>dns_prefix cannot be written.</p>
-</section>
-<section id="end-addr">
-<h3>end_addr</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.end_addr">
-end_addr</dt>
-<dd></dd></dl>
-
-<p>The last IP address in the address range for the bulk host.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="last-queried">
-<h3>last_queried</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.last_queried">
-last_queried</dt>
-<dd></dd></dl>
-
-<p>The time of the last DNS query in <a href="/reference/glossary/">Epoch seconds</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_queried cannot be updated.</p>
-<p>last_queried cannot be written.</p>
-</section>
-<section id="name-template">
-<h3>name_template</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.name_template">
-name_template</dt>
-<dd></dd></dl>
-
-<p>The bulk host name template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>name_template is associated with the field <a href="#legacy-link">use_name_template</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.network_view">
-network_view</dt>
-<dd></dd></dl>
-
-<p>The network view associated with the bulk host view.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The network_view cannot be updated.</p>
-<p>network_view cannot be written.</p>
-</section>
-<section id="policy">
-<h3>policy</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.policy">
-policy</dt>
-<dd></dd></dl>
-
-<p>The hostname policy for records under the bulk host parent zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The policy cannot be updated.</p>
-<p>policy cannot be written.</p>
-</section>
-<section id="prefix">
-<h3>prefix</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.prefix">
-prefix</dt>
-<dd></dd></dl>
-
-<p>The prefix for the bulk host. The prefix is the name
-(or a series of characters) inserted at the beginning
-of each host name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The prefix is part of the base object.</p>
-</section>
-<section id="reverse">
-<h3>reverse</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.reverse">
-reverse</dt>
-<dd></dd></dl>
-
-<p>The reverse flag of the BulkHost record.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="start-addr">
-<h3>start_addr</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.start_addr">
-start_addr</dt>
-<dd></dd></dl>
-
-<p>The first IP address in the address range for the bulk host.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="template-format">
-<h3>template_format</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.template_format">
-template_format</dt>
-<dd></dd></dl>
-
-<p>The bulk host name template format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The template_format cannot be updated.</p>
-<p>template_format cannot be written.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The Time to Live (TTL) value.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-name-template">
-<h3>use_name_template</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.use_name_template">
-use_name_template</dt>
-<dd></dd></dl>
-
-<p>Use flag for: name_template</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="use-ttl">
-<h3>use_ttl</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.use_ttl">
-use_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="view">
-<h3>view</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.view">
-view</dt>
-<dd></dd></dl>
-
-<p>The view for the bulk host.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="zone">
-<h3>zone</h3>
-<dl class="wapi attribute">
-<dt id="bulkhost.zone">
-zone</dt>
-<dd></dd></dl>
-
-<p>The zone name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -806,5 +1599,4 @@ zone</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

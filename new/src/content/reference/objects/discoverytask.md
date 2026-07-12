@@ -8,19 +8,21 @@ sourcePath: "objects/discoverytask.html"
 permalink: "/reference/objects/discoverytask/index.html"
 ---
 
+<span id="module-discoverytask"></span><span id="discoverytask-the-discovery-task-object"></span>
+
 ## Purpose
 
 Represents the configuration of network discovery jobs. Configuration parameters have control over the behavior of network discovery jobs.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/discoverytask` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/discoverytask` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/discoverytask` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,139 +34,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
 
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-71-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-71-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-71-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-71-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-71-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-71-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-71-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-71-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-71-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-curl-tab" data-language="curl">
+## Object References
 
-```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discoverytask?_return_fields%2B=comment&_max_results=25"
-```
-
-</div>
-<div id="tabs-71-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-python-tab" data-language="python">
-
-```python
-import os
-import requests
-
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
-
-url = f"https://{host}/wapi/v2.13.7/discoverytask"
-params = {"_return_fields+": "comment", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
-
-</div>
-<div id="tabs-71-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/discoverytask?_return_fields%2B=comment&_max_results=25")
-
-printf '%s\n' "$response"
-```
-
-</div>
-<div id="tabs-71-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-powershell-tab" data-language="powershell">
-
-```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
-$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
-
-$Uri = "https://$HostName/wapi/v2.13.7/discoverytask?_return_fields%2B=comment&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
-```
-
-</div>
-</div>
-
-## Create Example
-
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
-
-## Success Response
-
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
-
-```json
-[
-  {
-    "_ref": "discoverytask/<object-reference>",
-    "comment": "Example object returned by WAPI"
-  }
-]
-```
-
-## Error Guidance
-
-| Status | Common Cause | Action |
-|---|---|---|
-| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
-| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
-| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
-| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
-| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
-
-## Pagination, Filtering, And Return Fields
-
-Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
-
-## Object Reference Handling
-
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
-
-## Migrated Reference
-
-<section id="discoverytask-the-discovery-task-object">
-
-<p>Represents the configuration of network discovery jobs. Configuration
-parameters have control over the behavior of network discovery jobs.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to discoverytask are <a href="/getting-started/overview/">object references</a>.</p>
+<p>References to discoverytask are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the discovery task object reference has the
 following components:</p>
 <blockquote><ul>
@@ -172,9 +46,9 @@ following components:</p>
 </ul>
 </blockquote>
 <p>Example: discoverytask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:current</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
+
+## Restrictions
+
 <p>The object does not support the following operations:</p>
 <ul>
 <li><p>Create (insert)</p></li>
@@ -183,301 +57,853 @@ following components:</p>
 <li><p>Scheduling</p></li>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>discovery_task_oid, member_name</strong>.</p>
-<section id="csv-file-name">
-<h3>csv_file_name</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.csv_file_name">
-csv_file_name</dt>
-<dd></dd></dl>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`csv_file_name`](#field-csv-file-name) | String. | Optional/conditional | Yes | No | No |
+| [`disable_ip_scanning`](#field-disable-ip-scanning) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`disable_vmware_scanning`](#field-disable-vmware-scanning) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`discovery_task_oid`](#field-discovery-task-oid) | String. | Optional/conditional | Yes | No | Yes |
+| [`member_name`](#field-member-name) | String. | Optional/conditional | Yes | Yes | No |
+| [`merge_data`](#field-merge-data) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`mode`](#field-mode) | String. Valid values are: CSV FULL ICMP NETBIOS TCP | Optional/conditional | Yes | Yes | No |
+| [`network_view`](#field-network-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`networks`](#field-networks) | A/An network object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`ping_retries`](#field-ping-retries) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`ping_timeout`](#field-ping-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`scheduled_run`](#field-scheduled-run) | A/An Schedule Setting struct. | Optional/conditional | Yes | Yes | No |
+| [`state`](#field-state) | String. Valid values are: COMPLETE END_PENDING ERROR PAUSED PAUSE_PENDING RUNNING | Optional/conditional | Yes | No | No |
+| [`state_time`](#field-state-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | String. | Optional/conditional | Yes | No | No |
+| [`status_time`](#field-status-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`tcp_ports`](#field-tcp-ports) | A/An The network discovery TCP port struct array. | Optional/conditional | Yes | Yes | No |
+| [`tcp_scan_technique`](#field-tcp-scan-technique) | String. Valid values are: CONNECT SYN | Optional/conditional | Yes | Yes | No |
+| [`v_network_view`](#field-v-network-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`vservers`](#field-vservers) | A/An VMWare discovery server struct array. | Optional/conditional | Yes | Yes | No |
+| [`warning`](#field-warning) | String. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-csv-file-name">
+<span id="csv-file-name"></span><span id="discoverytask-csv-file-name"></span><span id="discoverytask.csv_file_name"></span>
+
+<h3 id="field-csv-file-name"><code>csv_file_name</code></h3>
 
 <p>The network discovery CSV file name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
 <p>The csv_file_name cannot be updated.</p>
-<p>csv_file_name cannot be written.</p>
+<p>csv_file_name cannot be written.</p></div>
+
+#### csv_file_name Examples
+
+<div class="field-examples" data-field-example="field-csv-file-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "csv_file_name": "<csv_file_name>"
+}
+```
+
+</div>
+
 </section>
-<section id="disable-ip-scanning">
-<h3>disable_ip_scanning</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.disable_ip_scanning">
-disable_ip_scanning</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-disable-ip-scanning">
+<span id="disable-ip-scanning"></span><span id="discoverytask-disable-ip-scanning"></span><span id="discoverytask.disable_ip_scanning"></span>
+
+<h3 id="field-disable-ip-scanning"><code>disable_ip_scanning</code></h3>
 
 <p>Determines whether IP scanning is disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable_ip_scanning Examples
+
+<div class="field-examples" data-field-example="field-disable-ip-scanning">
+
+Request body example:
+
+```json
+{
+  "disable_ip_scanning": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "disable_ip_scanning": true
+}
+```
+
+</div>
+
 </section>
-<section id="disable-vmware-scanning">
-<h3>disable_vmware_scanning</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.disable_vmware_scanning">
-disable_vmware_scanning</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-disable-vmware-scanning">
+<span id="disable-vmware-scanning"></span><span id="discoverytask-disable-vmware-scanning"></span><span id="discoverytask.disable_vmware_scanning"></span>
+
+<h3 id="field-disable-vmware-scanning"><code>disable_vmware_scanning</code></h3>
 
 <p>Determines whether VMWare scanning is disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable_vmware_scanning Examples
+
+<div class="field-examples" data-field-example="field-disable-vmware-scanning">
+
+Request body example:
+
+```json
+{
+  "disable_vmware_scanning": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "disable_vmware_scanning": true
+}
+```
+
+</div>
+
 </section>
-<section id="discovery-task-oid">
-<h3>discovery_task_oid</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.discovery_task_oid">
-discovery_task_oid</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-discovery-task-oid">
+<span id="discovery-task-oid"></span><span id="discoverytask-discovery-task-oid"></span><span id="discoverytask.discovery_task_oid"></span>
+
+<h3 id="field-discovery-task-oid"><code>discovery_task_oid</code></h3>
 
 <p>The discovery task identifier.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
 <p>The field is available for search via</p>
 <ul>
 <li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
 <p>The discovery_task_oid is part of the base object.</p>
 <p>The discovery_task_oid cannot be updated.</p>
-<p>discovery_task_oid cannot be written.</p>
+<p>discovery_task_oid cannot be written.</p></div>
+
+#### discovery_task_oid Examples
+
+<div class="field-examples" data-field-example="field-discovery-task-oid">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/discoverytask?discovery_task_oid=%3Cdiscovery_task_oid%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "discovery_task_oid": "<discovery_task_oid>"
+}
+```
+
+</div>
+
 </section>
-<section id="member-name">
-<h3>member_name</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.member_name">
-member_name</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-member-name">
+<span id="member-name"></span><span id="discoverytask-member-name"></span><span id="discoverytask.member_name"></span>
+
+<h3 id="field-member-name"><code>member_name</code></h3>
 
 <p>The Grid member that runs the discovery.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The member_name is part of the base object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The member_name is part of the base object.</p></div>
+
+#### member_name Examples
+
+<div class="field-examples" data-field-example="field-member-name">
+
+Request body example:
+
+```json
+{
+  "member_name": "<member_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "member_name": "<member_name>"
+}
+```
+
+</div>
+
 </section>
-<section id="merge-data">
-<h3>merge_data</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.merge_data">
-merge_data</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-merge-data">
+<span id="merge-data"></span><span id="discoverytask-merge-data"></span><span id="discoverytask.merge_data"></span>
+
+<h3 id="field-merge-data"><code>merge_data</code></h3>
 
 <p>Determines whether to replace or merge new data with existing data.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### merge_data Examples
+
+<div class="field-examples" data-field-example="field-merge-data">
+
+Request body example:
+
+```json
+{
+  "merge_data": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "merge_data": true
+}
+```
+
+</div>
+
 </section>
-<section id="mode">
-<h3>mode</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.mode">
-mode</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-mode">
+<span id="mode"></span><span id="discoverytask-mode"></span><span id="discoverytask.mode"></span>
+
+<h3 id="field-mode"><code>mode</code></h3>
 
 <p>Network discovery scanning mode.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CSV</p></li>
-<li><p>FULL</p></li>
-<li><p>ICMP</p></li>
-<li><p>NETBIOS</p></li>
-<li><p>TCP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>FULL</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CSV FULL ICMP NETBIOS TCP |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | FULL |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>FULL</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### mode Examples
+
+<div class="field-examples" data-field-example="field-mode">
+
+Request body example:
+
+```json
+{
+  "mode": "<mode>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "mode": "<mode>"
+}
+```
+
+</div>
+
 </section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.network_view">
-network_view</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="discoverytask-network-view"></span><span id="discoverytask.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
 
 <p>Name of the network view in which target networks for network
 discovery reside.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Request body example:
+
+```json
+{
+  "network_view": "<network_view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
 </section>
-<section id="networks">
-<h3>networks</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.networks">
-networks</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-networks">
+<span id="networks"></span><span id="discoverytask-networks"></span><span id="discoverytask.networks"></span>
+
+<h3 id="field-networks"><code>networks</code></h3>
 
 <p>The list of the networks on which the network discovery will be
 invoked.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link">network</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An network object array. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### networks Examples
+
+<div class="field-examples" data-field-example="field-networks">
+
+Request body example:
+
+```json
+{
+  "networks": ["<networks>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "networks": ["<networks>"]
+}
+```
+
+</div>
+
 </section>
-<section id="ping-retries">
-<h3>ping_retries</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.ping_retries">
-ping_retries</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ping-retries">
+<span id="ping-retries"></span><span id="discoverytask-ping-retries"></span><span id="discoverytask.ping_retries"></span>
+
+<h3 id="field-ping-retries"><code>ping_retries</code></h3>
 
 <p>The number of times to perfrom ping for ICMP and FULL modes.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>2</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 2 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>2</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ping_retries Examples
+
+<div class="field-examples" data-field-example="field-ping-retries">
+
+Request body example:
+
+```json
+{
+  "ping_retries": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "ping_retries": 10
+}
+```
+
+</div>
+
 </section>
-<section id="ping-timeout">
-<h3>ping_timeout</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.ping_timeout">
-ping_timeout</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-ping-timeout">
+<span id="ping-timeout"></span><span id="discoverytask-ping-timeout"></span><span id="discoverytask.ping_timeout"></span>
+
+<h3 id="field-ping-timeout"><code>ping_timeout</code></h3>
 
 <p>The ping timeout for ICMP and FULL modes.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1000 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1000</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ping_timeout Examples
+
+<div class="field-examples" data-field-example="field-ping-timeout">
+
+Request body example:
+
+```json
+{
+  "ping_timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "ping_timeout": 10
+}
+```
+
+</div>
+
 </section>
-<section id="scheduled-run">
-<h3>scheduled_run</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.scheduled_run">
-scheduled_run</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-scheduled-run">
+<span id="scheduled-run"></span><span id="discoverytask-scheduled-run"></span><span id="discoverytask.scheduled_run"></span>
+
+<h3 id="field-scheduled-run"><code>scheduled_run</code></h3>
 
 <p>The schedule setting for network discovery task.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Schedule Setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Schedule Setting struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### scheduled_run Examples
+
+<div class="field-examples" data-field-example="field-scheduled-run">
+
+Request body example:
+
+```json
+{
+  "scheduled_run": {"value":"<scheduled_run>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "scheduled_run": {"value":"<scheduled_run>"}
+}
+```
+
+</div>
+
 </section>
-<section id="state">
-<h3>state</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.state">
-state</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-state">
+<span id="state"></span><span id="discoverytask-state"></span><span id="discoverytask.state"></span>
+
+<h3 id="field-state"><code>state</code></h3>
 
 <p>The network discovery process state.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMPLETE</p></li>
-<li><p>END_PENDING</p></li>
-<li><p>ERROR</p></li>
-<li><p>PAUSED</p></li>
-<li><p>PAUSE_PENDING</p></li>
-<li><p>RUNNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: COMPLETE END_PENDING ERROR PAUSED PAUSE_PENDING RUNNING |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
 <p>The state cannot be updated.</p>
-<p>state cannot be written.</p>
+<p>state cannot be written.</p></div>
+
+#### state Examples
+
+<div class="field-examples" data-field-example="field-state">
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "state": "<state>"
+}
+```
+
+</div>
+
 </section>
-<section id="state-time">
-<h3>state_time</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.state_time">
-state_time</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-state-time">
+<span id="state-time"></span><span id="discoverytask-state-time"></span><span id="discoverytask.state_time"></span>
+
+<h3 id="field-state-time"><code>state_time</code></h3>
 
 <p>Time when the network discovery process state was last updated.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
 <p>The state_time cannot be updated.</p>
-<p>state_time cannot be written.</p>
+<p>state_time cannot be written.</p></div>
+
+#### state_time Examples
+
+<div class="field-examples" data-field-example="field-state-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "state_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
 </section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.status">
-status</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="discoverytask-status"></span><span id="discoverytask.status"></span>
+
+<h3 id="field-status"><code>status</code></h3>
 
 <p>The network discovery process descriptive status.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
 <p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
+<p>status cannot be written.</p></div>
+
+#### status Examples
+
+<div class="field-examples" data-field-example="field-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "status": "<status>"
+}
+```
+
+</div>
+
 </section>
-<section id="status-time">
-<h3>status_time</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.status_time">
-status_time</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-status-time">
+<span id="status-time"></span><span id="discoverytask-status-time"></span><span id="discoverytask.status_time"></span>
+
+<h3 id="field-status-time"><code>status_time</code></h3>
 
 <p>The time when the network discovery process status was last updated.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
 <p>The status_time cannot be updated.</p>
-<p>status_time cannot be written.</p>
+<p>status_time cannot be written.</p></div>
+
+#### status_time Examples
+
+<div class="field-examples" data-field-example="field-status-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "status_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
 </section>
-<section id="tcp-ports">
-<h3>tcp_ports</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.tcp_ports">
-tcp_ports</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-tcp-ports">
+<span id="tcp-ports"></span><span id="discoverytask-tcp-ports"></span><span id="discoverytask.tcp_ports"></span>
+
+<h3 id="field-tcp-ports"><code>tcp_ports</code></h3>
 
 <p>The ports to scan for FULL and TCP modes.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">The network discovery TCP port</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An The network discovery TCP port struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>  [ {&#39;comment&#39;: &#39;ftp&#39;, &#39;number&#39;: 21},
 {&#39;comment&#39;: &#39;ssh&#39;, &#39;number&#39;: 22},
@@ -503,87 +929,451 @@ tcp_ports</dt>
 {&#39;comment&#39;: &#39;kerberos&#39;, &#39;number&#39;: 750},
 {&#39;comment&#39;: &#39;kdm&#39;, &#39;number&#39;: 1024},
 {&#39;comment&#39;: &#39;NFS-or-IIS&#39;, &#39;number&#39;: 1025}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### tcp_ports Examples
+
+<div class="field-examples" data-field-example="field-tcp-ports">
+
+Request body example:
+
+```json
+{
+  "tcp_ports": ["<tcp_ports>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "tcp_ports": ["<tcp_ports>"]
+}
+```
+
+</div>
+
 </section>
-<section id="tcp-scan-technique">
-<h3>tcp_scan_technique</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.tcp_scan_technique">
-tcp_scan_technique</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-tcp-scan-technique">
+<span id="tcp-scan-technique"></span><span id="discoverytask-tcp-scan-technique"></span><span id="discoverytask.tcp_scan_technique"></span>
+
+<h3 id="field-tcp-scan-technique"><code>tcp_scan_technique</code></h3>
 
 <p>The TCP scan techinque for FULL and TCP modes.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CONNECT</p></li>
-<li><p>SYN</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>SYN</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CONNECT SYN |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | SYN |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>SYN</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### tcp_scan_technique Examples
+
+<div class="field-examples" data-field-example="field-tcp-scan-technique">
+
+Request body example:
+
+```json
+{
+  "tcp_scan_technique": "<tcp_scan_technique>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "tcp_scan_technique": "<tcp_scan_technique>"
+}
+```
+
+</div>
+
 </section>
-<section id="v-network-view">
-<h3>v_network_view</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.v_network_view">
-v_network_view</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-v-network-view">
+<span id="v-network-view"></span><span id="discoverytask-v-network-view"></span><span id="discoverytask.v_network_view"></span>
+
+<h3 id="field-v-network-view"><code>v_network_view</code></h3>
 
 <p>Name of the network view in which target networks for VMWare
 scanning reside.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default network view</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | The default network view |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default network view</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### v_network_view Examples
+
+<div class="field-examples" data-field-example="field-v-network-view">
+
+Request body example:
+
+```json
+{
+  "v_network_view": "<v_network_view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "v_network_view": "<v_network_view>"
+}
+```
+
+</div>
+
 </section>
-<section id="vservers">
-<h3>vservers</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.vservers">
-vservers</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-vservers">
+<span id="vservers"></span><span id="discoverytask-vservers"></span><span id="discoverytask.vservers"></span>
+
+<h3 id="field-vservers"><code>vservers</code></h3>
 
 <p>The list of VMware vSphere servers for VM discovery.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">VMWare discovery server</a> struct array.</p>
-<p><strong>Create</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An VMWare discovery server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
 <p>The default value is:</p>
 <pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### vservers Examples
+
+<div class="field-examples" data-field-example="field-vservers">
+
+Request body example:
+
+```json
+{
+  "vservers": ["<vservers>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "vservers": ["<vservers>"]
+}
+```
+
+</div>
+
 </section>
-<section id="warning">
-<h3>warning</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.warning">
-warning</dt>
-<dd></dd></dl>
+
+<section class="field-detail" aria-labelledby="field-warning">
+<span id="warning"></span><span id="discoverytask-warning"></span><span id="discoverytask.warning"></span>
+
+<h3 id="field-warning"><code>warning</code></h3>
 
 <p>The network discovery process warning.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
 <p>The warning cannot be updated.</p>
-<p>warning cannot be written.</p>
+<p>warning cannot be written.</p></div>
+
+#### warning Examples
+
+<div class="field-examples" data-field-example="field-warning">
+
+Response field example:
+
+```json
+{
+  "_ref": "discoverytask/<object-reference>",
+  "warning": "<warning>"
+}
+```
+
+</div>
+
 </section>
-</section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-98-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-98-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-98-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-98-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-98-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-98-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-98-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-98-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-98-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/discoverytask?_return_fields=discovery_task_oid%2Cmember_name&_max_results=25"
+```
+
+</div>
+<div id="tabs-98-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/discoverytask"
+params = {"_return_fields": "discovery_task_oid,member_name", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-98-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/discoverytask?_return_fields=discovery_task_oid%2Cmember_name&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-98-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/discoverytask?_return_fields=discovery_task_oid%2Cmember_name&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-99-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-99-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-99-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-99-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-99-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-99-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-99-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-99-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-99-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "disable_ip_scanning": true,   "disable_vmware_scanning": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-99-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "disable_ip_scanning": True,
+  "disable_vmware_scanning": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-99-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "disable_ip_scanning": true,   "disable_vmware_scanning": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-99-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "disable_ip_scanning": true,
+  "disable_vmware_scanning": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
+## Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "discoverytask/<object-reference>",
+    "csv_file_name": "<csv_file_name>"
+  }
+]
+```
+
+## Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+## Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+## Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
+## Additional Object-Specific Notes
+
+<h1>discoverytask : The discovery task object.</h1>
+<p>Represents the configuration of network discovery jobs. Configuration
+parameters have control over the behavior of network discovery jobs.</p>
+
+
+
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="network-discovery-control">
-<h3>network_discovery_control</h3>
+<a id="discoverytask-network-discovery-control"></a><h3>network_discovery_control</h3>
 <p>Use this method to apply a specific action to a network discovery
 process.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -764,5 +1554,4 @@ The network discovery action.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

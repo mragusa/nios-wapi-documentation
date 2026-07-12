@@ -8,19 +8,23 @@ sourcePath: "objects/networktemplate.html"
 permalink: "/reference/objects/networktemplate/index.html"
 ---
 
+<span id="module-networktemplate"></span><span id="networktemplate-dhcp-network-template-object"></span>
+
 ## Purpose
 
 The network template used to create networks in a quick and consistent way. Networks created from a network template inherit all the properties defined in the network template, except for the comment and netmask that can be defined in the network.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/networktemplate` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/networktemplate` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/networktemplate` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/networktemplate` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -33,16 +37,3930 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `name`
 - `netmask`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to networktemplate are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a network template object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the network template</p></li>
+</ul>
+</blockquote>
+<p>Example: networktemplate/5ldHdvcmskMTEuMC4:testnt</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`allow_any_netmask`](#field-allow-any-netmask) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`authority`](#field-authority) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`auto_create_reversezone`](#field-auto-create-reversezone) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`bootfile`](#field-bootfile) | String. | Optional/conditional | Yes | Yes | No |
+| [`bootserver`](#field-bootserver) | String. | Optional/conditional | Yes | Yes | No |
+| [`cloud_api_compatible`](#field-cloud-api-compatible) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`ddns_domainname`](#field-ddns-domainname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`ddns_generate_hostname`](#field-ddns-generate-hostname) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_server_always_updates`](#field-ddns-server-always-updates) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_ttl`](#field-ddns-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`ddns_update_fixed_addresses`](#field-ddns-update-fixed-addresses) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_use_option81`](#field-ddns-use-option81) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`delegated_member`](#field-delegated-member) | A/An Grid member serving DHCP struct. | Optional/conditional | Yes | Yes | No |
+| [`deny_bootp`](#field-deny-bootp) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`email_list`](#field-email-list) | String array. | Optional/conditional | Yes | Yes | No |
+| [`enable_ddns`](#field-enable-ddns) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_dhcp_thresholds`](#field-enable-dhcp-thresholds) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_email_warnings`](#field-enable-email-warnings) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_pxe_lease_time`](#field-enable-pxe-lease-time) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_snmp_warnings`](#field-enable-snmp-warnings) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`fixed_address_templates`](#field-fixed-address-templates) | String array. | Optional/conditional | Yes | Yes | No |
+| [`high_water_mark`](#field-high-water-mark) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`high_water_mark_reset`](#field-high-water-mark-reset) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`ignore_dhcp_option_list_request`](#field-ignore-dhcp-option-list-request) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ipam_email_addresses`](#field-ipam-email-addresses) | String array. | Optional/conditional | Yes | Yes | No |
+| [`ipam_threshold_settings`](#field-ipam-threshold-settings) | A/An IPAM Threshold Settings struct. | Optional/conditional | Yes | Yes | No |
+| [`ipam_trap_settings`](#field-ipam-trap-settings) | A/An IPAM Trap Settings struct. | Optional/conditional | Yes | Yes | No |
+| [`lease_scavenge_time`](#field-lease-scavenge-time) | Integer. | Optional/conditional | Yes | Yes | No |
+| [`logic_filter_rules`](#field-logic-filter-rules) | A/An Logic Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`low_water_mark`](#field-low-water-mark) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`low_water_mark_reset`](#field-low-water-mark-reset) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`members`](#field-members) | One of the following: Grid member serving DHCP struct, MS DHCP server struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`netmask`](#field-netmask) | Unsigned integer. | Required | Yes | Yes | No |
+| [`nextserver`](#field-nextserver) | String. | Optional/conditional | Yes | Yes | No |
+| [`options`](#field-options) | A/An DHCP option struct array. | Optional/conditional | Yes | Yes | No |
+| [`pxe_lease_time`](#field-pxe-lease-time) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`range_templates`](#field-range-templates) | String array. | Optional/conditional | Yes | Yes | No |
+| [`recycle_leases`](#field-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`rir`](#field-rir) | String. Valid values are: NONE RIPE | Optional/conditional | Yes | No | Yes |
+| [`rir_organization`](#field-rir-organization) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`rir_registration_action`](#field-rir-registration-action) | String. Valid values are: CREATE NONE | Optional/conditional | Yes | Yes | No |
+| [`rir_registration_status`](#field-rir-registration-status) | String. Valid values are: NOT_REGISTERED REGISTERED | Optional/conditional | Yes | Yes | No |
+| [`send_rir_request`](#field-send-rir-request) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`update_dns_on_lease_renewal`](#field-update-dns-on-lease-renewal) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_authority`](#field-use-authority) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_bootfile`](#field-use-bootfile) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_bootserver`](#field-use-bootserver) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ddns_domainname`](#field-use-ddns-domainname) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ddns_generate_hostname`](#field-use-ddns-generate-hostname) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ddns_ttl`](#field-use-ddns-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ddns_update_fixed_addresses`](#field-use-ddns-update-fixed-addresses) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ddns_use_option81`](#field-use-ddns-use-option81) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_deny_bootp`](#field-use-deny-bootp) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_email_list`](#field-use-email-list) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_enable_ddns`](#field-use-enable-ddns) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_enable_dhcp_thresholds`](#field-use-enable-dhcp-thresholds) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ignore_dhcp_option_list_request`](#field-use-ignore-dhcp-option-list-request) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ipam_email_addresses`](#field-use-ipam-email-addresses) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ipam_threshold_settings`](#field-use-ipam-threshold-settings) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ipam_trap_settings`](#field-use-ipam-trap-settings) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_lease_scavenge_time`](#field-use-lease-scavenge-time) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_logic_filter_rules`](#field-use-logic-filter-rules) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_nextserver`](#field-use-nextserver) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_options`](#field-use-options) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_pxe_lease_time`](#field-use-pxe-lease-time) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_recycle_leases`](#field-use-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_update_dns_on_lease_renewal`](#field-use-update-dns-on-lease-renewal) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-allow-any-netmask">
+<span id="allow-any-netmask"></span><span id="networktemplate-allow-any-netmask"></span><span id="networktemplate.allow_any_netmask"></span>
+
+<h3 id="field-allow-any-netmask"><code>allow_any_netmask</code></h3>
+
+<p>This flag controls whether the template allows any netmask.
+You must specify a netmask when creating a network using this template.
+If you set this parameter to false, you must specify the “netmask” field
+for the network template object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_any_netmask Examples
+
+<div class="field-examples" data-field-example="field-allow-any-netmask">
+
+Request body example:
+
+```json
+{
+  "allow_any_netmask": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "allow_any_netmask": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-authority">
+<span id="authority"></span><span id="networktemplate-authority"></span><span id="networktemplate.authority"></span>
+
+<h3 id="field-authority"><code>authority</code></h3>
+
+<p>Authority for the DHCP network.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>authority is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-authority">use_authority</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### authority Examples
+
+<div class="field-examples" data-field-example="field-authority">
+
+Request body example:
+
+```json
+{
+  "authority": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "authority": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-auto-create-reversezone">
+<span id="auto-create-reversezone"></span><span id="networktemplate-auto-create-reversezone"></span><span id="networktemplate.auto_create_reversezone"></span>
+
+<h3 id="field-auto-create-reversezone"><code>auto_create_reversezone</code></h3>
+
+<p>This flag controls whether reverse zones are automatically created
+when the network is added.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### auto_create_reversezone Examples
+
+<div class="field-examples" data-field-example="field-auto-create-reversezone">
+
+Request body example:
+
+```json
+{
+  "auto_create_reversezone": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "auto_create_reversezone": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-bootfile">
+<span id="bootfile"></span><span id="networktemplate-bootfile"></span><span id="networktemplate.bootfile"></span>
+
+<h3 id="field-bootfile"><code>bootfile</code></h3>
+
+<p>The boot server <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> or name in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format for the
+network. You can specify the name and/or IP address of the boot server that
+the host needs to boot.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>bootfile is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-bootfile">use_bootfile</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### bootfile Examples
+
+<div class="field-examples" data-field-example="field-bootfile">
+
+Request body example:
+
+```json
+{
+  "bootfile": "<bootfile>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "bootfile": "<bootfile>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-bootserver">
+<span id="bootserver"></span><span id="networktemplate-bootserver"></span><span id="networktemplate.bootserver"></span>
+
+<h3 id="field-bootserver"><code>bootserver</code></h3>
+
+<p>The bootserver address for the network. You can specify the name and/or IP
+address of the boot server that the host needs to boot.</p>
+<p>The boot server <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> or name in <a href="/reference/glossary/#glossary-fqdn">FQDN</a>
+format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>bootserver is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-bootserver">use_bootserver</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### bootserver Examples
+
+<div class="field-examples" data-field-example="field-bootserver">
+
+Request body example:
+
+```json
+{
+  "bootserver": "<bootserver>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "bootserver": "<bootserver>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cloud-api-compatible">
+<span id="cloud-api-compatible"></span><span id="networktemplate-cloud-api-compatible"></span><span id="networktemplate.cloud_api_compatible"></span>
+
+<h3 id="field-cloud-api-compatible"><code>cloud_api_compatible</code></h3>
+
+<p>This flag controls whether this template can be used to create network
+objects in a cloud-computing deployment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cloud_api_compatible Examples
+
+<div class="field-examples" data-field-example="field-cloud-api-compatible">
+
+Request body example:
+
+```json
+{
+  "cloud_api_compatible": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "cloud_api_compatible": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="networktemplate-comment"></span><span id="networktemplate.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the network; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networktemplate?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-domainname">
+<span id="ddns-domainname"></span><span id="networktemplate-ddns-domainname"></span><span id="networktemplate.ddns_domainname"></span>
+
+<h3 id="field-ddns-domainname"><code>ddns_domainname</code></h3>
+
+<p>The dynamic DNS domain name the appliance uses specifically for
+DDNS updates for this network.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ddns_domainname is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ddns_domainname Examples
+
+<div class="field-examples" data-field-example="field-ddns-domainname">
+
+Request body example:
+
+```json
+{
+  "ddns_domainname": "<ddns_domainname>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ddns_domainname": "<ddns_domainname>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-generate-hostname">
+<span id="ddns-generate-hostname"></span><span id="networktemplate-ddns-generate-hostname"></span><span id="networktemplate.ddns_generate_hostname"></span>
+
+<h3 id="field-ddns-generate-hostname"><code>ddns_generate_hostname</code></h3>
+
+<p>If this field is set to True, the DHCP server generates a hostname and updates
+DNS with it when the DHCP client request does not contain a hostname.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ddns_generate_hostname is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ddns_generate_hostname Examples
+
+<div class="field-examples" data-field-example="field-ddns-generate-hostname">
+
+Request body example:
+
+```json
+{
+  "ddns_generate_hostname": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ddns_generate_hostname": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-server-always-updates">
+<span id="ddns-server-always-updates"></span><span id="networktemplate-ddns-server-always-updates"></span><span id="networktemplate.ddns_server_always_updates"></span>
+
+<h3 id="field-ddns-server-always-updates"><code>ddns_server_always_updates</code></h3>
+
+<p>This field controls whether the DHCP server is allowed to update DNS,
+regardless of the DHCP client requests.
+Note that changes for this field take effect only if ddns_use_option81 is True.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_server_always_updates Examples
+
+<div class="field-examples" data-field-example="field-ddns-server-always-updates">
+
+Request body example:
+
+```json
+{
+  "ddns_server_always_updates": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ddns_server_always_updates": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-ttl">
+<span id="ddns-ttl"></span><span id="networktemplate-ddns-ttl"></span><span id="networktemplate.ddns_ttl"></span>
+
+<h3 id="field-ddns-ttl"><code>ddns_ttl</code></h3>
+
+<p>The DNS update Time to Live (TTL) value of a DHCP network object.</p>
+<p>The TTL is a <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds,
+for which the update is cached. Zero indicates that the update is not
+cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 0 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>0</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ddns_ttl is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ddns_ttl Examples
+
+<div class="field-examples" data-field-example="field-ddns-ttl">
+
+Request body example:
+
+```json
+{
+  "ddns_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ddns_ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-update-fixed-addresses">
+<span id="ddns-update-fixed-addresses"></span><span id="networktemplate-ddns-update-fixed-addresses"></span><span id="networktemplate.ddns_update_fixed_addresses"></span>
+
+<h3 id="field-ddns-update-fixed-addresses"><code>ddns_update_fixed_addresses</code></h3>
+
+<p>By default, the DHCP server does not update DNS when it
+allocates a fixed address to a client. You can configure
+the DHCP server to update the A and PTR records of a client
+with a fixed address. When this feature is enabled and the
+DHCP server adds A and PTR records for a fixed address, the
+DHCP server never discards the records.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ddns_update_fixed_addresses is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-ddns-update-fixed-addresses">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ddns_update_fixed_addresses Examples
+
+<div class="field-examples" data-field-example="field-ddns-update-fixed-addresses">
+
+Request body example:
+
+```json
+{
+  "ddns_update_fixed_addresses": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ddns_update_fixed_addresses": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-use-option81">
+<span id="ddns-use-option81"></span><span id="networktemplate-ddns-use-option81"></span><span id="networktemplate.ddns_use_option81"></span>
+
+<h3 id="field-ddns-use-option81"><code>ddns_use_option81</code></h3>
+
+<p>The support for DHCP Option 81 at the network level.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ddns_use_option81 is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-ddns-use-option81">use_ddns_use_option81</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ddns_use_option81 Examples
+
+<div class="field-examples" data-field-example="field-ddns-use-option81">
+
+Request body example:
+
+```json
+{
+  "ddns_use_option81": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ddns_use_option81": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-delegated-member">
+<span id="delegated-member"></span><span id="networktemplate-delegated-member"></span><span id="networktemplate.delegated_member"></span>
+
+<h3 id="field-delegated-member"><code>delegated_member</code></h3>
+
+<p>Reference the Cloud Platform Appliance to which authority of the object should
+be delegated when the object is created using the template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid member serving DHCP struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### delegated_member Examples
+
+<div class="field-examples" data-field-example="field-delegated-member">
+
+Request body example:
+
+```json
+{
+  "delegated_member": {"value":"<delegated_member>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "delegated_member": {"value":"<delegated_member>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-deny-bootp">
+<span id="deny-bootp"></span><span id="networktemplate-deny-bootp"></span><span id="networktemplate.deny_bootp"></span>
+
+<h3 id="field-deny-bootp"><code>deny_bootp</code></h3>
+
+<p>If set to True, BOOTP settings are disabled and BOOTP requests will be denied.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>deny_bootp is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-deny-bootp">use_deny_bootp</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### deny_bootp Examples
+
+<div class="field-examples" data-field-example="field-deny-bootp">
+
+Request body example:
+
+```json
+{
+  "deny_bootp": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "deny_bootp": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-email-list">
+<span id="email-list"></span><span id="networktemplate-email-list"></span><span id="networktemplate.email_list"></span>
+
+<h3 id="field-email-list"><code>email_list</code></h3>
+
+<p>The e-mail lists to which the appliance sends DHCP threshold alarm
+e-mail messages.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>email_list is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-email-list">use_email_list</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### email_list Examples
+
+<div class="field-examples" data-field-example="field-email-list">
+
+Request body example:
+
+```json
+{
+  "email_list": ["<email_list>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "email_list": ["<email_list>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-ddns">
+<span id="enable-ddns"></span><span id="networktemplate-enable-ddns"></span><span id="networktemplate.enable_ddns"></span>
+
+<h3 id="field-enable-ddns"><code>enable_ddns</code></h3>
+
+<p>The dynamic DNS updates flag of a DHCP network object. If set to True, the DHCP
+server sends DDNS updates to DNS servers in the same Grid, and to external DNS
+servers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>enable_ddns is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### enable_ddns Examples
+
+<div class="field-examples" data-field-example="field-enable-ddns">
+
+Request body example:
+
+```json
+{
+  "enable_ddns": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "enable_ddns": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-dhcp-thresholds">
+<span id="enable-dhcp-thresholds"></span><span id="networktemplate-enable-dhcp-thresholds"></span><span id="networktemplate.enable_dhcp_thresholds"></span>
+
+<h3 id="field-enable-dhcp-thresholds"><code>enable_dhcp_thresholds</code></h3>
+
+<p>Determines if DHCP thresholds are enabled for the network.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>enable_dhcp_thresholds is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-enable-dhcp-thresholds">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### enable_dhcp_thresholds Examples
+
+<div class="field-examples" data-field-example="field-enable-dhcp-thresholds">
+
+Request body example:
+
+```json
+{
+  "enable_dhcp_thresholds": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "enable_dhcp_thresholds": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-email-warnings">
+<span id="enable-email-warnings"></span><span id="networktemplate-enable-email-warnings"></span><span id="networktemplate.enable_email_warnings"></span>
+
+<h3 id="field-enable-email-warnings"><code>enable_email_warnings</code></h3>
+
+<p>Determines if DHCP threshold warnings are sent through email.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_email_warnings Examples
+
+<div class="field-examples" data-field-example="field-enable-email-warnings">
+
+Request body example:
+
+```json
+{
+  "enable_email_warnings": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "enable_email_warnings": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-pxe-lease-time">
+<span id="enable-pxe-lease-time"></span><span id="networktemplate-enable-pxe-lease-time"></span><span id="networktemplate.enable_pxe_lease_time"></span>
+
+<h3 id="field-enable-pxe-lease-time"><code>enable_pxe_lease_time</code></h3>
+
+<p>Set this to True if you want the DHCP server to use a different lease
+time for PXE clients.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_pxe_lease_time Examples
+
+<div class="field-examples" data-field-example="field-enable-pxe-lease-time">
+
+Request body example:
+
+```json
+{
+  "enable_pxe_lease_time": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "enable_pxe_lease_time": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-snmp-warnings">
+<span id="enable-snmp-warnings"></span><span id="networktemplate-enable-snmp-warnings"></span><span id="networktemplate.enable_snmp_warnings"></span>
+
+<h3 id="field-enable-snmp-warnings"><code>enable_snmp_warnings</code></h3>
+
+<p>Determines if DHCP threshold warnings are send through SNMP.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_snmp_warnings Examples
+
+<div class="field-examples" data-field-example="field-enable-snmp-warnings">
+
+Request body example:
+
+```json
+{
+  "enable_snmp_warnings": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "enable_snmp_warnings": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="networktemplate-extattrs"></span><span id="networktemplate.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networktemplate?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-fixed-address-templates">
+<span id="fixed-address-templates"></span><span id="networktemplate-fixed-address-templates"></span><span id="networktemplate.fixed_address_templates"></span>
+
+<h3 id="field-fixed-address-templates"><code>fixed_address_templates</code></h3>
+
+<p>The list of fixed address templates assigned to this network template object.
+When you create a network based on a network template object that contains
+fixed address templates, the fixed addresses are created based on
+the associated fixed address templates.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### fixed_address_templates Examples
+
+<div class="field-examples" data-field-example="field-fixed-address-templates">
+
+Request body example:
+
+```json
+{
+  "fixed_address_templates": ["<fixed_address_templates>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "fixed_address_templates": ["<fixed_address_templates>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-high-water-mark">
+<span id="high-water-mark"></span><span id="networktemplate-high-water-mark"></span><span id="networktemplate.high_water_mark"></span>
+
+<h3 id="field-high-water-mark"><code>high_water_mark</code></h3>
+
+<p>The percentage of DHCP network usage threshold above which network usage is not
+expected and may warrant your attention. When the high watermark is reached, the
+Infoblox appliance generates a syslog message and sends a warning (if enabled).</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 95 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>95</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### high_water_mark Examples
+
+<div class="field-examples" data-field-example="field-high-water-mark">
+
+Request body example:
+
+```json
+{
+  "high_water_mark": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "high_water_mark": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-high-water-mark-reset">
+<span id="high-water-mark-reset"></span><span id="networktemplate-high-water-mark-reset"></span><span id="networktemplate.high_water_mark_reset"></span>
+
+<h3 id="field-high-water-mark-reset"><code>high_water_mark_reset</code></h3>
+
+<p>The percentage of DHCP network usage below which the
+corresponding SNMP trap is reset.</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100. The high watermark
+reset value must be lower than the high watermark value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 85 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>85</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### high_water_mark_reset Examples
+
+<div class="field-examples" data-field-example="field-high-water-mark-reset">
+
+Request body example:
+
+```json
+{
+  "high_water_mark_reset": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "high_water_mark_reset": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ignore-dhcp-option-list-request">
+<span id="ignore-dhcp-option-list-request"></span><span id="networktemplate-ignore-dhcp-option-list-request"></span><span id="networktemplate.ignore_dhcp_option_list_request"></span>
+
+<h3 id="field-ignore-dhcp-option-list-request"><code>ignore_dhcp_option_list_request</code></h3>
+
+<p>If this field is set to False, the appliance returns all DHCP options the client
+is eligible to receive, rather than only the list of options the client has
+requested.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ignore_dhcp_option_list_request is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-ignore-dhcp-option-list-request">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ignore_dhcp_option_list_request Examples
+
+<div class="field-examples" data-field-example="field-ignore-dhcp-option-list-request">
+
+Request body example:
+
+```json
+{
+  "ignore_dhcp_option_list_request": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ignore_dhcp_option_list_request": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipam-email-addresses">
+<span id="ipam-email-addresses"></span><span id="networktemplate-ipam-email-addresses"></span><span id="networktemplate.ipam_email_addresses"></span>
+
+<h3 id="field-ipam-email-addresses"><code>ipam_email_addresses</code></h3>
+
+<p>The e-mail lists to which the appliance sends IPAM threshold alarm
+e-mail messages.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ipam_email_addresses is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-ipam-email-addresses">use_ipam_email_addresses</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ipam_email_addresses Examples
+
+<div class="field-examples" data-field-example="field-ipam-email-addresses">
+
+Request body example:
+
+```json
+{
+  "ipam_email_addresses": ["<ipam_email_addresses>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ipam_email_addresses": ["<ipam_email_addresses>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipam-threshold-settings">
+<span id="ipam-threshold-settings"></span><span id="networktemplate-ipam-threshold-settings"></span><span id="networktemplate.ipam_threshold_settings"></span>
+
+<h3 id="field-ipam-threshold-settings"><code>ipam_threshold_settings</code></h3>
+
+<p>The IPAM Threshold settings for this network template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An IPAM Threshold Settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;reset_value&#39;: 85, &#39;trigger_value&#39;: 95}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ipam_threshold_settings is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-ipam-threshold-settings">use_ipam_threshold_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ipam_threshold_settings Examples
+
+<div class="field-examples" data-field-example="field-ipam-threshold-settings">
+
+Request body example:
+
+```json
+{
+  "ipam_threshold_settings": {"value":"<ipam_threshold_settings>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ipam_threshold_settings": {"value":"<ipam_threshold_settings>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipam-trap-settings">
+<span id="ipam-trap-settings"></span><span id="networktemplate-ipam-trap-settings"></span><span id="networktemplate.ipam_trap_settings"></span>
+
+<h3 id="field-ipam-trap-settings"><code>ipam_trap_settings</code></h3>
+
+<p>The IPAM Trap settings for this network template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An IPAM Trap Settings struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>{&#39;enable_email_warnings&#39;: False, &#39;enable_snmp_warnings&#39;: True}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ipam_trap_settings is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-ipam-trap-settings">use_ipam_trap_settings</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ipam_trap_settings Examples
+
+<div class="field-examples" data-field-example="field-ipam-trap-settings">
+
+Request body example:
+
+```json
+{
+  "ipam_trap_settings": {"value":"<ipam_trap_settings>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "ipam_trap_settings": {"value":"<ipam_trap_settings>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lease-scavenge-time">
+<span id="lease-scavenge-time"></span><span id="networktemplate-lease-scavenge-time"></span><span id="networktemplate.lease_scavenge_time"></span>
+
+<h3 id="field-lease-scavenge-time"><code>lease_scavenge_time</code></h3>
+
+<p>An integer that specifies the period of time (in seconds) that frees and backs
+up leases remained in the database before they are automatically deleted. To
+disable lease scavenging, set the parameter to -1. The minimum positive value
+must be greater than 86400 seconds (1 day).</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | -1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>-1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>lease_scavenge_time is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-lease-scavenge-time">use_lease_scavenge_time</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### lease_scavenge_time Examples
+
+<div class="field-examples" data-field-example="field-lease-scavenge-time">
+
+Request body example:
+
+```json
+{
+  "lease_scavenge_time": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "lease_scavenge_time": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-logic-filter-rules">
+<span id="logic-filter-rules"></span><span id="networktemplate-logic-filter-rules"></span><span id="networktemplate.logic_filter_rules"></span>
+
+<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code></h3>
+
+<p>This field contains the logic filters to be applied on the this network
+template.</p>
+<p>This list corresponds to the match rules that are written to the dhcpd
+configuration file.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Logic Filter rule struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>logic_filter_rules is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### logic_filter_rules Examples
+
+<div class="field-examples" data-field-example="field-logic-filter-rules">
+
+Request body example:
+
+```json
+{
+  "logic_filter_rules": ["<logic_filter_rules>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "logic_filter_rules": ["<logic_filter_rules>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-low-water-mark">
+<span id="low-water-mark"></span><span id="networktemplate-low-water-mark"></span><span id="networktemplate.low_water_mark"></span>
+
+<h3 id="field-low-water-mark"><code>low_water_mark</code></h3>
+
+<p>The percentage of DHCP network usage below which the Infoblox
+appliance generates a syslog message and sends a warning (if
+enabled).</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 0 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>0</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### low_water_mark Examples
+
+<div class="field-examples" data-field-example="field-low-water-mark">
+
+Request body example:
+
+```json
+{
+  "low_water_mark": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "low_water_mark": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-low-water-mark-reset">
+<span id="low-water-mark-reset"></span><span id="networktemplate-low-water-mark-reset"></span><span id="networktemplate.low_water_mark_reset"></span>
+
+<h3 id="field-low-water-mark-reset"><code>low_water_mark_reset</code></h3>
+
+<p>The percentage of DHCP network usage threshold below which network usage is not
+expected and may warrant your attention. When the low watermark is crossed, the
+Infoblox appliance generates a syslog message and sends a warning (if enabled).</p>
+<p>A number that specifies the percentage of allocated
+addresses. The range is from 1 to 100. The low watermark
+reset value must be higher than the low watermark value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### low_water_mark_reset Examples
+
+<div class="field-examples" data-field-example="field-low-water-mark-reset">
+
+Request body example:
+
+```json
+{
+  "low_water_mark_reset": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "low_water_mark_reset": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-members">
+<span id="members"></span><span id="networktemplate-members"></span><span id="networktemplate.members"></span>
+
+<h3 id="field-members"><code>members</code></h3>
+
+<p>A list of members or Microsoft (r) servers that serve DHCP for this network.</p>
+<blockquote><p>All members in the array must be of the same type.
+The struct type must be indicated in each element, by
+setting the “_struct” member to the struct type.</p>
+</blockquote>
+
+| Attribute | Value |
+|---|---|
+| Type | One of the following: Grid member serving DHCP struct, MS DHCP server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### members Examples
+
+<div class="field-examples" data-field-example="field-members">
+
+Request body example:
+
+```json
+{
+  "members": ["<members>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "members": ["<members>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="networktemplate-name"></span><span id="networktemplate.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of this network template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networktemplate?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-netmask">
+<span id="netmask"></span><span id="networktemplate-netmask"></span><span id="networktemplate.netmask"></span>
+
+<h3 id="field-netmask"><code>netmask</code></h3>
+
+<p>The netmask of the network in <a href="/reference/glossary/#glossary-cidr">CIDR</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>Field netmask is required if allow_any_netmask is False.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### netmask Examples
+
+<div class="field-examples" data-field-example="field-netmask">
+
+Request body example:
+
+```json
+{
+  "netmask": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "netmask": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-nextserver">
+<span id="nextserver"></span><span id="networktemplate-nextserver"></span><span id="networktemplate.nextserver"></span>
+
+<h3 id="field-nextserver"><code>nextserver</code></h3>
+
+<p>The name in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> and/or <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> of the next
+server that the host needs to boot.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>nextserver is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-nextserver">use_nextserver</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### nextserver Examples
+
+<div class="field-examples" data-field-example="field-nextserver">
+
+Request body example:
+
+```json
+{
+  "nextserver": "<nextserver>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "nextserver": "<nextserver>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-options">
+<span id="options"></span><span id="networktemplate-options"></span><span id="networktemplate.options"></span>
+
+<h3 id="field-options"><code>options</code></h3>
+
+<p>An array of <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> structs
+that lists the DHCP options associated with the object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DHCP option struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+&#39;num&#39;: 51,
+&#39;use_option&#39;: False,
+&#39;value&#39;: &#39;43200&#39;,
+&#39;vendor_class&#39;: &#39;DHCP&#39;}]
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>options is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-options">use_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### options Examples
+
+<div class="field-examples" data-field-example="field-options">
+
+Request body example:
+
+```json
+{
+  "options": ["<options>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "options": ["<options>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-pxe-lease-time">
+<span id="pxe-lease-time"></span><span id="networktemplate-pxe-lease-time"></span><span id="networktemplate.pxe_lease_time"></span>
+
+<h3 id="field-pxe-lease-time"><code>pxe_lease_time</code></h3>
+
+<p>The PXE lease time value of a DHCP Network object. Some hosts use PXE
+(Preboot Execution Environment) to boot remotely from a server. To
+better manage your IP resources, set a different lease time for PXE
+boot requests. You can configure the DHCP server to allocate an IP
+address with a shorter lease time to hosts that send PXE boot
+requests, so IP addresses are not leased longer than necessary.</p>
+<p>A <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds, for which the
+update is cached. Zero indicates that the update is not cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>pxe_lease_time is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-pxe-lease-time">use_pxe_lease_time</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### pxe_lease_time Examples
+
+<div class="field-examples" data-field-example="field-pxe-lease-time">
+
+Request body example:
+
+```json
+{
+  "pxe_lease_time": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "pxe_lease_time": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-range-templates">
+<span id="range-templates"></span><span id="networktemplate-range-templates"></span><span id="networktemplate.range_templates"></span>
+
+<h3 id="field-range-templates"><code>range_templates</code></h3>
+
+<p>The list of IP address range templates assigned to this network template
+object. When you create a network based on a network template object that
+contains range templates, the IP address ranges are created based on
+the associated IP address range templates.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### range_templates Examples
+
+<div class="field-examples" data-field-example="field-range-templates">
+
+Request body example:
+
+```json
+{
+  "range_templates": ["<range_templates>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "range_templates": ["<range_templates>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-recycle-leases">
+<span id="recycle-leases"></span><span id="networktemplate-recycle-leases"></span><span id="networktemplate.recycle_leases"></span>
+
+<h3 id="field-recycle-leases"><code>recycle_leases</code></h3>
+
+<p>If the field is set to True, the leases are kept in the Recycle Bin until one
+week after expiration. Otherwise, the leases are permanently deleted.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>recycle_leases is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### recycle_leases Examples
+
+<div class="field-examples" data-field-example="field-recycle-leases">
+
+Request body example:
+
+```json
+{
+  "recycle_leases": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "recycle_leases": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rir">
+<span id="rir"></span><span id="networktemplate-rir"></span><span id="networktemplate.rir"></span>
+
+<h3 id="field-rir"><code>rir</code></h3>
+
+<p>THe registry (RIR) that allocated the network address space.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: NONE RIPE |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rir cannot be updated.</p>
+<p>rir cannot be written.</p></div>
+
+#### rir Examples
+
+<div class="field-examples" data-field-example="field-rir">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networktemplate?rir=%3Crir%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "rir": "<rir>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rir-organization">
+<span id="rir-organization"></span><span id="networktemplate-rir-organization"></span><span id="networktemplate.rir_organization"></span>
+
+<h3 id="field-rir-organization"><code>rir_organization</code></h3>
+
+<p>The RIR organization assoicated with the network.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### rir_organization Examples
+
+<div class="field-examples" data-field-example="field-rir-organization">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/networktemplate?rir_organization=%3Crir_organization%3E
+```
+
+Request body example:
+
+```json
+{
+  "rir_organization": "<rir_organization>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "rir_organization": "<rir_organization>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rir-registration-action">
+<span id="rir-registration-action"></span><span id="networktemplate-rir-registration-action"></span><span id="networktemplate.rir_registration_action"></span>
+
+<h3 id="field-rir-registration-action"><code>rir_registration_action</code></h3>
+
+<p>The RIR registration action.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CREATE NONE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NONE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NONE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rir_registration_action Examples
+
+<div class="field-examples" data-field-example="field-rir-registration-action">
+
+Request body example:
+
+```json
+{
+  "rir_registration_action": "<rir_registration_action>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "rir_registration_action": "<rir_registration_action>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rir-registration-status">
+<span id="rir-registration-status"></span><span id="networktemplate-rir-registration-status"></span><span id="networktemplate.rir_registration_status"></span>
+
+<h3 id="field-rir-registration-status"><code>rir_registration_status</code></h3>
+
+<p>The registration status of the network in RIR.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: NOT_REGISTERED REGISTERED |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NOT_REGISTERED |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NOT_REGISTERED</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rir_registration_status Examples
+
+<div class="field-examples" data-field-example="field-rir-registration-status">
+
+Request body example:
+
+```json
+{
+  "rir_registration_status": "<rir_registration_status>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "rir_registration_status": "<rir_registration_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-send-rir-request">
+<span id="send-rir-request"></span><span id="networktemplate-send-rir-request"></span><span id="networktemplate.send_rir_request"></span>
+
+<h3 id="field-send-rir-request"><code>send_rir_request</code></h3>
+
+<p>Determines whether to send the RIR registration request.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### send_rir_request Examples
+
+<div class="field-examples" data-field-example="field-send-rir-request">
+
+Request body example:
+
+```json
+{
+  "send_rir_request": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "send_rir_request": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-update-dns-on-lease-renewal">
+<span id="update-dns-on-lease-renewal"></span><span id="networktemplate-update-dns-on-lease-renewal"></span><span id="networktemplate.update_dns_on_lease_renewal"></span>
+
+<h3 id="field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code></h3>
+
+<p>This field controls whether the DHCP server updates DNS when a DHCP
+lease is renewed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>update_dns_on_lease_renewal is associated with the field <a href="/reference/objects/networktemplate/#networktemplate-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### update_dns_on_lease_renewal Examples
+
+<div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
+
+Request body example:
+
+```json
+{
+  "update_dns_on_lease_renewal": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "update_dns_on_lease_renewal": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-authority">
+<span id="use-authority"></span><span id="networktemplate-use-authority"></span><span id="networktemplate.use_authority"></span>
+
+<h3 id="field-use-authority"><code>use_authority</code></h3>
+
+<p>Use flag for: authority</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_authority Examples
+
+<div class="field-examples" data-field-example="field-use-authority">
+
+Request body example:
+
+```json
+{
+  "use_authority": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_authority": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-bootfile">
+<span id="use-bootfile"></span><span id="networktemplate-use-bootfile"></span><span id="networktemplate.use_bootfile"></span>
+
+<h3 id="field-use-bootfile"><code>use_bootfile</code></h3>
+
+<p>Use flag for: bootfile</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_bootfile Examples
+
+<div class="field-examples" data-field-example="field-use-bootfile">
+
+Request body example:
+
+```json
+{
+  "use_bootfile": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_bootfile": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-bootserver">
+<span id="use-bootserver"></span><span id="networktemplate-use-bootserver"></span><span id="networktemplate.use_bootserver"></span>
+
+<h3 id="field-use-bootserver"><code>use_bootserver</code></h3>
+
+<p>Use flag for: bootserver</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_bootserver Examples
+
+<div class="field-examples" data-field-example="field-use-bootserver">
+
+Request body example:
+
+```json
+{
+  "use_bootserver": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_bootserver": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ddns-domainname">
+<span id="use-ddns-domainname"></span><span id="networktemplate-use-ddns-domainname"></span><span id="networktemplate.use_ddns_domainname"></span>
+
+<h3 id="field-use-ddns-domainname"><code>use_ddns_domainname</code></h3>
+
+<p>Use flag for: ddns_domainname</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ddns_domainname Examples
+
+<div class="field-examples" data-field-example="field-use-ddns-domainname">
+
+Request body example:
+
+```json
+{
+  "use_ddns_domainname": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_ddns_domainname": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ddns-generate-hostname">
+<span id="use-ddns-generate-hostname"></span><span id="networktemplate-use-ddns-generate-hostname"></span><span id="networktemplate.use_ddns_generate_hostname"></span>
+
+<h3 id="field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code></h3>
+
+<p>Use flag for: ddns_generate_hostname</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ddns_generate_hostname Examples
+
+<div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
+
+Request body example:
+
+```json
+{
+  "use_ddns_generate_hostname": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_ddns_generate_hostname": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ddns-ttl">
+<span id="use-ddns-ttl"></span><span id="networktemplate-use-ddns-ttl"></span><span id="networktemplate.use_ddns_ttl"></span>
+
+<h3 id="field-use-ddns-ttl"><code>use_ddns_ttl</code></h3>
+
+<p>Use flag for: ddns_ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ddns_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ddns-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ddns_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_ddns_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ddns-update-fixed-addresses">
+<span id="use-ddns-update-fixed-addresses"></span><span id="networktemplate-use-ddns-update-fixed-addresses"></span><span id="networktemplate.use_ddns_update_fixed_addresses"></span>
+
+<h3 id="field-use-ddns-update-fixed-addresses"><code>use_ddns_update_fixed_addresses</code></h3>
+
+<p>Use flag for: ddns_update_fixed_addresses</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ddns_update_fixed_addresses Examples
+
+<div class="field-examples" data-field-example="field-use-ddns-update-fixed-addresses">
+
+Request body example:
+
+```json
+{
+  "use_ddns_update_fixed_addresses": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_ddns_update_fixed_addresses": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ddns-use-option81">
+<span id="use-ddns-use-option81"></span><span id="networktemplate-use-ddns-use-option81"></span><span id="networktemplate.use_ddns_use_option81"></span>
+
+<h3 id="field-use-ddns-use-option81"><code>use_ddns_use_option81</code></h3>
+
+<p>Use flag for: ddns_use_option81</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ddns_use_option81 Examples
+
+<div class="field-examples" data-field-example="field-use-ddns-use-option81">
+
+Request body example:
+
+```json
+{
+  "use_ddns_use_option81": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_ddns_use_option81": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-deny-bootp">
+<span id="use-deny-bootp"></span><span id="networktemplate-use-deny-bootp"></span><span id="networktemplate.use_deny_bootp"></span>
+
+<h3 id="field-use-deny-bootp"><code>use_deny_bootp</code></h3>
+
+<p>Use flag for: deny_bootp</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_deny_bootp Examples
+
+<div class="field-examples" data-field-example="field-use-deny-bootp">
+
+Request body example:
+
+```json
+{
+  "use_deny_bootp": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_deny_bootp": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-email-list">
+<span id="use-email-list"></span><span id="networktemplate-use-email-list"></span><span id="networktemplate.use_email_list"></span>
+
+<h3 id="field-use-email-list"><code>use_email_list</code></h3>
+
+<p>Use flag for: email_list</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_email_list Examples
+
+<div class="field-examples" data-field-example="field-use-email-list">
+
+Request body example:
+
+```json
+{
+  "use_email_list": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_email_list": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-enable-ddns">
+<span id="use-enable-ddns"></span><span id="networktemplate-use-enable-ddns"></span><span id="networktemplate.use_enable_ddns"></span>
+
+<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code></h3>
+
+<p>Use flag for: enable_ddns</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_enable_ddns Examples
+
+<div class="field-examples" data-field-example="field-use-enable-ddns">
+
+Request body example:
+
+```json
+{
+  "use_enable_ddns": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_enable_ddns": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-enable-dhcp-thresholds">
+<span id="use-enable-dhcp-thresholds"></span><span id="networktemplate-use-enable-dhcp-thresholds"></span><span id="networktemplate.use_enable_dhcp_thresholds"></span>
+
+<h3 id="field-use-enable-dhcp-thresholds"><code>use_enable_dhcp_thresholds</code></h3>
+
+<p>Use flag for: enable_dhcp_thresholds</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_enable_dhcp_thresholds Examples
+
+<div class="field-examples" data-field-example="field-use-enable-dhcp-thresholds">
+
+Request body example:
+
+```json
+{
+  "use_enable_dhcp_thresholds": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_enable_dhcp_thresholds": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ignore-dhcp-option-list-request">
+<span id="use-ignore-dhcp-option-list-request"></span><span id="networktemplate-use-ignore-dhcp-option-list-request"></span><span id="networktemplate.use_ignore_dhcp_option_list_request"></span>
+
+<h3 id="field-use-ignore-dhcp-option-list-request"><code>use_ignore_dhcp_option_list_request</code></h3>
+
+<p>Use flag for: ignore_dhcp_option_list_request</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ignore_dhcp_option_list_request Examples
+
+<div class="field-examples" data-field-example="field-use-ignore-dhcp-option-list-request">
+
+Request body example:
+
+```json
+{
+  "use_ignore_dhcp_option_list_request": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_ignore_dhcp_option_list_request": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ipam-email-addresses">
+<span id="use-ipam-email-addresses"></span><span id="networktemplate-use-ipam-email-addresses"></span><span id="networktemplate.use_ipam_email_addresses"></span>
+
+<h3 id="field-use-ipam-email-addresses"><code>use_ipam_email_addresses</code></h3>
+
+<p>Use flag for: ipam_email_addresses</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ipam_email_addresses Examples
+
+<div class="field-examples" data-field-example="field-use-ipam-email-addresses">
+
+Request body example:
+
+```json
+{
+  "use_ipam_email_addresses": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_ipam_email_addresses": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ipam-threshold-settings">
+<span id="use-ipam-threshold-settings"></span><span id="networktemplate-use-ipam-threshold-settings"></span><span id="networktemplate.use_ipam_threshold_settings"></span>
+
+<h3 id="field-use-ipam-threshold-settings"><code>use_ipam_threshold_settings</code></h3>
+
+<p>Use flag for: ipam_threshold_settings</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ipam_threshold_settings Examples
+
+<div class="field-examples" data-field-example="field-use-ipam-threshold-settings">
+
+Request body example:
+
+```json
+{
+  "use_ipam_threshold_settings": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_ipam_threshold_settings": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ipam-trap-settings">
+<span id="use-ipam-trap-settings"></span><span id="networktemplate-use-ipam-trap-settings"></span><span id="networktemplate.use_ipam_trap_settings"></span>
+
+<h3 id="field-use-ipam-trap-settings"><code>use_ipam_trap_settings</code></h3>
+
+<p>Use flag for: ipam_trap_settings</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ipam_trap_settings Examples
+
+<div class="field-examples" data-field-example="field-use-ipam-trap-settings">
+
+Request body example:
+
+```json
+{
+  "use_ipam_trap_settings": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_ipam_trap_settings": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-lease-scavenge-time">
+<span id="use-lease-scavenge-time"></span><span id="networktemplate-use-lease-scavenge-time"></span><span id="networktemplate.use_lease_scavenge_time"></span>
+
+<h3 id="field-use-lease-scavenge-time"><code>use_lease_scavenge_time</code></h3>
+
+<p>Use flag for: lease_scavenge_time</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_lease_scavenge_time Examples
+
+<div class="field-examples" data-field-example="field-use-lease-scavenge-time">
+
+Request body example:
+
+```json
+{
+  "use_lease_scavenge_time": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_lease_scavenge_time": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-logic-filter-rules">
+<span id="use-logic-filter-rules"></span><span id="networktemplate-use-logic-filter-rules"></span><span id="networktemplate.use_logic_filter_rules"></span>
+
+<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code></h3>
+
+<p>Use flag for: logic_filter_rules</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_logic_filter_rules Examples
+
+<div class="field-examples" data-field-example="field-use-logic-filter-rules">
+
+Request body example:
+
+```json
+{
+  "use_logic_filter_rules": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_logic_filter_rules": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-nextserver">
+<span id="use-nextserver"></span><span id="networktemplate-use-nextserver"></span><span id="networktemplate.use_nextserver"></span>
+
+<h3 id="field-use-nextserver"><code>use_nextserver</code></h3>
+
+<p>Use flag for: nextserver</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_nextserver Examples
+
+<div class="field-examples" data-field-example="field-use-nextserver">
+
+Request body example:
+
+```json
+{
+  "use_nextserver": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_nextserver": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-options">
+<span id="use-options"></span><span id="networktemplate-use-options"></span><span id="networktemplate.use_options"></span>
+
+<h3 id="field-use-options"><code>use_options</code></h3>
+
+<p>Use flag for: options</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_options Examples
+
+<div class="field-examples" data-field-example="field-use-options">
+
+Request body example:
+
+```json
+{
+  "use_options": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_options": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-pxe-lease-time">
+<span id="use-pxe-lease-time"></span><span id="networktemplate-use-pxe-lease-time"></span><span id="networktemplate.use_pxe_lease_time"></span>
+
+<h3 id="field-use-pxe-lease-time"><code>use_pxe_lease_time</code></h3>
+
+<p>Use flag for: pxe_lease_time</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_pxe_lease_time Examples
+
+<div class="field-examples" data-field-example="field-use-pxe-lease-time">
+
+Request body example:
+
+```json
+{
+  "use_pxe_lease_time": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_pxe_lease_time": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-recycle-leases">
+<span id="use-recycle-leases"></span><span id="networktemplate-use-recycle-leases"></span><span id="networktemplate.use_recycle_leases"></span>
+
+<h3 id="field-use-recycle-leases"><code>use_recycle_leases</code></h3>
+
+<p>Use flag for: recycle_leases</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_recycle_leases Examples
+
+<div class="field-examples" data-field-example="field-use-recycle-leases">
+
+Request body example:
+
+```json
+{
+  "use_recycle_leases": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_recycle_leases": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-update-dns-on-lease-renewal">
+<span id="use-update-dns-on-lease-renewal"></span><span id="networktemplate-use-update-dns-on-lease-renewal"></span><span id="networktemplate.use_update_dns_on_lease_renewal"></span>
+
+<h3 id="field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code></h3>
+
+<p>Use flag for: update_dns_on_lease_renewal</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_update_dns_on_lease_renewal Examples
+
+<div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
+
+Request body example:
+
+```json
+{
+  "use_update_dns_on_lease_renewal": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "networktemplate/<object-reference>",
+  "use_update_dns_on_lease_renewal": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-245-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-245-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-245-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-245-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-245-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-245-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-245-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-245-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-350-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-350-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-350-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-350-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-350-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-350-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-350-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-350-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-245-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-curl-tab" data-language="curl">
+<div id="tabs-350-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-350-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -52,11 +3970,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/networktemplate?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/networktemplate?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-245-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-python-tab" data-language="python">
+<div id="tabs-350-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-350-python-tab" data-language="python">
 
 ```python
 import os
@@ -67,7 +3985,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/networktemplate"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -81,7 +3999,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-245-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-bash-tab" data-language="bash">
+<div id="tabs-350-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-350-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -94,13 +4012,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/networktemplate?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/networktemplate?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-245-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-245-powershell-tab" data-language="powershell">
+<div id="tabs-350-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-350-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -108,7 +4026,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/networktemplate?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/networktemplate?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -122,16 +4040,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-246-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-246-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-246-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-246-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-246-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-246-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-246-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-246-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-351-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-351-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-351-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-351-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-351-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-351-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-351-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-351-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-246-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-curl-tab" data-language="curl">
+<div id="tabs-351-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-351-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -144,7 +4062,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-246-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-python-tab" data-language="python">
+<div id="tabs-351-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-351-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +4084,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-246-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-bash-tab" data-language="bash">
+<div id="tabs-351-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-351-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +4101,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-246-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-246-powershell-tab" data-language="powershell">
+<div id="tabs-351-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-351-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -203,15 +4121,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-352-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-352-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-352-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-352-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-352-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-352-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-352-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-352-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-352-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-352-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allow_any_netmask": true,   "authority": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-352-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-352-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "allow_any_netmask": True,
+  "authority": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-352-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-352-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "allow_any_netmask": true,   "authority": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-352-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-352-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "allow_any_netmask": true,
+  "authority": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "networktemplate/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "allow_any_netmask": true
   }
 ]
 ```
@@ -232,1296 +4222,18 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="networktemplate-dhcp-network-template-object">
-
+<h1>networktemplate : DHCP Network template object.</h1>
 <p>The network template used to create networks in a quick and consistent way.
 Networks created from a network template inherit all the properties defined
 in the network template, except for the comment and netmask that can be
 defined in the network.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to networktemplate are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a network template object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of the network template</p></li>
-</ul>
-</blockquote>
-<p>Example: networktemplate/5ldHdvcmskMTEuMC4:testnt</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>netmask</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-</tbody>
-</table>
-<section id="allow-any-netmask">
-<h3>allow_any_netmask</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.allow_any_netmask">
-allow_any_netmask</dt>
-<dd></dd></dl>
 
-<p>This flag controls whether the template allows any netmask.
-You must specify a netmask when creating a network using this template.
-If you set this parameter to false, you must specify the “netmask” field
-for the network template object.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="authority">
-<h3>authority</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.authority">
-authority</dt>
-<dd></dd></dl>
 
-<p>Authority for the DHCP network.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>authority is associated with the field <a href="#legacy-link">use_authority</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="auto-create-reversezone">
-<h3>auto_create_reversezone</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.auto_create_reversezone">
-auto_create_reversezone</dt>
-<dd></dd></dl>
 
-<p>This flag controls whether reverse zones are automatically created
-when the network is added.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="bootfile">
-<h3>bootfile</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.bootfile">
-bootfile</dt>
-<dd></dd></dl>
-
-<p>The boot server <a href="/reference/glossary/">IPv4 Address</a> or name in <a href="/reference/glossary/">FQDN</a> format for the
-network. You can specify the name and/or IP address of the boot server that
-the host needs to boot.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>bootfile is associated with the field <a href="#legacy-link">use_bootfile</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="bootserver">
-<h3>bootserver</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.bootserver">
-bootserver</dt>
-<dd></dd></dl>
-
-<p>The bootserver address for the network. You can specify the name and/or IP
-address of the boot server that the host needs to boot.</p>
-<p>The boot server <a href="/reference/glossary/">IPv4 Address</a> or name in <a href="/reference/glossary/">FQDN</a>
-format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>bootserver is associated with the field <a href="#legacy-link">use_bootserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="cloud-api-compatible">
-<h3>cloud_api_compatible</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.cloud_api_compatible">
-cloud_api_compatible</dt>
-<dd></dd></dl>
-
-<p>This flag controls whether this template can be used to create network
-objects in a cloud-computing deployment.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.comment">
-comment</dt>
-<dd></dd></dl>
-
-<p>Comment for the network; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="ddns-domainname">
-<h3>ddns_domainname</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ddns_domainname">
-ddns_domainname</dt>
-<dd></dd></dl>
-
-<p>The dynamic DNS domain name the appliance uses specifically for
-DDNS updates for this network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ddns-generate-hostname">
-<h3>ddns_generate_hostname</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ddns_generate_hostname">
-ddns_generate_hostname</dt>
-<dd></dd></dl>
-
-<p>If this field is set to True, the DHCP server generates a hostname and updates
-DNS with it when the DHCP client request does not contain a hostname.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ddns-server-always-updates">
-<h3>ddns_server_always_updates</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ddns_server_always_updates">
-ddns_server_always_updates</dt>
-<dd></dd></dl>
-
-<p>This field controls whether the DHCP server is allowed to update DNS,
-regardless of the DHCP client requests.
-Note that changes for this field take effect only if ddns_use_option81 is True.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ddns-ttl">
-<h3>ddns_ttl</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ddns_ttl">
-ddns_ttl</dt>
-<dd></dd></dl>
-
-<p>The DNS update Time to Live (TTL) value of a DHCP network object.</p>
-<p>The TTL is a <a href="/reference/glossary/">32-bit unsigned integer</a> that represents the duration, in seconds,
-for which the update is cached. Zero indicates that the update is not
-cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#legacy-link">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ddns-update-fixed-addresses">
-<h3>ddns_update_fixed_addresses</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ddns_update_fixed_addresses">
-ddns_update_fixed_addresses</dt>
-<dd></dd></dl>
-
-<p>By default, the DHCP server does not update DNS when it
-allocates a fixed address to a client. You can configure
-the DHCP server to update the A and PTR records of a client
-with a fixed address. When this feature is enabled and the
-DHCP server adds A and PTR records for a fixed address, the
-DHCP server never discards the records.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_update_fixed_addresses is associated with the field <a href="#legacy-link">use_ddns_update_fixed_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ddns-use-option81">
-<h3>ddns_use_option81</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ddns_use_option81">
-ddns_use_option81</dt>
-<dd></dd></dl>
-
-<p>The support for DHCP Option 81 at the network level.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_use_option81 is associated with the field <a href="#legacy-link">use_ddns_use_option81</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="delegated-member">
-<h3>delegated_member</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.delegated_member">
-delegated_member</dt>
-<dd></dd></dl>
-
-<p>Reference the Cloud Platform Appliance to which authority of the object should
-be delegated when the object is created using the template.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid member serving DHCP</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="deny-bootp">
-<h3>deny_bootp</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.deny_bootp">
-deny_bootp</dt>
-<dd></dd></dl>
-
-<p>If set to True, BOOTP settings are disabled and BOOTP requests will be denied.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>deny_bootp is associated with the field <a href="#legacy-link">use_deny_bootp</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="email-list">
-<h3>email_list</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.email_list">
-email_list</dt>
-<dd></dd></dl>
-
-<p>The e-mail lists to which the appliance sends DHCP threshold alarm
-e-mail messages.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>email_list is associated with the field <a href="#legacy-link">use_email_list</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="enable-ddns">
-<h3>enable_ddns</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.enable_ddns">
-enable_ddns</dt>
-<dd></dd></dl>
-
-<p>The dynamic DNS updates flag of a DHCP network object. If set to True, the DHCP
-server sends DDNS updates to DNS servers in the same Grid, and to external DNS
-servers.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="enable-dhcp-thresholds">
-<h3>enable_dhcp_thresholds</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.enable_dhcp_thresholds">
-enable_dhcp_thresholds</dt>
-<dd></dd></dl>
-
-<p>Determines if DHCP thresholds are enabled for the network.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>enable_dhcp_thresholds is associated with the field <a href="#legacy-link">use_enable_dhcp_thresholds</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="enable-email-warnings">
-<h3>enable_email_warnings</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.enable_email_warnings">
-enable_email_warnings</dt>
-<dd></dd></dl>
-
-<p>Determines if DHCP threshold warnings are sent through email.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-pxe-lease-time">
-<h3>enable_pxe_lease_time</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.enable_pxe_lease_time">
-enable_pxe_lease_time</dt>
-<dd></dd></dl>
-
-<p>Set this to True if you want the DHCP server to use a different lease
-time for PXE clients.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-snmp-warnings">
-<h3>enable_snmp_warnings</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.enable_snmp_warnings">
-enable_snmp_warnings</dt>
-<dd></dd></dl>
-
-<p>Determines if DHCP threshold warnings are send through SNMP.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="fixed-address-templates">
-<h3>fixed_address_templates</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.fixed_address_templates">
-fixed_address_templates</dt>
-<dd></dd></dl>
-
-<p>The list of fixed address templates assigned to this network template object.
-When you create a network based on a network template object that contains
-fixed address templates, the fixed addresses are created based on
-the associated fixed address templates.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="high-water-mark">
-<h3>high_water_mark</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.high_water_mark">
-high_water_mark</dt>
-<dd></dd></dl>
-
-<p>The percentage of DHCP network usage threshold above which network usage is not
-expected and may warrant your attention. When the high watermark is reached, the
-Infoblox appliance generates a syslog message and sends a warning (if enabled).</p>
-<p>A number that specifies the percentage of allocated
-addresses. The range is from 1 to 100.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>95</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="high-water-mark-reset">
-<h3>high_water_mark_reset</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.high_water_mark_reset">
-high_water_mark_reset</dt>
-<dd></dd></dl>
-
-<p>The percentage of DHCP network usage below which the
-corresponding SNMP trap is reset.</p>
-<p>A number that specifies the percentage of allocated
-addresses. The range is from 1 to 100. The high watermark
-reset value must be lower than the high watermark value.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>85</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ignore-dhcp-option-list-request">
-<h3>ignore_dhcp_option_list_request</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ignore_dhcp_option_list_request">
-ignore_dhcp_option_list_request</dt>
-<dd></dd></dl>
-
-<p>If this field is set to False, the appliance returns all DHCP options the client
-is eligible to receive, rather than only the list of options the client has
-requested.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ignore_dhcp_option_list_request is associated with the field <a href="#legacy-link">use_ignore_dhcp_option_list_request</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ipam-email-addresses">
-<h3>ipam_email_addresses</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ipam_email_addresses">
-ipam_email_addresses</dt>
-<dd></dd></dl>
-
-<p>The e-mail lists to which the appliance sends IPAM threshold alarm
-e-mail messages.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ipam_email_addresses is associated with the field <a href="#legacy-link">use_ipam_email_addresses</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ipam-threshold-settings">
-<h3>ipam_threshold_settings</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ipam_threshold_settings">
-ipam_threshold_settings</dt>
-<dd></dd></dl>
-
-<p>The IPAM Threshold settings for this network template.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">IPAM Threshold Settings</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;reset_value&#39;: 85, &#39;trigger_value&#39;: 95}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ipam_threshold_settings is associated with the field <a href="#legacy-link">use_ipam_threshold_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ipam-trap-settings">
-<h3>ipam_trap_settings</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.ipam_trap_settings">
-ipam_trap_settings</dt>
-<dd></dd></dl>
-
-<p>The IPAM Trap settings for this network template.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">IPAM Trap Settings</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>{&#39;enable_email_warnings&#39;: False, &#39;enable_snmp_warnings&#39;: True}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ipam_trap_settings is associated with the field <a href="#legacy-link">use_ipam_trap_settings</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="lease-scavenge-time">
-<h3>lease_scavenge_time</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.lease_scavenge_time">
-lease_scavenge_time</dt>
-<dd></dd></dl>
-
-<p>An integer that specifies the period of time (in seconds) that frees and backs
-up leases remained in the database before they are automatically deleted. To
-disable lease scavenging, set the parameter to -1. The minimum positive value
-must be greater than 86400 seconds (1 day).</p>
-<p><strong>Type</strong></p>
-<p>Integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>-1</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>lease_scavenge_time is associated with the field <a href="#legacy-link">use_lease_scavenge_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="logic-filter-rules">
-<h3>logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.logic_filter_rules">
-logic_filter_rules</dt>
-<dd></dd></dl>
-
-<p>This field contains the logic filters to be applied on the this network
-template.</p>
-<p>This list corresponds to the match rules that are written to the dhcpd
-configuration file.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Logic Filter rule</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="low-water-mark">
-<h3>low_water_mark</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.low_water_mark">
-low_water_mark</dt>
-<dd></dd></dl>
-
-<p>The percentage of DHCP network usage below which the Infoblox
-appliance generates a syslog message and sends a warning (if
-enabled).</p>
-<p>A number that specifies the percentage of allocated
-addresses. The range is from 1 to 100.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="low-water-mark-reset">
-<h3>low_water_mark_reset</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.low_water_mark_reset">
-low_water_mark_reset</dt>
-<dd></dd></dl>
-
-<p>The percentage of DHCP network usage threshold below which network usage is not
-expected and may warrant your attention. When the low watermark is crossed, the
-Infoblox appliance generates a syslog message and sends a warning (if enabled).</p>
-<p>A number that specifies the percentage of allocated
-addresses. The range is from 1 to 100. The low watermark
-reset value must be higher than the low watermark value.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="members">
-<h3>members</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.members">
-members</dt>
-<dd></dd></dl>
-
-<p>A list of members or Microsoft (r) servers that serve DHCP for this network.</p>
-<blockquote><p>All members in the array must be of the same type.
-The struct type must be indicated in each element, by
-setting the “_struct” member to the struct type.</p>
-</blockquote>
-<p><strong>Type</strong></p>
-<p>One of the following: <a href="/reference/structs/">Grid member serving DHCP</a> struct, <a href="/reference/structs/">MS DHCP server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of this network template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="netmask">
-<h3>netmask</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.netmask">
-netmask</dt>
-<dd></dd></dl>
-
-<p>The netmask of the network in <a href="/reference/glossary/">CIDR</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>Field netmask is required if allow_any_netmask is False.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="nextserver">
-<h3>nextserver</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.nextserver">
-nextserver</dt>
-<dd></dd></dl>
-
-<p>The name in <a href="/reference/glossary/">FQDN</a> and/or <a href="/reference/glossary/">IPv4 Address</a> of the next
-server that the host needs to boot.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>nextserver is associated with the field <a href="#legacy-link">use_nextserver</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="options">
-<h3>options</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.options">
-options</dt>
-<dd></dd></dl>
-
-<p>An array of <a href="/reference/structs/">DHCP option</a> structs
-that lists the DHCP options associated with the object.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DHCP option</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
-&#39;num&#39;: 51,
-&#39;use_option&#39;: False,
-&#39;value&#39;: &#39;43200&#39;,
-&#39;vendor_class&#39;: &#39;DHCP&#39;}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="pxe-lease-time">
-<h3>pxe_lease_time</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.pxe_lease_time">
-pxe_lease_time</dt>
-<dd></dd></dl>
-
-<p>The PXE lease time value of a DHCP Network object. Some hosts use PXE
-(Preboot Execution Environment) to boot remotely from a server. To
-better manage your IP resources, set a different lease time for PXE
-boot requests. You can configure the DHCP server to allocate an IP
-address with a shorter lease time to hosts that send PXE boot
-requests, so IP addresses are not leased longer than necessary.</p>
-<p>A <a href="/reference/glossary/">32-bit unsigned integer</a> that represents the duration, in seconds, for which the
-update is cached. Zero indicates that the update is not cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>pxe_lease_time is associated with the field <a href="#legacy-link">use_pxe_lease_time</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="range-templates">
-<h3>range_templates</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.range_templates">
-range_templates</dt>
-<dd></dd></dl>
-
-<p>The list of IP address range templates assigned to this network template
-object. When you create a network based on a network template object that
-contains range templates, the IP address ranges are created based on
-the associated IP address range templates.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="recycle-leases">
-<h3>recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.recycle_leases">
-recycle_leases</dt>
-<dd></dd></dl>
-
-<p>If the field is set to True, the leases are kept in the Recycle Bin until one
-week after expiration. Otherwise, the leases are permanently deleted.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="rir">
-<h3>rir</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.rir">
-rir</dt>
-<dd></dd></dl>
-
-<p>THe registry (RIR) that allocated the network address space.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NONE</p></li>
-<li><p>RIPE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The rir cannot be updated.</p>
-<p>rir cannot be written.</p>
-</section>
-<section id="rir-organization">
-<h3>rir_organization</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.rir_organization">
-rir_organization</dt>
-<dd></dd></dl>
-
-<p>The RIR organization assoicated with the network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="rir-registration-action">
-<h3>rir_registration_action</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.rir_registration_action">
-rir_registration_action</dt>
-<dd></dd></dl>
-
-<p>The RIR registration action.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CREATE</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="rir-registration-status">
-<h3>rir_registration_status</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.rir_registration_status">
-rir_registration_status</dt>
-<dd></dd></dl>
-
-<p>The registration status of the network in RIR.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NOT_REGISTERED</p></li>
-<li><p>REGISTERED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NOT_REGISTERED</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="send-rir-request">
-<h3>send_rir_request</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.send_rir_request">
-send_rir_request</dt>
-<dd></dd></dl>
-
-<p>Determines whether to send the RIR registration request.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="update-dns-on-lease-renewal">
-<h3>update_dns_on_lease_renewal</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.update_dns_on_lease_renewal">
-update_dns_on_lease_renewal</dt>
-<dd></dd></dl>
-
-<p>This field controls whether the DHCP server updates DNS when a DHCP
-lease is renewed.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-authority">
-<h3>use_authority</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_authority">
-use_authority</dt>
-<dd></dd></dl>
-
-<p>Use flag for: authority</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-bootfile">
-<h3>use_bootfile</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_bootfile">
-use_bootfile</dt>
-<dd></dd></dl>
-
-<p>Use flag for: bootfile</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-bootserver">
-<h3>use_bootserver</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_bootserver">
-use_bootserver</dt>
-<dd></dd></dl>
-
-<p>Use flag for: bootserver</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-domainname">
-<h3>use_ddns_domainname</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_ddns_domainname">
-use_ddns_domainname</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ddns_domainname</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-generate-hostname">
-<h3>use_ddns_generate_hostname</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_ddns_generate_hostname">
-use_ddns_generate_hostname</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ddns_generate_hostname</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-ttl">
-<h3>use_ddns_ttl</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_ddns_ttl">
-use_ddns_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ddns_ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-update-fixed-addresses">
-<h3>use_ddns_update_fixed_addresses</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_ddns_update_fixed_addresses">
-use_ddns_update_fixed_addresses</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ddns_update_fixed_addresses</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-use-option81">
-<h3>use_ddns_use_option81</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_ddns_use_option81">
-use_ddns_use_option81</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ddns_use_option81</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-deny-bootp">
-<h3>use_deny_bootp</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_deny_bootp">
-use_deny_bootp</dt>
-<dd></dd></dl>
-
-<p>Use flag for: deny_bootp</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-email-list">
-<h3>use_email_list</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_email_list">
-use_email_list</dt>
-<dd></dd></dl>
-
-<p>Use flag for: email_list</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-enable-ddns">
-<h3>use_enable_ddns</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_enable_ddns">
-use_enable_ddns</dt>
-<dd></dd></dl>
-
-<p>Use flag for: enable_ddns</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-enable-dhcp-thresholds">
-<h3>use_enable_dhcp_thresholds</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_enable_dhcp_thresholds">
-use_enable_dhcp_thresholds</dt>
-<dd></dd></dl>
-
-<p>Use flag for: enable_dhcp_thresholds</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ignore-dhcp-option-list-request">
-<h3>use_ignore_dhcp_option_list_request</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_ignore_dhcp_option_list_request">
-use_ignore_dhcp_option_list_request</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ignore_dhcp_option_list_request</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ipam-email-addresses">
-<h3>use_ipam_email_addresses</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_ipam_email_addresses">
-use_ipam_email_addresses</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ipam_email_addresses</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ipam-threshold-settings">
-<h3>use_ipam_threshold_settings</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_ipam_threshold_settings">
-use_ipam_threshold_settings</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ipam_threshold_settings</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ipam-trap-settings">
-<h3>use_ipam_trap_settings</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_ipam_trap_settings">
-use_ipam_trap_settings</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ipam_trap_settings</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-lease-scavenge-time">
-<h3>use_lease_scavenge_time</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_lease_scavenge_time">
-use_lease_scavenge_time</dt>
-<dd></dd></dl>
-
-<p>Use flag for: lease_scavenge_time</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-logic-filter-rules">
-<h3>use_logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_logic_filter_rules">
-use_logic_filter_rules</dt>
-<dd></dd></dl>
-
-<p>Use flag for: logic_filter_rules</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-nextserver">
-<h3>use_nextserver</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_nextserver">
-use_nextserver</dt>
-<dd></dd></dl>
-
-<p>Use flag for: nextserver</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-options">
-<h3>use_options</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_options">
-use_options</dt>
-<dd></dd></dl>
-
-<p>Use flag for: options</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-pxe-lease-time">
-<h3>use_pxe_lease_time</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_pxe_lease_time">
-use_pxe_lease_time</dt>
-<dd></dd></dl>
-
-<p>Use flag for: pxe_lease_time</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-recycle-leases">
-<h3>use_recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_recycle_leases">
-use_recycle_leases</dt>
-<dd></dd></dl>
-
-<p>Use flag for: recycle_leases</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-update-dns-on-lease-renewal">
-<h3>use_update_dns_on_lease_renewal</h3>
-<dl class="wapi attribute">
-<dt id="networktemplate.use_update_dns_on_lease_renewal">
-use_update_dns_on_lease_renewal</dt>
-<dd></dd></dl>
-
-<p>Use flag for: update_dns_on_lease_renewal</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -2036,5 +4748,4 @@ use_update_dns_on_lease_renewal</dt>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>

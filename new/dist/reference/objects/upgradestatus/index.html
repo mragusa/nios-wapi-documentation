@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,2719 @@
       <div><dt>Source</dt><dd><code>objects/upgradestatus.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-upgradestatus"></span><span id="upgradestatus-the-upgrade-status-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>The Upgrade Status object is used to view the upgrade status of Infoblox Grid elements.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/upgradestatus</code></td>
-<td>Search or list objects of this type.</td>
-</tr>
-<tr>
-<td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/upgradestatus</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/upgradestatus</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to upgradestatus are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the upgradestatus object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the element of the Grid</p></li>
+<li><p>Upgrade status of which was requested.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>upgradestatus/Li51c2VyX3Byb2ZpbGUkMjI:Infoblox</p>
+</dd>
+</dl>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-allow-distribution"><code>allow_distribution</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-allow-distribution-scheduling"><code>allow_distribution_scheduling</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-allow-upgrade"><code>allow_upgrade</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-allow-upgrade-cancel"><code>allow_upgrade_cancel</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-allow-upgrade-pause"><code>allow_upgrade_pause</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-allow-upgrade-resume"><code>allow_upgrade_resume</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-allow-upgrade-scheduling"><code>allow_upgrade_scheduling</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-allow-upgrade-test"><code>allow_upgrade_test</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-allow-upload"><code>allow_upload</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-alternate-version"><code>alternate_version</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-comment"><code>comment</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-current-version"><code>current_version</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-current-version-summary"><code>current_version_summary</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-distribution-schedule-active"><code>distribution_schedule_active</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-distribution-schedule-time"><code>distribution_schedule_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-distribution-state"><code>distribution_state</code></a></td>
+<td>String. Valid values are: COMPLETED NONE PROGRESSING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-distribution-version"><code>distribution_version</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-distribution-version-summary"><code>distribution_version_summary</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-element-status"><code>element_status</code></a></td>
+<td>String. Valid values are: FAILED OFFLINE WARNING WORKING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-grid-state"><code>grid_state</code></a></td>
+<td>String. Valid values are: DEFAULT DISTRIBUTING DISTRIBUTING_COMPLETE DISTRIBUTING_ENDED DISTRIBUTING_FAILED DISTRIBUTING_PAUSED DOWNGRADING_COMPLETE DOWNGRADING_FAILED NONE REVERTING REVERTING_COMPLETE REVERTING_FAILED TEST_UPGRADING UPGRADING UPGRADING_COMPLETE UPGRADING_FAILED UPGRADING_PAUSED UPLOADED</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-group-state"><code>group_state</code></a></td>
+<td>String. Valid values are: GROUP_DISTRIBUTING GROUP_DISTRIBUTING_COMPLETE GROUP_DISTRIBUTING_FAILED GROUP_DISTRIBUTING_WAITING GROUP_NONE GROUP_UPGRADING GROUP_UPGRADING_COMPLETE GROUP_UPGRADING_WAITING UPGRADE_STARTED</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ha-status"><code>ha_status</code></a></td>
+<td>String. Valid values are: ACTIVE NOT_CONFIGURED PASSIVE</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-hotfixes"><code>hotfixes</code></a></td>
+<td>A/An Upgrade process hotfix struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ipv4-address"><code>ipv4_address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ipv6-address"><code>ipv6_address</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-member"><code>member</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-message"><code>message</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-pnode-role"><code>pnode_role</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-reverted"><code>reverted</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status-time"><code>status_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status-value"><code>status_value</code></a></td>
+<td>String. Valid values are: COMPLETED FAILURE NOT_CONNECTED NO_STATUS PROGRESSING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status-value-update-time"><code>status_value_update_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-steps"><code>steps</code></a></td>
+<td>A/An Upgrade process step struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-steps-completed"><code>steps_completed</code></a></td>
+<td>Integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-steps-total"><code>steps_total</code></a></td>
+<td>Integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-subelement-type"><code>subelement_type</code></a></td>
+<td>String. Valid values are: GROUP PNODE VNODE</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-subelements-completed"><code>subelements_completed</code></a></td>
+<td>Integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-subelements-status"><code>subelements_status</code></a></td>
+<td>A/An upgradestatus object array. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-subelements-total"><code>subelements_total</code></a></td>
+<td>Integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-type"><code>type</code></a></td>
+<td>String. Valid values are: GRID GROUP PNODE VNODE</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-upgrade-group"><code>upgrade_group</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-upgrade-schedule-active"><code>upgrade_schedule_active</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-upgrade-state"><code>upgrade_state</code></a></td>
+<td>String. Valid values are: NONE PROGRESSING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-upgrade-test-status"><code>upgrade_test_status</code></a></td>
+<td>String. Valid values are: COMPLETED FAILED NONE PROGRESSING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-upload-version"><code>upload_version</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-upload-version-summary"><code>upload_version_summary</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-allow-distribution">
+<span id="allow-distribution"></span><span id="upgradestatus-allow-distribution"></span><span id="upgradestatus.allow_distribution"></span>
+<h3 id="field-allow-distribution"><code>allow_distribution</code></h3>
+<p>Determines if distribution is allowed for the Grid.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The allow_distribution cannot be updated.</p>
+<p>allow_distribution cannot be written.</p></div>
+<h4 id="allow_distribution-examples" tabindex="-1"><a class="header-anchor" href="#allow_distribution-examples"><span>allow_distribution Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-distribution">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_distribution"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-allow-distribution-scheduling">
+<span id="allow-distribution-scheduling"></span><span id="upgradestatus-allow-distribution-scheduling"></span><span id="upgradestatus.allow_distribution_scheduling"></span>
+<h3 id="field-allow-distribution-scheduling"><code>allow_distribution_scheduling</code></h3>
+<p>Determines if distribution scheduling is allowed.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The allow_distribution_scheduling cannot be updated.</p>
+<p>allow_distribution_scheduling cannot be written.</p></div>
+<h4 id="allow_distribution_scheduling-examples" tabindex="-1"><a class="header-anchor" href="#allow_distribution_scheduling-examples"><span>allow_distribution_scheduling Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-distribution-scheduling">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_distribution_scheduling"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-allow-upgrade">
+<span id="allow-upgrade"></span><span id="upgradestatus-allow-upgrade"></span><span id="upgradestatus.allow_upgrade"></span>
+<h3 id="field-allow-upgrade"><code>allow_upgrade</code></h3>
+<p>Determines if upgrade is allowed for the Grid.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The allow_upgrade cannot be updated.</p>
+<p>allow_upgrade cannot be written.</p></div>
+<h4 id="allow_upgrade-examples" tabindex="-1"><a class="header-anchor" href="#allow_upgrade-examples"><span>allow_upgrade Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-upgrade">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_upgrade"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-allow-upgrade-cancel">
+<span id="allow-upgrade-cancel"></span><span id="upgradestatus-allow-upgrade-cancel"></span><span id="upgradestatus.allow_upgrade_cancel"></span>
+<h3 id="field-allow-upgrade-cancel"><code>allow_upgrade_cancel</code></h3>
+<p>Determines if the Grid is allowed to cancel an upgrade.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The allow_upgrade_cancel cannot be updated.</p>
+<p>allow_upgrade_cancel cannot be written.</p></div>
+<h4 id="allow_upgrade_cancel-examples" tabindex="-1"><a class="header-anchor" href="#allow_upgrade_cancel-examples"><span>allow_upgrade_cancel Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-upgrade-cancel">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_upgrade_cancel"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-allow-upgrade-pause">
+<span id="allow-upgrade-pause"></span><span id="upgradestatus-allow-upgrade-pause"></span><span id="upgradestatus.allow_upgrade_pause"></span>
+<h3 id="field-allow-upgrade-pause"><code>allow_upgrade_pause</code></h3>
+<p>Determines if the Grid is allowed to pause an upgrade.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The allow_upgrade_pause cannot be updated.</p>
+<p>allow_upgrade_pause cannot be written.</p></div>
+<h4 id="allow_upgrade_pause-examples" tabindex="-1"><a class="header-anchor" href="#allow_upgrade_pause-examples"><span>allow_upgrade_pause Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-upgrade-pause">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_upgrade_pause"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-allow-upgrade-resume">
+<span id="allow-upgrade-resume"></span><span id="upgradestatus-allow-upgrade-resume"></span><span id="upgradestatus.allow_upgrade_resume"></span>
+<h3 id="field-allow-upgrade-resume"><code>allow_upgrade_resume</code></h3>
+<p>Determines if the Grid is allowed to resume an upgrade.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The allow_upgrade_resume cannot be updated.</p>
+<p>allow_upgrade_resume cannot be written.</p></div>
+<h4 id="allow_upgrade_resume-examples" tabindex="-1"><a class="header-anchor" href="#allow_upgrade_resume-examples"><span>allow_upgrade_resume Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-upgrade-resume">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_upgrade_resume"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-allow-upgrade-scheduling">
+<span id="allow-upgrade-scheduling"></span><span id="upgradestatus-allow-upgrade-scheduling"></span><span id="upgradestatus.allow_upgrade_scheduling"></span>
+<h3 id="field-allow-upgrade-scheduling"><code>allow_upgrade_scheduling</code></h3>
+<p>Determine if the Grid is allowed to schedule an upgrade.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The allow_upgrade_scheduling cannot be updated.</p>
+<p>allow_upgrade_scheduling cannot be written.</p></div>
+<h4 id="allow_upgrade_scheduling-examples" tabindex="-1"><a class="header-anchor" href="#allow_upgrade_scheduling-examples"><span>allow_upgrade_scheduling Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-upgrade-scheduling">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_upgrade_scheduling"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-allow-upgrade-test">
+<span id="allow-upgrade-test"></span><span id="upgradestatus-allow-upgrade-test"></span><span id="upgradestatus.allow_upgrade_test"></span>
+<h3 id="field-allow-upgrade-test"><code>allow_upgrade_test</code></h3>
+<p>Determines if the Grid is allowed to test an upgrade.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The allow_upgrade_test cannot be updated.</p>
+<p>allow_upgrade_test cannot be written.</p></div>
+<h4 id="allow_upgrade_test-examples" tabindex="-1"><a class="header-anchor" href="#allow_upgrade_test-examples"><span>allow_upgrade_test Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-upgrade-test">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_upgrade_test"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-allow-upload">
+<span id="allow-upload"></span><span id="upgradestatus-allow-upload"></span><span id="upgradestatus.allow_upload"></span>
+<h3 id="field-allow-upload"><code>allow_upload</code></h3>
+<p>Determine if the Grid is allowed to upload a build.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The allow_upload cannot be updated.</p>
+<p>allow_upload cannot be written.</p></div>
+<h4 id="allow_upload-examples" tabindex="-1"><a class="header-anchor" href="#allow_upload-examples"><span>allow_upload Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-allow-upload">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"allow_upload"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-alternate-version">
+<span id="alternate-version"></span><span id="upgradestatus-alternate-version"></span><span id="upgradestatus.alternate_version"></span>
+<h3 id="field-alternate-version"><code>alternate_version</code></h3>
+<p>The alternative version.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The alternate_version is part of the base object.</p>
+<p>The alternate_version cannot be updated.</p>
+<p>alternate_version cannot be written.</p></div>
+<h4 id="alternate_version-examples" tabindex="-1"><a class="header-anchor" href="#alternate_version-examples"><span>alternate_version Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-alternate-version">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"alternate_version"</span><span class="token operator">:</span> <span class="token string">"&lt;alternate_version>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="upgradestatus-comment"></span><span id="upgradestatus.comment"></span>
+<h3 id="field-comment"><code>comment</code></h3>
+<p>Comment in readable format for an upgrade group a or virtual node.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The comment is part of the base object.</p>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p></div>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-comment">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-current-version">
+<span id="current-version"></span><span id="upgradestatus-current-version"></span><span id="upgradestatus.current_version"></span>
+<h3 id="field-current-version"><code>current_version</code></h3>
+<p>The current version.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The current_version is part of the base object.</p>
+<p>The current_version cannot be updated.</p>
+<p>current_version cannot be written.</p></div>
+<h4 id="current_version-examples" tabindex="-1"><a class="header-anchor" href="#current_version-examples"><span>current_version Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-current-version">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"current_version"</span><span class="token operator">:</span> <span class="token string">"&lt;current_version>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-current-version-summary">
+<span id="current-version-summary"></span><span id="upgradestatus-current-version-summary"></span><span id="upgradestatus.current_version_summary"></span>
+<h3 id="field-current-version-summary"><code>current_version_summary</code></h3>
+<p>Current version summary for the ‘type’ requested.
+This field can be requested for the Grid, a certain group that
+has virtual nodes as subelements, or for the overall group status.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The current_version_summary cannot be updated.</p>
+<p>current_version_summary cannot be written.</p></div>
+<h4 id="current_version_summary-examples" tabindex="-1"><a class="header-anchor" href="#current_version_summary-examples"><span>current_version_summary Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-current-version-summary">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"current_version_summary"</span><span class="token operator">:</span> <span class="token string">"&lt;current_version_summary>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-distribution-schedule-active">
+<span id="distribution-schedule-active"></span><span id="upgradestatus-distribution-schedule-active"></span><span id="upgradestatus.distribution_schedule_active"></span>
+<h3 id="field-distribution-schedule-active"><code>distribution_schedule_active</code></h3>
+<p>Determines if the distribution schedule is active for the Grid.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The distribution_schedule_active cannot be updated.</p>
+<p>distribution_schedule_active cannot be written.</p></div>
+<h4 id="distribution_schedule_active-examples" tabindex="-1"><a class="header-anchor" href="#distribution_schedule_active-examples"><span>distribution_schedule_active Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-distribution-schedule-active">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"distribution_schedule_active"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-distribution-schedule-time">
+<span id="distribution-schedule-time"></span><span id="upgradestatus-distribution-schedule-time"></span><span id="upgradestatus.distribution_schedule_time"></span>
+<h3 id="field-distribution-schedule-time"><code>distribution_schedule_time</code></h3>
+<p>The Grid master distribution schedule time.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The distribution_schedule_time cannot be updated.</p>
+<p>distribution_schedule_time cannot be written.</p></div>
+<h4 id="distribution_schedule_time-examples" tabindex="-1"><a class="header-anchor" href="#distribution_schedule_time-examples"><span>distribution_schedule_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-distribution-schedule-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"distribution_schedule_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-distribution-state">
+<span id="distribution-state"></span><span id="upgradestatus-distribution-state"></span><span id="upgradestatus.distribution_state"></span>
+<h3 id="field-distribution-state"><code>distribution_state</code></h3>
+<p>The current state of distribution process.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMPLETED NONE PROGRESSING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The distribution_state cannot be updated.</p>
+<p>distribution_state cannot be written.</p></div>
+<h4 id="distribution_state-examples" tabindex="-1"><a class="header-anchor" href="#distribution_state-examples"><span>distribution_state Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-distribution-state">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"distribution_state"</span><span class="token operator">:</span> <span class="token string">"&lt;distribution_state>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-distribution-version">
+<span id="distribution-version"></span><span id="upgradestatus-distribution-version"></span><span id="upgradestatus.distribution_version"></span>
+<h3 id="field-distribution-version"><code>distribution_version</code></h3>
+<p>The version that is distributed.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The distribution_version is part of the base object.</p>
+<p>The distribution_version cannot be updated.</p>
+<p>distribution_version cannot be written.</p></div>
+<h4 id="distribution_version-examples" tabindex="-1"><a class="header-anchor" href="#distribution_version-examples"><span>distribution_version Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-distribution-version">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"distribution_version"</span><span class="token operator">:</span> <span class="token string">"&lt;distribution_version>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-distribution-version-summary">
+<span id="distribution-version-summary"></span><span id="upgradestatus-distribution-version-summary"></span><span id="upgradestatus.distribution_version_summary"></span>
+<h3 id="field-distribution-version-summary"><code>distribution_version_summary</code></h3>
+<p>Distribution version summary for the ‘type’ requested.
+This field can be requested for the Grid, a certain group that
+has virtual nodes as subelements, or for the overall group status.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The distribution_version_summary cannot be updated.</p>
+<p>distribution_version_summary cannot be written.</p></div>
+<h4 id="distribution_version_summary-examples" tabindex="-1"><a class="header-anchor" href="#distribution_version_summary-examples"><span>distribution_version_summary Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-distribution-version-summary">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"distribution_version_summary"</span><span class="token operator">:</span> <span class="token string">"&lt;distribution_version_summary>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-element-status">
+<span id="element-status"></span><span id="upgradestatus-element-status"></span><span id="upgradestatus.element_status"></span>
+<h3 id="field-element-status"><code>element_status</code></h3>
+<p>The status of a certain element with regards to the type requested.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: FAILED OFFLINE WARNING WORKING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The element_status is part of the base object.</p>
+<p>The element_status cannot be updated.</p>
+<p>element_status cannot be written.</p></div>
+<h4 id="element_status-examples" tabindex="-1"><a class="header-anchor" href="#element_status-examples"><span>element_status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-element-status">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"element_status"</span><span class="token operator">:</span> <span class="token string">"&lt;element_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-grid-state">
+<span id="grid-state"></span><span id="upgradestatus-grid-state"></span><span id="upgradestatus.grid_state"></span>
+<h3 id="field-grid-state"><code>grid_state</code></h3>
+<p>The state of the Grid.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: DEFAULT DISTRIBUTING DISTRIBUTING_COMPLETE DISTRIBUTING_ENDED DISTRIBUTING_FAILED DISTRIBUTING_PAUSED DOWNGRADING_COMPLETE DOWNGRADING_FAILED NONE REVERTING REVERTING_COMPLETE REVERTING_FAILED TEST_UPGRADING UPGRADING UPGRADING_COMPLETE UPGRADING_FAILED UPGRADING_PAUSED UPLOADED</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The grid_state is part of the base object.</p>
+<p>The grid_state cannot be updated.</p>
+<p>grid_state cannot be written.</p></div>
+<h4 id="grid_state-examples" tabindex="-1"><a class="header-anchor" href="#grid_state-examples"><span>grid_state Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-grid-state">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"grid_state"</span><span class="token operator">:</span> <span class="token string">"&lt;grid_state>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-group-state">
+<span id="group-state"></span><span id="upgradestatus-group-state"></span><span id="upgradestatus.group_state"></span>
+<h3 id="field-group-state"><code>group_state</code></h3>
+<p>The state of a group.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: GROUP_DISTRIBUTING GROUP_DISTRIBUTING_COMPLETE GROUP_DISTRIBUTING_FAILED GROUP_DISTRIBUTING_WAITING GROUP_NONE GROUP_UPGRADING GROUP_UPGRADING_COMPLETE GROUP_UPGRADING_WAITING UPGRADE_STARTED</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The group_state is part of the base object.</p>
+<p>The group_state cannot be updated.</p>
+<p>group_state cannot be written.</p></div>
+<h4 id="group_state-examples" tabindex="-1"><a class="header-anchor" href="#group_state-examples"><span>group_state Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-group-state">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"group_state"</span><span class="token operator">:</span> <span class="token string">"&lt;group_state>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ha-status">
+<span id="ha-status"></span><span id="upgradestatus-ha-status"></span><span id="upgradestatus.ha_status"></span>
+<h3 id="field-ha-status"><code>ha_status</code></h3>
+<p>Status of the HA pair.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: ACTIVE NOT_CONFIGURED PASSIVE</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ha_status is part of the base object.</p>
+<p>The ha_status cannot be updated.</p>
+<p>ha_status cannot be written.</p></div>
+<h4 id="ha_status-examples" tabindex="-1"><a class="header-anchor" href="#ha_status-examples"><span>ha_status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ha-status">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ha_status"</span><span class="token operator">:</span> <span class="token string">"&lt;ha_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-hotfixes">
+<span id="hotfixes"></span><span id="upgradestatus-hotfixes"></span><span id="upgradestatus.hotfixes"></span>
+<h3 id="field-hotfixes"><code>hotfixes</code></h3>
+<p>The list of hotfixes.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Upgrade process hotfix struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The hotfixes is part of the base object.</p>
+<p>The hotfixes cannot be updated.</p>
+<p>hotfixes cannot be written.</p></div>
+<h4 id="hotfixes-examples" tabindex="-1"><a class="header-anchor" href="#hotfixes-examples"><span>hotfixes Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-hotfixes">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"hotfixes"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;hotfixes>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ipv4-address">
+<span id="ipv4-address"></span><span id="upgradestatus-ipv4-address"></span><span id="upgradestatus.ipv4_address"></span>
+<h3 id="field-ipv4-address"><code>ipv4_address</code></h3>
+<p>The <a href="../../glossary/index.html#glossary-ipv4addr">IPv4 Address</a> of virtual node or physical one.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ipv4_address is part of the base object.</p>
+<p>The ipv4_address cannot be updated.</p>
+<p>ipv4_address cannot be written.</p></div>
+<h4 id="ipv4_address-examples" tabindex="-1"><a class="header-anchor" href="#ipv4_address-examples"><span>ipv4_address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ipv4-address">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ipv4_address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ipv6-address">
+<span id="ipv6-address"></span><span id="upgradestatus-ipv6-address"></span><span id="upgradestatus.ipv6_address"></span>
+<h3 id="field-ipv6-address"><code>ipv6_address</code></h3>
+<p>The <a href="../../glossary/index.html#glossary-ipv6addr">IPv6 Address</a> of virtual node or physical one.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The ipv6_address is part of the base object.</p>
+<p>The ipv6_address cannot be updated.</p>
+<p>ipv6_address cannot be written.</p></div>
+<h4 id="ipv6_address-examples" tabindex="-1"><a class="header-anchor" href="#ipv6_address-examples"><span>ipv6_address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ipv6-address">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ipv6_address"</span><span class="token operator">:</span> <span class="token string">"2001:db8::10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-member">
+<span id="member"></span><span id="upgradestatus-member"></span><span id="upgradestatus.member"></span>
+<h3 id="field-member"><code>member</code></h3>
+<p>Member that participates in the upgrade process.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The member is part of the base object.</p>
+<p>The member cannot be updated.</p>
+<p>member cannot be written.</p></div>
+<h4 id="member-examples" tabindex="-1"><a class="header-anchor" href="#member-examples"><span>member Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-member">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/upgradestatus?member=%3Cmember%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"member"</span><span class="token operator">:</span> <span class="token string">"&lt;member>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-message">
+<span id="message"></span><span id="upgradestatus-message"></span><span id="upgradestatus.message"></span>
+<h3 id="field-message"><code>message</code></h3>
+<p>The Grid message.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The message is part of the base object.</p>
+<p>The message cannot be updated.</p>
+<p>message cannot be written.</p></div>
+<h4 id="message-examples" tabindex="-1"><a class="header-anchor" href="#message-examples"><span>message Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-message">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"message"</span><span class="token operator">:</span> <span class="token string">"&lt;message>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-pnode-role">
+<span id="pnode-role"></span><span id="upgradestatus-pnode-role"></span><span id="upgradestatus.pnode_role"></span>
+<h3 id="field-pnode-role"><code>pnode_role</code></h3>
+<p>Status of the physical node in the HA pair.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The pnode_role is part of the base object.</p>
+<p>The pnode_role cannot be updated.</p>
+<p>pnode_role cannot be written.</p></div>
+<h4 id="pnode_role-examples" tabindex="-1"><a class="header-anchor" href="#pnode_role-examples"><span>pnode_role Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-pnode-role">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"pnode_role"</span><span class="token operator">:</span> <span class="token string">"&lt;pnode_role>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-reverted">
+<span id="reverted"></span><span id="upgradestatus-reverted"></span><span id="upgradestatus.reverted"></span>
+<h3 id="field-reverted"><code>reverted</code></h3>
+<p>Determines if the upgrade process is reverted.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The reverted is part of the base object.</p>
+<p>The reverted cannot be updated.</p>
+<p>reverted cannot be written.</p></div>
+<h4 id="reverted-examples" tabindex="-1"><a class="header-anchor" href="#reverted-examples"><span>reverted Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-reverted">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"reverted"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status-time">
+<span id="status-time"></span><span id="upgradestatus-status-time"></span><span id="upgradestatus.status_time"></span>
+<h3 id="field-status-time"><code>status_time</code></h3>
+<p>The status time.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status_time cannot be updated.</p>
+<p>status_time cannot be written.</p></div>
+<h4 id="status_time-examples" tabindex="-1"><a class="header-anchor" href="#status_time-examples"><span>status_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status-value">
+<span id="status-value"></span><span id="upgradestatus-status-value"></span><span id="upgradestatus.status_value"></span>
+<h3 id="field-status-value"><code>status_value</code></h3>
+<p>Status of a certain group, virtual node or physical node.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMPLETED FAILURE NOT_CONNECTED NO_STATUS PROGRESSING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status_value is part of the base object.</p>
+<p>The status_value cannot be updated.</p>
+<p>status_value cannot be written.</p></div>
+<h4 id="status_value-examples" tabindex="-1"><a class="header-anchor" href="#status_value-examples"><span>status_value Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status-value">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status_value"</span><span class="token operator">:</span> <span class="token string">"&lt;status_value>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status-value-update-time">
+<span id="status-value-update-time"></span><span id="upgradestatus-status-value-update-time"></span><span id="upgradestatus.status_value_update_time"></span>
+<h3 id="field-status-value-update-time"><code>status_value_update_time</code></h3>
+<p>Timestamp of when the status was updated.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status_value_update_time is part of the base object.</p>
+<p>The status_value_update_time cannot be updated.</p>
+<p>status_value_update_time cannot be written.</p></div>
+<h4 id="status_value_update_time-examples" tabindex="-1"><a class="header-anchor" href="#status_value_update_time-examples"><span>status_value_update_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status-value-update-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status_value_update_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-steps">
+<span id="steps"></span><span id="upgradestatus-steps"></span><span id="upgradestatus.steps"></span>
+<h3 id="field-steps"><code>steps</code></h3>
+<p>The list of upgrade process steps.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Upgrade process step struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The steps is part of the base object.</p>
+<p>The steps cannot be updated.</p>
+<p>steps cannot be written.</p></div>
+<h4 id="steps-examples" tabindex="-1"><a class="header-anchor" href="#steps-examples"><span>steps Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-steps">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"steps"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;steps>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-steps-completed">
+<span id="steps-completed"></span><span id="upgradestatus-steps-completed"></span><span id="upgradestatus.steps_completed"></span>
+<h3 id="field-steps-completed"><code>steps_completed</code></h3>
+<p>The number of steps done.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The steps_completed is part of the base object.</p>
+<p>The steps_completed cannot be updated.</p>
+<p>steps_completed cannot be written.</p></div>
+<h4 id="steps_completed-examples" tabindex="-1"><a class="header-anchor" href="#steps_completed-examples"><span>steps_completed Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-steps-completed">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"steps_completed"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-steps-total">
+<span id="steps-total"></span><span id="upgradestatus-steps-total"></span><span id="upgradestatus.steps_total"></span>
+<h3 id="field-steps-total"><code>steps_total</code></h3>
+<p>Total number steps in the upgrade process.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The steps_total is part of the base object.</p>
+<p>The steps_total cannot be updated.</p>
+<p>steps_total cannot be written.</p></div>
+<h4 id="steps_total-examples" tabindex="-1"><a class="header-anchor" href="#steps_total-examples"><span>steps_total Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-steps-total">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"steps_total"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subelement-type">
+<span id="subelement-type"></span><span id="upgradestatus-subelement-type"></span><span id="upgradestatus.subelement_type"></span>
+<h3 id="field-subelement-type"><code>subelement_type</code></h3>
+<p>The type of subelements to be requested. If ‘type’ is ‘GROUP’, or
+‘VNODE’, then ‘upgrade_group’ or ‘member’ should have proper values for
+an operation to return data specific for the values passed.
+Otherwise, overall data is returned for every group or physical node.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: GROUP PNODE VNODE</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The subelement_type cannot be updated.</p>
+<p>subelement_type cannot be written.</p></div>
+<h4 id="subelement_type-examples" tabindex="-1"><a class="header-anchor" href="#subelement_type-examples"><span>subelement_type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subelement-type">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/upgradestatus?subelement_type=%3Csubelement_type%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subelement_type"</span><span class="token operator">:</span> <span class="token string">"&lt;subelement_type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subelements-completed">
+<span id="subelements-completed"></span><span id="upgradestatus-subelements-completed"></span><span id="upgradestatus.subelements_completed"></span>
+<h3 id="field-subelements-completed"><code>subelements_completed</code></h3>
+<p>Number of subelements that have accomplished an upgrade.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The subelements_completed cannot be updated.</p>
+<p>subelements_completed cannot be written.</p></div>
+<h4 id="subelements_completed-examples" tabindex="-1"><a class="header-anchor" href="#subelements_completed-examples"><span>subelements_completed Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subelements-completed">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subelements_completed"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subelements-status">
+<span id="subelements-status"></span><span id="upgradestatus-subelements-status"></span><span id="upgradestatus.subelements_status"></span>
+<h3 id="field-subelements-status"><code>subelements_status</code></h3>
+<p>The upgrade process information of subelements.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An upgradestatus object array. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>undefined</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="subelements_status-examples" tabindex="-1"><a class="header-anchor" href="#subelements_status-examples"><span>subelements_status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subelements-status">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subelements_status"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;subelements_status>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-subelements-total">
+<span id="subelements-total"></span><span id="upgradestatus-subelements-total"></span><span id="upgradestatus.subelements_total"></span>
+<h3 id="field-subelements-total"><code>subelements_total</code></h3>
+<p>Number of subelements number in a certain group, virtual node,
+or the Grid.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The subelements_total cannot be updated.</p>
+<p>subelements_total cannot be written.</p></div>
+<h4 id="subelements_total-examples" tabindex="-1"><a class="header-anchor" href="#subelements_total-examples"><span>subelements_total Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-subelements-total">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"subelements_total"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="upgradestatus-type"></span><span id="upgradestatus.type"></span>
+<h3 id="field-type"><code>type</code></h3>
+<p>The type of upper level elements to be requested.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: GRID GROUP PNODE VNODE</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+<h4 id="type-examples" tabindex="-1"><a class="header-anchor" href="#type-examples"><span>type Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-type">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/upgradestatus?type=%3Ctype%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"&lt;type>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-upgrade-group">
+<span id="upgrade-group"></span><span id="upgradestatus-upgrade-group"></span><span id="upgradestatus.upgrade_group"></span>
+<h3 id="field-upgrade-group"><code>upgrade_group</code></h3>
+<p>Upgrade group that participates in the upgrade process.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The upgrade_group is part of the base object.</p>
+<p>The upgrade_group cannot be updated.</p>
+<p>upgrade_group cannot be written.</p></div>
+<h4 id="upgrade_group-examples" tabindex="-1"><a class="header-anchor" href="#upgrade_group-examples"><span>upgrade_group Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-upgrade-group">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/upgradestatus?upgrade_group=%3Cupgrade_group%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"upgrade_group"</span><span class="token operator">:</span> <span class="token string">"&lt;upgrade_group>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-upgrade-schedule-active">
+<span id="upgrade-schedule-active"></span><span id="upgradestatus-upgrade-schedule-active"></span><span id="upgradestatus.upgrade_schedule_active"></span>
+<h3 id="field-upgrade-schedule-active"><code>upgrade_schedule_active</code></h3>
+<p>Determines if the upgrade schedule is active.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The upgrade_schedule_active cannot be updated.</p>
+<p>upgrade_schedule_active cannot be written.</p></div>
+<h4 id="upgrade_schedule_active-examples" tabindex="-1"><a class="header-anchor" href="#upgrade_schedule_active-examples"><span>upgrade_schedule_active Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-upgrade-schedule-active">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"upgrade_schedule_active"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-upgrade-state">
+<span id="upgrade-state"></span><span id="upgradestatus-upgrade-state"></span><span id="upgradestatus.upgrade_state"></span>
+<h3 id="field-upgrade-state"><code>upgrade_state</code></h3>
+<p>The upgrade state of the Grid.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: NONE PROGRESSING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The upgrade_state is part of the base object.</p>
+<p>The upgrade_state cannot be updated.</p>
+<p>upgrade_state cannot be written.</p></div>
+<h4 id="upgrade_state-examples" tabindex="-1"><a class="header-anchor" href="#upgrade_state-examples"><span>upgrade_state Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-upgrade-state">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"upgrade_state"</span><span class="token operator">:</span> <span class="token string">"&lt;upgrade_state>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-upgrade-test-status">
+<span id="upgrade-test-status"></span><span id="upgradestatus-upgrade-test-status"></span><span id="upgradestatus.upgrade_test_status"></span>
+<h3 id="field-upgrade-test-status"><code>upgrade_test_status</code></h3>
+<p>The upgrade test status of the Grid.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMPLETED FAILED NONE PROGRESSING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The upgrade_test_status is part of the base object.</p>
+<p>The upgrade_test_status cannot be updated.</p>
+<p>upgrade_test_status cannot be written.</p></div>
+<h4 id="upgrade_test_status-examples" tabindex="-1"><a class="header-anchor" href="#upgrade_test_status-examples"><span>upgrade_test_status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-upgrade-test-status">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"upgrade_test_status"</span><span class="token operator">:</span> <span class="token string">"&lt;upgrade_test_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-upload-version">
+<span id="upload-version"></span><span id="upgradestatus-upload-version"></span><span id="upgradestatus.upload_version"></span>
+<h3 id="field-upload-version"><code>upload_version</code></h3>
+<p>The version that is uploaded.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The upload_version is part of the base object.</p>
+<p>The upload_version cannot be updated.</p>
+<p>upload_version cannot be written.</p></div>
+<h4 id="upload_version-examples" tabindex="-1"><a class="header-anchor" href="#upload_version-examples"><span>upload_version Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-upload-version">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"upload_version"</span><span class="token operator">:</span> <span class="token string">"&lt;upload_version>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-upload-version-summary">
+<span id="upload-version-summary"></span><span id="upgradestatus-upload-version-summary"></span><span id="upgradestatus.upload_version_summary"></span>
+<h3 id="field-upload-version-summary"><code>upload_version_summary</code></h3>
+<p>Upload version summary for the ‘type’ requested.
+This field can be requested for the Grid, a certain group that
+has virtual nodes as subelements, or overall group status.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The upload_version_summary cannot be updated.</p>
+<p>upload_version_summary cannot be written.</p></div>
+<h4 id="upload_version_summary-examples" tabindex="-1"><a class="header-anchor" href="#upload_version_summary-examples"><span>upload_version_summary Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-upload-version-summary">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"upload_version_summary"</span><span class="token operator">:</span> <span class="token string">"&lt;upload_version_summary>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-432-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-432-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-432-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-432-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-432-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-432-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-432-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-432-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-627-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-627-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-627-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-627-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-627-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-627-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-627-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-627-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-432-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-curl-tab" data-language="curl">
+<div id="tabs-627-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-627-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +2794,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/upgradestatus?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/upgradestatus?_return_fields=alternate_version%2Ccomment%2Ccurrent_version%2Cdistribution_version&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-432-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-python-tab" data-language="python">
+<div id="tabs-627-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-627-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +2805,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/upgradestatus"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"alternate_version,comment,current_version,distribution_version"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +2817,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-432-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-bash-tab" data-language="bash">
+<div id="tabs-627-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-627-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +2828,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/upgradestatus?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/upgradestatus?_return_fields=alternate_version%2Ccomment%2Ccurrent_version%2Cdistribution_version&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-432-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-432-powershell-tab" data-language="powershell">
+<div id="tabs-627-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-627-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/upgradestatus?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/upgradestatus?_return_fields=alternate_version%2Ccomment%2Ccurrent_version%2Cdistribution_version&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +2849,16 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<p>This object is documented as not supporting update operations in the current WAPI reference.</p>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"upgradestatus/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"allow_distribution"</span><span class="token operator">:</span> <span class="token boolean">true</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,892 +2901,14 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="upgradestatus-the-upgrade-status-object">
+<p>The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>upgradestatus : The upgrade status object.</h1>
 <p>The Upgrade Status object is used to view the upgrade status
 of Infoblox Grid elements.</p>
 <section id="note">
 <h2>Note</h2>
 <p>Parameter type is required for object searches.</p>
-</section>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to upgradestatus are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
-<p>The <em>name</em> part of the upgradestatus object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the element of the Grid</p></li>
-<li><p>Upgrade status of which was requested.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>upgradestatus/Li51c2VyX3Byb2ZpbGUkMjI:Infoblox</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>alternate_version, comment, current_version, distribution_version, element_status, grid_state, group_state, ha_status, hotfixes, ipv4_address, ipv6_address, member, message, pnode_role, reverted, status_value, status_value_update_time, steps, steps_completed, steps_total, type, upgrade_group, upgrade_state, upgrade_test_status, upload_version</strong>.</p>
-<section id="allow-distribution">
-<h3>allow_distribution</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.allow_distribution">
-allow_distribution</dt>
-<dd></dd></dl>
-<p>Determines if distribution is allowed for the Grid.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_distribution cannot be updated.</p>
-<p>allow_distribution cannot be written.</p>
-</section>
-<section id="allow-distribution-scheduling">
-<h3>allow_distribution_scheduling</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.allow_distribution_scheduling">
-allow_distribution_scheduling</dt>
-<dd></dd></dl>
-<p>Determines if distribution scheduling is allowed.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_distribution_scheduling cannot be updated.</p>
-<p>allow_distribution_scheduling cannot be written.</p>
-</section>
-<section id="allow-upgrade">
-<h3>allow_upgrade</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.allow_upgrade">
-allow_upgrade</dt>
-<dd></dd></dl>
-<p>Determines if upgrade is allowed for the Grid.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_upgrade cannot be updated.</p>
-<p>allow_upgrade cannot be written.</p>
-</section>
-<section id="allow-upgrade-cancel">
-<h3>allow_upgrade_cancel</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.allow_upgrade_cancel">
-allow_upgrade_cancel</dt>
-<dd></dd></dl>
-<p>Determines if the Grid is allowed to cancel an upgrade.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_upgrade_cancel cannot be updated.</p>
-<p>allow_upgrade_cancel cannot be written.</p>
-</section>
-<section id="allow-upgrade-pause">
-<h3>allow_upgrade_pause</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.allow_upgrade_pause">
-allow_upgrade_pause</dt>
-<dd></dd></dl>
-<p>Determines if the Grid is allowed to pause an upgrade.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_upgrade_pause cannot be updated.</p>
-<p>allow_upgrade_pause cannot be written.</p>
-</section>
-<section id="allow-upgrade-resume">
-<h3>allow_upgrade_resume</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.allow_upgrade_resume">
-allow_upgrade_resume</dt>
-<dd></dd></dl>
-<p>Determines if the Grid is allowed to resume an upgrade.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_upgrade_resume cannot be updated.</p>
-<p>allow_upgrade_resume cannot be written.</p>
-</section>
-<section id="allow-upgrade-scheduling">
-<h3>allow_upgrade_scheduling</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.allow_upgrade_scheduling">
-allow_upgrade_scheduling</dt>
-<dd></dd></dl>
-<p>Determine if the Grid is allowed to schedule an upgrade.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_upgrade_scheduling cannot be updated.</p>
-<p>allow_upgrade_scheduling cannot be written.</p>
-</section>
-<section id="allow-upgrade-test">
-<h3>allow_upgrade_test</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.allow_upgrade_test">
-allow_upgrade_test</dt>
-<dd></dd></dl>
-<p>Determines if the Grid is allowed to test an upgrade.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_upgrade_test cannot be updated.</p>
-<p>allow_upgrade_test cannot be written.</p>
-</section>
-<section id="allow-upload">
-<h3>allow_upload</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.allow_upload">
-allow_upload</dt>
-<dd></dd></dl>
-<p>Determine if the Grid is allowed to upload a build.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_upload cannot be updated.</p>
-<p>allow_upload cannot be written.</p>
-</section>
-<section id="alternate-version">
-<h3>alternate_version</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.alternate_version">
-alternate_version</dt>
-<dd></dd></dl>
-<p>The alternative version.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The alternate_version is part of the base object.</p>
-<p>The alternate_version cannot be updated.</p>
-<p>alternate_version cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.comment">
-comment</dt>
-<dd></dd></dl>
-<p>Comment in readable format for an upgrade group a or virtual node.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-<p>The comment cannot be updated.</p>
-<p>comment cannot be written.</p>
-</section>
-<section id="current-version">
-<h3>current_version</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.current_version">
-current_version</dt>
-<dd></dd></dl>
-<p>The current version.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The current_version is part of the base object.</p>
-<p>The current_version cannot be updated.</p>
-<p>current_version cannot be written.</p>
-</section>
-<section id="current-version-summary">
-<h3>current_version_summary</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.current_version_summary">
-current_version_summary</dt>
-<dd></dd></dl>
-<p>Current version summary for the ‘type’ requested.
-This field can be requested for the Grid, a certain group that
-has virtual nodes as subelements, or for the overall group status.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The current_version_summary cannot be updated.</p>
-<p>current_version_summary cannot be written.</p>
-</section>
-<section id="distribution-schedule-active">
-<h3>distribution_schedule_active</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.distribution_schedule_active">
-distribution_schedule_active</dt>
-<dd></dd></dl>
-<p>Determines if the distribution schedule is active for the Grid.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The distribution_schedule_active cannot be updated.</p>
-<p>distribution_schedule_active cannot be written.</p>
-</section>
-<section id="distribution-schedule-time">
-<h3>distribution_schedule_time</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.distribution_schedule_time">
-distribution_schedule_time</dt>
-<dd></dd></dl>
-<p>The Grid master distribution schedule time.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The distribution_schedule_time cannot be updated.</p>
-<p>distribution_schedule_time cannot be written.</p>
-</section>
-<section id="distribution-state">
-<h3>distribution_state</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.distribution_state">
-distribution_state</dt>
-<dd></dd></dl>
-<p>The current state of distribution process.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMPLETED</p></li>
-<li><p>NONE</p></li>
-<li><p>PROGRESSING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The distribution_state cannot be updated.</p>
-<p>distribution_state cannot be written.</p>
-</section>
-<section id="distribution-version">
-<h3>distribution_version</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.distribution_version">
-distribution_version</dt>
-<dd></dd></dl>
-<p>The version that is distributed.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The distribution_version is part of the base object.</p>
-<p>The distribution_version cannot be updated.</p>
-<p>distribution_version cannot be written.</p>
-</section>
-<section id="distribution-version-summary">
-<h3>distribution_version_summary</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.distribution_version_summary">
-distribution_version_summary</dt>
-<dd></dd></dl>
-<p>Distribution version summary for the ‘type’ requested.
-This field can be requested for the Grid, a certain group that
-has virtual nodes as subelements, or for the overall group status.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The distribution_version_summary cannot be updated.</p>
-<p>distribution_version_summary cannot be written.</p>
-</section>
-<section id="element-status">
-<h3>element_status</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.element_status">
-element_status</dt>
-<dd></dd></dl>
-<p>The status of a certain element with regards to the type requested.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FAILED</p></li>
-<li><p>OFFLINE</p></li>
-<li><p>WARNING</p></li>
-<li><p>WORKING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The element_status is part of the base object.</p>
-<p>The element_status cannot be updated.</p>
-<p>element_status cannot be written.</p>
-</section>
-<section id="grid-state">
-<h3>grid_state</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.grid_state">
-grid_state</dt>
-<dd></dd></dl>
-<p>The state of the Grid.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DEFAULT</p></li>
-<li><p>DISTRIBUTING</p></li>
-<li><p>DISTRIBUTING_COMPLETE</p></li>
-<li><p>DISTRIBUTING_ENDED</p></li>
-<li><p>DISTRIBUTING_FAILED</p></li>
-<li><p>DISTRIBUTING_PAUSED</p></li>
-<li><p>DOWNGRADING_COMPLETE</p></li>
-<li><p>DOWNGRADING_FAILED</p></li>
-<li><p>NONE</p></li>
-<li><p>REVERTING</p></li>
-<li><p>REVERTING_COMPLETE</p></li>
-<li><p>REVERTING_FAILED</p></li>
-<li><p>TEST_UPGRADING</p></li>
-<li><p>UPGRADING</p></li>
-<li><p>UPGRADING_COMPLETE</p></li>
-<li><p>UPGRADING_FAILED</p></li>
-<li><p>UPGRADING_PAUSED</p></li>
-<li><p>UPLOADED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The grid_state is part of the base object.</p>
-<p>The grid_state cannot be updated.</p>
-<p>grid_state cannot be written.</p>
-</section>
-<section id="group-state">
-<h3>group_state</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.group_state">
-group_state</dt>
-<dd></dd></dl>
-<p>The state of a group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>GROUP_DISTRIBUTING</p></li>
-<li><p>GROUP_DISTRIBUTING_COMPLETE</p></li>
-<li><p>GROUP_DISTRIBUTING_FAILED</p></li>
-<li><p>GROUP_DISTRIBUTING_WAITING</p></li>
-<li><p>GROUP_NONE</p></li>
-<li><p>GROUP_UPGRADING</p></li>
-<li><p>GROUP_UPGRADING_COMPLETE</p></li>
-<li><p>GROUP_UPGRADING_WAITING</p></li>
-<li><p>UPGRADE_STARTED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The group_state is part of the base object.</p>
-<p>The group_state cannot be updated.</p>
-<p>group_state cannot be written.</p>
-</section>
-<section id="ha-status">
-<h3>ha_status</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.ha_status">
-ha_status</dt>
-<dd></dd></dl>
-<p>Status of the HA pair.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ACTIVE</p></li>
-<li><p>NOT_CONFIGURED</p></li>
-<li><p>PASSIVE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ha_status is part of the base object.</p>
-<p>The ha_status cannot be updated.</p>
-<p>ha_status cannot be written.</p>
-</section>
-<section id="hotfixes">
-<h3>hotfixes</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.hotfixes">
-hotfixes</dt>
-<dd></dd></dl>
-<p>The list of hotfixes.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Upgrade process hotfix</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The hotfixes is part of the base object.</p>
-<p>The hotfixes cannot be updated.</p>
-<p>hotfixes cannot be written.</p>
-</section>
-<section id="ipv4-address">
-<h3>ipv4_address</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.ipv4_address">
-ipv4_address</dt>
-<dd></dd></dl>
-<p>The <a href="../../glossary/index.html">IPv4 Address</a> of virtual node or physical one.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ipv4_address is part of the base object.</p>
-<p>The ipv4_address cannot be updated.</p>
-<p>ipv4_address cannot be written.</p>
-</section>
-<section id="ipv6-address">
-<h3>ipv6_address</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.ipv6_address">
-ipv6_address</dt>
-<dd></dd></dl>
-<p>The <a href="../../glossary/index.html">IPv6 Address</a> of virtual node or physical one.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ipv6_address is part of the base object.</p>
-<p>The ipv6_address cannot be updated.</p>
-<p>ipv6_address cannot be written.</p>
-</section>
-<section id="member">
-<h3>member</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.member">
-member</dt>
-<dd></dd></dl>
-<p>Member that participates in the upgrade process.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The member is part of the base object.</p>
-<p>The member cannot be updated.</p>
-<p>member cannot be written.</p>
-</section>
-<section id="message">
-<h3>message</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.message">
-message</dt>
-<dd></dd></dl>
-<p>The Grid message.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The message is part of the base object.</p>
-<p>The message cannot be updated.</p>
-<p>message cannot be written.</p>
-</section>
-<section id="pnode-role">
-<h3>pnode_role</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.pnode_role">
-pnode_role</dt>
-<dd></dd></dl>
-<p>Status of the physical node in the HA pair.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The pnode_role is part of the base object.</p>
-<p>The pnode_role cannot be updated.</p>
-<p>pnode_role cannot be written.</p>
-</section>
-<section id="reverted">
-<h3>reverted</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.reverted">
-reverted</dt>
-<dd></dd></dl>
-<p>Determines if the upgrade process is reverted.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The reverted is part of the base object.</p>
-<p>The reverted cannot be updated.</p>
-<p>reverted cannot be written.</p>
-</section>
-<section id="status-time">
-<h3>status_time</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.status_time">
-status_time</dt>
-<dd></dd></dl>
-<p>The status time.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status_time cannot be updated.</p>
-<p>status_time cannot be written.</p>
-</section>
-<section id="status-value">
-<h3>status_value</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.status_value">
-status_value</dt>
-<dd></dd></dl>
-<p>Status of a certain group, virtual node or physical node.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMPLETED</p></li>
-<li><p>FAILURE</p></li>
-<li><p>NOT_CONNECTED</p></li>
-<li><p>NO_STATUS</p></li>
-<li><p>PROGRESSING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status_value is part of the base object.</p>
-<p>The status_value cannot be updated.</p>
-<p>status_value cannot be written.</p>
-</section>
-<section id="status-value-update-time">
-<h3>status_value_update_time</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.status_value_update_time">
-status_value_update_time</dt>
-<dd></dd></dl>
-<p>Timestamp of when the status was updated.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status_value_update_time is part of the base object.</p>
-<p>The status_value_update_time cannot be updated.</p>
-<p>status_value_update_time cannot be written.</p>
-</section>
-<section id="steps">
-<h3>steps</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.steps">
-steps</dt>
-<dd></dd></dl>
-<p>The list of upgrade process steps.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Upgrade process step</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The steps is part of the base object.</p>
-<p>The steps cannot be updated.</p>
-<p>steps cannot be written.</p>
-</section>
-<section id="steps-completed">
-<h3>steps_completed</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.steps_completed">
-steps_completed</dt>
-<dd></dd></dl>
-<p>The number of steps done.</p>
-<p><strong>Type</strong></p>
-<p>Integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The steps_completed is part of the base object.</p>
-<p>The steps_completed cannot be updated.</p>
-<p>steps_completed cannot be written.</p>
-</section>
-<section id="steps-total">
-<h3>steps_total</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.steps_total">
-steps_total</dt>
-<dd></dd></dl>
-<p>Total number steps in the upgrade process.</p>
-<p><strong>Type</strong></p>
-<p>Integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The steps_total is part of the base object.</p>
-<p>The steps_total cannot be updated.</p>
-<p>steps_total cannot be written.</p>
-</section>
-<section id="subelement-type">
-<h3>subelement_type</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.subelement_type">
-subelement_type</dt>
-<dd></dd></dl>
-<p>The type of subelements to be requested. If ‘type’ is ‘GROUP’, or
-‘VNODE’, then ‘upgrade_group’ or ‘member’ should have proper values for
-an operation to return data specific for the values passed.
-Otherwise, overall data is returned for every group or physical node.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>GROUP</p></li>
-<li><p>PNODE</p></li>
-<li><p>VNODE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The subelement_type cannot be updated.</p>
-<p>subelement_type cannot be written.</p>
-</section>
-<section id="subelements-completed">
-<h3>subelements_completed</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.subelements_completed">
-subelements_completed</dt>
-<dd></dd></dl>
-<p>Number of subelements that have accomplished an upgrade.</p>
-<p><strong>Type</strong></p>
-<p>Integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The subelements_completed cannot be updated.</p>
-<p>subelements_completed cannot be written.</p>
-</section>
-<section id="subelements-status">
-<h3>subelements_status</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.subelements_status">
-subelements_status</dt>
-<dd></dd></dl>
-<p>The upgrade process information of subelements.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#migrated-reference">upgradestatus</a> object array.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="subelements-total">
-<h3>subelements_total</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.subelements_total">
-subelements_total</dt>
-<dd></dd></dl>
-<p>Number of subelements number in a certain group, virtual node,
-or the Grid.</p>
-<p><strong>Type</strong></p>
-<p>Integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The subelements_total cannot be updated.</p>
-<p>subelements_total cannot be written.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.type">
-type</dt>
-<dd></dd></dl>
-<p>The type of upper level elements to be requested.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>GRID</p></li>
-<li><p>GROUP</p></li>
-<li><p>PNODE</p></li>
-<li><p>VNODE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The type is part of the base object.</p>
-<p>The type cannot be updated.</p>
-<p>type cannot be written.</p>
-</section>
-<section id="upgrade-group">
-<h3>upgrade_group</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.upgrade_group">
-upgrade_group</dt>
-<dd></dd></dl>
-<p>Upgrade group that participates in the upgrade process.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The upgrade_group is part of the base object.</p>
-<p>The upgrade_group cannot be updated.</p>
-<p>upgrade_group cannot be written.</p>
-</section>
-<section id="upgrade-schedule-active">
-<h3>upgrade_schedule_active</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.upgrade_schedule_active">
-upgrade_schedule_active</dt>
-<dd></dd></dl>
-<p>Determines if the upgrade schedule is active.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The upgrade_schedule_active cannot be updated.</p>
-<p>upgrade_schedule_active cannot be written.</p>
-</section>
-<section id="upgrade-state">
-<h3>upgrade_state</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.upgrade_state">
-upgrade_state</dt>
-<dd></dd></dl>
-<p>The upgrade state of the Grid.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NONE</p></li>
-<li><p>PROGRESSING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The upgrade_state is part of the base object.</p>
-<p>The upgrade_state cannot be updated.</p>
-<p>upgrade_state cannot be written.</p>
-</section>
-<section id="upgrade-test-status">
-<h3>upgrade_test_status</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.upgrade_test_status">
-upgrade_test_status</dt>
-<dd></dd></dl>
-<p>The upgrade test status of the Grid.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMPLETED</p></li>
-<li><p>FAILED</p></li>
-<li><p>NONE</p></li>
-<li><p>PROGRESSING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The upgrade_test_status is part of the base object.</p>
-<p>The upgrade_test_status cannot be updated.</p>
-<p>upgrade_test_status cannot be written.</p>
-</section>
-<section id="upload-version">
-<h3>upload_version</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.upload_version">
-upload_version</dt>
-<dd></dd></dl>
-<p>The version that is uploaded.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The upload_version is part of the base object.</p>
-<p>The upload_version cannot be updated.</p>
-<p>upload_version cannot be written.</p>
-</section>
-<section id="upload-version-summary">
-<h3>upload_version_summary</h3>
-<dl class="wapi attribute">
-<dt id="upgradestatus.upload_version_summary">
-upload_version_summary</dt>
-<dd></dd></dl>
-<p>Upload version summary for the ‘type’ requested.
-This field can be requested for the Grid, a certain group that
-has virtual nodes as subelements, or overall group status.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The upload_version_summary cannot be updated.</p>
-<p>upload_version_summary cannot be written.</p>
-</section>
 </section>
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -1469,7 +3255,6 @@ has virtual nodes as subelements, or overall group status.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

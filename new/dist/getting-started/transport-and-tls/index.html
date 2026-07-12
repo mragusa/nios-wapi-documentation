@@ -45,6 +45,8 @@
           <a href="../overview/index.html">Overview</a>
           <a href="../authentication/index.html">Authentication</a>
           <a href="./index.html">Transport and TLS</a>
+          <a href="../methods/index.html">Methods</a>
+          <a href="../data-formats/index.html">Data Formats</a>
           <a href="../errors/index.html">Errors</a>
           <a href="../pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../object-references/index.html">Object References</a>
@@ -67,7 +69,8 @@
     <h1>Transport and TLS</h1>
     <p class="lead">TLS verification and troubleshooting guidance.</p>
   </header>
-  <p>WAPI uses HTTPS. Clients should verify the appliance certificate by default.</p>
+  <p><a id="transport-and-authentication"></a></p>
+<p>WAPI uses HTTPS as the transport mechanism. The server certificate used for WAPI is the same certificate used by NIOS for the GUI and PAPI. Clients should verify the appliance certificate by default.</p>
 <div class="callout security"><strong>Default:</strong> Do not disable certificate verification in production examples or automation.</div>
 <h2 id="certificate-trust" tabindex="-1"><a class="header-anchor" href="#certificate-trust"><span>Certificate Trust</span></a></h2>
 <p>Configure your operating system, Python environment, or automation platform to trust the certificate authority that issued the NIOS appliance certificate.</p>

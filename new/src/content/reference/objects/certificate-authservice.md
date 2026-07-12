@@ -8,19 +8,23 @@ sourcePath: "objects/certificate.authservice.html"
 permalink: "/reference/objects/certificate-authservice/index.html"
 ---
 
+<span id="module-certificate:authservice"></span><span id="certificate-authservice-certificate-authentication-service-object"></span>
+
 ## Purpose
 
 This object represents an certificate authentication service.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/certificate:authservice` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/certificate:authservice` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/certificate:authservice` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/certificate:authservice` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -33,16 +37,973 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `ca_certificates`
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to certificate:authservice are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of the Certificate authentication service object reference
+has the following components:</p>
+<ul>
+<li><p>The name of the certificate authentication service object.</p></li>
+</ul>
+<p>Example: certificate:authservice/ZG5zLm5ldHdvcmtfdmlldyQxMTk:Infoblox</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`auto_populate_login`](#field-auto-populate-login) | String. Valid values are: AD_SUBJECT_ISSUER SAN_EMAIL SAN_UPN SERIAL_NUMBER S_DN_CN S_DN_EMAIL | Optional/conditional | Yes | Yes | No |
+| [`ca_certificates`](#field-ca-certificates) | A/An cacertificate object array. This field supports nested return fields as described here . | Required | Yes | Yes | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disabled`](#field-disabled) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_password_request`](#field-enable-password-request) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_remote_lookup`](#field-enable-remote-lookup) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`max_retries`](#field-max-retries) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`ocsp_check`](#field-ocsp-check) | String. Valid values are: AIA_AND_MANUAL AIA_ONLY DISABLED MANUAL | Optional/conditional | Yes | Yes | No |
+| [`ocsp_responders`](#field-ocsp-responders) | A/An OCSP Responder struct array. | Optional/conditional | Yes | Yes | No |
+| [`recovery_interval`](#field-recovery-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`remote_lookup_password`](#field-remote-lookup-password) | String. | Optional/conditional | No | Yes | No |
+| [`remote_lookup_service`](#field-remote-lookup-service) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`remote_lookup_username`](#field-remote-lookup-username) | String. | Optional/conditional | Yes | Yes | No |
+| [`response_timeout`](#field-response-timeout) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`trust_model`](#field-trust-model) | String. Valid values are: DELEGATED DIRECT | Optional/conditional | Yes | Yes | No |
+| [`user_match_type`](#field-user-match-type) | String. Valid values are: AUTO_MATCH DIRECT_MATCH | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-auto-populate-login">
+<span id="auto-populate-login"></span><span id="certificate-authservice-auto-populate-login"></span><span id="certificate:authservice.auto_populate_login"></span>
+
+<h3 id="field-auto-populate-login"><code>auto_populate_login</code></h3>
+
+<p>Specifies the value of the client certificate for automatically
+populating the NIOS login name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AD_SUBJECT_ISSUER SAN_EMAIL SAN_UPN SERIAL_NUMBER S_DN_CN S_DN_EMAIL |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | S_DN_CN |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>S_DN_CN</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### auto_populate_login Examples
+
+<div class="field-examples" data-field-example="field-auto-populate-login">
+
+Request body example:
+
+```json
+{
+  "auto_populate_login": "<auto_populate_login>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "auto_populate_login": "<auto_populate_login>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ca-certificates">
+<span id="ca-certificates"></span><span id="certificate-authservice-ca-certificates"></span><span id="certificate:authservice.ca_certificates"></span>
+
+<h3 id="field-ca-certificates"><code>ca_certificates</code></h3>
+
+<p>The list of CA certificates.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An cacertificate object array. This field supports nested return fields as described here . |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ca_certificates Examples
+
+<div class="field-examples" data-field-example="field-ca-certificates">
+
+Request body example:
+
+```json
+{
+  "ca_certificates": ["<ca_certificates>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "ca_certificates": ["<ca_certificates>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="certificate-authservice-comment"></span><span id="certificate:authservice.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The descriptive comment for the certificate authentication
+service.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/certificate:authservice?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disabled">
+<span id="disabled"></span><span id="certificate-authservice-disabled"></span><span id="certificate:authservice.disabled"></span>
+
+<h3 id="field-disabled"><code>disabled</code></h3>
+
+<p>Determines if this certificate authentication service is enabled
+or disabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disabled Examples
+
+<div class="field-examples" data-field-example="field-disabled">
+
+Request body example:
+
+```json
+{
+  "disabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "disabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-password-request">
+<span id="enable-password-request"></span><span id="certificate-authservice-enable-password-request"></span><span id="certificate:authservice.enable_password_request"></span>
+
+<h3 id="field-enable-password-request"><code>enable_password_request</code></h3>
+
+<p>Determines if username/password authentication together with
+client certificate authentication is enabled or disabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_password_request Examples
+
+<div class="field-examples" data-field-example="field-enable-password-request">
+
+Request body example:
+
+```json
+{
+  "enable_password_request": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "enable_password_request": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-remote-lookup">
+<span id="enable-remote-lookup"></span><span id="certificate-authservice-enable-remote-lookup"></span><span id="certificate:authservice.enable_remote_lookup"></span>
+
+<h3 id="field-enable-remote-lookup"><code>enable_remote_lookup</code></h3>
+
+<p>Determines if the lookup for user group membership information
+on remote services is enabled or disabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_remote_lookup Examples
+
+<div class="field-examples" data-field-example="field-enable-remote-lookup">
+
+Request body example:
+
+```json
+{
+  "enable_remote_lookup": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "enable_remote_lookup": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-max-retries">
+<span id="max-retries"></span><span id="certificate-authservice-max-retries"></span><span id="certificate:authservice.max_retries"></span>
+
+<h3 id="field-max-retries"><code>max_retries</code></h3>
+
+<p>The number of validation attempts before the appliance contacts
+the next responder.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 0 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>0</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### max_retries Examples
+
+<div class="field-examples" data-field-example="field-max-retries">
+
+Request body example:
+
+```json
+{
+  "max_retries": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "max_retries": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="certificate-authservice-name"></span><span id="certificate:authservice.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the certificate authentication service.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/certificate:authservice?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ocsp-check">
+<span id="ocsp-check"></span><span id="certificate-authservice-ocsp-check"></span><span id="certificate:authservice.ocsp_check"></span>
+
+<h3 id="field-ocsp-check"><code>ocsp_check</code></h3>
+
+<p>Specifies the source of OCSP settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AIA_AND_MANUAL AIA_ONLY DISABLED MANUAL |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | MANUAL |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>MANUAL</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ocsp_check Examples
+
+<div class="field-examples" data-field-example="field-ocsp-check">
+
+Request body example:
+
+```json
+{
+  "ocsp_check": "<ocsp_check>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "ocsp_check": "<ocsp_check>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ocsp-responders">
+<span id="ocsp-responders"></span><span id="certificate-authservice-ocsp-responders"></span><span id="certificate:authservice.ocsp_responders"></span>
+
+<h3 id="field-ocsp-responders"><code>ocsp_responders</code></h3>
+
+<p>An ordered list of OCSP responders that are part of the
+certificate authentication service.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An OCSP Responder struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ocsp_responders Examples
+
+<div class="field-examples" data-field-example="field-ocsp-responders">
+
+Request body example:
+
+```json
+{
+  "ocsp_responders": ["<ocsp_responders>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "ocsp_responders": ["<ocsp_responders>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-recovery-interval">
+<span id="recovery-interval"></span><span id="certificate-authservice-recovery-interval"></span><span id="certificate:authservice.recovery_interval"></span>
+
+<h3 id="field-recovery-interval"><code>recovery_interval</code></h3>
+
+<p>The period of time the appliance waits before it attempts
+to contact a responder that is out of service again.
+The value must be between 1 and 600 seconds.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 30 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>30</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### recovery_interval Examples
+
+<div class="field-examples" data-field-example="field-recovery-interval">
+
+Request body example:
+
+```json
+{
+  "recovery_interval": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "recovery_interval": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-remote-lookup-password">
+<span id="remote-lookup-password"></span><span id="certificate-authservice-remote-lookup-password"></span><span id="certificate:authservice.remote_lookup_password"></span>
+
+<h3 id="field-remote-lookup-password"><code>remote_lookup_password</code></h3>
+
+<p>The password for the service account.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>remote_lookup_password is not readable.</p></div>
+
+#### remote_lookup_password Examples
+
+<div class="field-examples" data-field-example="field-remote-lookup-password">
+
+Request body example:
+
+```json
+{
+  "remote_lookup_password": "<remote_lookup_password>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-remote-lookup-service">
+<span id="remote-lookup-service"></span><span id="certificate-authservice-remote-lookup-service"></span><span id="certificate:authservice.remote_lookup_service"></span>
+
+<h3 id="field-remote-lookup-service"><code>remote_lookup_service</code></h3>
+
+<p>The service that will be used for remote lookup.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### remote_lookup_service Examples
+
+<div class="field-examples" data-field-example="field-remote-lookup-service">
+
+Request body example:
+
+```json
+{
+  "remote_lookup_service": "<remote_lookup_service>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "remote_lookup_service": "<remote_lookup_service>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-remote-lookup-username">
+<span id="remote-lookup-username"></span><span id="certificate-authservice-remote-lookup-username"></span><span id="certificate:authservice.remote_lookup_username"></span>
+
+<h3 id="field-remote-lookup-username"><code>remote_lookup_username</code></h3>
+
+<p>The username for the service account.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### remote_lookup_username Examples
+
+<div class="field-examples" data-field-example="field-remote-lookup-username">
+
+Request body example:
+
+```json
+{
+  "remote_lookup_username": "<remote_lookup_username>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "remote_lookup_username": "<remote_lookup_username>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-response-timeout">
+<span id="response-timeout"></span><span id="certificate-authservice-response-timeout"></span><span id="certificate:authservice.response_timeout"></span>
+
+<h3 id="field-response-timeout"><code>response_timeout</code></h3>
+
+<p>The validation timeout period in milliseconds.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1000 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1000</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### response_timeout Examples
+
+<div class="field-examples" data-field-example="field-response-timeout">
+
+Request body example:
+
+```json
+{
+  "response_timeout": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "response_timeout": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-trust-model">
+<span id="trust-model"></span><span id="certificate-authservice-trust-model"></span><span id="certificate:authservice.trust_model"></span>
+
+<h3 id="field-trust-model"><code>trust_model</code></h3>
+
+<p>The OCSP trust model.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DELEGATED DIRECT |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | DIRECT |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>DIRECT</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### trust_model Examples
+
+<div class="field-examples" data-field-example="field-trust-model">
+
+Request body example:
+
+```json
+{
+  "trust_model": "<trust_model>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "trust_model": "<trust_model>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-user-match-type">
+<span id="user-match-type"></span><span id="certificate-authservice-user-match-type"></span><span id="certificate:authservice.user_match_type"></span>
+
+<h3 id="field-user-match-type"><code>user_match_type</code></h3>
+
+<p>Specifies how to search for a user.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AUTO_MATCH DIRECT_MATCH |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | AUTO_MATCH |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>AUTO_MATCH</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### user_match_type Examples
+
+<div class="field-examples" data-field-example="field-user-match-type">
+
+Request body example:
+
+```json
+{
+  "user_match_type": "<user_match_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "certificate:authservice/<object-reference>",
+  "user_match_type": "<user_match_type>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-38-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-38-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-38-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-38-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-38-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-38-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-38-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-38-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-52-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-52-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-52-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-52-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-52-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-52-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-52-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-52-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-38-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-38-curl-tab" data-language="curl">
+<div id="tabs-52-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -52,11 +1013,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/certificate:authservice?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/certificate:authservice?_return_fields=name&_max_results=25"
 ```
 
 </div>
-<div id="tabs-38-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-38-python-tab" data-language="python">
+<div id="tabs-52-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-python-tab" data-language="python">
 
 ```python
 import os
@@ -67,7 +1028,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/certificate:authservice"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -81,7 +1042,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-38-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-38-bash-tab" data-language="bash">
+<div id="tabs-52-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -94,13 +1055,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/certificate:authservice?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/certificate:authservice?_return_fields=name&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-38-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-38-powershell-tab" data-language="powershell">
+<div id="tabs-52-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-52-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -108,7 +1069,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/certificate:authservice?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/certificate:authservice?_return_fields=name&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -122,16 +1083,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-39-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-39-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-39-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-39-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-39-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-39-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-39-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-39-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-53-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-53-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-53-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-53-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-53-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-53-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-53-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-53-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-39-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-39-curl-tab" data-language="curl">
+<div id="tabs-53-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -144,7 +1105,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-39-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-39-python-tab" data-language="python">
+<div id="tabs-53-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +1127,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-39-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-39-bash-tab" data-language="bash">
+<div id="tabs-53-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +1144,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-39-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-39-powershell-tab" data-language="powershell">
+<div id="tabs-53-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-53-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -203,15 +1164,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-54-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-54-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-54-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-54-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-54-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-54-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-54-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-54-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-54-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "auto_populate_login": "<auto_populate_login>",   "ca_certificates": ["<ca_certificates>"] }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-54-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "auto_populate_login": "<auto_populate_login>",
+  "ca_certificates": ["<ca_certificates>"]
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-54-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "auto_populate_login": "<auto_populate_login>",   "ca_certificates": ["<ca_certificates>"] }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-54-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-54-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "auto_populate_login": "<auto_populate_login>",
+  "ca_certificates": ["<ca_certificates>"]
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "certificate:authservice/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "auto_populate_login": "<auto_populate_login>"
   }
 ]
 ```
@@ -232,385 +1265,25 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="certificate-authservice-certificate-authentication-service-object">
-
+<h1>certificate:authservice : Certificate authentication service object.</h1>
 <p>This object represents an certificate authentication service.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to certificate:authservice are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of the Certificate authentication service object reference
-has the following components:</p>
-<ul>
-<li><p>The name of the certificate authentication service object.</p></li>
-</ul>
-<p>Example: certificate:authservice/ZG5zLm5ldHdvcmtfdmlldyQxMTk:Infoblox</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>ca_certificates</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="auto-populate-login">
-<h3>auto_populate_login</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.auto_populate_login">
-auto_populate_login</dt>
-<dd></dd></dl>
 
-<p>Specifies the value of the client certificate for automatically
-populating the NIOS login name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AD_SUBJECT_ISSUER</p></li>
-<li><p>SAN_EMAIL</p></li>
-<li><p>SAN_UPN</p></li>
-<li><p>SERIAL_NUMBER</p></li>
-<li><p>S_DN_CN</p></li>
-<li><p>S_DN_EMAIL</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>S_DN_CN</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ca-certificates">
-<h3>ca_certificates</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.ca_certificates">
-ca_certificates</dt>
-<dd></dd></dl>
 
-<p>The list of CA certificates.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link">cacertificate</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The descriptive comment for the certificate authentication
-service.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="disabled">
-<h3>disabled</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.disabled">
-disabled</dt>
-<dd></dd></dl>
-
-<p>Determines if this certificate authentication service is enabled
-or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-password-request">
-<h3>enable_password_request</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.enable_password_request">
-enable_password_request</dt>
-<dd></dd></dl>
-
-<p>Determines if username/password authentication together with
-client certificate authentication is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-remote-lookup">
-<h3>enable_remote_lookup</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.enable_remote_lookup">
-enable_remote_lookup</dt>
-<dd></dd></dl>
-
-<p>Determines if the lookup for user group membership information
-on remote services is enabled or disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="max-retries">
-<h3>max_retries</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.max_retries">
-max_retries</dt>
-<dd></dd></dl>
-
-<p>The number of validation attempts before the appliance contacts
-the next responder.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of the certificate authentication service.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="ocsp-check">
-<h3>ocsp_check</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.ocsp_check">
-ocsp_check</dt>
-<dd></dd></dl>
-
-<p>Specifies the source of OCSP settings.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AIA_AND_MANUAL</p></li>
-<li><p>AIA_ONLY</p></li>
-<li><p>DISABLED</p></li>
-<li><p>MANUAL</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>MANUAL</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ocsp-responders">
-<h3>ocsp_responders</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.ocsp_responders">
-ocsp_responders</dt>
-<dd></dd></dl>
-
-<p>An ordered list of OCSP responders that are part of the
-certificate authentication service.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">OCSP Responder</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="recovery-interval">
-<h3>recovery_interval</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.recovery_interval">
-recovery_interval</dt>
-<dd></dd></dl>
-
-<p>The period of time the appliance waits before it attempts
-to contact a responder that is out of service again.
-The value must be between 1 and 600 seconds.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>30</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="remote-lookup-password">
-<h3>remote_lookup_password</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.remote_lookup_password">
-remote_lookup_password</dt>
-<dd></dd></dl>
-
-<p>The password for the service account.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>remote_lookup_password is not readable.</p>
-</section>
-<section id="remote-lookup-service">
-<h3>remote_lookup_service</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.remote_lookup_service">
-remote_lookup_service</dt>
-<dd></dd></dl>
-
-<p>The service that will be used for remote lookup.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="remote-lookup-username">
-<h3>remote_lookup_username</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.remote_lookup_username">
-remote_lookup_username</dt>
-<dd></dd></dl>
-
-<p>The username for the service account.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="response-timeout">
-<h3>response_timeout</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.response_timeout">
-response_timeout</dt>
-<dd></dd></dl>
-
-<p>The validation timeout period in milliseconds.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="trust-model">
-<h3>trust_model</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.trust_model">
-trust_model</dt>
-<dd></dd></dl>
-
-<p>The OCSP trust model.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DELEGATED</p></li>
-<li><p>DIRECT</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>DIRECT</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="user-match-type">
-<h3>user_match_type</h3>
-<dl class="wapi attribute">
-<dt id="certificate:authservice.user_match_type">
-user_match_type</dt>
-<dd></dd></dl>
-
-<p>Specifies how to search for a user.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AUTO_MATCH</p></li>
-<li><p>DIRECT_MATCH</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>AUTO_MATCH</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="test-ocsp-responder-settings">
-<h3>test_ocsp_responder_settings</h3>
+<a id="certificate-authservice-test-ocsp-responder-settings"></a><h3>test_ocsp_responder_settings</h3>
 <p>Use this function to test OCSP responder configuration.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>certificate_auth_service</strong> ( String. )
 The certificate authentication service name.</p>
-<p><strong>ocsp_responder</strong> ( A/An <a href="/reference/structs/">OCSP Responder</a> struct. ). This parameter is mandatory.
+<p><strong>ocsp_responder</strong> ( A/An <a href="/reference/structs/#struct-ocsp-responder">OCSP Responder</a> struct. ). This parameter is mandatory.
 The OCSP responder to test.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>result</strong> ( String. Valid values are: “CANNOT_RESOLVE_FQDN”, “CANNOT_CONNECT”, “FAILED_TEST”, “TEST_OK” )
@@ -759,5 +1432,4 @@ The result of the OCSP responder settings testing.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

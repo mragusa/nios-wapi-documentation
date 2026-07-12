@@ -8,19 +8,23 @@ sourcePath: "objects/filterfingerprint.html"
 permalink: "/reference/objects/filterfingerprint/index.html"
 ---
 
+<span id="module-filterfingerprint"></span><span id="filterfingerprint-dhcp-fingerprint-filter-object"></span>
+
 ## Purpose
 
 The appliance can filter an address request by the DHCP fingerprint of a requesting client. Depending on how you apply DHCP fingerprint filters, the appliance can grant or deny the address request if the requesting client matches the filter criteria.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/filterfingerprint` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/filterfingerprint` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/filterfingerprint` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/filterfingerprint` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -33,16 +37,292 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `fingerprint`
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to filterfingerprint are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DHCP Fingerprint Filter object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of DHCP Fingerprint Filter object</p></li>
+</ul>
+</blockquote>
+<p>Example: filterfingerprint/SW5mb2Jsb3ggQXBwbGlhbmNl:filter1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Permissions</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`fingerprint`](#field-fingerprint) | String array. | Required | Yes | Yes | No |
+| [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="filterfingerprint-comment"></span><span id="filterfingerprint.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The descriptive comment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/filterfingerprint?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterfingerprint/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="filterfingerprint-extattrs"></span><span id="filterfingerprint.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/filterfingerprint?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterfingerprint/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-fingerprint">
+<span id="fingerprint"></span><span id="filterfingerprint-fingerprint"></span><span id="filterfingerprint.fingerprint"></span>
+
+<h3 id="field-fingerprint"><code>fingerprint</code></h3>
+
+<p>The list of DHCP Fingerprint objects.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### fingerprint Examples
+
+<div class="field-examples" data-field-example="field-fingerprint">
+
+Request body example:
+
+```json
+{
+  "fingerprint": ["<fingerprint>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterfingerprint/<object-reference>",
+  "fingerprint": ["<fingerprint>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="filterfingerprint-name"></span><span id="filterfingerprint.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of a DHCP Fingerprint Filter object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/filterfingerprint?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterfingerprint/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-119-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-119-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-119-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-119-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-119-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-119-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-119-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-119-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-167-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-167-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-167-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-167-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-167-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-167-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-167-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-167-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-119-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-119-curl-tab" data-language="curl">
+<div id="tabs-167-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -52,11 +332,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/filterfingerprint?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/filterfingerprint?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-119-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-119-python-tab" data-language="python">
+<div id="tabs-167-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-python-tab" data-language="python">
 
 ```python
 import os
@@ -67,7 +347,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/filterfingerprint"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -81,7 +361,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-119-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-119-bash-tab" data-language="bash">
+<div id="tabs-167-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -94,13 +374,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/filterfingerprint?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/filterfingerprint?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-119-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-119-powershell-tab" data-language="powershell">
+<div id="tabs-167-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-167-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -108,7 +388,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/filterfingerprint?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/filterfingerprint?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -122,16 +402,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-120-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-120-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-120-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-120-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-120-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-120-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-120-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-120-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-168-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-168-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-168-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-168-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-168-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-168-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-168-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-168-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-120-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-120-curl-tab" data-language="curl">
+<div id="tabs-168-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-168-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -144,7 +424,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-120-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-120-python-tab" data-language="python">
+<div id="tabs-168-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-168-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +446,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-120-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-120-bash-tab" data-language="bash">
+<div id="tabs-168-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-168-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +463,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-120-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-120-powershell-tab" data-language="powershell">
+<div id="tabs-168-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-168-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -203,15 +483,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-169-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-169-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-169-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-169-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-169-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-169-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-169-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-169-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-169-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-169-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-169-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-169-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "filterfingerprint/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -232,140 +584,19 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="filterfingerprint-dhcp-fingerprint-filter-object">
-
+<h1>filterfingerprint : DHCP Fingerprint Filter object.</h1>
 <p>The appliance can filter an address request by the DHCP fingerprint
 of a requesting client. Depending on how you apply DHCP fingerprint
 filters, the appliance can grant or deny the address request if the
 requesting client matches the filter criteria.</p>
 <p>Only superuser can add/modify/delete fingerprint filters.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to filterfingerprint are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a DHCP Fingerprint Filter object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of DHCP Fingerprint Filter object</p></li>
-</ul>
-</blockquote>
-<p>Example: filterfingerprint/SW5mb2Jsb3ggQXBwbGlhbmNl:filter1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Permissions</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>fingerprint</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="filterfingerprint.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The descriptive comment.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="filterfingerprint.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="fingerprint">
-<h3>fingerprint</h3>
-<dl class="wapi attribute">
-<dt id="filterfingerprint.fingerprint">
-fingerprint</dt>
-<dd></dd></dl>
 
-<p>The list of DHCP Fingerprint objects.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="filterfingerprint.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of a DHCP Fingerprint Filter object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -417,5 +648,4 @@ name</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

@@ -8,19 +8,21 @@ sourcePath: "objects/mastergrid.html"
 permalink: "/reference/objects/mastergrid/index.html"
 ---
 
+<span id="module-mastergrid"></span><span id="mastergrid-master-grid-object"></span>
+
 ## Purpose
 
 This object represents the Master Grid. The Master Grid object is automatically generated when a Grid successfully joins the Master Grid.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/mastergrid` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/mastergrid` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/mastergrid` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,968 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to mastergrid are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Master Grid object reference has the following components:</p>
+<blockquote><ul>
+<li><p>The address of the Master Grid.</p></li>
+</ul>
+</blockquote>
+<p>Example: mastergrid/ZG5zLm5ldHdvcmtfdmlldyQxMTk:10.0.0.1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Permissions</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`address`](#field-address) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`connection_disabled`](#field-connection-disabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`connection_timestamp`](#field-connection-timestamp) | Timestamp. | Optional/conditional | Yes | No | Yes |
+| [`detached`](#field-detached) | Bool. | Optional/conditional | Yes | No | Yes |
+| [`discovery_sync_disabled`](#field-discovery-sync-disabled) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`enable`](#field-enable) | Bool. | Optional/conditional | Yes | Yes | Yes |
+| [`join_status`](#field-join-status) | String. Valid values are: FAILED INACTIVE WARNING WORKING | Optional/conditional | Yes | No | Yes |
+| [`join_token`](#field-join-token) | String. | Optional/conditional | Yes | No | Yes |
+| [`join_token_expiration`](#field-join-token-expiration) | Timestamp. | Optional/conditional | Yes | No | Yes |
+| [`joined`](#field-joined) | Bool. | Optional/conditional | Yes | No | Yes |
+| [`last_event`](#field-last-event) | String. Valid values are: ATTACH DETACH DISABLE EVICT MESSAGE | Optional/conditional | Yes | No | Yes |
+| [`last_event_details`](#field-last-event-details) | String. | Optional/conditional | Yes | No | Yes |
+| [`last_sync_timestamp`](#field-last-sync-timestamp) | Timestamp. | Optional/conditional | Yes | No | Yes |
+| [`mgm_communication_mode`](#field-mgm-communication-mode) | String. Valid values are: MODE1 MODE2 | Optional/conditional | Yes | No | Yes |
+| [`port`](#field-port) | Unsigned integer. | Optional/conditional | Yes | Yes | Yes |
+| [`use_mgmt_port`](#field-use-mgmt-port) | Bool. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="mastergrid-address"></span><span id="mastergrid.address"></span>
+
+<h3 id="field-address"><code>address</code></h3>
+
+<p>IP Address or FQDN to use to contact the SGM</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address is part of the base object.</p></div>
+
+#### address Examples
+
+<div class="field-examples" data-field-example="field-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?address=%3Caddress%3E
+```
+
+Request body example:
+
+```json
+{
+  "address": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "address": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-connection-disabled">
+<span id="connection-disabled"></span><span id="mastergrid-connection-disabled"></span><span id="mastergrid.connection_disabled"></span>
+
+<h3 id="field-connection-disabled"><code>connection_disabled</code></h3>
+
+<p>Indicates whether the sub-grid is currently
+disabled (true) or not (false).</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### connection_disabled Examples
+
+<div class="field-examples" data-field-example="field-connection-disabled">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?connection_disabled=%3Cconnection_disabled%3E
+```
+
+Request body example:
+
+```json
+{
+  "connection_disabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "connection_disabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-connection-timestamp">
+<span id="connection-timestamp"></span><span id="mastergrid-connection-timestamp"></span><span id="mastergrid.connection_timestamp"></span>
+
+<h3 id="field-connection-timestamp"><code>connection_timestamp</code></h3>
+
+<p>Timestamp of the beginning of the current VPN connection with the SGM.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The connection_timestamp cannot be updated.</p>
+<p>connection_timestamp cannot be written.</p></div>
+
+#### connection_timestamp Examples
+
+<div class="field-examples" data-field-example="field-connection-timestamp">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?connection_timestamp=%3Cconnection_timestamp%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "connection_timestamp": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-detached">
+<span id="detached"></span><span id="mastergrid-detached"></span><span id="mastergrid.detached"></span>
+
+<h3 id="field-detached"><code>detached</code></h3>
+
+<p>Indicate detached state of subgrid with MGM.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The detached cannot be updated.</p>
+<p>detached cannot be written.</p></div>
+
+#### detached Examples
+
+<div class="field-examples" data-field-example="field-detached">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?detached=%3Cdetached%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "detached": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovery-sync-disabled">
+<span id="discovery-sync-disabled"></span><span id="mastergrid-discovery-sync-disabled"></span><span id="mastergrid.discovery_sync_disabled"></span>
+
+<h3 id="field-discovery-sync-disabled"><code>discovery_sync_disabled</code></h3>
+
+<p>Enable/Disable discovery service.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The discovery_sync_disabled is part of the base object.</p></div>
+
+#### discovery_sync_disabled Examples
+
+<div class="field-examples" data-field-example="field-discovery-sync-disabled">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?discovery_sync_disabled=%3Cdiscovery_sync_disabled%3E
+```
+
+Request body example:
+
+```json
+{
+  "discovery_sync_disabled": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "discovery_sync_disabled": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable">
+<span id="enable"></span><span id="mastergrid-enable"></span><span id="mastergrid.enable"></span>
+
+<h3 id="field-enable"><code>enable</code></h3>
+
+<p>Enable/Disable SuperGrid membership feature</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The enable is part of the base object.</p></div>
+
+#### enable Examples
+
+<div class="field-examples" data-field-example="field-enable">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?enable=%3Cenable%3E
+```
+
+Request body example:
+
+```json
+{
+  "enable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "enable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-join-status">
+<span id="join-status"></span><span id="mastergrid-join-status"></span><span id="mastergrid.join_status"></span>
+
+<h3 id="field-join-status"><code>join_status</code></h3>
+
+<p>Gives the overall status of the Super Grid connectivity</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FAILED INACTIVE WARNING WORKING |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The join_status cannot be updated.</p>
+<p>join_status cannot be written.</p></div>
+
+#### join_status Examples
+
+<div class="field-examples" data-field-example="field-join-status">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?join_status=%3Cjoin_status%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "join_status": "<join_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-join-token">
+<span id="join-token"></span><span id="mastergrid-join-token"></span><span id="mastergrid.join_token"></span>
+
+<h3 id="field-join-token"><code>join_token</code></h3>
+
+<p>Sub grid join token value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The join_token cannot be updated.</p>
+<p>join_token cannot be written.</p></div>
+
+#### join_token Examples
+
+<div class="field-examples" data-field-example="field-join-token">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?join_token=%3Cjoin_token%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "join_token": "<join_token>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-join-token-expiration">
+<span id="join-token-expiration"></span><span id="mastergrid-join-token-expiration"></span><span id="mastergrid.join_token_expiration"></span>
+
+<h3 id="field-join-token-expiration"><code>join_token_expiration</code></h3>
+
+<p>Timestamp when the sub grid join token expires.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The join_token_expiration cannot be updated.</p>
+<p>join_token_expiration cannot be written.</p></div>
+
+#### join_token_expiration Examples
+
+<div class="field-examples" data-field-example="field-join-token-expiration">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?join_token_expiration=%3Cjoin_token_expiration%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "join_token_expiration": "<join_token_expiration>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-joined">
+<span id="joined"></span><span id="mastergrid-joined"></span><span id="mastergrid.joined"></span>
+
+<h3 id="field-joined"><code>joined</code></h3>
+
+<p>Indicates whether the sub-grid is currently joined or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The joined is part of the base object.</p>
+<p>The joined cannot be updated.</p>
+<p>joined cannot be written.</p></div>
+
+#### joined Examples
+
+<div class="field-examples" data-field-example="field-joined">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?joined=%3Cjoined%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "joined": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-event">
+<span id="last-event"></span><span id="mastergrid-last-event"></span><span id="mastergrid.last_event"></span>
+
+<h3 id="field-last-event"><code>last_event</code></h3>
+
+<p>Last event notified by the Super Grid Master.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ATTACH DETACH DISABLE EVICT MESSAGE |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_event cannot be updated.</p>
+<p>last_event cannot be written.</p></div>
+
+#### last_event Examples
+
+<div class="field-examples" data-field-example="field-last-event">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?last_event=%3Clast_event%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "last_event": "<last_event>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-event-details">
+<span id="last-event-details"></span><span id="mastergrid-last-event-details"></span><span id="mastergrid.last_event_details"></span>
+
+<h3 id="field-last-event-details"><code>last_event_details</code></h3>
+
+<p>additional details on the event.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_event_details cannot be updated.</p>
+<p>last_event_details cannot be written.</p></div>
+
+#### last_event_details Examples
+
+<div class="field-examples" data-field-example="field-last-event-details">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?last_event_details=%3Clast_event_details%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "last_event_details": "<last_event_details>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-sync-timestamp">
+<span id="last-sync-timestamp"></span><span id="mastergrid-last-sync-timestamp"></span><span id="mastergrid.last_sync_timestamp"></span>
+
+<h3 id="field-last-sync-timestamp"><code>last_sync_timestamp</code></h3>
+
+<p>Timestamp of the last synchronization with the SGM.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_sync_timestamp cannot be updated.</p>
+<p>last_sync_timestamp cannot be written.</p></div>
+
+#### last_sync_timestamp Examples
+
+<div class="field-examples" data-field-example="field-last-sync-timestamp">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?last_sync_timestamp=%3Clast_sync_timestamp%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "last_sync_timestamp": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mgm-communication-mode">
+<span id="mgm-communication-mode"></span><span id="mastergrid-mgm-communication-mode"></span><span id="mastergrid.mgm_communication_mode"></span>
+
+<h3 id="field-mgm-communication-mode"><code>mgm_communication_mode</code></h3>
+
+<p>MGM Communication Mode.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: MODE1 MODE2 |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The mgm_communication_mode cannot be updated.</p>
+<p>mgm_communication_mode cannot be written.</p></div>
+
+#### mgm_communication_mode Examples
+
+<div class="field-examples" data-field-example="field-mgm-communication-mode">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?mgm_communication_mode=%3Cmgm_communication_mode%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "mgm_communication_mode": "<mgm_communication_mode>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-port">
+<span id="port"></span><span id="mastergrid-port"></span><span id="mastergrid.port"></span>
+
+<h3 id="field-port"><code>port</code></h3>
+
+<p>Alternate port number to use when connecting
+to the VPN endpoint.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | 1194 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1194</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The port is part of the base object.</p></div>
+
+#### port Examples
+
+<div class="field-examples" data-field-example="field-port">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?port=%3Cport%3E
+```
+
+Request body example:
+
+```json
+{
+  "port": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "port": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-mgmt-port">
+<span id="use-mgmt-port"></span><span id="mastergrid-use-mgmt-port"></span><span id="mastergrid.use_mgmt_port"></span>
+
+<h3 id="field-use-mgmt-port"><code>use_mgmt_port</code></h3>
+
+<p>Indicates whether to use the management port
+to connect to the SGM.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The use_mgmt_port cannot be updated.</p>
+<p>use_mgmt_port cannot be written.</p></div>
+
+#### use_mgmt_port Examples
+
+<div class="field-examples" data-field-example="field-use-mgmt-port">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/mastergrid?use_mgmt_port=%3Cuse_mgmt_port%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "mastergrid/<object-reference>",
+  "use_mgmt_port": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-211-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-211-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-211-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-211-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-211-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-211-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-211-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-211-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-298-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-298-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-298-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-298-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-298-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-298-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-298-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-298-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-211-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-curl-tab" data-language="curl">
+<div id="tabs-298-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +1005,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/mastergrid?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/mastergrid?_return_fields=address%2Cdiscovery_sync_disabled%2Cenable%2Cjoined&_max_results=25"
 ```
 
 </div>
-<div id="tabs-211-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-python-tab" data-language="python">
+<div id="tabs-298-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +1020,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/mastergrid"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "address,discovery_sync_disabled,enable,joined", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +1034,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-211-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-bash-tab" data-language="bash">
+<div id="tabs-298-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +1047,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/mastergrid?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/mastergrid?_return_fields=address%2Cdiscovery_sync_disabled%2Cenable%2Cjoined&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-211-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-211-powershell-tab" data-language="powershell">
+<div id="tabs-298-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-298-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +1061,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/mastergrid?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/mastergrid?_return_fields=address%2Cdiscovery_sync_disabled%2Cenable%2Cjoined&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +1075,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-299-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-299-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-299-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-299-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-299-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-299-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-299-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-299-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-299-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-299-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "address": "192.0.2.10",   "connection_disabled": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-299-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-299-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "address": "192.0.2.10",
+  "connection_disabled": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-299-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-299-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "address": "192.0.2.10",   "connection_disabled": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-299-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-299-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "address": "192.0.2.10",
+  "connection_disabled": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "mastergrid/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "address": "192.0.2.10"
   }
 ]
 ```
@@ -154,381 +1180,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="mastergrid-master-grid-object">
-
+<h1>mastergrid : Master Grid object.</h1>
 <p>This object represents the Master Grid. The Master Grid object is automatically
 generated when a Grid successfully joins the Master Grid.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to mastergrid are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Master Grid object reference has the following components:</p>
-<blockquote><ul>
-<li><p>The address of the Master Grid.</p></li>
-</ul>
-</blockquote>
-<p>Example: mastergrid/ZG5zLm5ldHdvcmtfdmlldyQxMTk:10.0.0.1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Permissions</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>address, discovery_sync_disabled, enable, joined, port</strong>.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.address">
-address</dt>
-<dd></dd></dl>
 
-<p>IP Address or FQDN to use to contact the SGM</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The address is part of the base object.</p>
-</section>
-<section id="connection-disabled">
-<h3>connection_disabled</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.connection_disabled">
-connection_disabled</dt>
-<dd></dd></dl>
 
-<p>Indicates whether the sub-grid is currently
-disabled (true) or not (false).</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="connection-timestamp">
-<h3>connection_timestamp</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.connection_timestamp">
-connection_timestamp</dt>
-<dd></dd></dl>
 
-<p>Timestamp of the beginning of the current VPN connection with the SGM.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The connection_timestamp cannot be updated.</p>
-<p>connection_timestamp cannot be written.</p>
-</section>
-<section id="detached">
-<h3>detached</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.detached">
-detached</dt>
-<dd></dd></dl>
-
-<p>Indicate detached state of subgrid with MGM.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The detached cannot be updated.</p>
-<p>detached cannot be written.</p>
-</section>
-<section id="discovery-sync-disabled">
-<h3>discovery_sync_disabled</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.discovery_sync_disabled">
-discovery_sync_disabled</dt>
-<dd></dd></dl>
-
-<p>Enable/Disable discovery service.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The discovery_sync_disabled is part of the base object.</p>
-</section>
-<section id="enable">
-<h3>enable</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.enable">
-enable</dt>
-<dd></dd></dl>
-
-<p>Enable/Disable SuperGrid membership feature</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The enable is part of the base object.</p>
-</section>
-<section id="join-status">
-<h3>join_status</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.join_status">
-join_status</dt>
-<dd></dd></dl>
-
-<p>Gives the overall status of the Super Grid connectivity</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FAILED</p></li>
-<li><p>INACTIVE</p></li>
-<li><p>WARNING</p></li>
-<li><p>WORKING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The join_status cannot be updated.</p>
-<p>join_status cannot be written.</p>
-</section>
-<section id="join-token">
-<h3>join_token</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.join_token">
-join_token</dt>
-<dd></dd></dl>
-
-<p>Sub grid join token value.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The join_token cannot be updated.</p>
-<p>join_token cannot be written.</p>
-</section>
-<section id="join-token-expiration">
-<h3>join_token_expiration</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.join_token_expiration">
-join_token_expiration</dt>
-<dd></dd></dl>
-
-<p>Timestamp when the sub grid join token expires.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The join_token_expiration cannot be updated.</p>
-<p>join_token_expiration cannot be written.</p>
-</section>
-<section id="joined">
-<h3>joined</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.joined">
-joined</dt>
-<dd></dd></dl>
-
-<p>Indicates whether the sub-grid is currently joined or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The joined is part of the base object.</p>
-<p>The joined cannot be updated.</p>
-<p>joined cannot be written.</p>
-</section>
-<section id="last-event">
-<h3>last_event</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.last_event">
-last_event</dt>
-<dd></dd></dl>
-
-<p>Last event notified by the Super Grid Master.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ATTACH</p></li>
-<li><p>DETACH</p></li>
-<li><p>DISABLE</p></li>
-<li><p>EVICT</p></li>
-<li><p>MESSAGE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The last_event cannot be updated.</p>
-<p>last_event cannot be written.</p>
-</section>
-<section id="last-event-details">
-<h3>last_event_details</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.last_event_details">
-last_event_details</dt>
-<dd></dd></dl>
-
-<p>additional details on the event.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The last_event_details cannot be updated.</p>
-<p>last_event_details cannot be written.</p>
-</section>
-<section id="last-sync-timestamp">
-<h3>last_sync_timestamp</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.last_sync_timestamp">
-last_sync_timestamp</dt>
-<dd></dd></dl>
-
-<p>Timestamp of the last synchronization with the SGM.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The last_sync_timestamp cannot be updated.</p>
-<p>last_sync_timestamp cannot be written.</p>
-</section>
-<section id="mgm-communication-mode">
-<h3>mgm_communication_mode</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.mgm_communication_mode">
-mgm_communication_mode</dt>
-<dd></dd></dl>
-
-<p>MGM Communication Mode.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>MODE1</p></li>
-<li><p>MODE2</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The mgm_communication_mode cannot be updated.</p>
-<p>mgm_communication_mode cannot be written.</p>
-</section>
-<section id="port">
-<h3>port</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.port">
-port</dt>
-<dd></dd></dl>
-
-<p>Alternate port number to use when connecting
-to the VPN endpoint.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1194</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The port is part of the base object.</p>
-</section>
-<section id="use-mgmt-port">
-<h3>use_mgmt_port</h3>
-<dl class="wapi attribute">
-<dt id="mastergrid.use_mgmt_port">
-use_mgmt_port</dt>
-<dd></dd></dl>
-
-<p>Indicates whether to use the management port
-to connect to the SGM.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The use_mgmt_port cannot be updated.</p>
-<p>use_mgmt_port cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -664,5 +1325,4 @@ to connect to the SGM.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

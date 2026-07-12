@@ -8,19 +8,23 @@ sourcePath: "objects/ipv6networktemplate.html"
 permalink: "/reference/objects/ipv6networktemplate/index.html"
 ---
 
+<span id="module-ipv6networktemplate"></span><span id="ipv6networktemplate-dhcp-ipv6-network-template-object"></span>
+
 ## Purpose
 
 The IPv6 network template used to create IPv6 networks in a quick and consistent way. IPv6 networks created from an IPv6 network template inherit all the properties defined in the IPv6 network template, except for the comment and CIDR that can be defined in the IPv6 network.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/ipv6networktemplate` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/ipv6networktemplate` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/ipv6networktemplate` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/ipv6networktemplate` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -33,16 +37,2511 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `cidr`
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to ipv6networktemplate are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a IPv6 network template object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the IPv6 network template</p></li>
+</ul>
+</blockquote>
+<p>Example: ipv6networktemplate/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`allow_any_netmask`](#field-allow-any-netmask) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`auto_create_reversezone`](#field-auto-create-reversezone) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`cidr`](#field-cidr) | Unsigned integer. | Required | Yes | Yes | No |
+| [`cloud_api_compatible`](#field-cloud-api-compatible) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`ddns_domainname`](#field-ddns-domainname) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`ddns_enable_option_fqdn`](#field-ddns-enable-option-fqdn) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_generate_hostname`](#field-ddns-generate-hostname) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_server_always_updates`](#field-ddns-server-always-updates) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`ddns_ttl`](#field-ddns-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`delegated_member`](#field-delegated-member) | A/An Grid member serving DHCP struct. | Optional/conditional | Yes | Yes | No |
+| [`domain_name`](#field-domain-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`domain_name_servers`](#field-domain-name-servers) | String array. This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI. | Optional/conditional | Yes | Yes | No |
+| [`enable_ddns`](#field-enable-ddns) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`fixed_address_templates`](#field-fixed-address-templates) | String array. | Optional/conditional | Yes | Yes | No |
+| [`ipv6prefix`](#field-ipv6prefix) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`logic_filter_rules`](#field-logic-filter-rules) | A/An Logic Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`members`](#field-members) | A/An Grid member serving DHCP struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`options`](#field-options) | A/An DHCP option struct array. | Optional/conditional | Yes | Yes | No |
+| [`preferred_lifetime`](#field-preferred-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`range_templates`](#field-range-templates) | String array. | Optional/conditional | Yes | Yes | No |
+| [`recycle_leases`](#field-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`rir`](#field-rir) | String. Valid values are: NONE RIPE | Optional/conditional | Yes | No | Yes |
+| [`rir_organization`](#field-rir-organization) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`rir_registration_action`](#field-rir-registration-action) | String. Valid values are: CREATE NONE | Optional/conditional | Yes | Yes | No |
+| [`rir_registration_status`](#field-rir-registration-status) | String. Valid values are: NOT_REGISTERED REGISTERED | Optional/conditional | Yes | Yes | No |
+| [`send_rir_request`](#field-send-rir-request) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`update_dns_on_lease_renewal`](#field-update-dns-on-lease-renewal) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ddns_domainname`](#field-use-ddns-domainname) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ddns_enable_option_fqdn`](#field-use-ddns-enable-option-fqdn) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ddns_generate_hostname`](#field-use-ddns-generate-hostname) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_ddns_ttl`](#field-use-ddns-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_domain_name`](#field-use-domain-name) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_domain_name_servers`](#field-use-domain-name-servers) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_enable_ddns`](#field-use-enable-ddns) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_logic_filter_rules`](#field-use-logic-filter-rules) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_options`](#field-use-options) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_preferred_lifetime`](#field-use-preferred-lifetime) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_recycle_leases`](#field-use-recycle-leases) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_update_dns_on_lease_renewal`](#field-use-update-dns-on-lease-renewal) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_valid_lifetime`](#field-use-valid-lifetime) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`valid_lifetime`](#field-valid-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-allow-any-netmask">
+<span id="allow-any-netmask"></span><span id="ipv6networktemplate-allow-any-netmask"></span><span id="ipv6networktemplate.allow_any_netmask"></span>
+
+<h3 id="field-allow-any-netmask"><code>allow_any_netmask</code></h3>
+
+<p>This flag controls whether the template allows any netmask.
+You must specify a netmask when creating a network using this template.
+If you set this parameter to False, you must specify the “cidr” field
+for the network template object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_any_netmask Examples
+
+<div class="field-examples" data-field-example="field-allow-any-netmask">
+
+Request body example:
+
+```json
+{
+  "allow_any_netmask": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "allow_any_netmask": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-auto-create-reversezone">
+<span id="auto-create-reversezone"></span><span id="ipv6networktemplate-auto-create-reversezone"></span><span id="ipv6networktemplate.auto_create_reversezone"></span>
+
+<h3 id="field-auto-create-reversezone"><code>auto_create_reversezone</code></h3>
+
+<p>This flag controls whether reverse zones are automatically created
+when the network is added.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### auto_create_reversezone Examples
+
+<div class="field-examples" data-field-example="field-auto-create-reversezone">
+
+Request body example:
+
+```json
+{
+  "auto_create_reversezone": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "auto_create_reversezone": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cidr">
+<span id="cidr"></span><span id="ipv6networktemplate-cidr"></span><span id="ipv6networktemplate.cidr"></span>
+
+<h3 id="field-cidr"><code>cidr</code></h3>
+
+<p>The CIDR of the network in <a href="/reference/glossary/#glossary-cidr">CIDR</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>Field cidr is required if allow_any_netmask is False.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cidr Examples
+
+<div class="field-examples" data-field-example="field-cidr">
+
+Request body example:
+
+```json
+{
+  "cidr": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "cidr": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cloud-api-compatible">
+<span id="cloud-api-compatible"></span><span id="ipv6networktemplate-cloud-api-compatible"></span><span id="ipv6networktemplate.cloud_api_compatible"></span>
+
+<h3 id="field-cloud-api-compatible"><code>cloud_api_compatible</code></h3>
+
+<p>This flag controls whether this template can be used to create
+network objects in a cloud-computing deployment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cloud_api_compatible Examples
+
+<div class="field-examples" data-field-example="field-cloud-api-compatible">
+
+Request body example:
+
+```json
+{
+  "cloud_api_compatible": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "cloud_api_compatible": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="ipv6networktemplate-comment"></span><span id="ipv6networktemplate.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the network; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6networktemplate?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-domainname">
+<span id="ddns-domainname"></span><span id="ipv6networktemplate-ddns-domainname"></span><span id="ipv6networktemplate.ddns_domainname"></span>
+
+<h3 id="field-ddns-domainname"><code>ddns_domainname</code></h3>
+
+<p>The dynamic DNS domain name the appliance uses specifically for
+DDNS updates for this network.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ddns_domainname is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-ddns-domainname">use_ddns_domainname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ddns_domainname Examples
+
+<div class="field-examples" data-field-example="field-ddns-domainname">
+
+Request body example:
+
+```json
+{
+  "ddns_domainname": "<ddns_domainname>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "ddns_domainname": "<ddns_domainname>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-enable-option-fqdn">
+<span id="ddns-enable-option-fqdn"></span><span id="ipv6networktemplate-ddns-enable-option-fqdn"></span><span id="ipv6networktemplate.ddns_enable_option_fqdn"></span>
+
+<h3 id="field-ddns-enable-option-fqdn"><code>ddns_enable_option_fqdn</code></h3>
+
+<p>Use this method to set or retrieve the ddns_enable_option_fqdn flag of
+a DHCP IPv6 Network object. This method controls whether the FQDN
+option sent by the client is to be used, or if the server can
+automatically generate the FQDN.
+This setting overrides the upper-level settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ddns_enable_option_fqdn is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-ddns-enable-option-fqdn">use_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ddns_enable_option_fqdn Examples
+
+<div class="field-examples" data-field-example="field-ddns-enable-option-fqdn">
+
+Request body example:
+
+```json
+{
+  "ddns_enable_option_fqdn": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "ddns_enable_option_fqdn": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-generate-hostname">
+<span id="ddns-generate-hostname"></span><span id="ipv6networktemplate-ddns-generate-hostname"></span><span id="ipv6networktemplate.ddns_generate_hostname"></span>
+
+<h3 id="field-ddns-generate-hostname"><code>ddns_generate_hostname</code></h3>
+
+<p>If this field is set to True, the DHCP server generates a hostname
+and updates DNS with it when the DHCP client request
+does not contain a hostname.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ddns_generate_hostname is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-ddns-generate-hostname">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ddns_generate_hostname Examples
+
+<div class="field-examples" data-field-example="field-ddns-generate-hostname">
+
+Request body example:
+
+```json
+{
+  "ddns_generate_hostname": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "ddns_generate_hostname": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-server-always-updates">
+<span id="ddns-server-always-updates"></span><span id="ipv6networktemplate-ddns-server-always-updates"></span><span id="ipv6networktemplate.ddns_server_always_updates"></span>
+
+<h3 id="field-ddns-server-always-updates"><code>ddns_server_always_updates</code></h3>
+
+<p>This field controls whether the DHCP server is allowed to update DNS,
+regardless of the DHCP client requests.
+Note that changes for this field take effect only if
+ddns_enable_option_fqdn is True.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_server_always_updates Examples
+
+<div class="field-examples" data-field-example="field-ddns-server-always-updates">
+
+Request body example:
+
+```json
+{
+  "ddns_server_always_updates": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "ddns_server_always_updates": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-ttl">
+<span id="ddns-ttl"></span><span id="ipv6networktemplate-ddns-ttl"></span><span id="ipv6networktemplate.ddns_ttl"></span>
+
+<h3 id="field-ddns-ttl"><code>ddns_ttl</code></h3>
+
+<p>The DNS update Time to Live (TTL) value of a DHCP network object.</p>
+<p>The TTL is a <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds,
+for which the update is cached. Zero indicates that the update is not
+cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 0 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>0</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ddns_ttl is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-ddns-ttl">use_ddns_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ddns_ttl Examples
+
+<div class="field-examples" data-field-example="field-ddns-ttl">
+
+Request body example:
+
+```json
+{
+  "ddns_ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "ddns_ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-delegated-member">
+<span id="delegated-member"></span><span id="ipv6networktemplate-delegated-member"></span><span id="ipv6networktemplate.delegated_member"></span>
+
+<h3 id="field-delegated-member"><code>delegated_member</code></h3>
+
+<p>Reference the Cloud Platform Appliance to which authority of the object
+should be delegated when the object is created using the template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid member serving DHCP struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### delegated_member Examples
+
+<div class="field-examples" data-field-example="field-delegated-member">
+
+Request body example:
+
+```json
+{
+  "delegated_member": {"value":"<delegated_member>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "delegated_member": {"value":"<delegated_member>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-domain-name">
+<span id="domain-name"></span><span id="ipv6networktemplate-domain-name"></span><span id="ipv6networktemplate.domain_name"></span>
+
+<h3 id="field-domain-name"><code>domain_name</code></h3>
+
+<p>Use this method to set or retrieve the domain_name
+value of a DHCP IPv6 Network object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>domain_name is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-domain-name">use_domain_name</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### domain_name Examples
+
+<div class="field-examples" data-field-example="field-domain-name">
+
+Request body example:
+
+```json
+{
+  "domain_name": "<domain_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "domain_name": "<domain_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-domain-name-servers">
+<span id="domain-name-servers"></span><span id="ipv6networktemplate-domain-name-servers"></span><span id="ipv6networktemplate.domain_name_servers"></span>
+
+<h3 id="field-domain-name-servers"><code>domain_name_servers</code></h3>
+
+<p>Use this method to set or retrieve the dynamic DNS updates flag
+of a DHCP IPv6 Network object. The DHCP server can send DDNS updates to
+DNS servers in the same Grid and to external DNS servers.
+This setting overrides the member level settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is supported only if you use JSON to access the WAPI. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>domain_name_servers is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### domain_name_servers Examples
+
+<div class="field-examples" data-field-example="field-domain-name-servers">
+
+Request body example:
+
+```json
+{
+  "domain_name_servers": ["<domain_name_servers>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "domain_name_servers": ["<domain_name_servers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-ddns">
+<span id="enable-ddns"></span><span id="ipv6networktemplate-enable-ddns"></span><span id="ipv6networktemplate.enable_ddns"></span>
+
+<h3 id="field-enable-ddns"><code>enable_ddns</code></h3>
+
+<p>The dynamic DNS updates flag of a DHCP IPv6 network object.
+If set to True, the DHCP server sends DDNS updates to DNS servers in
+the same Grid, and to external DNS servers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>enable_ddns is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-enable-ddns">use_enable_ddns</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### enable_ddns Examples
+
+<div class="field-examples" data-field-example="field-enable-ddns">
+
+Request body example:
+
+```json
+{
+  "enable_ddns": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "enable_ddns": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="ipv6networktemplate-extattrs"></span><span id="ipv6networktemplate.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6networktemplate?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-fixed-address-templates">
+<span id="fixed-address-templates"></span><span id="ipv6networktemplate-fixed-address-templates"></span><span id="ipv6networktemplate.fixed_address_templates"></span>
+
+<h3 id="field-fixed-address-templates"><code>fixed_address_templates</code></h3>
+
+<p>The list of IPv6 fixed address templates assigned to this IPv6 network
+template object. When you create an IPv6 network based on an
+IPv6 network template object that contains IPv6 fixed address templates,
+the IPv6 fixed addresses are created based on the associated
+IPv6 fixed address templates.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### fixed_address_templates Examples
+
+<div class="field-examples" data-field-example="field-fixed-address-templates">
+
+Request body example:
+
+```json
+{
+  "fixed_address_templates": ["<fixed_address_templates>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "fixed_address_templates": ["<fixed_address_templates>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv6prefix">
+<span id="ipv6prefix"></span><span id="ipv6networktemplate-ipv6prefix"></span><span id="ipv6networktemplate.ipv6prefix"></span>
+
+<h3 id="field-ipv6prefix"><code>ipv6prefix</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> prefix of the DHCP IPv6 network.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### ipv6prefix Examples
+
+<div class="field-examples" data-field-example="field-ipv6prefix">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6networktemplate?ipv6prefix=%3Cipv6prefix%3E
+```
+
+Request body example:
+
+```json
+{
+  "ipv6prefix": "2001:db8::10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "ipv6prefix": "2001:db8::10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-logic-filter-rules">
+<span id="logic-filter-rules"></span><span id="ipv6networktemplate-logic-filter-rules"></span><span id="ipv6networktemplate.logic_filter_rules"></span>
+
+<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code></h3>
+
+<p>This field contains the logic filters to be applied on this IPv6 network
+template.</p>
+<p>This list corresponds to the match rules that are written to the DHCPv6
+configuration file.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Logic Filter rule struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>logic_filter_rules is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### logic_filter_rules Examples
+
+<div class="field-examples" data-field-example="field-logic-filter-rules">
+
+Request body example:
+
+```json
+{
+  "logic_filter_rules": ["<logic_filter_rules>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "logic_filter_rules": ["<logic_filter_rules>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-members">
+<span id="members"></span><span id="ipv6networktemplate-members"></span><span id="ipv6networktemplate.members"></span>
+
+<h3 id="field-members"><code>members</code></h3>
+
+<p>A list of members that serve DHCP for the network.</p>
+<p>All members in the array must be of the same type.
+The struct type must be indicated in each element, by
+setting the “_struct” member to the struct type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Grid member serving DHCP struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### members Examples
+
+<div class="field-examples" data-field-example="field-members">
+
+Request body example:
+
+```json
+{
+  "members": ["<members>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "members": ["<members>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="ipv6networktemplate-name"></span><span id="ipv6networktemplate.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of this IPv6 network template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6networktemplate?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-options">
+<span id="options"></span><span id="ipv6networktemplate-options"></span><span id="ipv6networktemplate.options"></span>
+
+<h3 id="field-options"><code>options</code></h3>
+
+<p>An array of <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> structs
+that lists the DHCP options associated with the object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DHCP option struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+&#39;num&#39;: 51,
+&#39;use_option&#39;: False,
+&#39;value&#39;: &#39;43200&#39;,
+&#39;vendor_class&#39;: &#39;DHCP&#39;}]
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>options is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-options">use_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### options Examples
+
+<div class="field-examples" data-field-example="field-options">
+
+Request body example:
+
+```json
+{
+  "options": ["<options>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "options": ["<options>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-preferred-lifetime">
+<span id="preferred-lifetime"></span><span id="ipv6networktemplate-preferred-lifetime"></span><span id="ipv6networktemplate.preferred_lifetime"></span>
+
+<h3 id="field-preferred-lifetime"><code>preferred_lifetime</code></h3>
+
+<p>Use this method to set or retrieve the preferred lifetime
+value of a DHCP IPv6 Network object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 27000 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>27000</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>preferred_lifetime is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### preferred_lifetime Examples
+
+<div class="field-examples" data-field-example="field-preferred-lifetime">
+
+Request body example:
+
+```json
+{
+  "preferred_lifetime": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "preferred_lifetime": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-range-templates">
+<span id="range-templates"></span><span id="ipv6networktemplate-range-templates"></span><span id="ipv6networktemplate.range_templates"></span>
+
+<h3 id="field-range-templates"><code>range_templates</code></h3>
+
+<p>The list of IPv6 address range templates assigned to this IPv6 network
+template object. When you create an IPv6 network based on
+an IPv6 network template object that contains IPv6 range templates,
+the IPv6 address ranges are created based on the associated
+IPv6 address range templates.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### range_templates Examples
+
+<div class="field-examples" data-field-example="field-range-templates">
+
+Request body example:
+
+```json
+{
+  "range_templates": ["<range_templates>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "range_templates": ["<range_templates>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-recycle-leases">
+<span id="recycle-leases"></span><span id="ipv6networktemplate-recycle-leases"></span><span id="ipv6networktemplate.recycle_leases"></span>
+
+<h3 id="field-recycle-leases"><code>recycle_leases</code></h3>
+
+<p>If the field is set to True, the leases are kept in the Recycle Bin
+until one week after expiration. Otherwise, the leases are permanently
+deleted.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>recycle_leases is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-recycle-leases">use_recycle_leases</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### recycle_leases Examples
+
+<div class="field-examples" data-field-example="field-recycle-leases">
+
+Request body example:
+
+```json
+{
+  "recycle_leases": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "recycle_leases": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rir">
+<span id="rir"></span><span id="ipv6networktemplate-rir"></span><span id="ipv6networktemplate.rir"></span>
+
+<h3 id="field-rir"><code>rir</code></h3>
+
+<p>The registry (RIR) that allocated the IPv6 network address space.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: NONE RIPE |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rir cannot be updated.</p>
+<p>rir cannot be written.</p></div>
+
+#### rir Examples
+
+<div class="field-examples" data-field-example="field-rir">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6networktemplate?rir=%3Crir%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "rir": "<rir>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rir-organization">
+<span id="rir-organization"></span><span id="ipv6networktemplate-rir-organization"></span><span id="ipv6networktemplate.rir_organization"></span>
+
+<h3 id="field-rir-organization"><code>rir_organization</code></h3>
+
+<p>The RIR organization associated with the IPv6 network.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### rir_organization Examples
+
+<div class="field-examples" data-field-example="field-rir-organization">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6networktemplate?rir_organization=%3Crir_organization%3E
+```
+
+Request body example:
+
+```json
+{
+  "rir_organization": "<rir_organization>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "rir_organization": "<rir_organization>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rir-registration-action">
+<span id="rir-registration-action"></span><span id="ipv6networktemplate-rir-registration-action"></span><span id="ipv6networktemplate.rir_registration_action"></span>
+
+<h3 id="field-rir-registration-action"><code>rir_registration_action</code></h3>
+
+<p>The action for the RIR registration.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CREATE NONE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NONE |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NONE</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rir_registration_action Examples
+
+<div class="field-examples" data-field-example="field-rir-registration-action">
+
+Request body example:
+
+```json
+{
+  "rir_registration_action": "<rir_registration_action>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "rir_registration_action": "<rir_registration_action>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rir-registration-status">
+<span id="rir-registration-status"></span><span id="ipv6networktemplate-rir-registration-status"></span><span id="ipv6networktemplate.rir_registration_status"></span>
+
+<h3 id="field-rir-registration-status"><code>rir_registration_status</code></h3>
+
+<p>The registration status of the IPv6 network in RIR.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: NOT_REGISTERED REGISTERED |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | NOT_REGISTERED |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>NOT_REGISTERED</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rir_registration_status Examples
+
+<div class="field-examples" data-field-example="field-rir-registration-status">
+
+Request body example:
+
+```json
+{
+  "rir_registration_status": "<rir_registration_status>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "rir_registration_status": "<rir_registration_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-send-rir-request">
+<span id="send-rir-request"></span><span id="ipv6networktemplate-send-rir-request"></span><span id="ipv6networktemplate.send_rir_request"></span>
+
+<h3 id="field-send-rir-request"><code>send_rir_request</code></h3>
+
+<p>Determines whether to send the RIR registration request.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### send_rir_request Examples
+
+<div class="field-examples" data-field-example="field-send-rir-request">
+
+Request body example:
+
+```json
+{
+  "send_rir_request": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "send_rir_request": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-update-dns-on-lease-renewal">
+<span id="update-dns-on-lease-renewal"></span><span id="ipv6networktemplate-update-dns-on-lease-renewal"></span><span id="ipv6networktemplate.update_dns_on_lease_renewal"></span>
+
+<h3 id="field-update-dns-on-lease-renewal"><code>update_dns_on_lease_renewal</code></h3>
+
+<p>This field controls whether the DHCP server updates DNS when a DHCP
+lease is renewed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>update_dns_on_lease_renewal is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-update-dns-on-lease-renewal">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### update_dns_on_lease_renewal Examples
+
+<div class="field-examples" data-field-example="field-update-dns-on-lease-renewal">
+
+Request body example:
+
+```json
+{
+  "update_dns_on_lease_renewal": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "update_dns_on_lease_renewal": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ddns-domainname">
+<span id="use-ddns-domainname"></span><span id="ipv6networktemplate-use-ddns-domainname"></span><span id="ipv6networktemplate.use_ddns_domainname"></span>
+
+<h3 id="field-use-ddns-domainname"><code>use_ddns_domainname</code></h3>
+
+<p>Use flag for: ddns_domainname</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ddns_domainname Examples
+
+<div class="field-examples" data-field-example="field-use-ddns-domainname">
+
+Request body example:
+
+```json
+{
+  "use_ddns_domainname": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_ddns_domainname": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ddns-enable-option-fqdn">
+<span id="use-ddns-enable-option-fqdn"></span><span id="ipv6networktemplate-use-ddns-enable-option-fqdn"></span><span id="ipv6networktemplate.use_ddns_enable_option_fqdn"></span>
+
+<h3 id="field-use-ddns-enable-option-fqdn"><code>use_ddns_enable_option_fqdn</code></h3>
+
+<p>Use flag for: ddns_enable_option_fqdn</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ddns_enable_option_fqdn Examples
+
+<div class="field-examples" data-field-example="field-use-ddns-enable-option-fqdn">
+
+Request body example:
+
+```json
+{
+  "use_ddns_enable_option_fqdn": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_ddns_enable_option_fqdn": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ddns-generate-hostname">
+<span id="use-ddns-generate-hostname"></span><span id="ipv6networktemplate-use-ddns-generate-hostname"></span><span id="ipv6networktemplate.use_ddns_generate_hostname"></span>
+
+<h3 id="field-use-ddns-generate-hostname"><code>use_ddns_generate_hostname</code></h3>
+
+<p>Use flag for: ddns_generate_hostname</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ddns_generate_hostname Examples
+
+<div class="field-examples" data-field-example="field-use-ddns-generate-hostname">
+
+Request body example:
+
+```json
+{
+  "use_ddns_generate_hostname": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_ddns_generate_hostname": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ddns-ttl">
+<span id="use-ddns-ttl"></span><span id="ipv6networktemplate-use-ddns-ttl"></span><span id="ipv6networktemplate.use_ddns_ttl"></span>
+
+<h3 id="field-use-ddns-ttl"><code>use_ddns_ttl</code></h3>
+
+<p>Use flag for: ddns_ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ddns_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ddns-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ddns_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_ddns_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-domain-name">
+<span id="use-domain-name"></span><span id="ipv6networktemplate-use-domain-name"></span><span id="ipv6networktemplate.use_domain_name"></span>
+
+<h3 id="field-use-domain-name"><code>use_domain_name</code></h3>
+
+<p>Use flag for: domain_name</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_domain_name Examples
+
+<div class="field-examples" data-field-example="field-use-domain-name">
+
+Request body example:
+
+```json
+{
+  "use_domain_name": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_domain_name": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-domain-name-servers">
+<span id="use-domain-name-servers"></span><span id="ipv6networktemplate-use-domain-name-servers"></span><span id="ipv6networktemplate.use_domain_name_servers"></span>
+
+<h3 id="field-use-domain-name-servers"><code>use_domain_name_servers</code></h3>
+
+<p>Use flag for: domain_name_servers</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_domain_name_servers Examples
+
+<div class="field-examples" data-field-example="field-use-domain-name-servers">
+
+Request body example:
+
+```json
+{
+  "use_domain_name_servers": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_domain_name_servers": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-enable-ddns">
+<span id="use-enable-ddns"></span><span id="ipv6networktemplate-use-enable-ddns"></span><span id="ipv6networktemplate.use_enable_ddns"></span>
+
+<h3 id="field-use-enable-ddns"><code>use_enable_ddns</code></h3>
+
+<p>Use flag for: enable_ddns</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_enable_ddns Examples
+
+<div class="field-examples" data-field-example="field-use-enable-ddns">
+
+Request body example:
+
+```json
+{
+  "use_enable_ddns": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_enable_ddns": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-logic-filter-rules">
+<span id="use-logic-filter-rules"></span><span id="ipv6networktemplate-use-logic-filter-rules"></span><span id="ipv6networktemplate.use_logic_filter_rules"></span>
+
+<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code></h3>
+
+<p>Use flag for: logic_filter_rules</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_logic_filter_rules Examples
+
+<div class="field-examples" data-field-example="field-use-logic-filter-rules">
+
+Request body example:
+
+```json
+{
+  "use_logic_filter_rules": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_logic_filter_rules": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-options">
+<span id="use-options"></span><span id="ipv6networktemplate-use-options"></span><span id="ipv6networktemplate.use_options"></span>
+
+<h3 id="field-use-options"><code>use_options</code></h3>
+
+<p>Use flag for: options</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_options Examples
+
+<div class="field-examples" data-field-example="field-use-options">
+
+Request body example:
+
+```json
+{
+  "use_options": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_options": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-preferred-lifetime">
+<span id="use-preferred-lifetime"></span><span id="ipv6networktemplate-use-preferred-lifetime"></span><span id="ipv6networktemplate.use_preferred_lifetime"></span>
+
+<h3 id="field-use-preferred-lifetime"><code>use_preferred_lifetime</code></h3>
+
+<p>Use flag for: preferred_lifetime</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_preferred_lifetime Examples
+
+<div class="field-examples" data-field-example="field-use-preferred-lifetime">
+
+Request body example:
+
+```json
+{
+  "use_preferred_lifetime": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_preferred_lifetime": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-recycle-leases">
+<span id="use-recycle-leases"></span><span id="ipv6networktemplate-use-recycle-leases"></span><span id="ipv6networktemplate.use_recycle_leases"></span>
+
+<h3 id="field-use-recycle-leases"><code>use_recycle_leases</code></h3>
+
+<p>Use flag for: recycle_leases</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_recycle_leases Examples
+
+<div class="field-examples" data-field-example="field-use-recycle-leases">
+
+Request body example:
+
+```json
+{
+  "use_recycle_leases": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_recycle_leases": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-update-dns-on-lease-renewal">
+<span id="use-update-dns-on-lease-renewal"></span><span id="ipv6networktemplate-use-update-dns-on-lease-renewal"></span><span id="ipv6networktemplate.use_update_dns_on_lease_renewal"></span>
+
+<h3 id="field-use-update-dns-on-lease-renewal"><code>use_update_dns_on_lease_renewal</code></h3>
+
+<p>Use flag for: update_dns_on_lease_renewal</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_update_dns_on_lease_renewal Examples
+
+<div class="field-examples" data-field-example="field-use-update-dns-on-lease-renewal">
+
+Request body example:
+
+```json
+{
+  "use_update_dns_on_lease_renewal": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_update_dns_on_lease_renewal": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-valid-lifetime">
+<span id="use-valid-lifetime"></span><span id="ipv6networktemplate-use-valid-lifetime"></span><span id="ipv6networktemplate.use_valid_lifetime"></span>
+
+<h3 id="field-use-valid-lifetime"><code>use_valid_lifetime</code></h3>
+
+<p>Use flag for: valid_lifetime</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_valid_lifetime Examples
+
+<div class="field-examples" data-field-example="field-use-valid-lifetime">
+
+Request body example:
+
+```json
+{
+  "use_valid_lifetime": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "use_valid_lifetime": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-valid-lifetime">
+<span id="valid-lifetime"></span><span id="ipv6networktemplate-valid-lifetime"></span><span id="ipv6networktemplate.valid_lifetime"></span>
+
+<h3 id="field-valid-lifetime"><code>valid_lifetime</code></h3>
+
+<p>Use this method to set or retrieve the valid lifetime
+value of a DHCP IPv6 Network object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 43200 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>43200</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>valid_lifetime is associated with the field <a href="/reference/objects/ipv6networktemplate/#ipv6networktemplate-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### valid_lifetime Examples
+
+<div class="field-examples" data-field-example="field-valid-lifetime">
+
+Request body example:
+
+```json
+{
+  "valid_lifetime": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6networktemplate/<object-reference>",
+  "valid_lifetime": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-195-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-195-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-195-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-195-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-195-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-195-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-276-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-276-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-276-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-276-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-276-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-276-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-195-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-curl-tab" data-language="curl">
+<div id="tabs-276-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -52,11 +2551,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6networktemplate?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6networktemplate?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-195-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-python-tab" data-language="python">
+<div id="tabs-276-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-python-tab" data-language="python">
 
 ```python
 import os
@@ -67,7 +2566,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/ipv6networktemplate"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -81,7 +2580,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-195-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-bash-tab" data-language="bash">
+<div id="tabs-276-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -94,13 +2593,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6networktemplate?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6networktemplate?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-195-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-195-powershell-tab" data-language="powershell">
+<div id="tabs-276-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-276-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -108,7 +2607,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/ipv6networktemplate?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/ipv6networktemplate?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -122,16 +2621,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-196-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-196-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-196-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-196-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-196-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-196-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-196-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-196-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-277-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-277-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-277-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-277-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-277-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-277-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-196-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-196-curl-tab" data-language="curl">
+<div id="tabs-277-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -144,7 +2643,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-196-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-196-python-tab" data-language="python">
+<div id="tabs-277-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +2665,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-196-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-196-bash-tab" data-language="bash">
+<div id="tabs-277-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +2682,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-196-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-196-powershell-tab" data-language="powershell">
+<div id="tabs-277-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-277-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -203,15 +2702,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-278-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-278-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-278-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-278-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-278-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-278-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allow_any_netmask": true,   "auto_create_reversezone": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-278-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "allow_any_netmask": True,
+  "auto_create_reversezone": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-278-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "allow_any_netmask": true,   "auto_create_reversezone": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-278-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "allow_any_netmask": true,
+  "auto_create_reversezone": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "ipv6networktemplate/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "allow_any_netmask": true
   }
 ]
 ```
@@ -232,860 +2803,19 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="ipv6networktemplate-dhcp-ipv6-network-template-object">
-
+<h1>ipv6networktemplate : DHCP IPv6 network template object.</h1>
 <p>The IPv6 network template used to create IPv6 networks in a quick and
 consistent way.
 IPv6 networks created from an IPv6 network template inherit all the properties
 defined in the IPv6 network template, except for the comment and CIDR that
 can be defined in the IPv6 network.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to ipv6networktemplate are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a IPv6 network template object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of the IPv6 network template</p></li>
-</ul>
-</blockquote>
-<p>Example: ipv6networktemplate/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>cidr</p></td>
-<td><p>Field cidr is required if allow_any_netmask is False.</p></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="allow-any-netmask">
-<h3>allow_any_netmask</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.allow_any_netmask">
-allow_any_netmask</dt>
-<dd></dd></dl>
 
-<p>This flag controls whether the template allows any netmask.
-You must specify a netmask when creating a network using this template.
-If you set this parameter to False, you must specify the “cidr” field
-for the network template object.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="auto-create-reversezone">
-<h3>auto_create_reversezone</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.auto_create_reversezone">
-auto_create_reversezone</dt>
-<dd></dd></dl>
 
-<p>This flag controls whether reverse zones are automatically created
-when the network is added.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="cidr">
-<h3>cidr</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.cidr">
-cidr</dt>
-<dd></dd></dl>
 
-<p>The CIDR of the network in <a href="/reference/glossary/">CIDR</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>Field cidr is required if allow_any_netmask is False.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="cloud-api-compatible">
-<h3>cloud_api_compatible</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.cloud_api_compatible">
-cloud_api_compatible</dt>
-<dd></dd></dl>
-
-<p>This flag controls whether this template can be used to create
-network objects in a cloud-computing deployment.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.comment">
-comment</dt>
-<dd></dd></dl>
-
-<p>Comment for the network; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="ddns-domainname">
-<h3>ddns_domainname</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_domainname">
-ddns_domainname</dt>
-<dd></dd></dl>
-
-<p>The dynamic DNS domain name the appliance uses specifically for
-DDNS updates for this network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_domainname is associated with the field <a href="#legacy-link">use_ddns_domainname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ddns-enable-option-fqdn">
-<h3>ddns_enable_option_fqdn</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_enable_option_fqdn">
-ddns_enable_option_fqdn</dt>
-<dd></dd></dl>
-
-<p>Use this method to set or retrieve the ddns_enable_option_fqdn flag of
-a DHCP IPv6 Network object. This method controls whether the FQDN
-option sent by the client is to be used, or if the server can
-automatically generate the FQDN.
-This setting overrides the upper-level settings.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_enable_option_fqdn is associated with the field <a href="#legacy-link">use_ddns_enable_option_fqdn</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ddns-generate-hostname">
-<h3>ddns_generate_hostname</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_generate_hostname">
-ddns_generate_hostname</dt>
-<dd></dd></dl>
-
-<p>If this field is set to True, the DHCP server generates a hostname
-and updates DNS with it when the DHCP client request
-does not contain a hostname.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_generate_hostname is associated with the field <a href="#legacy-link">use_ddns_generate_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="ddns-server-always-updates">
-<h3>ddns_server_always_updates</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_server_always_updates">
-ddns_server_always_updates</dt>
-<dd></dd></dl>
-
-<p>This field controls whether the DHCP server is allowed to update DNS,
-regardless of the DHCP client requests.
-Note that changes for this field take effect only if
-ddns_enable_option_fqdn is True.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ddns-ttl">
-<h3>ddns_ttl</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ddns_ttl">
-ddns_ttl</dt>
-<dd></dd></dl>
-
-<p>The DNS update Time to Live (TTL) value of a DHCP network object.</p>
-<p>The TTL is a <a href="/reference/glossary/">32-bit unsigned integer</a> that represents the duration, in seconds,
-for which the update is cached. Zero indicates that the update is not
-cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ddns_ttl is associated with the field <a href="#legacy-link">use_ddns_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="delegated-member">
-<h3>delegated_member</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.delegated_member">
-delegated_member</dt>
-<dd></dd></dl>
-
-<p>Reference the Cloud Platform Appliance to which authority of the object
-should be delegated when the object is created using the template.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid member serving DHCP</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="domain-name">
-<h3>domain_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.domain_name">
-domain_name</dt>
-<dd></dd></dl>
-
-<p>Use this method to set or retrieve the domain_name
-value of a DHCP IPv6 Network object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>domain_name is associated with the field <a href="#legacy-link">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="domain-name-servers">
-<h3>domain_name_servers</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.domain_name_servers">
-domain_name_servers</dt>
-<dd></dd></dl>
-
-<p>Use this method to set or retrieve the dynamic DNS updates flag
-of a DHCP IPv6 Network object. The DHCP server can send DDNS updates to
-DNS servers in the same Grid and to external DNS servers.
-This setting overrides the member level settings.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object that adds or removes the specified value(s) to the list. An error will be returned if you add already existing value(s) or if you remove non-existent values(s). Note that this is  supported only if you use JSON to access the WAPI.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#legacy-link">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="enable-ddns">
-<h3>enable_ddns</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.enable_ddns">
-enable_ddns</dt>
-<dd></dd></dl>
-
-<p>The dynamic DNS updates flag of a DHCP IPv6 network object.
-If set to True, the DHCP server sends DDNS updates to DNS servers in
-the same Grid, and to external DNS servers.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>enable_ddns is associated with the field <a href="#legacy-link">use_enable_ddns</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="fixed-address-templates">
-<h3>fixed_address_templates</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.fixed_address_templates">
-fixed_address_templates</dt>
-<dd></dd></dl>
-
-<p>The list of IPv6 fixed address templates assigned to this IPv6 network
-template object. When you create an IPv6 network based on an
-IPv6 network template object that contains IPv6 fixed address templates,
-the IPv6 fixed addresses are created based on the associated
-IPv6 fixed address templates.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ipv6prefix">
-<h3>ipv6prefix</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.ipv6prefix">
-ipv6prefix</dt>
-<dd></dd></dl>
-
-<p>The <a href="/reference/glossary/">IPv6 Address</a> prefix of the DHCP IPv6 network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="logic-filter-rules">
-<h3>logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.logic_filter_rules">
-logic_filter_rules</dt>
-<dd></dd></dl>
-
-<p>This field contains the logic filters to be applied on this IPv6 network
-template.</p>
-<p>This list corresponds to the match rules that are written to the DHCPv6
-configuration file.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Logic Filter rule</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="members">
-<h3>members</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.members">
-members</dt>
-<dd></dd></dl>
-
-<p>A list of members that serve DHCP for the network.</p>
-<p>All members in the array must be of the same type.
-The struct type must be indicated in each element, by
-setting the “_struct” member to the struct type.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Grid member serving DHCP</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of this IPv6 network template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="options">
-<h3>options</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.options">
-options</dt>
-<dd></dd></dl>
-
-<p>An array of <a href="/reference/structs/">DHCP option</a> structs
-that lists the DHCP options associated with the object.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DHCP option</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
-&#39;num&#39;: 51,
-&#39;use_option&#39;: False,
-&#39;value&#39;: &#39;43200&#39;,
-&#39;vendor_class&#39;: &#39;DHCP&#39;}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="preferred-lifetime">
-<h3>preferred_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.preferred_lifetime">
-preferred_lifetime</dt>
-<dd></dd></dl>
-
-<p>Use this method to set or retrieve the preferred lifetime
-value of a DHCP IPv6 Network object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>27000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="range-templates">
-<h3>range_templates</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.range_templates">
-range_templates</dt>
-<dd></dd></dl>
-
-<p>The list of IPv6 address range templates assigned to this IPv6 network
-template object. When you create an IPv6 network based on
-an IPv6 network template object that contains IPv6 range templates,
-the IPv6 address ranges are created based on the associated
-IPv6 address range templates.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="recycle-leases">
-<h3>recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.recycle_leases">
-recycle_leases</dt>
-<dd></dd></dl>
-
-<p>If the field is set to True, the leases are kept in the Recycle Bin
-until one week after expiration. Otherwise, the leases are permanently
-deleted.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>recycle_leases is associated with the field <a href="#legacy-link">use_recycle_leases</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="rir">
-<h3>rir</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.rir">
-rir</dt>
-<dd></dd></dl>
-
-<p>The registry (RIR) that allocated the IPv6 network address space.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NONE</p></li>
-<li><p>RIPE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The rir cannot be updated.</p>
-<p>rir cannot be written.</p>
-</section>
-<section id="rir-organization">
-<h3>rir_organization</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.rir_organization">
-rir_organization</dt>
-<dd></dd></dl>
-
-<p>The RIR organization associated with the IPv6 network.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="rir-registration-action">
-<h3>rir_registration_action</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.rir_registration_action">
-rir_registration_action</dt>
-<dd></dd></dl>
-
-<p>The action for the RIR registration.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CREATE</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NONE</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="rir-registration-status">
-<h3>rir_registration_status</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.rir_registration_status">
-rir_registration_status</dt>
-<dd></dd></dl>
-
-<p>The registration status of the IPv6 network in RIR.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NOT_REGISTERED</p></li>
-<li><p>REGISTERED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>NOT_REGISTERED</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="send-rir-request">
-<h3>send_rir_request</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.send_rir_request">
-send_rir_request</dt>
-<dd></dd></dl>
-
-<p>Determines whether to send the RIR registration request.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="update-dns-on-lease-renewal">
-<h3>update_dns_on_lease_renewal</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.update_dns_on_lease_renewal">
-update_dns_on_lease_renewal</dt>
-<dd></dd></dl>
-
-<p>This field controls whether the DHCP server updates DNS when a DHCP
-lease is renewed.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>update_dns_on_lease_renewal is associated with the field <a href="#legacy-link">use_update_dns_on_lease_renewal</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-ddns-domainname">
-<h3>use_ddns_domainname</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_ddns_domainname">
-use_ddns_domainname</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ddns_domainname</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-enable-option-fqdn">
-<h3>use_ddns_enable_option_fqdn</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_ddns_enable_option_fqdn">
-use_ddns_enable_option_fqdn</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ddns_enable_option_fqdn</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-generate-hostname">
-<h3>use_ddns_generate_hostname</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_ddns_generate_hostname">
-use_ddns_generate_hostname</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ddns_generate_hostname</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ddns-ttl">
-<h3>use_ddns_ttl</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_ddns_ttl">
-use_ddns_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ddns_ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-domain-name">
-<h3>use_domain_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_domain_name">
-use_domain_name</dt>
-<dd></dd></dl>
-
-<p>Use flag for: domain_name</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-domain-name-servers">
-<h3>use_domain_name_servers</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_domain_name_servers">
-use_domain_name_servers</dt>
-<dd></dd></dl>
-
-<p>Use flag for: domain_name_servers</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-enable-ddns">
-<h3>use_enable_ddns</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_enable_ddns">
-use_enable_ddns</dt>
-<dd></dd></dl>
-
-<p>Use flag for: enable_ddns</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-logic-filter-rules">
-<h3>use_logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_logic_filter_rules">
-use_logic_filter_rules</dt>
-<dd></dd></dl>
-
-<p>Use flag for: logic_filter_rules</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-options">
-<h3>use_options</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_options">
-use_options</dt>
-<dd></dd></dl>
-
-<p>Use flag for: options</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-preferred-lifetime">
-<h3>use_preferred_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_preferred_lifetime">
-use_preferred_lifetime</dt>
-<dd></dd></dl>
-
-<p>Use flag for: preferred_lifetime</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-recycle-leases">
-<h3>use_recycle_leases</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_recycle_leases">
-use_recycle_leases</dt>
-<dd></dd></dl>
-
-<p>Use flag for: recycle_leases</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-update-dns-on-lease-renewal">
-<h3>use_update_dns_on_lease_renewal</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_update_dns_on_lease_renewal">
-use_update_dns_on_lease_renewal</dt>
-<dd></dd></dl>
-
-<p>Use flag for: update_dns_on_lease_renewal</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-valid-lifetime">
-<h3>use_valid_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.use_valid_lifetime">
-use_valid_lifetime</dt>
-<dd></dd></dl>
-
-<p>Use flag for: valid_lifetime</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="valid-lifetime">
-<h3>valid_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6networktemplate.valid_lifetime">
-valid_lifetime</dt>
-<dd></dd></dl>
-
-<p>Use this method to set or retrieve the valid lifetime
-value of a DHCP IPv6 Network object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>43200</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -1418,5 +3148,4 @@ value of a DHCP IPv6 Network object.</p>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>

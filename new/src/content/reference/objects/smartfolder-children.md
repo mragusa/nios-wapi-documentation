@@ -8,19 +8,19 @@ sourcePath: "objects/smartfolder.children.html"
 permalink: "/reference/objects/smartfolder-children/index.html"
 ---
 
+<span id="module-smartfolder:children"></span><span id="smartfolder-children-smart-folder-children-object"></span>
+
 ## Purpose
 
 The Smart Folder children object is used to read the objects that are associated with either a Smart Folder (global or personal) or a set of queries that users can make without saving a Smart Folder object on the appliance.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/smartfolder:children` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/smartfolder:children` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/smartfolder:children` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,372 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to smartfolder:children are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the Smart Folder object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The ‘children’ string</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>smartfolder:children/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:children</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`resource`](#field-resource) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`value`](#field-value) | A/An Smart Folder query item value structure struct. | Optional/conditional | Yes | No | No |
+| [`value_type`](#field-value-type) | String. Valid values are: BOOLEAN DATE EMAIL ENUM INTEGER OBJTYPE STRING URL | Optional/conditional | Yes | No | No |
+| [`group_by_values`](#field-group-by-values) | A/An Smart Folder group by value structure struct array. | Search-only | No | No | Yes |
+| [`group_bys`](#field-group-bys) | A/An Smart Folder group by structure struct array. | Search-only | No | No | Yes |
+| [`query_items`](#field-query-items) | A/An Smart Folder query item structure struct array. | Search-only | No | No | Yes |
+| [`smart_folder`](#field-smart-folder) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-resource">
+<span id="resource"></span><span id="smartfolder-children-resource"></span><span id="smartfolder:children.resource"></span>
+
+<h3 id="field-resource"><code>resource</code></h3>
+
+<p>The object retuned by the Smart Folder query.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The resource is part of the base object.</p>
+<p>The resource cannot be updated.</p>
+<p>resource cannot be written.</p></div>
+
+#### resource Examples
+
+<div class="field-examples" data-field-example="field-resource">
+
+Response field example:
+
+```json
+{
+  "_ref": "smartfolder:children/<object-reference>",
+  "resource": "<resource>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-value">
+<span id="value"></span><span id="smartfolder-children-value"></span><span id="smartfolder:children.value"></span>
+
+<h3 id="field-value"><code>value</code></h3>
+
+<p>The value returned by the Smart Folder query.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Smart Folder query item value structure struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The value is part of the base object.</p>
+<p>The value cannot be updated.</p>
+<p>value cannot be written.</p></div>
+
+#### value Examples
+
+<div class="field-examples" data-field-example="field-value">
+
+Response field example:
+
+```json
+{
+  "_ref": "smartfolder:children/<object-reference>",
+  "value": {"value":"<value>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-value-type">
+<span id="value-type"></span><span id="smartfolder-children-value-type"></span><span id="smartfolder:children.value_type"></span>
+
+<h3 id="field-value-type"><code>value_type</code></h3>
+
+<p>The type of the returned value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: BOOLEAN DATE EMAIL ENUM INTEGER OBJTYPE STRING URL |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The value_type is part of the base object.</p>
+<p>The value_type cannot be updated.</p>
+<p>value_type cannot be written.</p></div>
+
+#### value_type Examples
+
+<div class="field-examples" data-field-example="field-value-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "smartfolder:children/<object-reference>",
+  "value_type": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-group-by-values">
+<span id="group-by-values"></span><span id="smartfolder-children-group-by-values"></span><span id="smartfolder:children.group_by_values"></span>
+
+<h3 id="field-group-by-values"><code>group_by_values</code></h3>
+
+<p>The Smart Folder query values groupping information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Smart Folder group by value structure struct array. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>group_by_values is a search-only field.</p></div>
+
+#### group_by_values Examples
+
+<div class="field-examples" data-field-example="field-group-by-values">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/smartfolder:children?group_by_values=%3Cgroup_by_values%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-group-bys">
+<span id="group-bys"></span><span id="smartfolder-children-group-bys"></span><span id="smartfolder:children.group_bys"></span>
+
+<h3 id="field-group-bys"><code>group_bys</code></h3>
+
+<p>The Smart Folder query groupping information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Smart Folder group by structure struct array. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>group_bys is a search-only field.</p></div>
+
+#### group_bys Examples
+
+<div class="field-examples" data-field-example="field-group-bys">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/smartfolder:children?group_bys=%3Cgroup_bys%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-query-items">
+<span id="query-items"></span><span id="smartfolder-children-query-items"></span><span id="smartfolder:children.query_items"></span>
+
+<h3 id="field-query-items"><code>query_items</code></h3>
+
+<p>The Smart Folder query parameters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Smart Folder query item structure struct array. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>query_items is a search-only field.</p></div>
+
+#### query_items Examples
+
+<div class="field-examples" data-field-example="field-query-items">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/smartfolder:children?query_items=%3Cquery_items%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-smart-folder">
+<span id="smart-folder"></span><span id="smartfolder-children-smart-folder"></span><span id="smartfolder:children.smart_folder"></span>
+
+<h3 id="field-smart-folder"><code>smart_folder</code></h3>
+
+<p>The reference to a global or a personal Smart Folder.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>smart_folder is a search-only field.</p></div>
+
+#### smart_folder Examples
+
+<div class="field-examples" data-field-example="field-smart-folder">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/smartfolder:children?smart_folder=%3Csmart_folder%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-397-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-397-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-397-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-397-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-397-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-397-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-397-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-397-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-575-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-575-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-575-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-575-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-575-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-575-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-575-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-575-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-397-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-curl-tab" data-language="curl">
+<div id="tabs-575-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-575-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +407,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/smartfolder:children?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/smartfolder:children?_return_fields=resource%2Cvalue%2Cvalue_type&_max_results=25"
 ```
 
 </div>
-<div id="tabs-397-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-python-tab" data-language="python">
+<div id="tabs-575-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-575-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +422,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/smartfolder:children"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "resource,value,value_type", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +436,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-397-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-bash-tab" data-language="bash">
+<div id="tabs-575-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-575-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +449,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/smartfolder:children?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/smartfolder:children?_return_fields=resource%2Cvalue%2Cvalue_type&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-397-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-397-powershell-tab" data-language="powershell">
+<div id="tabs-575-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-575-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +463,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/smartfolder:children?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/smartfolder:children?_return_fields=resource%2Cvalue%2Cvalue_type&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +477,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "smartfolder:children/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "resource": "<resource>"
   }
 ]
 ```
@@ -154,196 +516,21 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="smartfolder-children-smart-folder-children-object">
-
+<h1>smartfolder:children : Smart Folder children object.</h1>
 <p>The Smart Folder children object is used to read the objects that are
 associated with either a Smart Folder (global or personal) or a set of
 queries that users can make without saving a Smart Folder object on the
 appliance.</p>
 <p>The Smart Folder children object can be used for both “filtering” and
 “grouping” the results of Smart Folder associated objects.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to smartfolder:children are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the Smart Folder object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The ‘children’ string</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>smartfolder:children/
-ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:children</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>resource, value, value_type</strong>.</p>
-<section id="resource">
-<h3>resource</h3>
-<dl class="wapi attribute">
-<dt id="smartfolder:children.resource">
-resource</dt>
-<dd></dd></dl>
 
-<p>The object retuned by the Smart Folder query.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The resource is part of the base object.</p>
-<p>The resource cannot be updated.</p>
-<p>resource cannot be written.</p>
-</section>
-<section id="value">
-<h3>value</h3>
-<dl class="wapi attribute">
-<dt id="smartfolder:children.value">
-value</dt>
-<dd></dd></dl>
 
-<p>The value returned by the Smart Folder query.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Smart Folder query item value structure</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The value is part of the base object.</p>
-<p>The value cannot be updated.</p>
-<p>value cannot be written.</p>
-</section>
-<section id="value-type">
-<h3>value_type</h3>
-<dl class="wapi attribute">
-<dt id="smartfolder:children.value_type">
-value_type</dt>
-<dd></dd></dl>
 
-<p>The type of the returned value.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>BOOLEAN</p></li>
-<li><p>DATE</p></li>
-<li><p>EMAIL</p></li>
-<li><p>ENUM</p></li>
-<li><p>INTEGER</p></li>
-<li><p>OBJTYPE</p></li>
-<li><p>STRING</p></li>
-<li><p>URL</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The value_type is part of the base object.</p>
-<p>The value_type cannot be updated.</p>
-<p>value_type cannot be written.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="group-by-values">
-<h3>group_by_values</h3>
-<dl class="wapi attribute">
-<dt id="smartfolder:children.group_by_values">
-group_by_values</dt>
-<dd></dd></dl>
 
-<p>The Smart Folder query values groupping information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Smart Folder group by value structure</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>group_by_values is a search-only field.</p>
-</section>
-<section id="group-bys">
-<h3>group_bys</h3>
-<dl class="wapi attribute">
-<dt id="smartfolder:children.group_bys">
-group_bys</dt>
-<dd></dd></dl>
-
-<p>The Smart Folder query groupping information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Smart Folder group by structure</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>group_bys is a search-only field.</p>
-</section>
-<section id="query-items">
-<h3>query_items</h3>
-<dl class="wapi attribute">
-<dt id="smartfolder:children.query_items">
-query_items</dt>
-<dd></dd></dl>
-
-<p>The Smart Folder query parameters.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Smart Folder query item structure</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>query_items is a search-only field.</p>
-</section>
-<section id="smart-folder">
-<h3>smart_folder</h3>
-<dl class="wapi attribute">
-<dt id="smartfolder:children.smart_folder">
-smart_folder</dt>
-<dd></dd></dl>
-
-<p>The reference to a global or a personal Smart Folder.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>smart_folder is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -422,5 +609,4 @@ smart_folder</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

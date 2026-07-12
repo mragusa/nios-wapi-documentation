@@ -45,6 +45,8 @@
           <a href="../../getting-started/overview/index.html">Overview</a>
           <a href="../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../getting-started/methods/index.html">Methods</a>
+          <a href="../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../getting-started/errors/index.html">Errors</a>
           <a href="../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../getting-started/object-references/index.html">Object References</a>
@@ -67,9 +69,12 @@
     <h1>Extensible Attributes</h1>
     <p class="lead">Search and update extensible attributes.</p>
   </header>
-  <p>Extensible attributes are name/value metadata attached to objects through the <code>extattrs</code> field. Search extensible attributes by prefixing the attribute name with <code>*</code>.</p>
+  <p><a id="extensible-attributes"></a></p>
+<p>Extensible attributes are name/value metadata attached to objects through the <code>extattrs</code> field. Object types that support extensible attributes can return them by including <code>extattrs</code> in <code>_return_fields</code>.</p>
+<p>Extensible attribute values can be lists when the attribute definition allows multiple values. Search extensible attributes by prefixing the attribute name with <code>*</code>; supported search suffixes depend on the attribute value type.</p>
 <pre class="code-block language-text"><code class="language-text">GET /wapi/v2.13.7/network?*Building:=Data%20Center
-</code></pre><p>Use JSON field suffixes such as <code>extattrs+</code> and <code>extattrs-</code> to add/update or remove values when supported.</p>
+</code></pre><p>Use JSON field suffixes such as <code>extattrs+</code> and <code>extattrs-</code> to add/update or remove values when supported. The appliance returns an error when the specified extensible attribute definition does not exist. Extensible attribute add/remove suffixes are supported only when using JSON.</p>
+<p>See <a href="../../reference/extensible-attribute-reference/index.html">Extensible Attribute Reference</a> for value formats, inheritance behavior, and update examples.</p>
 
 </article>
 

@@ -8,19 +8,23 @@ sourcePath: "objects/sharedrecord.cname.html"
 permalink: "/reference/objects/sharedrecord-cname/index.html"
 ---
 
+<span id="module-sharedrecord:cname"></span><span id="sharedrecord-cname-dns-shared-cname-record-object"></span>
+
 ## Purpose
 
 A shared CNAME (canonical name) record is similar to a regular CNAME record. The difference is that a shared CNAME record should be added to a shared record group. If the shared record group is associated with other zones, the shared CNAME record is shared among these zones.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/sharedrecord:cname` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/sharedrecord:cname` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/sharedrecord:cname` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/sharedrecord:cname` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -34,16 +38,615 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `name`
 - `shared_record_group`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to sharedrecord:cname are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a shared CNAME record object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the shared record</p></li>
+<li><p>Name of the shared record group</p></li>
+</ul>
+</blockquote>
+<p>Example: sharedrecord:sname/ZG5zLmJpbmRfdHh0U2Ig:some.name/sharedgroup</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`canonical`](#field-canonical) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dns_canonical`](#field-dns-canonical) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`dns_name`](#field-dns-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`shared_record_group`](#field-shared-record-group) | String. | Required | Yes | Yes | No |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-canonical">
+<span id="canonical"></span><span id="sharedrecord-cname-canonical"></span><span id="sharedrecord:cname.canonical"></span>
+
+<h3 id="field-canonical"><code>canonical</code></h3>
+
+<p>Canonical name in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format.
+This value can be in unicode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The canonical is part of the base object.</p></div>
+
+#### canonical Examples
+
+<div class="field-examples" data-field-example="field-canonical">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/sharedrecord:cname?canonical=%3Ccanonical%3E
+```
+
+Request body example:
+
+```json
+{
+  "canonical": "<canonical>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "canonical": "<canonical>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="sharedrecord-cname-comment"></span><span id="sharedrecord:cname.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for this shared record; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/sharedrecord:cname?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="sharedrecord-cname-disable"></span><span id="sharedrecord:cname.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if this shared record is disabled or not.
+False means that the record is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-canonical">
+<span id="dns-canonical"></span><span id="sharedrecord-cname-dns-canonical"></span><span id="sharedrecord:cname.dns_canonical"></span>
+
+<h3 id="field-dns-canonical"><code>dns_canonical</code></h3>
+
+<p>Canonical name in punycode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dns_canonical cannot be updated.</p>
+<p>dns_canonical cannot be written.</p></div>
+
+#### dns_canonical Examples
+
+<div class="field-examples" data-field-example="field-dns-canonical">
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "dns_canonical": "<dns_canonical>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-name">
+<span id="dns-name"></span><span id="sharedrecord-cname-dns-name"></span><span id="sharedrecord:cname.dns_name"></span>
+
+<h3 id="field-dns-name"><code>dns_name</code></h3>
+
+<p>The name for this shared record in punycode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dns_name cannot be updated.</p>
+<p>dns_name cannot be written.</p></div>
+
+#### dns_name Examples
+
+<div class="field-examples" data-field-example="field-dns-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "dns_name": "<dns_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="sharedrecord-cname-extattrs"></span><span id="sharedrecord:cname.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/sharedrecord:cname?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="sharedrecord-cname-name"></span><span id="sharedrecord:cname.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>Name for this shared record.
+This value can be in unicode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/sharedrecord:cname?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-shared-record-group">
+<span id="shared-record-group"></span><span id="sharedrecord-cname-shared-record-group"></span><span id="sharedrecord:cname.shared_record_group"></span>
+
+<h3 id="field-shared-record-group"><code>shared_record_group</code></h3>
+
+<p>The name of the shared record group in which the record resides.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The shared_record_group is part of the base object.</p></div>
+
+#### shared_record_group Examples
+
+<div class="field-examples" data-field-example="field-shared-record-group">
+
+Request body example:
+
+```json
+{
+  "shared_record_group": "<shared_record_group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "shared_record_group": "<shared_record_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="sharedrecord-cname-ttl"></span><span id="sharedrecord:cname.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time To Live (TTL) value for this shared record. A <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a>
+that represents the duration, in seconds, for which the shared record
+is valid (cached). Zero indicates that the shared record should not be
+cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/sharedrecord-cname/#sharedrecord-cname-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="sharedrecord-cname-use-ttl"></span><span id="sharedrecord:cname.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "sharedrecord:cname/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-387-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-387-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-387-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-387-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-387-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-387-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-387-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-387-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-560-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-560-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-560-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-560-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-560-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-560-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-560-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-560-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-387-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-387-curl-tab" data-language="curl">
+<div id="tabs-560-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-560-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -53,11 +656,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/sharedrecord:cname?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/sharedrecord:cname?_return_fields=canonical%2Cname%2Cshared_record_group&_max_results=25"
 ```
 
 </div>
-<div id="tabs-387-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-387-python-tab" data-language="python">
+<div id="tabs-560-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-560-python-tab" data-language="python">
 
 ```python
 import os
@@ -68,7 +671,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/sharedrecord:cname"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "canonical,name,shared_record_group", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -82,7 +685,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-387-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-387-bash-tab" data-language="bash">
+<div id="tabs-560-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-560-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -95,13 +698,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/sharedrecord:cname?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/sharedrecord:cname?_return_fields=canonical%2Cname%2Cshared_record_group&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-387-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-387-powershell-tab" data-language="powershell">
+<div id="tabs-560-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-560-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -109,7 +712,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/sharedrecord:cname?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/sharedrecord:cname?_return_fields=canonical%2Cname%2Cshared_record_group&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -123,16 +726,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-388-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-388-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-388-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-388-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-388-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-388-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-388-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-388-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-561-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-561-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-561-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-561-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-561-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-561-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-561-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-561-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-388-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-388-curl-tab" data-language="curl">
+<div id="tabs-561-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-561-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -145,7 +748,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-388-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-388-python-tab" data-language="python">
+<div id="tabs-561-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-561-python-tab" data-language="python">
 
 ```python
 import os
@@ -168,7 +771,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-388-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-388-bash-tab" data-language="bash">
+<div id="tabs-561-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-561-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -185,7 +788,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-388-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-388-powershell-tab" data-language="powershell">
+<div id="tabs-561-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-561-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -206,15 +809,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-562-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-562-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-562-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-562-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-562-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-562-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-562-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-562-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-562-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-562-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "canonical": "<canonical>",   "comment": "<comment>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-562-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-562-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "canonical": "<canonical>",
+  "comment": "<comment>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-562-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-562-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "canonical": "<canonical>",   "comment": "<comment>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-562-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-562-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "canonical": "<canonical>",
+  "comment": "<comment>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "sharedrecord:cname/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "canonical": "<canonical>"
   }
 ]
 ```
@@ -235,255 +910,18 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="sharedrecord-cname-dns-shared-cname-record-object">
-
+<h1>sharedrecord:cname : DNS Shared CNAME record object.</h1>
 <p>A shared CNAME (canonical name) record is similar to a regular CNAME record.
 The difference is that a shared CNAME record should be added to a shared
 record group. If the shared record group is associated with other zones,
 the shared CNAME record is shared among these zones.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to sharedrecord:cname are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a shared CNAME record object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of the shared record</p></li>
-<li><p>Name of the shared record group</p></li>
-</ul>
-</blockquote>
-<p>Example: sharedrecord:sname/ZG5zLmJpbmRfdHh0U2Ig:some.name/sharedgroup</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>canonical, name, shared_record_group</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>canonical</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>shared_record_group</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="canonical">
-<h3>canonical</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.canonical">
-canonical</dt>
-<dd></dd></dl>
 
-<p>Canonical name in <a href="/reference/glossary/">FQDN</a> format.
-This value can be in unicode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The canonical is part of the base object.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for this shared record; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>Determines if this shared record is disabled or not.
-False means that the record is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="dns-canonical">
-<h3>dns_canonical</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.dns_canonical">
-dns_canonical</dt>
-<dd></dd></dl>
-
-<p>Canonical name in punycode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dns_canonical cannot be updated.</p>
-<p>dns_canonical cannot be written.</p>
-</section>
-<section id="dns-name">
-<h3>dns_name</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.dns_name">
-dns_name</dt>
-<dd></dd></dl>
-
-<p>The name for this shared record in punycode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dns_name cannot be updated.</p>
-<p>dns_name cannot be written.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.name">
-name</dt>
-<dd></dd></dl>
-
-<p>Name for this shared record.
-This value can be in unicode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="shared-record-group">
-<h3>shared_record_group</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.shared_record_group">
-shared_record_group</dt>
-<dd></dd></dl>
-
-<p>The name of the shared record group in which the record resides.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The shared_record_group is part of the base object.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The Time To Live (TTL) value for this shared record. A <a href="/reference/glossary/">32-bit unsigned integer</a>
-that represents the duration, in seconds, for which the shared record
-is valid (cached). Zero indicates that the shared record should not be
-cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-ttl">
-<h3>use_ttl</h3>
-<dl class="wapi attribute">
-<dt id="sharedrecord:cname.use_ttl">
-use_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -577,5 +1015,4 @@ use_ttl</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

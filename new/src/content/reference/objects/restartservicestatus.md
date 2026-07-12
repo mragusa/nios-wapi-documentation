@@ -8,19 +8,19 @@ sourcePath: "objects/restartservicestatus.html"
 permalink: "/reference/objects/restartservicestatus/index.html"
 ---
 
+<span id="module-restartservicestatus"></span><span id="restartservicestatus-restart-service-status-object"></span>
+
 ## Purpose
 
 This object represents the service status. Use the the requestrestartservicestatus function call in object grid or the requestrestartservicestatus function call in object member to refresh the status.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/restartservicestatus` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/restartservicestatus` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/restartservicestatus` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,241 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>This object does not support references.</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`dhcp_status`](#field-dhcp-status) | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES | Optional/conditional | Yes | No | No |
+| [`dns_status`](#field-dns-status) | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES | Optional/conditional | Yes | No | No |
+| [`member`](#field-member) | String. | Optional/conditional | Yes | No | Yes |
+| [`reporting_status`](#field-reporting-status) | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-dhcp-status">
+<span id="dhcp-status"></span><span id="restartservicestatus-dhcp-status"></span><span id="restartservicestatus.dhcp_status"></span>
+
+<h3 id="field-dhcp-status"><code>dhcp_status</code></h3>
+
+<p>The status of the DHCP service.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dhcp_status is part of the base object.</p>
+<p>The dhcp_status cannot be updated.</p>
+<p>dhcp_status cannot be written.</p></div>
+
+#### dhcp_status Examples
+
+<div class="field-examples" data-field-example="field-dhcp-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "restartservicestatus/<object-reference>",
+  "dhcp_status": "<dhcp_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-status">
+<span id="dns-status"></span><span id="restartservicestatus-dns-status"></span><span id="restartservicestatus.dns_status"></span>
+
+<h3 id="field-dns-status"><code>dns_status</code></h3>
+
+<p>The status of the DNS service.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dns_status is part of the base object.</p>
+<p>The dns_status cannot be updated.</p>
+<p>dns_status cannot be written.</p></div>
+
+#### dns_status Examples
+
+<div class="field-examples" data-field-example="field-dns-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "restartservicestatus/<object-reference>",
+  "dns_status": "<dns_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-member">
+<span id="member"></span><span id="restartservicestatus-member"></span><span id="restartservicestatus.member"></span>
+
+<h3 id="field-member"><code>member</code></h3>
+
+<p>The name of this Grid member in
+<a href="/reference/glossary/#glossary-fqdn">FQDN</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The member is part of the base object.</p>
+<p>The member cannot be updated.</p>
+<p>member cannot be written.</p></div>
+
+#### member Examples
+
+<div class="field-examples" data-field-example="field-member">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/restartservicestatus?member=%3Cmember%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "restartservicestatus/<object-reference>",
+  "member": "<member>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-reporting-status">
+<span id="reporting-status"></span><span id="restartservicestatus-reporting-status"></span><span id="restartservicestatus.reporting_status"></span>
+
+<h3 id="field-reporting-status"><code>reporting_status</code></h3>
+
+<p>The status of the reporting service.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CONFIG_ERROR DISABLED NO NO_PERMISSION NO_REQUEST OFFLINE REQUESTING RESTART_PENDING YES |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The reporting_status is part of the base object.</p>
+<p>The reporting_status cannot be updated.</p>
+<p>reporting_status cannot be written.</p></div>
+
+#### reporting_status Examples
+
+<div class="field-examples" data-field-example="field-reporting-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "restartservicestatus/<object-reference>",
+  "reporting_status": "<reporting_status>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-368-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-368-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-368-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-368-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-368-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-368-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-368-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-368-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-532-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-532-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-532-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-532-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-532-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-532-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-532-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-532-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-368-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-curl-tab" data-language="curl">
+<div id="tabs-532-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-532-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +276,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/restartservicestatus?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/restartservicestatus?_return_fields=dhcp_status%2Cdns_status%2Cmember%2Creporting_status&_max_results=25"
 ```
 
 </div>
-<div id="tabs-368-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-python-tab" data-language="python">
+<div id="tabs-532-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-532-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +291,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/restartservicestatus"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "dhcp_status,dns_status,member,reporting_status", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +305,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-368-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-bash-tab" data-language="bash">
+<div id="tabs-532-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-532-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +318,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/restartservicestatus?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/restartservicestatus?_return_fields=dhcp_status%2Cdns_status%2Cmember%2Creporting_status&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-368-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-368-powershell-tab" data-language="powershell">
+<div id="tabs-532-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-532-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +332,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/restartservicestatus?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/restartservicestatus?_return_fields=dhcp_status%2Cdns_status%2Cmember%2Creporting_status&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +346,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "restartservicestatus/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "dhcp_status": "<dhcp_status>"
   }
 ]
 ```
@@ -154,154 +385,17 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="restartservicestatus-restart-service-status-object">
-
+<h1>restartservicestatus : Restart service status object.</h1>
 <p>This object represents the service status. Use the
-<a href="#legacy-link">the requestrestartservicestatus function call in object grid</a> or
-<a href="#legacy-link">the requestrestartservicestatus function call in object member</a> to refresh the status.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>This object does not support references.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>dhcp_status, dns_status, member, reporting_status</strong>.</p>
-<section id="dhcp-status">
-<h3>dhcp_status</h3>
-<dl class="wapi attribute">
-<dt id="restartservicestatus.dhcp_status">
-dhcp_status</dt>
-<dd></dd></dl>
+<a href="/reference/objects/grid/#grid-requestrestartservicestatus">the requestrestartservicestatus function call in object grid</a> or
+<a href="/reference/objects/member/#member-requestrestartservicestatus">the requestrestartservicestatus function call in object member</a> to refresh the status.</p>
 
-<p>The status of the DHCP service.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CONFIG_ERROR</p></li>
-<li><p>DISABLED</p></li>
-<li><p>NO</p></li>
-<li><p>NO_PERMISSION</p></li>
-<li><p>NO_REQUEST</p></li>
-<li><p>OFFLINE</p></li>
-<li><p>REQUESTING</p></li>
-<li><p>RESTART_PENDING</p></li>
-<li><p>YES</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dhcp_status is part of the base object.</p>
-<p>The dhcp_status cannot be updated.</p>
-<p>dhcp_status cannot be written.</p>
-</section>
-<section id="dns-status">
-<h3>dns_status</h3>
-<dl class="wapi attribute">
-<dt id="restartservicestatus.dns_status">
-dns_status</dt>
-<dd></dd></dl>
 
-<p>The status of the DNS service.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CONFIG_ERROR</p></li>
-<li><p>DISABLED</p></li>
-<li><p>NO</p></li>
-<li><p>NO_PERMISSION</p></li>
-<li><p>NO_REQUEST</p></li>
-<li><p>OFFLINE</p></li>
-<li><p>REQUESTING</p></li>
-<li><p>RESTART_PENDING</p></li>
-<li><p>YES</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dns_status is part of the base object.</p>
-<p>The dns_status cannot be updated.</p>
-<p>dns_status cannot be written.</p>
-</section>
-<section id="member">
-<h3>member</h3>
-<dl class="wapi attribute">
-<dt id="restartservicestatus.member">
-member</dt>
-<dd></dd></dl>
 
-<p>The name of this Grid member in
-<a href="/reference/glossary/">FQDN</a> format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The member is part of the base object.</p>
-<p>The member cannot be updated.</p>
-<p>member cannot be written.</p>
-</section>
-<section id="reporting-status">
-<h3>reporting_status</h3>
-<dl class="wapi attribute">
-<dt id="restartservicestatus.reporting_status">
-reporting_status</dt>
-<dd></dd></dl>
-
-<p>The status of the reporting service.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CONFIG_ERROR</p></li>
-<li><p>DISABLED</p></li>
-<li><p>NO</p></li>
-<li><p>NO_PERMISSION</p></li>
-<li><p>NO_REQUEST</p></li>
-<li><p>OFFLINE</p></li>
-<li><p>REQUESTING</p></li>
-<li><p>RESTART_PENDING</p></li>
-<li><p>YES</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The reporting_status is part of the base object.</p>
-<p>The reporting_status cannot be updated.</p>
-<p>reporting_status cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -353,5 +447,4 @@ reporting_status</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

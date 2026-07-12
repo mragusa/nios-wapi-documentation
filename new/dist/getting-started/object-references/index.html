@@ -45,6 +45,8 @@
           <a href="../overview/index.html">Overview</a>
           <a href="../authentication/index.html">Authentication</a>
           <a href="../transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../methods/index.html">Methods</a>
+          <a href="../data-formats/index.html">Data Formats</a>
           <a href="../errors/index.html">Errors</a>
           <a href="../pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="./index.html">Object References</a>
@@ -67,7 +69,36 @@
     <h1>Object References</h1>
     <p class="lead">How WAPI object references are returned and reused.</p>
   </header>
-  <p>Most write operations use an object reference returned by an earlier WAPI call. References are installation-specific and must not be hardcoded across environments.</p>
+  <h2 id="object-reference">Object Reference</h2>
+<p>Most write operations use an object reference returned by an earlier WAPI call. References are installation-specific and must not be hardcoded across environments.</p>
+<p>WAPI returns an object reference when an object is created, modified, deleted, or read. The reference identifies the object for later read, update, and delete operations.</p>
+<p>Object references use this format, without spaces:</p>
+<pre class="code-block language-text"><code class="language-text">wapitype/refdata[:name1[/nameN...]]
+</code></pre><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>wapitype</code></td>
+<td>Object type being referenced, such as <code>network</code>.</td>
+</tr>
+<tr>
+<td><code>refdata</code></td>
+<td>Opaque internal object identifier using letters, digits, dash, and underscore.</td>
+</tr>
+<tr>
+<td><code>nameN</code></td>
+<td>Optional object-type-dependent name component that describes the object.</td>
+</tr>
+</tbody>
+</table>
+<p>Name components are returned only for objects with a defined name format. They are always optional on input and are never used by the server to identify the object. The object-specific reference page describes any name components.</p>
+<p>Name components are separated by <code>/</code> and use URL percent encoding when needed. If a name is defined, clients can use it to display basic information, but names are not guaranteed to uniquely identify objects unless the object documentation says so.</p>
+<p>The server disregards any supplied name portion, including the leading colon. Non-ASCII values in names are returned with percent notation and should be interpreted as hex-encoded UTF-8.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
   <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"record:a/ZG5zLmJpbmRfYSQuMTAuMC4wLjE:host.example.com/default"</span><span class="token punctuation">,</span>
   <span class="token property">"name"</span><span class="token operator">:</span> <span class="token string">"host.example.com"</span><span class="token punctuation">,</span>

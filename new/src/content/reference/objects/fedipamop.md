@@ -8,19 +8,19 @@ sourcePath: "objects/fedipamop.html"
 permalink: "/reference/objects/fedipamop/index.html"
 ---
 
+<span id="module-fedipamop"></span><span id="fedipamop-federated-ipam-operations-object"></span>
+
 ## Purpose
 
 Represents holder for Federated IPAM related functions.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/fedipamop` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/fedipamop` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| None documented | Not applicable | The legacy reference does not document standard REST operations for this object. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,46 +32,83 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+The legacy reference does not document object member fields for this object.
+
+## Examples
+
+### Read Or Search Example
+
+This object does not support standard read/search operations in the legacy reference.
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+### Function Call Example
+
+This object exposes function calls rather than standard CRUD operations. The example calls `get_ancestor_federated_realms`; replace placeholder values with the function-specific input documented below.
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-117-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-117-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-117-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-117-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-117-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-117-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-117-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-117-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-165-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-165-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-165-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-165-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-165-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-165-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-165-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-165-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-117-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-117-curl-tab" data-language="curl">
+<div id="tabs-165-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-curl-tab" data-language="curl">
 
 ```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/fedipamop?_return_fields%2B=comment&_max_results=25"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data '{   "address": "<address>",   "cidr": 10,   "network_view": "<network_view>",   "object_type": "<object_type>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/fedipamop?_function=get_ancestor_federated_realms"
 ```
 
 </div>
-<div id="tabs-117-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-117-python-tab" data-language="python">
+<div id="tabs-165-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-python-tab" data-language="python">
 
 ```python
 import os
 import requests
 
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+payload = {
+  "address": "<address>",
+  "cidr": 10,
+  "network_view": "<network_view>",
+  "object_type": "<object_type>"
+}
 
-url = f"https://{host}/wapi/v2.13.7/fedipamop"
-params = {"_return_fields+": "comment", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/fedipamop?_function=get_ancestor_federated_realms",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
     headers={"Accept": "application/json"},
     timeout=30,
 )
@@ -80,63 +117,44 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-117-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-117-bash-tab" data-language="bash">
+<div id="tabs-165-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+payload='{   "address": "<address>",   "cidr": 10,   "network_view": "<network_view>",   "object_type": "<object_type>" }'
 
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/fedipamop?_return_fields%2B=comment&_max_results=25")
-
-printf '%s\n' "$response"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/fedipamop?_function=get_ancestor_federated_realms"
 ```
 
 </div>
-<div id="tabs-117-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-117-powershell-tab" data-language="powershell">
+<div id="tabs-165-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-165-powershell-tab" data-language="powershell">
 
 ```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
+$Body = @'
+{
+  "address": "<address>",
+  "cidr": 10,
+  "network_view": "<network_view>",
+  "object_type": "<object_type>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/fedipamop?_function=get_ancestor_federated_realms"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/fedipamop?_return_fields%2B=comment&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
 ```
 
 </div>
 </div>
 
-## Create Example
-
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
-
-```json
-[
-  {
-    "_ref": "fedipamop/<object-reference>",
-    "comment": "Example object returned by WAPI"
-  }
-]
-```
+The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
 
 ## Error Guidance
 
@@ -154,41 +172,19 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="fedipamop-federated-ipam-operations-object">
-
+<h1>fedipamop : Federated IPAM operations object.</h1>
 <p>Represents holder for Federated IPAM related functions.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>This object cannot be retrieved from the appliance, hence it does not
-support references.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Read (retrieve)</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>The object does not support any fields.</p>
-</section>
+
+
+
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="get-ancestor-federated-realms">
-<h3>get_ancestor_federated_realms</h3>
+<a id="fedipamop-get-ancestor-federated-realms"></a><h3>get_ancestor_federated_realms</h3>
 <p>This function is used to get federated realms associated with ancestors of a given network/network-container</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -203,6 +199,5 @@ The object types the following object types are valid:network,ipv6network,networ
 <p><strong>Output fields</strong></p>
 <p><strong>federated_realm_id</strong> ( String array. )
 federated realm ids</p>
-</section>
 </section>
 </section>

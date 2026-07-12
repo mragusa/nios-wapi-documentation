@@ -8,19 +8,23 @@ sourcePath: "objects/dtc.pool.html"
 permalink: "/reference/objects/dtc-pool/index.html"
 ---
 
+<span id="module-dtc:pool"></span><span id="dtc-pool-dtc-pool-object"></span>
+
 ## Purpose
 
 The collection of IDNS resources (virtual servers).
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:pool` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:pool` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:pool` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/dtc:pool` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -35,16 +39,1139 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `name`
 - `servers`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:pool are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DTC Pool object reference has the following components:</p>
+<blockquote><ul>
+<li><p>Name of DTC Pool</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:pool/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCPool1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`auto_consolidated_monitors`](#field-auto-consolidated-monitors) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`availability`](#field-availability) | String. Valid values are: ALL ANY QUORUM | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`consolidated_monitors`](#field-consolidated-monitors) | A/An Consolidated monitor health structure struct array. | Optional/conditional | Yes | Yes | No |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`health`](#field-health) | A/An Health information struct. | Optional/conditional | Yes | No | No |
+| [`lb_alternate_method`](#field-lb-alternate-method) | String. Valid values are: ALL_AVAILABLE DYNAMIC_RATIO GLOBAL_AVAILABILITY NONE RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY | Optional/conditional | Yes | Yes | No |
+| [`lb_alternate_topology`](#field-lb-alternate-topology) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`lb_dynamic_ratio_alternate`](#field-lb-dynamic-ratio-alternate) | A/An Dynamic Ratio Setting for DTC Pool struct. | Optional/conditional | Yes | Yes | No |
+| [`lb_dynamic_ratio_preferred`](#field-lb-dynamic-ratio-preferred) | A/An Dynamic Ratio Setting for DTC Pool struct. | Required | Yes | Yes | No |
+| [`lb_preferred_method`](#field-lb-preferred-method) | String. Valid values are: ALL_AVAILABLE DYNAMIC_RATIO GLOBAL_AVAILABILITY RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY | Required | Yes | Yes | No |
+| [`lb_preferred_topology`](#field-lb-preferred-topology) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`monitors`](#field-monitors) | An array of the following objects: dtc:monitor:http , dtc:monitor:icmp , dtc:monitor:tcp , dtc:monitor:pdp , dtc:monitor:sip , dtc:monitor:snmp . This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`quorum`](#field-quorum) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`servers`](#field-servers) | A/An DTC Server link struct array. | Required | Yes | Yes | No |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`status_member`](#field-status-member) | String. | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-auto-consolidated-monitors">
+<span id="auto-consolidated-monitors"></span><span id="dtc-pool-auto-consolidated-monitors"></span><span id="dtc:pool.auto_consolidated_monitors"></span>
+
+<h3 id="field-auto-consolidated-monitors"><code>auto_consolidated_monitors</code></h3>
+
+<p>Flag for enabling auto managing DTC Consolidated Monitors in DTC Pool.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### auto_consolidated_monitors Examples
+
+<div class="field-examples" data-field-example="field-auto-consolidated-monitors">
+
+Request body example:
+
+```json
+{
+  "auto_consolidated_monitors": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "auto_consolidated_monitors": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-availability">
+<span id="availability"></span><span id="dtc-pool-availability"></span><span id="dtc:pool.availability"></span>
+
+<h3 id="field-availability"><code>availability</code></h3>
+
+<p>A resource in the pool is available if ANY, at least QUORUM, or ALL
+monitors for the pool say that it is up.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ALL ANY QUORUM |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | ALL |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>ALL</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### availability Examples
+
+<div class="field-examples" data-field-example="field-availability">
+
+Request body example:
+
+```json
+{
+  "availability": "<availability>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "availability": "<availability>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-pool-comment"></span><span id="dtc:pool.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The comment for the DTC Pool; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:pool?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-consolidated-monitors">
+<span id="consolidated-monitors"></span><span id="dtc-pool-consolidated-monitors"></span><span id="dtc:pool.consolidated_monitors"></span>
+
+<h3 id="field-consolidated-monitors"><code>consolidated_monitors</code></h3>
+
+<p>List of monitors and associated members statuses of which are shared
+across members and consolidated in server availability determination.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Consolidated monitor health structure struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### consolidated_monitors Examples
+
+<div class="field-examples" data-field-example="field-consolidated-monitors">
+
+Request body example:
+
+```json
+{
+  "consolidated_monitors": ["<consolidated_monitors>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "consolidated_monitors": ["<consolidated_monitors>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="dtc-pool-disable"></span><span id="dtc:pool.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines whether the DTC Pool is disabled or not. When this is set
+to False, the fixed address is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="dtc-pool-extattrs"></span><span id="dtc:pool.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:pool?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-health">
+<span id="health"></span><span id="dtc-pool-health"></span><span id="dtc:pool.health"></span>
+
+<h3 id="field-health"><code>health</code></h3>
+
+<p>The health status.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Health information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The health cannot be updated.</p>
+<p>health cannot be written.</p></div>
+
+#### health Examples
+
+<div class="field-examples" data-field-example="field-health">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "health": {"value":"<health>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lb-alternate-method">
+<span id="lb-alternate-method"></span><span id="dtc-pool-lb-alternate-method"></span><span id="dtc:pool.lb_alternate_method"></span>
+
+<h3 id="field-lb-alternate-method"><code>lb_alternate_method</code></h3>
+
+<p>The alternate load balancing method. Use this to select a method type
+from the pool if the preferred method does not return any results.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ALL_AVAILABLE DYNAMIC_RATIO GLOBAL_AVAILABILITY NONE RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lb_alternate_method Examples
+
+<div class="field-examples" data-field-example="field-lb-alternate-method">
+
+Request body example:
+
+```json
+{
+  "lb_alternate_method": "<lb_alternate_method>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "lb_alternate_method": "<lb_alternate_method>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lb-alternate-topology">
+<span id="lb-alternate-topology"></span><span id="dtc-pool-lb-alternate-topology"></span><span id="dtc:pool.lb_alternate_topology"></span>
+
+<h3 id="field-lb-alternate-topology"><code>lb_alternate_topology</code></h3>
+
+<p>The alternate topology for load balancing.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lb_alternate_topology Examples
+
+<div class="field-examples" data-field-example="field-lb-alternate-topology">
+
+Request body example:
+
+```json
+{
+  "lb_alternate_topology": "<lb_alternate_topology>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "lb_alternate_topology": "<lb_alternate_topology>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lb-dynamic-ratio-alternate">
+<span id="lb-dynamic-ratio-alternate"></span><span id="dtc-pool-lb-dynamic-ratio-alternate"></span><span id="dtc:pool.lb_dynamic_ratio_alternate"></span>
+
+<h3 id="field-lb-dynamic-ratio-alternate"><code>lb_dynamic_ratio_alternate</code></h3>
+
+<p>The DTC Pool settings for dynamic ratio when it’s selected as
+alternate method.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Dynamic Ratio Setting for DTC Pool struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>  { &#39;invert_monitor_metric&#39;: False,
+&#39;method&#39;: &#39;MONITOR&#39;,
+&#39;monitor_weighing&#39;: &#39;RATIO&#39;}
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lb_dynamic_ratio_alternate Examples
+
+<div class="field-examples" data-field-example="field-lb-dynamic-ratio-alternate">
+
+Request body example:
+
+```json
+{
+  "lb_dynamic_ratio_alternate": {"value":"<lb_dynamic_ratio_alternate>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "lb_dynamic_ratio_alternate": {"value":"<lb_dynamic_ratio_alternate>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lb-dynamic-ratio-preferred">
+<span id="lb-dynamic-ratio-preferred"></span><span id="dtc-pool-lb-dynamic-ratio-preferred"></span><span id="dtc:pool.lb_dynamic_ratio_preferred"></span>
+
+<h3 id="field-lb-dynamic-ratio-preferred"><code>lb_dynamic_ratio_preferred</code></h3>
+
+<p>The DTC Pool settings for dynamic ratio when it’s selected as
+preferred method.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Dynamic Ratio Setting for DTC Pool struct. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required only when lb_preferred_method is set to DYNAMIC_RATIO.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lb_dynamic_ratio_preferred Examples
+
+<div class="field-examples" data-field-example="field-lb-dynamic-ratio-preferred">
+
+Request body example:
+
+```json
+{
+  "lb_dynamic_ratio_preferred": {"value":"<lb_dynamic_ratio_preferred>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "lb_dynamic_ratio_preferred": {"value":"<lb_dynamic_ratio_preferred>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lb-preferred-method">
+<span id="lb-preferred-method"></span><span id="dtc-pool-lb-preferred-method"></span><span id="dtc:pool.lb_preferred_method"></span>
+
+<h3 id="field-lb-preferred-method"><code>lb_preferred_method</code></h3>
+
+<p>The preferred load balancing method. Use this to select a method
+type from the pool.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ALL_AVAILABLE DYNAMIC_RATIO GLOBAL_AVAILABILITY RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lb_preferred_method Examples
+
+<div class="field-examples" data-field-example="field-lb-preferred-method">
+
+Request body example:
+
+```json
+{
+  "lb_preferred_method": "<lb_preferred_method>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "lb_preferred_method": "<lb_preferred_method>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lb-preferred-topology">
+<span id="lb-preferred-topology"></span><span id="dtc-pool-lb-preferred-topology"></span><span id="dtc:pool.lb_preferred_topology"></span>
+
+<h3 id="field-lb-preferred-topology"><code>lb_preferred_topology</code></h3>
+
+<p>The preferred topology for load balancing.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lb_preferred_topology Examples
+
+<div class="field-examples" data-field-example="field-lb-preferred-topology">
+
+Request body example:
+
+```json
+{
+  "lb_preferred_topology": "<lb_preferred_topology>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "lb_preferred_topology": "<lb_preferred_topology>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-monitors">
+<span id="monitors"></span><span id="dtc-pool-monitors"></span><span id="dtc:pool.monitors"></span>
+
+<h3 id="field-monitors"><code>monitors</code></h3>
+
+<p>The monitors related to pool.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | An array of the following objects: dtc:monitor:http , dtc:monitor:icmp , dtc:monitor:tcp , dtc:monitor:pdp , dtc:monitor:sip , dtc:monitor:snmp . This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### monitors Examples
+
+<div class="field-examples" data-field-example="field-monitors">
+
+Request body example:
+
+```json
+{
+  "monitors": ["<monitors>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "monitors": ["<monitors>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dtc-pool-name"></span><span id="dtc:pool.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The DTC Pool display name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:pool?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-quorum">
+<span id="quorum"></span><span id="dtc-pool-quorum"></span><span id="dtc:pool.quorum"></span>
+
+<h3 id="field-quorum"><code>quorum</code></h3>
+
+<p>For availability mode QUORUM, at least this many monitors must report
+the resource as up for it to be available</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### quorum Examples
+
+<div class="field-examples" data-field-example="field-quorum">
+
+Request body example:
+
+```json
+{
+  "quorum": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "quorum": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-servers">
+<span id="servers"></span><span id="dtc-pool-servers"></span><span id="dtc:pool.servers"></span>
+
+<h3 id="field-servers"><code>servers</code></h3>
+
+<p>The servers related to the pool.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DTC Server link struct array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required only when lb_method is set to other than TOPOLOGY.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### servers Examples
+
+<div class="field-examples" data-field-example="field-servers">
+
+Request body example:
+
+```json
+{
+  "servers": ["<servers>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "servers": ["<servers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="dtc-pool-ttl"></span><span id="dtc:pool.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time To Live (TTL) value for the DTC Pool.
+A <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds,
+for which the record is valid (cached).
+Zero indicates that the record should not be cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/dtc-pool/#dtc-pool-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="dtc-pool-use-ttl"></span><span id="dtc:pool.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:pool/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status-member">
+<span id="status-member"></span><span id="dtc-pool-status-member"></span><span id="dtc:pool.status_member"></span>
+
+<h3 id="field-status-member"><code>status_member</code></h3>
+
+<p>The name of the status member to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>status_member is a search-only field.</p></div>
+
+#### status_member Examples
+
+<div class="field-examples" data-field-example="field-status-member">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:pool?status_member=%3Cstatus_member%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-94-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-94-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-94-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-94-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-94-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-94-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-94-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-94-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-131-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-131-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-131-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-131-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-131-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-131-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-131-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-131-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-94-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-curl-tab" data-language="curl">
+<div id="tabs-131-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -54,11 +1181,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:pool?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:pool?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-94-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-python-tab" data-language="python">
+<div id="tabs-131-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-python-tab" data-language="python">
 
 ```python
 import os
@@ -69,7 +1196,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:pool"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -83,7 +1210,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-94-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-bash-tab" data-language="bash">
+<div id="tabs-131-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -96,13 +1223,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:pool?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:pool?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-94-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-94-powershell-tab" data-language="powershell">
+<div id="tabs-131-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-131-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -110,7 +1237,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:pool?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:pool?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -124,16 +1251,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-95-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-95-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-95-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-95-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-95-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-95-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-95-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-95-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-132-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-132-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-132-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-132-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-132-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-132-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-132-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-132-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-95-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-curl-tab" data-language="curl">
+<div id="tabs-132-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -146,7 +1273,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-95-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-python-tab" data-language="python">
+<div id="tabs-132-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +1297,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-95-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-bash-tab" data-language="bash">
+<div id="tabs-132-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +1314,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-95-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-95-powershell-tab" data-language="powershell">
+<div id="tabs-132-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-132-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -209,15 +1336,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-133-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-133-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-133-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-133-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-133-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-133-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-133-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-133-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-133-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "auto_consolidated_monitors": true,   "availability": "<availability>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-133-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "auto_consolidated_monitors": True,
+  "availability": "<availability>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-133-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "auto_consolidated_monitors": true,   "availability": "<availability>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-133-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-133-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "auto_consolidated_monitors": true,
+  "availability": "<availability>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:pool/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "auto_consolidated_monitors": true
   }
 ]
 ```
@@ -238,448 +1437,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-pool-dtc-pool-object">
-
+<h1>dtc:pool : DTC Pool object.</h1>
 <p>The collection of IDNS resources (virtual servers).</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:pool are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a DTC Pool object reference has the following components:</p>
-<blockquote><ul>
-<li><p>Name of DTC Pool</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:pool/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCPool1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>lb_dynamic_ratio_preferred</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>lb_preferred_method</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>servers</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-</tbody>
-</table>
-<section id="auto-consolidated-monitors">
-<h3>auto_consolidated_monitors</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.auto_consolidated_monitors">
-auto_consolidated_monitors</dt>
-<dd></dd></dl>
 
-<p>Flag for enabling auto managing DTC Consolidated Monitors in DTC Pool.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="availability">
-<h3>availability</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.availability">
-availability</dt>
-<dd></dd></dl>
 
-<p>A resource in the pool is available if ANY, at least QUORUM, or ALL
-monitors for the pool say that it is up.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALL</p></li>
-<li><p>ANY</p></li>
-<li><p>QUORUM</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>ALL</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The comment for the DTC Pool; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="consolidated-monitors">
-<h3>consolidated_monitors</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.consolidated_monitors">
-consolidated_monitors</dt>
-<dd></dd></dl>
 
-<p>List of monitors and associated members statuses of which are shared
-across members and consolidated in server availability determination.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Consolidated monitor health structure</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.disable">
-disable</dt>
-<dd></dd></dl>
-
-<p>Determines whether the DTC Pool is disabled or not. When this is set
-to False, the fixed address is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="health">
-<h3>health</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.health">
-health</dt>
-<dd></dd></dl>
-
-<p>The health status.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Health information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The health cannot be updated.</p>
-<p>health cannot be written.</p>
-</section>
-<section id="lb-alternate-method">
-<h3>lb_alternate_method</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.lb_alternate_method">
-lb_alternate_method</dt>
-<dd></dd></dl>
-
-<p>The alternate load balancing method. Use this to select a method type
-from the pool if the preferred method does not return any results.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALL_AVAILABLE</p></li>
-<li><p>DYNAMIC_RATIO</p></li>
-<li><p>GLOBAL_AVAILABILITY</p></li>
-<li><p>NONE</p></li>
-<li><p>RATIO</p></li>
-<li><p>ROUND_ROBIN</p></li>
-<li><p>SOURCE_IP_HASH</p></li>
-<li><p>TOPOLOGY</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="lb-alternate-topology">
-<h3>lb_alternate_topology</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.lb_alternate_topology">
-lb_alternate_topology</dt>
-<dd></dd></dl>
-
-<p>The alternate topology for load balancing.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="lb-dynamic-ratio-alternate">
-<h3>lb_dynamic_ratio_alternate</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.lb_dynamic_ratio_alternate">
-lb_dynamic_ratio_alternate</dt>
-<dd></dd></dl>
-
-<p>The DTC Pool settings for dynamic ratio when it’s selected as
-alternate method.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Dynamic Ratio Setting for DTC Pool</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  { &#39;invert_monitor_metric&#39;: False,
-&#39;method&#39;: &#39;MONITOR&#39;,
-&#39;monitor_weighing&#39;: &#39;RATIO&#39;}
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="lb-dynamic-ratio-preferred">
-<h3>lb_dynamic_ratio_preferred</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.lb_dynamic_ratio_preferred">
-lb_dynamic_ratio_preferred</dt>
-<dd></dd></dl>
-
-<p>The DTC Pool settings for dynamic ratio when it’s selected as
-preferred method.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Dynamic Ratio Setting for DTC Pool</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when lb_preferred_method is set to DYNAMIC_RATIO.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="lb-preferred-method">
-<h3>lb_preferred_method</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.lb_preferred_method">
-lb_preferred_method</dt>
-<dd></dd></dl>
-
-<p>The preferred load balancing method. Use this to select a method
-type from the pool.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALL_AVAILABLE</p></li>
-<li><p>DYNAMIC_RATIO</p></li>
-<li><p>GLOBAL_AVAILABILITY</p></li>
-<li><p>RATIO</p></li>
-<li><p>ROUND_ROBIN</p></li>
-<li><p>SOURCE_IP_HASH</p></li>
-<li><p>TOPOLOGY</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="lb-preferred-topology">
-<h3>lb_preferred_topology</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.lb_preferred_topology">
-lb_preferred_topology</dt>
-<dd></dd></dl>
-
-<p>The preferred topology for load balancing.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="monitors">
-<h3>monitors</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.monitors">
-monitors</dt>
-<dd></dd></dl>
-
-<p>The monitors related to pool.</p>
-<p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link">dtc:monitor:http</a>, <a href="#legacy-link">dtc:monitor:icmp</a>, <a href="#legacy-link">dtc:monitor:tcp</a>, <a href="#legacy-link">dtc:monitor:pdp</a>, <a href="#legacy-link">dtc:monitor:sip</a>, <a href="#legacy-link">dtc:monitor:snmp</a>.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The DTC Pool display name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="quorum">
-<h3>quorum</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.quorum">
-quorum</dt>
-<dd></dd></dl>
-
-<p>For availability mode QUORUM, at least this many monitors must report
-the resource as up for it to be available</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="servers">
-<h3>servers</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.servers">
-servers</dt>
-<dd></dd></dl>
-
-<p>The servers related to the pool.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DTC Server link</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when lb_method is set to other than TOPOLOGY.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The Time To Live (TTL) value for the DTC Pool.
-A <a href="/reference/glossary/">32-bit unsigned integer</a> that represents the duration, in seconds,
-for which the record is valid (cached).
-Zero indicates that the record should not be cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-ttl">
-<h3>use_ttl</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.use_ttl">
-use_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="status-member">
-<h3>status_member</h3>
-<dl class="wapi attribute">
-<dt id="dtc:pool.status_member">
-status_member</dt>
-<dd></dd></dl>
-
-<p>The name of the status member to search for.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>status_member is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -859,5 +1626,4 @@ status_member</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

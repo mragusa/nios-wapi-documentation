@@ -8,19 +8,23 @@ sourcePath: "objects/azureuser.html"
 permalink: "/reference/objects/azureuser/index.html"
 ---
 
+<span id="module-azureuser"></span><span id="azureuser-azure-user-object"></span>
+
 ## Purpose
 
 An Azure user object represents a specific client id and client secret pair credentials of an Azure user.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/azureuser` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/azureuser` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/azureuser` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/azureuser` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -35,16 +39,387 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `name`
 - `tenant_id`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to azureuser are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the name server group object reference has the
+following components:</p>
+<ul>
+<li><p>Client ID of the Azure user</p></li>
+</ul>
+<p>Example: azureuser/b25lLmF6dXJlX3VzZXIkMjg5N:289623f5-c9f1-42ab-b458-6f3130b92b01</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`client_id`](#field-client-id) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`client_secret_key`](#field-client-secret-key) | String. Values with leading or trailing white space are not valid for this field. | Required | No | Yes | No |
+| [`last_used`](#field-last-used) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
+| [`status`](#field-status) | String. Valid values are: SUCCESSFUL UNSUCCESSFUL UNUSED | Optional/conditional | Yes | No | Yes |
+| [`tenant_id`](#field-tenant-id) | String. | Required | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-client-id">
+<span id="client-id"></span><span id="azureuser-client-id"></span><span id="azureuser.client_id"></span>
+
+<h3 id="field-client-id"><code>client_id</code></h3>
+
+<p>The unique Client ID of this Azure user.
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The client_id is part of the base object.</p></div>
+
+#### client_id Examples
+
+<div class="field-examples" data-field-example="field-client-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/azureuser?client_id=%3Cclient_id%3E
+```
+
+Request body example:
+
+```json
+{
+  "client_id": "<client_id>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "azureuser/<object-reference>",
+  "client_id": "<client_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-client-secret-key">
+<span id="client-secret-key"></span><span id="azureuser-client-secret-key"></span><span id="azureuser.client_secret_key"></span>
+
+<h3 id="field-client-secret-key"><code>client_secret_key</code></h3>
+
+<p>The Client Secret Key for the Client ID of this user.
+Maximum 255 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>client_secret_key is not readable.</p></div>
+
+#### client_secret_key Examples
+
+<div class="field-examples" data-field-example="field-client-secret-key">
+
+Request body example:
+
+```json
+{
+  "client_secret_key": "<client_secret_key>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-used">
+<span id="last-used"></span><span id="azureuser-last-used"></span><span id="azureuser.last_used"></span>
+
+<h3 id="field-last-used"><code>last_used</code></h3>
+
+<p>The timestamp when this Azure user credentials was last used.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_used cannot be updated.</p>
+<p>last_used cannot be written.</p></div>
+
+#### last_used Examples
+
+<div class="field-examples" data-field-example="field-last-used">
+
+Response field example:
+
+```json
+{
+  "_ref": "azureuser/<object-reference>",
+  "last_used": "<last_used>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="azureuser-name"></span><span id="azureuser.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The Azure user name.
+Maximum 64 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/azureuser?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "azureuser/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="azureuser-status"></span><span id="azureuser.status"></span>
+
+<h3 id="field-status"><code>status</code></h3>
+
+<p>Indicate the validity status of this Azure user.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: SUCCESSFUL UNSUCCESSFUL UNUSED |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+
+#### status Examples
+
+<div class="field-examples" data-field-example="field-status">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/azureuser?status=%3Cstatus%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "azureuser/<object-reference>",
+  "status": "<status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-tenant-id">
+<span id="tenant-id"></span><span id="azureuser-tenant-id"></span><span id="azureuser.tenant_id"></span>
+
+<h3 id="field-tenant-id"><code>tenant_id</code></h3>
+
+<p>The Azure Tenant ID of this Azure user.
+Maximum 64 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The tenant_id is part of the base object.</p></div>
+
+#### tenant_id Examples
+
+<div class="field-examples" data-field-example="field-tenant-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/azureuser?tenant_id=%3Ctenant_id%3E
+```
+
+Request body example:
+
+```json
+{
+  "tenant_id": "<tenant_id>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "azureuser/<object-reference>",
+  "tenant_id": "<tenant_id>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-27-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-27-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-27-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-27-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-27-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-27-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-27-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-27-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-36-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-36-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-36-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-36-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-36-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-36-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-36-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-36-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-27-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-curl-tab" data-language="curl">
+<div id="tabs-36-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -54,11 +429,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/azureuser?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/azureuser?_return_fields=client_id%2Cname%2Ctenant_id&_max_results=25"
 ```
 
 </div>
-<div id="tabs-27-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-python-tab" data-language="python">
+<div id="tabs-36-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-python-tab" data-language="python">
 
 ```python
 import os
@@ -69,7 +444,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/azureuser"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "client_id,name,tenant_id", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -83,7 +458,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-27-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-bash-tab" data-language="bash">
+<div id="tabs-36-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -96,13 +471,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/azureuser?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/azureuser?_return_fields=client_id%2Cname%2Ctenant_id&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-27-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-27-powershell-tab" data-language="powershell">
+<div id="tabs-36-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-36-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -110,7 +485,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/azureuser?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/azureuser?_return_fields=client_id%2Cname%2Ctenant_id&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -124,16 +499,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-28-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-28-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-28-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-28-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-28-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-28-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-28-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-28-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-37-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-37-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-37-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-37-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-37-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-37-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-37-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-37-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-28-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-curl-tab" data-language="curl">
+<div id="tabs-37-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -146,7 +521,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-28-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-python-tab" data-language="python">
+<div id="tabs-37-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +545,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-28-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-bash-tab" data-language="bash">
+<div id="tabs-37-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +562,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-28-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-28-powershell-tab" data-language="powershell">
+<div id="tabs-37-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-37-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -209,15 +584,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-38-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-38-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-38-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-38-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-38-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-38-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-38-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-38-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-38-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-38-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "client_id": "<client_id>",   "client_secret_key": "<client_secret_key>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-38-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-38-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "client_id": "<client_id>",
+  "client_secret_key": "<client_secret_key>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-38-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-38-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "client_id": "<client_id>",   "client_secret_key": "<client_secret_key>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-38-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-38-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "client_id": "<client_id>",
+  "client_secret_key": "<client_secret_key>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "azureuser/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "client_id": "<client_id>"
   }
 ]
 ```
@@ -238,194 +685,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="azureuser-azure-user-object">
-
+<h1>azureuser : Azure User object.</h1>
 <p>An Azure user object represents a specific client id
 and client secret pair credentials of an Azure user.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to azureuser are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the name server group object reference has the
-following components:</p>
-<ul>
-<li><p>Client ID of the Azure user</p></li>
-</ul>
-<p>Example: azureuser/b25lLmF6dXJlX3VzZXIkMjg5N:289623f5-c9f1-42ab-b458-6f3130b92b01</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>client_id, name, tenant_id</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>client_id</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>client_secret_key</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>tenant_id</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="client-id">
-<h3>client_id</h3>
-<dl class="wapi attribute">
-<dt id="azureuser.client_id">
-client_id</dt>
-<dd></dd></dl>
 
-<p>The unique Client ID of this Azure user.
-Maximum 255 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The client_id is part of the base object.</p>
-</section>
-<section id="client-secret-key">
-<h3>client_secret_key</h3>
-<dl class="wapi attribute">
-<dt id="azureuser.client_secret_key">
-client_secret_key</dt>
-<dd></dd></dl>
 
-<p>The Client Secret Key for the Client ID of this user.
-Maximum 255 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>client_secret_key is not readable.</p>
-</section>
-<section id="last-used">
-<h3>last_used</h3>
-<dl class="wapi attribute">
-<dt id="azureuser.last_used">
-last_used</dt>
-<dd></dd></dl>
 
-<p>The timestamp when this Azure user credentials was last used.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_used cannot be updated.</p>
-<p>last_used cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="azureuser.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The Azure user name.
-Maximum 64 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="azureuser.status">
-status</dt>
-<dd></dd></dl>
-
-<p>Indicate the validity status of this Azure user.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>SUCCESSFUL</p></li>
-<li><p>UNSUCCESSFUL</p></li>
-<li><p>UNUSED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-<section id="tenant-id">
-<h3>tenant_id</h3>
-<dl class="wapi attribute">
-<dt id="azureuser.tenant_id">
-tenant_id</dt>
-<dd></dd></dl>
-
-<p>The Azure Tenant ID of this Azure user.
-Maximum 64 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The tenant_id is part of the base object.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -491,5 +760,4 @@ Maximum 64 characters.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

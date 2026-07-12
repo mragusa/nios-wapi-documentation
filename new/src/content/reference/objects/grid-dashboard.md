@@ -8,19 +8,21 @@ sourcePath: "objects/grid.dashboard.html"
 permalink: "/reference/objects/grid-dashboard/index.html"
 ---
 
+<span id="module-grid:dashboard"></span><span id="grid-dashboard-grid-dashboard-object"></span>
+
 ## Purpose
 
 The Grid Dashboard object provides a configuration interface for threshold values that are used to warn about critical ATP, RPZ and Analytics events. These threshold values are used to calculate the security status for ATP, RPZ, and Analytics.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid:dashboard` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid:dashboard` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/grid:dashboard` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,819 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to grid:dashboard are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the object reference is always the “GridDashboard” string.</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`analytics_tunneling_event_critical_threshold`](#field-analytics-tunneling-event-critical-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`analytics_tunneling_event_warning_threshold`](#field-analytics-tunneling-event-warning-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`atp_critical_event_critical_threshold`](#field-atp-critical-event-critical-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`atp_critical_event_warning_threshold`](#field-atp-critical-event-warning-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`atp_major_event_critical_threshold`](#field-atp-major-event-critical-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`atp_major_event_warning_threshold`](#field-atp-major-event-warning-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`atp_warning_event_critical_threshold`](#field-atp-warning-event-critical-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`atp_warning_event_warning_threshold`](#field-atp-warning-event-warning-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_blocked_hit_critical_threshold`](#field-rpz-blocked-hit-critical-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_blocked_hit_warning_threshold`](#field-rpz-blocked-hit-warning-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_passthru_event_critical_threshold`](#field-rpz-passthru-event-critical-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_passthru_event_warning_threshold`](#field-rpz-passthru-event-warning-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_substituted_hit_critical_threshold`](#field-rpz-substituted-hit-critical-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`rpz_substituted_hit_warning_threshold`](#field-rpz-substituted-hit-warning-threshold) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-analytics-tunneling-event-critical-threshold">
+<span id="analytics-tunneling-event-critical-threshold"></span><span id="grid-dashboard-analytics-tunneling-event-critical-threshold"></span><span id="grid:dashboard.analytics_tunneling_event_critical_threshold"></span>
+
+<h3 id="field-analytics-tunneling-event-critical-threshold"><code>analytics_tunneling_event_critical_threshold</code></h3>
+
+<p>The Grid Dashboard critical threshold for Analytics tunneling events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 5 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>5</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The analytics_tunneling_event_critical_threshold is part of the base object.</p></div>
+
+#### analytics_tunneling_event_critical_threshold Examples
+
+<div class="field-examples" data-field-example="field-analytics-tunneling-event-critical-threshold">
+
+Request body example:
+
+```json
+{
+  "analytics_tunneling_event_critical_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "analytics_tunneling_event_critical_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-analytics-tunneling-event-warning-threshold">
+<span id="analytics-tunneling-event-warning-threshold"></span><span id="grid-dashboard-analytics-tunneling-event-warning-threshold"></span><span id="grid:dashboard.analytics_tunneling_event_warning_threshold"></span>
+
+<h3 id="field-analytics-tunneling-event-warning-threshold"><code>analytics_tunneling_event_warning_threshold</code></h3>
+
+<p>The Grid Dashboard warning threshold for Analytics tunneling events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The analytics_tunneling_event_warning_threshold is part of the base object.</p></div>
+
+#### analytics_tunneling_event_warning_threshold Examples
+
+<div class="field-examples" data-field-example="field-analytics-tunneling-event-warning-threshold">
+
+Request body example:
+
+```json
+{
+  "analytics_tunneling_event_warning_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "analytics_tunneling_event_warning_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-atp-critical-event-critical-threshold">
+<span id="atp-critical-event-critical-threshold"></span><span id="grid-dashboard-atp-critical-event-critical-threshold"></span><span id="grid:dashboard.atp_critical_event_critical_threshold"></span>
+
+<h3 id="field-atp-critical-event-critical-threshold"><code>atp_critical_event_critical_threshold</code></h3>
+
+<p>The Grid Dashboard critical threshold for ATP critical events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 5 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>5</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The atp_critical_event_critical_threshold is part of the base object.</p></div>
+
+#### atp_critical_event_critical_threshold Examples
+
+<div class="field-examples" data-field-example="field-atp-critical-event-critical-threshold">
+
+Request body example:
+
+```json
+{
+  "atp_critical_event_critical_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "atp_critical_event_critical_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-atp-critical-event-warning-threshold">
+<span id="atp-critical-event-warning-threshold"></span><span id="grid-dashboard-atp-critical-event-warning-threshold"></span><span id="grid:dashboard.atp_critical_event_warning_threshold"></span>
+
+<h3 id="field-atp-critical-event-warning-threshold"><code>atp_critical_event_warning_threshold</code></h3>
+
+<p>The Grid Dashboard warning threshold for ATP critical events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The atp_critical_event_warning_threshold is part of the base object.</p></div>
+
+#### atp_critical_event_warning_threshold Examples
+
+<div class="field-examples" data-field-example="field-atp-critical-event-warning-threshold">
+
+Request body example:
+
+```json
+{
+  "atp_critical_event_warning_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "atp_critical_event_warning_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-atp-major-event-critical-threshold">
+<span id="atp-major-event-critical-threshold"></span><span id="grid-dashboard-atp-major-event-critical-threshold"></span><span id="grid:dashboard.atp_major_event_critical_threshold"></span>
+
+<h3 id="field-atp-major-event-critical-threshold"><code>atp_major_event_critical_threshold</code></h3>
+
+<p>The Grid Dashboard critical threshold for ATP major events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 100 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>100</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The atp_major_event_critical_threshold is part of the base object.</p></div>
+
+#### atp_major_event_critical_threshold Examples
+
+<div class="field-examples" data-field-example="field-atp-major-event-critical-threshold">
+
+Request body example:
+
+```json
+{
+  "atp_major_event_critical_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "atp_major_event_critical_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-atp-major-event-warning-threshold">
+<span id="atp-major-event-warning-threshold"></span><span id="grid-dashboard-atp-major-event-warning-threshold"></span><span id="grid:dashboard.atp_major_event_warning_threshold"></span>
+
+<h3 id="field-atp-major-event-warning-threshold"><code>atp_major_event_warning_threshold</code></h3>
+
+<p>The Grid Dashboard warning threshold for ATP major events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 20 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>20</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The atp_major_event_warning_threshold is part of the base object.</p></div>
+
+#### atp_major_event_warning_threshold Examples
+
+<div class="field-examples" data-field-example="field-atp-major-event-warning-threshold">
+
+Request body example:
+
+```json
+{
+  "atp_major_event_warning_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "atp_major_event_warning_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-atp-warning-event-critical-threshold">
+<span id="atp-warning-event-critical-threshold"></span><span id="grid-dashboard-atp-warning-event-critical-threshold"></span><span id="grid:dashboard.atp_warning_event_critical_threshold"></span>
+
+<h3 id="field-atp-warning-event-critical-threshold"><code>atp_warning_event_critical_threshold</code></h3>
+
+<p>The Grid Dashboard critical threshold for ATP warning events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1000 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1000</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The atp_warning_event_critical_threshold is part of the base object.</p></div>
+
+#### atp_warning_event_critical_threshold Examples
+
+<div class="field-examples" data-field-example="field-atp-warning-event-critical-threshold">
+
+Request body example:
+
+```json
+{
+  "atp_warning_event_critical_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "atp_warning_event_critical_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-atp-warning-event-warning-threshold">
+<span id="atp-warning-event-warning-threshold"></span><span id="grid-dashboard-atp-warning-event-warning-threshold"></span><span id="grid:dashboard.atp_warning_event_warning_threshold"></span>
+
+<h3 id="field-atp-warning-event-warning-threshold"><code>atp_warning_event_warning_threshold</code></h3>
+
+<p>The Grid Dashboard warning threshold for ATP warning events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 100 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>100</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The atp_warning_event_warning_threshold is part of the base object.</p></div>
+
+#### atp_warning_event_warning_threshold Examples
+
+<div class="field-examples" data-field-example="field-atp-warning-event-warning-threshold">
+
+Request body example:
+
+```json
+{
+  "atp_warning_event_warning_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "atp_warning_event_warning_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-blocked-hit-critical-threshold">
+<span id="rpz-blocked-hit-critical-threshold"></span><span id="grid-dashboard-rpz-blocked-hit-critical-threshold"></span><span id="grid:dashboard.rpz_blocked_hit_critical_threshold"></span>
+
+<h3 id="field-rpz-blocked-hit-critical-threshold"><code>rpz_blocked_hit_critical_threshold</code></h3>
+
+<p>The critical threshold value for blocked RPZ hits in the Grid
+dashboard.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 100 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>100</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rpz_blocked_hit_critical_threshold is part of the base object.</p></div>
+
+#### rpz_blocked_hit_critical_threshold Examples
+
+<div class="field-examples" data-field-example="field-rpz-blocked-hit-critical-threshold">
+
+Request body example:
+
+```json
+{
+  "rpz_blocked_hit_critical_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "rpz_blocked_hit_critical_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-blocked-hit-warning-threshold">
+<span id="rpz-blocked-hit-warning-threshold"></span><span id="grid-dashboard-rpz-blocked-hit-warning-threshold"></span><span id="grid:dashboard.rpz_blocked_hit_warning_threshold"></span>
+
+<h3 id="field-rpz-blocked-hit-warning-threshold"><code>rpz_blocked_hit_warning_threshold</code></h3>
+
+<p>The warning threshold value for blocked RPZ hits in the Grid dashboard.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rpz_blocked_hit_warning_threshold is part of the base object.</p></div>
+
+#### rpz_blocked_hit_warning_threshold Examples
+
+<div class="field-examples" data-field-example="field-rpz-blocked-hit-warning-threshold">
+
+Request body example:
+
+```json
+{
+  "rpz_blocked_hit_warning_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "rpz_blocked_hit_warning_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-passthru-event-critical-threshold">
+<span id="rpz-passthru-event-critical-threshold"></span><span id="grid-dashboard-rpz-passthru-event-critical-threshold"></span><span id="grid:dashboard.rpz_passthru_event_critical_threshold"></span>
+
+<h3 id="field-rpz-passthru-event-critical-threshold"><code>rpz_passthru_event_critical_threshold</code></h3>
+
+<p>The Grid Dashboard critical threshold for RPZ passthru events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1000 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1000</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rpz_passthru_event_critical_threshold is part of the base object.</p></div>
+
+#### rpz_passthru_event_critical_threshold Examples
+
+<div class="field-examples" data-field-example="field-rpz-passthru-event-critical-threshold">
+
+Request body example:
+
+```json
+{
+  "rpz_passthru_event_critical_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "rpz_passthru_event_critical_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-passthru-event-warning-threshold">
+<span id="rpz-passthru-event-warning-threshold"></span><span id="grid-dashboard-rpz-passthru-event-warning-threshold"></span><span id="grid:dashboard.rpz_passthru_event_warning_threshold"></span>
+
+<h3 id="field-rpz-passthru-event-warning-threshold"><code>rpz_passthru_event_warning_threshold</code></h3>
+
+<p>The Grid Dashboard warning threshold for RPZ passthru events.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 100 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>100</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rpz_passthru_event_warning_threshold is part of the base object.</p></div>
+
+#### rpz_passthru_event_warning_threshold Examples
+
+<div class="field-examples" data-field-example="field-rpz-passthru-event-warning-threshold">
+
+Request body example:
+
+```json
+{
+  "rpz_passthru_event_warning_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "rpz_passthru_event_warning_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-substituted-hit-critical-threshold">
+<span id="rpz-substituted-hit-critical-threshold"></span><span id="grid-dashboard-rpz-substituted-hit-critical-threshold"></span><span id="grid:dashboard.rpz_substituted_hit_critical_threshold"></span>
+
+<h3 id="field-rpz-substituted-hit-critical-threshold"><code>rpz_substituted_hit_critical_threshold</code></h3>
+
+<p>The critical threshold value for substituted RPZ hits in the Grid
+dashboard.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 10 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>10</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rpz_substituted_hit_critical_threshold is part of the base object.</p></div>
+
+#### rpz_substituted_hit_critical_threshold Examples
+
+<div class="field-examples" data-field-example="field-rpz-substituted-hit-critical-threshold">
+
+Request body example:
+
+```json
+{
+  "rpz_substituted_hit_critical_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "rpz_substituted_hit_critical_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-substituted-hit-warning-threshold">
+<span id="rpz-substituted-hit-warning-threshold"></span><span id="grid-dashboard-rpz-substituted-hit-warning-threshold"></span><span id="grid:dashboard.rpz_substituted_hit_warning_threshold"></span>
+
+<h3 id="field-rpz-substituted-hit-warning-threshold"><code>rpz_substituted_hit_warning_threshold</code></h3>
+
+<p>The warning threshold value for substituted RPZ hits in the Grid
+dashboard.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rpz_substituted_hit_warning_threshold is part of the base object.</p></div>
+
+#### rpz_substituted_hit_warning_threshold Examples
+
+<div class="field-examples" data-field-example="field-rpz-substituted-hit-warning-threshold">
+
+Request body example:
+
+```json
+{
+  "rpz_substituted_hit_warning_threshold": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:dashboard/<object-reference>",
+  "rpz_substituted_hit_warning_threshold": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-149-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-149-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-149-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-149-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-149-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-149-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-149-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-149-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-213-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-213-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-213-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-213-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-213-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-213-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-213-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-213-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-149-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-curl-tab" data-language="curl">
+<div id="tabs-213-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-213-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +856,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:dashboard?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:dashboard?_return_fields=analytics_tunneling_event_critical_threshold%2Canalytics_tunneling_event_warning_threshold%2Catp_critical_event_critical_threshold%2Catp_critical_event_warning_threshold&_max_results=25"
 ```
 
 </div>
-<div id="tabs-149-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-python-tab" data-language="python">
+<div id="tabs-213-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-213-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +871,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/grid:dashboard"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "analytics_tunneling_event_critical_threshold,analytics_tunneling_event_warning_threshold,atp_critical_event_critical_threshold,atp_critical_event_warning_threshold", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +885,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-149-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-bash-tab" data-language="bash">
+<div id="tabs-213-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-213-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +898,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:dashboard?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:dashboard?_return_fields=analytics_tunneling_event_critical_threshold%2Canalytics_tunneling_event_warning_threshold%2Catp_critical_event_critical_threshold%2Catp_critical_event_warning_threshold&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-149-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-powershell-tab" data-language="powershell">
+<div id="tabs-213-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-213-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +912,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid:dashboard?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/grid:dashboard?_return_fields=analytics_tunneling_event_critical_threshold%2Canalytics_tunneling_event_warning_threshold%2Catp_critical_event_critical_threshold%2Catp_critical_event_warning_threshold&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +926,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-214-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-214-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-214-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-214-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-214-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-214-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-214-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-214-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-214-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "analytics_tunneling_event_critical_threshold": 10,   "analytics_tunneling_event_warning_threshold": 10 }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-214-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "analytics_tunneling_event_critical_threshold": 10,
+  "analytics_tunneling_event_warning_threshold": 10
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-214-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "analytics_tunneling_event_critical_threshold": 10,   "analytics_tunneling_event_warning_threshold": 10 }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-214-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-214-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "analytics_tunneling_event_critical_threshold": 10,
+  "analytics_tunneling_event_warning_threshold": 10
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "grid:dashboard/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "analytics_tunneling_event_critical_threshold": 10
   }
 ]
 ```
@@ -154,281 +1031,18 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="grid-dashboard-grid-dashboard-object">
-
+<h1>grid:dashboard : Grid Dashboard object.</h1>
 <p>The Grid Dashboard object provides a configuration interface for threshold
 values that are used to warn about critical ATP, RPZ and Analytics events.
 These threshold values are used to calculate the security status for ATP,
 RPZ, and Analytics.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:dashboard are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the object reference is always the “GridDashboard” string.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>analytics_tunneling_event_critical_threshold, analytics_tunneling_event_warning_threshold, atp_critical_event_critical_threshold, atp_critical_event_warning_threshold, atp_major_event_critical_threshold, atp_major_event_warning_threshold, atp_warning_event_critical_threshold, atp_warning_event_warning_threshold, rpz_blocked_hit_critical_threshold, rpz_blocked_hit_warning_threshold, rpz_passthru_event_critical_threshold, rpz_passthru_event_warning_threshold, rpz_substituted_hit_critical_threshold, rpz_substituted_hit_warning_threshold</strong>.</p>
-<section id="analytics-tunneling-event-critical-threshold">
-<h3>analytics_tunneling_event_critical_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.analytics_tunneling_event_critical_threshold">
-analytics_tunneling_event_critical_threshold</dt>
-<dd></dd></dl>
 
-<p>The Grid Dashboard critical threshold for Analytics tunneling events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>5</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The analytics_tunneling_event_critical_threshold is part of the base object.</p>
-</section>
-<section id="analytics-tunneling-event-warning-threshold">
-<h3>analytics_tunneling_event_warning_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.analytics_tunneling_event_warning_threshold">
-analytics_tunneling_event_warning_threshold</dt>
-<dd></dd></dl>
 
-<p>The Grid Dashboard warning threshold for Analytics tunneling events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The analytics_tunneling_event_warning_threshold is part of the base object.</p>
-</section>
-<section id="atp-critical-event-critical-threshold">
-<h3>atp_critical_event_critical_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.atp_critical_event_critical_threshold">
-atp_critical_event_critical_threshold</dt>
-<dd></dd></dl>
 
-<p>The Grid Dashboard critical threshold for ATP critical events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>5</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The atp_critical_event_critical_threshold is part of the base object.</p>
-</section>
-<section id="atp-critical-event-warning-threshold">
-<h3>atp_critical_event_warning_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.atp_critical_event_warning_threshold">
-atp_critical_event_warning_threshold</dt>
-<dd></dd></dl>
-
-<p>The Grid Dashboard warning threshold for ATP critical events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The atp_critical_event_warning_threshold is part of the base object.</p>
-</section>
-<section id="atp-major-event-critical-threshold">
-<h3>atp_major_event_critical_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.atp_major_event_critical_threshold">
-atp_major_event_critical_threshold</dt>
-<dd></dd></dl>
-
-<p>The Grid Dashboard critical threshold for ATP major events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>100</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The atp_major_event_critical_threshold is part of the base object.</p>
-</section>
-<section id="atp-major-event-warning-threshold">
-<h3>atp_major_event_warning_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.atp_major_event_warning_threshold">
-atp_major_event_warning_threshold</dt>
-<dd></dd></dl>
-
-<p>The Grid Dashboard warning threshold for ATP major events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>20</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The atp_major_event_warning_threshold is part of the base object.</p>
-</section>
-<section id="atp-warning-event-critical-threshold">
-<h3>atp_warning_event_critical_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.atp_warning_event_critical_threshold">
-atp_warning_event_critical_threshold</dt>
-<dd></dd></dl>
-
-<p>The Grid Dashboard critical threshold for ATP warning events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The atp_warning_event_critical_threshold is part of the base object.</p>
-</section>
-<section id="atp-warning-event-warning-threshold">
-<h3>atp_warning_event_warning_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.atp_warning_event_warning_threshold">
-atp_warning_event_warning_threshold</dt>
-<dd></dd></dl>
-
-<p>The Grid Dashboard warning threshold for ATP warning events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>100</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The atp_warning_event_warning_threshold is part of the base object.</p>
-</section>
-<section id="rpz-blocked-hit-critical-threshold">
-<h3>rpz_blocked_hit_critical_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.rpz_blocked_hit_critical_threshold">
-rpz_blocked_hit_critical_threshold</dt>
-<dd></dd></dl>
-
-<p>The critical threshold value for blocked RPZ hits in the Grid
-dashboard.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>100</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_blocked_hit_critical_threshold is part of the base object.</p>
-</section>
-<section id="rpz-blocked-hit-warning-threshold">
-<h3>rpz_blocked_hit_warning_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.rpz_blocked_hit_warning_threshold">
-rpz_blocked_hit_warning_threshold</dt>
-<dd></dd></dl>
-
-<p>The warning threshold value for blocked RPZ hits in the Grid dashboard.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_blocked_hit_warning_threshold is part of the base object.</p>
-</section>
-<section id="rpz-passthru-event-critical-threshold">
-<h3>rpz_passthru_event_critical_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.rpz_passthru_event_critical_threshold">
-rpz_passthru_event_critical_threshold</dt>
-<dd></dd></dl>
-
-<p>The Grid Dashboard critical threshold for RPZ passthru events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_passthru_event_critical_threshold is part of the base object.</p>
-</section>
-<section id="rpz-passthru-event-warning-threshold">
-<h3>rpz_passthru_event_warning_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.rpz_passthru_event_warning_threshold">
-rpz_passthru_event_warning_threshold</dt>
-<dd></dd></dl>
-
-<p>The Grid Dashboard warning threshold for RPZ passthru events.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>100</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_passthru_event_warning_threshold is part of the base object.</p>
-</section>
-<section id="rpz-substituted-hit-critical-threshold">
-<h3>rpz_substituted_hit_critical_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.rpz_substituted_hit_critical_threshold">
-rpz_substituted_hit_critical_threshold</dt>
-<dd></dd></dl>
-
-<p>The critical threshold value for substituted RPZ hits in the Grid
-dashboard.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>10</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_substituted_hit_critical_threshold is part of the base object.</p>
-</section>
-<section id="rpz-substituted-hit-warning-threshold">
-<h3>rpz_substituted_hit_warning_threshold</h3>
-<dl class="wapi attribute">
-<dt id="grid:dashboard.rpz_substituted_hit_warning_threshold">
-rpz_substituted_hit_warning_threshold</dt>
-<dd></dd></dl>
-
-<p>The warning threshold value for substituted RPZ hits in the Grid
-dashboard.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The rpz_substituted_hit_warning_threshold is part of the base object.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -550,5 +1164,4 @@ dashboard.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

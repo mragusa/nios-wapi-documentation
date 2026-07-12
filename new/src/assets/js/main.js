@@ -12,7 +12,7 @@
   var toc = document.querySelector('[data-toc]');
   if (toc) {
     var headings = Array.from(document.querySelectorAll('.doc-page h2, .doc-page h3')).filter(function (heading) { return heading.id; });
-    headings.slice(0, 30).forEach(function (heading) {
+    headings.forEach(function (heading) {
       var link = document.createElement('a');
       link.href = '#' + heading.id;
       link.textContent = heading.textContent.replace('#', '').trim();

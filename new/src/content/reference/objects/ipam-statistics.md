@@ -8,19 +8,20 @@ sourcePath: "objects/ipam.statistics.html"
 permalink: "/reference/objects/ipam-statistics/index.html"
 ---
 
+<span id="module-ipam:statistics"></span><span id="ipam-statistics-ipam-statistics-object"></span>
+
 ## Purpose
 
 A synthetic object used to view the IPAM statistics of the network or network container in an Infoblox appliance
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/ipam:statistics` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/ipam:statistics` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/ipam:statistics` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,444 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to ipam:statistics are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the ipamstatistics object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the network view associated with an ipamstatistics object.</p></li>
+<li><p>IP address of the network.</p></li>
+<li><p>CIDR of the network.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>ipam:statistics/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:external1/11.0.0.0/8</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`cidr`](#field-cidr) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`conflict_count`](#field-conflict-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
+| [`network`](#field-network) | String. | Optional/conditional | Yes | No | Yes |
+| [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | Yes |
+| [`unmanaged_count`](#field-unmanaged-count) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`utilization`](#field-utilization) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`utilization_update`](#field-utilization-update) | Timestamp. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-cidr">
+<span id="cidr"></span><span id="ipam-statistics-cidr"></span><span id="ipam:statistics.cidr"></span>
+
+<h3 id="field-cidr"><code>cidr</code></h3>
+
+<p>The network CIDR.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The cidr is part of the base object.</p>
+<p>The cidr cannot be updated.</p>
+<p>cidr cannot be written.</p></div>
+
+#### cidr Examples
+
+<div class="field-examples" data-field-example="field-cidr">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipam:statistics/<object-reference>",
+  "cidr": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-conflict-count">
+<span id="conflict-count"></span><span id="ipam-statistics-conflict-count"></span><span id="ipam:statistics.conflict_count"></span>
+
+<h3 id="field-conflict-count"><code>conflict_count</code></h3>
+
+<p>The number of conflicts discovered via network discovery.
+This attribute is only valid for a Network object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The conflict_count cannot be updated.</p>
+<p>conflict_count cannot be written.</p></div>
+
+#### conflict_count Examples
+
+<div class="field-examples" data-field-example="field-conflict-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipam:statistics/<object-reference>",
+  "conflict_count": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-ad-user-data">
+<span id="ms-ad-user-data"></span><span id="ipam-statistics-ms-ad-user-data"></span><span id="ipam:statistics.ms_ad_user_data"></span>
+
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+
+<p>The Microsoft Active Directory user related information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Active Directory User Data struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ms_ad_user_data cannot be updated.</p>
+<p>ms_ad_user_data cannot be written.</p></div>
+
+#### ms_ad_user_data Examples
+
+<div class="field-examples" data-field-example="field-ms-ad-user-data">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipam:statistics/<object-reference>",
+  "ms_ad_user_data": {"value":"<ms_ad_user_data>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network">
+<span id="network"></span><span id="ipam-statistics-network"></span><span id="ipam:statistics.network"></span>
+
+<h3 id="field-network"><code>network</code></h3>
+
+<p>The network address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network is part of the base object.</p>
+<p>The network cannot be updated.</p>
+<p>network cannot be written.</p></div>
+
+#### network Examples
+
+<div class="field-examples" data-field-example="field-network">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipam:statistics?network=%3Cnetwork%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipam:statistics/<object-reference>",
+  "network": "192.0.2.0/24"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="ipam-statistics-network-view"></span><span id="ipam:statistics.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>The network view.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view is part of the base object.</p>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipam:statistics?network_view=%3Cnetwork_view%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipam:statistics/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-unmanaged-count">
+<span id="unmanaged-count"></span><span id="ipam-statistics-unmanaged-count"></span><span id="ipam:statistics.unmanaged_count"></span>
+
+<h3 id="field-unmanaged-count"><code>unmanaged_count</code></h3>
+
+<p>The number of unmanaged IP addresses as discovered by network
+discovery. This attribute is only valid for a Network object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The unmanaged_count cannot be updated.</p>
+<p>unmanaged_count cannot be written.</p></div>
+
+#### unmanaged_count Examples
+
+<div class="field-examples" data-field-example="field-unmanaged-count">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipam:statistics/<object-reference>",
+  "unmanaged_count": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-utilization">
+<span id="utilization"></span><span id="ipam-statistics-utilization"></span><span id="ipam:statistics.utilization"></span>
+
+<h3 id="field-utilization"><code>utilization</code></h3>
+
+<p>The network utilization in percentage.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The utilization cannot be updated.</p>
+<p>utilization cannot be written.</p></div>
+
+#### utilization Examples
+
+<div class="field-examples" data-field-example="field-utilization">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipam:statistics/<object-reference>",
+  "utilization": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-utilization-update">
+<span id="utilization-update"></span><span id="ipam-statistics-utilization-update"></span><span id="ipam:statistics.utilization_update"></span>
+
+<h3 id="field-utilization-update"><code>utilization_update</code></h3>
+
+<p>The time that the utilization statistics were updated last. This
+attribute is only valid for a Network object. For a Network
+Container object, the return value is undefined.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The utilization_update cannot be updated.</p>
+<p>utilization_update cannot be written.</p></div>
+
+#### utilization_update Examples
+
+<div class="field-examples" data-field-example="field-utilization-update">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipam:statistics/<object-reference>",
+  "utilization_update": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-178-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-178-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-178-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-178-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-178-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-178-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-178-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-178-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-252-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-252-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-252-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-252-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-252-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-252-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-178-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-178-curl-tab" data-language="curl">
+<div id="tabs-252-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +480,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ipam:statistics?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/ipam:statistics?_return_fields=cidr%2Cnetwork%2Cnetwork_view&_max_results=25"
 ```
 
 </div>
-<div id="tabs-178-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-178-python-tab" data-language="python">
+<div id="tabs-252-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +495,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/ipam:statistics"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "cidr,network,network_view", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +509,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-178-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-178-bash-tab" data-language="bash">
+<div id="tabs-252-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +522,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ipam:statistics?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/ipam:statistics?_return_fields=cidr%2Cnetwork%2Cnetwork_view&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-178-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-178-powershell-tab" data-language="powershell">
+<div id="tabs-252-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-252-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +536,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/ipam:statistics?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/ipam:statistics?_return_fields=cidr%2Cnetwork%2Cnetwork_view&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +550,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "ipam:statistics/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "cidr": 10
   }
 ]
 ```
@@ -154,192 +589,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="ipam-statistics-ipam-statistics-object">
-
+<h1>ipam:statistics : IPAM statistics object.</h1>
 <p>A synthetic object used to view the IPAM statistics of the network
 or network container in an Infoblox appliance</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to ipam:statistics are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the ipamstatistics object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of the network view associated with an ipamstatistics object.</p></li>
-<li><p>IP address of the network.</p></li>
-<li><p>CIDR of the network.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>ipam:statistics/ZG5zLm5ldHdvcmskMTEuMC4wLjAvOC8xMQ:external1/11.0.0.0/8</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>cidr, network, network_view</strong>.</p>
-<section id="cidr">
-<h3>cidr</h3>
-<dl class="wapi attribute">
-<dt id="ipam:statistics.cidr">
-cidr</dt>
-<dd></dd></dl>
 
-<p>The network CIDR.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cidr is part of the base object.</p>
-<p>The cidr cannot be updated.</p>
-<p>cidr cannot be written.</p>
-</section>
-<section id="conflict-count">
-<h3>conflict_count</h3>
-<dl class="wapi attribute">
-<dt id="ipam:statistics.conflict_count">
-conflict_count</dt>
-<dd></dd></dl>
 
-<p>The number of conflicts discovered via network discovery.
-This attribute is only valid for a Network object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The conflict_count cannot be updated.</p>
-<p>conflict_count cannot be written.</p>
-</section>
-<section id="ms-ad-user-data">
-<h3>ms_ad_user_data</h3>
-<dl class="wapi attribute">
-<dt id="ipam:statistics.ms_ad_user_data">
-ms_ad_user_data</dt>
-<dd></dd></dl>
 
-<p>The Microsoft Active Directory user related information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Active Directory User Data</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_ad_user_data cannot be updated.</p>
-<p>ms_ad_user_data cannot be written.</p>
-</section>
-<section id="network">
-<h3>network</h3>
-<dl class="wapi attribute">
-<dt id="ipam:statistics.network">
-network</dt>
-<dd></dd></dl>
-
-<p>The network address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network is part of the base object.</p>
-<p>The network cannot be updated.</p>
-<p>network cannot be written.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="ipam:statistics.network_view">
-network_view</dt>
-<dd></dd></dl>
-
-<p>The network view.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network_view is part of the base object.</p>
-<p>The network_view cannot be updated.</p>
-<p>network_view cannot be written.</p>
-</section>
-<section id="unmanaged-count">
-<h3>unmanaged_count</h3>
-<dl class="wapi attribute">
-<dt id="ipam:statistics.unmanaged_count">
-unmanaged_count</dt>
-<dd></dd></dl>
-
-<p>The number of unmanaged IP addresses as discovered by network
-discovery. This attribute is only valid for a Network object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The unmanaged_count cannot be updated.</p>
-<p>unmanaged_count cannot be written.</p>
-</section>
-<section id="utilization">
-<h3>utilization</h3>
-<dl class="wapi attribute">
-<dt id="ipam:statistics.utilization">
-utilization</dt>
-<dd></dd></dl>
-
-<p>The network utilization in percentage.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The utilization cannot be updated.</p>
-<p>utilization cannot be written.</p>
-</section>
-<section id="utilization-update">
-<h3>utilization_update</h3>
-<dl class="wapi attribute">
-<dt id="ipam:statistics.utilization_update">
-utilization_update</dt>
-<dd></dd></dl>
-
-<p>The time that the utilization statistics were updated last. This
-attribute is only valid for a Network object. For a Network
-Container object, the return value is undefined.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The utilization_update cannot be updated.</p>
-<p>utilization_update cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -419,5 +678,4 @@ Container object, the return value is undefined.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

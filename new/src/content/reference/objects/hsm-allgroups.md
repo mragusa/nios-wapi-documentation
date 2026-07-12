@@ -8,19 +8,19 @@ sourcePath: "objects/hsm.allgroups.html"
 permalink: "/reference/objects/hsm-allgroups/index.html"
 ---
 
+<span id="module-hsm:allgroups"></span><span id="hsm-allgroups-all-hardware-security-module-groups-object"></span>
+
 ## Purpose
 
 The All Hardware Security Module (HSM) groups object is used to retrieve all HSM groups configured on the appliance.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/hsm:allgroups` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/hsm:allgroups` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/hsm:allgroups` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,101 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to hsm:allgroups are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the All HSM groups object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>‘hsm’ string</p></li>
+</ul>
+</blockquote>
+<p>Example: hsm:allgroups/ZGldHdvcmtfdmlldyQxMTk:hsm</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`groups`](#field-groups) | An array of the following objects: hsm:thaleslunagroup , hsm:entrustnshieldgroup . This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-groups">
+<span id="groups"></span><span id="hsm-allgroups-groups"></span><span id="hsm:allgroups.groups"></span>
+
+<h3 id="field-groups"><code>groups</code></h3>
+
+<p>The list of HSM groups configured on the appliance.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | An array of the following objects: hsm:thaleslunagroup , hsm:entrustnshieldgroup . This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | The default is a list that contains all HSM groups configured on the appliance |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default is a list that contains all HSM groups configured on the appliance</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The groups is part of the base object.</p></div>
+
+#### groups Examples
+
+<div class="field-examples" data-field-example="field-groups">
+
+Response field example:
+
+```json
+{
+  "_ref": "hsm:allgroups/<object-reference>",
+  "groups": ["<groups>"]
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-169-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-169-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-169-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-169-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-169-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-169-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-169-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-169-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-239-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-239-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-239-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-239-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-239-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-239-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-239-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-239-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-169-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-curl-tab" data-language="curl">
+<div id="tabs-239-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +136,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/hsm:allgroups?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/hsm:allgroups?_return_fields=groups&_max_results=25"
 ```
 
 </div>
-<div id="tabs-169-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-python-tab" data-language="python">
+<div id="tabs-239-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +151,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/hsm:allgroups"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "groups", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +165,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-169-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-bash-tab" data-language="bash">
+<div id="tabs-239-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +178,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/hsm:allgroups?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/hsm:allgroups?_return_fields=groups&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-169-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-169-powershell-tab" data-language="powershell">
+<div id="tabs-239-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-239-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +192,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/hsm:allgroups?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/hsm:allgroups?_return_fields=groups&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +206,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "hsm:allgroups/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "groups": ["<groups>"]
   }
 ]
 ```
@@ -154,64 +245,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="hsm-allgroups-all-hardware-security-module-groups-object">
-
+<h1>hsm:allgroups : All Hardware Security Module groups object.</h1>
 <p>The All Hardware Security Module (HSM) groups object is used to retrieve all
 HSM groups configured on the appliance.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to hsm:allgroups are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the All HSM groups object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>‘hsm’ string</p></li>
-</ul>
-</blockquote>
-<p>Example: hsm:allgroups/ZGldHdvcmtfdmlldyQxMTk:hsm</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>groups</strong>.</p>
-<section id="groups">
-<h3>groups</h3>
-<dl class="wapi attribute">
-<dt id="hsm:allgroups.groups">
-groups</dt>
-<dd></dd></dl>
 
-<p>The list of HSM groups configured on the appliance.</p>
-<p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link">hsm:thaleslunagroup</a>, <a href="#legacy-link">hsm:entrustnshieldgroup</a>.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default is a list that contains all HSM groups configured on the appliance</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The groups is part of the base object.</p>
-</section>
-</section>
+
+
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -242,5 +285,4 @@ groups</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

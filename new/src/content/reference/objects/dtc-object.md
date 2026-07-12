@@ -8,19 +8,19 @@ sourcePath: "objects/dtc.object.html"
 permalink: "/reference/objects/dtc-object/index.html"
 ---
 
+<span id="module-dtc:object"></span><span id="dtc-object-dtc-object"></span>
+
 ## Purpose
 
 An object for all load balancer managed DTC objects.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:object` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:object` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:object` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,630 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:object are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a DTC object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of DTC object</p></li>
+</ul>
+</blockquote>
+<p>Example:  dtc:object/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCobject1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`abstract_type`](#field-abstract-type) | String. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`display_type`](#field-display-type) | String. | Optional/conditional | Yes | No | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`ipv4_address_list`](#field-ipv4-address-list) | String array. | Optional/conditional | Yes | No | No |
+| [`ipv6_address_list`](#field-ipv6-address-list) | String array. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`object`](#field-object) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | String. Valid values are: BLUE GRAY GREEN NONE RED YELLOW | Optional/conditional | Yes | No | No |
+| [`status_time`](#field-status-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`status_member`](#field-status-member) | String. | Search-only | No | No | Yes |
+| [`type`](#field-type) | String. Valid values are: LBDN POOL SERVER | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-abstract-type">
+<span id="abstract-type"></span><span id="dtc-object-abstract-type"></span><span id="dtc:object.abstract_type"></span>
+
+<h3 id="field-abstract-type"><code>abstract_type</code></h3>
+
+<p>The abstract object type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The abstract_type is part of the base object.</p>
+<p>The abstract_type cannot be updated.</p>
+<p>abstract_type cannot be written.</p></div>
+
+#### abstract_type Examples
+
+<div class="field-examples" data-field-example="field-abstract-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "abstract_type": "<abstract_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-object-comment"></span><span id="dtc:object.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The comment for the DTC object; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:object?comment=%3Ccomment%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-display-type">
+<span id="display-type"></span><span id="dtc-object-display-type"></span><span id="dtc:object.display_type"></span>
+
+<h3 id="field-display-type"><code>display_type</code></h3>
+
+<p>The display object type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The display_type is part of the base object.</p>
+<p>The display_type cannot be updated.</p>
+<p>display_type cannot be written.</p></div>
+
+#### display_type Examples
+
+<div class="field-examples" data-field-example="field-display-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "display_type": "<display_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="dtc-object-extattrs"></span><span id="dtc:object.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:object?extattrs=%3Cextattrs%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv4-address-list">
+<span id="ipv4-address-list"></span><span id="dtc-object-ipv4-address-list"></span><span id="dtc:object.ipv4_address_list"></span>
+
+<h3 id="field-ipv4-address-list"><code>ipv4_address_list</code></h3>
+
+<p>The list of IPv4 addresses.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ipv4_address_list cannot be updated.</p>
+<p>ipv4_address_list cannot be written.</p></div>
+
+#### ipv4_address_list Examples
+
+<div class="field-examples" data-field-example="field-ipv4-address-list">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "ipv4_address_list": ["<ipv4_address_list>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv6-address-list">
+<span id="ipv6-address-list"></span><span id="dtc-object-ipv6-address-list"></span><span id="dtc:object.ipv6_address_list"></span>
+
+<h3 id="field-ipv6-address-list"><code>ipv6_address_list</code></h3>
+
+<p>The list of IPv6 addresses.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ipv6_address_list cannot be updated.</p>
+<p>ipv6_address_list cannot be written.</p></div>
+
+#### ipv6_address_list Examples
+
+<div class="field-examples" data-field-example="field-ipv6-address-list">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "ipv6_address_list": ["<ipv6_address_list>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dtc-object-name"></span><span id="dtc:object.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The display name of the DTC object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:object?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-object">
+<span id="object"></span><span id="dtc-object-object"></span><span id="dtc:object.object"></span>
+
+<h3 id="field-object"><code>object</code></h3>
+
+<p>The specific DTC object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The object cannot be updated.</p>
+<p>object cannot be written.</p></div>
+
+#### object Examples
+
+<div class="field-examples" data-field-example="field-object">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "object": "<object>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="dtc-object-status"></span><span id="dtc:object.status"></span>
+
+<h3 id="field-status"><code>status</code></h3>
+
+<p>The availability color status.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: BLUE GRAY GREEN NONE RED YELLOW |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status is part of the base object.</p>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+
+#### status Examples
+
+<div class="field-examples" data-field-example="field-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "status": "<status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status-time">
+<span id="status-time"></span><span id="dtc-object-status-time"></span><span id="dtc:object.status_time"></span>
+
+<h3 id="field-status-time"><code>status_time</code></h3>
+
+<p>The timestamp when status or health was last determined.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status_time cannot be updated.</p>
+<p>status_time cannot be written.</p></div>
+
+#### status_time Examples
+
+<div class="field-examples" data-field-example="field-status-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:object/<object-reference>",
+  "status_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status-member">
+<span id="status-member"></span><span id="dtc-object-status-member"></span><span id="dtc:object.status_member"></span>
+
+<h3 id="field-status-member"><code>status_member</code></h3>
+
+<p>The name of the status member to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>status_member is a search-only field.</p></div>
+
+#### status_member Examples
+
+<div class="field-examples" data-field-example="field-status-member">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:object?status_member=%3Cstatus_member%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="dtc-object-type"></span><span id="dtc:object.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>The type of the managed object to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: LBDN POOL SERVER |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>type is a search-only field.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:object?type=%3Ctype%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-93-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-93-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-93-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-93-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-93-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-93-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-93-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-93-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-130-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-130-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-130-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-130-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-130-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-130-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-130-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-130-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-93-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-curl-tab" data-language="curl">
+<div id="tabs-130-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-130-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +665,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:object?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:object?_return_fields=abstract_type%2Ccomment%2Cdisplay_type%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-93-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-python-tab" data-language="python">
+<div id="tabs-130-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-130-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +680,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:object"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "abstract_type,comment,display_type,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +694,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-93-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-bash-tab" data-language="bash">
+<div id="tabs-130-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-130-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +707,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:object?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:object?_return_fields=abstract_type%2Ccomment%2Cdisplay_type%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-93-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-93-powershell-tab" data-language="powershell">
+<div id="tabs-130-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-130-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +721,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:object?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:object?_return_fields=abstract_type%2Ccomment%2Cdisplay_type%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +735,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:object/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "abstract_type": "<abstract_type>"
   }
 ]
 ```
@@ -154,287 +774,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-object-dtc-object">
-
+<h1>dtc:object : DTC object.</h1>
 <p>An object for all load balancer managed DTC objects.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:object are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of a DTC object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of DTC object</p></li>
-</ul>
-</blockquote>
-<p>Example:  dtc:object/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCobject1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>abstract_type, comment, display_type, name, status</strong>.</p>
-<section id="abstract-type">
-<h3>abstract_type</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.abstract_type">
-abstract_type</dt>
-<dd></dd></dl>
 
-<p>The abstract object type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The abstract_type is part of the base object.</p>
-<p>The abstract_type cannot be updated.</p>
-<p>abstract_type cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The comment for the DTC object; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-<p>The comment cannot be updated.</p>
-<p>comment cannot be written.</p>
-</section>
-<section id="display-type">
-<h3>display_type</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.display_type">
-display_type</dt>
-<dd></dd></dl>
 
-<p>The display object type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The display_type is part of the base object.</p>
-<p>The display_type cannot be updated.</p>
-<p>display_type cannot be written.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="ipv4-address-list">
-<h3>ipv4_address_list</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.ipv4_address_list">
-ipv4_address_list</dt>
-<dd></dd></dl>
-
-<p>The list of IPv4 addresses.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ipv4_address_list cannot be updated.</p>
-<p>ipv4_address_list cannot be written.</p>
-</section>
-<section id="ipv6-address-list">
-<h3>ipv6_address_list</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.ipv6_address_list">
-ipv6_address_list</dt>
-<dd></dd></dl>
-
-<p>The list of IPv6 addresses.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ipv6_address_list cannot be updated.</p>
-<p>ipv6_address_list cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The display name of the DTC object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="object">
-<h3>object</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.object">
-object</dt>
-<dd></dd></dl>
-
-<p>The specific DTC object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The object cannot be updated.</p>
-<p>object cannot be written.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.status">
-status</dt>
-<dd></dd></dl>
-
-<p>The availability color status.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>BLUE</p></li>
-<li><p>GRAY</p></li>
-<li><p>GREEN</p></li>
-<li><p>NONE</p></li>
-<li><p>RED</p></li>
-<li><p>YELLOW</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status is part of the base object.</p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-<section id="status-time">
-<h3>status_time</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.status_time">
-status_time</dt>
-<dd></dd></dl>
-
-<p>The timestamp when status or health was last determined.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status_time cannot be updated.</p>
-<p>status_time cannot be written.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="status-member">
-<h3>status_member</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.status_member">
-status_member</dt>
-<dd></dd></dl>
-
-<p>The name of the status member to search for.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>status_member is a search-only field.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="dtc:object.type">
-type</dt>
-<dd></dd></dl>
-
-<p>The type of the managed object to search for.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>LBDN</p></li>
-<li><p>POOL</p></li>
-<li><p>SERVER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>type is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -554,5 +903,4 @@ type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

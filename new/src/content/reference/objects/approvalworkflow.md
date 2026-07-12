@@ -8,19 +8,23 @@ sourcePath: "objects/approvalworkflow.html"
 permalink: "/reference/objects/approvalworkflow/index.html"
 ---
 
+<span id="module-approvalworkflow"></span><span id="approvalworkflow-the-approval-workflow-object"></span>
+
 ## Purpose
 
 The approval workflow object supports routing certain core network service tasks submitted by an admin group to another approval. You can add an admin group to an approval workflow and define the group as a submitter or an approver group. You can also define when and to whom e-mail notifications must be sent, and configure options such as whether the submitters or approvers must enter a comment or a ticket number when they submit tasks for approval. Approval workflows are useful when you want to control tasks that require reviews.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/approvalworkflow` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/approvalworkflow` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/approvalworkflow` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/approvalworkflow` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -33,16 +37,1146 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `approval_group`
 - `submitter_group`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to approvalworkflow are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the approval workflow object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Submitter group name</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>approvalworkflow/
+ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group-1</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`approval_group`](#field-approval-group) | String. | Required | Yes | Yes | Yes |
+| [`approval_notify_to`](#field-approval-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
+| [`approved_notify_to`](#field-approved-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
+| [`approver_comment`](#field-approver-comment) | String. Valid values are: OPTIONAL REQUIRED UNUSED | Optional/conditional | Yes | Yes | No |
+| [`enable_approval_notify`](#field-enable-approval-notify) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_approved_notify`](#field-enable-approved-notify) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_failed_notify`](#field-enable-failed-notify) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_notify_group`](#field-enable-notify-group) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_notify_user`](#field-enable-notify-user) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_rejected_notify`](#field-enable-rejected-notify) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_rescheduled_notify`](#field-enable-rescheduled-notify) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`enable_succeeded_notify`](#field-enable-succeeded-notify) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`failed_notify_to`](#field-failed-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
+| [`rejected_notify_to`](#field-rejected-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
+| [`rescheduled_notify_to`](#field-rescheduled-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
+| [`submitter_comment`](#field-submitter-comment) | String. Valid values are: OPTIONAL REQUIRED UNUSED | Optional/conditional | Yes | Yes | No |
+| [`submitter_group`](#field-submitter-group) | String. | Required | Yes | Yes | Yes |
+| [`succeeded_notify_to`](#field-succeeded-notify-to) | String. Valid values are: APPROVER BOTH SUBMITTER | Optional/conditional | Yes | Yes | No |
+| [`ticket_number`](#field-ticket-number) | String. Valid values are: OPTIONAL REQUIRED UNUSED | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-approval-group">
+<span id="approval-group"></span><span id="approvalworkflow-approval-group"></span><span id="approvalworkflow.approval_group"></span>
+
+<h3 id="field-approval-group"><code>approval_group</code></h3>
+
+<p>The approval administration group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The approval_group is part of the base object.</p></div>
+
+#### approval_group Examples
+
+<div class="field-examples" data-field-example="field-approval-group">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/approvalworkflow?approval_group=%3Capproval_group%3E
+```
+
+Request body example:
+
+```json
+{
+  "approval_group": "<approval_group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "approval_group": "<approval_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-approval-notify-to">
+<span id="approval-notify-to"></span><span id="approvalworkflow-approval-notify-to"></span><span id="approvalworkflow.approval_notify_to"></span>
+
+<h3 id="field-approval-notify-to"><code>approval_notify_to</code></h3>
+
+<p>The destination for approval task notifications.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | BOTH |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>BOTH</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### approval_notify_to Examples
+
+<div class="field-examples" data-field-example="field-approval-notify-to">
+
+Request body example:
+
+```json
+{
+  "approval_notify_to": "<approval_notify_to>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "approval_notify_to": "<approval_notify_to>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-approved-notify-to">
+<span id="approved-notify-to"></span><span id="approvalworkflow-approved-notify-to"></span><span id="approvalworkflow.approved_notify_to"></span>
+
+<h3 id="field-approved-notify-to"><code>approved_notify_to</code></h3>
+
+<p>The destination for approved task notifications.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | BOTH |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>BOTH</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### approved_notify_to Examples
+
+<div class="field-examples" data-field-example="field-approved-notify-to">
+
+Request body example:
+
+```json
+{
+  "approved_notify_to": "<approved_notify_to>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "approved_notify_to": "<approved_notify_to>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-approver-comment">
+<span id="approver-comment"></span><span id="approvalworkflow-approver-comment"></span><span id="approvalworkflow.approver_comment"></span>
+
+<h3 id="field-approver-comment"><code>approver_comment</code></h3>
+
+<p>The requirement for the comment when an approver approves a submitted
+task.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: OPTIONAL REQUIRED UNUSED |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | UNUSED |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>UNUSED</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### approver_comment Examples
+
+<div class="field-examples" data-field-example="field-approver-comment">
+
+Request body example:
+
+```json
+{
+  "approver_comment": "<approver_comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "approver_comment": "<approver_comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-approval-notify">
+<span id="enable-approval-notify"></span><span id="approvalworkflow-enable-approval-notify"></span><span id="approvalworkflow.enable_approval_notify"></span>
+
+<h3 id="field-enable-approval-notify"><code>enable_approval_notify</code></h3>
+
+<p>Determines whether approval task notifications are enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_approval_notify Examples
+
+<div class="field-examples" data-field-example="field-enable-approval-notify">
+
+Request body example:
+
+```json
+{
+  "enable_approval_notify": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "enable_approval_notify": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-approved-notify">
+<span id="enable-approved-notify"></span><span id="approvalworkflow-enable-approved-notify"></span><span id="approvalworkflow.enable_approved_notify"></span>
+
+<h3 id="field-enable-approved-notify"><code>enable_approved_notify</code></h3>
+
+<p>Determines whether approved task notifications are enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_approved_notify Examples
+
+<div class="field-examples" data-field-example="field-enable-approved-notify">
+
+Request body example:
+
+```json
+{
+  "enable_approved_notify": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "enable_approved_notify": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-failed-notify">
+<span id="enable-failed-notify"></span><span id="approvalworkflow-enable-failed-notify"></span><span id="approvalworkflow.enable_failed_notify"></span>
+
+<h3 id="field-enable-failed-notify"><code>enable_failed_notify</code></h3>
+
+<p>Determines whether failed task notifications are enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_failed_notify Examples
+
+<div class="field-examples" data-field-example="field-enable-failed-notify">
+
+Request body example:
+
+```json
+{
+  "enable_failed_notify": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "enable_failed_notify": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-notify-group">
+<span id="enable-notify-group"></span><span id="approvalworkflow-enable-notify-group"></span><span id="approvalworkflow.enable_notify_group"></span>
+
+<h3 id="field-enable-notify-group"><code>enable_notify_group</code></h3>
+
+<p>Determines whether e-mail notifications to admin group’s e-mail
+address are enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_notify_group Examples
+
+<div class="field-examples" data-field-example="field-enable-notify-group">
+
+Request body example:
+
+```json
+{
+  "enable_notify_group": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "enable_notify_group": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-notify-user">
+<span id="enable-notify-user"></span><span id="approvalworkflow-enable-notify-user"></span><span id="approvalworkflow.enable_notify_user"></span>
+
+<h3 id="field-enable-notify-user"><code>enable_notify_user</code></h3>
+
+<p>Determines whether e-mail notifications to an admin member’s e-mail
+address are enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_notify_user Examples
+
+<div class="field-examples" data-field-example="field-enable-notify-user">
+
+Request body example:
+
+```json
+{
+  "enable_notify_user": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "enable_notify_user": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-rejected-notify">
+<span id="enable-rejected-notify"></span><span id="approvalworkflow-enable-rejected-notify"></span><span id="approvalworkflow.enable_rejected_notify"></span>
+
+<h3 id="field-enable-rejected-notify"><code>enable_rejected_notify</code></h3>
+
+<p>Determines whether rejected task notifications are enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_rejected_notify Examples
+
+<div class="field-examples" data-field-example="field-enable-rejected-notify">
+
+Request body example:
+
+```json
+{
+  "enable_rejected_notify": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "enable_rejected_notify": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-rescheduled-notify">
+<span id="enable-rescheduled-notify"></span><span id="approvalworkflow-enable-rescheduled-notify"></span><span id="approvalworkflow.enable_rescheduled_notify"></span>
+
+<h3 id="field-enable-rescheduled-notify"><code>enable_rescheduled_notify</code></h3>
+
+<p>Determines whether rescheduled task notifications are enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_rescheduled_notify Examples
+
+<div class="field-examples" data-field-example="field-enable-rescheduled-notify">
+
+Request body example:
+
+```json
+{
+  "enable_rescheduled_notify": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "enable_rescheduled_notify": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-succeeded-notify">
+<span id="enable-succeeded-notify"></span><span id="approvalworkflow-enable-succeeded-notify"></span><span id="approvalworkflow.enable_succeeded_notify"></span>
+
+<h3 id="field-enable-succeeded-notify"><code>enable_succeeded_notify</code></h3>
+
+<p>Determines whether succeeded task notifications are enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### enable_succeeded_notify Examples
+
+<div class="field-examples" data-field-example="field-enable-succeeded-notify">
+
+Request body example:
+
+```json
+{
+  "enable_succeeded_notify": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "enable_succeeded_notify": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="approvalworkflow-extattrs"></span><span id="approvalworkflow.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/approvalworkflow?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-failed-notify-to">
+<span id="failed-notify-to"></span><span id="approvalworkflow-failed-notify-to"></span><span id="approvalworkflow.failed_notify_to"></span>
+
+<h3 id="field-failed-notify-to"><code>failed_notify_to</code></h3>
+
+<p>The destination for failed task notifications.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | BOTH |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>BOTH</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### failed_notify_to Examples
+
+<div class="field-examples" data-field-example="field-failed-notify-to">
+
+Request body example:
+
+```json
+{
+  "failed_notify_to": "<failed_notify_to>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "failed_notify_to": "<failed_notify_to>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rejected-notify-to">
+<span id="rejected-notify-to"></span><span id="approvalworkflow-rejected-notify-to"></span><span id="approvalworkflow.rejected_notify_to"></span>
+
+<h3 id="field-rejected-notify-to"><code>rejected_notify_to</code></h3>
+
+<p>The destination for rejected task notifications.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | BOTH |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>BOTH</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rejected_notify_to Examples
+
+<div class="field-examples" data-field-example="field-rejected-notify-to">
+
+Request body example:
+
+```json
+{
+  "rejected_notify_to": "<rejected_notify_to>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "rejected_notify_to": "<rejected_notify_to>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rescheduled-notify-to">
+<span id="rescheduled-notify-to"></span><span id="approvalworkflow-rescheduled-notify-to"></span><span id="approvalworkflow.rescheduled_notify_to"></span>
+
+<h3 id="field-rescheduled-notify-to"><code>rescheduled_notify_to</code></h3>
+
+<p>The destination for rescheduled task notifications.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | BOTH |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>BOTH</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### rescheduled_notify_to Examples
+
+<div class="field-examples" data-field-example="field-rescheduled-notify-to">
+
+Request body example:
+
+```json
+{
+  "rescheduled_notify_to": "<rescheduled_notify_to>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "rescheduled_notify_to": "<rescheduled_notify_to>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-submitter-comment">
+<span id="submitter-comment"></span><span id="approvalworkflow-submitter-comment"></span><span id="approvalworkflow.submitter_comment"></span>
+
+<h3 id="field-submitter-comment"><code>submitter_comment</code></h3>
+
+<p>The requirement for the comment when a submitter submits a task
+for approval.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: OPTIONAL REQUIRED UNUSED |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | UNUSED |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>UNUSED</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### submitter_comment Examples
+
+<div class="field-examples" data-field-example="field-submitter-comment">
+
+Request body example:
+
+```json
+{
+  "submitter_comment": "<submitter_comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "submitter_comment": "<submitter_comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-submitter-group">
+<span id="submitter-group"></span><span id="approvalworkflow-submitter-group"></span><span id="approvalworkflow.submitter_group"></span>
+
+<h3 id="field-submitter-group"><code>submitter_group</code></h3>
+
+<p>The submitter admininstration group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The submitter_group is part of the base object.</p>
+<p>The submitter_group cannot be updated.</p></div>
+
+#### submitter_group Examples
+
+<div class="field-examples" data-field-example="field-submitter-group">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/approvalworkflow?submitter_group=%3Csubmitter_group%3E
+```
+
+Request body example:
+
+```json
+{
+  "submitter_group": "<submitter_group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "submitter_group": "<submitter_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-succeeded-notify-to">
+<span id="succeeded-notify-to"></span><span id="approvalworkflow-succeeded-notify-to"></span><span id="approvalworkflow.succeeded_notify_to"></span>
+
+<h3 id="field-succeeded-notify-to"><code>succeeded_notify_to</code></h3>
+
+<p>The destination for succeeded task notifications.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: APPROVER BOTH SUBMITTER |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | BOTH |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>BOTH</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### succeeded_notify_to Examples
+
+<div class="field-examples" data-field-example="field-succeeded-notify-to">
+
+Request body example:
+
+```json
+{
+  "succeeded_notify_to": "<succeeded_notify_to>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "succeeded_notify_to": "<succeeded_notify_to>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ticket-number">
+<span id="ticket-number"></span><span id="approvalworkflow-ticket-number"></span><span id="approvalworkflow.ticket_number"></span>
+
+<h3 id="field-ticket-number"><code>ticket_number</code></h3>
+
+<p>The requirement for the ticket number when a submitter submits a task
+for approval.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: OPTIONAL REQUIRED UNUSED |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | UNUSED |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>UNUSED</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ticket_number Examples
+
+<div class="field-examples" data-field-example="field-ticket-number">
+
+Request body example:
+
+```json
+{
+  "ticket_number": "<ticket_number>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "approvalworkflow/<object-reference>",
+  "ticket_number": "<ticket_number>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-18-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-18-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-18-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-18-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-18-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-18-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-18-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-18-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-22-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-22-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-22-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-22-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-22-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-22-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-18-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-curl-tab" data-language="curl">
+<div id="tabs-22-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -52,11 +1186,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/approvalworkflow?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/approvalworkflow?_return_fields=approval_group%2Csubmitter_group&_max_results=25"
 ```
 
 </div>
-<div id="tabs-18-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-python-tab" data-language="python">
+<div id="tabs-22-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-python-tab" data-language="python">
 
 ```python
 import os
@@ -67,7 +1201,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/approvalworkflow"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "approval_group,submitter_group", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -81,7 +1215,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-18-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-bash-tab" data-language="bash">
+<div id="tabs-22-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -94,13 +1228,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/approvalworkflow?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/approvalworkflow?_return_fields=approval_group%2Csubmitter_group&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-18-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-18-powershell-tab" data-language="powershell">
+<div id="tabs-22-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-22-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -108,7 +1242,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/approvalworkflow?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/approvalworkflow?_return_fields=approval_group%2Csubmitter_group&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -122,16 +1256,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-19-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-19-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-19-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-19-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-19-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-19-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-19-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-19-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-23-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-23-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-23-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-23-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-23-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-23-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-23-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-23-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-19-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-curl-tab" data-language="curl">
+<div id="tabs-23-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -144,7 +1278,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-19-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-python-tab" data-language="python">
+<div id="tabs-23-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +1300,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-19-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-bash-tab" data-language="bash">
+<div id="tabs-23-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +1317,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-19-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-19-powershell-tab" data-language="powershell">
+<div id="tabs-23-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-23-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -203,15 +1337,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-24-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-24-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-24-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-24-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-24-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-24-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-24-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-24-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-24-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "approval_group": "<approval_group>",   "approval_notify_to": "<approval_notify_to>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-24-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "approval_group": "<approval_group>",
+  "approval_notify_to": "<approval_notify_to>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-24-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "approval_group": "<approval_group>",   "approval_notify_to": "<approval_notify_to>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-24-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-24-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "approval_group": "<approval_group>",
+  "approval_notify_to": "<approval_notify_to>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "approvalworkflow/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "approval_group": "<approval_group>"
   }
 ]
 ```
@@ -232,12 +1438,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="approvalworkflow-the-approval-workflow-object">
-
+<h1>approvalworkflow : The approval workflow object.</h1>
 <p>The approval workflow object supports routing certain core network service
 tasks submitted by an admin group to another approval. You can add an
 admin group to an approval workflow and define the group as a submitter
@@ -246,447 +1451,9 @@ notifications must be sent, and configure options such as whether the
 submitters or approvers must enter a comment or a ticket number when they
 submit tasks for approval. Approval workflows are useful when you want to
 control tasks that require reviews.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to approvalworkflow are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the approval workflow object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Submitter group name</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>approvalworkflow/
-ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:group-1</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>approval_group, submitter_group</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>approval_group</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>submitter_group</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="approval-group">
-<h3>approval_group</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.approval_group">
-approval_group</dt>
-<dd></dd></dl>
 
-<p>The approval administration group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The approval_group is part of the base object.</p>
-</section>
-<section id="approval-notify-to">
-<h3>approval_notify_to</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.approval_notify_to">
-approval_notify_to</dt>
-<dd></dd></dl>
 
-<p>The destination for approval task notifications.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>APPROVER</p></li>
-<li><p>BOTH</p></li>
-<li><p>SUBMITTER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>BOTH</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="approved-notify-to">
-<h3>approved_notify_to</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.approved_notify_to">
-approved_notify_to</dt>
-<dd></dd></dl>
 
-<p>The destination for approved task notifications.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>APPROVER</p></li>
-<li><p>BOTH</p></li>
-<li><p>SUBMITTER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>BOTH</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="approver-comment">
-<h3>approver_comment</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.approver_comment">
-approver_comment</dt>
-<dd></dd></dl>
-
-<p>The requirement for the comment when an approver approves a submitted
-task.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>OPTIONAL</p></li>
-<li><p>REQUIRED</p></li>
-<li><p>UNUSED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>UNUSED</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-approval-notify">
-<h3>enable_approval_notify</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.enable_approval_notify">
-enable_approval_notify</dt>
-<dd></dd></dl>
-
-<p>Determines whether approval task notifications are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-approved-notify">
-<h3>enable_approved_notify</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.enable_approved_notify">
-enable_approved_notify</dt>
-<dd></dd></dl>
-
-<p>Determines whether approved task notifications are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-failed-notify">
-<h3>enable_failed_notify</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.enable_failed_notify">
-enable_failed_notify</dt>
-<dd></dd></dl>
-
-<p>Determines whether failed task notifications are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-notify-group">
-<h3>enable_notify_group</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.enable_notify_group">
-enable_notify_group</dt>
-<dd></dd></dl>
-
-<p>Determines whether e-mail notifications to admin group’s e-mail
-address are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-notify-user">
-<h3>enable_notify_user</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.enable_notify_user">
-enable_notify_user</dt>
-<dd></dd></dl>
-
-<p>Determines whether e-mail notifications to an admin member’s e-mail
-address are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-rejected-notify">
-<h3>enable_rejected_notify</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.enable_rejected_notify">
-enable_rejected_notify</dt>
-<dd></dd></dl>
-
-<p>Determines whether rejected task notifications are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-rescheduled-notify">
-<h3>enable_rescheduled_notify</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.enable_rescheduled_notify">
-enable_rescheduled_notify</dt>
-<dd></dd></dl>
-
-<p>Determines whether rescheduled task notifications are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="enable-succeeded-notify">
-<h3>enable_succeeded_notify</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.enable_succeeded_notify">
-enable_succeeded_notify</dt>
-<dd></dd></dl>
-
-<p>Determines whether succeeded task notifications are enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="failed-notify-to">
-<h3>failed_notify_to</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.failed_notify_to">
-failed_notify_to</dt>
-<dd></dd></dl>
-
-<p>The destination for failed task notifications.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>APPROVER</p></li>
-<li><p>BOTH</p></li>
-<li><p>SUBMITTER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>BOTH</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="rejected-notify-to">
-<h3>rejected_notify_to</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.rejected_notify_to">
-rejected_notify_to</dt>
-<dd></dd></dl>
-
-<p>The destination for rejected task notifications.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>APPROVER</p></li>
-<li><p>BOTH</p></li>
-<li><p>SUBMITTER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>BOTH</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="rescheduled-notify-to">
-<h3>rescheduled_notify_to</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.rescheduled_notify_to">
-rescheduled_notify_to</dt>
-<dd></dd></dl>
-
-<p>The destination for rescheduled task notifications.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>APPROVER</p></li>
-<li><p>BOTH</p></li>
-<li><p>SUBMITTER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>BOTH</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="submitter-comment">
-<h3>submitter_comment</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.submitter_comment">
-submitter_comment</dt>
-<dd></dd></dl>
-
-<p>The requirement for the comment when a submitter submits a task
-for approval.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>OPTIONAL</p></li>
-<li><p>REQUIRED</p></li>
-<li><p>UNUSED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>UNUSED</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="submitter-group">
-<h3>submitter_group</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.submitter_group">
-submitter_group</dt>
-<dd></dd></dl>
-
-<p>The submitter admininstration group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The submitter_group is part of the base object.</p>
-<p>The submitter_group cannot be updated.</p>
-</section>
-<section id="succeeded-notify-to">
-<h3>succeeded_notify_to</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.succeeded_notify_to">
-succeeded_notify_to</dt>
-<dd></dd></dl>
-
-<p>The destination for succeeded task notifications.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>APPROVER</p></li>
-<li><p>BOTH</p></li>
-<li><p>SUBMITTER</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>BOTH</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ticket-number">
-<h3>ticket_number</h3>
-<dl class="wapi attribute">
-<dt id="approvalworkflow.ticket_number">
-ticket_number</dt>
-<dd></dd></dl>
-
-<p>The requirement for the ticket number when a submitter submits a task
-for approval.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>OPTIONAL</p></li>
-<li><p>REQUIRED</p></li>
-<li><p>UNUSED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>UNUSED</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -850,5 +1617,4 @@ for approval.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

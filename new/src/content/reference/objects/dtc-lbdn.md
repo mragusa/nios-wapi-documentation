@@ -8,19 +8,23 @@ sourcePath: "objects/dtc.lbdn.html"
 permalink: "/reference/objects/dtc-lbdn/index.html"
 ---
 
+<span id="module-dtc:lbdn"></span><span id="dtc-lbdn-dtc-lbdn-object"></span>
+
 ## Purpose
 
 Load Balanced Domain Name (LBDN) is a Load balanced domain name record type, which is served by Infoblox Name Servers. LBDN is a qualified domain name associated with a specific service such as ftp.abc.com or www.abc.com.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:lbdn` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:lbdn` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:lbdn` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/dtc:lbdn` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -35,16 +39,1016 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `pools`
 - `topology`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:lbdn are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DTC LBDN object reference has the following components:</p>
+<blockquote><ul>
+<li><p>Name of DTC LBDN</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:lbdn/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCLBDN1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`auth_zones`](#field-auth-zones) | A/An zone_auth object array. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`auto_consolidated_monitors`](#field-auto-consolidated-monitors) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`health`](#field-health) | A/An Health information struct. | Optional/conditional | Yes | No | No |
+| [`lb_method`](#field-lb-method) | String. Valid values are: GLOBAL_AVAILABILITY RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY | Required | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`patterns`](#field-patterns) | String array. | Optional/conditional | Yes | Yes | No |
+| [`persistence`](#field-persistence) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`pools`](#field-pools) | A/An DTC Pool link struct array. | Required | Yes | Yes | No |
+| [`priority`](#field-priority) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`topology`](#field-topology) | String. This field supports nested return fields as described here . | Required | Yes | Yes | No |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`types`](#field-types) | Enum values array. Valid values are: A AAAA CNAME NAPTR SRV | Optional/conditional | Yes | Yes | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`fqdn`](#field-fqdn) | String. | Search-only | No | No | Yes |
+| [`status_member`](#field-status-member) | String. | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-auth-zones">
+<span id="auth-zones"></span><span id="dtc-lbdn-auth-zones"></span><span id="dtc:lbdn.auth_zones"></span>
+
+<h3 id="field-auth-zones"><code>auth_zones</code></h3>
+
+<p>List of linked auth zones.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An zone_auth object array. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### auth_zones Examples
+
+<div class="field-examples" data-field-example="field-auth-zones">
+
+Request body example:
+
+```json
+{
+  "auth_zones": ["<auth_zones>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "auth_zones": ["<auth_zones>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-auto-consolidated-monitors">
+<span id="auto-consolidated-monitors"></span><span id="dtc-lbdn-auto-consolidated-monitors"></span><span id="dtc:lbdn.auto_consolidated_monitors"></span>
+
+<h3 id="field-auto-consolidated-monitors"><code>auto_consolidated_monitors</code></h3>
+
+<p>Flag for enabling auto managing DTC Consolidated Monitors
+on related DTC Pools.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### auto_consolidated_monitors Examples
+
+<div class="field-examples" data-field-example="field-auto-consolidated-monitors">
+
+Request body example:
+
+```json
+{
+  "auto_consolidated_monitors": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "auto_consolidated_monitors": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-lbdn-comment"></span><span id="dtc:lbdn.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the DTC LBDN; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:lbdn?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="dtc-lbdn-disable"></span><span id="dtc:lbdn.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines whether the DTC LBDN is disabled or not. When this is set
+to False, the fixed address is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="dtc-lbdn-extattrs"></span><span id="dtc:lbdn.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:lbdn?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-health">
+<span id="health"></span><span id="dtc-lbdn-health"></span><span id="dtc:lbdn.health"></span>
+
+<h3 id="field-health"><code>health</code></h3>
+
+<p>The LBDN health information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Health information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The health cannot be updated.</p>
+<p>health cannot be written.</p></div>
+
+#### health Examples
+
+<div class="field-examples" data-field-example="field-health">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "health": {"value":"<health>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-lb-method">
+<span id="lb-method"></span><span id="dtc-lbdn-lb-method"></span><span id="dtc:lbdn.lb_method"></span>
+
+<h3 id="field-lb-method"><code>lb_method</code></h3>
+
+<p>The load balancing method. Used to select pool.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: GLOBAL_AVAILABILITY RATIO ROUND_ROBIN SOURCE_IP_HASH TOPOLOGY |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### lb_method Examples
+
+<div class="field-examples" data-field-example="field-lb-method">
+
+Request body example:
+
+```json
+{
+  "lb_method": "<lb_method>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "lb_method": "<lb_method>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dtc-lbdn-name"></span><span id="dtc:lbdn.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The display name of the DTC LBDN, not DNS related.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:lbdn?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-patterns">
+<span id="patterns"></span><span id="dtc-lbdn-patterns"></span><span id="dtc:lbdn.patterns"></span>
+
+<h3 id="field-patterns"><code>patterns</code></h3>
+
+<p>LBDN wildcards for pattern match.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### patterns Examples
+
+<div class="field-examples" data-field-example="field-patterns">
+
+Request body example:
+
+```json
+{
+  "patterns": ["<patterns>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "patterns": ["<patterns>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-persistence">
+<span id="persistence"></span><span id="dtc-lbdn-persistence"></span><span id="dtc:lbdn.persistence"></span>
+
+<h3 id="field-persistence"><code>persistence</code></h3>
+
+<p>Maximum time, in seconds, for which client specific LBDN responses
+will be cached. Zero specifies no caching.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 0 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>0</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### persistence Examples
+
+<div class="field-examples" data-field-example="field-persistence">
+
+Request body example:
+
+```json
+{
+  "persistence": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "persistence": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-pools">
+<span id="pools"></span><span id="dtc-lbdn-pools"></span><span id="dtc:lbdn.pools"></span>
+
+<h3 id="field-pools"><code>pools</code></h3>
+
+<p>Pools linked to LBDN.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DTC Pool link struct array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required only when lb_method is set to other than TOPOLOGY.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### pools Examples
+
+<div class="field-examples" data-field-example="field-pools">
+
+Request body example:
+
+```json
+{
+  "pools": ["<pools>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "pools": ["<pools>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-priority">
+<span id="priority"></span><span id="dtc-lbdn-priority"></span><span id="dtc:lbdn.priority"></span>
+
+<h3 id="field-priority"><code>priority</code></h3>
+
+<p>The LBDN pattern match priority for “overlapping” DTC LBDN objects.
+LBDNs are “overlapping” if they are simultaneously assigned to a
+zone and have patterns that can match the same FQDN. The matching
+LBDN with highest priority (lowest ordinal) will be used.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 1 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>1</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### priority Examples
+
+<div class="field-examples" data-field-example="field-priority">
+
+Request body example:
+
+```json
+{
+  "priority": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "priority": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-topology">
+<span id="topology"></span><span id="dtc-lbdn-topology"></span><span id="dtc:lbdn.topology"></span>
+
+<h3 id="field-topology"><code>topology</code></h3>
+
+<p>The topology rules for TOPOLOGY method.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required only when lb_method is set to TOPOLOGY.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### topology Examples
+
+<div class="field-examples" data-field-example="field-topology">
+
+Request body example:
+
+```json
+{
+  "topology": "<topology>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "topology": "<topology>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="dtc-lbdn-ttl"></span><span id="dtc:lbdn.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time To Live (TTL) value for the DTC LBDN.
+A <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> that represents the duration, in seconds,
+for which the record is valid (cached).
+Zero indicates that the record should not be cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/dtc-lbdn/#dtc-lbdn-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-types">
+<span id="types"></span><span id="dtc-lbdn-types"></span><span id="dtc:lbdn.types"></span>
+
+<h3 id="field-types"><code>types</code></h3>
+
+<p>The list of resource record types supported by LBDN.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Enum values array. Valid values are: A AAAA CNAME NAPTR SRV |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | [‘A’, ‘AAAA’] |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>[‘A’, ‘AAAA’]</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### types Examples
+
+<div class="field-examples" data-field-example="field-types">
+
+Request body example:
+
+```json
+{
+  "types": ["<types>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "types": ["<types>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="dtc-lbdn-use-ttl"></span><span id="dtc:lbdn.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:lbdn/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-fqdn">
+<span id="fqdn"></span><span id="dtc-lbdn-fqdn"></span><span id="dtc:lbdn.fqdn"></span>
+
+<h3 id="field-fqdn"><code>fqdn</code></h3>
+
+<p>The FQDN of the DTC LBDN.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>fqdn is a search-only field.</p></div>
+
+#### fqdn Examples
+
+<div class="field-examples" data-field-example="field-fqdn">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:lbdn?fqdn=%3Cfqdn%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status-member">
+<span id="status-member"></span><span id="dtc-lbdn-status-member"></span><span id="dtc:lbdn.status_member"></span>
+
+<h3 id="field-status-member"><code>status_member</code></h3>
+
+<p>The grid member name to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>status_member is a search-only field.</p></div>
+
+#### status_member Examples
+
+<div class="field-examples" data-field-example="field-status-member">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:lbdn?status_member=%3Cstatus_member%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-78-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-78-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-78-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-78-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-78-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-78-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-78-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-78-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-108-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-108-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-108-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-108-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-108-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-108-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-108-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-108-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-78-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-78-curl-tab" data-language="curl">
+<div id="tabs-108-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -54,11 +1058,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:lbdn?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:lbdn?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-78-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-78-python-tab" data-language="python">
+<div id="tabs-108-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-python-tab" data-language="python">
 
 ```python
 import os
@@ -69,7 +1073,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:lbdn"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -83,7 +1087,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-78-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-78-bash-tab" data-language="bash">
+<div id="tabs-108-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -96,13 +1100,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:lbdn?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:lbdn?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-78-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-78-powershell-tab" data-language="powershell">
+<div id="tabs-108-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-108-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -110,7 +1114,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:lbdn?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:lbdn?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -124,16 +1128,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-79-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-79-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-79-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-79-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-79-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-79-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-79-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-79-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-109-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-109-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-109-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-109-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-109-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-109-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-109-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-109-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-79-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-79-curl-tab" data-language="curl">
+<div id="tabs-109-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -146,7 +1150,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-79-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-79-python-tab" data-language="python">
+<div id="tabs-109-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-python-tab" data-language="python">
 
 ```python
 import os
@@ -170,7 +1174,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-79-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-79-bash-tab" data-language="bash">
+<div id="tabs-109-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -187,7 +1191,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-79-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-79-powershell-tab" data-language="powershell">
+<div id="tabs-109-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-109-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -209,15 +1213,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-110-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-110-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-110-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-110-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-110-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-110-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-110-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-110-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-110-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "auth_zones": ["<auth_zones>"],   "auto_consolidated_monitors": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-110-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "auth_zones": ["<auth_zones>"],
+  "auto_consolidated_monitors": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-110-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "auth_zones": ["<auth_zones>"],   "auto_consolidated_monitors": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-110-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "auth_zones": ["<auth_zones>"],
+  "auto_consolidated_monitors": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:lbdn/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "auth_zones": ["<auth_zones>"]
   }
 ]
 ```
@@ -238,399 +1314,18 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-lbdn-dtc-lbdn-object">
-
+<h1>dtc:lbdn : DTC LBDN object.</h1>
 <p>Load Balanced Domain Name (LBDN) is a Load balanced domain name record
 type, which is served by Infoblox Name Servers. LBDN is a qualified domain
 name associated with a specific service such as ftp.abc.com or www.abc.com.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:lbdn are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a DTC LBDN object reference has the following components:</p>
-<blockquote><ul>
-<li><p>Name of DTC LBDN</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:lbdn/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCLBDN1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>lb_method</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>pools</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>topology</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-</tbody>
-</table>
-<section id="auth-zones">
-<h3>auth_zones</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.auth_zones">
-auth_zones</dt>
-<dd></dd></dl>
 
-<p>List of linked auth zones.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#legacy-link">zone_auth</a> object array.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="auto-consolidated-monitors">
-<h3>auto_consolidated_monitors</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.auto_consolidated_monitors">
-auto_consolidated_monitors</dt>
-<dd></dd></dl>
 
-<p>Flag for enabling auto managing DTC Consolidated Monitors
-on related DTC Pools.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for the DTC LBDN; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>Determines whether the DTC LBDN is disabled or not. When this is set
-to False, the fixed address is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="health">
-<h3>health</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.health">
-health</dt>
-<dd></dd></dl>
-
-<p>The LBDN health information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Health information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The health cannot be updated.</p>
-<p>health cannot be written.</p>
-</section>
-<section id="lb-method">
-<h3>lb_method</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.lb_method">
-lb_method</dt>
-<dd></dd></dl>
-
-<p>The load balancing method. Used to select pool.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>GLOBAL_AVAILABILITY</p></li>
-<li><p>RATIO</p></li>
-<li><p>ROUND_ROBIN</p></li>
-<li><p>SOURCE_IP_HASH</p></li>
-<li><p>TOPOLOGY</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The display name of the DTC LBDN, not DNS related.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="patterns">
-<h3>patterns</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.patterns">
-patterns</dt>
-<dd></dd></dl>
-
-<p>LBDN wildcards for pattern match.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="persistence">
-<h3>persistence</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.persistence">
-persistence</dt>
-<dd></dd></dl>
-
-<p>Maximum time, in seconds, for which client specific LBDN responses
-will be cached. Zero specifies no caching.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>0</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="pools">
-<h3>pools</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.pools">
-pools</dt>
-<dd></dd></dl>
-
-<p>Pools linked to LBDN.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DTC Pool link</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when lb_method is set to other than TOPOLOGY.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="priority">
-<h3>priority</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.priority">
-priority</dt>
-<dd></dd></dl>
-
-<p>The LBDN pattern match priority for “overlapping” DTC LBDN objects.
-LBDNs are “overlapping” if they are simultaneously assigned to a
-zone and have patterns that can match the same FQDN. The matching
-LBDN with highest priority (lowest ordinal) will be used.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="topology">
-<h3>topology</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.topology">
-topology</dt>
-<dd></dd></dl>
-
-<p>The topology rules for TOPOLOGY method.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when lb_method is set to TOPOLOGY.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The Time To Live (TTL) value for the DTC LBDN.
-A <a href="/reference/glossary/">32-bit unsigned integer</a> that represents the duration, in seconds,
-for which the record is valid (cached).
-Zero indicates that the record should not be cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="types">
-<h3>types</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.types">
-types</dt>
-<dd></dd></dl>
-
-<p>The list of resource record types supported by LBDN.</p>
-<p><strong>Type</strong></p>
-<p>Enum values array.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>A</p></li>
-<li><p>AAAA</p></li>
-<li><p>CNAME</p></li>
-<li><p>NAPTR</p></li>
-<li><p>SRV</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>[‘A’, ‘AAAA’]</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-ttl">
-<h3>use_ttl</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.use_ttl">
-use_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="fqdn">
-<h3>fqdn</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.fqdn">
-fqdn</dt>
-<dd></dd></dl>
-
-<p>The FQDN of the DTC LBDN.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>fqdn is a search-only field.</p>
-</section>
-<section id="status-member">
-<h3>status_member</h3>
-<dl class="wapi attribute">
-<dt id="dtc:lbdn.status_member">
-status_member</dt>
-<dd></dd></dl>
-
-<p>The grid member name to search for.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>status_member is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -793,5 +1488,4 @@ status_member</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

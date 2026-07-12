@@ -8,19 +8,23 @@ sourcePath: "objects/nsgroup.html"
 permalink: "/reference/objects/nsgroup/index.html"
 ---
 
+<span id="module-nsgroup"></span><span id="nsgroup-dns-name-server-group-object"></span>
+
 ## Purpose
 
 A name server group is a collection of one or more primary DNS servers and one or more secondary DNS servers. Grouping a commonly used set of primary and secondary DNS servers together simplifies zone creation, allowing you to specify a single name server group instead of specifying multiple name servers individually.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/nsgroup` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/nsgroup` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/nsgroup` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/nsgroup` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,622 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to nsgroup are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the name server group object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Name of the name server group</p></li>
+</ul>
+</blockquote>
+<p>Example: nsgroup/ZG5zLmJpbmRfY25h:nsgroup1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`external_primaries`](#field-external-primaries) | A/An External Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`external_secondaries`](#field-external-secondaries) | A/An External Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`grid_primary`](#field-grid-primary) | A/An Member Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`grid_secondaries`](#field-grid-secondaries) | A/An Member Server struct array. | Optional/conditional | Yes | Yes | No |
+| [`is_grid_default`](#field-is-grid-default) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`is_multimaster`](#field-is-multimaster) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`use_external_primary`](#field-use-external-primary) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="nsgroup-comment"></span><span id="nsgroup.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the name server group; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/nsgroup?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="nsgroup-extattrs"></span><span id="nsgroup.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/nsgroup?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-external-primaries">
+<span id="external-primaries"></span><span id="nsgroup-external-primaries"></span><span id="nsgroup.external_primaries"></span>
+
+<h3 id="field-external-primaries"><code>external_primaries</code></h3>
+
+<p>The list of external primary servers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An External Server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### external_primaries Examples
+
+<div class="field-examples" data-field-example="field-external-primaries">
+
+Request body example:
+
+```json
+{
+  "external_primaries": ["<external_primaries>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "external_primaries": ["<external_primaries>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-external-secondaries">
+<span id="external-secondaries"></span><span id="nsgroup-external-secondaries"></span><span id="nsgroup.external_secondaries"></span>
+
+<h3 id="field-external-secondaries"><code>external_secondaries</code></h3>
+
+<p>The list of external secondary servers.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An External Server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### external_secondaries Examples
+
+<div class="field-examples" data-field-example="field-external-secondaries">
+
+Request body example:
+
+```json
+{
+  "external_secondaries": ["<external_secondaries>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "external_secondaries": ["<external_secondaries>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-grid-primary">
+<span id="grid-primary"></span><span id="nsgroup-grid-primary"></span><span id="nsgroup.grid_primary"></span>
+
+<h3 id="field-grid-primary"><code>grid_primary</code></h3>
+
+<p>The grid primary servers for this group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Member Server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### grid_primary Examples
+
+<div class="field-examples" data-field-example="field-grid-primary">
+
+Request body example:
+
+```json
+{
+  "grid_primary": ["<grid_primary>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "grid_primary": ["<grid_primary>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-grid-secondaries">
+<span id="grid-secondaries"></span><span id="nsgroup-grid-secondaries"></span><span id="nsgroup.grid_secondaries"></span>
+
+<h3 id="field-grid-secondaries"><code>grid_secondaries</code></h3>
+
+<p>The list with Grid members that
+are secondary servers for this group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Member Server struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### grid_secondaries Examples
+
+<div class="field-examples" data-field-example="field-grid-secondaries">
+
+Request body example:
+
+```json
+{
+  "grid_secondaries": ["<grid_secondaries>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "grid_secondaries": ["<grid_secondaries>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-grid-default">
+<span id="is-grid-default"></span><span id="nsgroup-is-grid-default"></span><span id="nsgroup.is_grid_default"></span>
+
+<h3 id="field-is-grid-default"><code>is_grid_default</code></h3>
+
+<p>Determines if this name server group is the Grid default.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### is_grid_default Examples
+
+<div class="field-examples" data-field-example="field-is-grid-default">
+
+Request body example:
+
+```json
+{
+  "is_grid_default": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "is_grid_default": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-multimaster">
+<span id="is-multimaster"></span><span id="nsgroup-is-multimaster"></span><span id="nsgroup.is_multimaster"></span>
+
+<h3 id="field-is-multimaster"><code>is_multimaster</code></h3>
+
+<p>Determines if the “multiple DNS primaries” feature is enabled
+for the group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The is_multimaster cannot be updated.</p></div>
+
+#### is_multimaster Examples
+
+<div class="field-examples" data-field-example="field-is-multimaster">
+
+Request body example:
+
+```json
+{
+  "is_multimaster": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "is_multimaster": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="nsgroup-name"></span><span id="nsgroup.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of this name server group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/nsgroup?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-external-primary">
+<span id="use-external-primary"></span><span id="nsgroup-use-external-primary"></span><span id="nsgroup.use_external_primary"></span>
+
+<h3 id="field-use-external-primary"><code>use_external_primary</code></h3>
+
+<p>This flag controls whether the group is using an external
+primary. Note that modification of this field requires
+passing values for “grid_secondaries” and “external_primaries”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_external_primary Examples
+
+<div class="field-examples" data-field-example="field-use-external-primary">
+
+Request body example:
+
+```json
+{
+  "use_external_primary": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "nsgroup/<object-reference>",
+  "use_external_primary": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-262-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-262-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-262-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-262-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-262-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-262-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-262-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-262-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-376-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-376-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-376-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-376-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-376-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-376-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-376-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-376-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-262-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-curl-tab" data-language="curl">
+<div id="tabs-376-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +661,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-262-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-python-tab" data-language="python">
+<div id="tabs-376-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +676,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/nsgroup"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +690,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-262-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-bash-tab" data-language="bash">
+<div id="tabs-376-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +703,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/nsgroup?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-262-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-262-powershell-tab" data-language="powershell">
+<div id="tabs-376-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-376-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +717,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/nsgroup?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/nsgroup?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +731,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-263-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-263-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-263-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-263-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-263-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-263-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-263-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-263-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-377-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-377-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-377-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-377-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-377-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-377-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-377-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-377-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-263-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-curl-tab" data-language="curl">
+<div id="tabs-377-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +753,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-263-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-python-tab" data-language="python">
+<div id="tabs-377-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +774,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-263-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-bash-tab" data-language="bash">
+<div id="tabs-377-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +791,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-263-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-263-powershell-tab" data-language="powershell">
+<div id="tabs-377-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-377-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -200,15 +810,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-378-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-378-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-378-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-378-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-378-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-378-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-378-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-378-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-378-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "extattrs": "<extattrs>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-378-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-378-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "extattrs": "<extattrs>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-378-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-378-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "extattrs": "<extattrs>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "nsgroup/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -229,12 +911,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="nsgroup-dns-name-server-group-object">
-
+<h1>nsgroup : DNS name server group object.</h1>
 <p>A name server group is a collection of one or more primary DNS servers
 and one or more secondary DNS servers. Grouping a commonly used set of
 primary and secondary DNS servers together simplifies zone creation,
@@ -243,233 +924,9 @@ multiple name servers individually.</p>
 <p><strong>NOTE:</strong> When creating the DNS name server group, it is mandatory to
 specify at least one primary server (can be either the Grid primary
 or an External primary server).</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to nsgroup are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the name server group object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Name of the name server group</p></li>
-</ul>
-</blockquote>
-<p>Example: nsgroup/ZG5zLmJpbmRfY25h:nsgroup1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for the name server group; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="external-primaries">
-<h3>external_primaries</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.external_primaries">
-external_primaries</dt>
-<dd></dd></dl>
 
-<p>The list of external primary servers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="external-secondaries">
-<h3>external_secondaries</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.external_secondaries">
-external_secondaries</dt>
-<dd></dd></dl>
-
-<p>The list of external secondary servers.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">External Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="grid-primary">
-<h3>grid_primary</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.grid_primary">
-grid_primary</dt>
-<dd></dd></dl>
-
-<p>The grid primary servers for this group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Member Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="grid-secondaries">
-<h3>grid_secondaries</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.grid_secondaries">
-grid_secondaries</dt>
-<dd></dd></dl>
-
-<p>The list with Grid members that
-are secondary servers for this group.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Member Server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="is-grid-default">
-<h3>is_grid_default</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.is_grid_default">
-is_grid_default</dt>
-<dd></dd></dl>
-
-<p>Determines if this name server group is the Grid default.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="is-multimaster">
-<h3>is_multimaster</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.is_multimaster">
-is_multimaster</dt>
-<dd></dd></dl>
-
-<p>Determines if the “multiple DNS primaries” feature is enabled
-for the group.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The is_multimaster cannot be updated.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of this name server group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="use-external-primary">
-<h3>use_external_primary</h3>
-<dl class="wapi attribute">
-<dt id="nsgroup.use_external_primary">
-use_external_primary</dt>
-<dd></dd></dl>
-
-<p>This flag controls whether the group is using an external
-primary. Note that modification of this field requires
-passing values for “grid_secondaries” and “external_primaries”.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -563,5 +1020,4 @@ passing values for “grid_secondaries” and “external_primaries”.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

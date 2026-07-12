@@ -8,19 +8,23 @@ sourcePath: "objects/rir.organization.html"
 permalink: "/reference/objects/rir-organization/index.html"
 ---
 
+<span id="module-rir:organization"></span><span id="rir-organization-regional-internet-registry-organization-object"></span>
+
 ## Purpose
 
 An RIR organization provides information about an entity that has registered a network resource in the RIPE database. This entity can be a company (such as an ISP), a nonprofit group, or an individual. You can add RIR organizations defined in the RIPE database and start managing their data through NIOS.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/rir:organization` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/rir:organization` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/rir:organization` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/rir:organization` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -38,16 +42,482 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `rir`
 - `sender_email`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to rir:organization are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the rir:organization object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The name of Regional Internet Registry</p></li>
+<li><p>The RIR organization identifier</p></li>
+<li><p>The name of the RIR organization</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>rir/ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:RIPE/
+ORG-MC2-RIPE/rir_org1</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Required | Yes | Yes | Yes |
+| [`id`](#field-id) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`maintainer`](#field-maintainer) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`password`](#field-password) | String. | Required | No | Yes | No |
+| [`rir`](#field-rir) | String. | Required | Yes | Yes | Yes |
+| [`sender_email`](#field-sender-email) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="rir-organization-extattrs"></span><span id="rir:organization.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/rir:organization?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir:organization/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-id">
+<span id="id"></span><span id="rir-organization-id"></span><span id="rir:organization.id"></span>
+
+<h3 id="field-id"><code>id</code></h3>
+
+<p>The RIR organization identifier.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The id is part of the base object.</p></div>
+
+#### id Examples
+
+<div class="field-examples" data-field-example="field-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/rir:organization?id=%3Cid%3E
+```
+
+Request body example:
+
+```json
+{
+  "id": "<id>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir:organization/<object-reference>",
+  "id": "<id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-maintainer">
+<span id="maintainer"></span><span id="rir-organization-maintainer"></span><span id="rir:organization.maintainer"></span>
+
+<h3 id="field-maintainer"><code>maintainer</code></h3>
+
+<p>The RIR organization maintainer.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The maintainer is part of the base object.</p></div>
+
+#### maintainer Examples
+
+<div class="field-examples" data-field-example="field-maintainer">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/rir:organization?maintainer=%3Cmaintainer%3E
+```
+
+Request body example:
+
+```json
+{
+  "maintainer": "<maintainer>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir:organization/<object-reference>",
+  "maintainer": "<maintainer>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="rir-organization-name"></span><span id="rir:organization.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The RIR organization name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/rir:organization?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir:organization/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-password">
+<span id="password"></span><span id="rir-organization-password"></span><span id="rir:organization.password"></span>
+
+<h3 id="field-password"><code>password</code></h3>
+
+<p>The password for the maintainer of RIR organization.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>password is not readable.</p></div>
+
+#### password Examples
+
+<div class="field-examples" data-field-example="field-password">
+
+Request body example:
+
+```json
+{
+  "password": "<password>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rir">
+<span id="rir"></span><span id="rir-organization-rir"></span><span id="rir:organization.rir"></span>
+
+<h3 id="field-rir"><code>rir</code></h3>
+
+<p>The RIR associated with RIR organization.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rir is part of the base object.</p></div>
+
+#### rir Examples
+
+<div class="field-examples" data-field-example="field-rir">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/rir:organization?rir=%3Crir%3E
+```
+
+Request body example:
+
+```json
+{
+  "rir": "<rir>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir:organization/<object-reference>",
+  "rir": "<rir>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sender-email">
+<span id="sender-email"></span><span id="rir-organization-sender-email"></span><span id="rir:organization.sender_email"></span>
+
+<h3 id="field-sender-email"><code>sender_email</code></h3>
+
+<p>The sender e-mail address for RIR organization.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The sender_email is part of the base object.</p></div>
+
+#### sender_email Examples
+
+<div class="field-examples" data-field-example="field-sender-email">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/rir:organization?sender_email=%3Csender_email%3E
+```
+
+Request body example:
+
+```json
+{
+  "sender_email": "<sender_email>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "rir:organization/<object-reference>",
+  "sender_email": "<sender_email>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-370-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-370-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-370-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-370-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-370-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-370-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-370-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-370-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-535-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-535-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-535-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-535-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-535-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-535-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-535-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-535-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-370-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-curl-tab" data-language="curl">
+<div id="tabs-535-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-535-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -57,11 +527,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/rir:organization?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/rir:organization?_return_fields=id%2Cmaintainer%2Cname%2Crir&_max_results=25"
 ```
 
 </div>
-<div id="tabs-370-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-python-tab" data-language="python">
+<div id="tabs-535-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-535-python-tab" data-language="python">
 
 ```python
 import os
@@ -72,7 +542,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/rir:organization"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "id,maintainer,name,rir", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -86,7 +556,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-370-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-bash-tab" data-language="bash">
+<div id="tabs-535-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-535-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -99,13 +569,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/rir:organization?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/rir:organization?_return_fields=id%2Cmaintainer%2Cname%2Crir&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-370-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-370-powershell-tab" data-language="powershell">
+<div id="tabs-535-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-535-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -113,7 +583,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/rir:organization?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/rir:organization?_return_fields=id%2Cmaintainer%2Cname%2Crir&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -127,16 +597,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-371-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-371-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-371-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-371-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-371-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-371-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-371-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-371-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-536-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-536-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-536-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-536-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-536-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-536-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-536-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-536-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-371-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-curl-tab" data-language="curl">
+<div id="tabs-536-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-536-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -149,7 +619,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-371-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-python-tab" data-language="python">
+<div id="tabs-536-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-536-python-tab" data-language="python">
 
 ```python
 import os
@@ -176,7 +646,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-371-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-bash-tab" data-language="bash">
+<div id="tabs-536-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-536-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -193,7 +663,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-371-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-371-powershell-tab" data-language="powershell">
+<div id="tabs-536-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-536-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -218,15 +688,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-537-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-537-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-537-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-537-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-537-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-537-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-537-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-537-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-537-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-537-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "extattrs": "<extattrs>",   "id": "<id>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-537-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-537-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "extattrs": "<extattrs>",
+  "id": "<id>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-537-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-537-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "extattrs": "<extattrs>",   "id": "<id>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-537-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-537-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "extattrs": "<extattrs>",
+  "id": "<id>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "rir:organization/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "extattrs": "<extattrs>"
   }
 ]
 ```
@@ -247,231 +789,19 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="rir-organization-regional-internet-registry-organization-object">
-
+<h1>rir:organization : Regional Internet Registry organization object.</h1>
 <p>An RIR organization provides information about an entity that has
 registered a network resource in the RIPE database. This entity can be a
 company (such as an ISP), a nonprofit group, or an individual. You can add
 RIR organizations defined in the RIPE database and start managing their
 data through NIOS.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to rir:organization are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the rir:organization object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The name of Regional Internet Registry</p></li>
-<li><p>The RIR organization identifier</p></li>
-<li><p>The name of the RIR organization</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>rir/ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:RIPE/
-ORG-MC2-RIPE/rir_org1</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>id, maintainer, name, rir, sender_email</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>extattrs</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>id</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>maintainer</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>password</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>rir</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>sender_email</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="rir:organization.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="id">
-<h3>id</h3>
-<dl class="wapi attribute">
-<dt id="rir:organization.id">
-id</dt>
-<dd></dd></dl>
 
-<p>The RIR organization identifier.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The id is part of the base object.</p>
-</section>
-<section id="maintainer">
-<h3>maintainer</h3>
-<dl class="wapi attribute">
-<dt id="rir:organization.maintainer">
-maintainer</dt>
-<dd></dd></dl>
 
-<p>The RIR organization maintainer.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The maintainer is part of the base object.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="rir:organization.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The RIR organization name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="password">
-<h3>password</h3>
-<dl class="wapi attribute">
-<dt id="rir:organization.password">
-password</dt>
-<dd></dd></dl>
-
-<p>The password for the maintainer of RIR organization.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>password is not readable.</p>
-</section>
-<section id="rir">
-<h3>rir</h3>
-<dl class="wapi attribute">
-<dt id="rir:organization.rir">
-rir</dt>
-<dd></dd></dl>
-
-<p>The RIR associated with RIR organization.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The rir is part of the base object.</p>
-</section>
-<section id="sender-email">
-<h3>sender_email</h3>
-<dl class="wapi attribute">
-<dt id="rir:organization.sender_email">
-sender_email</dt>
-<dd></dd></dl>
-
-<p>The sender e-mail address for RIR organization.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The sender_email is part of the base object.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -544,5 +874,4 @@ sender_email</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

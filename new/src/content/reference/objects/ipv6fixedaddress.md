@@ -8,19 +8,23 @@ sourcePath: "objects/ipv6fixedaddress.html"
 permalink: "/reference/objects/ipv6fixedaddress/index.html"
 ---
 
+<span id="module-ipv6fixedaddress"></span><span id="ipv6fixedaddress-dhcp-ipv6-fixed-address-object"></span>
+
 ## Purpose
 
 A IPv6 fixed address is a specific IP address that a DHCP server always assigns when a lease request comes from a particular DUID/MAC of the client.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/ipv6fixedaddress` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/ipv6fixedaddress` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/ipv6fixedaddress` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/ipv6fixedaddress` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -36,16 +40,7020 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `ipv6prefix_bits`
 - `mac_address`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to ipv6fixedaddress are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a DHCP IPv6 Fixed Address object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>IP address or IP address prefix of the IPv6 fixed address</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: ipv6fixedaddress/ZG5zLmJpbmRfY25h:abcd::1/external</p>
+
+## Restrictions
+
+The legacy reference does not list object-level restrictions for this object.
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`address_type`](#field-address-type) | String. Valid values are: ADDRESS BOTH PREFIX | Optional/conditional | Yes | Yes | Yes |
+| [`allow_telnet`](#field-allow-telnet) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`cli_credentials`](#field-cli-credentials) | A/An CLI credential struct array. | Optional/conditional | Yes | Yes | No |
+| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_description`](#field-device-description) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_location`](#field-device-location) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_type`](#field-device-type) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`device_vendor`](#field-device-vendor) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`disable_discovery`](#field-disable-discovery) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`discover_now_status`](#field-discover-now-status) | String. Valid values are: COMPLETE FAILED NONE PENDING RUNNING | Optional/conditional | Yes | No | No |
+| [`discovered_data`](#field-discovered-data) | A/An Discovered data struct. | Optional/conditional | Yes | No | No |
+| [`domain_name`](#field-domain-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`domain_name_servers`](#field-domain-name-servers) | String array. | Optional/conditional | Yes | Yes | No |
+| [`duid`](#field-duid) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`enable_immediate_discovery`](#field-enable-immediate-discovery) | Bool. | Optional/conditional | No | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`ipv6addr`](#field-ipv6addr) | String. The field also supports automatic selection of the next available address in the specified IPv6 network or range. You can specify the IPv6 network or range in the following ways: Using an IPv6 network or range WAPI reference: func:nextavailableip:<reference> Using an IPv6 network lookup (if the view is not specified, the default view will be used): func:nextavailableip:<network>[,<network view>] Using an IPv6 range lookup (if the view is not specified, the default view will be used): func:nextavailableip:<start_addr-end_addr>[,<network view>] Scheduled and approval operations are not supported when using the automatic IP selection. If you specify a network view for automatic IP selection, you should also add a network_view field in the object to be inserted with the same network view because the network view for automatic IP selection is not used for the actual object insertion. NOTE: Automatic selection is supported only for JSON and XML requests. Examples: func:nextavailableip:network/ZG54dfgsrDFEFfsfsLzA:abcd%3A%3A/64/default func:nextavailableip:abcd::/64 func:nextavailableip:abcd::/64,external func:nextavailableip:abcd::20-abcd::30 This field can also be retrieved from a function call as part of an object insertion. The supported function calls for this field are: the next_available_ip function call in object ipv6network (default parameters: {‘num’: 1} ) the next_available_ip function call in object ipv6range (default parameters: {‘num’: 1} ) To find out if the function can be called when _object_parameters matches multiple objects, see the function documentation. The default parameters are passed to the specified function call and can be overridden by passing different values for the same parameter in _parameters. To execute the function call, a dictionary must be set in this field with the following parameters: Mandatory Name Comment Y _object_function The name of the function. Y _result_field The field in which the function returns its result. See comment _object The WAPI object type on which the function calls. Either _object or _object_ref must be set. See comment _object_ref A WAPI object reference on which the function calls. Either _object or _object_ref must be set. N _parameters The parameters to be passed to the function. See comment _object_parameters The parameters used for the object search, mandatory if _object is set. As part of the insertion, the object identified by _object and _object_parameters will be fetched, and the function identified by _object_function will be called with the parameters specified in _parameters. The result of this function will be retrieved and the field of this function specified in _result_field will be extracted and used as the value for this field. Note that if the function call returns a list, and the field requires a single value, the first value on the list will be used. The following example uses a value for the ‘next_available_ip’ field in the 9.0.0.0/8 network, excluding IP addresses 9.0.0.1 and 9.0.0.2: { &#39;_object_function&#39; : &#39;next_available_ip&#39; , &#39;_parameters&#39; : { &#39;exclude&#39; : [ &#39;9.0.0.1&#39; , &#39;9.0.0.2&#39; ], }, &#39;_result_field&#39; : &#39;ips&#39; , &#39;_object&#39; : &#39;network&#39; , &#39;_object_parameters&#39; : { &#39;network&#39; : &#39;9.0.0.0/8&#39; , &#39;network_view&#39; : &#39;newdefaultnv&#39; , } } Note this function call might not be valid for this particular field, this is just an example. | Required | Yes | Yes | Yes |
+| [`ipv6prefix`](#field-ipv6prefix) | String. | Required | Yes | Yes | Yes |
+| [`ipv6prefix_bits`](#field-ipv6prefix-bits) | Unsigned integer. | Required | Yes | Yes | Yes |
+| [`logic_filter_rules`](#field-logic-filter-rules) | A/An Logic Filter rule struct array. | Optional/conditional | Yes | Yes | No |
+| [`mac_address`](#field-mac-address) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`match_client`](#field-match-client) | String. Valid values are: DUID MAC_ADDRESS | Optional/conditional | Yes | Yes | Yes |
+| [`ms_ad_user_data`](#field-ms-ad-user-data) | A/An Active Directory User Data struct. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`network`](#field-network) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`options`](#field-options) | A/An DHCP option struct array. | Optional/conditional | Yes | Yes | No |
+| [`preferred_lifetime`](#field-preferred-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`reserved_interface`](#field-reserved-interface) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+| [`restart_if_needed`](#field-restart-if-needed) | Bool. | Optional/conditional | No | Yes | No |
+| [`snmp3_credential`](#field-snmp3-credential) | A/An SNMP v3 Credential struct. | Optional/conditional | Yes | Yes | No |
+| [`snmp_credential`](#field-snmp-credential) | A/An SNMP Credential struct. | Optional/conditional | Yes | Yes | No |
+| [`template`](#field-template) | String. | Optional/conditional | No | Yes | No |
+| [`use_cli_credentials`](#field-use-cli-credentials) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_domain_name`](#field-use-domain-name) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_domain_name_servers`](#field-use-domain-name-servers) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_logic_filter_rules`](#field-use-logic-filter-rules) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_options`](#field-use-options) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_preferred_lifetime`](#field-use-preferred-lifetime) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_snmp3_credential`](#field-use-snmp3-credential) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_snmp_credential`](#field-use-snmp-credential) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_valid_lifetime`](#field-use-valid-lifetime) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`valid_lifetime`](#field-valid-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`discovered_data.ap_ip_address`](#field-discovered-data-ap-ip-address) | String. | Search-only | No | No | Yes |
+| [`discovered_data.ap_name`](#field-discovered-data-ap-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.ap_ssid`](#field-discovered-data-ap-ssid) | String. | Search-only | No | No | Yes |
+| [`discovered_data.bgp_as`](#field-discovered-data-bgp-as) | Unsigned integer. | Search-only | No | No | Yes |
+| [`discovered_data.bridge_domain`](#field-discovered-data-bridge-domain) | String. | Search-only | No | No | Yes |
+| [`discovered_data.cisco_ise_endpoint_profile`](#field-discovered-data-cisco-ise-endpoint-profile) | String. | Search-only | No | No | Yes |
+| [`discovered_data.cisco_ise_security_group`](#field-discovered-data-cisco-ise-security-group) | String. | Search-only | No | No | Yes |
+| [`discovered_data.cisco_ise_session_state`](#field-discovered-data-cisco-ise-session-state) | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED | Search-only | No | No | Yes |
+| [`discovered_data.cisco_ise_ssid`](#field-discovered-data-cisco-ise-ssid) | String. | Search-only | No | No | Yes |
+| [`discovered_data.cmp_type`](#field-discovered-data-cmp-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.device_contact`](#field-discovered-data-device-contact) | String. | Search-only | No | No | Yes |
+| [`discovered_data.device_location`](#field-discovered-data-device-location) | String. | Search-only | No | No | Yes |
+| [`discovered_data.device_model`](#field-discovered-data-device-model) | String. | Search-only | No | No | Yes |
+| [`discovered_data.device_port_name`](#field-discovered-data-device-port-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.device_port_type`](#field-discovered-data-device-port-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.device_type`](#field-discovered-data-device-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.device_vendor`](#field-discovered-data-device-vendor) | String. | Search-only | No | No | Yes |
+| [`discovered_data.discovered_name`](#field-discovered-data-discovered-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.discoverer`](#field-discovered-data-discoverer) | String. | Search-only | No | No | Yes |
+| [`discovered_data.endpoint_groups`](#field-discovered-data-endpoint-groups) | String. | Search-only | No | No | Yes |
+| [`discovered_data.first_discovered`](#field-discovered-data-first-discovered) | Timestamp. | Search-only | No | No | Yes |
+| [`discovered_data.iprg_no`](#field-discovered-data-iprg-no) | Unsigned integer. | Search-only | No | No | Yes |
+| [`discovered_data.iprg_state`](#field-discovered-data-iprg-state) | String. | Search-only | No | No | Yes |
+| [`discovered_data.iprg_type`](#field-discovered-data-iprg-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.last_discovered`](#field-discovered-data-last-discovered) | Timestamp. | Search-only | No | No | Yes |
+| [`discovered_data.mac_address`](#field-discovered-data-mac-address) | String. | Search-only | No | No | Yes |
+| [`discovered_data.mgmt_ip_address`](#field-discovered-data-mgmt-ip-address) | String. | Search-only | No | No | Yes |
+| [`discovered_data.netbios_name`](#field-discovered-data-netbios-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_contact`](#field-discovered-data-network-component-contact) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_description`](#field-discovered-data-network-component-description) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_ip`](#field-discovered-data-network-component-ip) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_location`](#field-discovered-data-network-component-location) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_model`](#field-discovered-data-network-component-model) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_name`](#field-discovered-data-network-component-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_port_description`](#field-discovered-data-network-component-port-description) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_port_name`](#field-discovered-data-network-component-port-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_port_number`](#field-discovered-data-network-component-port-number) | Unsigned integer. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_type`](#field-discovered-data-network-component-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.network_component_vendor`](#field-discovered-data-network-component-vendor) | String. | Search-only | No | No | Yes |
+| [`discovered_data.open_ports`](#field-discovered-data-open-ports) | String. | Search-only | No | No | Yes |
+| [`discovered_data.os`](#field-discovered-data-os) | String. | Search-only | No | No | Yes |
+| [`discovered_data.port_duplex`](#field-discovered-data-port-duplex) | String. | Search-only | No | No | Yes |
+| [`discovered_data.port_link_status`](#field-discovered-data-port-link-status) | String. | Search-only | No | No | Yes |
+| [`discovered_data.port_speed`](#field-discovered-data-port-speed) | String. | Search-only | No | No | Yes |
+| [`discovered_data.port_status`](#field-discovered-data-port-status) | String. | Search-only | No | No | Yes |
+| [`discovered_data.port_type`](#field-discovered-data-port-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.port_vlan_description`](#field-discovered-data-port-vlan-description) | String. | Search-only | No | No | Yes |
+| [`discovered_data.port_vlan_name`](#field-discovered-data-port-vlan-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.port_vlan_number`](#field-discovered-data-port-vlan-number) | Unsigned integer. | Search-only | No | No | Yes |
+| [`discovered_data.task_name`](#field-discovered-data-task-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.tenant`](#field-discovered-data-tenant) | String. | Search-only | No | No | Yes |
+| [`discovered_data.v_adapter`](#field-discovered-data-v-adapter) | String. | Search-only | No | No | Yes |
+| [`discovered_data.v_cluster`](#field-discovered-data-v-cluster) | String. | Search-only | No | No | Yes |
+| [`discovered_data.v_datacenter`](#field-discovered-data-v-datacenter) | String. | Search-only | No | No | Yes |
+| [`discovered_data.v_entity_name`](#field-discovered-data-v-entity-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.v_entity_type`](#field-discovered-data-v-entity-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.v_host`](#field-discovered-data-v-host) | String. | Search-only | No | No | Yes |
+| [`discovered_data.v_switch`](#field-discovered-data-v-switch) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vlan_port_group`](#field-discovered-data-vlan-port-group) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vmhost_ip_address`](#field-discovered-data-vmhost-ip-address) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vmhost_mac_address`](#field-discovered-data-vmhost-mac-address) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vmhost_name`](#field-discovered-data-vmhost-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vmhost_nic_names`](#field-discovered-data-vmhost-nic-names) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vmhost_subnet_cidr`](#field-discovered-data-vmhost-subnet-cidr) | Unsigned integer. | Search-only | No | No | Yes |
+| [`discovered_data.vmi_id`](#field-discovered-data-vmi-id) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vmi_ip_type`](#field-discovered-data-vmi-ip-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vmi_is_public_address`](#field-discovered-data-vmi-is-public-address) | Bool. | Search-only | No | No | Yes |
+| [`discovered_data.vmi_name`](#field-discovered-data-vmi-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vmi_private_address`](#field-discovered-data-vmi-private-address) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vmi_tenant_id`](#field-discovered-data-vmi-tenant-id) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vport_conf_mode`](#field-discovered-data-vport-conf-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
+| [`discovered_data.vport_conf_speed`](#field-discovered-data-vport-conf-speed) | Unsigned integer. | Search-only | No | No | Yes |
+| [`discovered_data.vport_link_status`](#field-discovered-data-vport-link-status) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vport_mac_address`](#field-discovered-data-vport-mac-address) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vport_mode`](#field-discovered-data-vport-mode) | String. Valid values are: Full-duplex Half-duplex Unknown | Search-only | No | No | Yes |
+| [`discovered_data.vport_name`](#field-discovered-data-vport-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vport_speed`](#field-discovered-data-vport-speed) | Unsigned integer. | Search-only | No | No | Yes |
+| [`discovered_data.vrf_description`](#field-discovered-data-vrf-description) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vrf_name`](#field-discovered-data-vrf-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vrf_rd`](#field-discovered-data-vrf-rd) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_available_ports_count`](#field-discovered-data-vswitch-available-ports-count) | Unsigned integer. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_id`](#field-discovered-data-vswitch-id) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_ipv6_enabled`](#field-discovered-data-vswitch-ipv6-enabled) | Bool. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_name`](#field-discovered-data-vswitch-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_segment_id`](#field-discovered-data-vswitch-segment-id) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_segment_name`](#field-discovered-data-vswitch-segment-name) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_segment_port_group`](#field-discovered-data-vswitch-segment-port-group) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_segment_type`](#field-discovered-data-vswitch-segment-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_tep_dhcp_server`](#field-discovered-data-vswitch-tep-dhcp-server) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_tep_ip`](#field-discovered-data-vswitch-tep-ip) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_tep_multicast`](#field-discovered-data-vswitch-tep-multicast) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_tep_port_group`](#field-discovered-data-vswitch-tep-port-group) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_tep_type`](#field-discovered-data-vswitch-tep-type) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_tep_vlan`](#field-discovered-data-vswitch-tep-vlan) | String. | Search-only | No | No | Yes |
+| [`discovered_data.vswitch_type`](#field-discovered-data-vswitch-type) | String. Valid values are: Distributed Standard Unknown | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-address-type">
+<span id="address-type"></span><span id="ipv6fixedaddress-address-type"></span><span id="ipv6fixedaddress.address_type"></span>
+
+<h3 id="field-address-type"><code>address_type</code></h3>
+
+<p>The address type value for this IPv6 fixed address.</p>
+<p>When the address type is “ADDRESS”, a value for the ‘ipv6addr’ member
+is required. When the address type is “PREFIX”, values for ‘ipv6prefix’
+and ‘ipv6prefix_bits’ are required. When the address type is “BOTH”,
+values for ‘ipv6addr’, ‘ipv6prefix’, and ‘ipv6prefix_bits’ are all
+required.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ADDRESS BOTH PREFIX |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | ADDRESS |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>ADDRESS</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### address_type Examples
+
+<div class="field-examples" data-field-example="field-address-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?address_type=%3Caddress_type%3E
+```
+
+Request body example:
+
+```json
+{
+  "address_type": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "address_type": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-allow-telnet">
+<span id="allow-telnet"></span><span id="ipv6fixedaddress-allow-telnet"></span><span id="ipv6fixedaddress.allow_telnet"></span>
+
+<h3 id="field-allow-telnet"><code>allow_telnet</code></h3>
+
+<p>This field controls whether the credential is used for both the Telnet
+and SSH credentials. If set to False, the credential is used only for
+SSH.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### allow_telnet Examples
+
+<div class="field-examples" data-field-example="field-allow-telnet">
+
+Request body example:
+
+```json
+{
+  "allow_telnet": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "allow_telnet": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cli-credentials">
+<span id="cli-credentials"></span><span id="ipv6fixedaddress-cli-credentials"></span><span id="ipv6fixedaddress.cli_credentials"></span>
+
+<h3 id="field-cli-credentials"><code>cli_credentials</code></h3>
+
+<p>The CLI credentials for the IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An CLI credential struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### cli_credentials Examples
+
+<div class="field-examples" data-field-example="field-cli-credentials">
+
+Request body example:
+
+```json
+{
+  "cli_credentials": ["<cli_credentials>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "cli_credentials": ["<cli_credentials>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cloud-info">
+<span id="cloud-info"></span><span id="ipv6fixedaddress-cloud-info"></span><span id="ipv6fixedaddress.cloud_info"></span>
+
+<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+
+<p>Structure containing all cloud API related information for this object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Cloud Information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p></div>
+
+#### cloud_info Examples
+
+<div class="field-examples" data-field-example="field-cloud-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "cloud_info": {"value":"<cloud_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="ipv6fixedaddress-comment"></span><span id="ipv6fixedaddress.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the fixed address; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device-description">
+<span id="device-description"></span><span id="ipv6fixedaddress-device-description"></span><span id="ipv6fixedaddress.device_description"></span>
+
+<h3 id="field-device-description"><code>device_description</code></h3>
+
+<p>The description of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### device_description Examples
+
+<div class="field-examples" data-field-example="field-device-description">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?device_description=%3Cdevice_description%3E
+```
+
+Request body example:
+
+```json
+{
+  "device_description": "<device_description>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "device_description": "<device_description>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device-location">
+<span id="device-location"></span><span id="ipv6fixedaddress-device-location"></span><span id="ipv6fixedaddress.device_location"></span>
+
+<h3 id="field-device-location"><code>device_location</code></h3>
+
+<p>The location of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### device_location Examples
+
+<div class="field-examples" data-field-example="field-device-location">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?device_location=%3Cdevice_location%3E
+```
+
+Request body example:
+
+```json
+{
+  "device_location": "<device_location>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "device_location": "<device_location>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device-type">
+<span id="device-type"></span><span id="ipv6fixedaddress-device-type"></span><span id="ipv6fixedaddress.device_type"></span>
+
+<h3 id="field-device-type"><code>device_type</code></h3>
+
+<p>The type of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### device_type Examples
+
+<div class="field-examples" data-field-example="field-device-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?device_type=%3Cdevice_type%3E
+```
+
+Request body example:
+
+```json
+{
+  "device_type": "<device_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "device_type": "<device_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-device-vendor">
+<span id="device-vendor"></span><span id="ipv6fixedaddress-device-vendor"></span><span id="ipv6fixedaddress.device_vendor"></span>
+
+<h3 id="field-device-vendor"><code>device_vendor</code></h3>
+
+<p>The vendor of the device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### device_vendor Examples
+
+<div class="field-examples" data-field-example="field-device-vendor">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?device_vendor=%3Cdevice_vendor%3E
+```
+
+Request body example:
+
+```json
+{
+  "device_vendor": "<device_vendor>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "device_vendor": "<device_vendor>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="ipv6fixedaddress-disable"></span><span id="ipv6fixedaddress.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines whether a fixed address is disabled or not. When this is set
+to False, the IPv6 fixed address is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable-discovery">
+<span id="disable-discovery"></span><span id="ipv6fixedaddress-disable-discovery"></span><span id="ipv6fixedaddress.disable_discovery"></span>
+
+<h3 id="field-disable-discovery"><code>disable_discovery</code></h3>
+
+<p>Determines if the discovery for this IPv6 fixed address is disabled or
+not. False means that the discovery is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable_discovery Examples
+
+<div class="field-examples" data-field-example="field-disable-discovery">
+
+Request body example:
+
+```json
+{
+  "disable_discovery": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "disable_discovery": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discover-now-status">
+<span id="discover-now-status"></span><span id="ipv6fixedaddress-discover-now-status"></span><span id="ipv6fixedaddress.discover_now_status"></span>
+
+<h3 id="field-discover-now-status"><code>discover_now_status</code></h3>
+
+<p>The discovery status of this IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: COMPLETE FAILED NONE PENDING RUNNING |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The discover_now_status cannot be updated.</p>
+<p>discover_now_status cannot be written.</p></div>
+
+#### discover_now_status Examples
+
+<div class="field-examples" data-field-example="field-discover-now-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "discover_now_status": "<discover_now_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data">
+<span id="discovered-data"></span><span id="ipv6fixedaddress-discovered-data"></span><span id="ipv6fixedaddress.discovered_data"></span>
+
+<h3 id="field-discovered-data"><code>discovered_data</code></h3>
+
+<p>The discovered data for this IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Discovered data struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The discovered_data cannot be updated.</p>
+<p>discovered_data cannot be written.</p></div>
+
+#### discovered_data Examples
+
+<div class="field-examples" data-field-example="field-discovered-data">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "discovered_data": {"value":"<discovered_data>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-domain-name">
+<span id="domain-name"></span><span id="ipv6fixedaddress-domain-name"></span><span id="ipv6fixedaddress.domain_name"></span>
+
+<h3 id="field-domain-name"><code>domain_name</code></h3>
+
+<p>The domain name for this IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>domain_name is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-domain-name">use_domain_name</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### domain_name Examples
+
+<div class="field-examples" data-field-example="field-domain-name">
+
+Request body example:
+
+```json
+{
+  "domain_name": "<domain_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "domain_name": "<domain_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-domain-name-servers">
+<span id="domain-name-servers"></span><span id="ipv6fixedaddress-domain-name-servers"></span><span id="ipv6fixedaddress.domain_name_servers"></span>
+
+<h3 id="field-domain-name-servers"><code>domain_name_servers</code></h3>
+
+<p>The IPv6 addresses of DNS recursive name servers to which the DHCP
+client can send name resolution requests. The DHCP server includes
+this information in the DNS Recursive Name Server option in Advertise,
+Rebind, Information-Request, and Reply messages.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>domain_name_servers is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-domain-name-servers">use_domain_name_servers</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### domain_name_servers Examples
+
+<div class="field-examples" data-field-example="field-domain-name-servers">
+
+Request body example:
+
+```json
+{
+  "domain_name_servers": ["<domain_name_servers>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "domain_name_servers": ["<domain_name_servers>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-duid">
+<span id="duid"></span><span id="ipv6fixedaddress-duid"></span><span id="ipv6fixedaddress.duid"></span>
+
+<h3 id="field-duid"><code>duid</code></h3>
+
+<p>The DUID value for this IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is default</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The duid is part of the base object.</p></div>
+
+#### duid Examples
+
+<div class="field-examples" data-field-example="field-duid">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?duid=%3Cduid%3E
+```
+
+Request body example:
+
+```json
+{
+  "duid": "<duid>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "duid": "<duid>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-immediate-discovery">
+<span id="enable-immediate-discovery"></span><span id="ipv6fixedaddress-enable-immediate-discovery"></span><span id="ipv6fixedaddress.enable_immediate_discovery"></span>
+
+<h3 id="field-enable-immediate-discovery"><code>enable_immediate_discovery</code></h3>
+
+<p>Determines if the discovery for the IPv6 fixed address should be
+immediately enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>enable_immediate_discovery is not readable.</p></div>
+
+#### enable_immediate_discovery Examples
+
+<div class="field-examples" data-field-example="field-enable-immediate-discovery">
+
+Request body example:
+
+```json
+{
+  "enable_immediate_discovery": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="ipv6fixedaddress-extattrs"></span><span id="ipv6fixedaddress.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv6addr">
+<span id="ipv6addr"></span><span id="ipv6fixedaddress-ipv6addr"></span><span id="ipv6fixedaddress.ipv6addr"></span>
+
+<h3 id="field-ipv6addr"><code>ipv6addr</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> of the DHCP IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. The field also supports automatic selection of the next available address in the specified IPv6 network or range. You can specify the IPv6 network or range in the following ways: Using an IPv6 network or range WAPI reference: func:nextavailableip:<reference> Using an IPv6 network lookup (if the view is not specified, the default view will be used): func:nextavailableip:<network>[,<network view>] Using an IPv6 range lookup (if the view is not specified, the default view will be used): func:nextavailableip:<start_addr-end_addr>[,<network view>] Scheduled and approval operations are not supported when using the automatic IP selection. If you specify a network view for automatic IP selection, you should also add a network_view field in the object to be inserted with the same network view because the network view for automatic IP selection is not used for the actual object insertion. NOTE: Automatic selection is supported only for JSON and XML requests. Examples: func:nextavailableip:network/ZG54dfgsrDFEFfsfsLzA:abcd%3A%3A/64/default func:nextavailableip:abcd::/64 func:nextavailableip:abcd::/64,external func:nextavailableip:abcd::20-abcd::30 This field can also be retrieved from a function call as part of an object insertion. The supported function calls for this field are: the next_available_ip function call in object ipv6network (default parameters: {‘num’: 1} ) the next_available_ip function call in object ipv6range (default parameters: {‘num’: 1} ) To find out if the function can be called when _object_parameters matches multiple objects, see the function documentation. The default parameters are passed to the specified function call and can be overridden by passing different values for the same parameter in _parameters. To execute the function call, a dictionary must be set in this field with the following parameters: Mandatory Name Comment Y _object_function The name of the function. Y _result_field The field in which the function returns its result. See comment _object The WAPI object type on which the function calls. Either _object or _object_ref must be set. See comment _object_ref A WAPI object reference on which the function calls. Either _object or _object_ref must be set. N _parameters The parameters to be passed to the function. See comment _object_parameters The parameters used for the object search, mandatory if _object is set. As part of the insertion, the object identified by _object and _object_parameters will be fetched, and the function identified by _object_function will be called with the parameters specified in _parameters. The result of this function will be retrieved and the field of this function specified in _result_field will be extracted and used as the value for this field. Note that if the function call returns a list, and the field requires a single value, the first value on the list will be used. The following example uses a value for the ‘next_available_ip’ field in the 9.0.0.0/8 network, excluding IP addresses 9.0.0.1 and 9.0.0.2: { &#39;_object_function&#39; : &#39;next_available_ip&#39; , &#39;_parameters&#39; : { &#39;exclude&#39; : [ &#39;9.0.0.1&#39; , &#39;9.0.0.2&#39; ], }, &#39;_result_field&#39; : &#39;ips&#39; , &#39;_object&#39; : &#39;network&#39; , &#39;_object_parameters&#39; : { &#39;network&#39; : &#39;9.0.0.0/8&#39; , &#39;network_view&#39; : &#39;newdefaultnv&#39; , } } Note this function call might not be valid for this particular field, this is just an example. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required if address_type is ADDRESS or BOTH.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ipv6addr is part of the base object.</p></div>
+
+#### ipv6addr Examples
+
+<div class="field-examples" data-field-example="field-ipv6addr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?ipv6addr=%3Cipv6addr%3E
+```
+
+Request body example:
+
+```json
+{
+  "ipv6addr": ["<ipv6addr>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "ipv6addr": ["<ipv6addr>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv6prefix">
+<span id="ipv6prefix"></span><span id="ipv6fixedaddress-ipv6prefix"></span><span id="ipv6fixedaddress.ipv6prefix"></span>
+
+<h3 id="field-ipv6prefix"><code>ipv6prefix</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> prefix of the DHCP IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required if address_type is PREFIX or BOTH.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### ipv6prefix Examples
+
+<div class="field-examples" data-field-example="field-ipv6prefix">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?ipv6prefix=%3Cipv6prefix%3E
+```
+
+Request body example:
+
+```json
+{
+  "ipv6prefix": "2001:db8::10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "ipv6prefix": "2001:db8::10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ipv6prefix-bits">
+<span id="ipv6prefix-bits"></span><span id="ipv6fixedaddress-ipv6prefix-bits"></span><span id="ipv6fixedaddress.ipv6prefix_bits"></span>
+
+<h3 id="field-ipv6prefix-bits"><code>ipv6prefix_bits</code></h3>
+
+<p>Prefix bits of the DHCP IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required if address_type is PREFIX or BOTH.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### ipv6prefix_bits Examples
+
+<div class="field-examples" data-field-example="field-ipv6prefix-bits">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?ipv6prefix_bits=%3Cipv6prefix_bits%3E
+```
+
+Request body example:
+
+```json
+{
+  "ipv6prefix_bits": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "ipv6prefix_bits": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-logic-filter-rules">
+<span id="logic-filter-rules"></span><span id="ipv6fixedaddress-logic-filter-rules"></span><span id="ipv6fixedaddress.logic_filter_rules"></span>
+
+<h3 id="field-logic-filter-rules"><code>logic_filter_rules</code></h3>
+
+<p>This field contains the logic filters to be applied to this IPv6 fixed
+address.</p>
+<p>This list corresponds to the match rules that are written to the DHCPv6
+configuration file.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Logic Filter rule struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>logic_filter_rules is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-logic-filter-rules">use_logic_filter_rules</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### logic_filter_rules Examples
+
+<div class="field-examples" data-field-example="field-logic-filter-rules">
+
+Request body example:
+
+```json
+{
+  "logic_filter_rules": ["<logic_filter_rules>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "logic_filter_rules": ["<logic_filter_rules>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-mac-address">
+<span id="mac-address"></span><span id="ipv6fixedaddress-mac-address"></span><span id="ipv6fixedaddress.mac_address"></span>
+
+<h3 id="field-mac-address"><code>mac_address</code></h3>
+
+<p>The MAC address for this IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required only when match_client is set to MAC_ADDRESS.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The mac_address is part of the base object.</p></div>
+
+#### mac_address Examples
+
+<div class="field-examples" data-field-example="field-mac-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?mac_address=%3Cmac_address%3E
+```
+
+Request body example:
+
+```json
+{
+  "mac_address": "192.0.2.10"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "mac_address": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-match-client">
+<span id="match-client"></span><span id="ipv6fixedaddress-match-client"></span><span id="ipv6fixedaddress.match_client"></span>
+
+<h3 id="field-match-client"><code>match_client</code></h3>
+
+<p>The match_client value for this fixed address.
+Valid values are:</p>
+<p>“DUID”: The fixed IP address is leased to the matching DUID.</p>
+<p>“MAC_ADDRESS”: The fixed IP address is leased to the matching MAC
+address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DUID MAC_ADDRESS |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | DUID |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>DUID</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### match_client Examples
+
+<div class="field-examples" data-field-example="field-match-client">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?match_client=%3Cmatch_client%3E
+```
+
+Request body example:
+
+```json
+{
+  "match_client": "<match_client>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "match_client": "<match_client>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ms-ad-user-data">
+<span id="ms-ad-user-data"></span><span id="ipv6fixedaddress-ms-ad-user-data"></span><span id="ipv6fixedaddress.ms_ad_user_data"></span>
+
+<h3 id="field-ms-ad-user-data"><code>ms_ad_user_data</code></h3>
+
+<p>The Microsoft Active Directory user related information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Active Directory User Data struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ms_ad_user_data cannot be updated.</p>
+<p>ms_ad_user_data cannot be written.</p></div>
+
+#### ms_ad_user_data Examples
+
+<div class="field-examples" data-field-example="field-ms-ad-user-data">
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "ms_ad_user_data": {"value":"<ms_ad_user_data>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="ipv6fixedaddress-name"></span><span id="ipv6fixedaddress.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>This field contains the name of this IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network">
+<span id="network"></span><span id="ipv6fixedaddress-network"></span><span id="ipv6fixedaddress.network"></span>
+
+<h3 id="field-network"><code>network</code></h3>
+
+<p>The network to which this IPv6 fixed address belongs, in
+<a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a>/<a href="/reference/glossary/#glossary-cidr">CIDR</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### network Examples
+
+<div class="field-examples" data-field-example="field-network">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?network=%3Cnetwork%3E
+```
+
+Request body example:
+
+```json
+{
+  "network": "192.0.2.0/24"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "network": "192.0.2.0/24"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="ipv6fixedaddress-network-view"></span><span id="ipv6fixedaddress.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>The name of the network view in which this IPv6 fixed address resides.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | The default network view |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default network view</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view is part of the base object.</p></div>
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?network_view=%3Cnetwork_view%3E
+```
+
+Request body example:
+
+```json
+{
+  "network_view": "<network_view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-options">
+<span id="options"></span><span id="ipv6fixedaddress-options"></span><span id="ipv6fixedaddress.options"></span>
+
+<h3 id="field-options"><code>options</code></h3>
+
+<p>An array of <a href="/reference/structs/#struct-dhcpoption">DHCP option</a> structs
+that lists the DHCP options associated with the object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DHCP option struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
+&#39;num&#39;: 51,
+&#39;use_option&#39;: False,
+&#39;value&#39;: &#39;43200&#39;,
+&#39;vendor_class&#39;: &#39;DHCP&#39;}]
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>options is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-options">use_options</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### options Examples
+
+<div class="field-examples" data-field-example="field-options">
+
+Request body example:
+
+```json
+{
+  "options": ["<options>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "options": ["<options>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-preferred-lifetime">
+<span id="preferred-lifetime"></span><span id="ipv6fixedaddress-preferred-lifetime"></span><span id="ipv6fixedaddress.preferred_lifetime"></span>
+
+<h3 id="field-preferred-lifetime"><code>preferred_lifetime</code></h3>
+
+<p>The preferred lifetime value for this DHCP IPv6 fixed address object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 27000 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>27000</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>preferred_lifetime is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-preferred-lifetime">use_preferred_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### preferred_lifetime Examples
+
+<div class="field-examples" data-field-example="field-preferred-lifetime">
+
+Request body example:
+
+```json
+{
+  "preferred_lifetime": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "preferred_lifetime": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-reserved-interface">
+<span id="reserved-interface"></span><span id="ipv6fixedaddress-reserved-interface"></span><span id="ipv6fixedaddress.reserved_interface"></span>
+
+<h3 id="field-reserved-interface"><code>reserved_interface</code></h3>
+
+<p>The reference to the reserved interface to which the device
+belongs.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### reserved_interface Examples
+
+<div class="field-examples" data-field-example="field-reserved-interface">
+
+Request body example:
+
+```json
+{
+  "reserved_interface": "<reserved_interface>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "reserved_interface": "<reserved_interface>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-restart-if-needed">
+<span id="restart-if-needed"></span><span id="ipv6fixedaddress-restart-if-needed"></span><span id="ipv6fixedaddress.restart_if_needed"></span>
+
+<h3 id="field-restart-if-needed"><code>restart_if_needed</code></h3>
+
+<p>Restarts the member service. The restart_if_needed flag can
+trigger a restart on DHCP services only when it is enabled on CP member.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>restart_if_needed is not readable.</p></div>
+
+#### restart_if_needed Examples
+
+<div class="field-examples" data-field-example="field-restart-if-needed">
+
+Request body example:
+
+```json
+{
+  "restart_if_needed": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmp3-credential">
+<span id="snmp3-credential"></span><span id="ipv6fixedaddress-snmp3-credential"></span><span id="ipv6fixedaddress.snmp3_credential"></span>
+
+<h3 id="field-snmp3-credential"><code>snmp3_credential</code></h3>
+
+<p>The SNMPv3 credential for this IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SNMP v3 Credential struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### snmp3_credential Examples
+
+<div class="field-examples" data-field-example="field-snmp3-credential">
+
+Request body example:
+
+```json
+{
+  "snmp3_credential": {"value":"<snmp3_credential>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "snmp3_credential": {"value":"<snmp3_credential>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-snmp-credential">
+<span id="snmp-credential"></span><span id="ipv6fixedaddress-snmp-credential"></span><span id="ipv6fixedaddress.snmp_credential"></span>
+
+<h3 id="field-snmp-credential"><code>snmp_credential</code></h3>
+
+<p>The SNMPv1 or SNMPv2 credential for this IPv6 fixed address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An SNMP Credential struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### snmp_credential Examples
+
+<div class="field-examples" data-field-example="field-snmp-credential">
+
+Request body example:
+
+```json
+{
+  "snmp_credential": {"value":"<snmp_credential>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "snmp_credential": {"value":"<snmp_credential>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-template">
+<span id="template"></span><span id="ipv6fixedaddress-template"></span><span id="ipv6fixedaddress.template"></span>
+
+<h3 id="field-template"><code>template</code></h3>
+
+<p>If set on creation, the IPv6 fixed address will be created according to
+the values specified in the named template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The template cannot be updated.</p>
+<p>template is not readable.</p></div>
+
+#### template Examples
+
+<div class="field-examples" data-field-example="field-template">
+
+Request body example:
+
+```json
+{
+  "template": "<template>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-cli-credentials">
+<span id="use-cli-credentials"></span><span id="ipv6fixedaddress-use-cli-credentials"></span><span id="ipv6fixedaddress.use_cli_credentials"></span>
+
+<h3 id="field-use-cli-credentials"><code>use_cli_credentials</code></h3>
+
+<p>If set to true, the CLI credential will override member-level
+settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_cli_credentials Examples
+
+<div class="field-examples" data-field-example="field-use-cli-credentials">
+
+Request body example:
+
+```json
+{
+  "use_cli_credentials": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "use_cli_credentials": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-domain-name">
+<span id="use-domain-name"></span><span id="ipv6fixedaddress-use-domain-name"></span><span id="ipv6fixedaddress.use_domain_name"></span>
+
+<h3 id="field-use-domain-name"><code>use_domain_name</code></h3>
+
+<p>Use flag for: domain_name</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_domain_name Examples
+
+<div class="field-examples" data-field-example="field-use-domain-name">
+
+Request body example:
+
+```json
+{
+  "use_domain_name": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "use_domain_name": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-domain-name-servers">
+<span id="use-domain-name-servers"></span><span id="ipv6fixedaddress-use-domain-name-servers"></span><span id="ipv6fixedaddress.use_domain_name_servers"></span>
+
+<h3 id="field-use-domain-name-servers"><code>use_domain_name_servers</code></h3>
+
+<p>Use flag for: domain_name_servers</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_domain_name_servers Examples
+
+<div class="field-examples" data-field-example="field-use-domain-name-servers">
+
+Request body example:
+
+```json
+{
+  "use_domain_name_servers": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "use_domain_name_servers": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-logic-filter-rules">
+<span id="use-logic-filter-rules"></span><span id="ipv6fixedaddress-use-logic-filter-rules"></span><span id="ipv6fixedaddress.use_logic_filter_rules"></span>
+
+<h3 id="field-use-logic-filter-rules"><code>use_logic_filter_rules</code></h3>
+
+<p>Use flag for: logic_filter_rules</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_logic_filter_rules Examples
+
+<div class="field-examples" data-field-example="field-use-logic-filter-rules">
+
+Request body example:
+
+```json
+{
+  "use_logic_filter_rules": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "use_logic_filter_rules": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-options">
+<span id="use-options"></span><span id="ipv6fixedaddress-use-options"></span><span id="ipv6fixedaddress.use_options"></span>
+
+<h3 id="field-use-options"><code>use_options</code></h3>
+
+<p>Use flag for: options</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_options Examples
+
+<div class="field-examples" data-field-example="field-use-options">
+
+Request body example:
+
+```json
+{
+  "use_options": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "use_options": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-preferred-lifetime">
+<span id="use-preferred-lifetime"></span><span id="ipv6fixedaddress-use-preferred-lifetime"></span><span id="ipv6fixedaddress.use_preferred_lifetime"></span>
+
+<h3 id="field-use-preferred-lifetime"><code>use_preferred_lifetime</code></h3>
+
+<p>Use flag for: preferred_lifetime</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_preferred_lifetime Examples
+
+<div class="field-examples" data-field-example="field-use-preferred-lifetime">
+
+Request body example:
+
+```json
+{
+  "use_preferred_lifetime": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "use_preferred_lifetime": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-snmp3-credential">
+<span id="use-snmp3-credential"></span><span id="ipv6fixedaddress-use-snmp3-credential"></span><span id="ipv6fixedaddress.use_snmp3_credential"></span>
+
+<h3 id="field-use-snmp3-credential"><code>use_snmp3_credential</code></h3>
+
+<p>Determines if the SNMPv3 credential should be used for the IPv6 fixed
+address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_snmp3_credential Examples
+
+<div class="field-examples" data-field-example="field-use-snmp3-credential">
+
+Request body example:
+
+```json
+{
+  "use_snmp3_credential": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "use_snmp3_credential": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-snmp-credential">
+<span id="use-snmp-credential"></span><span id="ipv6fixedaddress-use-snmp-credential"></span><span id="ipv6fixedaddress.use_snmp_credential"></span>
+
+<h3 id="field-use-snmp-credential"><code>use_snmp_credential</code></h3>
+
+<p>If set to true, SNMP credential will override member level settings.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_snmp_credential Examples
+
+<div class="field-examples" data-field-example="field-use-snmp-credential">
+
+Request body example:
+
+```json
+{
+  "use_snmp_credential": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "use_snmp_credential": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-valid-lifetime">
+<span id="use-valid-lifetime"></span><span id="ipv6fixedaddress-use-valid-lifetime"></span><span id="ipv6fixedaddress.use_valid_lifetime"></span>
+
+<h3 id="field-use-valid-lifetime"><code>use_valid_lifetime</code></h3>
+
+<p>Use flag for: valid_lifetime</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_valid_lifetime Examples
+
+<div class="field-examples" data-field-example="field-use-valid-lifetime">
+
+Request body example:
+
+```json
+{
+  "use_valid_lifetime": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "use_valid_lifetime": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-valid-lifetime">
+<span id="valid-lifetime"></span><span id="ipv6fixedaddress-valid-lifetime"></span><span id="ipv6fixedaddress.valid_lifetime"></span>
+
+<h3 id="field-valid-lifetime"><code>valid_lifetime</code></h3>
+
+<p>The valid lifetime value for this DHCP IPv6 Fixed Address object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 43200 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>43200</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>valid_lifetime is associated with the field <a href="/reference/objects/ipv6fixedaddress/#ipv6fixedaddress-use-valid-lifetime">use_valid_lifetime</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### valid_lifetime Examples
+
+<div class="field-examples" data-field-example="field-valid-lifetime">
+
+Request body example:
+
+```json
+{
+  "valid_lifetime": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "ipv6fixedaddress/<object-reference>",
+  "valid_lifetime": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-ap-ip-address">
+<span id="discovered-data-ap-ip-address"></span><span id="ipv6fixedaddress-discovered-data-ap-ip-address"></span><span id="ipv6fixedaddress.discovered_data.ap_ip_address"></span>
+
+<h3 id="field-discovered-data-ap-ip-address"><code>discovered_data.ap_ip_address</code></h3>
+
+<p>Discovered IP address of Wireless Access Point.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.ap_ip_address is a search-only field.</p></div>
+
+#### discovered_data.ap_ip_address Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-ap-ip-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.ap_ip_address=%3Cdiscovered_data.ap_ip_address%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-ap-name">
+<span id="discovered-data-ap-name"></span><span id="ipv6fixedaddress-discovered-data-ap-name"></span><span id="ipv6fixedaddress.discovered_data.ap_name"></span>
+
+<h3 id="field-discovered-data-ap-name"><code>discovered_data.ap_name</code></h3>
+
+<p>Discovered name of Wireless Access Point.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.ap_name is a search-only field.</p></div>
+
+#### discovered_data.ap_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-ap-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.ap_name=%3Cdiscovered_data.ap_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-ap-ssid">
+<span id="discovered-data-ap-ssid"></span><span id="ipv6fixedaddress-discovered-data-ap-ssid"></span><span id="ipv6fixedaddress.discovered_data.ap_ssid"></span>
+
+<h3 id="field-discovered-data-ap-ssid"><code>discovered_data.ap_ssid</code></h3>
+
+<p>Service set identifier (SSID) associated with Wireless Access Point.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.ap_ssid is a search-only field.</p></div>
+
+#### discovered_data.ap_ssid Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-ap-ssid">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.ap_ssid=%3Cdiscovered_data.ap_ssid%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-bgp-as">
+<span id="discovered-data-bgp-as"></span><span id="ipv6fixedaddress-discovered-data-bgp-as"></span><span id="ipv6fixedaddress.discovered_data.bgp_as"></span>
+
+<h3 id="field-discovered-data-bgp-as"><code>discovered_data.bgp_as</code></h3>
+
+<p>The BGP autonomous system number.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.bgp_as is a search-only field.</p></div>
+
+#### discovered_data.bgp_as Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-bgp-as">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.bgp_as=%3Cdiscovered_data.bgp_as%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-bridge-domain">
+<span id="discovered-data-bridge-domain"></span><span id="ipv6fixedaddress-discovered-data-bridge-domain"></span><span id="ipv6fixedaddress.discovered_data.bridge_domain"></span>
+
+<h3 id="field-discovered-data-bridge-domain"><code>discovered_data.bridge_domain</code></h3>
+
+<p>Discovered bridge domain.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.bridge_domain is a search-only field.</p></div>
+
+#### discovered_data.bridge_domain Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-bridge-domain">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.bridge_domain=%3Cdiscovered_data.bridge_domain%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-cisco-ise-endpoint-profile">
+<span id="discovered-data-cisco-ise-endpoint-profile"></span><span id="ipv6fixedaddress-discovered-data-cisco-ise-endpoint-profile"></span><span id="ipv6fixedaddress.discovered_data.cisco_ise_endpoint_profile"></span>
+
+<h3 id="field-discovered-data-cisco-ise-endpoint-profile"><code>discovered_data.cisco_ise_endpoint_profile</code></h3>
+
+<p>The Cisco ISE Endpoint Profile.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.cisco_ise_endpoint_profile is a search-only field.</p></div>
+
+#### discovered_data.cisco_ise_endpoint_profile Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-cisco-ise-endpoint-profile">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cisco_ise_endpoint_profile=%3Cdiscovered_data.cisco_ise_endpoint_profile%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-cisco-ise-security-group">
+<span id="discovered-data-cisco-ise-security-group"></span><span id="ipv6fixedaddress-discovered-data-cisco-ise-security-group"></span><span id="ipv6fixedaddress.discovered_data.cisco_ise_security_group"></span>
+
+<h3 id="field-discovered-data-cisco-ise-security-group"><code>discovered_data.cisco_ise_security_group</code></h3>
+
+<p>The Cisco ISE security group name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.cisco_ise_security_group is a search-only field.</p></div>
+
+#### discovered_data.cisco_ise_security_group Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-cisco-ise-security-group">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cisco_ise_security_group=%3Cdiscovered_data.cisco_ise_security_group%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-cisco-ise-session-state">
+<span id="discovered-data-cisco-ise-session-state"></span><span id="ipv6fixedaddress-discovered-data-cisco-ise-session-state"></span><span id="ipv6fixedaddress.discovered_data.cisco_ise_session_state"></span>
+
+<h3 id="field-discovered-data-cisco-ise-session-state"><code>discovered_data.cisco_ise_session_state</code></h3>
+
+<p>The Cisco ISE session state.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AUTHENTICATED AUTHENTICATING DISCONNECTED POSTURED STARTED |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.cisco_ise_session_state is a search-only field.</p></div>
+
+#### discovered_data.cisco_ise_session_state Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-cisco-ise-session-state">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cisco_ise_session_state=%3Cdiscovered_data.cisco_ise_session_state%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-cisco-ise-ssid">
+<span id="discovered-data-cisco-ise-ssid"></span><span id="ipv6fixedaddress-discovered-data-cisco-ise-ssid"></span><span id="ipv6fixedaddress.discovered_data.cisco_ise_ssid"></span>
+
+<h3 id="field-discovered-data-cisco-ise-ssid"><code>discovered_data.cisco_ise_ssid</code></h3>
+
+<p>The Cisco ISE SSID.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.cisco_ise_ssid is a search-only field.</p></div>
+
+#### discovered_data.cisco_ise_ssid Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-cisco-ise-ssid">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cisco_ise_ssid=%3Cdiscovered_data.cisco_ise_ssid%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-cmp-type">
+<span id="discovered-data-cmp-type"></span><span id="ipv6fixedaddress-discovered-data-cmp-type"></span><span id="ipv6fixedaddress.discovered_data.cmp_type"></span>
+
+<h3 id="field-discovered-data-cmp-type"><code>discovered_data.cmp_type</code></h3>
+
+<dl>
+<dt>If the IP is coming from a Cloud environment, the Cloud Management</dt><dd><p>Platform type.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.cmp_type is a search-only field.</p></div>
+
+#### discovered_data.cmp_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-cmp-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.cmp_type=%3Cdiscovered_data.cmp_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-device-contact">
+<span id="discovered-data-device-contact"></span><span id="ipv6fixedaddress-discovered-data-device-contact"></span><span id="ipv6fixedaddress.discovered_data.device_contact"></span>
+
+<h3 id="field-discovered-data-device-contact"><code>discovered_data.device_contact</code></h3>
+
+<p>Contact information from device on which the IP address was discovered.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.device_contact is a search-only field.</p></div>
+
+#### discovered_data.device_contact Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-device-contact">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_contact=%3Cdiscovered_data.device_contact%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-device-location">
+<span id="discovered-data-device-location"></span><span id="ipv6fixedaddress-discovered-data-device-location"></span><span id="ipv6fixedaddress.discovered_data.device_location"></span>
+
+<h3 id="field-discovered-data-device-location"><code>discovered_data.device_location</code></h3>
+
+<p>Location of device on which the IP address was discovered.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.device_location is a search-only field.</p></div>
+
+#### discovered_data.device_location Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-device-location">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_location=%3Cdiscovered_data.device_location%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-device-model">
+<span id="discovered-data-device-model"></span><span id="ipv6fixedaddress-discovered-data-device-model"></span><span id="ipv6fixedaddress.discovered_data.device_model"></span>
+
+<h3 id="field-discovered-data-device-model"><code>discovered_data.device_model</code></h3>
+
+<p>The model name of the end device in the vendor terminology.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.device_model is a search-only field.</p></div>
+
+#### discovered_data.device_model Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-device-model">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_model=%3Cdiscovered_data.device_model%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-device-port-name">
+<span id="discovered-data-device-port-name"></span><span id="ipv6fixedaddress-discovered-data-device-port-name"></span><span id="ipv6fixedaddress.discovered_data.device_port_name"></span>
+
+<h3 id="field-discovered-data-device-port-name"><code>discovered_data.device_port_name</code></h3>
+
+<p>The system name of the interface associated with the discovered IP
+address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.device_port_name is a search-only field.</p></div>
+
+#### discovered_data.device_port_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-device-port-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_port_name=%3Cdiscovered_data.device_port_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-device-port-type">
+<span id="discovered-data-device-port-type"></span><span id="ipv6fixedaddress-discovered-data-device-port-type"></span><span id="ipv6fixedaddress.discovered_data.device_port_type"></span>
+
+<h3 id="field-discovered-data-device-port-type"><code>discovered_data.device_port_type</code></h3>
+
+<p>The hardware type of the interface associated with the discovered IP
+address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.device_port_type is a search-only field.</p></div>
+
+#### discovered_data.device_port_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-device-port-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_port_type=%3Cdiscovered_data.device_port_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-device-type">
+<span id="discovered-data-device-type"></span><span id="ipv6fixedaddress-discovered-data-device-type"></span><span id="ipv6fixedaddress.discovered_data.device_type"></span>
+
+<h3 id="field-discovered-data-device-type"><code>discovered_data.device_type</code></h3>
+
+<p>The type of end host in vendor terminology.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.device_type is a search-only field.</p></div>
+
+#### discovered_data.device_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-device-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_type=%3Cdiscovered_data.device_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-device-vendor">
+<span id="discovered-data-device-vendor"></span><span id="ipv6fixedaddress-discovered-data-device-vendor"></span><span id="ipv6fixedaddress.discovered_data.device_vendor"></span>
+
+<h3 id="field-discovered-data-device-vendor"><code>discovered_data.device_vendor</code></h3>
+
+<p>The vendor name of the end host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.device_vendor is a search-only field.</p></div>
+
+#### discovered_data.device_vendor Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-device-vendor">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.device_vendor=%3Cdiscovered_data.device_vendor%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-discovered-name">
+<span id="discovered-data-discovered-name"></span><span id="ipv6fixedaddress-discovered-data-discovered-name"></span><span id="ipv6fixedaddress.discovered_data.discovered_name"></span>
+
+<h3 id="field-discovered-data-discovered-name"><code>discovered_data.discovered_name</code></h3>
+
+<p>The name of the network device associated with the discovered IP address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.discovered_name is a search-only field.</p></div>
+
+#### discovered_data.discovered_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-discovered-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.discovered_name=%3Cdiscovered_data.discovered_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-discoverer">
+<span id="discovered-data-discoverer"></span><span id="ipv6fixedaddress-discovered-data-discoverer"></span><span id="ipv6fixedaddress.discovered_data.discoverer"></span>
+
+<h3 id="field-discovered-data-discoverer"><code>discovered_data.discoverer</code></h3>
+
+<p>Specifies whether the IP address was discovered by a NetMRI or NIOS
+discovery process.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.discoverer is a search-only field.</p></div>
+
+#### discovered_data.discoverer Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-discoverer">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.discoverer=%3Cdiscovered_data.discoverer%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-endpoint-groups">
+<span id="discovered-data-endpoint-groups"></span><span id="ipv6fixedaddress-discovered-data-endpoint-groups"></span><span id="ipv6fixedaddress.discovered_data.endpoint_groups"></span>
+
+<h3 id="field-discovered-data-endpoint-groups"><code>discovered_data.endpoint_groups</code></h3>
+
+<p>A comma-separated list of discovered endpoint groups.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.endpoint_groups is a search-only field.</p></div>
+
+#### discovered_data.endpoint_groups Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-endpoint-groups">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.endpoint_groups=%3Cdiscovered_data.endpoint_groups%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-first-discovered">
+<span id="discovered-data-first-discovered"></span><span id="ipv6fixedaddress-discovered-data-first-discovered"></span><span id="ipv6fixedaddress.discovered_data.first_discovered"></span>
+
+<h3 id="field-discovered-data-first-discovered"><code>discovered_data.first_discovered</code></h3>
+
+<p>The date and time the IP address was first discovered in <a href="/reference/glossary/#glossary-epoch">Epoch seconds</a>
+format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.first_discovered is a search-only field.</p></div>
+
+#### discovered_data.first_discovered Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-first-discovered">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.first_discovered=%3Cdiscovered_data.first_discovered%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-iprg-no">
+<span id="discovered-data-iprg-no"></span><span id="ipv6fixedaddress-discovered-data-iprg-no"></span><span id="ipv6fixedaddress.discovered_data.iprg_no"></span>
+
+<h3 id="field-discovered-data-iprg-no"><code>discovered_data.iprg_no</code></h3>
+
+<p>The port redundant group number.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.iprg_no is a search-only field.</p></div>
+
+#### discovered_data.iprg_no Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-iprg-no">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.iprg_no=%3Cdiscovered_data.iprg_no%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-iprg-state">
+<span id="discovered-data-iprg-state"></span><span id="ipv6fixedaddress-discovered-data-iprg-state"></span><span id="ipv6fixedaddress.discovered_data.iprg_state"></span>
+
+<h3 id="field-discovered-data-iprg-state"><code>discovered_data.iprg_state</code></h3>
+
+<p>The status for the IP address within port redundant group.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.iprg_state is a search-only field.</p></div>
+
+#### discovered_data.iprg_state Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-iprg-state">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.iprg_state=%3Cdiscovered_data.iprg_state%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-iprg-type">
+<span id="discovered-data-iprg-type"></span><span id="ipv6fixedaddress-discovered-data-iprg-type"></span><span id="ipv6fixedaddress.discovered_data.iprg_type"></span>
+
+<h3 id="field-discovered-data-iprg-type"><code>discovered_data.iprg_type</code></h3>
+
+<p>The port redundant group type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.iprg_type is a search-only field.</p></div>
+
+#### discovered_data.iprg_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-iprg-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.iprg_type=%3Cdiscovered_data.iprg_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-last-discovered">
+<span id="discovered-data-last-discovered"></span><span id="ipv6fixedaddress-discovered-data-last-discovered"></span><span id="ipv6fixedaddress.discovered_data.last_discovered"></span>
+
+<h3 id="field-discovered-data-last-discovered"><code>discovered_data.last_discovered</code></h3>
+
+<p>The date and time the IP address was last discovered in <a href="/reference/glossary/#glossary-epoch">Epoch seconds</a>
+format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.last_discovered is a search-only field.</p></div>
+
+#### discovered_data.last_discovered Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-last-discovered">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.last_discovered=%3Cdiscovered_data.last_discovered%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-mac-address">
+<span id="discovered-data-mac-address"></span><span id="ipv6fixedaddress-discovered-data-mac-address"></span><span id="ipv6fixedaddress.discovered_data.mac_address"></span>
+
+<h3 id="field-discovered-data-mac-address"><code>discovered_data.mac_address</code></h3>
+
+<p>The discovered MAC address for the host. This is the unique identifier of a
+network device. The discovery acquires the MAC address for hosts that are
+located on the same network as the Grid member that is running the
+discovery. This can also be the MAC address of a virtual entity on a specified
+vSphere server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.mac_address is a search-only field.</p></div>
+
+#### discovered_data.mac_address Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-mac-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.mac_address=%3Cdiscovered_data.mac_address%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-mgmt-ip-address">
+<span id="discovered-data-mgmt-ip-address"></span><span id="ipv6fixedaddress-discovered-data-mgmt-ip-address"></span><span id="ipv6fixedaddress.discovered_data.mgmt_ip_address"></span>
+
+<h3 id="field-discovered-data-mgmt-ip-address"><code>discovered_data.mgmt_ip_address</code></h3>
+
+<p>The management IP address of the end host that has more than one IP.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.mgmt_ip_address is a search-only field.</p></div>
+
+#### discovered_data.mgmt_ip_address Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-mgmt-ip-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.mgmt_ip_address=%3Cdiscovered_data.mgmt_ip_address%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-netbios-name">
+<span id="discovered-data-netbios-name"></span><span id="ipv6fixedaddress-discovered-data-netbios-name"></span><span id="ipv6fixedaddress.discovered_data.netbios_name"></span>
+
+<h3 id="field-discovered-data-netbios-name"><code>discovered_data.netbios_name</code></h3>
+
+<p>The name returned in the NetBIOS reply or the name you manually register for the
+discovered host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.netbios_name is a search-only field.</p></div>
+
+#### discovered_data.netbios_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-netbios-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.netbios_name=%3Cdiscovered_data.netbios_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-contact">
+<span id="discovered-data-network-component-contact"></span><span id="ipv6fixedaddress-discovered-data-network-component-contact"></span><span id="ipv6fixedaddress.discovered_data.network_component_contact"></span>
+
+<h3 id="field-discovered-data-network-component-contact"><code>discovered_data.network_component_contact</code></h3>
+
+<p>Contact information from network component on which
+the IP address was discovered.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_contact is a search-only field.</p></div>
+
+#### discovered_data.network_component_contact Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-contact">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_contact=%3Cdiscovered_data.network_component_contact%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-description">
+<span id="discovered-data-network-component-description"></span><span id="ipv6fixedaddress-discovered-data-network-component-description"></span><span id="ipv6fixedaddress.discovered_data.network_component_description"></span>
+
+<h3 id="field-discovered-data-network-component-description"><code>discovered_data.network_component_description</code></h3>
+
+<p>A textual description of the switch that is connected to the end device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_description is a search-only field.</p></div>
+
+#### discovered_data.network_component_description Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-description">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_description=%3Cdiscovered_data.network_component_description%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-ip">
+<span id="discovered-data-network-component-ip"></span><span id="ipv6fixedaddress-discovered-data-network-component-ip"></span><span id="ipv6fixedaddress.discovered_data.network_component_ip"></span>
+
+<h3 id="field-discovered-data-network-component-ip"><code>discovered_data.network_component_ip</code></h3>
+
+<p>The <a href="/reference/glossary/#glossary-ipv4addr">IPv4 Address</a> or <a href="/reference/glossary/#glossary-ipv6addr">IPv6 Address</a> of the switch that is connected
+to the end device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_ip is a search-only field.</p></div>
+
+#### discovered_data.network_component_ip Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-ip">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_ip=%3Cdiscovered_data.network_component_ip%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-location">
+<span id="discovered-data-network-component-location"></span><span id="ipv6fixedaddress-discovered-data-network-component-location"></span><span id="ipv6fixedaddress.discovered_data.network_component_location"></span>
+
+<h3 id="field-discovered-data-network-component-location"><code>discovered_data.network_component_location</code></h3>
+
+<p>Location of network component on which the IP address was discovered.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_location is a search-only field.</p></div>
+
+#### discovered_data.network_component_location Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-location">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_location=%3Cdiscovered_data.network_component_location%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-model">
+<span id="discovered-data-network-component-model"></span><span id="ipv6fixedaddress-discovered-data-network-component-model"></span><span id="ipv6fixedaddress.discovered_data.network_component_model"></span>
+
+<h3 id="field-discovered-data-network-component-model"><code>discovered_data.network_component_model</code></h3>
+
+<p>Model name of the switch port connected to the end device in the
+vendor terminology.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_model is a search-only field.</p></div>
+
+#### discovered_data.network_component_model Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-model">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_model=%3Cdiscovered_data.network_component_model%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-name">
+<span id="discovered-data-network-component-name"></span><span id="ipv6fixedaddress-discovered-data-network-component-name"></span><span id="ipv6fixedaddress.discovered_data.network_component_name"></span>
+
+<h3 id="field-discovered-data-network-component-name"><code>discovered_data.network_component_name</code></h3>
+
+<p>If a reverse lookup was successful for the IP address associated with this
+switch, the host name is displayed here.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_name is a search-only field.</p></div>
+
+#### discovered_data.network_component_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_name=%3Cdiscovered_data.network_component_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-port-description">
+<span id="discovered-data-network-component-port-description"></span><span id="ipv6fixedaddress-discovered-data-network-component-port-description"></span><span id="ipv6fixedaddress.discovered_data.network_component_port_description"></span>
+
+<h3 id="field-discovered-data-network-component-port-description"><code>discovered_data.network_component_port_description</code></h3>
+
+<p>A textual description of the switch port that is connected to the end device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_port_description is a search-only field.</p></div>
+
+#### discovered_data.network_component_port_description Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-port-description">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_port_description=%3Cdiscovered_data.network_component_port_description%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-port-name">
+<span id="discovered-data-network-component-port-name"></span><span id="ipv6fixedaddress-discovered-data-network-component-port-name"></span><span id="ipv6fixedaddress.discovered_data.network_component_port_name"></span>
+
+<h3 id="field-discovered-data-network-component-port-name"><code>discovered_data.network_component_port_name</code></h3>
+
+<p>The name of the switch port connected to the end device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_port_name is a search-only field.</p></div>
+
+#### discovered_data.network_component_port_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-port-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_port_name=%3Cdiscovered_data.network_component_port_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-port-number">
+<span id="discovered-data-network-component-port-number"></span><span id="ipv6fixedaddress-discovered-data-network-component-port-number"></span><span id="ipv6fixedaddress.discovered_data.network_component_port_number"></span>
+
+<h3 id="field-discovered-data-network-component-port-number"><code>discovered_data.network_component_port_number</code></h3>
+
+<p>The number of the switch port connected to the end device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_port_number is a search-only field.</p></div>
+
+#### discovered_data.network_component_port_number Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-port-number">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_port_number=%3Cdiscovered_data.network_component_port_number%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-type">
+<span id="discovered-data-network-component-type"></span><span id="ipv6fixedaddress-discovered-data-network-component-type"></span><span id="ipv6fixedaddress.discovered_data.network_component_type"></span>
+
+<h3 id="field-discovered-data-network-component-type"><code>discovered_data.network_component_type</code></h3>
+
+<p>Identifies the switch that is connected to the end device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_type is a search-only field.</p></div>
+
+#### discovered_data.network_component_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_type=%3Cdiscovered_data.network_component_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-network-component-vendor">
+<span id="discovered-data-network-component-vendor"></span><span id="ipv6fixedaddress-discovered-data-network-component-vendor"></span><span id="ipv6fixedaddress.discovered_data.network_component_vendor"></span>
+
+<h3 id="field-discovered-data-network-component-vendor"><code>discovered_data.network_component_vendor</code></h3>
+
+<p>The vendor name of the switch port connected to the end host.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.network_component_vendor is a search-only field.</p></div>
+
+#### discovered_data.network_component_vendor Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-network-component-vendor">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.network_component_vendor=%3Cdiscovered_data.network_component_vendor%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-open-ports">
+<span id="discovered-data-open-ports"></span><span id="ipv6fixedaddress-discovered-data-open-ports"></span><span id="ipv6fixedaddress.discovered_data.open_ports"></span>
+
+<h3 id="field-discovered-data-open-ports"><code>discovered_data.open_ports</code></h3>
+
+<p>The list of opened ports on the IP address, represented as:
+“TCP: 21,22,23 UDP: 137,139”. Limited to max total 1000 ports.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.open_ports is a search-only field.</p></div>
+
+#### discovered_data.open_ports Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-open-ports">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.open_ports=%3Cdiscovered_data.open_ports%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-os">
+<span id="discovered-data-os"></span><span id="ipv6fixedaddress-discovered-data-os"></span><span id="ipv6fixedaddress.discovered_data.os"></span>
+
+<h3 id="field-discovered-data-os"><code>discovered_data.os</code></h3>
+
+<p>The operating system of the detected host or virtual entity. The OS can be one
+of the following:</p>
+<blockquote><ul>
+<li><p>Microsoft for all discovered hosts that have a non-null value in the MAC
+addresses using the NetBIOS discovery method.</p></li>
+<li><p>A value that a TCP discovery returns.</p></li>
+<li><p>The OS of a virtual entity on a vSphere server.</p></li>
+</ul>
+</blockquote>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.os is a search-only field.</p></div>
+
+#### discovered_data.os Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-os">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.os=%3Cdiscovered_data.os%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-port-duplex">
+<span id="discovered-data-port-duplex"></span><span id="ipv6fixedaddress-discovered-data-port-duplex"></span><span id="ipv6fixedaddress.discovered_data.port_duplex"></span>
+
+<h3 id="field-discovered-data-port-duplex"><code>discovered_data.port_duplex</code></h3>
+
+<p>The negotiated or operational duplex setting of the switch port connected to
+the end device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.port_duplex is a search-only field.</p></div>
+
+#### discovered_data.port_duplex Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-port-duplex">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_duplex=%3Cdiscovered_data.port_duplex%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-port-link-status">
+<span id="discovered-data-port-link-status"></span><span id="ipv6fixedaddress-discovered-data-port-link-status"></span><span id="ipv6fixedaddress.discovered_data.port_link_status"></span>
+
+<h3 id="field-discovered-data-port-link-status"><code>discovered_data.port_link_status</code></h3>
+
+<p>The link status of the switch port connected to the end device. Indicates
+whether it is connected.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.port_link_status is a search-only field.</p></div>
+
+#### discovered_data.port_link_status Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-port-link-status">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_link_status=%3Cdiscovered_data.port_link_status%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-port-speed">
+<span id="discovered-data-port-speed"></span><span id="ipv6fixedaddress-discovered-data-port-speed"></span><span id="ipv6fixedaddress.discovered_data.port_speed"></span>
+
+<h3 id="field-discovered-data-port-speed"><code>discovered_data.port_speed</code></h3>
+
+<p>The interface speed, in Mbps, of the switch port.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.port_speed is a search-only field.</p></div>
+
+#### discovered_data.port_speed Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-port-speed">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_speed=%3Cdiscovered_data.port_speed%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-port-status">
+<span id="discovered-data-port-status"></span><span id="ipv6fixedaddress-discovered-data-port-status"></span><span id="ipv6fixedaddress.discovered_data.port_status"></span>
+
+<h3 id="field-discovered-data-port-status"><code>discovered_data.port_status</code></h3>
+
+<p>The operational status of the switch port. Indicates whether the port is up or
+down.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.port_status is a search-only field.</p></div>
+
+#### discovered_data.port_status Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-port-status">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_status=%3Cdiscovered_data.port_status%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-port-type">
+<span id="discovered-data-port-type"></span><span id="ipv6fixedaddress-discovered-data-port-type"></span><span id="ipv6fixedaddress.discovered_data.port_type"></span>
+
+<h3 id="field-discovered-data-port-type"><code>discovered_data.port_type</code></h3>
+
+<p>The type of switch port.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.port_type is a search-only field.</p></div>
+
+#### discovered_data.port_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-port-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_type=%3Cdiscovered_data.port_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-port-vlan-description">
+<span id="discovered-data-port-vlan-description"></span><span id="ipv6fixedaddress-discovered-data-port-vlan-description"></span><span id="ipv6fixedaddress.discovered_data.port_vlan_description"></span>
+
+<h3 id="field-discovered-data-port-vlan-description"><code>discovered_data.port_vlan_description</code></h3>
+
+<p>The description of the VLAN of the switch port that is connected to the
+end device.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.port_vlan_description is a search-only field.</p></div>
+
+#### discovered_data.port_vlan_description Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-port-vlan-description">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_vlan_description=%3Cdiscovered_data.port_vlan_description%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-port-vlan-name">
+<span id="discovered-data-port-vlan-name"></span><span id="ipv6fixedaddress-discovered-data-port-vlan-name"></span><span id="ipv6fixedaddress.discovered_data.port_vlan_name"></span>
+
+<h3 id="field-discovered-data-port-vlan-name"><code>discovered_data.port_vlan_name</code></h3>
+
+<p>The name of the VLAN of the switch port.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.port_vlan_name is a search-only field.</p></div>
+
+#### discovered_data.port_vlan_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-port-vlan-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_vlan_name=%3Cdiscovered_data.port_vlan_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-port-vlan-number">
+<span id="discovered-data-port-vlan-number"></span><span id="ipv6fixedaddress-discovered-data-port-vlan-number"></span><span id="ipv6fixedaddress.discovered_data.port_vlan_number"></span>
+
+<h3 id="field-discovered-data-port-vlan-number"><code>discovered_data.port_vlan_number</code></h3>
+
+<p>The ID of the VLAN of the switch port.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.port_vlan_number is a search-only field.</p></div>
+
+#### discovered_data.port_vlan_number Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-port-vlan-number">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.port_vlan_number=%3Cdiscovered_data.port_vlan_number%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-task-name">
+<span id="discovered-data-task-name"></span><span id="ipv6fixedaddress-discovered-data-task-name"></span><span id="ipv6fixedaddress.discovered_data.task_name"></span>
+
+<h3 id="field-discovered-data-task-name"><code>discovered_data.task_name</code></h3>
+
+<p>The name of the discovery task.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.task_name is a search-only field.</p></div>
+
+#### discovered_data.task_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-task-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.task_name=%3Cdiscovered_data.task_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-tenant">
+<span id="discovered-data-tenant"></span><span id="ipv6fixedaddress-discovered-data-tenant"></span><span id="ipv6fixedaddress.discovered_data.tenant"></span>
+
+<h3 id="field-discovered-data-tenant"><code>discovered_data.tenant</code></h3>
+
+<p>Discovered tenant.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.tenant is a search-only field.</p></div>
+
+#### discovered_data.tenant Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-tenant">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.tenant=%3Cdiscovered_data.tenant%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-v-adapter">
+<span id="discovered-data-v-adapter"></span><span id="ipv6fixedaddress-discovered-data-v-adapter"></span><span id="ipv6fixedaddress.discovered_data.v_adapter"></span>
+
+<h3 id="field-discovered-data-v-adapter"><code>discovered_data.v_adapter</code></h3>
+
+<p>The name of the physical network adapter through which the virtual entity is
+connected to the appliance.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.v_adapter is a search-only field.</p></div>
+
+#### discovered_data.v_adapter Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-v-adapter">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_adapter=%3Cdiscovered_data.v_adapter%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-v-cluster">
+<span id="discovered-data-v-cluster"></span><span id="ipv6fixedaddress-discovered-data-v-cluster"></span><span id="ipv6fixedaddress.discovered_data.v_cluster"></span>
+
+<h3 id="field-discovered-data-v-cluster"><code>discovered_data.v_cluster</code></h3>
+
+<p>The name of the VMware cluster to which the virtual entity belongs.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.v_cluster is a search-only field.</p></div>
+
+#### discovered_data.v_cluster Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-v-cluster">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_cluster=%3Cdiscovered_data.v_cluster%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-v-datacenter">
+<span id="discovered-data-v-datacenter"></span><span id="ipv6fixedaddress-discovered-data-v-datacenter"></span><span id="ipv6fixedaddress.discovered_data.v_datacenter"></span>
+
+<h3 id="field-discovered-data-v-datacenter"><code>discovered_data.v_datacenter</code></h3>
+
+<p>The name of the vSphere datacenter or container to which the virtual entity
+belongs.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.v_datacenter is a search-only field.</p></div>
+
+#### discovered_data.v_datacenter Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-v-datacenter">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_datacenter=%3Cdiscovered_data.v_datacenter%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-v-entity-name">
+<span id="discovered-data-v-entity-name"></span><span id="ipv6fixedaddress-discovered-data-v-entity-name"></span><span id="ipv6fixedaddress.discovered_data.v_entity_name"></span>
+
+<h3 id="field-discovered-data-v-entity-name"><code>discovered_data.v_entity_name</code></h3>
+
+<p>The name of the virtual entity.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.v_entity_name is a search-only field.</p></div>
+
+#### discovered_data.v_entity_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-v-entity-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_entity_name=%3Cdiscovered_data.v_entity_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-v-entity-type">
+<span id="discovered-data-v-entity-type"></span><span id="ipv6fixedaddress-discovered-data-v-entity-type"></span><span id="ipv6fixedaddress.discovered_data.v_entity_type"></span>
+
+<h3 id="field-discovered-data-v-entity-type"><code>discovered_data.v_entity_type</code></h3>
+
+<p>The virtual entity type. This can be blank or one of the following:
+Virtual Machine, Virtual Host, or Virtual Center.
+Virtual Center represents a VMware vCenter server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.v_entity_type is a search-only field.</p></div>
+
+#### discovered_data.v_entity_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-v-entity-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_entity_type=%3Cdiscovered_data.v_entity_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-v-host">
+<span id="discovered-data-v-host"></span><span id="ipv6fixedaddress-discovered-data-v-host"></span><span id="ipv6fixedaddress.discovered_data.v_host"></span>
+
+<h3 id="field-discovered-data-v-host"><code>discovered_data.v_host</code></h3>
+
+<p>The name of the VMware server on which the virtual entity was discovered.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.v_host is a search-only field.</p></div>
+
+#### discovered_data.v_host Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-v-host">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_host=%3Cdiscovered_data.v_host%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-v-switch">
+<span id="discovered-data-v-switch"></span><span id="ipv6fixedaddress-discovered-data-v-switch"></span><span id="ipv6fixedaddress.discovered_data.v_switch"></span>
+
+<h3 id="field-discovered-data-v-switch"><code>discovered_data.v_switch</code></h3>
+
+<p>The name of the switch to which the virtual entity is connected.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.v_switch is a search-only field.</p></div>
+
+#### discovered_data.v_switch Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-v-switch">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.v_switch=%3Cdiscovered_data.v_switch%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vlan-port-group">
+<span id="discovered-data-vlan-port-group"></span><span id="ipv6fixedaddress-discovered-data-vlan-port-group"></span><span id="ipv6fixedaddress.discovered_data.vlan_port_group"></span>
+
+<h3 id="field-discovered-data-vlan-port-group"><code>discovered_data.vlan_port_group</code></h3>
+
+<p>Port group which the virtual machine belongs to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vlan_port_group is a search-only field.</p></div>
+
+#### discovered_data.vlan_port_group Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vlan-port-group">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vlan_port_group=%3Cdiscovered_data.vlan_port_group%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmhost-ip-address">
+<span id="discovered-data-vmhost-ip-address"></span><span id="ipv6fixedaddress-discovered-data-vmhost-ip-address"></span><span id="ipv6fixedaddress.discovered_data.vmhost_ip_address"></span>
+
+<h3 id="field-discovered-data-vmhost-ip-address"><code>discovered_data.vmhost_ip_address</code></h3>
+
+<dl>
+<dt>IP address of the physical node on which the virtual machine is</dt><dd><p>hosted.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmhost_ip_address is a search-only field.</p></div>
+
+#### discovered_data.vmhost_ip_address Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmhost-ip-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmhost_ip_address=%3Cdiscovered_data.vmhost_ip_address%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmhost-mac-address">
+<span id="discovered-data-vmhost-mac-address"></span><span id="ipv6fixedaddress-discovered-data-vmhost-mac-address"></span><span id="ipv6fixedaddress.discovered_data.vmhost_mac_address"></span>
+
+<h3 id="field-discovered-data-vmhost-mac-address"><code>discovered_data.vmhost_mac_address</code></h3>
+
+<dl>
+<dt>MAC address of the physical node on which the virtual machine is</dt><dd><p>hosted.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmhost_mac_address is a search-only field.</p></div>
+
+#### discovered_data.vmhost_mac_address Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmhost-mac-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmhost_mac_address=%3Cdiscovered_data.vmhost_mac_address%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmhost-name">
+<span id="discovered-data-vmhost-name"></span><span id="ipv6fixedaddress-discovered-data-vmhost-name"></span><span id="ipv6fixedaddress.discovered_data.vmhost_name"></span>
+
+<h3 id="field-discovered-data-vmhost-name"><code>discovered_data.vmhost_name</code></h3>
+
+<dl>
+<dt>Name of the physical node on which the virtual machine is</dt><dd><p>hosted.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmhost_name is a search-only field.</p></div>
+
+#### discovered_data.vmhost_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmhost-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmhost_name=%3Cdiscovered_data.vmhost_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmhost-nic-names">
+<span id="discovered-data-vmhost-nic-names"></span><span id="ipv6fixedaddress-discovered-data-vmhost-nic-names"></span><span id="ipv6fixedaddress.discovered_data.vmhost_nic_names"></span>
+
+<h3 id="field-discovered-data-vmhost-nic-names"><code>discovered_data.vmhost_nic_names</code></h3>
+
+<dl>
+<dt>List of all physical port names used by the virtual switch on the</dt><dd><p>physical node on which the virtual machine is hosted. Represented
+as: “eth1,eth2,eth3”.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmhost_nic_names is a search-only field.</p></div>
+
+#### discovered_data.vmhost_nic_names Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmhost-nic-names">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmhost_nic_names=%3Cdiscovered_data.vmhost_nic_names%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmhost-subnet-cidr">
+<span id="discovered-data-vmhost-subnet-cidr"></span><span id="ipv6fixedaddress-discovered-data-vmhost-subnet-cidr"></span><span id="ipv6fixedaddress.discovered_data.vmhost_subnet_cidr"></span>
+
+<h3 id="field-discovered-data-vmhost-subnet-cidr"><code>discovered_data.vmhost_subnet_cidr</code></h3>
+
+<dl>
+<dt>CIDR subnet of the physical node on which the virtual machine</dt><dd><p>is hosted.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmhost_subnet_cidr is a search-only field.</p></div>
+
+#### discovered_data.vmhost_subnet_cidr Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmhost-subnet-cidr">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmhost_subnet_cidr=%3Cdiscovered_data.vmhost_subnet_cidr%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmi-id">
+<span id="discovered-data-vmi-id"></span><span id="ipv6fixedaddress-discovered-data-vmi-id"></span><span id="ipv6fixedaddress.discovered_data.vmi_id"></span>
+
+<h3 id="field-discovered-data-vmi-id"><code>discovered_data.vmi_id</code></h3>
+
+<p>ID of the virtual machine.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmi_id is a search-only field.</p></div>
+
+#### discovered_data.vmi_id Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmi-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_id=%3Cdiscovered_data.vmi_id%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmi-ip-type">
+<span id="discovered-data-vmi-ip-type"></span><span id="ipv6fixedaddress-discovered-data-vmi-ip-type"></span><span id="ipv6fixedaddress.discovered_data.vmi_ip_type"></span>
+
+<h3 id="field-discovered-data-vmi-ip-type"><code>discovered_data.vmi_ip_type</code></h3>
+
+<p>Discovered IP address type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmi_ip_type is a search-only field.</p></div>
+
+#### discovered_data.vmi_ip_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmi-ip-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_ip_type=%3Cdiscovered_data.vmi_ip_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmi-is-public-address">
+<span id="discovered-data-vmi-is-public-address"></span><span id="ipv6fixedaddress-discovered-data-vmi-is-public-address"></span><span id="ipv6fixedaddress.discovered_data.vmi_is_public_address"></span>
+
+<h3 id="field-discovered-data-vmi-is-public-address"><code>discovered_data.vmi_is_public_address</code></h3>
+
+<p>Indicates whether the IP address is a public address.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmi_is_public_address is a search-only field.</p></div>
+
+#### discovered_data.vmi_is_public_address Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmi-is-public-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_is_public_address=%3Cdiscovered_data.vmi_is_public_address%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmi-name">
+<span id="discovered-data-vmi-name"></span><span id="ipv6fixedaddress-discovered-data-vmi-name"></span><span id="ipv6fixedaddress.discovered_data.vmi_name"></span>
+
+<h3 id="field-discovered-data-vmi-name"><code>discovered_data.vmi_name</code></h3>
+
+<p>Name of the virtual machine.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmi_name is a search-only field.</p></div>
+
+#### discovered_data.vmi_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmi-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_name=%3Cdiscovered_data.vmi_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmi-private-address">
+<span id="discovered-data-vmi-private-address"></span><span id="ipv6fixedaddress-discovered-data-vmi-private-address"></span><span id="ipv6fixedaddress.discovered_data.vmi_private_address"></span>
+
+<h3 id="field-discovered-data-vmi-private-address"><code>discovered_data.vmi_private_address</code></h3>
+
+<p>Private IP address of the virtual machine.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmi_private_address is a search-only field.</p></div>
+
+#### discovered_data.vmi_private_address Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmi-private-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_private_address=%3Cdiscovered_data.vmi_private_address%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vmi-tenant-id">
+<span id="discovered-data-vmi-tenant-id"></span><span id="ipv6fixedaddress-discovered-data-vmi-tenant-id"></span><span id="ipv6fixedaddress.discovered_data.vmi_tenant_id"></span>
+
+<h3 id="field-discovered-data-vmi-tenant-id"><code>discovered_data.vmi_tenant_id</code></h3>
+
+<p>ID of the tenant which virtual machine belongs to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vmi_tenant_id is a search-only field.</p></div>
+
+#### discovered_data.vmi_tenant_id Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vmi-tenant-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vmi_tenant_id=%3Cdiscovered_data.vmi_tenant_id%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vport-conf-mode">
+<span id="discovered-data-vport-conf-mode"></span><span id="ipv6fixedaddress-discovered-data-vport-conf-mode"></span><span id="ipv6fixedaddress.discovered_data.vport_conf_mode"></span>
+
+<h3 id="field-discovered-data-vport-conf-mode"><code>discovered_data.vport_conf_mode</code></h3>
+
+<dl>
+<dt>Configured mode of the network adapter on the virtual switch</dt><dd><p>where the virtual machine connected to.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vport_conf_mode is a search-only field.</p></div>
+
+#### discovered_data.vport_conf_mode Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vport-conf-mode">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_conf_mode=%3Cdiscovered_data.vport_conf_mode%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vport-conf-speed">
+<span id="discovered-data-vport-conf-speed"></span><span id="ipv6fixedaddress-discovered-data-vport-conf-speed"></span><span id="ipv6fixedaddress.discovered_data.vport_conf_speed"></span>
+
+<h3 id="field-discovered-data-vport-conf-speed"><code>discovered_data.vport_conf_speed</code></h3>
+
+<dl>
+<dt>Configured speed of the network adapter on the virtual switch</dt><dd><p>where the virtual machine connected to. Unit is kb.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vport_conf_speed is a search-only field.</p></div>
+
+#### discovered_data.vport_conf_speed Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vport-conf-speed">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_conf_speed=%3Cdiscovered_data.vport_conf_speed%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vport-link-status">
+<span id="discovered-data-vport-link-status"></span><span id="ipv6fixedaddress-discovered-data-vport-link-status"></span><span id="ipv6fixedaddress.discovered_data.vport_link_status"></span>
+
+<h3 id="field-discovered-data-vport-link-status"><code>discovered_data.vport_link_status</code></h3>
+
+<dl>
+<dt>Link status of the network adapter on the virtual switch where the</dt><dd><p>virtual machine connected to.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vport_link_status is a search-only field.</p></div>
+
+#### discovered_data.vport_link_status Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vport-link-status">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_link_status=%3Cdiscovered_data.vport_link_status%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vport-mac-address">
+<span id="discovered-data-vport-mac-address"></span><span id="ipv6fixedaddress-discovered-data-vport-mac-address"></span><span id="ipv6fixedaddress.discovered_data.vport_mac_address"></span>
+
+<h3 id="field-discovered-data-vport-mac-address"><code>discovered_data.vport_mac_address</code></h3>
+
+<dl>
+<dt>MAC address of the network adapter on the virtual switch where the</dt><dd><p>virtual machine connected to.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vport_mac_address is a search-only field.</p></div>
+
+#### discovered_data.vport_mac_address Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vport-mac-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_mac_address=%3Cdiscovered_data.vport_mac_address%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vport-mode">
+<span id="discovered-data-vport-mode"></span><span id="ipv6fixedaddress-discovered-data-vport-mode"></span><span id="ipv6fixedaddress.discovered_data.vport_mode"></span>
+
+<h3 id="field-discovered-data-vport-mode"><code>discovered_data.vport_mode</code></h3>
+
+<dl>
+<dt>Actual mode of the network adapter on the virtual switch where</dt><dd><p>the virtual machine connected to.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: Full-duplex Half-duplex Unknown |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vport_mode is a search-only field.</p></div>
+
+#### discovered_data.vport_mode Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vport-mode">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_mode=%3Cdiscovered_data.vport_mode%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vport-name">
+<span id="discovered-data-vport-name"></span><span id="ipv6fixedaddress-discovered-data-vport-name"></span><span id="ipv6fixedaddress.discovered_data.vport_name"></span>
+
+<h3 id="field-discovered-data-vport-name"><code>discovered_data.vport_name</code></h3>
+
+<dl>
+<dt>Name of the network adapter on the virtual switch connected with</dt><dd><p>the virtual machine.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vport_name is a search-only field.</p></div>
+
+#### discovered_data.vport_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vport-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_name=%3Cdiscovered_data.vport_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vport-speed">
+<span id="discovered-data-vport-speed"></span><span id="ipv6fixedaddress-discovered-data-vport-speed"></span><span id="ipv6fixedaddress.discovered_data.vport_speed"></span>
+
+<h3 id="field-discovered-data-vport-speed"><code>discovered_data.vport_speed</code></h3>
+
+<dl>
+<dt>Actual speed of the network adapter on the virtual switch where</dt><dd><p>the virtual machine connected to. Unit is kb.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vport_speed is a search-only field.</p></div>
+
+#### discovered_data.vport_speed Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vport-speed">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vport_speed=%3Cdiscovered_data.vport_speed%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vrf-description">
+<span id="discovered-data-vrf-description"></span><span id="ipv6fixedaddress-discovered-data-vrf-description"></span><span id="ipv6fixedaddress.discovered_data.vrf_description"></span>
+
+<h3 id="field-discovered-data-vrf-description"><code>discovered_data.vrf_description</code></h3>
+
+<p>Description of the VRF.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vrf_description is a search-only field.</p></div>
+
+#### discovered_data.vrf_description Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vrf-description">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vrf_description=%3Cdiscovered_data.vrf_description%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vrf-name">
+<span id="discovered-data-vrf-name"></span><span id="ipv6fixedaddress-discovered-data-vrf-name"></span><span id="ipv6fixedaddress.discovered_data.vrf_name"></span>
+
+<h3 id="field-discovered-data-vrf-name"><code>discovered_data.vrf_name</code></h3>
+
+<p>The name of the VRF.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vrf_name is a search-only field.</p></div>
+
+#### discovered_data.vrf_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vrf-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vrf_name=%3Cdiscovered_data.vrf_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vrf-rd">
+<span id="discovered-data-vrf-rd"></span><span id="ipv6fixedaddress-discovered-data-vrf-rd"></span><span id="ipv6fixedaddress.discovered_data.vrf_rd"></span>
+
+<h3 id="field-discovered-data-vrf-rd"><code>discovered_data.vrf_rd</code></h3>
+
+<p>Route distinguisher of the VRF.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vrf_rd is a search-only field.</p></div>
+
+#### discovered_data.vrf_rd Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vrf-rd">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vrf_rd=%3Cdiscovered_data.vrf_rd%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-available-ports-count">
+<span id="discovered-data-vswitch-available-ports-count"></span><span id="ipv6fixedaddress-discovered-data-vswitch-available-ports-count"></span><span id="ipv6fixedaddress.discovered_data.vswitch_available_ports_count"></span>
+
+<h3 id="field-discovered-data-vswitch-available-ports-count"><code>discovered_data.vswitch_available_ports_count</code></h3>
+
+<dl>
+<dt>Numer of available ports reported by the virtual switch on</dt><dd><p>which the virtual machine/vport connected to.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘!=’ (negative search)</p></li>
+<li><p>‘&gt;=’ (greater than search)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘&lt;=’ (less than search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_available_ports_count is a search-only field.</p></div>
+
+#### discovered_data.vswitch_available_ports_count Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-available-ports-count">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_available_ports_count=%3Cdiscovered_data.vswitch_available_ports_count%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-id">
+<span id="discovered-data-vswitch-id"></span><span id="ipv6fixedaddress-discovered-data-vswitch-id"></span><span id="ipv6fixedaddress.discovered_data.vswitch_id"></span>
+
+<h3 id="field-discovered-data-vswitch-id"><code>discovered_data.vswitch_id</code></h3>
+
+<p>ID of the virtual switch.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_id is a search-only field.</p></div>
+
+#### discovered_data.vswitch_id Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_id=%3Cdiscovered_data.vswitch_id%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-ipv6-enabled">
+<span id="discovered-data-vswitch-ipv6-enabled"></span><span id="ipv6fixedaddress-discovered-data-vswitch-ipv6-enabled"></span><span id="ipv6fixedaddress.discovered_data.vswitch_ipv6_enabled"></span>
+
+<h3 id="field-discovered-data-vswitch-ipv6-enabled"><code>discovered_data.vswitch_ipv6_enabled</code></h3>
+
+<p>Indicates the virtual switch has IPV6 enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_ipv6_enabled is a search-only field.</p></div>
+
+#### discovered_data.vswitch_ipv6_enabled Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-ipv6-enabled">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_ipv6_enabled=%3Cdiscovered_data.vswitch_ipv6_enabled%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-name">
+<span id="discovered-data-vswitch-name"></span><span id="ipv6fixedaddress-discovered-data-vswitch-name"></span><span id="ipv6fixedaddress.discovered_data.vswitch_name"></span>
+
+<h3 id="field-discovered-data-vswitch-name"><code>discovered_data.vswitch_name</code></h3>
+
+<p>Name of the virtual switch.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_name is a search-only field.</p></div>
+
+#### discovered_data.vswitch_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_name=%3Cdiscovered_data.vswitch_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-segment-id">
+<span id="discovered-data-vswitch-segment-id"></span><span id="ipv6fixedaddress-discovered-data-vswitch-segment-id"></span><span id="ipv6fixedaddress.discovered_data.vswitch_segment_id"></span>
+
+<h3 id="field-discovered-data-vswitch-segment-id"><code>discovered_data.vswitch_segment_id</code></h3>
+
+<dl>
+<dt>ID of the network segment on which the current virtual</dt><dd><p>machine/vport connected to.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_segment_id is a search-only field.</p></div>
+
+#### discovered_data.vswitch_segment_id Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-segment-id">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_segment_id=%3Cdiscovered_data.vswitch_segment_id%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-segment-name">
+<span id="discovered-data-vswitch-segment-name"></span><span id="ipv6fixedaddress-discovered-data-vswitch-segment-name"></span><span id="ipv6fixedaddress.discovered_data.vswitch_segment_name"></span>
+
+<h3 id="field-discovered-data-vswitch-segment-name"><code>discovered_data.vswitch_segment_name</code></h3>
+
+<dl>
+<dt>Name of the network segment on which the current virtual</dt><dd><p>machine/vport connected to.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_segment_name is a search-only field.</p></div>
+
+#### discovered_data.vswitch_segment_name Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-segment-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_segment_name=%3Cdiscovered_data.vswitch_segment_name%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-segment-port-group">
+<span id="discovered-data-vswitch-segment-port-group"></span><span id="ipv6fixedaddress-discovered-data-vswitch-segment-port-group"></span><span id="ipv6fixedaddress.discovered_data.vswitch_segment_port_group"></span>
+
+<h3 id="field-discovered-data-vswitch-segment-port-group"><code>discovered_data.vswitch_segment_port_group</code></h3>
+
+<dl>
+<dt>Port group of the network segment on which the current virtual</dt><dd><p>machine/vport connected to.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_segment_port_group is a search-only field.</p></div>
+
+#### discovered_data.vswitch_segment_port_group Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-segment-port-group">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_segment_port_group=%3Cdiscovered_data.vswitch_segment_port_group%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-segment-type">
+<span id="discovered-data-vswitch-segment-type"></span><span id="ipv6fixedaddress-discovered-data-vswitch-segment-type"></span><span id="ipv6fixedaddress.discovered_data.vswitch_segment_type"></span>
+
+<h3 id="field-discovered-data-vswitch-segment-type"><code>discovered_data.vswitch_segment_type</code></h3>
+
+<dl>
+<dt>Type of the network segment on which the current virtual</dt><dd><p>machine/vport connected to.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_segment_type is a search-only field.</p></div>
+
+#### discovered_data.vswitch_segment_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-segment-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_segment_type=%3Cdiscovered_data.vswitch_segment_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-tep-dhcp-server">
+<span id="discovered-data-vswitch-tep-dhcp-server"></span><span id="ipv6fixedaddress-discovered-data-vswitch-tep-dhcp-server"></span><span id="ipv6fixedaddress.discovered_data.vswitch_tep_dhcp_server"></span>
+
+<h3 id="field-discovered-data-vswitch-tep-dhcp-server"><code>discovered_data.vswitch_tep_dhcp_server</code></h3>
+
+<dl>
+<dt>DHCP server of the virtual tunnel endpoint (VTEP) in the virtual</dt><dd><p>switch.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_tep_dhcp_server is a search-only field.</p></div>
+
+#### discovered_data.vswitch_tep_dhcp_server Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-dhcp-server">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_dhcp_server=%3Cdiscovered_data.vswitch_tep_dhcp_server%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-tep-ip">
+<span id="discovered-data-vswitch-tep-ip"></span><span id="ipv6fixedaddress-discovered-data-vswitch-tep-ip"></span><span id="ipv6fixedaddress.discovered_data.vswitch_tep_ip"></span>
+
+<h3 id="field-discovered-data-vswitch-tep-ip"><code>discovered_data.vswitch_tep_ip</code></h3>
+
+<dl>
+<dt>IP address of the virtual tunnel endpoint (VTEP) in the virtual</dt><dd><p>switch.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_tep_ip is a search-only field.</p></div>
+
+#### discovered_data.vswitch_tep_ip Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-ip">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_ip=%3Cdiscovered_data.vswitch_tep_ip%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-tep-multicast">
+<span id="discovered-data-vswitch-tep-multicast"></span><span id="ipv6fixedaddress-discovered-data-vswitch-tep-multicast"></span><span id="ipv6fixedaddress.discovered_data.vswitch_tep_multicast"></span>
+
+<h3 id="field-discovered-data-vswitch-tep-multicast"><code>discovered_data.vswitch_tep_multicast</code></h3>
+
+<dl>
+<dt>Muticast address of the virtual tunnel endpoint (VTEP) in the</dt><dd><p>virtual swtich.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_tep_multicast is a search-only field.</p></div>
+
+#### discovered_data.vswitch_tep_multicast Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-multicast">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_multicast=%3Cdiscovered_data.vswitch_tep_multicast%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-tep-port-group">
+<span id="discovered-data-vswitch-tep-port-group"></span><span id="ipv6fixedaddress-discovered-data-vswitch-tep-port-group"></span><span id="ipv6fixedaddress.discovered_data.vswitch_tep_port_group"></span>
+
+<h3 id="field-discovered-data-vswitch-tep-port-group"><code>discovered_data.vswitch_tep_port_group</code></h3>
+
+<dl>
+<dt>Port group of the virtual tunnel endpoint (VTEP) in the virtual</dt><dd><p>switch.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_tep_port_group is a search-only field.</p></div>
+
+#### discovered_data.vswitch_tep_port_group Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-port-group">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_port_group=%3Cdiscovered_data.vswitch_tep_port_group%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-tep-type">
+<span id="discovered-data-vswitch-tep-type"></span><span id="ipv6fixedaddress-discovered-data-vswitch-tep-type"></span><span id="ipv6fixedaddress.discovered_data.vswitch_tep_type"></span>
+
+<h3 id="field-discovered-data-vswitch-tep-type"><code>discovered_data.vswitch_tep_type</code></h3>
+
+<p>Type of virtual tunnel endpoint (VTEP) in the virtual switch.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_tep_type is a search-only field.</p></div>
+
+#### discovered_data.vswitch_tep_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_type=%3Cdiscovered_data.vswitch_tep_type%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-tep-vlan">
+<span id="discovered-data-vswitch-tep-vlan"></span><span id="ipv6fixedaddress-discovered-data-vswitch-tep-vlan"></span><span id="ipv6fixedaddress.discovered_data.vswitch_tep_vlan"></span>
+
+<h3 id="field-discovered-data-vswitch-tep-vlan"><code>discovered_data.vswitch_tep_vlan</code></h3>
+
+<dl>
+<dt>VLAN of the virtual tunnel endpoint (VTEP) in the virtual</dt><dd><p>switch.</p>
+</dd>
+</dl>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_tep_vlan is a search-only field.</p></div>
+
+#### discovered_data.vswitch_tep_vlan Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-tep-vlan">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_tep_vlan=%3Cdiscovered_data.vswitch_tep_vlan%3E
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-discovered-data-vswitch-type">
+<span id="discovered-data-vswitch-type"></span><span id="ipv6fixedaddress-discovered-data-vswitch-type"></span><span id="ipv6fixedaddress.discovered_data.vswitch_type"></span>
+
+<h3 id="field-discovered-data-vswitch-type"><code>discovered_data.vswitch_type</code></h3>
+
+<p>Type of the virtual switch: standard or distributed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: Distributed Standard Unknown |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>discovered_data.vswitch_type is a search-only field.</p></div>
+
+#### discovered_data.vswitch_type Examples
+
+<div class="field-examples" data-field-example="field-discovered-data-vswitch-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/ipv6fixedaddress?discovered_data.vswitch_type=%3Cdiscovered_data.vswitch_type%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-187-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-187-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-187-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-187-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-187-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-187-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-187-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-187-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-264-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-264-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-264-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-264-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-264-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-264-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-264-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-264-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-187-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-curl-tab" data-language="curl">
+<div id="tabs-264-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -55,11 +7063,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6fixedaddress?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6fixedaddress?_return_fields=duid%2Cipv6addr%2Cmac_address%2Cnetwork_view&_max_results=25"
 ```
 
 </div>
-<div id="tabs-187-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-python-tab" data-language="python">
+<div id="tabs-264-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-python-tab" data-language="python">
 
 ```python
 import os
@@ -70,7 +7078,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/ipv6fixedaddress"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "duid,ipv6addr,mac_address,network_view", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -84,7 +7092,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-187-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-bash-tab" data-language="bash">
+<div id="tabs-264-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -97,13 +7105,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6fixedaddress?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/ipv6fixedaddress?_return_fields=duid%2Cipv6addr%2Cmac_address%2Cnetwork_view&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-187-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-187-powershell-tab" data-language="powershell">
+<div id="tabs-264-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-264-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -111,7 +7119,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/ipv6fixedaddress?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/ipv6fixedaddress?_return_fields=duid%2Cipv6addr%2Cmac_address%2Cnetwork_view&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -125,16 +7133,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-188-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-188-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-188-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-188-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-188-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-188-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-188-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-188-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-265-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-265-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-265-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-265-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-265-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-265-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-265-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-265-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-188-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-curl-tab" data-language="curl">
+<div id="tabs-265-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -147,7 +7155,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-188-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-python-tab" data-language="python">
+<div id="tabs-265-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +7180,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-188-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-bash-tab" data-language="bash">
+<div id="tabs-265-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +7197,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-188-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-188-powershell-tab" data-language="powershell">
+<div id="tabs-265-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-265-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -212,15 +7220,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-266-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-266-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-266-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-266-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-266-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-266-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-266-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-266-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-266-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "address_type": "192.0.2.10",   "allow_telnet": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-266-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "address_type": "192.0.2.10",
+  "allow_telnet": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-266-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "address_type": "192.0.2.10",   "allow_telnet": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-266-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "address_type": "192.0.2.10",
+  "allow_telnet": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "ipv6fixedaddress/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "address_type": "192.0.2.10"
   }
 ]
 ```
@@ -241,3025 +7321,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="ipv6fixedaddress-dhcp-ipv6-fixed-address-object">
-
+<h1>ipv6fixedaddress : DHCP IPv6 Fixed Address object.</h1>
 <p>A IPv6 fixed address is a specific IP address that a DHCP server always
 assigns when a lease request comes from a particular DUID/MAC of the client.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to ipv6fixedaddress are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of a DHCP IPv6 Fixed Address object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>IP address or IP address prefix of the IPv6 fixed address</p></li>
-<li><p>Name of the view</p></li>
-</ul>
-</blockquote>
-<p>Example: ipv6fixedaddress/ZG5zLmJpbmRfY25h:abcd::1/external</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>duid, ipv6addr, mac_address, network_view</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>duid</p></td>
-<td><p>The field is default</p></td>
-</tr>
-<tr class="row-odd"><td><p>ipv6addr</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>ipv6prefix</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>ipv6prefix_bits</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>mac_address</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-</tbody>
-</table>
-<section id="address-type">
-<h3>address_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.address_type">
-address_type</dt>
-<dd></dd></dl>
 
-<p>The address type value for this IPv6 fixed address.</p>
-<p>When the address type is “ADDRESS”, a value for the ‘ipv6addr’ member
-is required. When the address type is “PREFIX”, values for ‘ipv6prefix’
-and ‘ipv6prefix_bits’ are required. When the address type is “BOTH”,
-values for ‘ipv6addr’, ‘ipv6prefix’, and ‘ipv6prefix_bits’ are all
-required.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ADDRESS</p></li>
-<li><p>BOTH</p></li>
-<li><p>PREFIX</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>ADDRESS</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="allow-telnet">
-<h3>allow_telnet</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.allow_telnet">
-allow_telnet</dt>
-<dd></dd></dl>
 
-<p>This field controls whether the credential is used for both the Telnet
-and SSH credentials. If set to False, the credential is used only for
-SSH.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="cli-credentials">
-<h3>cli_credentials</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.cli_credentials">
-cli_credentials</dt>
-<dd></dd></dl>
 
-<p>The CLI credentials for the IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">CLI credential</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="cloud-info">
-<h3>cloud_info</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.cloud_info">
-cloud_info</dt>
-<dd></dd></dl>
-
-<p>Structure containing all cloud API related information for this object.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud Information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cloud_info cannot be updated.</p>
-<p>cloud_info cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.comment">
-comment</dt>
-<dd></dd></dl>
-
-<p>Comment for the fixed address; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="device-description">
-<h3>device_description</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.device_description">
-device_description</dt>
-<dd></dd></dl>
-
-<p>The description of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="device-location">
-<h3>device_location</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.device_location">
-device_location</dt>
-<dd></dd></dl>
-
-<p>The location of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="device-type">
-<h3>device_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.device_type">
-device_type</dt>
-<dd></dd></dl>
-
-<p>The type of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="device-vendor">
-<h3>device_vendor</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.device_vendor">
-device_vendor</dt>
-<dd></dd></dl>
-
-<p>The vendor of the device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.disable">
-disable</dt>
-<dd></dd></dl>
-
-<p>Determines whether a fixed address is disabled or not. When this is set
-to False, the IPv6 fixed address is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="disable-discovery">
-<h3>disable_discovery</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.disable_discovery">
-disable_discovery</dt>
-<dd></dd></dl>
-
-<p>Determines if the discovery for this IPv6 fixed address is disabled or
-not. False means that the discovery is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="discover-now-status">
-<h3>discover_now_status</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discover_now_status">
-discover_now_status</dt>
-<dd></dd></dl>
-
-<p>The discovery status of this IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMPLETE</p></li>
-<li><p>FAILED</p></li>
-<li><p>NONE</p></li>
-<li><p>PENDING</p></li>
-<li><p>RUNNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The discover_now_status cannot be updated.</p>
-<p>discover_now_status cannot be written.</p>
-</section>
-<section id="discovered-data">
-<h3>discovered_data</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data">
-discovered_data</dt>
-<dd></dd></dl>
-
-<p>The discovered data for this IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Discovered data</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The discovered_data cannot be updated.</p>
-<p>discovered_data cannot be written.</p>
-</section>
-<section id="domain-name">
-<h3>domain_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.domain_name">
-domain_name</dt>
-<dd></dd></dl>
-
-<p>The domain name for this IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>domain_name is associated with the field <a href="#legacy-link">use_domain_name</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="domain-name-servers">
-<h3>domain_name_servers</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.domain_name_servers">
-domain_name_servers</dt>
-<dd></dd></dl>
-
-<p>The IPv6 addresses of DNS recursive name servers to which the DHCP
-client can send name resolution requests. The DHCP server includes
-this information in the DNS Recursive Name Server option in Advertise,
-Rebind, Information-Request, and Reply messages.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>domain_name_servers is associated with the field <a href="#legacy-link">use_domain_name_servers</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="duid">
-<h3>duid</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.duid">
-duid</dt>
-<dd></dd></dl>
-
-<p>The DUID value for this IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is default</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The duid is part of the base object.</p>
-</section>
-<section id="enable-immediate-discovery">
-<h3>enable_immediate_discovery</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.enable_immediate_discovery">
-enable_immediate_discovery</dt>
-<dd></dd></dl>
-
-<p>Determines if the discovery for the IPv6 fixed address should be
-immediately enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>enable_immediate_discovery is not readable.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="ipv6addr">
-<h3>ipv6addr</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.ipv6addr">
-ipv6addr</dt>
-<dd></dd></dl>
-
-<p>The <a href="/reference/glossary/">IPv6 Address</a> of the DHCP IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<blockquote><blockquote><p>The field also supports automatic selection of the next available
-address in the specified IPv6 network or range. You can specify
-the IPv6 network or range in the following ways:</p>
-<p>Using an IPv6 network or range WAPI reference:</p>
-<ul>
-<li><p>func:nextavailableip:&lt;reference&gt;</p></li>
-</ul>
-<p>Using an IPv6 network lookup (if the view is not specified, the
-default view will be used):</p>
-<ul>
-<li><p>func:nextavailableip:&lt;network&gt;[,&lt;network view&gt;]</p></li>
-</ul>
-<p>Using an IPv6 range lookup (if the view is not specified, the
-default view will be used):</p>
-<ul>
-<li><p>func:nextavailableip:&lt;start_addr-end_addr&gt;[,&lt;network view&gt;]</p></li>
-</ul>
-<p>Scheduled and approval operations are not supported when
-using the automatic IP selection.</p>
-<p>If you specify a network view for automatic IP selection,
-you should also add a network_view field in the object to be
-inserted with the same network view because the network view
-for automatic IP selection is not used for the actual object
-insertion.</p>
-<p>NOTE: Automatic selection is supported only for JSON and XML
-requests.</p>
-<p>Examples:</p>
-<ul>
-<li><p>func:nextavailableip:network/ZG54dfgsrDFEFfsfsLzA:abcd%3A%3A/64/default</p></li>
-<li><p>func:nextavailableip:abcd::/64</p></li>
-<li><p>func:nextavailableip:abcd::/64,external</p></li>
-<li><p>func:nextavailableip:abcd::20-abcd::30</p></li>
-</ul>
-</blockquote>
-<p>This field can also be retrieved from a function call as part of an object
-insertion. The supported function calls for this field are:</p>
-<blockquote><ul>
-<li><p><a href="#legacy-link">the next_available_ip function call in object ipv6network</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-<li><p><a href="#legacy-link">the next_available_ip function call in object ipv6range</a> (default parameters: <strong>{‘num’: 1}</strong>)</p></li>
-</ul>
-</blockquote>
-<p>To find out if the function can be called when _object_parameters matches
-multiple objects, see the function documentation.</p>
-<p>The default parameters are passed to the specified function call and can be
-overridden by passing different values for the same parameter in
-_parameters.</p>
-<p>To execute the function call, a dictionary must be set in this field with
-the following parameters:</p>
-<blockquote><table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Mandatory</p></th>
-<th class="head"><p>Name</p></th>
-<th class="head"><p>Comment</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Y</p></td>
-<td><p><strong>_object_function</strong></p></td>
-<td><p>The name of the function.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Y</p></td>
-<td><p><strong>_result_field</strong></p></td>
-<td><p>The field in which the function returns its result.</p></td>
-</tr>
-<tr class="row-even"><td><p>See comment</p></td>
-<td><p><strong>_object</strong></p></td>
-<td><p>The WAPI object type on which the function calls. Either _object or _object_ref must be set.</p></td>
-</tr>
-<tr class="row-odd"><td><p>See comment</p></td>
-<td><p><strong>_object_ref</strong></p></td>
-<td><p>A WAPI object reference on which the function calls. Either _object or _object_ref must be set.</p></td>
-</tr>
-<tr class="row-even"><td><p>N</p></td>
-<td><p><strong>_parameters</strong></p></td>
-<td><p>The parameters to be passed to the function.</p></td>
-</tr>
-<tr class="row-odd"><td><p>See comment</p></td>
-<td><p><strong>_object_parameters</strong></p></td>
-<td><p>The parameters used for the object search, mandatory if _object is set.</p></td>
-</tr>
-</tbody>
-</table>
-</blockquote>
-<p>As part of the insertion, the object identified by _object and
-_object_parameters will be fetched, and the function identified by
-_object_function will be called with the parameters specified in
-_parameters. The result of this function will be retrieved and the field of
-this function specified in _result_field will be extracted and used as the
-value for this field.</p>
-<p>Note that if the function call returns a list, and the field requires a
-single value, the first value on the list will be used.</p>
-<p>The following example uses a value for the ‘next_available_ip’ field in the
-9.0.0.0/8 network, excluding IP addresses 9.0.0.1 and 9.0.0.2:</p>
-<pre class="code-block"><code>{
-    &#39;_object_function&#39;: &#39;next_available_ip&#39;,
-    &#39;_parameters&#39;: {
-        &#39;exclude&#39;: [&#39;9.0.0.1&#39;, &#39;9.0.0.2&#39;],
-    },
-    &#39;_result_field&#39;: &#39;ips&#39;,
-    &#39;_object&#39;: &#39;network&#39;,
-    &#39;_object_parameters&#39;: {
-        &#39;network&#39;: &#39;9.0.0.0/8&#39;,
-        &#39;network_view&#39;: &#39;newdefaultnv&#39;,
-    }
-}
-</code></pre>
-<p>Note this function call might not be valid for this particular
-field, this is just an example.</p>
-</blockquote>
-<p><strong>Create</strong></p>
-<p>The field is required if address_type is ADDRESS or BOTH.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The ipv6addr is part of the base object.</p>
-</section>
-<section id="ipv6prefix">
-<h3>ipv6prefix</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.ipv6prefix">
-ipv6prefix</dt>
-<dd></dd></dl>
-
-<p>The <a href="/reference/glossary/">IPv6 Address</a> prefix of the DHCP IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The field is required if address_type is PREFIX or BOTH.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="ipv6prefix-bits">
-<h3>ipv6prefix_bits</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.ipv6prefix_bits">
-ipv6prefix_bits</dt>
-<dd></dd></dl>
-
-<p>Prefix bits of the DHCP IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The field is required if address_type is PREFIX or BOTH.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="logic-filter-rules">
-<h3>logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.logic_filter_rules">
-logic_filter_rules</dt>
-<dd></dd></dl>
-
-<p>This field contains the logic filters to be applied to this IPv6 fixed
-address.</p>
-<p>This list corresponds to the match rules that are written to the DHCPv6
-configuration file.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Logic Filter rule</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>logic_filter_rules is associated with the field <a href="#legacy-link">use_logic_filter_rules</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="mac-address">
-<h3>mac_address</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.mac_address">
-mac_address</dt>
-<dd></dd></dl>
-
-<p>The MAC address for this IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required only when match_client is set to MAC_ADDRESS.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The mac_address is part of the base object.</p>
-</section>
-<section id="match-client">
-<h3>match_client</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.match_client">
-match_client</dt>
-<dd></dd></dl>
-
-<p>The match_client value for this fixed address.
-Valid values are:</p>
-<p>“DUID”: The fixed IP address is leased to the matching DUID.</p>
-<p>“MAC_ADDRESS”: The fixed IP address is leased to the matching MAC
-address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DUID</p></li>
-<li><p>MAC_ADDRESS</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>DUID</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="ms-ad-user-data">
-<h3>ms_ad_user_data</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.ms_ad_user_data">
-ms_ad_user_data</dt>
-<dd></dd></dl>
-
-<p>The Microsoft Active Directory user related information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Active Directory User Data</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ms_ad_user_data cannot be updated.</p>
-<p>ms_ad_user_data cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.name">
-name</dt>
-<dd></dd></dl>
-
-<p>This field contains the name of this IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="network">
-<h3>network</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.network">
-network</dt>
-<dd></dd></dl>
-
-<p>The network to which this IPv6 fixed address belongs, in
-<a href="/reference/glossary/">IPv6 Address</a>/<a href="/reference/glossary/">CIDR</a> format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.network_view">
-network_view</dt>
-<dd></dd></dl>
-
-<p>The name of the network view in which this IPv6 fixed address resides.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default network view</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network_view is part of the base object.</p>
-</section>
-<section id="options">
-<h3>options</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.options">
-options</dt>
-<dd></dd></dl>
-
-<p>An array of <a href="/reference/structs/">DHCP option</a> structs
-that lists the DHCP options associated with the object.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DHCP option</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>[ { &#39;name&#39;: &#39;dhcp-lease-time&#39;,
-&#39;num&#39;: 51,
-&#39;use_option&#39;: False,
-&#39;value&#39;: &#39;43200&#39;,
-&#39;vendor_class&#39;: &#39;DHCP&#39;}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>options is associated with the field <a href="#legacy-link">use_options</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="preferred-lifetime">
-<h3>preferred_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.preferred_lifetime">
-preferred_lifetime</dt>
-<dd></dd></dl>
-
-<p>The preferred lifetime value for this DHCP IPv6 fixed address object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>27000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>preferred_lifetime is associated with the field <a href="#legacy-link">use_preferred_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="reserved-interface">
-<h3>reserved_interface</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.reserved_interface">
-reserved_interface</dt>
-<dd></dd></dl>
-
-<p>The reference to the reserved interface to which the device
-belongs.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="restart-if-needed">
-<h3>restart_if_needed</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.restart_if_needed">
-restart_if_needed</dt>
-<dd></dd></dl>
-
-<p>Restarts the member service. The restart_if_needed flag can
-trigger a restart on DHCP services only when it is enabled on CP member.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>restart_if_needed is not readable.</p>
-</section>
-<section id="snmp3-credential">
-<h3>snmp3_credential</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.snmp3_credential">
-snmp3_credential</dt>
-<dd></dd></dl>
-
-<p>The SNMPv3 credential for this IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP v3 Credential</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="snmp-credential">
-<h3>snmp_credential</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.snmp_credential">
-snmp_credential</dt>
-<dd></dd></dl>
-
-<p>The SNMPv1 or SNMPv2 credential for this IPv6 fixed address.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">SNMP Credential</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="template">
-<h3>template</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.template">
-template</dt>
-<dd></dd></dl>
-
-<p>If set on creation, the IPv6 fixed address will be created according to
-the values specified in the named template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The template cannot be updated.</p>
-<p>template is not readable.</p>
-</section>
-<section id="use-cli-credentials">
-<h3>use_cli_credentials</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.use_cli_credentials">
-use_cli_credentials</dt>
-<dd></dd></dl>
-
-<p>If set to true, the CLI credential will override member-level
-settings.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-domain-name">
-<h3>use_domain_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.use_domain_name">
-use_domain_name</dt>
-<dd></dd></dl>
-
-<p>Use flag for: domain_name</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-domain-name-servers">
-<h3>use_domain_name_servers</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.use_domain_name_servers">
-use_domain_name_servers</dt>
-<dd></dd></dl>
-
-<p>Use flag for: domain_name_servers</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-logic-filter-rules">
-<h3>use_logic_filter_rules</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.use_logic_filter_rules">
-use_logic_filter_rules</dt>
-<dd></dd></dl>
-
-<p>Use flag for: logic_filter_rules</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-options">
-<h3>use_options</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.use_options">
-use_options</dt>
-<dd></dd></dl>
-
-<p>Use flag for: options</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-preferred-lifetime">
-<h3>use_preferred_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.use_preferred_lifetime">
-use_preferred_lifetime</dt>
-<dd></dd></dl>
-
-<p>Use flag for: preferred_lifetime</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-snmp3-credential">
-<h3>use_snmp3_credential</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.use_snmp3_credential">
-use_snmp3_credential</dt>
-<dd></dd></dl>
-
-<p>Determines if the SNMPv3 credential should be used for the IPv6 fixed
-address.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-snmp-credential">
-<h3>use_snmp_credential</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.use_snmp_credential">
-use_snmp_credential</dt>
-<dd></dd></dl>
-
-<p>If set to true, SNMP credential will override member level settings.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-valid-lifetime">
-<h3>use_valid_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.use_valid_lifetime">
-use_valid_lifetime</dt>
-<dd></dd></dl>
-
-<p>Use flag for: valid_lifetime</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="valid-lifetime">
-<h3>valid_lifetime</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.valid_lifetime">
-valid_lifetime</dt>
-<dd></dd></dl>
-
-<p>The valid lifetime value for this DHCP IPv6 Fixed Address object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>43200</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>valid_lifetime is associated with the field <a href="#legacy-link">use_valid_lifetime</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="discovered-data-ap-ip-address">
-<h3>discovered_data.ap_ip_address</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.ap_ip_address">
-discovered_data.ap_ip_address</dt>
-<dd></dd></dl>
-
-<p>Discovered IP address of Wireless Access Point.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.ap_ip_address is a search-only field.</p>
-</section>
-<section id="discovered-data-ap-name">
-<h3>discovered_data.ap_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.ap_name">
-discovered_data.ap_name</dt>
-<dd></dd></dl>
-
-<p>Discovered name of Wireless Access Point.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.ap_name is a search-only field.</p>
-</section>
-<section id="discovered-data-ap-ssid">
-<h3>discovered_data.ap_ssid</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.ap_ssid">
-discovered_data.ap_ssid</dt>
-<dd></dd></dl>
-
-<p>Service set identifier (SSID) associated with Wireless Access Point.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.ap_ssid is a search-only field.</p>
-</section>
-<section id="discovered-data-bgp-as">
-<h3>discovered_data.bgp_as</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.bgp_as">
-discovered_data.bgp_as</dt>
-<dd></dd></dl>
-
-<p>The BGP autonomous system number.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.bgp_as is a search-only field.</p>
-</section>
-<section id="discovered-data-bridge-domain">
-<h3>discovered_data.bridge_domain</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.bridge_domain">
-discovered_data.bridge_domain</dt>
-<dd></dd></dl>
-
-<p>Discovered bridge domain.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.bridge_domain is a search-only field.</p>
-</section>
-<section id="discovered-data-cisco-ise-endpoint-profile">
-<h3>discovered_data.cisco_ise_endpoint_profile</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.cisco_ise_endpoint_profile">
-discovered_data.cisco_ise_endpoint_profile</dt>
-<dd></dd></dl>
-
-<p>The Cisco ISE Endpoint Profile.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.cisco_ise_endpoint_profile is a search-only field.</p>
-</section>
-<section id="discovered-data-cisco-ise-security-group">
-<h3>discovered_data.cisco_ise_security_group</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.cisco_ise_security_group">
-discovered_data.cisco_ise_security_group</dt>
-<dd></dd></dl>
-
-<p>The Cisco ISE security group name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.cisco_ise_security_group is a search-only field.</p>
-</section>
-<section id="discovered-data-cisco-ise-session-state">
-<h3>discovered_data.cisco_ise_session_state</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.cisco_ise_session_state">
-discovered_data.cisco_ise_session_state</dt>
-<dd></dd></dl>
-
-<p>The Cisco ISE session state.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AUTHENTICATED</p></li>
-<li><p>AUTHENTICATING</p></li>
-<li><p>DISCONNECTED</p></li>
-<li><p>POSTURED</p></li>
-<li><p>STARTED</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.cisco_ise_session_state is a search-only field.</p>
-</section>
-<section id="discovered-data-cisco-ise-ssid">
-<h3>discovered_data.cisco_ise_ssid</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.cisco_ise_ssid">
-discovered_data.cisco_ise_ssid</dt>
-<dd></dd></dl>
-
-<p>The Cisco ISE SSID.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.cisco_ise_ssid is a search-only field.</p>
-</section>
-<section id="discovered-data-cmp-type">
-<h3>discovered_data.cmp_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.cmp_type">
-discovered_data.cmp_type</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>If the IP is coming from a Cloud environment, the Cloud Management</dt><dd><p>Platform type.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.cmp_type is a search-only field.</p>
-</section>
-<section id="discovered-data-device-contact">
-<h3>discovered_data.device_contact</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.device_contact">
-discovered_data.device_contact</dt>
-<dd></dd></dl>
-
-<p>Contact information from device on which the IP address was discovered.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.device_contact is a search-only field.</p>
-</section>
-<section id="discovered-data-device-location">
-<h3>discovered_data.device_location</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.device_location">
-discovered_data.device_location</dt>
-<dd></dd></dl>
-
-<p>Location of device on which the IP address was discovered.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.device_location is a search-only field.</p>
-</section>
-<section id="discovered-data-device-model">
-<h3>discovered_data.device_model</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.device_model">
-discovered_data.device_model</dt>
-<dd></dd></dl>
-
-<p>The model name of the end device in the vendor terminology.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.device_model is a search-only field.</p>
-</section>
-<section id="discovered-data-device-port-name">
-<h3>discovered_data.device_port_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.device_port_name">
-discovered_data.device_port_name</dt>
-<dd></dd></dl>
-
-<p>The system name of the interface associated with the discovered IP
-address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.device_port_name is a search-only field.</p>
-</section>
-<section id="discovered-data-device-port-type">
-<h3>discovered_data.device_port_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.device_port_type">
-discovered_data.device_port_type</dt>
-<dd></dd></dl>
-
-<p>The hardware type of the interface associated with the discovered IP
-address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.device_port_type is a search-only field.</p>
-</section>
-<section id="discovered-data-device-type">
-<h3>discovered_data.device_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.device_type">
-discovered_data.device_type</dt>
-<dd></dd></dl>
-
-<p>The type of end host in vendor terminology.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.device_type is a search-only field.</p>
-</section>
-<section id="discovered-data-device-vendor">
-<h3>discovered_data.device_vendor</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.device_vendor">
-discovered_data.device_vendor</dt>
-<dd></dd></dl>
-
-<p>The vendor name of the end host.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.device_vendor is a search-only field.</p>
-</section>
-<section id="discovered-data-discovered-name">
-<h3>discovered_data.discovered_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.discovered_name">
-discovered_data.discovered_name</dt>
-<dd></dd></dl>
-
-<p>The name of the network device associated with the discovered IP address.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.discovered_name is a search-only field.</p>
-</section>
-<section id="discovered-data-discoverer">
-<h3>discovered_data.discoverer</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.discoverer">
-discovered_data.discoverer</dt>
-<dd></dd></dl>
-
-<p>Specifies whether the IP address was discovered by a NetMRI or NIOS
-discovery process.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.discoverer is a search-only field.</p>
-</section>
-<section id="discovered-data-endpoint-groups">
-<h3>discovered_data.endpoint_groups</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.endpoint_groups">
-discovered_data.endpoint_groups</dt>
-<dd></dd></dl>
-
-<p>A comma-separated list of discovered endpoint groups.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.endpoint_groups is a search-only field.</p>
-</section>
-<section id="discovered-data-first-discovered">
-<h3>discovered_data.first_discovered</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.first_discovered">
-discovered_data.first_discovered</dt>
-<dd></dd></dl>
-
-<p>The date and time the IP address was first discovered in <a href="/reference/glossary/">Epoch seconds</a>
-format.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.first_discovered is a search-only field.</p>
-</section>
-<section id="discovered-data-iprg-no">
-<h3>discovered_data.iprg_no</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.iprg_no">
-discovered_data.iprg_no</dt>
-<dd></dd></dl>
-
-<p>The port redundant group number.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.iprg_no is a search-only field.</p>
-</section>
-<section id="discovered-data-iprg-state">
-<h3>discovered_data.iprg_state</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.iprg_state">
-discovered_data.iprg_state</dt>
-<dd></dd></dl>
-
-<p>The status for the IP address within port redundant group.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.iprg_state is a search-only field.</p>
-</section>
-<section id="discovered-data-iprg-type">
-<h3>discovered_data.iprg_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.iprg_type">
-discovered_data.iprg_type</dt>
-<dd></dd></dl>
-
-<p>The port redundant group type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.iprg_type is a search-only field.</p>
-</section>
-<section id="discovered-data-last-discovered">
-<h3>discovered_data.last_discovered</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.last_discovered">
-discovered_data.last_discovered</dt>
-<dd></dd></dl>
-
-<p>The date and time the IP address was last discovered in <a href="/reference/glossary/">Epoch seconds</a>
-format.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.last_discovered is a search-only field.</p>
-</section>
-<section id="discovered-data-mac-address">
-<h3>discovered_data.mac_address</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.mac_address">
-discovered_data.mac_address</dt>
-<dd></dd></dl>
-
-<p>The discovered MAC address for the host. This is the unique identifier of a
-network device. The discovery acquires the MAC address for hosts that are
-located on the same network as the Grid member that is running the
-discovery. This can also be the MAC address of a virtual entity on a specified
-vSphere server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.mac_address is a search-only field.</p>
-</section>
-<section id="discovered-data-mgmt-ip-address">
-<h3>discovered_data.mgmt_ip_address</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.mgmt_ip_address">
-discovered_data.mgmt_ip_address</dt>
-<dd></dd></dl>
-
-<p>The management IP address of the end host that has more than one IP.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.mgmt_ip_address is a search-only field.</p>
-</section>
-<section id="discovered-data-netbios-name">
-<h3>discovered_data.netbios_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.netbios_name">
-discovered_data.netbios_name</dt>
-<dd></dd></dl>
-
-<p>The name returned in the NetBIOS reply or the name you manually register for the
-discovered host.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.netbios_name is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-contact">
-<h3>discovered_data.network_component_contact</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_contact">
-discovered_data.network_component_contact</dt>
-<dd></dd></dl>
-
-<p>Contact information from network component on which
-the IP address was discovered.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_contact is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-description">
-<h3>discovered_data.network_component_description</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_description">
-discovered_data.network_component_description</dt>
-<dd></dd></dl>
-
-<p>A textual description of the switch that is connected to the end device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_description is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-ip">
-<h3>discovered_data.network_component_ip</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_ip">
-discovered_data.network_component_ip</dt>
-<dd></dd></dl>
-
-<p>The <a href="/reference/glossary/">IPv4 Address</a> or <a href="/reference/glossary/">IPv6 Address</a> of the switch that is connected
-to the end device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_ip is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-location">
-<h3>discovered_data.network_component_location</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_location">
-discovered_data.network_component_location</dt>
-<dd></dd></dl>
-
-<p>Location of network component on which the IP address was discovered.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_location is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-model">
-<h3>discovered_data.network_component_model</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_model">
-discovered_data.network_component_model</dt>
-<dd></dd></dl>
-
-<p>Model name of the switch port connected to the end device in the
-vendor terminology.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_model is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-name">
-<h3>discovered_data.network_component_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_name">
-discovered_data.network_component_name</dt>
-<dd></dd></dl>
-
-<p>If a reverse lookup was successful for the IP address associated with this
-switch, the host name is displayed here.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_name is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-port-description">
-<h3>discovered_data.network_component_port_description</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_port_description">
-discovered_data.network_component_port_description</dt>
-<dd></dd></dl>
-
-<p>A textual description of the switch port that is connected to the end device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_port_description is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-port-name">
-<h3>discovered_data.network_component_port_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_port_name">
-discovered_data.network_component_port_name</dt>
-<dd></dd></dl>
-
-<p>The name of the switch port connected to the end device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_port_name is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-port-number">
-<h3>discovered_data.network_component_port_number</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_port_number">
-discovered_data.network_component_port_number</dt>
-<dd></dd></dl>
-
-<p>The number of the switch port connected to the end device.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_port_number is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-type">
-<h3>discovered_data.network_component_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_type">
-discovered_data.network_component_type</dt>
-<dd></dd></dl>
-
-<p>Identifies the switch that is connected to the end device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_type is a search-only field.</p>
-</section>
-<section id="discovered-data-network-component-vendor">
-<h3>discovered_data.network_component_vendor</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.network_component_vendor">
-discovered_data.network_component_vendor</dt>
-<dd></dd></dl>
-
-<p>The vendor name of the switch port connected to the end host.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.network_component_vendor is a search-only field.</p>
-</section>
-<section id="discovered-data-open-ports">
-<h3>discovered_data.open_ports</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.open_ports">
-discovered_data.open_ports</dt>
-<dd></dd></dl>
-
-<p>The list of opened ports on the IP address, represented as:
-“TCP: 21,22,23 UDP: 137,139”. Limited to max total 1000 ports.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.open_ports is a search-only field.</p>
-</section>
-<section id="discovered-data-os">
-<h3>discovered_data.os</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.os">
-discovered_data.os</dt>
-<dd></dd></dl>
-
-<p>The operating system of the detected host or virtual entity. The OS can be one
-of the following:</p>
-<blockquote><ul>
-<li><p>Microsoft for all discovered hosts that have a non-null value in the MAC
-addresses using the NetBIOS discovery method.</p></li>
-<li><p>A value that a TCP discovery returns.</p></li>
-<li><p>The OS of a virtual entity on a vSphere server.</p></li>
-</ul>
-</blockquote>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.os is a search-only field.</p>
-</section>
-<section id="discovered-data-port-duplex">
-<h3>discovered_data.port_duplex</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.port_duplex">
-discovered_data.port_duplex</dt>
-<dd></dd></dl>
-
-<p>The negotiated or operational duplex setting of the switch port connected to
-the end device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.port_duplex is a search-only field.</p>
-</section>
-<section id="discovered-data-port-link-status">
-<h3>discovered_data.port_link_status</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.port_link_status">
-discovered_data.port_link_status</dt>
-<dd></dd></dl>
-
-<p>The link status of the switch port connected to the end device. Indicates
-whether it is connected.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.port_link_status is a search-only field.</p>
-</section>
-<section id="discovered-data-port-speed">
-<h3>discovered_data.port_speed</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.port_speed">
-discovered_data.port_speed</dt>
-<dd></dd></dl>
-
-<p>The interface speed, in Mbps, of the switch port.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.port_speed is a search-only field.</p>
-</section>
-<section id="discovered-data-port-status">
-<h3>discovered_data.port_status</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.port_status">
-discovered_data.port_status</dt>
-<dd></dd></dl>
-
-<p>The operational status of the switch port. Indicates whether the port is up or
-down.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.port_status is a search-only field.</p>
-</section>
-<section id="discovered-data-port-type">
-<h3>discovered_data.port_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.port_type">
-discovered_data.port_type</dt>
-<dd></dd></dl>
-
-<p>The type of switch port.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.port_type is a search-only field.</p>
-</section>
-<section id="discovered-data-port-vlan-description">
-<h3>discovered_data.port_vlan_description</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.port_vlan_description">
-discovered_data.port_vlan_description</dt>
-<dd></dd></dl>
-
-<p>The description of the VLAN of the switch port that is connected to the
-end device.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.port_vlan_description is a search-only field.</p>
-</section>
-<section id="discovered-data-port-vlan-name">
-<h3>discovered_data.port_vlan_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.port_vlan_name">
-discovered_data.port_vlan_name</dt>
-<dd></dd></dl>
-
-<p>The name of the VLAN of the switch port.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.port_vlan_name is a search-only field.</p>
-</section>
-<section id="discovered-data-port-vlan-number">
-<h3>discovered_data.port_vlan_number</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.port_vlan_number">
-discovered_data.port_vlan_number</dt>
-<dd></dd></dl>
-
-<p>The ID of the VLAN of the switch port.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.port_vlan_number is a search-only field.</p>
-</section>
-<section id="discovered-data-task-name">
-<h3>discovered_data.task_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.task_name">
-discovered_data.task_name</dt>
-<dd></dd></dl>
-
-<p>The name of the discovery task.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.task_name is a search-only field.</p>
-</section>
-<section id="discovered-data-tenant">
-<h3>discovered_data.tenant</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.tenant">
-discovered_data.tenant</dt>
-<dd></dd></dl>
-
-<p>Discovered tenant.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.tenant is a search-only field.</p>
-</section>
-<section id="discovered-data-v-adapter">
-<h3>discovered_data.v_adapter</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.v_adapter">
-discovered_data.v_adapter</dt>
-<dd></dd></dl>
-
-<p>The name of the physical network adapter through which the virtual entity is
-connected to the appliance.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.v_adapter is a search-only field.</p>
-</section>
-<section id="discovered-data-v-cluster">
-<h3>discovered_data.v_cluster</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.v_cluster">
-discovered_data.v_cluster</dt>
-<dd></dd></dl>
-
-<p>The name of the VMware cluster to which the virtual entity belongs.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.v_cluster is a search-only field.</p>
-</section>
-<section id="discovered-data-v-datacenter">
-<h3>discovered_data.v_datacenter</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.v_datacenter">
-discovered_data.v_datacenter</dt>
-<dd></dd></dl>
-
-<p>The name of the vSphere datacenter or container to which the virtual entity
-belongs.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.v_datacenter is a search-only field.</p>
-</section>
-<section id="discovered-data-v-entity-name">
-<h3>discovered_data.v_entity_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.v_entity_name">
-discovered_data.v_entity_name</dt>
-<dd></dd></dl>
-
-<p>The name of the virtual entity.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.v_entity_name is a search-only field.</p>
-</section>
-<section id="discovered-data-v-entity-type">
-<h3>discovered_data.v_entity_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.v_entity_type">
-discovered_data.v_entity_type</dt>
-<dd></dd></dl>
-
-<p>The virtual entity type. This can be blank or one of the following:
-Virtual Machine, Virtual Host, or Virtual Center.
-Virtual Center represents a VMware vCenter server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.v_entity_type is a search-only field.</p>
-</section>
-<section id="discovered-data-v-host">
-<h3>discovered_data.v_host</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.v_host">
-discovered_data.v_host</dt>
-<dd></dd></dl>
-
-<p>The name of the VMware server on which the virtual entity was discovered.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.v_host is a search-only field.</p>
-</section>
-<section id="discovered-data-v-switch">
-<h3>discovered_data.v_switch</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.v_switch">
-discovered_data.v_switch</dt>
-<dd></dd></dl>
-
-<p>The name of the switch to which the virtual entity is connected.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.v_switch is a search-only field.</p>
-</section>
-<section id="discovered-data-vlan-port-group">
-<h3>discovered_data.vlan_port_group</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vlan_port_group">
-discovered_data.vlan_port_group</dt>
-<dd></dd></dl>
-
-<p>Port group which the virtual machine belongs to.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vlan_port_group is a search-only field.</p>
-</section>
-<section id="discovered-data-vmhost-ip-address">
-<h3>discovered_data.vmhost_ip_address</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmhost_ip_address">
-discovered_data.vmhost_ip_address</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>IP address of the physical node on which the virtual machine is</dt><dd><p>hosted.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmhost_ip_address is a search-only field.</p>
-</section>
-<section id="discovered-data-vmhost-mac-address">
-<h3>discovered_data.vmhost_mac_address</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmhost_mac_address">
-discovered_data.vmhost_mac_address</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>MAC address of the physical node on which the virtual machine is</dt><dd><p>hosted.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmhost_mac_address is a search-only field.</p>
-</section>
-<section id="discovered-data-vmhost-name">
-<h3>discovered_data.vmhost_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmhost_name">
-discovered_data.vmhost_name</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Name of the physical node on which the virtual machine is</dt><dd><p>hosted.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmhost_name is a search-only field.</p>
-</section>
-<section id="discovered-data-vmhost-nic-names">
-<h3>discovered_data.vmhost_nic_names</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmhost_nic_names">
-discovered_data.vmhost_nic_names</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>List of all physical port names used by the virtual switch on the</dt><dd><p>physical node on which the virtual machine is hosted. Represented
-as: “eth1,eth2,eth3”.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmhost_nic_names is a search-only field.</p>
-</section>
-<section id="discovered-data-vmhost-subnet-cidr">
-<h3>discovered_data.vmhost_subnet_cidr</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmhost_subnet_cidr">
-discovered_data.vmhost_subnet_cidr</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>CIDR subnet of the physical node on which the virtual machine</dt><dd><p>is hosted.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmhost_subnet_cidr is a search-only field.</p>
-</section>
-<section id="discovered-data-vmi-id">
-<h3>discovered_data.vmi_id</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmi_id">
-discovered_data.vmi_id</dt>
-<dd></dd></dl>
-
-<p>ID of the virtual machine.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmi_id is a search-only field.</p>
-</section>
-<section id="discovered-data-vmi-ip-type">
-<h3>discovered_data.vmi_ip_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmi_ip_type">
-discovered_data.vmi_ip_type</dt>
-<dd></dd></dl>
-
-<p>Discovered IP address type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmi_ip_type is a search-only field.</p>
-</section>
-<section id="discovered-data-vmi-is-public-address">
-<h3>discovered_data.vmi_is_public_address</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmi_is_public_address">
-discovered_data.vmi_is_public_address</dt>
-<dd></dd></dl>
-
-<p>Indicates whether the IP address is a public address.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmi_is_public_address is a search-only field.</p>
-</section>
-<section id="discovered-data-vmi-name">
-<h3>discovered_data.vmi_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmi_name">
-discovered_data.vmi_name</dt>
-<dd></dd></dl>
-
-<p>Name of the virtual machine.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmi_name is a search-only field.</p>
-</section>
-<section id="discovered-data-vmi-private-address">
-<h3>discovered_data.vmi_private_address</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmi_private_address">
-discovered_data.vmi_private_address</dt>
-<dd></dd></dl>
-
-<p>Private IP address of the virtual machine.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmi_private_address is a search-only field.</p>
-</section>
-<section id="discovered-data-vmi-tenant-id">
-<h3>discovered_data.vmi_tenant_id</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vmi_tenant_id">
-discovered_data.vmi_tenant_id</dt>
-<dd></dd></dl>
-
-<p>ID of the tenant which virtual machine belongs to.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vmi_tenant_id is a search-only field.</p>
-</section>
-<section id="discovered-data-vport-conf-mode">
-<h3>discovered_data.vport_conf_mode</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vport_conf_mode">
-discovered_data.vport_conf_mode</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Configured mode of the network adapter on the virtual switch</dt><dd><p>where the virtual machine connected to.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>Full-duplex</p></li>
-<li><p>Half-duplex</p></li>
-<li><p>Unknown</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vport_conf_mode is a search-only field.</p>
-</section>
-<section id="discovered-data-vport-conf-speed">
-<h3>discovered_data.vport_conf_speed</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vport_conf_speed">
-discovered_data.vport_conf_speed</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Configured speed of the network adapter on the virtual switch</dt><dd><p>where the virtual machine connected to. Unit is kb.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vport_conf_speed is a search-only field.</p>
-</section>
-<section id="discovered-data-vport-link-status">
-<h3>discovered_data.vport_link_status</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vport_link_status">
-discovered_data.vport_link_status</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Link status of the network adapter on the virtual switch where the</dt><dd><p>virtual machine connected to.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vport_link_status is a search-only field.</p>
-</section>
-<section id="discovered-data-vport-mac-address">
-<h3>discovered_data.vport_mac_address</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vport_mac_address">
-discovered_data.vport_mac_address</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>MAC address of the network adapter on the virtual switch where the</dt><dd><p>virtual machine connected to.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vport_mac_address is a search-only field.</p>
-</section>
-<section id="discovered-data-vport-mode">
-<h3>discovered_data.vport_mode</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vport_mode">
-discovered_data.vport_mode</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Actual mode of the network adapter on the virtual switch where</dt><dd><p>the virtual machine connected to.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>Full-duplex</p></li>
-<li><p>Half-duplex</p></li>
-<li><p>Unknown</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vport_mode is a search-only field.</p>
-</section>
-<section id="discovered-data-vport-name">
-<h3>discovered_data.vport_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vport_name">
-discovered_data.vport_name</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Name of the network adapter on the virtual switch connected with</dt><dd><p>the virtual machine.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vport_name is a search-only field.</p>
-</section>
-<section id="discovered-data-vport-speed">
-<h3>discovered_data.vport_speed</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vport_speed">
-discovered_data.vport_speed</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Actual speed of the network adapter on the virtual switch where</dt><dd><p>the virtual machine connected to. Unit is kb.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vport_speed is a search-only field.</p>
-</section>
-<section id="discovered-data-vrf-description">
-<h3>discovered_data.vrf_description</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vrf_description">
-discovered_data.vrf_description</dt>
-<dd></dd></dl>
-
-<p>Description of the VRF.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vrf_description is a search-only field.</p>
-</section>
-<section id="discovered-data-vrf-name">
-<h3>discovered_data.vrf_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vrf_name">
-discovered_data.vrf_name</dt>
-<dd></dd></dl>
-
-<p>The name of the VRF.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vrf_name is a search-only field.</p>
-</section>
-<section id="discovered-data-vrf-rd">
-<h3>discovered_data.vrf_rd</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vrf_rd">
-discovered_data.vrf_rd</dt>
-<dd></dd></dl>
-
-<p>Route distinguisher of the VRF.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vrf_rd is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-available-ports-count">
-<h3>discovered_data.vswitch_available_ports_count</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_available_ports_count">
-discovered_data.vswitch_available_ports_count</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Numer of available ports reported by the virtual switch on</dt><dd><p>which the virtual machine/vport connected to.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘!=’ (negative search)</p></li>
-<li><p>‘&gt;=’ (greater than search)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘&lt;=’ (less than search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_available_ports_count is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-id">
-<h3>discovered_data.vswitch_id</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_id">
-discovered_data.vswitch_id</dt>
-<dd></dd></dl>
-
-<p>ID of the virtual switch.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_id is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-ipv6-enabled">
-<h3>discovered_data.vswitch_ipv6_enabled</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_ipv6_enabled">
-discovered_data.vswitch_ipv6_enabled</dt>
-<dd></dd></dl>
-
-<p>Indicates the virtual switch has IPV6 enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_ipv6_enabled is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-name">
-<h3>discovered_data.vswitch_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_name">
-discovered_data.vswitch_name</dt>
-<dd></dd></dl>
-
-<p>Name of the virtual switch.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_name is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-segment-id">
-<h3>discovered_data.vswitch_segment_id</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_segment_id">
-discovered_data.vswitch_segment_id</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>ID of the network segment on which the current virtual</dt><dd><p>machine/vport connected to.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_segment_id is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-segment-name">
-<h3>discovered_data.vswitch_segment_name</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_segment_name">
-discovered_data.vswitch_segment_name</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Name of the network segment on which the current virtual</dt><dd><p>machine/vport connected to.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_segment_name is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-segment-port-group">
-<h3>discovered_data.vswitch_segment_port_group</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_segment_port_group">
-discovered_data.vswitch_segment_port_group</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Port group of the network segment on which the current virtual</dt><dd><p>machine/vport connected to.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_segment_port_group is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-segment-type">
-<h3>discovered_data.vswitch_segment_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_segment_type">
-discovered_data.vswitch_segment_type</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Type of the network segment on which the current virtual</dt><dd><p>machine/vport connected to.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_segment_type is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-tep-dhcp-server">
-<h3>discovered_data.vswitch_tep_dhcp_server</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_tep_dhcp_server">
-discovered_data.vswitch_tep_dhcp_server</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>DHCP server of the virtual tunnel endpoint (VTEP) in the virtual</dt><dd><p>switch.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_tep_dhcp_server is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-tep-ip">
-<h3>discovered_data.vswitch_tep_ip</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_tep_ip">
-discovered_data.vswitch_tep_ip</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>IP address of the virtual tunnel endpoint (VTEP) in the virtual</dt><dd><p>switch.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_tep_ip is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-tep-multicast">
-<h3>discovered_data.vswitch_tep_multicast</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_tep_multicast">
-discovered_data.vswitch_tep_multicast</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Muticast address of the virtual tunnel endpoint (VTEP) in the</dt><dd><p>virtual swtich.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_tep_multicast is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-tep-port-group">
-<h3>discovered_data.vswitch_tep_port_group</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_tep_port_group">
-discovered_data.vswitch_tep_port_group</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>Port group of the virtual tunnel endpoint (VTEP) in the virtual</dt><dd><p>switch.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_tep_port_group is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-tep-type">
-<h3>discovered_data.vswitch_tep_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_tep_type">
-discovered_data.vswitch_tep_type</dt>
-<dd></dd></dl>
-
-<p>Type of virtual tunnel endpoint (VTEP) in the virtual switch.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_tep_type is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-tep-vlan">
-<h3>discovered_data.vswitch_tep_vlan</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_tep_vlan">
-discovered_data.vswitch_tep_vlan</dt>
-<dd></dd></dl>
-
-<dl>
-<dt>VLAN of the virtual tunnel endpoint (VTEP) in the virtual</dt><dd><p>switch.</p>
-</dd>
-</dl>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_tep_vlan is a search-only field.</p>
-</section>
-<section id="discovered-data-vswitch-type">
-<h3>discovered_data.vswitch_type</h3>
-<dl class="wapi attribute">
-<dt id="ipv6fixedaddress.discovered_data.vswitch_type">
-discovered_data.vswitch_type</dt>
-<dd></dd></dl>
-
-<p>Type of the virtual switch: standard or distributed.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>Distributed</p></li>
-<li><p>Standard</p></li>
-<li><p>Unknown</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>discovered_data.vswitch_type is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -3997,5 +8068,4 @@ discovered_data.vswitch_type</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

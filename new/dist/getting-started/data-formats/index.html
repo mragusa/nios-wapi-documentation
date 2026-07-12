@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Data Formats | Infoblox WAPI Docs</title>
+    <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/theme.css">
+    <link rel="stylesheet" href="../../assets/css/docs.css">
+    <script>
+      (function () {
+        document.documentElement.classList.add('js');
+        try {
+          var theme = localStorage.getItem('wapi-docs-theme') || 'system';
+          document.documentElement.dataset.theme = theme;
+        } catch (error) {
+          document.documentElement.dataset.theme = 'system';
+        }
+      }());
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <button class="nav-toggle" type="button" aria-controls="site-sidebar" aria-expanded="false">Menu</button>
+      <a class="brand" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true">IB</span>
+        <span>Infoblox WAPI Docs</span>
+      </a>
+      <div class="header-search" role="search">
+        <label class="sr-only" for="site-search">Search documentation</label>
+        <input id="site-search" type="search" placeholder="Search docs" autocomplete="off" spellcheck="false">
+        <div id="site-search-results" class="search-results" hidden></div>
+        <noscript><p class="search-results search-fallback">Search requires JavaScript. Use the object index or browser find as an offline fallback.</p></noscript>
+      </div>
+      <button class="theme-toggle" type="button" aria-label="Toggle color theme" data-theme-toggle>Theme</button>
+    </header>
+
+    <div class="site-shell">
+      <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
+        <nav>
+          <p class="nav-heading">Guides</p>
+          <a href="../overview/index.html">Overview</a>
+          <a href="../authentication/index.html">Authentication</a>
+          <a href="../transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../methods/index.html">Methods</a>
+          <a href="./index.html">Data Formats</a>
+          <a href="../errors/index.html">Errors</a>
+          <a href="../pagination-filtering-sorting/index.html">Pagination and Filtering</a>
+          <a href="../object-references/index.html">Object References</a>
+          <p class="nav-heading">Workflows</p>
+          <a href="../../workflows/networks/index.html">Networks</a>
+          <a href="../../workflows/dns-records/index.html">DNS Records</a>
+          <a href="../../workflows/extensible-attributes/index.html">Extensible Attributes</a>
+          <a href="../../workflows/request-body-batch/index.html">Batch Requests</a>
+          <p class="nav-heading">Reference</p>
+          <a href="../../reference/objects/index.html">Object Index</a>
+          <a href="../../reference/glossary/index.html">Glossary</a>
+          <a href="../../reference/restrictions/index.html">Restrictions</a>
+        </nav>
+      </aside>
+
+      <main id="main-content" class="content" tabindex="-1">
+        <article class="doc-page" data-pagefind-body>
+  <header class="page-header">
+    <p class="eyebrow">Guide</p>
+    <h1>Data Formats</h1>
+    <p class="lead">JSON, XML, content types, and return formats.</p>
+  </header>
+  <h2 id="data-formats">Data Formats</h2>
+<p>WAPI request and response bodies default to JSON. PUT and POST request bodies can use JSON, XML, or form-encoded data. Response format is selected with the <code>Accept</code> header or the <code>_return_type</code> query option; <code>_return_type</code> overrides <code>Accept</code>.</p>
+<h2 id="input-formats" tabindex="-1"><a class="header-anchor" href="#input-formats"><span>Input Formats</span></a></h2>
+<table>
+<thead>
+<tr>
+<th>Content Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>application/json</code></td>
+<td>JSON request body.</td>
+</tr>
+<tr>
+<td><code>application/xml</code></td>
+<td>XML request body using WAPI XML constructs.</td>
+</tr>
+<tr>
+<td><code>text/xml</code></td>
+<td>Alternative way to specify XML.</td>
+</tr>
+<tr>
+<td><code>application/x-www-form-urlencoded</code></td>
+<td>Method arguments encoded in the body. This is equivalent to query arguments after <code>?</code>, supports longer sequences, and is supported by HTML forms. If arguments are encoded in the body, CGI query arguments are not allowed.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="output-formats" tabindex="-1"><a class="header-anchor" href="#output-formats"><span>Output Formats</span></a></h2>
+<p>Responses default to JSON. Valid <code>_return_type</code> values are <code>json</code>, <code>json-pretty</code>, <code>xml</code>, and <code>xml-pretty</code>. Pretty variants use the same data format but are formatted for readability.</p>
+<p>Error response bodies are always JSON when the HTTP status is 400 or higher, regardless of <code>Accept</code> or <code>_return_type</code>.</p>
+<h2 id="xml-format" tabindex="-1"><a class="header-anchor" href="#xml-format"><span>XML Format</span></a></h2>
+<p>WAPI XML uses these constructs:</p>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;list&gt;</code></td>
+<td>Array. Child nodes are list items; child element names are not significant and can repeat.</td>
+</tr>
+<tr>
+<td><code>&lt;X type=&quot;object&quot;&gt;</code></td>
+<td>Object. Child nodes are object members. <code>X</code> can be any value outside an object context.</td>
+</tr>
+<tr>
+<td><code>&lt;X type=&quot;T&quot;&gt;</code></td>
+<td>Field value. Valid scalar types are <code>int</code>, <code>float</code>, <code>boolean</code>, and <code>string</code>. String is the default and is not explicitly specified on output.</td>
+</tr>
+<tr>
+<td><code>&lt;X null=&quot;true&quot;/&gt;</code></td>
+<td>Field with null/None value.</td>
+</tr>
+</tbody>
+</table>
+<p>Field syntax is used for bare list values and single values. The field name is not significant there and is returned as <code>value</code> on output. WAPI XML does not use namespaces.</p>
+<pre class="code-block language-xml"><code class="language-xml"><span class="token prolog">&lt;?xml version="1.0"?></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>list</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>value</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>object<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>comment</span> <span class="token attr-name">null</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>true<span class="token punctuation">"</span></span><span class="token punctuation">/></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>_ref</span><span class="token punctuation">></span></span>network/ZG5zLm5ldHdvcmskMTAuMC4wLjAvOC8w:20.0.0.0/8/default<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>_ref</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>disable</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>boolean<span class="token punctuation">"</span></span><span class="token punctuation">></span></span>false<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>disable</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>network</span><span class="token punctuation">></span></span>20.0.0.0/8<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>network</span><span class="token punctuation">></span></span>
+    <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>network_view</span><span class="token punctuation">></span></span>default<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>network_view</span><span class="token punctuation">></span></span>
+  <span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>value</span><span class="token punctuation">></span></span>
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>list</span><span class="token punctuation">></span></span>
+</code></pre><p>If a field name would be an illegal XML tag name, or if it begins with <code>tag</code> followed by a number, WAPI renames it to <code>tag0</code>, <code>tag1</code>, and so on. It adds a <code>name</code> property on output and expects that property on input. This commonly matters for extensible attribute names that contain spaces or other characters not allowed in XML tag names.</p>
+
+</article>
+
+      </main>
+
+      <aside class="toc" aria-label="On this page">
+        <p class="toc-title">On This Page</p>
+        <div data-toc></div>
+      </aside>
+    </div>
+
+    <noscript>
+      <style>
+        @media (max-width: 760px) {
+          .site-sidebar { display: block; position: static; inset: auto; max-height: none; padding: 1rem 0; border-top: 0; }
+          .nav-toggle { display: none; }
+        }
+      </style>
+    </noscript>
+
+    <script src="../../assets/js/theme.js" defer></script>
+    <script src="../../assets/js/tabs.js" defer></script>
+    <script src="../../assets/js/copy-code.js" defer></script>
+    <script src="../../assets/js/search.js" defer></script>
+    <script src="../../assets/js/main.js" defer></script>
+  </body>
+</html>

@@ -8,19 +8,23 @@ sourcePath: "objects/record.txt.html"
 permalink: "/reference/objects/record-txt/index.html"
 ---
 
+<span id="module-record:txt"></span><span id="record-txt-dns-txt-record-object"></span>
+
 ## Purpose
 
 A TXT (text record) record contains supplemental information for a host. For example, if you have a sales server that serves only North America, you can create a text record stating this fact. You can create more than one text record for a domain name.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/record:txt` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/record:txt` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/record:txt` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/record:txt` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -33,16 +37,1147 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `name`
 - `text`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to record:txt are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a TXT record object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the record</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: record:txt/ZG5zLmJpbmRfdHh0U2Ig:txt.wtest.foo.bar/external</p>
+
+## Restrictions
+
+<p>The object does not support the following operations when managed on Cloud Platform members:</p>
+<ul>
+<li><p>Function calls</p></li>
+</ul>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`aws_rte53_record_info`](#field-aws-rte53-record-info) | A/An ‘Aws Rte53 Record Info struct. | Optional/conditional | Yes | No | No |
+| [`cloud_info`](#field-cloud-info) | A/An Cloud Information struct. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`creation_time`](#field-creation-time) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`creator`](#field-creator) | String. Valid values are: DYNAMIC STATIC SYSTEM | Optional/conditional | Yes | Yes | Yes |
+| [`ddns_principal`](#field-ddns-principal) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`ddns_protected`](#field-ddns-protected) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`dns_name`](#field-dns-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`forbid_reclamation`](#field-forbid-reclamation) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`last_queried`](#field-last-queried) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`reclaimable`](#field-reclaimable) | Bool. | Optional/conditional | Yes | No | Yes |
+| [`shared_record_group`](#field-shared-record-group) | String. | Optional/conditional | Yes | No | No |
+| [`text`](#field-text) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`zone`](#field-zone) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-aws-rte53-record-info">
+<span id="aws-rte53-record-info"></span><span id="record-txt-aws-rte53-record-info"></span><span id="record:txt.aws_rte53_record_info"></span>
+
+<h3 id="field-aws-rte53-record-info"><code>aws_rte53_record_info</code></h3>
+
+<p>Aws Route 53 record information.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An ‘Aws Rte53 Record Info struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The aws_rte53_record_info cannot be updated.</p>
+<p>aws_rte53_record_info cannot be written.</p></div>
+
+#### aws_rte53_record_info Examples
+
+<div class="field-examples" data-field-example="field-aws-rte53-record-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "aws_rte53_record_info": {"value":"<aws_rte53_record_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-cloud-info">
+<span id="cloud-info"></span><span id="record-txt-cloud-info"></span><span id="record:txt.cloud_info"></span>
+
+<h3 id="field-cloud-info"><code>cloud_info</code></h3>
+
+<p>Structure containing all cloud API related information for this object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Cloud Information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The cloud_info cannot be updated.</p>
+<p>cloud_info cannot be written.</p></div>
+
+#### cloud_info Examples
+
+<div class="field-examples" data-field-example="field-cloud-info">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "cloud_info": {"value":"<cloud_info>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="record-txt-comment"></span><span id="record:txt.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the record; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:txt?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-creation-time">
+<span id="creation-time"></span><span id="record-txt-creation-time"></span><span id="record:txt.creation_time"></span>
+
+<h3 id="field-creation-time"><code>creation_time</code></h3>
+
+<p>The time of the record creation in <a href="/reference/glossary/#glossary-epoch">Epoch seconds</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The creation_time cannot be updated.</p>
+<p>creation_time cannot be written.</p></div>
+
+#### creation_time Examples
+
+<div class="field-examples" data-field-example="field-creation-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "creation_time": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-creator">
+<span id="creator"></span><span id="record-txt-creator"></span><span id="record:txt.creator"></span>
+
+<h3 id="field-creator"><code>creator</code></h3>
+
+<p>The record creator.</p>
+<p>Note that changing creator from or to ‘SYSTEM’ value is not allowed.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DYNAMIC STATIC SYSTEM |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | STATIC |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>STATIC</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### creator Examples
+
+<div class="field-examples" data-field-example="field-creator">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:txt?creator=%3Ccreator%3E
+```
+
+Request body example:
+
+```json
+{
+  "creator": "<creator>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "creator": "<creator>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-principal">
+<span id="ddns-principal"></span><span id="record-txt-ddns-principal"></span><span id="record:txt.ddns_principal"></span>
+
+<h3 id="field-ddns-principal"><code>ddns_principal</code></h3>
+
+<p>The GSS-TSIG principal that owns this record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+
+
+#### ddns_principal Examples
+
+<div class="field-examples" data-field-example="field-ddns-principal">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:txt?ddns_principal=%3Cddns_principal%3E
+```
+
+Request body example:
+
+```json
+{
+  "ddns_principal": "<ddns_principal>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "ddns_principal": "<ddns_principal>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ddns-protected">
+<span id="ddns-protected"></span><span id="record-txt-ddns-protected"></span><span id="record:txt.ddns_protected"></span>
+
+<h3 id="field-ddns-protected"><code>ddns_protected</code></h3>
+
+<p>Determines if the DDNS updates for this record are allowed or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### ddns_protected Examples
+
+<div class="field-examples" data-field-example="field-ddns-protected">
+
+Request body example:
+
+```json
+{
+  "ddns_protected": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "ddns_protected": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="record-txt-disable"></span><span id="record:txt.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if the record is disabled or not.
+False means that the record is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dns-name">
+<span id="dns-name"></span><span id="record-txt-dns-name"></span><span id="record:txt.dns_name"></span>
+
+<h3 id="field-dns-name"><code>dns_name</code></h3>
+
+<p>The name for a TXT record in punycode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dns_name cannot be updated.</p>
+<p>dns_name cannot be written.</p></div>
+
+#### dns_name Examples
+
+<div class="field-examples" data-field-example="field-dns-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "dns_name": "<dns_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="record-txt-extattrs"></span><span id="record:txt.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:txt?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-forbid-reclamation">
+<span id="forbid-reclamation"></span><span id="record-txt-forbid-reclamation"></span><span id="record:txt.forbid_reclamation"></span>
+
+<h3 id="field-forbid-reclamation"><code>forbid_reclamation</code></h3>
+
+<p>Determines if the reclamation is allowed for the record or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### forbid_reclamation Examples
+
+<div class="field-examples" data-field-example="field-forbid-reclamation">
+
+Request body example:
+
+```json
+{
+  "forbid_reclamation": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "forbid_reclamation": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-queried">
+<span id="last-queried"></span><span id="record-txt-last-queried"></span><span id="record:txt.last_queried"></span>
+
+<h3 id="field-last-queried"><code>last_queried</code></h3>
+
+<p>The time of the last DNS query in <a href="/reference/glossary/#glossary-epoch">Epoch seconds</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_queried cannot be updated.</p>
+<p>last_queried cannot be written.</p></div>
+
+#### last_queried Examples
+
+<div class="field-examples" data-field-example="field-last-queried">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "last_queried": "<last_queried>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="record-txt-name"></span><span id="record:txt.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>Name for the TXT record in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format.
+This value can be in unicode format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:txt?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-reclaimable">
+<span id="reclaimable"></span><span id="record-txt-reclaimable"></span><span id="record:txt.reclaimable"></span>
+
+<h3 id="field-reclaimable"><code>reclaimable</code></h3>
+
+<p>Determines if the record is reclaimable or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The reclaimable cannot be updated.</p>
+<p>reclaimable cannot be written.</p></div>
+
+#### reclaimable Examples
+
+<div class="field-examples" data-field-example="field-reclaimable">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:txt?reclaimable=%3Creclaimable%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "reclaimable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-shared-record-group">
+<span id="shared-record-group"></span><span id="record-txt-shared-record-group"></span><span id="record:txt.shared_record_group"></span>
+
+<h3 id="field-shared-record-group"><code>shared_record_group</code></h3>
+
+<p>The name of the shared record group in which the record resides.
+This field exists only on db_objects if this record is a shared record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The shared_record_group cannot be updated.</p>
+<p>shared_record_group cannot be written.</p></div>
+
+#### shared_record_group Examples
+
+<div class="field-examples" data-field-example="field-shared-record-group">
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "shared_record_group": "<shared_record_group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-text">
+<span id="text"></span><span id="record-txt-text"></span><span id="record:txt.text"></span>
+
+<h3 id="field-text"><code>text</code></h3>
+
+<p>Text associated with the record. It can contain up to 255 bytes
+per substring, up to a total of 512 bytes. To enter leading,
+trailing, or embedded spaces in the text, add double quotes (\” \”) around the text
+to preserve the spaces.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The text is part of the base object.</p></div>
+
+#### text Examples
+
+<div class="field-examples" data-field-example="field-text">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:txt?text=%3Ctext%3E
+```
+
+Request body example:
+
+```json
+{
+  "text": "<text>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "text": "<text>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="record-txt-ttl"></span><span id="record:txt.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The Time To Live (TTL) value for the record. A <a href="/reference/glossary/#glossary-uint">32-bit unsigned integer</a> that represents
+the duration, in seconds, for which the record is valid (cached). Zero
+indicates that the record should not be cached.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>ttl is associated with the field <a href="/reference/objects/record-txt/#record-txt-use-ttl">use_ttl</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Request body example:
+
+```json
+{
+  "ttl": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-ttl">
+<span id="use-ttl"></span><span id="record-txt-use-ttl"></span><span id="record:txt.use_ttl"></span>
+
+<h3 id="field-use-ttl"><code>use_ttl</code></h3>
+
+<p>Use flag for: ttl</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_ttl Examples
+
+<div class="field-examples" data-field-example="field-use-ttl">
+
+Request body example:
+
+```json
+{
+  "use_ttl": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "use_ttl": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-view">
+<span id="view"></span><span id="record-txt-view"></span><span id="record:txt.view"></span>
+
+<h3 id="field-view"><code>view</code></h3>
+
+<p>The name of the DNS view in which the record resides. Example: “external”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | The default DNS view |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>The default DNS view</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The view is part of the base object.</p></div>
+
+#### view Examples
+
+<div class="field-examples" data-field-example="field-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:txt?view=%3Cview%3E
+```
+
+Request body example:
+
+```json
+{
+  "view": "<view>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "view": "<view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-zone">
+<span id="zone"></span><span id="record-txt-zone"></span><span id="record:txt.zone"></span>
+
+<h3 id="field-zone"><code>zone</code></h3>
+
+<p>The name of the zone in which the record resides. Example: “zone.com”.
+If a view is not specified when searching by zone, the default view is used.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The zone cannot be updated.</p>
+<p>zone cannot be written.</p></div>
+
+#### zone Examples
+
+<div class="field-examples" data-field-example="field-zone">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/record:txt?zone=%3Czone%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "record:txt/<object-reference>",
+  "zone": "<zone>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-360-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-360-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-360-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-360-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-360-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-360-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-360-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-360-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-522-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-522-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-522-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-522-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-522-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-522-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-522-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-522-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-360-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-curl-tab" data-language="curl">
+<div id="tabs-522-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-522-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -52,11 +1187,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/record:txt?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:txt?_return_fields=name%2Ctext%2Cview&_max_results=25"
 ```
 
 </div>
-<div id="tabs-360-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-python-tab" data-language="python">
+<div id="tabs-522-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-522-python-tab" data-language="python">
 
 ```python
 import os
@@ -67,7 +1202,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/record:txt"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "name,text,view", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -81,7 +1216,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-360-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-bash-tab" data-language="bash">
+<div id="tabs-522-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-522-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -94,13 +1229,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/record:txt?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/record:txt?_return_fields=name%2Ctext%2Cview&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-360-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-360-powershell-tab" data-language="powershell">
+<div id="tabs-522-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-522-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -108,7 +1243,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/record:txt?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/record:txt?_return_fields=name%2Ctext%2Cview&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -122,16 +1257,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-361-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-361-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-361-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-361-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-361-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-361-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-361-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-361-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-523-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-523-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-523-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-523-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-523-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-523-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-523-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-523-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-361-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-curl-tab" data-language="curl">
+<div id="tabs-523-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-523-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -144,7 +1279,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-361-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-python-tab" data-language="python">
+<div id="tabs-523-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-523-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +1301,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-361-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-bash-tab" data-language="bash">
+<div id="tabs-523-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-523-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +1318,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-361-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-361-powershell-tab" data-language="powershell">
+<div id="tabs-523-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-523-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -203,15 +1338,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-524-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-524-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-524-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-524-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-524-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-524-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-524-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-524-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-524-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-524-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "creator": "<creator>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-524-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-524-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "creator": "<creator>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-524-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-524-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "creator": "<creator>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-524-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-524-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "creator": "<creator>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "record:txt/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "aws_rte53_record_info": {"value":"<aws_rte53_record_info>"}
   }
 ]
 ```
@@ -232,436 +1439,18 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="record-txt-dns-txt-record-object">
-
+<h1>record:txt : DNS TXT record object.</h1>
 <p>A TXT (text record) record contains supplemental information for a host.
 For example, if you have a sales server that serves only North America,
 you can create a text record stating this fact. You can create more than
 one text record for a domain name.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to record:txt are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a TXT record object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of the record</p></li>
-<li><p>Name of the view</p></li>
-</ul>
-</blockquote>
-<p>Example: record:txt/ZG5zLmJpbmRfdHh0U2Ig:txt.wtest.foo.bar/external</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations when managed on Cloud Platform members:</p>
-<ul>
-<li><p>Function calls</p></li>
-</ul>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>name, text, view</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>text</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="aws-rte53-record-info">
-<h3>aws_rte53_record_info</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.aws_rte53_record_info">
-aws_rte53_record_info</dt>
-<dd></dd></dl>
 
-<p>Aws Route 53 record information.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">‘Aws Rte53 Record Info</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The aws_rte53_record_info cannot be updated.</p>
-<p>aws_rte53_record_info cannot be written.</p>
-</section>
-<section id="cloud-info">
-<h3>cloud_info</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.cloud_info">
-cloud_info</dt>
-<dd></dd></dl>
 
-<p>Structure containing all cloud API related information for this object.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud Information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The cloud_info cannot be updated.</p>
-<p>cloud_info cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for the record; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="creation-time">
-<h3>creation_time</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.creation_time">
-creation_time</dt>
-<dd></dd></dl>
-
-<p>The time of the record creation in <a href="/reference/glossary/">Epoch seconds</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The creation_time cannot be updated.</p>
-<p>creation_time cannot be written.</p>
-</section>
-<section id="creator">
-<h3>creator</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.creator">
-creator</dt>
-<dd></dd></dl>
-
-<p>The record creator.</p>
-<p>Note that changing creator from or to ‘SYSTEM’ value is not allowed.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DYNAMIC</p></li>
-<li><p>STATIC</p></li>
-<li><p>SYSTEM</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>STATIC</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="ddns-principal">
-<h3>ddns_principal</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.ddns_principal">
-ddns_principal</dt>
-<dd></dd></dl>
-
-<p>The GSS-TSIG principal that owns this record.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-</section>
-<section id="ddns-protected">
-<h3>ddns_protected</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.ddns_protected">
-ddns_protected</dt>
-<dd></dd></dl>
-
-<p>Determines if the DDNS updates for this record are allowed or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.disable">
-disable</dt>
-<dd></dd></dl>
-
-<p>Determines if the record is disabled or not.
-False means that the record is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="dns-name">
-<h3>dns_name</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.dns_name">
-dns_name</dt>
-<dd></dd></dl>
-
-<p>The name for a TXT record in punycode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dns_name cannot be updated.</p>
-<p>dns_name cannot be written.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="forbid-reclamation">
-<h3>forbid_reclamation</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.forbid_reclamation">
-forbid_reclamation</dt>
-<dd></dd></dl>
-
-<p>Determines if the reclamation is allowed for the record or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="last-queried">
-<h3>last_queried</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.last_queried">
-last_queried</dt>
-<dd></dd></dl>
-
-<p>The time of the last DNS query in <a href="/reference/glossary/">Epoch seconds</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_queried cannot be updated.</p>
-<p>last_queried cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.name">
-name</dt>
-<dd></dd></dl>
-
-<p>Name for the TXT record in <a href="/reference/glossary/">FQDN</a> format.
-This value can be in unicode format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="reclaimable">
-<h3>reclaimable</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.reclaimable">
-reclaimable</dt>
-<dd></dd></dl>
-
-<p>Determines if the record is reclaimable or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The reclaimable cannot be updated.</p>
-<p>reclaimable cannot be written.</p>
-</section>
-<section id="shared-record-group">
-<h3>shared_record_group</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.shared_record_group">
-shared_record_group</dt>
-<dd></dd></dl>
-
-<p>The name of the shared record group in which the record resides.
-This field exists only on db_objects if this record is a shared record.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The shared_record_group cannot be updated.</p>
-<p>shared_record_group cannot be written.</p>
-</section>
-<section id="text">
-<h3>text</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.text">
-text</dt>
-<dd></dd></dl>
-
-<p>Text associated with the record. It can contain up to 255 bytes
-per substring, up to a total of 512 bytes. To enter leading,
-trailing, or embedded spaces in the text, add double quotes (\” \”) around the text
-to preserve the spaces.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The text is part of the base object.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The Time To Live (TTL) value for the record. A <a href="/reference/glossary/">32-bit unsigned integer</a> that represents
-the duration, in seconds, for which the record is valid (cached). Zero
-indicates that the record should not be cached.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>ttl is associated with the field <a href="#legacy-link">use_ttl</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-ttl">
-<h3>use_ttl</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.use_ttl">
-use_ttl</dt>
-<dd></dd></dl>
-
-<p>Use flag for: ttl</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="view">
-<h3>view</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.view">
-view</dt>
-<dd></dd></dl>
-
-<p>The name of the DNS view in which the record resides. Example: “external”.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default DNS view</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The view is part of the base object.</p>
-</section>
-<section id="zone">
-<h3>zone</h3>
-<dl class="wapi attribute">
-<dt id="record:txt.zone">
-zone</dt>
-<dd></dd></dl>
-
-<p>The name of the zone in which the record resides. Example: “zone.com”.
-If a view is not specified when searching by zone, the default view is used.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The zone cannot be updated.</p>
-<p>zone cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -825,5 +1614,4 @@ If a view is not specified when searching by zone, the default view is used.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

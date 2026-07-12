@@ -8,19 +8,22 @@ sourcePath: "objects/notification.rest.template.html"
 permalink: "/reference/objects/notification-rest-template/index.html"
 ---
 
+<span id="module-notification:rest:template"></span><span id="notification-rest-template-the-notification-rest-template-object"></span>
+
 ## Purpose
 
 The notification REST template object represents settings of particular REST API template.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/notification:rest:template` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/notification:rest:template` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/notification:rest:template` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +35,554 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to notification:rest:template are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the notification:rest:template object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of a template.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>notification:rest:template/
+b25lLnRlbXBsYXRlX3Jlc3RhcGkkc2V0dmVjdG9y:setvector</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`action_name`](#field-action-name) | String. | Optional/conditional | Yes | No | No |
+| [`added_on`](#field-added-on) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | No |
+| [`content`](#field-content) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | No |
+| [`event_type`](#field-event-type) | Enum values array. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASE DNS_RPZ DXL_EVENT_SUBSCRIBER SCHEDULE SECURITY_ADP SESSION | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`outbound_type`](#field-outbound-type) | String. Valid values are: DXL REST SYSLOG | Optional/conditional | Yes | No | Yes |
+| [`parameters`](#field-parameters) | A/An Notification REST template parameter struct array. | Optional/conditional | Yes | No | No |
+| [`template_type`](#field-template-type) | String. Valid values are: REST_ENDPOINT REST_EVENT | Optional/conditional | Yes | No | No |
+| [`vendor_identifier`](#field-vendor-identifier) | String. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-action-name">
+<span id="action-name"></span><span id="notification-rest-template-action-name"></span><span id="notification:rest:template.action_name"></span>
+
+<h3 id="field-action-name"><code>action_name</code></h3>
+
+<p>The action name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The action_name cannot be updated.</p>
+<p>action_name cannot be written.</p></div>
+
+#### action_name Examples
+
+<div class="field-examples" data-field-example="field-action-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "action_name": "<action_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-added-on">
+<span id="added-on"></span><span id="notification-rest-template-added-on"></span><span id="notification:rest:template.added_on"></span>
+
+<h3 id="field-added-on"><code>added_on</code></h3>
+
+<p>The time stamp when a template was added.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The added_on cannot be updated.</p>
+<p>added_on cannot be written.</p></div>
+
+#### added_on Examples
+
+<div class="field-examples" data-field-example="field-added-on">
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "added_on": "<added_on>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="notification-rest-template-comment"></span><span id="notification:rest:template.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The comment for this REST API template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-content">
+<span id="content"></span><span id="notification-rest-template-content"></span><span id="notification:rest:template.content"></span>
+
+<h3 id="field-content"><code>content</code></h3>
+
+<p>The JSON formatted content of a template.
+The data passed by content creates parameters for a template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The content is part of the base object.</p></div>
+
+#### content Examples
+
+<div class="field-examples" data-field-example="field-content">
+
+Request body example:
+
+```json
+{
+  "content": "<content>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "content": "<content>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-event-type">
+<span id="event-type"></span><span id="notification-rest-template-event-type"></span><span id="notification:rest:template.event_type"></span>
+
+<h3 id="field-event-type"><code>event_type</code></h3>
+
+<p>The event type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Enum values array. Valid values are: ANALYTICS_DNS_TUNNEL DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4 DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6 DB_CHANGE_DHCP_NETWORK_IPV4 DB_CHANGE_DHCP_NETWORK_IPV6 DB_CHANGE_DHCP_RANGE_IPV4 DB_CHANGE_DHCP_RANGE_IPV6 DB_CHANGE_DNS_DISCOVERY_DATA DB_CHANGE_DNS_HOST_ADDRESS_IPV4 DB_CHANGE_DNS_HOST_ADDRESS_IPV6 DB_CHANGE_DNS_RECORD DB_CHANGE_DNS_ZONE DHCP_LEASE DNS_RPZ DXL_EVENT_SUBSCRIBER SCHEDULE SECURITY_ADP SESSION |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The event_type cannot be updated.</p>
+<p>event_type cannot be written.</p></div>
+
+#### event_type Examples
+
+<div class="field-examples" data-field-example="field-event-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "event_type": ["<event_type>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="notification-rest-template-name"></span><span id="notification:rest:template.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of a notification REST template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rest:template?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-outbound-type">
+<span id="outbound-type"></span><span id="notification-rest-template-outbound-type"></span><span id="notification:rest:template.outbound_type"></span>
+
+<h3 id="field-outbound-type"><code>outbound_type</code></h3>
+
+<p>The outbound type for the template.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DXL REST SYSLOG |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The outbound_type cannot be updated.</p>
+<p>outbound_type cannot be written.</p></div>
+
+#### outbound_type Examples
+
+<div class="field-examples" data-field-example="field-outbound-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/notification:rest:template?outbound_type=%3Coutbound_type%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "outbound_type": "<outbound_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-parameters">
+<span id="parameters"></span><span id="notification-rest-template-parameters"></span><span id="notification:rest:template.parameters"></span>
+
+<h3 id="field-parameters"><code>parameters</code></h3>
+
+<p>The notification REST template parameters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Notification REST template parameter struct array. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The parameters cannot be updated.</p>
+<p>parameters cannot be written.</p></div>
+
+#### parameters Examples
+
+<div class="field-examples" data-field-example="field-parameters">
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "parameters": ["<parameters>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-template-type">
+<span id="template-type"></span><span id="notification-rest-template-template-type"></span><span id="notification:rest:template.template_type"></span>
+
+<h3 id="field-template-type"><code>template_type</code></h3>
+
+<p>The template type.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: REST_ENDPOINT REST_EVENT |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The template_type cannot be updated.</p>
+<p>template_type cannot be written.</p></div>
+
+#### template_type Examples
+
+<div class="field-examples" data-field-example="field-template-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "template_type": "<template_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-vendor-identifier">
+<span id="vendor-identifier"></span><span id="notification-rest-template-vendor-identifier"></span><span id="notification:rest:template.vendor_identifier"></span>
+
+<h3 id="field-vendor-identifier"><code>vendor_identifier</code></h3>
+
+<p>The vendor identifier.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The vendor_identifier cannot be updated.</p>
+<p>vendor_identifier cannot be written.</p></div>
+
+#### vendor_identifier Examples
+
+<div class="field-examples" data-field-example="field-vendor-identifier">
+
+Response field example:
+
+```json
+{
+  "_ref": "notification:rest:template/<object-reference>",
+  "vendor_identifier": "<vendor_identifier>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-253-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-253-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-253-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-253-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-253-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-253-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-253-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-253-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-362-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-362-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-362-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-362-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-362-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-362-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-362-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-362-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-253-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-curl-tab" data-language="curl">
+<div id="tabs-362-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +592,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rest:template?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rest:template?_return_fields=content%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-253-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-python-tab" data-language="python">
+<div id="tabs-362-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +607,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/notification:rest:template"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "content,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +621,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-253-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-bash-tab" data-language="bash">
+<div id="tabs-362-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +634,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rest:template?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/notification:rest:template?_return_fields=content%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-253-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-253-powershell-tab" data-language="powershell">
+<div id="tabs-362-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-362-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +648,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/notification:rest:template?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/notification:rest:template?_return_fields=content%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +662,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-363-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-363-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-363-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-363-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-363-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-363-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-363-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-363-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-363-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "content": "<content>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-363-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "content": "<content>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-363-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "content": "<content>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-363-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-363-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "content": "<content>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "notification:rest:template/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "action_name": "<action_name>"
   }
 ]
 ```
@@ -154,256 +767,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="notification-rest-template-the-notification-rest-template-object">
-
+<h1>notification:rest:template : The notification REST template object.</h1>
 <p>The notification REST template object represents settings of
 particular REST API template.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to notification:rest:template are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the notification:rest:template object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of a template.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>notification:rest:template/
-b25lLnRlbXBsYXRlX3Jlc3RhcGkkc2V0dmVjdG9y:setvector</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>content, name</strong>.</p>
-<section id="action-name">
-<h3>action_name</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.action_name">
-action_name</dt>
-<dd></dd></dl>
 
-<p>The action name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The action_name cannot be updated.</p>
-<p>action_name cannot be written.</p>
-</section>
-<section id="added-on">
-<h3>added_on</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.added_on">
-added_on</dt>
-<dd></dd></dl>
 
-<p>The time stamp when a template was added.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The added_on cannot be updated.</p>
-<p>added_on cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The comment for this REST API template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="content">
-<h3>content</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.content">
-content</dt>
-<dd></dd></dl>
-
-<p>The JSON formatted content of a template.
-The data passed by content creates parameters for a template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The content is part of the base object.</p>
-</section>
-<section id="event-type">
-<h3>event_type</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.event_type">
-event_type</dt>
-<dd></dd></dl>
-
-<p>The event type.</p>
-<p><strong>Type</strong></p>
-<p>Enum values array.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ANALYTICS_DNS_TUNNEL</p></li>
-<li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV4</p></li>
-<li><p>DB_CHANGE_DHCP_FIXED_ADDRESS_IPV6</p></li>
-<li><p>DB_CHANGE_DHCP_NETWORK_IPV4</p></li>
-<li><p>DB_CHANGE_DHCP_NETWORK_IPV6</p></li>
-<li><p>DB_CHANGE_DHCP_RANGE_IPV4</p></li>
-<li><p>DB_CHANGE_DHCP_RANGE_IPV6</p></li>
-<li><p>DB_CHANGE_DNS_DISCOVERY_DATA</p></li>
-<li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV4</p></li>
-<li><p>DB_CHANGE_DNS_HOST_ADDRESS_IPV6</p></li>
-<li><p>DB_CHANGE_DNS_RECORD</p></li>
-<li><p>DB_CHANGE_DNS_ZONE</p></li>
-<li><p>DHCP_LEASE</p></li>
-<li><p>DNS_RPZ</p></li>
-<li><p>DXL_EVENT_SUBSCRIBER</p></li>
-<li><p>SCHEDULE</p></li>
-<li><p>SECURITY_ADP</p></li>
-<li><p>SESSION</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The event_type cannot be updated.</p>
-<p>event_type cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of a notification REST template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="outbound-type">
-<h3>outbound_type</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.outbound_type">
-outbound_type</dt>
-<dd></dd></dl>
-
-<p>The outbound type for the template.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DXL</p></li>
-<li><p>REST</p></li>
-<li><p>SYSLOG</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The outbound_type cannot be updated.</p>
-<p>outbound_type cannot be written.</p>
-</section>
-<section id="parameters">
-<h3>parameters</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.parameters">
-parameters</dt>
-<dd></dd></dl>
-
-<p>The notification REST template parameters.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Notification REST template parameter</a> struct array.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The parameters cannot be updated.</p>
-<p>parameters cannot be written.</p>
-</section>
-<section id="template-type">
-<h3>template_type</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.template_type">
-template_type</dt>
-<dd></dd></dl>
-
-<p>The template type.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>REST_ENDPOINT</p></li>
-<li><p>REST_EVENT</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The template_type cannot be updated.</p>
-<p>template_type cannot be written.</p>
-</section>
-<section id="vendor-identifier">
-<h3>vendor_identifier</h3>
-<dl class="wapi attribute">
-<dt id="notification:rest:template.vendor_identifier">
-vendor_identifier</dt>
-<dd></dd></dl>
-
-<p>The vendor identifier.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The vendor_identifier cannot be updated.</p>
-<p>vendor_identifier cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -497,5 +870,4 @@ vendor_identifier</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

@@ -8,19 +8,21 @@ sourcePath: "objects/orderedranges.html"
 permalink: "/reference/objects/orderedranges/index.html"
 ---
 
+<span id="module-orderedranges"></span><span id="orderedranges-ordered-dhcp-ranges-object"></span>
+
 ## Purpose
 
 An ordered DHCP ranges object contains an ordered list of DHCP range objects that belong to a network.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/orderedranges` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/orderedranges` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/orderedranges` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,165 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to orderedranges are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a ordered ranges object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>Address of the network that contains ranges</p></li>
+<li><p>CIDR of the network that contains ranges</p></li>
+<li><p>Name of the network view</p></li>
+</ul>
+</blockquote>
+<p>Example: orderedranges/5ldHdvcmskMTEuMC4:10.0.0.0/8/external</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`network`](#field-network) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | Yes |
+| [`ranges`](#field-ranges) | An array of the following objects: range , ipv6range . This field supports nested return fields as described here . | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-network">
+<span id="network"></span><span id="orderedranges-network"></span><span id="orderedranges.network"></span>
+
+<h3 id="field-network"><code>network</code></h3>
+
+<p>The reference to the network that contains ranges.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network is part of the base object.</p>
+<p>The network cannot be updated.</p>
+<p>network cannot be written.</p></div>
+
+#### network Examples
+
+<div class="field-examples" data-field-example="field-network">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/orderedranges?network=%3Cnetwork%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "orderedranges/<object-reference>",
+  "network": "192.0.2.0/24"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ranges">
+<span id="ranges"></span><span id="orderedranges-ranges"></span><span id="orderedranges.ranges"></span>
+
+<h3 id="field-ranges"><code>ranges</code></h3>
+
+<p>The ordered list of references to ranges.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | An array of the following objects: range , ipv6range . This field supports nested return fields as described here . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ranges is part of the base object.</p></div>
+
+#### ranges Examples
+
+<div class="field-examples" data-field-example="field-ranges">
+
+Request body example:
+
+```json
+{
+  "ranges": ["<ranges>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "orderedranges/<object-reference>",
+  "ranges": ["<ranges>"]
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-266-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-266-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-266-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-266-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-266-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-266-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-266-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-266-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-382-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-382-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-382-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-382-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-382-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-382-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-382-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-382-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-266-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-curl-tab" data-language="curl">
+<div id="tabs-382-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +202,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/orderedranges?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/orderedranges?_return_fields=network%2Cranges&_max_results=25"
 ```
 
 </div>
-<div id="tabs-266-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-python-tab" data-language="python">
+<div id="tabs-382-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +217,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/orderedranges"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "network,ranges", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +231,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-266-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-bash-tab" data-language="bash">
+<div id="tabs-382-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +244,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/orderedranges?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/orderedranges?_return_fields=network%2Cranges&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-266-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-266-powershell-tab" data-language="powershell">
+<div id="tabs-382-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-382-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +258,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/orderedranges?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/orderedranges?_return_fields=network%2Cranges&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +272,89 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-383-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-383-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-383-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-383-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-383-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-383-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-383-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-383-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-383-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-383-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "ranges": ["<ranges>"] }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-383-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-383-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "ranges": ["<ranges>"]
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-383-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-383-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "ranges": ["<ranges>"] }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-383-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-383-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "ranges": ["<ranges>"]
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "orderedranges/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "network": "192.0.2.0/24"
   }
 ]
 ```
@@ -154,88 +375,18 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="orderedranges-ordered-dhcp-ranges-object">
-
+<h1>orderedranges : Ordered DHCP ranges object.</h1>
 <p>An ordered DHCP ranges object contains an ordered list of
 DHCP range objects that belong to a network.</p>
 <p>Note that DHCP range object that have server association
 type set to ‘NONE’ are excluded from ordered DHCP ranges object.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to orderedranges are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a ordered ranges object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>Address of the network that contains ranges</p></li>
-<li><p>CIDR of the network that contains ranges</p></li>
-<li><p>Name of the network view</p></li>
-</ul>
-</blockquote>
-<p>Example: orderedranges/5ldHdvcmskMTEuMC4:10.0.0.0/8/external</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>network, ranges</strong>.</p>
-<section id="network">
-<h3>network</h3>
-<dl class="wapi attribute">
-<dt id="orderedranges.network">
-network</dt>
-<dd></dd></dl>
 
-<p>The reference to the network that contains ranges.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The network is part of the base object.</p>
-<p>The network cannot be updated.</p>
-<p>network cannot be written.</p>
-</section>
-<section id="ranges">
-<h3>ranges</h3>
-<dl class="wapi attribute">
-<dt id="orderedranges.ranges">
-ranges</dt>
-<dd></dd></dl>
 
-<p>The ordered list of references to ranges.</p>
-<p><strong>Type</strong></p>
-<p>An array of the following objects: <a href="#legacy-link">range</a>, <a href="#legacy-link">ipv6range</a>.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ranges is part of the base object.</p>
-</section>
-</section>
+
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -273,5 +424,4 @@ ranges</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

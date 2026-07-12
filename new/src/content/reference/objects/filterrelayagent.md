@@ -8,19 +8,23 @@ sourcePath: "objects/filterrelayagent.html"
 permalink: "/reference/objects/filterrelayagent/index.html"
 ---
 
+<span id="module-filterrelayagent"></span><span id="filterrelayagent-the-filter-relay-agent-object"></span>
+
 ## Purpose
 
 The Infoblox appliance can screen address requests through relay agent filters (DHCP option 82) that assist the agents in forwarding address assignments across the proper circuit. When a relay agent receives the DHCPDISCOVER message, it can add one or two agent IDs in the DHCP option 82 suboption fields to the message. If the agent ID strings match those defined in a relay agent filter applied to a DHCP address range, the Infoblox appliance either assigns addresses from that range or denies the request (based on previously configured parameters; that is, the Grant lease and Deny lease parameters).
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/filterrelayagent` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/filterrelayagent` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/filterrelayagent` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/filterrelayagent` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -42,16 +46,780 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `remote_id_substring_length`
 - `remote_id_substring_offset`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to filterrelayagent are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the filterrelayagent object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of a DHCP relay agent filter object.</p></li>
+</ul>
+</blockquote>
+<dl>
+<dt>Example:</dt><dd><p>filterrelayagent/ZG5zLmRoY3Bfb3B0aW9uXzgyX2ZpbHRlciRCbG94:Blox</p>
+</dd>
+</dl>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`circuit_id_name`](#field-circuit-id-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`circuit_id_substring_length`](#field-circuit-id-substring-length) | Unsigned integer. | Required | Yes | Yes | No |
+| [`circuit_id_substring_offset`](#field-circuit-id-substring-offset) | Unsigned integer. | Required | Yes | Yes | No |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`is_circuit_id`](#field-is-circuit-id) | String. Valid values are: ANY MATCHES_VALUE NOT_SET | Required | Yes | Yes | No |
+| [`is_circuit_id_substring`](#field-is-circuit-id-substring) | Bool. | Required | Yes | Yes | No |
+| [`is_remote_id`](#field-is-remote-id) | String. Valid values are: ANY MATCHES_VALUE NOT_SET | Required | Yes | Yes | No |
+| [`is_remote_id_substring`](#field-is-remote-id-substring) | Bool. | Required | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`remote_id_name`](#field-remote-id-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | No |
+| [`remote_id_substring_length`](#field-remote-id-substring-length) | Unsigned integer. | Required | Yes | Yes | No |
+| [`remote_id_substring_offset`](#field-remote-id-substring-offset) | Unsigned integer. | Required | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-circuit-id-name">
+<span id="circuit-id-name"></span><span id="filterrelayagent-circuit-id-name"></span><span id="filterrelayagent.circuit_id_name"></span>
+
+<h3 id="field-circuit-id-name"><code>circuit_id_name</code></h3>
+
+<p>The circuit_id_name of a DHCP relay agent filter object.
+This filter identifies the circuit between the remote host and
+the relay agent. For example, the identifier can be the
+ingress interface number of the circuit access unit, perhaps
+concatenated with the unit ID number and slot number. Also, the
+circuit ID can be an ATM virtual circuit ID or cable data virtual
+circuit ID.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify circuit_id_name when is_circuit_id is set to “MATCHES_VALUE”.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### circuit_id_name Examples
+
+<div class="field-examples" data-field-example="field-circuit-id-name">
+
+Request body example:
+
+```json
+{
+  "circuit_id_name": "<circuit_id_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "circuit_id_name": "<circuit_id_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-circuit-id-substring-length">
+<span id="circuit-id-substring-length"></span><span id="filterrelayagent-circuit-id-substring-length"></span><span id="filterrelayagent.circuit_id_substring_length"></span>
+
+<h3 id="field-circuit-id-substring-length"><code>circuit_id_substring_length</code></h3>
+
+<p>The circuit ID substring length.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify the circuit ID substring length when is_circuit_id_substring is set to true.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### circuit_id_substring_length Examples
+
+<div class="field-examples" data-field-example="field-circuit-id-substring-length">
+
+Request body example:
+
+```json
+{
+  "circuit_id_substring_length": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "circuit_id_substring_length": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-circuit-id-substring-offset">
+<span id="circuit-id-substring-offset"></span><span id="filterrelayagent-circuit-id-substring-offset"></span><span id="filterrelayagent.circuit_id_substring_offset"></span>
+
+<h3 id="field-circuit-id-substring-offset"><code>circuit_id_substring_offset</code></h3>
+
+<p>The circuit ID substring offset.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify the circuit ID substring offset when is_circuit_id_substring is set to true.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### circuit_id_substring_offset Examples
+
+<div class="field-examples" data-field-example="field-circuit-id-substring-offset">
+
+Request body example:
+
+```json
+{
+  "circuit_id_substring_offset": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "circuit_id_substring_offset": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="filterrelayagent-comment"></span><span id="filterrelayagent.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>A descriptive comment of a DHCP relay agent filter object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/filterrelayagent?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="filterrelayagent-extattrs"></span><span id="filterrelayagent.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/filterrelayagent?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-circuit-id">
+<span id="is-circuit-id"></span><span id="filterrelayagent-is-circuit-id"></span><span id="filterrelayagent.is_circuit_id"></span>
+
+<h3 id="field-is-circuit-id"><code>is_circuit_id</code></h3>
+
+<p>The circuit ID matching rule of a DHCP relay agent filter object.
+The circuit_id value takes effect only if the value is “MATCHES_VALUE”.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ANY MATCHES_VALUE NOT_SET |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify a value for is_circuit_id or is_remote_id if the value is not set to “ANY”.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### is_circuit_id Examples
+
+<div class="field-examples" data-field-example="field-is-circuit-id">
+
+Request body example:
+
+```json
+{
+  "is_circuit_id": "<is_circuit_id>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "is_circuit_id": "<is_circuit_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-circuit-id-substring">
+<span id="is-circuit-id-substring"></span><span id="filterrelayagent-is-circuit-id-substring"></span><span id="filterrelayagent.is_circuit_id_substring"></span>
+
+<h3 id="field-is-circuit-id-substring"><code>is_circuit_id_substring</code></h3>
+
+<p>Determines if the substring of circuit ID, instead of the full
+circuit ID, is matched.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify is_circuit_id_substring when is_circuit_id is set to “MATCHES_VALUE”.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### is_circuit_id_substring Examples
+
+<div class="field-examples" data-field-example="field-is-circuit-id-substring">
+
+Request body example:
+
+```json
+{
+  "is_circuit_id_substring": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "is_circuit_id_substring": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-remote-id">
+<span id="is-remote-id"></span><span id="filterrelayagent-is-remote-id"></span><span id="filterrelayagent.is_remote_id"></span>
+
+<h3 id="field-is-remote-id"><code>is_remote_id</code></h3>
+
+<p>The remote ID matching rule of a DHCP relay agent filter object.
+The remote_id value takes effect only if the value is Matches_Value.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ANY MATCHES_VALUE NOT_SET |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify a value for is_circuit_id or is_remote_id if the value is not set to “ANY”.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### is_remote_id Examples
+
+<div class="field-examples" data-field-example="field-is-remote-id">
+
+Request body example:
+
+```json
+{
+  "is_remote_id": "<is_remote_id>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "is_remote_id": "<is_remote_id>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-is-remote-id-substring">
+<span id="is-remote-id-substring"></span><span id="filterrelayagent-is-remote-id-substring"></span><span id="filterrelayagent.is_remote_id_substring"></span>
+
+<h3 id="field-is-remote-id-substring"><code>is_remote_id_substring</code></h3>
+
+<p>Determines if the substring of remote ID, instead of the full
+remote ID, is matched.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify is_remote_id_substring when is_remote_id is set to “MATCHES_VALUE”.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### is_remote_id_substring Examples
+
+<div class="field-examples" data-field-example="field-is-remote-id-substring">
+
+Request body example:
+
+```json
+{
+  "is_remote_id_substring": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "is_remote_id_substring": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="filterrelayagent-name"></span><span id="filterrelayagent.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of a DHCP relay agent filter object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/filterrelayagent?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-remote-id-name">
+<span id="remote-id-name"></span><span id="filterrelayagent-remote-id-name"></span><span id="filterrelayagent.remote_id_name"></span>
+
+<h3 id="field-remote-id-name"><code>remote_id_name</code></h3>
+
+<p>The remote ID name attribute of a relay agent filter object.
+This filter identifies the remote host. The remote ID name can
+represent many different things such as the caller ID telephone
+number for a dial-up connection, a user name for logging in to
+the ISP, a modem ID, etc. When the remote ID name is defined on
+the relay agent, the DHCP server will have a trusted relationship
+to identify the remote host. The remote ID name is considered as
+a trusted identifier.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify the remote id name when is_remote_id is set to “MATCHES_VALUE”.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### remote_id_name Examples
+
+<div class="field-examples" data-field-example="field-remote-id-name">
+
+Request body example:
+
+```json
+{
+  "remote_id_name": "<remote_id_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "remote_id_name": "<remote_id_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-remote-id-substring-length">
+<span id="remote-id-substring-length"></span><span id="filterrelayagent-remote-id-substring-length"></span><span id="filterrelayagent.remote_id_substring_length"></span>
+
+<h3 id="field-remote-id-substring-length"><code>remote_id_substring_length</code></h3>
+
+<p>The remote ID substring length.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify the the remote ID substring length when is_remote_id_substring is set to true.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### remote_id_substring_length Examples
+
+<div class="field-examples" data-field-example="field-remote-id-substring-length">
+
+Request body example:
+
+```json
+{
+  "remote_id_substring_length": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "remote_id_substring_length": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-remote-id-substring-offset">
+<span id="remote-id-substring-offset"></span><span id="filterrelayagent-remote-id-substring-offset"></span><span id="filterrelayagent.remote_id_substring_offset"></span>
+
+<h3 id="field-remote-id-substring-offset"><code>remote_id_substring_offset</code></h3>
+
+<p>The remote ID substring offset.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>You must specify the the remote ID substring offset when is_remote_id_substring is set to true.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### remote_id_substring_offset Examples
+
+<div class="field-examples" data-field-example="field-remote-id-substring-offset">
+
+Request body example:
+
+```json
+{
+  "remote_id_substring_offset": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "filterrelayagent/<object-reference>",
+  "remote_id_substring_offset": 10
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-127-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-127-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-127-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-127-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-127-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-127-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-127-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-127-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-179-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-179-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-179-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-179-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-179-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-179-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-179-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-179-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-127-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-curl-tab" data-language="curl">
+<div id="tabs-179-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-179-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -61,11 +829,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/filterrelayagent?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/filterrelayagent?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-127-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-python-tab" data-language="python">
+<div id="tabs-179-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-179-python-tab" data-language="python">
 
 ```python
 import os
@@ -76,7 +844,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/filterrelayagent"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -90,7 +858,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-127-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-bash-tab" data-language="bash">
+<div id="tabs-179-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-179-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -103,13 +871,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/filterrelayagent?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/filterrelayagent?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-127-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-127-powershell-tab" data-language="powershell">
+<div id="tabs-179-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-179-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -117,7 +885,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/filterrelayagent?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/filterrelayagent?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -131,16 +899,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-128-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-128-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-128-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-128-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-128-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-128-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-128-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-128-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-180-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-180-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-180-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-180-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-180-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-180-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-180-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-180-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-128-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-curl-tab" data-language="curl">
+<div id="tabs-180-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -153,7 +921,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-128-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-python-tab" data-language="python">
+<div id="tabs-180-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-python-tab" data-language="python">
 
 ```python
 import os
@@ -181,7 +949,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-128-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-bash-tab" data-language="bash">
+<div id="tabs-180-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -198,7 +966,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-128-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-128-powershell-tab" data-language="powershell">
+<div id="tabs-180-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-180-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -224,15 +992,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-181-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-181-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-181-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-181-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-181-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-181-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-181-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-181-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-181-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-181-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "circuit_id_name": "<circuit_id_name>",   "circuit_id_substring_length": 10 }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-181-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-181-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "circuit_id_name": "<circuit_id_name>",
+  "circuit_id_substring_length": 10
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-181-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-181-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "circuit_id_name": "<circuit_id_name>",   "circuit_id_substring_length": 10 }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-181-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-181-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "circuit_id_name": "<circuit_id_name>",
+  "circuit_id_substring_length": 10
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "filterrelayagent/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "circuit_id_name": "<circuit_id_name>"
   }
 ]
 ```
@@ -253,12 +1093,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="filterrelayagent-the-filter-relay-agent-object">
-
+<h1>filterrelayagent : The filter relay agent object.</h1>
 <p>The Infoblox appliance can screen address requests through relay agent
 filters (DHCP option 82) that assist the agents in forwarding address
 assignments across the proper circuit. When a relay agent receives
@@ -268,330 +1107,9 @@ match those defined in a relay agent filter applied to a DHCP address
 range, the Infoblox appliance either assigns addresses from that range
 or denies the request (based on previously configured parameters; that
 is, the Grant lease and Deny lease parameters).</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to filterrelayagent are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the filterrelayagent object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of a DHCP relay agent filter object.</p></li>
-</ul>
-</blockquote>
-<dl>
-<dt>Example:</dt><dd><p>filterrelayagent/ZG5zLmRoY3Bfb3B0aW9uXzgyX2ZpbHRlciRCbG94:Blox</p>
-</dd>
-</dl>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>circuit_id_name</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>circuit_id_substring_length</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>circuit_id_substring_offset</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>is_circuit_id</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>is_circuit_id_substring</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>is_remote_id</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>is_remote_id_substring</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>remote_id_name</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>remote_id_substring_length</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>remote_id_substring_offset</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-</tbody>
-</table>
-<section id="circuit-id-name">
-<h3>circuit_id_name</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.circuit_id_name">
-circuit_id_name</dt>
-<dd></dd></dl>
 
-<p>The circuit_id_name of a DHCP relay agent filter object.
-This filter identifies the circuit between the remote host and
-the relay agent. For example, the identifier can be the
-ingress interface number of the circuit access unit, perhaps
-concatenated with the unit ID number and slot number. Also, the
-circuit ID can be an ATM virtual circuit ID or cable data virtual
-circuit ID.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>You must specify circuit_id_name when is_circuit_id is set to “MATCHES_VALUE”.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="circuit-id-substring-length">
-<h3>circuit_id_substring_length</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.circuit_id_substring_length">
-circuit_id_substring_length</dt>
-<dd></dd></dl>
 
-<p>The circuit ID substring length.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>You must specify the circuit ID substring length when is_circuit_id_substring is set to true.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="circuit-id-substring-offset">
-<h3>circuit_id_substring_offset</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.circuit_id_substring_offset">
-circuit_id_substring_offset</dt>
-<dd></dd></dl>
 
-<p>The circuit ID substring offset.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>You must specify the circuit ID substring offset when is_circuit_id_substring is set to true.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.comment">
-comment</dt>
-<dd></dd></dl>
-
-<p>A descriptive comment of a DHCP relay agent filter object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="is-circuit-id">
-<h3>is_circuit_id</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.is_circuit_id">
-is_circuit_id</dt>
-<dd></dd></dl>
-
-<p>The circuit ID matching rule of a DHCP relay agent filter object.
-The circuit_id value takes effect only if the value is “MATCHES_VALUE”.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ANY</p></li>
-<li><p>MATCHES_VALUE</p></li>
-<li><p>NOT_SET</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>You must specify a value for is_circuit_id or is_remote_id if the value is not set to “ANY”.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="is-circuit-id-substring">
-<h3>is_circuit_id_substring</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.is_circuit_id_substring">
-is_circuit_id_substring</dt>
-<dd></dd></dl>
-
-<p>Determines if the substring of circuit ID, instead of the full
-circuit ID, is matched.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>You must specify is_circuit_id_substring when is_circuit_id is set to “MATCHES_VALUE”.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="is-remote-id">
-<h3>is_remote_id</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.is_remote_id">
-is_remote_id</dt>
-<dd></dd></dl>
-
-<p>The remote ID matching rule of a DHCP relay agent filter object.
-The remote_id value takes effect only if the value is Matches_Value.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ANY</p></li>
-<li><p>MATCHES_VALUE</p></li>
-<li><p>NOT_SET</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>You must specify a value for is_circuit_id or is_remote_id if the value is not set to “ANY”.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="is-remote-id-substring">
-<h3>is_remote_id_substring</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.is_remote_id_substring">
-is_remote_id_substring</dt>
-<dd></dd></dl>
-
-<p>Determines if the substring of remote ID, instead of the full
-remote ID, is matched.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>You must specify is_remote_id_substring when is_remote_id is set to “MATCHES_VALUE”.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of a DHCP relay agent filter object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="remote-id-name">
-<h3>remote_id_name</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.remote_id_name">
-remote_id_name</dt>
-<dd></dd></dl>
-
-<p>The remote ID name attribute of a relay agent filter object.
-This filter identifies the remote host. The remote ID name can
-represent many different things such as the caller ID telephone
-number for a dial-up connection, a user name for logging in to
-the ISP, a modem ID, etc. When the remote ID name is defined on
-the relay agent, the DHCP server will have a trusted relationship
-to identify the remote host. The remote ID name is considered as
-a trusted identifier.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>You must specify the remote id name when is_remote_id is set to “MATCHES_VALUE”.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="remote-id-substring-length">
-<h3>remote_id_substring_length</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.remote_id_substring_length">
-remote_id_substring_length</dt>
-<dd></dd></dl>
-
-<p>The remote ID substring length.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>You must specify the the remote ID substring length when is_remote_id_substring is set to true.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="remote-id-substring-offset">
-<h3>remote_id_substring_offset</h3>
-<dl class="wapi attribute">
-<dt id="filterrelayagent.remote_id_substring_offset">
-remote_id_substring_offset</dt>
-<dd></dd></dl>
-
-<p>The remote ID substring offset.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>You must specify the the remote ID substring offset when is_remote_id_substring is set to true.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -707,5 +1225,4 @@ remote_id_substring_offset</dt>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>

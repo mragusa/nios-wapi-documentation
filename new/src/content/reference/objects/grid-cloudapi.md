@@ -8,19 +8,21 @@ sourcePath: "objects/grid.cloudapi.html"
 permalink: "/reference/objects/grid-cloudapi/index.html"
 ---
 
+<span id="module-grid:cloudapi"></span><span id="grid-cloudapi-grid-cloud-api-object"></span>
+
 ## Purpose
 
 This object represents the Cloud Grid.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid:cloudapi` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid:cloudapi` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/grid:cloudapi` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +34,275 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to grid:cloudapi are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Grid Cloud API object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The ‘grid’ string</p></li>
+</ul>
+</blockquote>
+<p>Example: grid:cloudapi/ZGldHdvcmtfdmlldyQxMTk:grid</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`allow_api_admins`](#field-allow-api-admins) | String. Valid values are: ALL LIST NONE | Optional/conditional | Yes | Yes | No |
+| [`allowed_api_admins`](#field-allowed-api-admins) | A/An Cloud user struct array. | Optional/conditional | Yes | Yes | No |
+| [`enable_recycle_bin`](#field-enable-recycle-bin) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`gateway_config`](#field-gateway-config) | A/An Gateway config struct. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-allow-api-admins">
+<span id="allow-api-admins"></span><span id="grid-cloudapi-allow-api-admins"></span><span id="grid:cloudapi.allow_api_admins"></span>
+
+<h3 id="field-allow-api-admins"><code>allow_api_admins</code></h3>
+
+<p>Defines administrators who can perform cloud API requests on the Grid
+Master. The valid value is NONE (no administrator), ALL (all
+administrators), or LIST (administrators on the ACL).</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: ALL LIST NONE |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The allow_api_admins is part of the base object.</p></div>
+
+#### allow_api_admins Examples
+
+<div class="field-examples" data-field-example="field-allow-api-admins">
+
+Request body example:
+
+```json
+{
+  "allow_api_admins": ["<allow_api_admins>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi/<object-reference>",
+  "allow_api_admins": ["<allow_api_admins>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-allowed-api-admins">
+<span id="allowed-api-admins"></span><span id="grid-cloudapi-allowed-api-admins"></span><span id="grid:cloudapi.allowed_api_admins"></span>
+
+<h3 id="field-allowed-api-admins"><code>allowed_api_admins</code></h3>
+
+<p>The list of administrators who can perform cloud API requests on the
+Cloud Platform Appliance.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Cloud user struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The allowed_api_admins is part of the base object.</p></div>
+
+#### allowed_api_admins Examples
+
+<div class="field-examples" data-field-example="field-allowed-api-admins">
+
+Request body example:
+
+```json
+{
+  "allowed_api_admins": ["<allowed_api_admins>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi/<object-reference>",
+  "allowed_api_admins": ["<allowed_api_admins>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-enable-recycle-bin">
+<span id="enable-recycle-bin"></span><span id="grid-cloudapi-enable-recycle-bin"></span><span id="grid:cloudapi.enable_recycle_bin"></span>
+
+<h3 id="field-enable-recycle-bin"><code>enable_recycle_bin</code></h3>
+
+<p>Determines whether the recycle bin for deleted cloud objects is enabled
+or not on the Grid Master.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The enable_recycle_bin is part of the base object.</p></div>
+
+#### enable_recycle_bin Examples
+
+<div class="field-examples" data-field-example="field-enable-recycle-bin">
+
+Request body example:
+
+```json
+{
+  "enable_recycle_bin": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi/<object-reference>",
+  "enable_recycle_bin": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-gateway-config">
+<span id="gateway-config"></span><span id="grid-cloudapi-gateway-config"></span><span id="grid:cloudapi.gateway_config"></span>
+
+<h3 id="field-gateway-config"><code>gateway_config</code></h3>
+
+<p>Structure containing all the information related to Gateway
+configuration for the Grid Master</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Gateway config struct. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### gateway_config Examples
+
+<div class="field-examples" data-field-example="field-gateway-config">
+
+Request body example:
+
+```json
+{
+  "gateway_config": {"value":"<gateway_config>"}
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:cloudapi/<object-reference>",
+  "gateway_config": {"value":"<gateway_config>"}
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-145-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-145-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-145-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-145-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-145-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-145-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-145-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-145-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-206-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-206-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-206-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-206-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-206-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-206-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-206-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-206-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-145-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-145-curl-tab" data-language="curl">
+<div id="tabs-206-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +312,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi?_return_fields=allow_api_admins%2Callowed_api_admins%2Cenable_recycle_bin&_max_results=25"
 ```
 
 </div>
-<div id="tabs-145-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-145-python-tab" data-language="python">
+<div id="tabs-206-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +327,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/grid:cloudapi"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "allow_api_admins,allowed_api_admins,enable_recycle_bin", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +341,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-145-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-145-bash-tab" data-language="bash">
+<div id="tabs-206-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +354,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid:cloudapi?_return_fields=allow_api_admins%2Callowed_api_admins%2Cenable_recycle_bin&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-145-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-145-powershell-tab" data-language="powershell">
+<div id="tabs-206-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-206-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +368,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid:cloudapi?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/grid:cloudapi?_return_fields=allow_api_admins%2Callowed_api_admins%2Cenable_recycle_bin&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +382,91 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-207-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-207-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-207-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-207-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-207-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-207-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-207-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-207-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-207-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-207-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "allow_api_admins": ["<allow_api_admins>"],   "allowed_api_admins": ["<allowed_api_admins>"] }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-207-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-207-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "allow_api_admins": ["<allow_api_admins>"],
+  "allowed_api_admins": ["<allowed_api_admins>"]
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-207-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-207-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "allow_api_admins": ["<allow_api_admins>"],   "allowed_api_admins": ["<allowed_api_admins>"] }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-207-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-207-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "allow_api_admins": ["<allow_api_admins>"],
+  "allowed_api_admins": ["<allowed_api_admins>"]
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "grid:cloudapi/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "allow_api_admins": ["<allow_api_admins>"]
   }
 ]
 ```
@@ -154,122 +487,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="grid-cloudapi-grid-cloud-api-object">
-
+<h1>grid:cloudapi : Grid Cloud API object.</h1>
 <p>This object represents the Cloud Grid.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:cloudapi are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Grid Cloud API object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The ‘grid’ string</p></li>
-</ul>
-</blockquote>
-<p>Example: grid:cloudapi/ZGldHdvcmtfdmlldyQxMTk:grid</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>allow_api_admins, allowed_api_admins, enable_recycle_bin</strong>.</p>
-<section id="allow-api-admins">
-<h3>allow_api_admins</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi.allow_api_admins">
-allow_api_admins</dt>
-<dd></dd></dl>
 
-<p>Defines administrators who can perform cloud API requests on the Grid
-Master. The valid value is NONE (no administrator), ALL (all
-administrators), or LIST (administrators on the ACL).</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>ALL</p></li>
-<li><p>LIST</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allow_api_admins is part of the base object.</p>
-</section>
-<section id="allowed-api-admins">
-<h3>allowed_api_admins</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi.allowed_api_admins">
-allowed_api_admins</dt>
-<dd></dd></dl>
 
-<p>The list of administrators who can perform cloud API requests on the
-Cloud Platform Appliance.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Cloud user</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The allowed_api_admins is part of the base object.</p>
-</section>
-<section id="enable-recycle-bin">
-<h3>enable_recycle_bin</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi.enable_recycle_bin">
-enable_recycle_bin</dt>
-<dd></dd></dl>
 
-<p>Determines whether the recycle bin for deleted cloud objects is enabled
-or not on the Grid Master.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The enable_recycle_bin is part of the base object.</p>
-</section>
-<section id="gateway-config">
-<h3>gateway_config</h3>
-<dl class="wapi attribute">
-<dt id="grid:cloudapi.gateway_config">
-gateway_config</dt>
-<dd></dd></dl>
-
-<p>Structure containing all the information related to Gateway
-configuration for the Grid Master</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Gateway config</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -321,5 +547,4 @@ configuration for the Grid Master</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

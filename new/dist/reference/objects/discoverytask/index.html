@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,1392 @@
       <div><dt>Source</dt><dd><code>objects/discoverytask.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-discoverytask"></span><span id="discoverytask-the-discovery-task-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>Represents the configuration of network discovery jobs. Configuration parameters have control over the behavior of network discovery jobs.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/discoverytask</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/discoverytask</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
-</tr>
-<tr>
-<td>POST</td>
-<td><code>/wapi/v2.13.7/discoverytask</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
-</tr>
-<tr>
-<td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Not supported for this object.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to discoverytask are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the discovery task object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>discovery_task_oid</p></li>
+</ul>
+</blockquote>
+<p>Example: discoverytask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:current</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Global search (searches via <a href="#main-content">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-csv-file-name"><code>csv_file_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-disable-ip-scanning"><code>disable_ip_scanning</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-disable-vmware-scanning"><code>disable_vmware_scanning</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-discovery-task-oid"><code>discovery_task_oid</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-member-name"><code>member_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-merge-data"><code>merge_data</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-mode"><code>mode</code></a></td>
+<td>String. Valid values are: CSV FULL ICMP NETBIOS TCP</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-network-view"><code>network_view</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-networks"><code>networks</code></a></td>
+<td>A/An network object array. This field supports nested return fields as described here .</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ping-retries"><code>ping_retries</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-ping-timeout"><code>ping_timeout</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-scheduled-run"><code>scheduled_run</code></a></td>
+<td>A/An Schedule Setting struct.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-state"><code>state</code></a></td>
+<td>String. Valid values are: COMPLETE END_PENDING ERROR PAUSED PAUSE_PENDING RUNNING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-state-time"><code>state_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status"><code>status</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status-time"><code>status_time</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-tcp-ports"><code>tcp_ports</code></a></td>
+<td>A/An The network discovery TCP port struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-tcp-scan-technique"><code>tcp_scan_technique</code></a></td>
+<td>String. Valid values are: CONNECT SYN</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-v-network-view"><code>v_network_view</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-vservers"><code>vservers</code></a></td>
+<td>A/An VMWare discovery server struct array.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-warning"><code>warning</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-csv-file-name">
+<span id="csv-file-name"></span><span id="discoverytask-csv-file-name"></span><span id="discoverytask.csv_file_name"></span>
+<h3 id="field-csv-file-name"><code>csv_file_name</code></h3>
+<p>The network discovery CSV file name.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The csv_file_name cannot be updated.</p>
+<p>csv_file_name cannot be written.</p></div>
+<h4 id="csv_file_name-examples" tabindex="-1"><a class="header-anchor" href="#csv_file_name-examples"><span>csv_file_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-csv-file-name">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"csv_file_name"</span><span class="token operator">:</span> <span class="token string">"&lt;csv_file_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-disable-ip-scanning">
+<span id="disable-ip-scanning"></span><span id="discoverytask-disable-ip-scanning"></span><span id="discoverytask.disable_ip_scanning"></span>
+<h3 id="field-disable-ip-scanning"><code>disable_ip_scanning</code></h3>
+<p>Determines whether IP scanning is disabled.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="disable_ip_scanning-examples" tabindex="-1"><a class="header-anchor" href="#disable_ip_scanning-examples"><span>disable_ip_scanning Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-disable-ip-scanning">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"disable_ip_scanning"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"disable_ip_scanning"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-disable-vmware-scanning">
+<span id="disable-vmware-scanning"></span><span id="discoverytask-disable-vmware-scanning"></span><span id="discoverytask.disable_vmware_scanning"></span>
+<h3 id="field-disable-vmware-scanning"><code>disable_vmware_scanning</code></h3>
+<p>Determines whether VMWare scanning is disabled.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="disable_vmware_scanning-examples" tabindex="-1"><a class="header-anchor" href="#disable_vmware_scanning-examples"><span>disable_vmware_scanning Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-disable-vmware-scanning">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"disable_vmware_scanning"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"disable_vmware_scanning"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-discovery-task-oid">
+<span id="discovery-task-oid"></span><span id="discoverytask-discovery-task-oid"></span><span id="discoverytask.discovery_task_oid"></span>
+<h3 id="field-discovery-task-oid"><code>discovery_task_oid</code></h3>
+<p>The discovery task identifier.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The discovery_task_oid is part of the base object.</p>
+<p>The discovery_task_oid cannot be updated.</p>
+<p>discovery_task_oid cannot be written.</p></div>
+<h4 id="discovery_task_oid-examples" tabindex="-1"><a class="header-anchor" href="#discovery_task_oid-examples"><span>discovery_task_oid Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-discovery-task-oid">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/discoverytask?discovery_task_oid=%3Cdiscovery_task_oid%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"discovery_task_oid"</span><span class="token operator">:</span> <span class="token string">"&lt;discovery_task_oid>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-member-name">
+<span id="member-name"></span><span id="discoverytask-member-name"></span><span id="discoverytask.member_name"></span>
+<h3 id="field-member-name"><code>member_name</code></h3>
+<p>The Grid member that runs the discovery.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>undefined</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The member_name is part of the base object.</p></div>
+<h4 id="member_name-examples" tabindex="-1"><a class="header-anchor" href="#member_name-examples"><span>member_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-member-name">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"member_name"</span><span class="token operator">:</span> <span class="token string">"&lt;member_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"member_name"</span><span class="token operator">:</span> <span class="token string">"&lt;member_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-merge-data">
+<span id="merge-data"></span><span id="discoverytask-merge-data"></span><span id="discoverytask.merge_data"></span>
+<h3 id="field-merge-data"><code>merge_data</code></h3>
+<p>Determines whether to replace or merge new data with existing data.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>True</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>True</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="merge_data-examples" tabindex="-1"><a class="header-anchor" href="#merge_data-examples"><span>merge_data Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-merge-data">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"merge_data"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"merge_data"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-mode">
+<span id="mode"></span><span id="discoverytask-mode"></span><span id="discoverytask.mode"></span>
+<h3 id="field-mode"><code>mode</code></h3>
+<p>Network discovery scanning mode.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: CSV FULL ICMP NETBIOS TCP</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>FULL</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>FULL</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="mode-examples" tabindex="-1"><a class="header-anchor" href="#mode-examples"><span>mode Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-mode">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"mode"</span><span class="token operator">:</span> <span class="token string">"&lt;mode>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"mode"</span><span class="token operator">:</span> <span class="token string">"&lt;mode>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="discoverytask-network-view"></span><span id="discoverytask.network_view"></span>
+<h3 id="field-network-view"><code>network_view</code></h3>
+<p>Name of the network view in which target networks for network
+discovery reside.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-network-view">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"network_view"</span><span class="token operator">:</span> <span class="token string">"&lt;network_view>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"network_view"</span><span class="token operator">:</span> <span class="token string">"&lt;network_view>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-networks">
+<span id="networks"></span><span id="discoverytask-networks"></span><span id="discoverytask.networks"></span>
+<h3 id="field-networks"><code>networks</code></h3>
+<p>The list of the networks on which the network discovery will be
+invoked.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An network object array. This field supports nested return fields as described here .</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="networks-examples" tabindex="-1"><a class="header-anchor" href="#networks-examples"><span>networks Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-networks">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"networks"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;networks>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"networks"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;networks>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ping-retries">
+<span id="ping-retries"></span><span id="discoverytask-ping-retries"></span><span id="discoverytask.ping_retries"></span>
+<h3 id="field-ping-retries"><code>ping_retries</code></h3>
+<p>The number of times to perfrom ping for ICMP and FULL modes.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>2</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ping_retries-examples" tabindex="-1"><a class="header-anchor" href="#ping_retries-examples"><span>ping_retries Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ping-retries">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ping_retries"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ping_retries"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-ping-timeout">
+<span id="ping-timeout"></span><span id="discoverytask-ping-timeout"></span><span id="discoverytask.ping_timeout"></span>
+<h3 id="field-ping-timeout"><code>ping_timeout</code></h3>
+<p>The ping timeout for ICMP and FULL modes.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>1000</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>1000</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="ping_timeout-examples" tabindex="-1"><a class="header-anchor" href="#ping_timeout-examples"><span>ping_timeout Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-ping-timeout">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"ping_timeout"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"ping_timeout"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-scheduled-run">
+<span id="scheduled-run"></span><span id="discoverytask-scheduled-run"></span><span id="discoverytask.scheduled_run"></span>
+<h3 id="field-scheduled-run"><code>scheduled_run</code></h3>
+<p>The schedule setting for network discovery task.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An Schedule Setting struct.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>empty</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>empty</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="scheduled_run-examples" tabindex="-1"><a class="header-anchor" href="#scheduled_run-examples"><span>scheduled_run Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-scheduled-run">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"scheduled_run"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;scheduled_run>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"scheduled_run"</span><span class="token operator">:</span> <span class="token punctuation">{</span><span class="token property">"value"</span><span class="token operator">:</span><span class="token string">"&lt;scheduled_run>"</span><span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-state">
+<span id="state"></span><span id="discoverytask-state"></span><span id="discoverytask.state"></span>
+<h3 id="field-state"><code>state</code></h3>
+<p>The network discovery process state.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: COMPLETE END_PENDING ERROR PAUSED PAUSE_PENDING RUNNING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The state cannot be updated.</p>
+<p>state cannot be written.</p></div>
+<h4 id="state-examples" tabindex="-1"><a class="header-anchor" href="#state-examples"><span>state Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-state">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"state"</span><span class="token operator">:</span> <span class="token string">"&lt;state>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-state-time">
+<span id="state-time"></span><span id="discoverytask-state-time"></span><span id="discoverytask.state_time"></span>
+<h3 id="field-state-time"><code>state_time</code></h3>
+<p>Time when the network discovery process state was last updated.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The state_time cannot be updated.</p>
+<p>state_time cannot be written.</p></div>
+<h4 id="state_time-examples" tabindex="-1"><a class="header-anchor" href="#state_time-examples"><span>state_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-state-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"state_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="discoverytask-status"></span><span id="discoverytask.status"></span>
+<h3 id="field-status"><code>status</code></h3>
+<p>The network discovery process descriptive status.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status cannot be updated.</p>
+<p>status cannot be written.</p></div>
+<h4 id="status-examples" tabindex="-1"><a class="header-anchor" href="#status-examples"><span>status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"&lt;status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status-time">
+<span id="status-time"></span><span id="discoverytask-status-time"></span><span id="discoverytask.status_time"></span>
+<h3 id="field-status-time"><code>status_time</code></h3>
+<p>The time when the network discovery process status was last updated.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status_time cannot be updated.</p>
+<p>status_time cannot be written.</p></div>
+<h4 id="status_time-examples" tabindex="-1"><a class="header-anchor" href="#status_time-examples"><span>status_time Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status-time">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status_time"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-tcp-ports">
+<span id="tcp-ports"></span><span id="discoverytask-tcp-ports"></span><span id="discoverytask.tcp_ports"></span>
+<h3 id="field-tcp-ports"><code>tcp_ports</code></h3>
+<p>The ports to scan for FULL and TCP modes.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An The network discovery TCP port struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>  [ {&#39;comment&#39;: &#39;ftp&#39;, &#39;number&#39;: 21},
+{&#39;comment&#39;: &#39;ssh&#39;, &#39;number&#39;: 22},
+{&#39;comment&#39;: &#39;telnet&#39;, &#39;number&#39;: 23},
+{&#39;comment&#39;: &#39;smtp&#39;, &#39;number&#39;: 25},
+{&#39;comment&#39;: &#39;finger&#39;, &#39;number&#39;: 79},
+{&#39;comment&#39;: &#39;http&#39;, &#39;number&#39;: 80},
+{&#39;comment&#39;: &#39;kerberos-sec&#39;, &#39;number&#39;: 88},
+{&#39;comment&#39;: &#39;pop3&#39;, &#39;number&#39;: 110},
+{&#39;comment&#39;: &#39;rpcbind&#39;, &#39;number&#39;: 111},
+{&#39;comment&#39;: &#39;auth&#39;, &#39;number&#39;: 113},
+{&#39;comment&#39;: &#39;msrpc&#39;, &#39;number&#39;: 135},
+{&#39;comment&#39;: &#39;netbios-ns&#39;, &#39;number&#39;: 137},
+{&#39;comment&#39;: &#39;netbios-dgm&#39;, &#39;number&#39;: 138},
+{&#39;comment&#39;: &#39;netbios-ssn&#39;, &#39;number&#39;: 139},
+{&#39;comment&#39;: &#39;imap&#39;, &#39;number&#39;: 143},
+{&#39;comment&#39;: &#39;https&#39;, &#39;number&#39;: 443},
+{&#39;comment&#39;: &#39;microsoft-ds&#39;, &#39;number&#39;: 445},
+{&#39;comment&#39;: &#39;login&#39;, &#39;number&#39;: 513},
+{&#39;comment&#39;: &#39;shell&#39;, &#39;number&#39;: 514},
+{&#39;comment&#39;: &#39;printer&#39;, &#39;number&#39;: 515},
+{&#39;comment&#39;: &#39;klogin&#39;, &#39;number&#39;: 543},
+{&#39;comment&#39;: &#39;kerberos&#39;, &#39;number&#39;: 750},
+{&#39;comment&#39;: &#39;kdm&#39;, &#39;number&#39;: 1024},
+{&#39;comment&#39;: &#39;NFS-or-IIS&#39;, &#39;number&#39;: 1025}]
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="tcp_ports-examples" tabindex="-1"><a class="header-anchor" href="#tcp_ports-examples"><span>tcp_ports Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-tcp-ports">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"tcp_ports"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;tcp_ports>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"tcp_ports"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;tcp_ports>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-tcp-scan-technique">
+<span id="tcp-scan-technique"></span><span id="discoverytask-tcp-scan-technique"></span><span id="discoverytask.tcp_scan_technique"></span>
+<h3 id="field-tcp-scan-technique"><code>tcp_scan_technique</code></h3>
+<p>The TCP scan techinque for FULL and TCP modes.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: CONNECT SYN</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>SYN</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>SYN</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="tcp_scan_technique-examples" tabindex="-1"><a class="header-anchor" href="#tcp_scan_technique-examples"><span>tcp_scan_technique Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-tcp-scan-technique">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"tcp_scan_technique"</span><span class="token operator">:</span> <span class="token string">"&lt;tcp_scan_technique>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"tcp_scan_technique"</span><span class="token operator">:</span> <span class="token string">"&lt;tcp_scan_technique>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-v-network-view">
+<span id="v-network-view"></span><span id="discoverytask-v-network-view"></span><span id="discoverytask.v_network_view"></span>
+<h3 id="field-v-network-view"><code>v_network_view</code></h3>
+<p>Name of the network view in which target networks for VMWare
+scanning reside.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>The default network view</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>The default network view</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="v_network_view-examples" tabindex="-1"><a class="header-anchor" href="#v_network_view-examples"><span>v_network_view Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-v-network-view">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"v_network_view"</span><span class="token operator">:</span> <span class="token string">"&lt;v_network_view>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"v_network_view"</span><span class="token operator">:</span> <span class="token string">"&lt;v_network_view>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-vservers">
+<span id="vservers"></span><span id="discoverytask-vservers"></span><span id="discoverytask.vservers"></span>
+<h3 id="field-vservers"><code>vservers</code></h3>
+<p>The list of VMware vSphere servers for VM discovery.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>A/An VMWare discovery server struct array.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="vservers-examples" tabindex="-1"><a class="header-anchor" href="#vservers-examples"><span>vservers Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-vservers">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"vservers"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;vservers>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"vservers"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"&lt;vservers>"</span><span class="token punctuation">]</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-warning">
+<span id="warning"></span><span id="discoverytask-warning"></span><span id="discoverytask.warning"></span>
+<h3 id="field-warning"><code>warning</code></h3>
+<p>The network discovery process warning.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The warning cannot be updated.</p>
+<p>warning cannot be written.</p></div>
+<h4 id="warning-examples" tabindex="-1"><a class="header-anchor" href="#warning-examples"><span>warning Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-warning">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"warning"</span><span class="token operator">:</span> <span class="token string">"&lt;warning>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-71-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-71-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-71-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-71-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-71-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-71-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-71-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-71-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-98-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-98-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-98-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-98-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-98-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-98-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-98-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-98-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-71-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-curl-tab" data-language="curl">
+<div id="tabs-98-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +1467,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discoverytask?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discoverytask?_return_fields=discovery_task_oid%2Cmember_name&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-71-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-python-tab" data-language="python">
+<div id="tabs-98-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +1478,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/discoverytask"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"discovery_task_oid,member_name"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +1490,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-71-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-bash-tab" data-language="bash">
+<div id="tabs-98-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +1501,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discoverytask?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/discoverytask?_return_fields=discovery_task_oid%2Cmember_name&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-71-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-71-powershell-tab" data-language="powershell">
+<div id="tabs-98-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-98-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/discoverytask?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/discoverytask?_return_fields=discovery_task_oid%2Cmember_name&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,14 +1522,66 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
-<p>This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.</p>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
+<p>This object is documented as not supporting create operations in the current WAPI reference.</p>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-99-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-99-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-99-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-99-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-99-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-99-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-99-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-99-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-99-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "disable_ip_scanning": true,   "disable_vmware_scanning": true }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-99-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"disable_ip_scanning"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span>
+  <span class="token string">"disable_vmware_scanning"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-99-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "disable_ip_scanning": true,   "disable_vmware_scanning": true }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-99-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-99-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "disable_ip_scanning": true,
+  "disable_vmware_scanning": true
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"discoverytask/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"csv_file_name"</span><span class="token operator">:</span> <span class="token string">"&lt;csv_file_name>"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -237,412 +1624,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="discoverytask-the-discovery-task-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>discoverytask : The discovery task object.</h1>
 <p>Represents the configuration of network discovery jobs. Configuration
 parameters have control over the behavior of network discovery jobs.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to discoverytask are <a href="../../../getting-started/overview/index.html">object references</a>.</p>
-<p>The <em>name</em> part of the discovery task object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>discovery_task_oid</p></li>
-</ul>
-</blockquote>
-<p>Example: discoverytask/ZG5zLm5ldHdvcmtfdmlldyQxMTk:current</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Global search (searches via <a href="#migrated-reference">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>discovery_task_oid, member_name</strong>.</p>
-<section id="csv-file-name">
-<h3>csv_file_name</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.csv_file_name">
-csv_file_name</dt>
-<dd></dd></dl>
-<p>The network discovery CSV file name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The csv_file_name cannot be updated.</p>
-<p>csv_file_name cannot be written.</p>
-</section>
-<section id="disable-ip-scanning">
-<h3>disable_ip_scanning</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.disable_ip_scanning">
-disable_ip_scanning</dt>
-<dd></dd></dl>
-<p>Determines whether IP scanning is disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="disable-vmware-scanning">
-<h3>disable_vmware_scanning</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.disable_vmware_scanning">
-disable_vmware_scanning</dt>
-<dd></dd></dl>
-<p>Determines whether VMWare scanning is disabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="discovery-task-oid">
-<h3>discovery_task_oid</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.discovery_task_oid">
-discovery_task_oid</dt>
-<dd></dd></dl>
-<p>The discovery task identifier.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The discovery_task_oid is part of the base object.</p>
-<p>The discovery_task_oid cannot be updated.</p>
-<p>discovery_task_oid cannot be written.</p>
-</section>
-<section id="member-name">
-<h3>member_name</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.member_name">
-member_name</dt>
-<dd></dd></dl>
-<p>The Grid member that runs the discovery.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The member_name is part of the base object.</p>
-</section>
-<section id="merge-data">
-<h3>merge_data</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.merge_data">
-merge_data</dt>
-<dd></dd></dl>
-<p>Determines whether to replace or merge new data with existing data.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="mode">
-<h3>mode</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.mode">
-mode</dt>
-<dd></dd></dl>
-<p>Network discovery scanning mode.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CSV</p></li>
-<li><p>FULL</p></li>
-<li><p>ICMP</p></li>
-<li><p>NETBIOS</p></li>
-<li><p>TCP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>FULL</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.network_view">
-network_view</dt>
-<dd></dd></dl>
-<p>Name of the network view in which target networks for network
-discovery reside.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="networks">
-<h3>networks</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.networks">
-networks</dt>
-<dd></dd></dl>
-<p>The list of the networks on which the network discovery will be
-invoked.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="#migrated-reference">network</a> object array.</p>
-<p>This field supports nested return fields as described <a href="../../../getting-started/overview/index.html">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ping-retries">
-<h3>ping_retries</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.ping_retries">
-ping_retries</dt>
-<dd></dd></dl>
-<p>The number of times to perfrom ping for ICMP and FULL modes.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>2</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="ping-timeout">
-<h3>ping_timeout</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.ping_timeout">
-ping_timeout</dt>
-<dd></dd></dl>
-<p>The ping timeout for ICMP and FULL modes.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>1000</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="scheduled-run">
-<h3>scheduled_run</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.scheduled_run">
-scheduled_run</dt>
-<dd></dd></dl>
-<p>The schedule setting for network discovery task.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">Schedule Setting</a> struct.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="state">
-<h3>state</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.state">
-state</dt>
-<dd></dd></dl>
-<p>The network discovery process state.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>COMPLETE</p></li>
-<li><p>END_PENDING</p></li>
-<li><p>ERROR</p></li>
-<li><p>PAUSED</p></li>
-<li><p>PAUSE_PENDING</p></li>
-<li><p>RUNNING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The state cannot be updated.</p>
-<p>state cannot be written.</p>
-</section>
-<section id="state-time">
-<h3>state_time</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.state_time">
-state_time</dt>
-<dd></dd></dl>
-<p>Time when the network discovery process state was last updated.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The state_time cannot be updated.</p>
-<p>state_time cannot be written.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.status">
-status</dt>
-<dd></dd></dl>
-<p>The network discovery process descriptive status.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status cannot be updated.</p>
-<p>status cannot be written.</p>
-</section>
-<section id="status-time">
-<h3>status_time</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.status_time">
-status_time</dt>
-<dd></dd></dl>
-<p>The time when the network discovery process status was last updated.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status_time cannot be updated.</p>
-<p>status_time cannot be written.</p>
-</section>
-<section id="tcp-ports">
-<h3>tcp_ports</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.tcp_ports">
-tcp_ports</dt>
-<dd></dd></dl>
-<p>The ports to scan for FULL and TCP modes.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">The network discovery TCP port</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>  [ {&#39;comment&#39;: &#39;ftp&#39;, &#39;number&#39;: 21},
-{&#39;comment&#39;: &#39;ssh&#39;, &#39;number&#39;: 22},
-{&#39;comment&#39;: &#39;telnet&#39;, &#39;number&#39;: 23},
-{&#39;comment&#39;: &#39;smtp&#39;, &#39;number&#39;: 25},
-{&#39;comment&#39;: &#39;finger&#39;, &#39;number&#39;: 79},
-{&#39;comment&#39;: &#39;http&#39;, &#39;number&#39;: 80},
-{&#39;comment&#39;: &#39;kerberos-sec&#39;, &#39;number&#39;: 88},
-{&#39;comment&#39;: &#39;pop3&#39;, &#39;number&#39;: 110},
-{&#39;comment&#39;: &#39;rpcbind&#39;, &#39;number&#39;: 111},
-{&#39;comment&#39;: &#39;auth&#39;, &#39;number&#39;: 113},
-{&#39;comment&#39;: &#39;msrpc&#39;, &#39;number&#39;: 135},
-{&#39;comment&#39;: &#39;netbios-ns&#39;, &#39;number&#39;: 137},
-{&#39;comment&#39;: &#39;netbios-dgm&#39;, &#39;number&#39;: 138},
-{&#39;comment&#39;: &#39;netbios-ssn&#39;, &#39;number&#39;: 139},
-{&#39;comment&#39;: &#39;imap&#39;, &#39;number&#39;: 143},
-{&#39;comment&#39;: &#39;https&#39;, &#39;number&#39;: 443},
-{&#39;comment&#39;: &#39;microsoft-ds&#39;, &#39;number&#39;: 445},
-{&#39;comment&#39;: &#39;login&#39;, &#39;number&#39;: 513},
-{&#39;comment&#39;: &#39;shell&#39;, &#39;number&#39;: 514},
-{&#39;comment&#39;: &#39;printer&#39;, &#39;number&#39;: 515},
-{&#39;comment&#39;: &#39;klogin&#39;, &#39;number&#39;: 543},
-{&#39;comment&#39;: &#39;kerberos&#39;, &#39;number&#39;: 750},
-{&#39;comment&#39;: &#39;kdm&#39;, &#39;number&#39;: 1024},
-{&#39;comment&#39;: &#39;NFS-or-IIS&#39;, &#39;number&#39;: 1025}]
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="tcp-scan-technique">
-<h3>tcp_scan_technique</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.tcp_scan_technique">
-tcp_scan_technique</dt>
-<dd></dd></dl>
-<p>The TCP scan techinque for FULL and TCP modes.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CONNECT</p></li>
-<li><p>SYN</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>SYN</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="v-network-view">
-<h3>v_network_view</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.v_network_view">
-v_network_view</dt>
-<dd></dd></dl>
-<p>Name of the network view in which target networks for VMWare
-scanning reside.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>The default network view</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="vservers">
-<h3>vservers</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.vservers">
-vservers</dt>
-<dd></dd></dl>
-<p>The list of VMware vSphere servers for VM discovery.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="../../structs/index.html">VMWare discovery server</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="warning">
-<h3>warning</h3>
-<dl class="wapi attribute">
-<dt id="discoverytask.warning">
-warning</dt>
-<dd></dd></dl>
-<p>The network discovery process warning.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The warning cannot be updated.</p>
-<p>warning cannot be written.</p>
-</section>
-</section>
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="network-discovery-control">
-<h3>network_discovery_control</h3>
+<a id="discoverytask-network-discovery-control"></a><h3>network_discovery_control</h3>
 <p>Use this method to apply a specific action to a network discovery
 process.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -823,7 +1813,6 @@ The network discovery action.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

@@ -8,19 +8,19 @@ sourcePath: "objects/dtc.topology.label.html"
 permalink: "/reference/objects/dtc-topology-label/index.html"
 ---
 
+<span id="module-dtc:topology:label"></span><span id="dtc-topology-label-dtc-topology-label-object"></span>
+
 ## Purpose
 
 This is the label of the field in the Topology database.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:topology:label` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:topology:label` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:topology:label` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,169 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:topology:label are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a DTC Topology Label object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Field of DTC Topology label</p></li>
+<li><p>Label of DTC Topology label</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:topology:label/ZG5zLm5ldHdvcmtfdmlldyQxMTk:CONTINENT/Africa</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`field`](#field-field) | String. Valid values are: CITY CONTINENT COUNTRY EA0 EA1 EA2 EA3 SUBDIVISION SUBNET | Optional/conditional | Yes | No | Yes |
+| [`label`](#field-label) | String. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-field">
+<span id="field"></span><span id="dtc-topology-label-field"></span><span id="dtc:topology:label.field"></span>
+
+<h3 id="field-field"><code>field</code></h3>
+
+<p>The name of the field in the Topology database the label was
+obtained from.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: CITY CONTINENT COUNTRY EA0 EA1 EA2 EA3 SUBDIVISION SUBNET |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The field is part of the base object.</p>
+<p>The field cannot be updated.</p>
+<p>field cannot be written.</p></div>
+
+#### field Examples
+
+<div class="field-examples" data-field-example="field-field">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:topology:label?field=%3Cfield%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology:label/<object-reference>",
+  "field": "<field>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-label">
+<span id="label"></span><span id="dtc-topology-label-label"></span><span id="dtc:topology:label.label"></span>
+
+<h3 id="field-label"><code>label</code></h3>
+
+<p>The DTC Topology label name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The label is part of the base object.</p>
+<p>The label cannot be updated.</p>
+<p>label cannot be written.</p></div>
+
+#### label Examples
+
+<div class="field-examples" data-field-example="field-label">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:topology:label?label=%3Clabel%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:topology:label/<object-reference>",
+  "label": "<label>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-110-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-110-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-110-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-110-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-110-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-110-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-110-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-110-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-155-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-155-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-155-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-155-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-155-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-155-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-155-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-155-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-110-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-curl-tab" data-language="curl">
+<div id="tabs-155-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +204,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology:label?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology:label?_return_fields=field%2Clabel&_max_results=25"
 ```
 
 </div>
-<div id="tabs-110-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-python-tab" data-language="python">
+<div id="tabs-155-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +219,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:topology:label"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "field,label", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +233,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-110-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-bash-tab" data-language="bash">
+<div id="tabs-155-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +246,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology:label?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:topology:label?_return_fields=field%2Clabel&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-110-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-110-powershell-tab" data-language="powershell">
+<div id="tabs-155-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-155-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +260,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:topology:label?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:topology:label?_return_fields=field%2Clabel&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +274,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:topology:label/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "field": "<field>"
   }
 ]
 ```
@@ -154,104 +313,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-topology-label-dtc-topology-label-object">
-
+<h1>dtc:topology:label : DTC Topology Label object.</h1>
 <p>This is the label of the field in the Topology database.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:topology:label are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of a DTC Topology Label object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Field of DTC Topology label</p></li>
-<li><p>Label of DTC Topology label</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:topology:label/ZG5zLm5ldHdvcmtfdmlldyQxMTk:CONTINENT/Africa</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>field, label</strong>.</p>
-<section id="field">
-<h3>field</h3>
-<dl class="wapi attribute">
-<dt id="dtc:topology:label.field">
-field</dt>
-<dd></dd></dl>
 
-<p>The name of the field in the Topology database the label was
-obtained from.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>CITY</p></li>
-<li><p>CONTINENT</p></li>
-<li><p>COUNTRY</p></li>
-<li><p>EA0</p></li>
-<li><p>EA1</p></li>
-<li><p>EA2</p></li>
-<li><p>EA3</p></li>
-<li><p>SUBDIVISION</p></li>
-<li><p>SUBNET</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The field is part of the base object.</p>
-<p>The field cannot be updated.</p>
-<p>field cannot be written.</p>
-</section>
-<section id="label">
-<h3>label</h3>
-<dl class="wapi attribute">
-<dt id="dtc:topology:label.label">
-label</dt>
-<dd></dd></dl>
 
-<p>The DTC Topology label name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The label is part of the base object.</p>
-<p>The label cannot be updated.</p>
-<p>label cannot be written.</p>
-</section>
-</section>
+
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -289,5 +359,4 @@ label</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

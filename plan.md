@@ -30,11 +30,13 @@
 
 - Treat `current/10.113.21.71/wapidoc/` as immutable input.
 - Convert core WAPI concepts from `index.html` into Markdown guides.
+- Split expanded core WAPI method and data-format parity content into dedicated `getting-started/methods.md` and `getting-started/data-formats.md` pages generated from `new/scripts/generate-content.mjs`.
 - Convert supplemental pages from `additional/*.html` into focused guides and appendices.
 - Generate a Markdown page for every object page in `objects/*.html`; all 282 object pages must be enriched.
 - Preserve existing object names and create readable URLs such as `reference/objects/record-a/`.
 - Preserve deep links by generating stable heading IDs and aliases where practical.
 - Preserve current object metadata while adding modern endpoint context, examples, error guidance, and security notes.
+- Extract normal fields, search-only fields, and delete arguments into structured field summaries/details while keeping legacy anchor aliases for migrated deep links.
 
 ## Content-Improvement Strategy
 
@@ -48,6 +50,7 @@
 - TLS verification is the default. Insecure TLS examples are allowed only in clearly labeled troubleshooting sections.
 - Object-reference handling should be explained wherever a GET result is used for PUT or DELETE.
 - Pagination, filtering, sorting, `_return_fields`, `_return_fields+`, `_max_results`, `_paging`, `_return_as_object`, and `_page_id` should be covered in common guides and cross-linked from object pages.
+- GET, POST, PUT, DELETE, function calls, schema fetching, inheritance fetching, `_return_type`, `_method`, XML format rules, use flags, backward compatibility, naming, and object-reference syntax should preserve legacy core semantics in modern guide pages.
 
 ## Live Validation Strategy
 
@@ -110,10 +113,25 @@
 - Check Markdown formatting.
 - Validate representative generated HTML.
 - Run accessibility smoke tests.
+- Run object parity checks that compare generated object pages against all legacy object pages for field anchors, field examples, legacy aliases, duplicate IDs, and operation semantics.
 - Verify code copy buttons, language tabs, search, theme toggle, and responsive layout.
 - Run a secret scan over source and generated output.
 - Confirm `git diff -- current/10.113.21.71/wapidoc` is empty.
 - Review final `git status --short --untracked-files=all`.
+
+## Content-Parity Status
+
+- Automated parity coverage is now part of `new/package.json` `npm run validate` and compares generated output against `current/10.113.21.71/wapidoc/`.
+- Core guide parity checks cover 28 required anchors and behavior phrases for overview, authentication, transport/TLS, methods, schema fetching, inheritance fetching, data formats, XML, errors, object references, extensible attributes, and sample paging, plus visible headings and Overview topic links for legacy introduction topics.
+- Supplemental parity checks cover 5 generated supplemental pages from legacy `additional/` content.
+- Struct parity checks cover 1903 legacy struct/member headings and anchors.
+- Object parity checks cover all 282 legacy object pages, including required create fields, field anchors, field examples, legacy object/field aliases, duplicate generated IDs, field metadata text, and operation restrictions.
+- Example pattern checks reject legacy sample credentials, unsafe `curl -k1` usage, hard-coded lab hosts in generated output, collection-targeted PUT/DELETE examples, and any generated object page missing cURL, Python, Bash, PowerShell, visible Examples/operation headings, or an on-page TOC container.
+- Generated non-standard object pages now include multi-language examples for request-object POST workflows, function-call-only objects, and `deleted_objects` retrieval through `db_objects`.
+- Generated object pages now preserve meaningful legacy body anchors, including module/object aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, and full WAPI definition aliases.
+- The sanitizer was corrected to avoid replacing the product/company name `Infoblox` with password placeholders while still removing credential contexts such as `admin:infoblox`, `admin:testpw`, and legacy password prose.
+- Latest completed checks: `npm run build`, `npm run validate`, `npm audit --audit-level high`, `git diff --check`, and `git diff --name-only -- current/10.113.21.71/wapidoc` all passed.
+- No separate `parity-report.md` is maintained; this section and `todo.md` are the source of truth for parity status.
 
 ## Risks, Assumptions, And Questions
 

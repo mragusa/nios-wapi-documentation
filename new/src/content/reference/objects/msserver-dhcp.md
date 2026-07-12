@@ -8,19 +8,23 @@ sourcePath: "objects/msserver.dhcp.html"
 permalink: "/reference/objects/msserver-dhcp/index.html"
 ---
 
+<span id="module-msserver:dhcp"></span><span id="msserver-dhcp-microsoft-server-dhcp-properties-object"></span>
+
 ## Purpose
 
 This object represents a subset of the Microsoft Server DHCP properties.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/msserver:dhcp` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/msserver:dhcp` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/msserver:dhcp` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/msserver:dhcp` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +36,1068 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to msserver:dhcp are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Microsoft Server DHCP properties object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The address of the Microsoft Server to which the DHCP properties apply.</p></li>
+</ul>
+</blockquote>
+<p>Example: msserver:dhcp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1.0.0.1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`address`](#field-address) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | No | No |
+| [`dhcp_utilization`](#field-dhcp-utilization) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`dhcp_utilization_status`](#field-dhcp-utilization-status) | String. Valid values are: FULL HIGH LOW NORMAL | Optional/conditional | Yes | No | No |
+| [`dynamic_hosts`](#field-dynamic-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`last_sync_ts`](#field-last-sync-ts) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`login_name`](#field-login-name) | String. | Optional/conditional | Yes | Yes | No |
+| [`login_password`](#field-login-password) | String. | Optional/conditional | No | Yes | No |
+| [`network_view`](#field-network-view) | String. | Optional/conditional | Yes | No | No |
+| [`next_sync_control`](#field-next-sync-control) | String. Valid values are: NONE START STOP | Optional/conditional | Yes | Yes | No |
+| [`read_only`](#field-read-only) | Bool. | Optional/conditional | Yes | No | No |
+| [`server_name`](#field-server-name) | String. | Optional/conditional | Yes | No | No |
+| [`static_hosts`](#field-static-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`status`](#field-status) | String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING | Optional/conditional | Yes | Yes | No |
+| [`status_detail`](#field-status-detail) | String. | Optional/conditional | Yes | No | No |
+| [`status_last_updated`](#field-status-last-updated) | Timestamp. | Optional/conditional | Yes | No | No |
+| [`supports_failover`](#field-supports-failover) | Bool. | Optional/conditional | Yes | No | No |
+| [`synchronization_interval`](#field-synchronization-interval) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
+| [`total_hosts`](#field-total-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`use_login`](#field-use-login) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`use_synchronization_interval`](#field-use-synchronization-interval) | Bool. | Optional/conditional | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="msserver-dhcp-address"></span><span id="msserver:dhcp.address"></span>
+
+<h3 id="field-address"><code>address</code></h3>
+
+<p>The address or FQDN of the DHCP Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+
+#### address Examples
+
+<div class="field-examples" data-field-example="field-address">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/msserver:dhcp?address=%3Caddress%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "address": "192.0.2.10"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="msserver-dhcp-comment"></span><span id="msserver:dhcp.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment from Microsoft Server</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dhcp-utilization">
+<span id="dhcp-utilization"></span><span id="msserver-dhcp-dhcp-utilization"></span><span id="msserver:dhcp.dhcp_utilization"></span>
+
+<h3 id="field-dhcp-utilization"><code>dhcp_utilization</code></h3>
+
+<p>The percentage of the total DHCP utilization of DHCP objects belonging
+to the DHCP Microsoft Server multiplied by 1000. This is the percentage
+of the total number of available IP addresses from all the DHCP objects
+belonging to the DHCP Microsoft Server versus the total number of all IP
+addresses in all of the DHCP objects on the DHCP Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dhcp_utilization cannot be updated.</p>
+<p>dhcp_utilization cannot be written.</p></div>
+
+#### dhcp_utilization Examples
+
+<div class="field-examples" data-field-example="field-dhcp-utilization">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "dhcp_utilization": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dhcp-utilization-status">
+<span id="dhcp-utilization-status"></span><span id="msserver-dhcp-dhcp-utilization-status"></span><span id="msserver:dhcp.dhcp_utilization_status"></span>
+
+<h3 id="field-dhcp-utilization-status"><code>dhcp_utilization_status</code></h3>
+
+<p>A string describing the utilization level of
+DHCP objects that belong to the DHCP Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FULL HIGH LOW NORMAL |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dhcp_utilization_status cannot be updated.</p>
+<p>dhcp_utilization_status cannot be written.</p></div>
+
+#### dhcp_utilization_status Examples
+
+<div class="field-examples" data-field-example="field-dhcp-utilization-status">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "dhcp_utilization_status": "<dhcp_utilization_status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-dynamic-hosts">
+<span id="dynamic-hosts"></span><span id="msserver-dhcp-dynamic-hosts"></span><span id="msserver:dhcp.dynamic_hosts"></span>
+
+<h3 id="field-dynamic-hosts"><code>dynamic_hosts</code></h3>
+
+<p>The total number of DHCP leases issued for the DHCP objects on the
+DHCP Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The dynamic_hosts cannot be updated.</p>
+<p>dynamic_hosts cannot be written.</p></div>
+
+#### dynamic_hosts Examples
+
+<div class="field-examples" data-field-example="field-dynamic-hosts">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "dynamic_hosts": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-sync-ts">
+<span id="last-sync-ts"></span><span id="msserver-dhcp-last-sync-ts"></span><span id="msserver:dhcp.last_sync_ts"></span>
+
+<h3 id="field-last-sync-ts"><code>last_sync_ts</code></h3>
+
+<p>Timestamp of the last synchronization attempt</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_sync_ts cannot be updated.</p>
+<p>last_sync_ts cannot be written.</p></div>
+
+#### last_sync_ts Examples
+
+<div class="field-examples" data-field-example="field-last-sync-ts">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "last_sync_ts": "<last_sync_ts>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-login-name">
+<span id="login-name"></span><span id="msserver-dhcp-login-name"></span><span id="msserver:dhcp.login_name"></span>
+
+<h3 id="field-login-name"><code>login_name</code></h3>
+
+<p>The login name of the DHCP Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>login_name is associated with the field <a href="/reference/objects/msserver-dhcp/#msserver-dhcp-use-login">use_login</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### login_name Examples
+
+<div class="field-examples" data-field-example="field-login-name">
+
+Request body example:
+
+```json
+{
+  "login_name": "<login_name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "login_name": "<login_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-login-password">
+<span id="login-password"></span><span id="msserver-dhcp-login-password"></span><span id="msserver:dhcp.login_password"></span>
+
+<h3 id="field-login-password"><code>login_password</code></h3>
+
+<p>The login password of the DHCP Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>login_password is associated with the field <a href="/reference/objects/msserver-dhcp/#msserver-dhcp-use-login">use_login</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p>
+<p>login_password is not readable.</p></div>
+
+#### login_password Examples
+
+<div class="field-examples" data-field-example="field-login-password">
+
+Request body example:
+
+```json
+{
+  "login_password": "<login_password>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="msserver-dhcp-network-view"></span><span id="msserver:dhcp.network_view"></span>
+
+<h3 id="field-network-view"><code>network_view</code></h3>
+
+<p>Network view to update</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+
+#### network_view Examples
+
+<div class="field-examples" data-field-example="field-network-view">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "network_view": "<network_view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-next-sync-control">
+<span id="next-sync-control"></span><span id="msserver-dhcp-next-sync-control"></span><span id="msserver:dhcp.next_sync_control"></span>
+
+<h3 id="field-next-sync-control"><code>next_sync_control</code></h3>
+
+<p>Defines what control to apply on the DHCP server</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: NONE START STOP |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### next_sync_control Examples
+
+<div class="field-examples" data-field-example="field-next-sync-control">
+
+Request body example:
+
+```json
+{
+  "next_sync_control": "<next_sync_control>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "next_sync_control": "<next_sync_control>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-read-only">
+<span id="read-only"></span><span id="msserver-dhcp-read-only"></span><span id="msserver:dhcp.read_only"></span>
+
+<h3 id="field-read-only"><code>read_only</code></h3>
+
+<p>Whether Microsoft server is read only</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The read_only cannot be updated.</p>
+<p>read_only cannot be written.</p></div>
+
+#### read_only Examples
+
+<div class="field-examples" data-field-example="field-read-only">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "read_only": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-server-name">
+<span id="server-name"></span><span id="msserver-dhcp-server-name"></span><span id="msserver:dhcp.server_name"></span>
+
+<h3 id="field-server-name"><code>server_name</code></h3>
+
+<p>Microsoft server address</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The server_name cannot be updated.</p>
+<p>server_name cannot be written.</p></div>
+
+#### server_name Examples
+
+<div class="field-examples" data-field-example="field-server-name">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "server_name": "<server_name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-static-hosts">
+<span id="static-hosts"></span><span id="msserver-dhcp-static-hosts"></span><span id="msserver:dhcp.static_hosts"></span>
+
+<h3 id="field-static-hosts"><code>static_hosts</code></h3>
+
+<p>The number of static DHCP addresses configured in DHCP objects that
+belong to the DHCP Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The static_hosts cannot be updated.</p>
+<p>static_hosts cannot be written.</p></div>
+
+#### static_hosts Examples
+
+<div class="field-examples" data-field-example="field-static-hosts">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "static_hosts": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="msserver-dhcp-status"></span><span id="msserver:dhcp.status"></span>
+
+<h3 id="field-status"><code>status</code></h3>
+
+<p>Status of the Microsoft DHCP Service</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | undefined |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>undefined</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### status Examples
+
+<div class="field-examples" data-field-example="field-status">
+
+Request body example:
+
+```json
+{
+  "status": "<status>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "status": "<status>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status-detail">
+<span id="status-detail"></span><span id="msserver-dhcp-status-detail"></span><span id="msserver:dhcp.status_detail"></span>
+
+<h3 id="field-status-detail"><code>status_detail</code></h3>
+
+<p>Detailed status of the DHCP status</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status_detail cannot be updated.</p>
+<p>status_detail cannot be written.</p></div>
+
+#### status_detail Examples
+
+<div class="field-examples" data-field-example="field-status-detail">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "status_detail": "<status_detail>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status-last-updated">
+<span id="status-last-updated"></span><span id="msserver-dhcp-status-last-updated"></span><span id="msserver:dhcp.status_last_updated"></span>
+
+<h3 id="field-status-last-updated"><code>status_last_updated</code></h3>
+
+<p>Timestamp of the last update</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The status_last_updated cannot be updated.</p>
+<p>status_last_updated cannot be written.</p></div>
+
+#### status_last_updated Examples
+
+<div class="field-examples" data-field-example="field-status-last-updated">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "status_last_updated": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-supports-failover">
+<span id="supports-failover"></span><span id="msserver-dhcp-supports-failover"></span><span id="msserver:dhcp.supports_failover"></span>
+
+<h3 id="field-supports-failover"><code>supports_failover</code></h3>
+
+<p>Flag indicating if the DHCP supports Failover</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The supports_failover cannot be updated.</p>
+<p>supports_failover cannot be written.</p></div>
+
+#### supports_failover Examples
+
+<div class="field-examples" data-field-example="field-supports-failover">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "supports_failover": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-synchronization-interval">
+<span id="synchronization-interval"></span><span id="msserver-dhcp-synchronization-interval"></span><span id="msserver:dhcp.synchronization_interval"></span>
+
+<h3 id="field-synchronization-interval"><code>synchronization_interval</code></h3>
+
+<p>The minimum number of minutes between two synchronizations.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | 2 |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>2</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>synchronization_interval is associated with the field <a href="/reference/objects/msserver-dhcp/#msserver-dhcp-use-synchronization-interval">use_synchronization_interval</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### synchronization_interval Examples
+
+<div class="field-examples" data-field-example="field-synchronization-interval">
+
+Request body example:
+
+```json
+{
+  "synchronization_interval": 10
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "synchronization_interval": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-total-hosts">
+<span id="total-hosts"></span><span id="msserver-dhcp-total-hosts"></span><span id="msserver:dhcp.total_hosts"></span>
+
+<h3 id="field-total-hosts"><code>total_hosts</code></h3>
+
+<p>The total number of DHCP addresses configured in DHCP objects that
+belong to the DHCP Microsoft Server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The total_hosts cannot be updated.</p>
+<p>total_hosts cannot be written.</p></div>
+
+#### total_hosts Examples
+
+<div class="field-examples" data-field-example="field-total-hosts">
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "total_hosts": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-login">
+<span id="use-login"></span><span id="msserver-dhcp-use-login"></span><span id="msserver:dhcp.use_login"></span>
+
+<h3 id="field-use-login"><code>use_login</code></h3>
+
+<p>Use flag for: login_name
+, login_password</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_login Examples
+
+<div class="field-examples" data-field-example="field-use-login">
+
+Request body example:
+
+```json
+{
+  "use_login": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "use_login": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-synchronization-interval">
+<span id="use-synchronization-interval"></span><span id="msserver-dhcp-use-synchronization-interval"></span><span id="msserver:dhcp.use_synchronization_interval"></span>
+
+<h3 id="field-use-synchronization-interval"><code>use_synchronization_interval</code></h3>
+
+<p>Use flag for: synchronization_interval</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_synchronization_interval Examples
+
+<div class="field-examples" data-field-example="field-use-synchronization-interval">
+
+Request body example:
+
+```json
+{
+  "use_synchronization_interval": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "msserver:dhcp/<object-reference>",
+  "use_synchronization_interval": true
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-227-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-227-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-227-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-227-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-227-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-227-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-227-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-227-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-324-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-324-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-324-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-324-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-324-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-324-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-324-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-324-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-227-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-curl-tab" data-language="curl">
+<div id="tabs-324-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +1107,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/msserver:dhcp?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/msserver:dhcp?_return_fields=address&_max_results=25"
 ```
 
 </div>
-<div id="tabs-227-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-python-tab" data-language="python">
+<div id="tabs-324-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +1122,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/msserver:dhcp"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "address", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +1136,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-227-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-bash-tab" data-language="bash">
+<div id="tabs-324-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +1149,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/msserver:dhcp?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/msserver:dhcp?_return_fields=address&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-227-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-powershell-tab" data-language="powershell">
+<div id="tabs-324-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +1163,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/msserver:dhcp?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/msserver:dhcp?_return_fields=address&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,16 +1177,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-228-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-228-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-228-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-228-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-228-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-228-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-228-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-228-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-325-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-325-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-325-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-325-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-325-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-325-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-325-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-325-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-228-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-curl-tab" data-language="curl">
+<div id="tabs-325-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +1199,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-228-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-python-tab" data-language="python">
+<div id="tabs-325-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-python-tab" data-language="python">
 
 ```python
 import os
@@ -162,7 +1218,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-228-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-bash-tab" data-language="bash">
+<div id="tabs-325-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -179,7 +1235,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-228-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-powershell-tab" data-language="powershell">
+<div id="tabs-325-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -196,15 +1252,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-326-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-326-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-326-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-326-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-326-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-326-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-326-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-326-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-326-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "login_name": "<login_name>",   "login_password": "<login_password>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-326-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "login_name": "<login_name>",
+  "login_password": "<login_password>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-326-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "login_name": "<login_name>",   "login_password": "<login_password>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-326-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "login_name": "<login_name>",
+  "login_password": "<login_password>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "msserver:dhcp/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "address": "192.0.2.10"
   }
 ]
 ```
@@ -225,419 +1353,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="msserver-dhcp-microsoft-server-dhcp-properties-object">
-
+<h1>msserver:dhcp : Microsoft Server DHCP properties object.</h1>
 <p>This object represents a subset of the Microsoft Server DHCP properties.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to msserver:dhcp are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a Microsoft Server DHCP properties object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The address of the Microsoft Server to which the DHCP properties apply.</p></li>
-</ul>
-</blockquote>
-<p>Example: msserver:dhcp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1.0.0.1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>address</strong>.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.address">
-address</dt>
-<dd></dd></dl>
 
-<p>The address or FQDN of the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The address is part of the base object.</p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment from Microsoft Server</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The comment cannot be updated.</p>
-<p>comment cannot be written.</p>
-</section>
-<section id="dhcp-utilization">
-<h3>dhcp_utilization</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.dhcp_utilization">
-dhcp_utilization</dt>
-<dd></dd></dl>
 
-<p>The percentage of the total DHCP utilization of DHCP objects belonging
-to the DHCP Microsoft Server multiplied by 1000. This is the percentage
-of the total number of available IP addresses from all the DHCP objects
-belonging to the DHCP Microsoft Server versus the total number of all IP
-addresses in all of the DHCP objects on the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dhcp_utilization cannot be updated.</p>
-<p>dhcp_utilization cannot be written.</p>
-</section>
-<section id="dhcp-utilization-status">
-<h3>dhcp_utilization_status</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.dhcp_utilization_status">
-dhcp_utilization_status</dt>
-<dd></dd></dl>
-
-<p>A string describing the utilization level of
-DHCP objects that belong to the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FULL</p></li>
-<li><p>HIGH</p></li>
-<li><p>LOW</p></li>
-<li><p>NORMAL</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dhcp_utilization_status cannot be updated.</p>
-<p>dhcp_utilization_status cannot be written.</p>
-</section>
-<section id="dynamic-hosts">
-<h3>dynamic_hosts</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.dynamic_hosts">
-dynamic_hosts</dt>
-<dd></dd></dl>
-
-<p>The total number of DHCP leases issued for the DHCP objects on the
-DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dynamic_hosts cannot be updated.</p>
-<p>dynamic_hosts cannot be written.</p>
-</section>
-<section id="last-sync-ts">
-<h3>last_sync_ts</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.last_sync_ts">
-last_sync_ts</dt>
-<dd></dd></dl>
-
-<p>Timestamp of the last synchronization attempt</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_sync_ts cannot be updated.</p>
-<p>last_sync_ts cannot be written.</p>
-</section>
-<section id="login-name">
-<h3>login_name</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.login_name">
-login_name</dt>
-<dd></dd></dl>
-
-<p>The login name of the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>login_name is associated with the field <a href="#legacy-link">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="login-password">
-<h3>login_password</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.login_password">
-login_password</dt>
-<dd></dd></dl>
-
-<p>The login password of the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>login_password is associated with the field <a href="#legacy-link">use_login</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-<p>login_password is not readable.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.network_view">
-network_view</dt>
-<dd></dd></dl>
-
-<p>Network view to update</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The network_view cannot be updated.</p>
-<p>network_view cannot be written.</p>
-</section>
-<section id="next-sync-control">
-<h3>next_sync_control</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.next_sync_control">
-next_sync_control</dt>
-<dd></dd></dl>
-
-<p>Defines what control to apply on the DHCP server</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NONE</p></li>
-<li><p>START</p></li>
-<li><p>STOP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="read-only">
-<h3>read_only</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.read_only">
-read_only</dt>
-<dd></dd></dl>
-
-<p>Whether Microsoft server is read only</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The read_only cannot be updated.</p>
-<p>read_only cannot be written.</p>
-</section>
-<section id="server-name">
-<h3>server_name</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.server_name">
-server_name</dt>
-<dd></dd></dl>
-
-<p>Microsoft server address</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The server_name cannot be updated.</p>
-<p>server_name cannot be written.</p>
-</section>
-<section id="static-hosts">
-<h3>static_hosts</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.static_hosts">
-static_hosts</dt>
-<dd></dd></dl>
-
-<p>The number of static DHCP addresses configured in DHCP objects that
-belong to the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The static_hosts cannot be updated.</p>
-<p>static_hosts cannot be written.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.status">
-status</dt>
-<dd></dd></dl>
-
-<p>Status of the Microsoft DHCP Service</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FAILED</p></li>
-<li><p>INACTIVE</p></li>
-<li><p>OFFLINE</p></li>
-<li><p>UNKNOWN</p></li>
-<li><p>WARNING</p></li>
-<li><p>WORKING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="status-detail">
-<h3>status_detail</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.status_detail">
-status_detail</dt>
-<dd></dd></dl>
-
-<p>Detailed status of the DHCP status</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status_detail cannot be updated.</p>
-<p>status_detail cannot be written.</p>
-</section>
-<section id="status-last-updated">
-<h3>status_last_updated</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.status_last_updated">
-status_last_updated</dt>
-<dd></dd></dl>
-
-<p>Timestamp of the last update</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status_last_updated cannot be updated.</p>
-<p>status_last_updated cannot be written.</p>
-</section>
-<section id="supports-failover">
-<h3>supports_failover</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.supports_failover">
-supports_failover</dt>
-<dd></dd></dl>
-
-<p>Flag indicating if the DHCP supports Failover</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The supports_failover cannot be updated.</p>
-<p>supports_failover cannot be written.</p>
-</section>
-<section id="synchronization-interval">
-<h3>synchronization_interval</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.synchronization_interval">
-synchronization_interval</dt>
-<dd></dd></dl>
-
-<p>The minimum number of minutes between two synchronizations.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>2</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>synchronization_interval is associated with the field <a href="#legacy-link">use_synchronization_interval</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="total-hosts">
-<h3>total_hosts</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.total_hosts">
-total_hosts</dt>
-<dd></dd></dl>
-
-<p>The total number of DHCP addresses configured in DHCP objects that
-belong to the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The total_hosts cannot be updated.</p>
-<p>total_hosts cannot be written.</p>
-</section>
-<section id="use-login">
-<h3>use_login</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.use_login">
-use_login</dt>
-<dd></dd></dl>
-
-<p>Use flag for: login_name
-, login_password</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-synchronization-interval">
-<h3>use_synchronization_interval</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.use_synchronization_interval">
-use_synchronization_interval</dt>
-<dd></dd></dl>
-
-<p>Use flag for: synchronization_interval</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -808,5 +1532,4 @@ use_synchronization_interval</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

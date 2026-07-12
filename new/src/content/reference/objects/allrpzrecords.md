@@ -8,19 +8,19 @@ sourcePath: "objects/allrpzrecords.html"
 permalink: "/reference/objects/allrpzrecords/index.html"
 ---
 
+<span id="module-allrpzrecords"></span><span id="allrpzrecords-dns-all-rpz-records-object"></span>
+
 ## Purpose
 
 A synthetic object used to return record object types that belong to a Response Policy Zone.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/allrpzrecords` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/allrpzrecords` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/allrpzrecords` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +32,659 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to allrpzrecords are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the allrpzrecords object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the record associated with the allrpzrecords object.</p></li>
+</ul>
+</blockquote>
+<p>Example: allrpzrecords/ZG5zLm5ldHdvcmtfdmlldyQxMTk/default:</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`alert_type`](#field-alert-type) | String. Valid values are: DOMAIN_MATCH INFECTION_MATCH MALWARE_CALLBACK MALWARE_OBJECT WEB_INFECTION | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | No | No |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | No | No |
+| [`expiration_time`](#field-expiration-time) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`last_updated`](#field-last-updated) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`record`](#field-record) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
+| [`rpz_rule`](#field-rpz-rule) | String. Valid values are: BlockNoDataClientIpaddr BlockNoDataDomain BlockNoDataIpaddr BlockNxdomainClientIpaddr BlockNxdomainDomain BlockNxdomainIpaddr PassthruClientIpaddr PassthruDomain PassthruIpaddr SubstituteAAAARecord SubstituteARecord SubstituteCName SubstituteClientIPAddressCname SubstituteHTTPSRecord SubstituteIPAddressCname SubstituteIPv4AddressRecord SubstituteIPv6AddressRecord SubstituteMXRecord SubstituteNAPTRRecord SubstitutePTRRecord SubstituteSRVRecord SubstituteSVCBRecord SubstituteTXTRecord | Optional/conditional | Yes | No | Yes |
+| [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | No | No |
+| [`type`](#field-type) | String. Valid values are: record:rpz:a record:rpz:a:ipaddress record:rpz:aaaa record:rpz:aaaa:ipaddress record:rpz:cname record:rpz:cname:clientipaddress record:rpz:cname:ipaddress record:rpz:cname:ipaddressdn record:rpz:https record:rpz:mx record:rpz:naptr record:rpz:ptr record:rpz:srv record:rpz:svcb record:rpz:txt | Optional/conditional | Yes | No | Yes |
+| [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+| [`zone`](#field-zone) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-alert-type">
+<span id="alert-type"></span><span id="allrpzrecords-alert-type"></span><span id="allrpzrecords.alert_type"></span>
+
+<h3 id="field-alert-type"><code>alert_type</code></h3>
+
+<p>The alert type of the record associated with the allrpzrecords object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DOMAIN_MATCH INFECTION_MATCH MALWARE_CALLBACK MALWARE_OBJECT WEB_INFECTION |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The alert_type cannot be updated.</p>
+<p>alert_type cannot be written.</p></div>
+
+#### alert_type Examples
+
+<div class="field-examples" data-field-example="field-alert-type">
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "alert_type": "<alert_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="allrpzrecords-comment"></span><span id="allrpzrecords.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The descriptive comment of the record associated with the allrpzrecords
+object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="allrpzrecords-disable"></span><span id="allrpzrecords.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>The disable flag of the record associated with the allrpzrecords object
+(if present).</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The disable cannot be updated.</p>
+<p>disable cannot be written.</p></div>
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-expiration-time">
+<span id="expiration-time"></span><span id="allrpzrecords-expiration-time"></span><span id="allrpzrecords.expiration_time"></span>
+
+<h3 id="field-expiration-time"><code>expiration_time</code></h3>
+
+<p>The expiration time of the record associated with the allrpzrecords
+object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The expiration_time cannot be updated.</p>
+<p>expiration_time cannot be written.</p></div>
+
+#### expiration_time Examples
+
+<div class="field-examples" data-field-example="field-expiration-time">
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "expiration_time": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-last-updated">
+<span id="last-updated"></span><span id="allrpzrecords-last-updated"></span><span id="allrpzrecords.last_updated"></span>
+
+<h3 id="field-last-updated"><code>last_updated</code></h3>
+
+<p>The time when the record associated with the allrpzrecords object
+was last updated.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The last_updated cannot be updated.</p>
+<p>last_updated cannot be written.</p></div>
+
+#### last_updated Examples
+
+<div class="field-examples" data-field-example="field-last-updated">
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "last_updated": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="allrpzrecords-name"></span><span id="allrpzrecords.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the record associated with the allrpzrecords object.
+Note that this value might be different than the value of the name
+field for the associated record.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p>
+<p>The name cannot be updated.</p>
+<p>name cannot be written.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/allrpzrecords?name=%3Cname%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-record">
+<span id="record"></span><span id="allrpzrecords-record"></span><span id="allrpzrecords.record"></span>
+
+<h3 id="field-record"><code>record</code></h3>
+
+<p>The record object associated with the allrpzrecords object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The record cannot be updated.</p>
+<p>record cannot be written.</p></div>
+
+#### record Examples
+
+<div class="field-examples" data-field-example="field-record">
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "record": "<record>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-rpz-rule">
+<span id="rpz-rule"></span><span id="allrpzrecords-rpz-rule"></span><span id="allrpzrecords.rpz_rule"></span>
+
+<h3 id="field-rpz-rule"><code>rpz_rule</code></h3>
+
+<p>The RPZ rule type of the record associated with the allrpzrecrods
+object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: BlockNoDataClientIpaddr BlockNoDataDomain BlockNoDataIpaddr BlockNxdomainClientIpaddr BlockNxdomainDomain BlockNxdomainIpaddr PassthruClientIpaddr PassthruDomain PassthruIpaddr SubstituteAAAARecord SubstituteARecord SubstituteCName SubstituteClientIPAddressCname SubstituteHTTPSRecord SubstituteIPAddressCname SubstituteIPv4AddressRecord SubstituteIPv6AddressRecord SubstituteMXRecord SubstituteNAPTRRecord SubstitutePTRRecord SubstituteSRVRecord SubstituteSVCBRecord SubstituteTXTRecord |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The rpz_rule cannot be updated.</p>
+<p>rpz_rule cannot be written.</p></div>
+
+#### rpz_rule Examples
+
+<div class="field-examples" data-field-example="field-rpz-rule">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/allrpzrecords?rpz_rule=%3Crpz_rule%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "rpz_rule": "<rpz_rule>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-ttl">
+<span id="ttl"></span><span id="allrpzrecords-ttl"></span><span id="allrpzrecords.ttl"></span>
+
+<h3 id="field-ttl"><code>ttl</code></h3>
+
+<p>The TTL value of the record associated with the allrpzrecords object
+(if present).</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Unsigned integer. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The ttl cannot be updated.</p>
+<p>ttl cannot be written.</p></div>
+
+#### ttl Examples
+
+<div class="field-examples" data-field-example="field-ttl">
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "ttl": 10
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-type">
+<span id="type"></span><span id="allrpzrecords-type"></span><span id="allrpzrecords.type"></span>
+
+<h3 id="field-type"><code>type</code></h3>
+
+<p>The type of record associated with the allrpzrecords object.
+This is a descriptive string that identifies the record to which
+this allrpzrecords object refers.
+(Examples: ‘record:rpz:a’, ‘record:rpz:mx’, etc.)</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: record:rpz:a record:rpz:a:ipaddress record:rpz:aaaa record:rpz:aaaa:ipaddress record:rpz:cname record:rpz:cname:clientipaddress record:rpz:cname:ipaddress record:rpz:cname:ipaddressdn record:rpz:https record:rpz:mx record:rpz:naptr record:rpz:ptr record:rpz:srv record:rpz:svcb record:rpz:txt |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The type is part of the base object.</p>
+<p>The type cannot be updated.</p>
+<p>type cannot be written.</p></div>
+
+#### type Examples
+
+<div class="field-examples" data-field-example="field-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/allrpzrecords?type=%3Ctype%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "type": "<type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-view">
+<span id="view"></span><span id="allrpzrecords-view"></span><span id="allrpzrecords.view"></span>
+
+<h3 id="field-view"><code>view</code></h3>
+
+<p>The DNS view name of the record associated with the allrpzrecords
+object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The view is part of the base object.</p>
+<p>The view cannot be updated.</p>
+<p>view cannot be written.</p></div>
+
+#### view Examples
+
+<div class="field-examples" data-field-example="field-view">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/allrpzrecords?view=%3Cview%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "view": "<view>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-zone">
+<span id="zone"></span><span id="allrpzrecords-zone"></span><span id="allrpzrecords.zone"></span>
+
+<h3 id="field-zone"><code>zone</code></h3>
+
+<p>The Response Policy Zone name of the record associated with the
+allrpzrecords object.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The zone is part of the base object.</p>
+<p>The zone cannot be updated.</p>
+<p>zone cannot be written.</p></div>
+
+#### zone Examples
+
+<div class="field-examples" data-field-example="field-zone">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/allrpzrecords?zone=%3Czone%3E
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "allrpzrecords/<object-reference>",
+  "zone": "<zone>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-17-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-17-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-17-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-17-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-17-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-17-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-17-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-17-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-21-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-21-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-21-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-21-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-21-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-21-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-21-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-21-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-17-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-curl-tab" data-language="curl">
+<div id="tabs-21-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +694,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/allrpzrecords?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/allrpzrecords?_return_fields=comment%2Cname%2Ctype%2Cview&_max_results=25"
 ```
 
 </div>
-<div id="tabs-17-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-python-tab" data-language="python">
+<div id="tabs-21-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +709,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/allrpzrecords"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name,type,view", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +723,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-17-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-bash-tab" data-language="bash">
+<div id="tabs-21-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +736,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/allrpzrecords?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/allrpzrecords?_return_fields=comment%2Cname%2Ctype%2Cview&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-17-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-17-powershell-tab" data-language="powershell">
+<div id="tabs-21-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-21-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +750,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/allrpzrecords?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/allrpzrecords?_return_fields=comment%2Cname%2Ctype%2Cview&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +764,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "allrpzrecords/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "alert_type": "<alert_type>"
   }
 ]
 ```
@@ -154,335 +803,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="allrpzrecords-dns-all-rpz-records-object">
-
+<h1>allrpzrecords : DNS All RPZ Records object.</h1>
 <p>A synthetic object used to return record object types that belong to a
 Response Policy Zone.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to allrpzrecords are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the allrpzrecords object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of the record associated with the allrpzrecords object.</p></li>
-</ul>
-</blockquote>
-<p>Example: allrpzrecords/ZG5zLm5ldHdvcmtfdmlldyQxMTk/default:</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name, type, view, zone</strong>.</p>
-<section id="alert-type">
-<h3>alert_type</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.alert_type">
-alert_type</dt>
-<dd></dd></dl>
 
-<p>The alert type of the record associated with the allrpzrecords object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DOMAIN_MATCH</p></li>
-<li><p>INFECTION_MATCH</p></li>
-<li><p>MALWARE_CALLBACK</p></li>
-<li><p>MALWARE_OBJECT</p></li>
-<li><p>WEB_INFECTION</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The alert_type cannot be updated.</p>
-<p>alert_type cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The descriptive comment of the record associated with the allrpzrecords
-object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-<p>The comment cannot be updated.</p>
-<p>comment cannot be written.</p>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>The disable flag of the record associated with the allrpzrecords object
-(if present).</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The disable cannot be updated.</p>
-<p>disable cannot be written.</p>
-</section>
-<section id="expiration-time">
-<h3>expiration_time</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.expiration_time">
-expiration_time</dt>
-<dd></dd></dl>
-
-<p>The expiration time of the record associated with the allrpzrecords
-object.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The expiration_time cannot be updated.</p>
-<p>expiration_time cannot be written.</p>
-</section>
-<section id="last-updated">
-<h3>last_updated</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.last_updated">
-last_updated</dt>
-<dd></dd></dl>
-
-<p>The time when the record associated with the allrpzrecords object
-was last updated.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_updated cannot be updated.</p>
-<p>last_updated cannot be written.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of the record associated with the allrpzrecords object.
-Note that this value might be different than the value of the name
-field for the associated record.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-<p>The name cannot be updated.</p>
-<p>name cannot be written.</p>
-</section>
-<section id="record">
-<h3>record</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.record">
-record</dt>
-<dd></dd></dl>
-
-<p>The record object associated with the allrpzrecords object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The record cannot be updated.</p>
-<p>record cannot be written.</p>
-</section>
-<section id="rpz-rule">
-<h3>rpz_rule</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.rpz_rule">
-rpz_rule</dt>
-<dd></dd></dl>
-
-<p>The RPZ rule type of the record associated with the allrpzrecrods
-object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>BlockNoDataClientIpaddr</p></li>
-<li><p>BlockNoDataDomain</p></li>
-<li><p>BlockNoDataIpaddr</p></li>
-<li><p>BlockNxdomainClientIpaddr</p></li>
-<li><p>BlockNxdomainDomain</p></li>
-<li><p>BlockNxdomainIpaddr</p></li>
-<li><p>PassthruClientIpaddr</p></li>
-<li><p>PassthruDomain</p></li>
-<li><p>PassthruIpaddr</p></li>
-<li><p>SubstituteAAAARecord</p></li>
-<li><p>SubstituteARecord</p></li>
-<li><p>SubstituteCName</p></li>
-<li><p>SubstituteClientIPAddressCname</p></li>
-<li><p>SubstituteHTTPSRecord</p></li>
-<li><p>SubstituteIPAddressCname</p></li>
-<li><p>SubstituteIPv4AddressRecord</p></li>
-<li><p>SubstituteIPv6AddressRecord</p></li>
-<li><p>SubstituteMXRecord</p></li>
-<li><p>SubstituteNAPTRRecord</p></li>
-<li><p>SubstitutePTRRecord</p></li>
-<li><p>SubstituteSRVRecord</p></li>
-<li><p>SubstituteSVCBRecord</p></li>
-<li><p>SubstituteTXTRecord</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The rpz_rule cannot be updated.</p>
-<p>rpz_rule cannot be written.</p>
-</section>
-<section id="ttl">
-<h3>ttl</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.ttl">
-ttl</dt>
-<dd></dd></dl>
-
-<p>The TTL value of the record associated with the allrpzrecords object
-(if present).</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The ttl cannot be updated.</p>
-<p>ttl cannot be written.</p>
-</section>
-<section id="type">
-<h3>type</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.type">
-type</dt>
-<dd></dd></dl>
-
-<p>The type of record associated with the allrpzrecords object.
-This is a descriptive string that identifies the record to which
-this allrpzrecords object refers.
-(Examples: ‘record:rpz:a’, ‘record:rpz:mx’, etc.)</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>record:rpz:a</p></li>
-<li><p>record:rpz:a:ipaddress</p></li>
-<li><p>record:rpz:aaaa</p></li>
-<li><p>record:rpz:aaaa:ipaddress</p></li>
-<li><p>record:rpz:cname</p></li>
-<li><p>record:rpz:cname:clientipaddress</p></li>
-<li><p>record:rpz:cname:ipaddress</p></li>
-<li><p>record:rpz:cname:ipaddressdn</p></li>
-<li><p>record:rpz:https</p></li>
-<li><p>record:rpz:mx</p></li>
-<li><p>record:rpz:naptr</p></li>
-<li><p>record:rpz:ptr</p></li>
-<li><p>record:rpz:srv</p></li>
-<li><p>record:rpz:svcb</p></li>
-<li><p>record:rpz:txt</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The type is part of the base object.</p>
-<p>The type cannot be updated.</p>
-<p>type cannot be written.</p>
-</section>
-<section id="view">
-<h3>view</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.view">
-view</dt>
-<dd></dd></dl>
-
-<p>The DNS view name of the record associated with the allrpzrecords
-object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The view is part of the base object.</p>
-<p>The view cannot be updated.</p>
-<p>view cannot be written.</p>
-</section>
-<section id="zone">
-<h3>zone</h3>
-<dl class="wapi attribute">
-<dt id="allrpzrecords.zone">
-zone</dt>
-<dd></dd></dl>
-
-<p>The Response Policy Zone name of the record associated with the
-allrpzrecords object.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The zone is part of the base object.</p>
-<p>The zone cannot be updated.</p>
-<p>zone cannot be written.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -590,5 +920,4 @@ allrpzrecords object.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

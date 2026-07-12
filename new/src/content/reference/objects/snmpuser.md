@@ -8,19 +8,23 @@ sourcePath: "objects/snmpuser.html"
 permalink: "/reference/objects/snmpuser/index.html"
 ---
 
+<span id="module-snmpuser"></span><span id="snmpuser-snmp-user-object"></span>
+
 ## Purpose
 
 This object contains information related to SNMPv3 users.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/snmpuser` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/snmpuser` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/snmpuser` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/snmpuser` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -36,16 +40,481 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `privacy_password`
 - `privacy_protocol`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to snmpuser are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`authentication_password`](#field-authentication-password) | String. | Required | No | Yes | No |
+| [`authentication_protocol`](#field-authentication-protocol) | String. Valid values are: MD5 NONE SHA | Required | Yes | Yes | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`privacy_password`](#field-privacy-password) | String. | Required | No | Yes | No |
+| [`privacy_protocol`](#field-privacy-protocol) | String. Valid values are: AES DES NONE | Required | Yes | Yes | No |
+
+<section class="field-detail" aria-labelledby="field-authentication-password">
+<span id="authentication-password"></span><span id="snmpuser-authentication-password"></span><span id="snmpuser.authentication_password"></span>
+
+<h3 id="field-authentication-password"><code>authentication_password</code></h3>
+
+<p>Determines an authentication password for the user.
+This is a write-only attribute.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>Password for Authentication is required when Authentication protocol is set.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>authentication_password is not readable.</p></div>
+
+#### authentication_password Examples
+
+<div class="field-examples" data-field-example="field-authentication-password">
+
+Request body example:
+
+```json
+{
+  "authentication_password": "<authentication_password>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-authentication-protocol">
+<span id="authentication-protocol"></span><span id="snmpuser-authentication-protocol"></span><span id="snmpuser.authentication_protocol"></span>
+
+<h3 id="field-authentication-protocol"><code>authentication_protocol</code></h3>
+
+<p>The authentication protocol to be used for this user.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: MD5 NONE SHA |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### authentication_protocol Examples
+
+<div class="field-examples" data-field-example="field-authentication-protocol">
+
+Request body example:
+
+```json
+{
+  "authentication_protocol": "<authentication_protocol>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "snmpuser/<object-reference>",
+  "authentication_protocol": "<authentication_protocol>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="snmpuser-comment"></span><span id="snmpuser.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>A descriptive comment for the SNMPv3 User.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/snmpuser?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "snmpuser/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="snmpuser-disable"></span><span id="snmpuser.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines if SNMPv3 user is disabled or not.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "snmpuser/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="snmpuser-extattrs"></span><span id="snmpuser.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/snmpuser?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "snmpuser/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="snmpuser-name"></span><span id="snmpuser.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The name of the user.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/snmpuser?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "snmpuser/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-privacy-password">
+<span id="privacy-password"></span><span id="snmpuser-privacy-password"></span><span id="snmpuser.privacy_password"></span>
+
+<h3 id="field-privacy-password"><code>privacy_password</code></h3>
+
+<p>Determines a password for the privacy protocol.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | No |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>Password for Privacy is required when Privacy protocol is set.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>privacy_password is not readable.</p></div>
+
+#### privacy_password Examples
+
+<div class="field-examples" data-field-example="field-privacy-password">
+
+Request body example:
+
+```json
+{
+  "privacy_password": "<privacy_password>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-privacy-protocol">
+<span id="privacy-protocol"></span><span id="snmpuser-privacy-protocol"></span><span id="snmpuser.privacy_protocol"></span>
+
+<h3 id="field-privacy-protocol"><code>privacy_protocol</code></h3>
+
+<p>The privacy protocol to be used for this user.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: AES DES NONE |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### privacy_protocol Examples
+
+<div class="field-examples" data-field-example="field-privacy-protocol">
+
+Request body example:
+
+```json
+{
+  "privacy_protocol": "<privacy_protocol>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "snmpuser/<object-reference>",
+  "privacy_protocol": "<privacy_protocol>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-402-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-402-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-402-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-402-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-402-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-402-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-402-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-402-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-582-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-582-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-582-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-582-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-582-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-582-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-582-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-582-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-402-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-curl-tab" data-language="curl">
+<div id="tabs-582-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-582-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -55,11 +524,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/snmpuser?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/snmpuser?_return_fields=comment%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-402-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-python-tab" data-language="python">
+<div id="tabs-582-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-582-python-tab" data-language="python">
 
 ```python
 import os
@@ -70,7 +539,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/snmpuser"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -84,7 +553,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-402-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-bash-tab" data-language="bash">
+<div id="tabs-582-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-582-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -97,13 +566,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/snmpuser?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/snmpuser?_return_fields=comment%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-402-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-powershell-tab" data-language="powershell">
+<div id="tabs-582-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-582-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -111,7 +580,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/snmpuser?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/snmpuser?_return_fields=comment%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -125,16 +594,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-403-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-403-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-403-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-403-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-403-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-403-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-403-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-403-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-583-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-583-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-583-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-583-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-583-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-583-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-583-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-583-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-403-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-curl-tab" data-language="curl">
+<div id="tabs-583-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-583-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -147,7 +616,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-403-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-python-tab" data-language="python">
+<div id="tabs-583-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-583-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +641,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-403-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-bash-tab" data-language="bash">
+<div id="tabs-583-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-583-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +658,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-403-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-powershell-tab" data-language="powershell">
+<div id="tabs-583-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-583-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -212,15 +681,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-584-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-584-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-584-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-584-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-584-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-584-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-584-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-584-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-584-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-584-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "authentication_password": "<authentication_password>",   "authentication_protocol": "<authentication_protocol>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-584-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-584-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "authentication_password": "<authentication_password>",
+  "authentication_protocol": "<authentication_protocol>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-584-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-584-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "authentication_password": "<authentication_password>",   "authentication_protocol": "<authentication_protocol>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-584-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-584-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "authentication_password": "<authentication_password>",
+  "authentication_protocol": "<authentication_protocol>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "snmpuser/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "authentication_protocol": "<authentication_protocol>"
   }
 ]
 ```
@@ -241,221 +782,15 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="snmpuser-snmp-user-object">
-
+<h1>snmpuser : SNMP user object.</h1>
 <p>This object contains information related to SNMPv3 users.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to snmpuser are <a href="/getting-started/overview/">object references</a>.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>authentication_password</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-odd"><td><p>authentication_protocol</p></td>
-<td></td>
-</tr>
-<tr class="row-even"><td><p>name</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>privacy_password</p></td>
-<td><p>See the field description for more information</p></td>
-</tr>
-<tr class="row-even"><td><p>privacy_protocol</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="authentication-password">
-<h3>authentication_password</h3>
-<dl class="wapi attribute">
-<dt id="snmpuser.authentication_password">
-authentication_password</dt>
-<dd></dd></dl>
 
-<p>Determines an authentication password for the user.
-This is a write-only attribute.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>Password for Authentication is required when Authentication protocol is set.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>authentication_password is not readable.</p>
-</section>
-<section id="authentication-protocol">
-<h3>authentication_protocol</h3>
-<dl class="wapi attribute">
-<dt id="snmpuser.authentication_protocol">
-authentication_protocol</dt>
-<dd></dd></dl>
 
-<p>The authentication protocol to be used for this user.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>MD5</p></li>
-<li><p>NONE</p></li>
-<li><p>SHA</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="snmpuser.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>A descriptive comment for the SNMPv3 User.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="snmpuser.disable">
-disable</dt>
-<dd></dd></dl>
-
-<p>Determines if SNMPv3 user is disabled or not.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="snmpuser.extattrs">
-extattrs</dt>
-<dd></dd></dl>
-
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="snmpuser.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The name of the user.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="privacy-password">
-<h3>privacy_password</h3>
-<dl class="wapi attribute">
-<dt id="snmpuser.privacy_password">
-privacy_password</dt>
-<dd></dd></dl>
-
-<p>Determines a password for the privacy protocol.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>Password for Privacy is required when Privacy protocol is set.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>privacy_password is not readable.</p>
-</section>
-<section id="privacy-protocol">
-<h3>privacy_protocol</h3>
-<dl class="wapi attribute">
-<dt id="snmpuser.privacy_protocol">
-privacy_protocol</dt>
-<dd></dd></dl>
-
-<p>The privacy protocol to be used for this user.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>AES</p></li>
-<li><p>DES</p></li>
-<li><p>NONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -536,5 +871,4 @@ privacy_protocol</dt>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>

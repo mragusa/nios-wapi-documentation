@@ -8,19 +8,23 @@ sourcePath: "objects/permission.html"
 permalink: "/reference/objects/permission/index.html"
 ---
 
+<span id="module-permission"></span><span id="permission-permissions-object"></span>
+
 ## Purpose
 
 Limited-access admin groups can access certain DHCP resources only if their administrative permissions are defined. By default, the appliance denies access when a limited-access admin group does not have defined permissions. You can grant admin groups read-only or read/write permission, or deny access by using this object.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/permission` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/permission` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/permission` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/permission` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -36,16 +40,369 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `resource_type`
 - `role`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to permission are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a permission object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Group name</p></li>
+<li><p>Permission</p></li>
+</ul>
+</blockquote>
+<p>Example: permission:cname/ZG5zLmJpbmRfY25h:group1/WRITE</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`group`](#field-group) | String. | Required | Yes | Yes | Yes |
+| [`object`](#field-object) | String. This field supports nested return fields as described here . | Required | Yes | Yes | Yes |
+| [`permission`](#field-permission) | String. Valid values are: DENY READ WRITE | Required | Yes | Yes | Yes |
+| [`resource_type`](#field-resource-type) | String. Valid values are: A AAAA AAA_EXTERNAL_SERVICE ADD_A_RR_WITH_EMPTY_HOSTNAME ALIAS BFD_TEMPLATE BULKHOST CAA CA_CERTIFICATE CLUSTER CNAME CSV_IMPORT_TASK DASHBOARD_TASK DATACOLLECTOR_CLUSTER DEFINED_ACL DELETED_OBJS_INFO_TRACKING DEVICE DHCP_FINGERPRINT DHCP_LEASE_HISTORY DHCP_MAC_FILTER DNAME DNS64_SYNTHESIS_GROUP FILE_DIST_DIRECTORY FIREEYE_PUBLISH_ALERT FIXED_ADDRESS FIXED_ADDRESS_TEMPLATE GRID_AAA_PROPERTIES GRID_ANALYTICS_PROPERTIES GRID_DHCP_PROPERTIES GRID_DNS_PROPERTIES GRID_FILE_DIST_PROPERTIES GRID_REPORTING_PROPERTIES GRID_SECURITY_PROPERTIES HOST HOST_ADDRESS HSM_GROUP HTTPS IDNS_CERTIFICATE IDNS_GEO_IP IDNS_LBDN IDNS_LBDN_RECORD IDNS_MONITOR IDNS_POOL IDNS_SERVER IDNS_TOPOLOGY IMC_AVP IMC_PROPERTIES IMC_SITE IPV6_DHCP_LEASE_HISTORY IPV6_FIXED_ADDRESS IPV6_FIXED_ADDRESS_TEMPLATE IPV6_HOST_ADDRESS IPV6_NETWORK IPV6_NETWORK_CONTAINER IPV6_NETWORK_TEMPLATE IPV6_RANGE IPV6_RANGE_TEMPLATE IPV6_SHARED_NETWORK IPV6_TEMPLATE KERBEROS_KEY MEMBER MEMBER_ANALYTICS_PROPERTIES MEMBER_CLOUD MEMBER_DHCP_PROPERTIES MEMBER_DNS_PROPERTIES MEMBER_FILE_DIST_PROPERTIES MEMBER_SECURITY_PROPERTIES MSSERVER MS_ADSITES_DOMAIN MS_SUPERSCOPE MX NAPTR NETWORK NETWORK_CONTAINER NETWORK_DISCOVERY NETWORK_TEMPLATE NETWORK_VIEW OCSP_SERVICE OPTION_SPACE PORT_CONTROL PTR RANGE RANGE_TEMPLATE RECLAMATION REPORTING_DASHBOARD REPORTING_SEARCH RESPONSE_POLICY_RULE RESPONSE_POLICY_ZONE RESTART_SERVICE RESTORABLE_OPERATION ROAMING_HOST RULESET SAML_AUTH_SERVICE SCHEDULE_TASK SG_IPV4_NETWORK SG_IPV6_NETWORK SG_NETWORK_VIEW SHARED_A SHARED_AAAA SHARED_CNAME SHARED_MX SHARED_NETWORK SHARED_RECORD_GROUP SHARED_SRV SHARED_TXT SRV SUB_GRID SUB_GRID_NETWORK_VIEW_PARENT SUPER_HOST SVCB TEMPLATE TENANT TLSA TXT Unknown VIEW VLAN_OBJECTS VLAN_RANGE VLAN_VIEW ZONE | Required | Yes | Yes | Yes |
+| [`role`](#field-role) | String. | Required | Yes | Yes | Yes |
+
+<section class="field-detail" aria-labelledby="field-group">
+<span id="group"></span><span id="permission-group"></span><span id="permission.group"></span>
+
+<h3 id="field-group"><code>group</code></h3>
+
+<p>The name of the admin group this permission applies to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>One of group or role is required.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The group is part of the base object.</p></div>
+
+#### group Examples
+
+<div class="field-examples" data-field-example="field-group">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/permission?group=%3Cgroup%3E
+```
+
+Request body example:
+
+```json
+{
+  "group": "<group>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "permission/<object-reference>",
+  "group": "<group>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-object">
+<span id="object"></span><span id="permission-object"></span><span id="permission.object"></span>
+
+<h3 id="field-object"><code>object</code></h3>
+
+<p>A reference to a WAPI object, which will be the object this permission
+applies to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. This field supports nested return fields as described here . |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>At least one of object or resource_type is required.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+
+
+#### object Examples
+
+<div class="field-examples" data-field-example="field-object">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/permission?object=%3Cobject%3E
+```
+
+Request body example:
+
+```json
+{
+  "object": "<object>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "permission/<object-reference>",
+  "object": "<object>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-permission">
+<span id="permission"></span><span id="permission-permission"></span><span id="permission.permission"></span>
+
+<h3 id="field-permission"><code>permission</code></h3>
+
+<p>The type of permission.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: DENY READ WRITE |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The permission is part of the base object.</p></div>
+
+#### permission Examples
+
+<div class="field-examples" data-field-example="field-permission">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/permission?permission=%3Cpermission%3E
+```
+
+Request body example:
+
+```json
+{
+  "permission": "<permission>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "permission/<object-reference>",
+  "permission": "<permission>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-resource-type">
+<span id="resource-type"></span><span id="permission-resource-type"></span><span id="permission.resource_type"></span>
+
+<h3 id="field-resource-type"><code>resource_type</code></h3>
+
+<p>The type of resource this permission applies to. If ‘object’ is set,
+the permission is going to apply to child objects of the specified
+type, for example if ‘object’ was set to an authoritative zone
+reference and ‘resource_type’ was set to ‘A’, the permission would
+apply to A Resource Records within the specified zone.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Valid values are: A AAAA AAA_EXTERNAL_SERVICE ADD_A_RR_WITH_EMPTY_HOSTNAME ALIAS BFD_TEMPLATE BULKHOST CAA CA_CERTIFICATE CLUSTER CNAME CSV_IMPORT_TASK DASHBOARD_TASK DATACOLLECTOR_CLUSTER DEFINED_ACL DELETED_OBJS_INFO_TRACKING DEVICE DHCP_FINGERPRINT DHCP_LEASE_HISTORY DHCP_MAC_FILTER DNAME DNS64_SYNTHESIS_GROUP FILE_DIST_DIRECTORY FIREEYE_PUBLISH_ALERT FIXED_ADDRESS FIXED_ADDRESS_TEMPLATE GRID_AAA_PROPERTIES GRID_ANALYTICS_PROPERTIES GRID_DHCP_PROPERTIES GRID_DNS_PROPERTIES GRID_FILE_DIST_PROPERTIES GRID_REPORTING_PROPERTIES GRID_SECURITY_PROPERTIES HOST HOST_ADDRESS HSM_GROUP HTTPS IDNS_CERTIFICATE IDNS_GEO_IP IDNS_LBDN IDNS_LBDN_RECORD IDNS_MONITOR IDNS_POOL IDNS_SERVER IDNS_TOPOLOGY IMC_AVP IMC_PROPERTIES IMC_SITE IPV6_DHCP_LEASE_HISTORY IPV6_FIXED_ADDRESS IPV6_FIXED_ADDRESS_TEMPLATE IPV6_HOST_ADDRESS IPV6_NETWORK IPV6_NETWORK_CONTAINER IPV6_NETWORK_TEMPLATE IPV6_RANGE IPV6_RANGE_TEMPLATE IPV6_SHARED_NETWORK IPV6_TEMPLATE KERBEROS_KEY MEMBER MEMBER_ANALYTICS_PROPERTIES MEMBER_CLOUD MEMBER_DHCP_PROPERTIES MEMBER_DNS_PROPERTIES MEMBER_FILE_DIST_PROPERTIES MEMBER_SECURITY_PROPERTIES MSSERVER MS_ADSITES_DOMAIN MS_SUPERSCOPE MX NAPTR NETWORK NETWORK_CONTAINER NETWORK_DISCOVERY NETWORK_TEMPLATE NETWORK_VIEW OCSP_SERVICE OPTION_SPACE PORT_CONTROL PTR RANGE RANGE_TEMPLATE RECLAMATION REPORTING_DASHBOARD REPORTING_SEARCH RESPONSE_POLICY_RULE RESPONSE_POLICY_ZONE RESTART_SERVICE RESTORABLE_OPERATION ROAMING_HOST RULESET SAML_AUTH_SERVICE SCHEDULE_TASK SG_IPV4_NETWORK SG_IPV6_NETWORK SG_NETWORK_VIEW SHARED_A SHARED_AAAA SHARED_CNAME SHARED_MX SHARED_NETWORK SHARED_RECORD_GROUP SHARED_SRV SHARED_TXT SRV SUB_GRID SUB_GRID_NETWORK_VIEW_PARENT SUPER_HOST SVCB TEMPLATE TENANT TLSA TXT Unknown VIEW VLAN_OBJECTS VLAN_RANGE VLAN_VIEW ZONE |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>At least one of object or resource_type is required.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The resource_type is part of the base object.</p></div>
+
+#### resource_type Examples
+
+<div class="field-examples" data-field-example="field-resource-type">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/permission?resource_type=%3Cresource_type%3E
+```
+
+Request body example:
+
+```json
+{
+  "resource_type": "<resource_type>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "permission/<object-reference>",
+  "resource_type": "<resource_type>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-role">
+<span id="role"></span><span id="permission-role"></span><span id="permission.role"></span>
+
+<h3 id="field-role"><code>role</code></h3>
+
+<p>The name of the role this permission applies to.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>One of group or role is required.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘=’ (exact equality)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The role is part of the base object.</p></div>
+
+#### role Examples
+
+<div class="field-examples" data-field-example="field-role">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/permission?role=%3Crole%3E
+```
+
+Request body example:
+
+```json
+{
+  "role": "<role>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "permission/<object-reference>",
+  "role": "<role>"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-278-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-278-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-278-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-278-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-278-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-278-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-402-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-402-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-402-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-402-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-402-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-402-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-402-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-402-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-278-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-curl-tab" data-language="curl">
+<div id="tabs-402-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -55,11 +412,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/permission?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/permission?_return_fields=group%2Cpermission%2Cresource_type%2Crole&_max_results=25"
 ```
 
 </div>
-<div id="tabs-278-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-python-tab" data-language="python">
+<div id="tabs-402-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-python-tab" data-language="python">
 
 ```python
 import os
@@ -70,7 +427,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/permission"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "group,permission,resource_type,role", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -84,7 +441,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-278-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-bash-tab" data-language="bash">
+<div id="tabs-402-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -97,13 +454,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/permission?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/permission?_return_fields=group%2Cpermission%2Cresource_type%2Crole&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-278-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-278-powershell-tab" data-language="powershell">
+<div id="tabs-402-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-402-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -111,7 +468,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/permission?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/permission?_return_fields=group%2Cpermission%2Cresource_type%2Crole&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -125,16 +482,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-279-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-279-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-279-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-279-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-279-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-279-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-279-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-279-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-403-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-403-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-403-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-403-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-403-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-403-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-403-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-403-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-279-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-curl-tab" data-language="curl">
+<div id="tabs-403-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -147,7 +504,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-279-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-python-tab" data-language="python">
+<div id="tabs-403-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-python-tab" data-language="python">
 
 ```python
 import os
@@ -172,7 +529,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-279-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-bash-tab" data-language="bash">
+<div id="tabs-403-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -189,7 +546,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-279-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-279-powershell-tab" data-language="powershell">
+<div id="tabs-403-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-403-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -212,15 +569,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-404-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-404-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-404-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-404-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-404-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-404-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-404-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-404-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-404-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "group": "<group>",   "object": "<object>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-404-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "group": "<group>",
+  "object": "<object>"
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-404-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "group": "<group>",   "object": "<object>" }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-404-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-404-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "group": "<group>",
+  "object": "<object>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "permission/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "group": "<group>"
   }
 ]
 ```
@@ -241,12 +670,11 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="permission-permissions-object">
-
+<h1>permission : Permissions object.</h1>
 <p>Limited-access admin groups can access certain DHCP resources only if their
 administrative permissions are defined. By default, the appliance denies
 access when a limited-access admin group does not have defined
@@ -278,7 +706,7 @@ a global permission:</p>
 </ul>
 </blockquote>
 </section>
-<section id="examples">
+<section id="legacy-examples">
 <h2>Examples</h2>
 <p>To create object permission for a specific zone, send the reference in the
 object field:
@@ -294,301 +722,9 @@ resource_type field:
 “networkcontainer/ZG5zLm5ldHdvcmtfY29Iui4yMC4wLzI0LzA:2.2.20.0/24/default”,
 “resource_type”: “RANGE”}</p>
 </section>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to permission are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a permission object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Group name</p></li>
-<li><p>Permission</p></li>
-</ul>
-</blockquote>
-<p>Example: permission:cname/ZG5zLmJpbmRfY25h:group1/WRITE</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>group, permission, resource_type, role</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>group</p></td>
-<td><p>One of group or role is required.</p></td>
-</tr>
-<tr class="row-odd"><td><p>object</p></td>
-<td><p>At least one of object or resource_type is required.</p></td>
-</tr>
-<tr class="row-even"><td><p>permission</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>resource_type</p></td>
-<td><p>At least one of object or resource_type is required.</p></td>
-</tr>
-<tr class="row-even"><td><p>role</p></td>
-<td><p>One of group or role is required.</p></td>
-</tr>
-</tbody>
-</table>
-<section id="group">
-<h3>group</h3>
-<dl class="wapi attribute">
-<dt id="permission.group">
-group</dt>
-<dd></dd></dl>
 
-<p>The name of the admin group this permission applies to.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>One of group or role is required.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The group is part of the base object.</p>
-</section>
-<section id="object">
-<h3>object</h3>
-<dl class="wapi attribute">
-<dt id="permission.object">
-object</dt>
-<dd></dd></dl>
 
-<p>A reference to a WAPI object, which will be the object this permission
-applies to.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>This field supports nested return fields as described <a href="/getting-started/overview/">here</a>.</p>
-<p><strong>Create</strong></p>
-<p>At least one of object or resource_type is required.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-</section>
-<section id="permission">
-<h3>permission</h3>
-<dl class="wapi attribute">
-<dt id="permission.permission">
-permission</dt>
-<dd></dd></dl>
 
-<p>The type of permission.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>DENY</p></li>
-<li><p>READ</p></li>
-<li><p>WRITE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The permission is part of the base object.</p>
-</section>
-<section id="resource-type">
-<h3>resource_type</h3>
-<dl class="wapi attribute">
-<dt id="permission.resource_type">
-resource_type</dt>
-<dd></dd></dl>
-
-<p>The type of resource this permission applies to. If ‘object’ is set,
-the permission is going to apply to child objects of the specified
-type, for example if ‘object’ was set to an authoritative zone
-reference and ‘resource_type’ was set to ‘A’, the permission would
-apply to A Resource Records within the specified zone.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>A</p></li>
-<li><p>AAAA</p></li>
-<li><p>AAA_EXTERNAL_SERVICE</p></li>
-<li><p>ADD_A_RR_WITH_EMPTY_HOSTNAME</p></li>
-<li><p>ALIAS</p></li>
-<li><p>BFD_TEMPLATE</p></li>
-<li><p>BULKHOST</p></li>
-<li><p>CAA</p></li>
-<li><p>CA_CERTIFICATE</p></li>
-<li><p>CLUSTER</p></li>
-<li><p>CNAME</p></li>
-<li><p>CSV_IMPORT_TASK</p></li>
-<li><p>DASHBOARD_TASK</p></li>
-<li><p>DATACOLLECTOR_CLUSTER</p></li>
-<li><p>DEFINED_ACL</p></li>
-<li><p>DELETED_OBJS_INFO_TRACKING</p></li>
-<li><p>DEVICE</p></li>
-<li><p>DHCP_FINGERPRINT</p></li>
-<li><p>DHCP_LEASE_HISTORY</p></li>
-<li><p>DHCP_MAC_FILTER</p></li>
-<li><p>DNAME</p></li>
-<li><p>DNS64_SYNTHESIS_GROUP</p></li>
-<li><p>FILE_DIST_DIRECTORY</p></li>
-<li><p>FIREEYE_PUBLISH_ALERT</p></li>
-<li><p>FIXED_ADDRESS</p></li>
-<li><p>FIXED_ADDRESS_TEMPLATE</p></li>
-<li><p>GRID_AAA_PROPERTIES</p></li>
-<li><p>GRID_ANALYTICS_PROPERTIES</p></li>
-<li><p>GRID_DHCP_PROPERTIES</p></li>
-<li><p>GRID_DNS_PROPERTIES</p></li>
-<li><p>GRID_FILE_DIST_PROPERTIES</p></li>
-<li><p>GRID_REPORTING_PROPERTIES</p></li>
-<li><p>GRID_SECURITY_PROPERTIES</p></li>
-<li><p>HOST</p></li>
-<li><p>HOST_ADDRESS</p></li>
-<li><p>HSM_GROUP</p></li>
-<li><p>HTTPS</p></li>
-<li><p>IDNS_CERTIFICATE</p></li>
-<li><p>IDNS_GEO_IP</p></li>
-<li><p>IDNS_LBDN</p></li>
-<li><p>IDNS_LBDN_RECORD</p></li>
-<li><p>IDNS_MONITOR</p></li>
-<li><p>IDNS_POOL</p></li>
-<li><p>IDNS_SERVER</p></li>
-<li><p>IDNS_TOPOLOGY</p></li>
-<li><p>IMC_AVP</p></li>
-<li><p>IMC_PROPERTIES</p></li>
-<li><p>IMC_SITE</p></li>
-<li><p>IPV6_DHCP_LEASE_HISTORY</p></li>
-<li><p>IPV6_FIXED_ADDRESS</p></li>
-<li><p>IPV6_FIXED_ADDRESS_TEMPLATE</p></li>
-<li><p>IPV6_HOST_ADDRESS</p></li>
-<li><p>IPV6_NETWORK</p></li>
-<li><p>IPV6_NETWORK_CONTAINER</p></li>
-<li><p>IPV6_NETWORK_TEMPLATE</p></li>
-<li><p>IPV6_RANGE</p></li>
-<li><p>IPV6_RANGE_TEMPLATE</p></li>
-<li><p>IPV6_SHARED_NETWORK</p></li>
-<li><p>IPV6_TEMPLATE</p></li>
-<li><p>KERBEROS_KEY</p></li>
-<li><p>MEMBER</p></li>
-<li><p>MEMBER_ANALYTICS_PROPERTIES</p></li>
-<li><p>MEMBER_CLOUD</p></li>
-<li><p>MEMBER_DHCP_PROPERTIES</p></li>
-<li><p>MEMBER_DNS_PROPERTIES</p></li>
-<li><p>MEMBER_FILE_DIST_PROPERTIES</p></li>
-<li><p>MEMBER_SECURITY_PROPERTIES</p></li>
-<li><p>MSSERVER</p></li>
-<li><p>MS_ADSITES_DOMAIN</p></li>
-<li><p>MS_SUPERSCOPE</p></li>
-<li><p>MX</p></li>
-<li><p>NAPTR</p></li>
-<li><p>NETWORK</p></li>
-<li><p>NETWORK_CONTAINER</p></li>
-<li><p>NETWORK_DISCOVERY</p></li>
-<li><p>NETWORK_TEMPLATE</p></li>
-<li><p>NETWORK_VIEW</p></li>
-<li><p>OCSP_SERVICE</p></li>
-<li><p>OPTION_SPACE</p></li>
-<li><p>PORT_CONTROL</p></li>
-<li><p>PTR</p></li>
-<li><p>RANGE</p></li>
-<li><p>RANGE_TEMPLATE</p></li>
-<li><p>RECLAMATION</p></li>
-<li><p>REPORTING_DASHBOARD</p></li>
-<li><p>REPORTING_SEARCH</p></li>
-<li><p>RESPONSE_POLICY_RULE</p></li>
-<li><p>RESPONSE_POLICY_ZONE</p></li>
-<li><p>RESTART_SERVICE</p></li>
-<li><p>RESTORABLE_OPERATION</p></li>
-<li><p>ROAMING_HOST</p></li>
-<li><p>RULESET</p></li>
-<li><p>SAML_AUTH_SERVICE</p></li>
-<li><p>SCHEDULE_TASK</p></li>
-<li><p>SG_IPV4_NETWORK</p></li>
-<li><p>SG_IPV6_NETWORK</p></li>
-<li><p>SG_NETWORK_VIEW</p></li>
-<li><p>SHARED_A</p></li>
-<li><p>SHARED_AAAA</p></li>
-<li><p>SHARED_CNAME</p></li>
-<li><p>SHARED_MX</p></li>
-<li><p>SHARED_NETWORK</p></li>
-<li><p>SHARED_RECORD_GROUP</p></li>
-<li><p>SHARED_SRV</p></li>
-<li><p>SHARED_TXT</p></li>
-<li><p>SRV</p></li>
-<li><p>SUB_GRID</p></li>
-<li><p>SUB_GRID_NETWORK_VIEW_PARENT</p></li>
-<li><p>SUPER_HOST</p></li>
-<li><p>SVCB</p></li>
-<li><p>TEMPLATE</p></li>
-<li><p>TENANT</p></li>
-<li><p>TLSA</p></li>
-<li><p>TXT</p></li>
-<li><p>Unknown</p></li>
-<li><p>VIEW</p></li>
-<li><p>VLAN_OBJECTS</p></li>
-<li><p>VLAN_RANGE</p></li>
-<li><p>VLAN_VIEW</p></li>
-<li><p>ZONE</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>At least one of object or resource_type is required.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The resource_type is part of the base object.</p>
-</section>
-<section id="role">
-<h3>role</h3>
-<dl class="wapi attribute">
-<dt id="permission.role">
-role</dt>
-<dd></dd></dl>
-
-<p>The name of the role this permission applies to.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>One of group or role is required.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘=’ (exact equality)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The role is part of the base object.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -648,5 +784,4 @@ role</dt>
 </tbody>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
-</section>
 </section>

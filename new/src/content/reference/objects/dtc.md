@@ -8,19 +8,19 @@ sourcePath: "objects/dtc.html"
 permalink: "/reference/objects/dtc/index.html"
 ---
 
+<span id="module-dtc"></span><span id="dtc-dtc-object"></span>
+
 ## Purpose
 
 This object can be used to control the DTC functionality of the appliance.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| None documented | Not applicable | The legacy reference does not document standard REST operations for this object. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,46 +32,80 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+The legacy reference does not document object member fields for this object.
+
+## Examples
+
+### Read Or Search Example
+
+This object does not support standard read/search operations in the legacy reference.
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+### Function Call Example
+
+This object exposes function calls rather than standard CRUD operations. The example calls `add_certificate`; replace placeholder values with the function-specific input documented below.
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-77-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-77-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-77-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-77-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-77-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-77-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-77-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-77-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-107-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-107-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-107-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-107-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-107-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-77-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-curl-tab" data-language="curl">
+<div id="tabs-107-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-curl-tab" data-language="curl">
 
 ```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc?_return_fields%2B=comment&_max_results=25"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data '{   "token": "<token>" }'   "https://${WAPI_HOST}/wapi/v2.13.7/dtc?_function=add_certificate"
 ```
 
 </div>
-<div id="tabs-77-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-python-tab" data-language="python">
+<div id="tabs-107-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-python-tab" data-language="python">
 
 ```python
 import os
 import requests
 
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+payload = {
+  "token": "<token>"
+}
 
-url = f"https://{host}/wapi/v2.13.7/dtc"
-params = {"_return_fields+": "comment", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/dtc?_function=add_certificate",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
     headers={"Accept": "application/json"},
     timeout=30,
 )
@@ -80,63 +114,41 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-77-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-bash-tab" data-language="bash">
+<div id="tabs-107-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+payload='{   "token": "<token>" }'
 
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc?_return_fields%2B=comment&_max_results=25")
-
-printf '%s\n' "$response"
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/dtc?_function=add_certificate"
 ```
 
 </div>
-<div id="tabs-77-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-77-powershell-tab" data-language="powershell">
+<div id="tabs-107-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-powershell-tab" data-language="powershell">
 
 ```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
+$Body = @'
+{
+  "token": "<token>"
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/dtc?_function=add_certificate"
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc?_return_fields%2B=comment&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
 ```
 
 </div>
 </div>
 
-## Create Example
-
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
-
-```json
-[
-  {
-    "_ref": "dtc/<object-reference>",
-    "comment": "Example object returned by WAPI"
-  }
-]
-```
+The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
 
 ## Error Guidance
 
@@ -154,53 +166,31 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-dtc-object">
-
+<h1>dtc : DTC object.</h1>
 <p>This object can be used to control the DTC functionality of the appliance.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>This object cannot be retrieved from the appliance, hence it does not
-support references.</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Read (retrieve)</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>The object does not support any fields.</p>
-</section>
+
+
+
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="add-certificate">
-<h3>add_certificate</h3>
+<a id="dtc-add-certificate"></a><h3>add_certificate</h3>
 <p>This function is used to upload a DTC certificate.
 See the file uploading sample code in the manual
-<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link">the fileop object</a> for more information.</p>
+<a href="/reference/legacy-curl-samples/#samplecode-upload">here</a> and <a href="#legacy-link">the fileop object</a> for more information.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>token</strong> ( String. ). This parameter is mandatory.
-The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>.</p>
+The token returned by <a href="/reference/objects/fileop/#fileop-uploadinit">the uploadinit function call in object fileop</a>.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>None</strong></p>
 </section>
 <section id="dtc-get-object-grid-state">
-<h3>dtc_get_object_grid_state</h3>
+<a id="dtc-dtc-get-object-grid-state"></a><h3>dtc_get_object_grid_state</h3>
 <p>As we need to get the information about availability status
 per DTC grid members this function helps to get such data
 by DTC object reference link.</p>
@@ -217,7 +207,7 @@ List of DTC grid members where specified DTC object is enabled.
 The default value is “[]”.</p>
 </section>
 <section id="dtc-object-disable">
-<h3>dtc_object_disable</h3>
+<a id="dtc-dtc-object-disable"></a><h3>dtc_object_disable</h3>
 <p>Handles the Disable button action separately instead of
 updating the DTC object</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -245,7 +235,7 @@ back online after it</p>
 The overall status</p>
 </section>
 <section id="dtc-object-enable">
-<h3>dtc_object_enable</h3>
+<a id="dtc-dtc-object-enable"></a><h3>dtc_object_enable</h3>
 <p>Handles the Enable button action separately instead of
 updating the DTC object</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
@@ -261,7 +251,7 @@ The default value is “[]”.</p>
 The overall status</p>
 </section>
 <section id="generate-ea-topology-db">
-<h3>generate_ea_topology_db</h3>
+<a id="dtc-generate-ea-topology-db"></a><h3>generate_ea_topology_db</h3>
 <p>This function is used to generate Topology database
 using Infoblox extensible attributes attached to DHCP
 object (Network Container, Network, Range).</p>
@@ -272,19 +262,19 @@ object (Network Container, Network, Range).</p>
 <p><strong>None</strong></p>
 </section>
 <section id="import-maxminddb">
-<h3>import_maxminddb</h3>
+<a id="dtc-import-maxminddb"></a><h3>import_maxminddb</h3>
 <p>This function is used to upload a new Topology DB to Grid Master.
 See the file uploading sample code in the manual
-<a href="/reference/legacy-curl-samples/">here</a> and <a href="#legacy-link">the fileop object</a> for more information.</p>
+<a href="/reference/legacy-curl-samples/#samplecode-upload">here</a> and <a href="#legacy-link">the fileop object</a> for more information.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
 <p><strong>token</strong> ( String. ). This parameter is mandatory.
-The token returned by <a href="#legacy-link">the uploadinit function call in object fileop</a>.</p>
+The token returned by <a href="/reference/objects/fileop/#fileop-uploadinit">the uploadinit function call in object fileop</a>.</p>
 <p><strong>Output fields</strong></p>
 <p><strong>None</strong></p>
 </section>
 <section id="query">
-<h3>query</h3>
+<a id="dtc-query"></a><h3>query</h3>
 <p>Performs a DTC query on a member as though it had come in through DNS
 and returns the results. DNS service must be running on the target
 member for this function to succeed.</p>
@@ -301,8 +291,7 @@ Fully-qualified DNS query name..</p>
 <p><strong>type</strong> ( String. Valid values are: “A”, “AAAA”, “NAPTR”, “CNAME”, “SRV” ). This parameter is mandatory.
 The type of desired results.</p>
 <p><strong>Output fields</strong></p>
-<p><strong>records</strong> ( A/An <a href="/reference/structs/">Query records</a> struct array. )
+<p><strong>records</strong> ( A/An <a href="/reference/structs/#struct-dtc-query-result">Query records</a> struct array. )
 The records array with result of a query call.</p>
-</section>
 </section>
 </section>

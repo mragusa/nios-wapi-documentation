@@ -8,19 +8,19 @@ sourcePath: "objects/grid.servicerestart.group.order.html"
 permalink: "/reference/objects/grid-servicerestart-group-order/index.html"
 ---
 
+<span id="module-grid:servicerestart:group:order"></span><span id="grid-servicerestart-group-order-restart-group-order-object"></span>
+
 ## Purpose
 
 The Grid Service Restart Group Order Setting is used to set the restart order for particular services and members.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/grid:servicerestart:group:order` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/grid:servicerestart:group:order` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| POST | `https://<host>/wapi/v2.13.7/grid:servicerestart:group:order` | Create operation against the object collection. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,105 +32,110 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 - `groups`
 
-## Read Or Search Example
+<span id="object-reference"></span>
 
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-160-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-160-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-160-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-160-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-160-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-160-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-160-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-160-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-160-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-curl-tab" data-language="curl">
+## Object References
 
-```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+<p>References to grid:servicerestart:group:order are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the Service Restart Group Order Setting object
+reference has the following components:</p>
+<ul>
+<li><p>The ‘order’ string</p></li>
+</ul>
+<p>Example: grid:servicerestart:group:order/ZG5zLmJpbmRfY25h:order</p>
 
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:group:order?_return_fields%2B=comment&_max_results=25"
-```
+## Restrictions
 
-</div>
-<div id="tabs-160-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-python-tab" data-language="python">
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Delete</p></li>
+<li><p>Read (retrieve)</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Permissions</p></li>
+<li><p>Read by object reference</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
 
-```python
-import os
-import requests
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
 
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+## Fields
 
-url = f"https://{host}/wapi/v2.13.7/grid:servicerestart:group:order"
-params = {"_return_fields+": "comment", "_max_results": 25}
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
 
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`groups`](#field-groups) | String array. | Required | Yes | Yes | No |
 
-</div>
-<div id="tabs-160-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-bash-tab" data-language="bash">
+<section class="field-detail" aria-labelledby="field-groups">
+<span id="groups"></span><span id="grid-servicerestart-group-order-groups"></span><span id="grid:servicerestart:group:order.groups"></span>
 
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
+<h3 id="field-groups"><code>groups</code></h3>
 
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+<p>The ordered list of the Service Restart Group.</p>
 
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid:servicerestart:group:order?_return_fields%2B=comment&_max_results=25")
+| Attribute | Value |
+|---|---|
+| Type | String array. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
 
-printf '%s\n' "$response"
-```
 
-</div>
-<div id="tabs-160-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-160-powershell-tab" data-language="powershell">
+<div class="field-notes"><strong>Create/default notes:</strong>
 
-```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
-$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
+<p>The field is required on creation.</p></div>
 
-$Uri = "https://$HostName/wapi/v2.13.7/grid:servicerestart:group:order?_return_fields%2B=comment&_max_results=25"
+<div class="field-notes"><strong>Search notes:</strong>
 
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+<p>The field is not available for search.</p></div>
+
+
+
+#### groups Examples
+
+<div class="field-examples" data-field-example="field-groups">
+
+Request body example:
+
+```json
+{
+  "groups": ["<groups>"]
 }
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "grid:servicerestart:group:order/<object-reference>",
+  "groups": ["<groups>"]
 }
 ```
 
 </div>
-</div>
 
-## Create Example
+</section>
+
+## Examples
+
+### Read Or Search Example
+
+This object does not support standard read/search operations in the legacy reference.
+
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-161-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-161-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-161-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-161-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-161-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-161-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-161-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-161-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-229-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-229-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-229-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-229-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-229-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-229-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-229-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-229-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-161-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-curl-tab" data-language="curl">
+<div id="tabs-229-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -143,7 +148,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-161-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-python-tab" data-language="python">
+<div id="tabs-229-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-python-tab" data-language="python">
 
 ```python
 import os
@@ -164,7 +169,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-161-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-bash-tab" data-language="bash">
+<div id="tabs-229-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -181,7 +186,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-161-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-161-powershell-tab" data-language="powershell">
+<div id="tabs-229-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-229-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -200,15 +205,21 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "grid:servicerestart:group:order/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "groups": ["<groups>"]
   }
 ]
 ```
@@ -229,77 +240,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="grid-servicerestart-group-order-restart-group-order-object">
-
+<h1>grid:servicerestart:group:order : Restart Group Order object.</h1>
 <p>The Grid Service Restart Group Order Setting is used to set the restart
 order for particular services and members.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to grid:servicerestart:group:order are <a href="/getting-started/overview/">object references</a>.</p>
-<p>The <em>name</em> part of the Service Restart Group Order Setting object
-reference has the following components:</p>
-<ul>
-<li><p>The ‘order’ string</p></li>
-</ul>
-<p>Example: grid:servicerestart:group:order/ZG5zLmJpbmRfY25h:order</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Delete</p></li>
-<li><p>Read (retrieve)</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Permissions</p></li>
-<li><p>Read by object reference</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>groups</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="groups">
-<h3>groups</h3>
-<dl class="wapi attribute">
-<dt id="grid:servicerestart:group:order.groups">
-groups</dt>
-<dd></dd></dl>
 
-<p>The ordered list of the Service Restart Group.</p>
-<p><strong>Type</strong></p>
-<p>String array.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
+
+
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -330,5 +280,4 @@ groups</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

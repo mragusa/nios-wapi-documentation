@@ -7,11 +7,11 @@ section: "Reference"
 <div class="callout warning"><strong>Legacy source:</strong> This section preserves migrated reference material from the original generated documentation. New workflow pages use placeholder credentials and modern example standards.</div>
 
 <section id="examples-using-object-body-requests">
-<h1>Examples using object body requests</h1>
+<a id="samplebody-start"></a><h1>Examples using object body requests</h1>
 <p>The following sections demonstrate how to interact with WAPI via a single entry
 point.</p>
 <section id="single-object-body-request-example">
-<h2>Single object body request example</h2>
+<a id="samplebody-single"></a><h2>Single object body request example</h2>
 <p>Use a POST request to get the Host record with the name “test.somewhere.com”:</p>
 <pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
 </code></pre>
@@ -26,7 +26,7 @@ point.</p>
 </code></pre>
 </section>
 <section id="multiple-object-body-request-example">
-<h2>Multiple object body request example</h2>
+<a id="samplebody-multi"></a><h2>Multiple object body request example</h2>
 <p>Use a POST request to get the Host record with the name “test.somewhere.com”,
 save its reference to the state object and use it for an update operation:</p>
 <pre class="code-block"><code>https://${WAPI_HOST}/wapi/v2.13.7/request
@@ -154,7 +154,7 @@ operation:</p>
 </code></pre>
 </section>
 <section id="extensible-attribute-example">
-<h2>Extensible attribute example</h2>
+<a id="samplebody-ea"></a><h2>Extensible attribute example</h2>
 <p>Use a POST request to copy extensible attribute “Building” from an existing
 network to a new one using “assign_state” to save the value in the state
 object:</p>

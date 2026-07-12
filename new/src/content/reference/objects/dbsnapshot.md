@@ -8,19 +8,20 @@ sourcePath: "objects/dbsnapshot.html"
 permalink: "/reference/objects/dbsnapshot/index.html"
 ---
 
+<span id="module-dbsnapshot"></span><span id="dbsnapshot-the-dbsnapshot-wapi-object"></span>
+
 ## Purpose
 
 The object provides information about the OneDB snapshot, the last time it was taken and the descriptive comment.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dbsnapshot` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dbsnapshot` | Not supported for this object. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Not supported for this object. |
+| GET | `https://<host>/wapi/v2.13.7/dbsnapshot` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -32,16 +33,140 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 
 This object has no required create fields documented in the source reference, or creation is not supported.
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dbsnapshot are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>Example: dbsnapshot/b25lLmRiX3NuYXBzaG90JDA:1465912167/Test%20snapshot</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>Create (insert)</p></li>
+<li><p>Delete</p></li>
+<li><p>Modify (update)</p></li>
+<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
+<li><p>Scheduling</p></li>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`comment`](#field-comment) | String. | Optional/conditional | Yes | No | No |
+| [`timestamp`](#field-timestamp) | Timestamp. | Optional/conditional | Yes | No | No |
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dbsnapshot-comment"></span><span id="dbsnapshot.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>The descriptive comment.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Response field example:
+
+```json
+{
+  "_ref": "dbsnapshot/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-timestamp">
+<span id="timestamp"></span><span id="dbsnapshot-timestamp"></span><span id="dbsnapshot.timestamp"></span>
+
+<h3 id="field-timestamp"><code>timestamp</code></h3>
+
+<p>The time when the latest OneDB snapshot was taken in
+<a href="/reference/glossary/#glossary-epoch">Epoch seconds</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Timestamp. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The timestamp is part of the base object.</p>
+<p>The timestamp cannot be updated.</p>
+<p>timestamp cannot be written.</p></div>
+
+#### timestamp Examples
+
+<div class="field-examples" data-field-example="field-timestamp">
+
+Response field example:
+
+```json
+{
+  "_ref": "dbsnapshot/<object-reference>",
+  "timestamp": "2026-01-01T00:00:00Z"
+}
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-44-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-44-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-44-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-44-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-44-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-44-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-44-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-44-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-61-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-61-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-61-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-61-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-61-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-61-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-61-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-61-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-44-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-curl-tab" data-language="curl">
+<div id="tabs-61-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -51,11 +176,11 @@ This object has no required create fields documented in the source reference, or
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dbsnapshot?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dbsnapshot?_return_fields=comment%2Ctimestamp&_max_results=25"
 ```
 
 </div>
-<div id="tabs-44-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-python-tab" data-language="python">
+<div id="tabs-61-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-python-tab" data-language="python">
 
 ```python
 import os
@@ -66,7 +191,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dbsnapshot"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,timestamp", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -80,7 +205,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-44-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-bash-tab" data-language="bash">
+<div id="tabs-61-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -93,13 +218,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dbsnapshot?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dbsnapshot?_return_fields=comment%2Ctimestamp&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-44-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-44-powershell-tab" data-language="powershell">
+<div id="tabs-61-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-61-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -107,7 +232,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dbsnapshot?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dbsnapshot?_return_fields=comment%2Ctimestamp&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -121,19 +246,25 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
-This object is documented as not supporting create operations in the current WAPI reference. Use the read/search example to inspect existing objects.
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
 
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dbsnapshot/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "comment": "<comment>"
   }
 ]
 ```
@@ -154,78 +285,20 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dbsnapshot-the-dbsnapshot-wapi-object">
-
+<h1>dbsnapshot : The DBSnapshot WAPI object.</h1>
 <p>The object provides information about the OneDB snapshot, the last time it
 was taken and the descriptive comment.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dbsnapshot are <a href="/getting-started/overview/">object references</a>.</p>
-<p>Example: dbsnapshot/b25lLmRiX3NuYXBzaG90JDA:1465912167/Test%20snapshot</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>Create (insert)</p></li>
-<li><p>Delete</p></li>
-<li><p>Modify (update)</p></li>
-<li><p>Global search (searches via <a href="#legacy-link">the search object</a>)</p></li>
-<li><p>Scheduling</p></li>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, timestamp</strong>.</p>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dbsnapshot.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>The descriptive comment.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-<p>The comment cannot be updated.</p>
-<p>comment cannot be written.</p>
-</section>
-<section id="timestamp">
-<h3>timestamp</h3>
-<dl class="wapi attribute">
-<dt id="dbsnapshot.timestamp">
-timestamp</dt>
-<dd></dd></dl>
 
-<p>The time when the latest OneDB snapshot was taken in
-<a href="/reference/glossary/">Epoch seconds</a> format.</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The timestamp is part of the base object.</p>
-<p>The timestamp cannot be updated.</p>
-<p>timestamp cannot be written.</p>
-</section>
-</section>
+
 <section id="function-calls">
 <h2>Function Calls</h2>
 <section id="rollback-db-snapshot">
-<h3>rollback_db_snapshot</h3>
+<a id="dbsnapshot-rollback-db-snapshot"></a><h3>rollback_db_snapshot</h3>
 <p>This method rollback OneDB snapshot if one exists.</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -234,7 +307,7 @@ timestamp</dt>
 <p><strong>None</strong></p>
 </section>
 <section id="save-db-snapshot">
-<h3>save_db_snapshot</h3>
+<a id="dbsnapshot-save-db-snapshot"></a><h3>save_db_snapshot</h3>
 <p>This method takes OneDB snapshot</p>
 <p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
 <p><strong>Input fields</strong></p>
@@ -282,5 +355,4 @@ The ref to created dbsnapshot object.</p>
 </tr>
 </tbody>
 </table>
-</section>
 </section>

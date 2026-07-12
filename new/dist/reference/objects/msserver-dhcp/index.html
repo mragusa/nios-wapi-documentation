@@ -45,6 +45,8 @@
           <a href="../../../getting-started/overview/index.html">Overview</a>
           <a href="../../../getting-started/authentication/index.html">Authentication</a>
           <a href="../../../getting-started/transport-and-tls/index.html">Transport and TLS</a>
+          <a href="../../../getting-started/methods/index.html">Methods</a>
+          <a href="../../../getting-started/data-formats/index.html">Data Formats</a>
           <a href="../../../getting-started/errors/index.html">Errors</a>
           <a href="../../../getting-started/pagination-filtering-sorting/index.html">Pagination and Filtering</a>
           <a href="../../../getting-started/object-references/index.html">Object References</a>
@@ -72,59 +74,1339 @@
       <div><dt>Source</dt><dd><code>objects/msserver.dhcp.html</code></dd></div>
     </dl>
   </header>
-  <h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
+  <p><span id="module-msserver:dhcp"></span><span id="msserver-dhcp-microsoft-server-dhcp-properties-object"></span></p>
+<h2 id="purpose" tabindex="-1"><a class="header-anchor" href="#purpose"><span>Purpose</span></a></h2>
 <p>This object represents a subset of the Microsoft Server DHCP properties.</p>
-<h2 id="endpoint" tabindex="-1"><a class="header-anchor" href="#endpoint"><span>Endpoint</span></a></h2>
+<h2 id="endpoints" tabindex="-1"><a class="header-anchor" href="#endpoints"><span>Endpoints</span></a></h2>
 <table>
 <thead>
 <tr>
 <th>Method</th>
-<th>Path</th>
-<th>Notes</th>
+<th>URL</th>
+<th>Behavior</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/msserver:dhcp</code></td>
-<td>Search or list objects of this type.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/msserver:dhcp</code></td>
+<td>Collection query. Returns matching objects; request body is not used.</td>
 </tr>
 <tr>
 <td>GET</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Read one object returned by a previous search.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Specific object read. Requires an object reference returned by a prior search or create response.</td>
 </tr>
 <tr>
 <td>POST</td>
-<td><code>/wapi/v2.13.7/msserver:dhcp</code></td>
-<td>Create an object when required fields are supplied.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/msserver:dhcp</code></td>
+<td>Create operation against the object collection. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>PUT</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Update fields on an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Update operation against an existing object reference. Request body contains writable fields.</td>
 </tr>
 <tr>
 <td>DELETE</td>
-<td><code>/wapi/v2.13.7/{object-reference}</code></td>
-<td>Delete an existing object reference.</td>
+<td><code>https://&lt;host&gt;/wapi/v2.13.7/&lt;object-reference&gt;</code></td>
+<td>Delete operation against an existing object reference. Request body is not used.</td>
 </tr>
 </tbody>
 </table>
+<p>Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.</p>
 <h2 id="authentication" tabindex="-1"><a class="header-anchor" href="#authentication"><span>Authentication</span></a></h2>
 <p>Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.</p>
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 <h2 id="required-fields-for-create" tabindex="-1"><a class="header-anchor" href="#required-fields-for-create"><span>Required Fields For Create</span></a></h2>
 <p>This object has no required create fields documented in the source reference, or creation is not supported.</p>
-<h2 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h2>
+<p><span id="object-reference"></span></p>
+<h2 id="object-references" tabindex="-1"><a class="header-anchor" href="#object-references"><span>Object References</span></a></h2>
+<p>References to msserver:dhcp are <a href="../../../getting-started/overview/index.html#glossary-references">object references</a>.
+The <em>name</em> part of a Microsoft Server DHCP properties object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The address of the Microsoft Server to which the DHCP properties apply.</p></li>
+</ul>
+</blockquote>
+<p>Example: msserver:dhcp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1.0.0.1</p>
+<h2 id="restrictions" tabindex="-1"><a class="header-anchor" href="#restrictions"><span>Restrictions</span></a></h2>
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+<p><span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span></p>
+<h2 id="fields" tabindex="-1"><a class="header-anchor" href="#fields"><span>Fields</span></a></h2>
+<p>Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Create</th>
+<th>Readable</th>
+<th>Writable/Updateable</th>
+<th>Searchable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#field-address"><code>address</code></a></td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><a href="#field-comment"><code>comment</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dhcp-utilization"><code>dhcp_utilization</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dhcp-utilization-status"><code>dhcp_utilization_status</code></a></td>
+<td>String. Valid values are: FULL HIGH LOW NORMAL</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-dynamic-hosts"><code>dynamic_hosts</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-last-sync-ts"><code>last_sync_ts</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-login-name"><code>login_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-login-password"><code>login_password</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-network-view"><code>network_view</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-next-sync-control"><code>next_sync_control</code></a></td>
+<td>String. Valid values are: NONE START STOP</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-read-only"><code>read_only</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-server-name"><code>server_name</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-static-hosts"><code>static_hosts</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status"><code>status</code></a></td>
+<td>String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status-detail"><code>status_detail</code></a></td>
+<td>String.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-status-last-updated"><code>status_last_updated</code></a></td>
+<td>Timestamp.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-supports-failover"><code>supports_failover</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-synchronization-interval"><code>synchronization_interval</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-total-hosts"><code>total_hosts</code></a></td>
+<td>Unsigned integer.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-login"><code>use_login</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td><a href="#field-use-synchronization-interval"><code>use_synchronization_interval</code></a></td>
+<td>Bool.</td>
+<td>Optional/conditional</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<section class="field-detail" aria-labelledby="field-address">
+<span id="address"></span><span id="msserver-dhcp-address"></span><span id="msserver:dhcp.address"></span>
+<h3 id="field-address"><code>address</code></h3>
+<p>The address or FQDN of the DHCP Microsoft Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Values with leading or trailing white space are not valid for this field.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The address is part of the base object.</p>
+<p>The address cannot be updated.</p>
+<p>address cannot be written.</p></div>
+<h4 id="address-examples" tabindex="-1"><a class="header-anchor" href="#address-examples"><span>address Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-address">
+<p>Search by this field:</p>
+<pre class="code-block language-text"><code class="language-text">GET https://&lt;host>/wapi/v2.13.7/msserver:dhcp?address=%3Caddress%3E
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="msserver-dhcp-comment"></span><span id="msserver:dhcp.comment"></span>
+<h3 id="field-comment"><code>comment</code></h3>
+<p>Comment from Microsoft Server</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The comment cannot be updated.</p>
+<p>comment cannot be written.</p></div>
+<h4 id="comment-examples" tabindex="-1"><a class="header-anchor" href="#comment-examples"><span>comment Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-comment">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"&lt;comment>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-dhcp-utilization">
+<span id="dhcp-utilization"></span><span id="msserver-dhcp-dhcp-utilization"></span><span id="msserver:dhcp.dhcp_utilization"></span>
+<h3 id="field-dhcp-utilization"><code>dhcp_utilization</code></h3>
+<p>The percentage of the total DHCP utilization of DHCP objects belonging
+to the DHCP Microsoft Server multiplied by 1000. This is the percentage
+of the total number of available IP addresses from all the DHCP objects
+belonging to the DHCP Microsoft Server versus the total number of all IP
+addresses in all of the DHCP objects on the DHCP Microsoft Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The dhcp_utilization cannot be updated.</p>
+<p>dhcp_utilization cannot be written.</p></div>
+<h4 id="dhcp_utilization-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization-examples"><span>dhcp_utilization Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dhcp-utilization">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dhcp_utilization"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-dhcp-utilization-status">
+<span id="dhcp-utilization-status"></span><span id="msserver-dhcp-dhcp-utilization-status"></span><span id="msserver:dhcp.dhcp_utilization_status"></span>
+<h3 id="field-dhcp-utilization-status"><code>dhcp_utilization_status</code></h3>
+<p>A string describing the utilization level of
+DHCP objects that belong to the DHCP Microsoft Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: FULL HIGH LOW NORMAL</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The dhcp_utilization_status cannot be updated.</p>
+<p>dhcp_utilization_status cannot be written.</p></div>
+<h4 id="dhcp_utilization_status-examples" tabindex="-1"><a class="header-anchor" href="#dhcp_utilization_status-examples"><span>dhcp_utilization_status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dhcp-utilization-status">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dhcp_utilization_status"</span><span class="token operator">:</span> <span class="token string">"&lt;dhcp_utilization_status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-dynamic-hosts">
+<span id="dynamic-hosts"></span><span id="msserver-dhcp-dynamic-hosts"></span><span id="msserver:dhcp.dynamic_hosts"></span>
+<h3 id="field-dynamic-hosts"><code>dynamic_hosts</code></h3>
+<p>The total number of DHCP leases issued for the DHCP objects on the
+DHCP Microsoft Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The dynamic_hosts cannot be updated.</p>
+<p>dynamic_hosts cannot be written.</p></div>
+<h4 id="dynamic_hosts-examples" tabindex="-1"><a class="header-anchor" href="#dynamic_hosts-examples"><span>dynamic_hosts Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-dynamic-hosts">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"dynamic_hosts"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-last-sync-ts">
+<span id="last-sync-ts"></span><span id="msserver-dhcp-last-sync-ts"></span><span id="msserver:dhcp.last_sync_ts"></span>
+<h3 id="field-last-sync-ts"><code>last_sync_ts</code></h3>
+<p>Timestamp of the last synchronization attempt</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The last_sync_ts cannot be updated.</p>
+<p>last_sync_ts cannot be written.</p></div>
+<h4 id="last_sync_ts-examples" tabindex="-1"><a class="header-anchor" href="#last_sync_ts-examples"><span>last_sync_ts Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-last-sync-ts">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"last_sync_ts"</span><span class="token operator">:</span> <span class="token string">"&lt;last_sync_ts>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-login-name">
+<span id="login-name"></span><span id="msserver-dhcp-login-name"></span><span id="msserver:dhcp.login_name"></span>
+<h3 id="field-login-name"><code>login_name</code></h3>
+<p>The login name of the DHCP Microsoft Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>undefined</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>login_name is associated with the field <a href="./index.html#msserver-dhcp-use-login">use_login</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="login_name-examples" tabindex="-1"><a class="header-anchor" href="#login_name-examples"><span>login_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-login-name">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"login_name"</span><span class="token operator">:</span> <span class="token string">"&lt;login_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"login_name"</span><span class="token operator">:</span> <span class="token string">"&lt;login_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-login-password">
+<span id="login-password"></span><span id="msserver-dhcp-login-password"></span><span id="msserver:dhcp.login_password"></span>
+<h3 id="field-login-password"><code>login_password</code></h3>
+<p>The login password of the DHCP Microsoft Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>undefined</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>login_password is associated with the field <a href="./index.html#msserver-dhcp-use-login">use_login</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p>
+<p>login_password is not readable.</p></div>
+<h4 id="login_password-examples" tabindex="-1"><a class="header-anchor" href="#login_password-examples"><span>login_password Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-login-password">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"login_password"</span><span class="token operator">:</span> <span class="token string">"&lt;login_password>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-network-view">
+<span id="network-view"></span><span id="msserver-dhcp-network-view"></span><span id="msserver:dhcp.network_view"></span>
+<h3 id="field-network-view"><code>network_view</code></h3>
+<p>Network view to update</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The network_view cannot be updated.</p>
+<p>network_view cannot be written.</p></div>
+<h4 id="network_view-examples" tabindex="-1"><a class="header-anchor" href="#network_view-examples"><span>network_view Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-network-view">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"network_view"</span><span class="token operator">:</span> <span class="token string">"&lt;network_view>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-next-sync-control">
+<span id="next-sync-control"></span><span id="msserver-dhcp-next-sync-control"></span><span id="msserver:dhcp.next_sync_control"></span>
+<h3 id="field-next-sync-control"><code>next_sync_control</code></h3>
+<p>Defines what control to apply on the DHCP server</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: NONE START STOP</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>undefined</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="next_sync_control-examples" tabindex="-1"><a class="header-anchor" href="#next_sync_control-examples"><span>next_sync_control Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-next-sync-control">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"next_sync_control"</span><span class="token operator">:</span> <span class="token string">"&lt;next_sync_control>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"next_sync_control"</span><span class="token operator">:</span> <span class="token string">"&lt;next_sync_control>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-read-only">
+<span id="read-only"></span><span id="msserver-dhcp-read-only"></span><span id="msserver:dhcp.read_only"></span>
+<h3 id="field-read-only"><code>read_only</code></h3>
+<p>Whether Microsoft server is read only</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The read_only cannot be updated.</p>
+<p>read_only cannot be written.</p></div>
+<h4 id="read_only-examples" tabindex="-1"><a class="header-anchor" href="#read_only-examples"><span>read_only Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-read-only">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"read_only"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-server-name">
+<span id="server-name"></span><span id="msserver-dhcp-server-name"></span><span id="msserver:dhcp.server_name"></span>
+<h3 id="field-server-name"><code>server_name</code></h3>
+<p>Microsoft server address</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The server_name cannot be updated.</p>
+<p>server_name cannot be written.</p></div>
+<h4 id="server_name-examples" tabindex="-1"><a class="header-anchor" href="#server_name-examples"><span>server_name Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-server-name">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"server_name"</span><span class="token operator">:</span> <span class="token string">"&lt;server_name>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-static-hosts">
+<span id="static-hosts"></span><span id="msserver-dhcp-static-hosts"></span><span id="msserver:dhcp.static_hosts"></span>
+<h3 id="field-static-hosts"><code>static_hosts</code></h3>
+<p>The number of static DHCP addresses configured in DHCP objects that
+belong to the DHCP Microsoft Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The static_hosts cannot be updated.</p>
+<p>static_hosts cannot be written.</p></div>
+<h4 id="static_hosts-examples" tabindex="-1"><a class="header-anchor" href="#static_hosts-examples"><span>static_hosts Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-static-hosts">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"static_hosts"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status">
+<span id="status"></span><span id="msserver-dhcp-status"></span><span id="msserver:dhcp.status"></span>
+<h3 id="field-status"><code>status</code></h3>
+<p>Status of the Microsoft DHCP Service</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String. Valid values are: FAILED INACTIVE OFFLINE UNKNOWN WARNING WORKING</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>undefined</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>undefined</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="status-examples" tabindex="-1"><a class="header-anchor" href="#status-examples"><span>status Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"&lt;status>"</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status"</span><span class="token operator">:</span> <span class="token string">"&lt;status>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status-detail">
+<span id="status-detail"></span><span id="msserver-dhcp-status-detail"></span><span id="msserver:dhcp.status_detail"></span>
+<h3 id="field-status-detail"><code>status_detail</code></h3>
+<p>Detailed status of the DHCP status</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>String.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status_detail cannot be updated.</p>
+<p>status_detail cannot be written.</p></div>
+<h4 id="status_detail-examples" tabindex="-1"><a class="header-anchor" href="#status_detail-examples"><span>status_detail Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status-detail">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status_detail"</span><span class="token operator">:</span> <span class="token string">"&lt;status_detail>"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-status-last-updated">
+<span id="status-last-updated"></span><span id="msserver-dhcp-status-last-updated"></span><span id="msserver:dhcp.status_last_updated"></span>
+<h3 id="field-status-last-updated"><code>status_last_updated</code></h3>
+<p>Timestamp of the last update</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Timestamp.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The status_last_updated cannot be updated.</p>
+<p>status_last_updated cannot be written.</p></div>
+<h4 id="status_last_updated-examples" tabindex="-1"><a class="header-anchor" href="#status_last_updated-examples"><span>status_last_updated Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-status-last-updated">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"status_last_updated"</span><span class="token operator">:</span> <span class="token string">"2026-01-01T00:00:00Z"</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-supports-failover">
+<span id="supports-failover"></span><span id="msserver-dhcp-supports-failover"></span><span id="msserver:dhcp.supports_failover"></span>
+<h3 id="field-supports-failover"><code>supports_failover</code></h3>
+<p>Flag indicating if the DHCP supports Failover</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The supports_failover cannot be updated.</p>
+<p>supports_failover cannot be written.</p></div>
+<h4 id="supports_failover-examples" tabindex="-1"><a class="header-anchor" href="#supports_failover-examples"><span>supports_failover Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-supports-failover">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"supports_failover"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-synchronization-interval">
+<span id="synchronization-interval"></span><span id="msserver-dhcp-synchronization-interval"></span><span id="msserver:dhcp.synchronization_interval"></span>
+<h3 id="field-synchronization-interval"><code>synchronization_interval</code></h3>
+<p>The minimum number of minutes between two synchronizations.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>2</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>synchronization_interval is associated with the field <a href="./index.html#msserver-dhcp-use-synchronization-interval">use_synchronization_interval</a> (see <a href="../../glossary/index.html#glossary-use">use flag</a>).</p></div>
+<h4 id="synchronization_interval-examples" tabindex="-1"><a class="header-anchor" href="#synchronization_interval-examples"><span>synchronization_interval Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-synchronization-interval">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"synchronization_interval"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"synchronization_interval"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-total-hosts">
+<span id="total-hosts"></span><span id="msserver-dhcp-total-hosts"></span><span id="msserver:dhcp.total_hosts"></span>
+<h3 id="field-total-hosts"><code>total_hosts</code></h3>
+<p>The total number of DHCP addresses configured in DHCP objects that
+belong to the DHCP Microsoft Server.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Unsigned integer.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>Optional or conditional when writable</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<div class="field-notes"><strong>Additional notes:</strong>
+<p>The total_hosts cannot be updated.</p>
+<p>total_hosts cannot be written.</p></div>
+<h4 id="total_hosts-examples" tabindex="-1"><a class="header-anchor" href="#total_hosts-examples"><span>total_hosts Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-total-hosts">
+<p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"total_hosts"</span><span class="token operator">:</span> <span class="token number">10</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-login">
+<span id="use-login"></span><span id="msserver-dhcp-use-login"></span><span id="msserver:dhcp.use_login"></span>
+<h3 id="field-use-login"><code>use_login</code></h3>
+<p>Use flag for: login_name
+, login_password</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_login-examples" tabindex="-1"><a class="header-anchor" href="#use_login-examples"><span>use_login Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-login">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_login"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_login"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<section class="field-detail" aria-labelledby="field-use-synchronization-interval">
+<span id="use-synchronization-interval"></span><span id="msserver-dhcp-use-synchronization-interval"></span><span id="msserver:dhcp.use_synchronization_interval"></span>
+<h3 id="field-use-synchronization-interval"><code>use_synchronization_interval</code></h3>
+<p>Use flag for: synchronization_interval</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Type</td>
+<td>Bool.</td>
+</tr>
+<tr>
+<td>Create status</td>
+<td>See create notes</td>
+</tr>
+<tr>
+<td>Readable</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Writable/updateable</td>
+<td>Yes, when operation restrictions allow it</td>
+</tr>
+<tr>
+<td>Searchable</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Default</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+<div class="field-notes"><strong>Create/default notes:</strong>
+<p>The default value is <em>False</em>.</p></div>
+<div class="field-notes"><strong>Search notes:</strong>
+<p>The field is not available for search.</p></div>
+<h4 id="use_synchronization_interval-examples" tabindex="-1"><a class="header-anchor" href="#use_synchronization_interval-examples"><span>use_synchronization_interval Examples</span></a></h4>
+<div class="field-examples" data-field-example="field-use-synchronization-interval">
+<p>Request body example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"use_synchronization_interval"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Response field example:</p>
+<pre class="code-block language-json"><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
+  <span class="token property">"use_synchronization_interval"</span><span class="token operator">:</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+</code></pre></div>
+</section>
+<h2 id="examples" tabindex="-1"><a class="header-anchor" href="#examples"><span>Examples</span></a></h2>
+<h3 id="read-or-search-example" tabindex="-1"><a class="header-anchor" href="#read-or-search-example"><span>Read Or Search Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-227-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-227-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-227-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-227-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-227-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-227-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-227-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-227-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-324-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-324-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-324-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-324-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-324-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-324-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-324-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-324-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-227-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-curl-tab" data-language="curl">
+<div id="tabs-324-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
 <span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
@@ -132,9 +1414,9 @@
 <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/msserver:dhcp?_return_fields%2B=comment&amp;_max_results=25"</span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/msserver:dhcp?_return_fields=address&amp;_max_results=25"</span>
 </code></pre></div>
-<div id="tabs-227-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-python-tab" data-language="python">
+<div id="tabs-324-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -143,7 +1425,7 @@ username <span class="token operator">=</span> os<span class="token punctuation"
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
 
 url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/msserver:dhcp"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields+"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"address"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
 
 response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
     url<span class="token punctuation">,</span>
@@ -155,7 +1437,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-227-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-bash-tab" data-language="bash">
+<div id="tabs-324-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -166,17 +1448,17 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/msserver:dhcp?_return_fields%2B=comment&amp;_max_results=25"</span><span class="token variable">)</span></span>
+  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/msserver:dhcp?_return_fields=address&amp;_max_results=25"</span><span class="token variable">)</span></span>
 
 <span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
 </code></pre></div>
-<div id="tabs-227-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-227-powershell-tab" data-language="powershell">
+<div id="tabs-324-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-324-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
 <span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
 <span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/msserver:dhcp?_return_fields%2B=comment&amp;_max_results=25"</span>
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/msserver:dhcp?_return_fields=address&amp;_max_results=25"</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
     <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
@@ -187,15 +1469,15 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
-<h2 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h2>
+<h3 id="create-example" tabindex="-1"><a class="header-anchor" href="#create-example"><span>Create Example</span></a></h3>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-228-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-228-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-228-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-228-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-228-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-228-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-228-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-228-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-325-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-325-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-325-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-325-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-325-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-325-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-325-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-325-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-228-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-curl-tab" data-language="curl">
+<div id="tabs-325-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-curl-tab" data-language="curl">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span> <span class="token punctuation">\</span>
@@ -204,7 +1486,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">'{}'</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/msserver:dhcp"</span>
 </code></pre></div>
-<div id="tabs-228-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-python-tab" data-language="python">
+<div id="tabs-325-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
@@ -219,7 +1501,7 @@ response <span class="token operator">=</span> requests<span class="token punctu
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-228-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-bash-tab" data-language="bash">
+<div id="tabs-325-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
@@ -232,7 +1514,7 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span> <span class="token punctuation">\</span>
   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/msserver:dhcp"</span>
 </code></pre></div>
-<div id="tabs-228-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-228-powershell-tab" data-language="powershell">
+<div id="tabs-325-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-325-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
 {}
 '</span>@
@@ -244,12 +1526,64 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
 </code></pre></div>
 </div>
+<h3 id="update-example" tabindex="-1"><a class="header-anchor" href="#update-example"><span>Update Example</span></a></h3>
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-326-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-326-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-326-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-326-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-326-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-326-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-326-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-326-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-326-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">'{   "login_name": "&lt;login_name>",   "login_password": "&lt;login_password>" }'</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-326-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-python-tab" data-language="python">
+<pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
+<span class="token keyword">import</span> requests
+
+payload <span class="token operator">=</span> <span class="token punctuation">{</span>
+  <span class="token string">"login_name"</span><span class="token punctuation">:</span> <span class="token string">"&lt;login_name>"</span><span class="token punctuation">,</span>
+  <span class="token string">"login_password"</span><span class="token punctuation">:</span> <span class="token string">"&lt;login_password>"</span>
+<span class="token punctuation">}</span>
+
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/&lt;object-reference>"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+</code></pre></div>
+<div id="tabs-326-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-bash-tab" data-language="bash">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
+<span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token string">'{   "login_name": "&lt;login_name>",   "login_password": "&lt;login_password>" }'</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/&lt;object-reference>"</span>
+</code></pre></div>
+<div id="tabs-326-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-326-powershell-tab" data-language="powershell">
+<pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$Body</span> = @<span class="token string">'
+{
+  "login_name": "&lt;login_name>",
+  "login_password": "&lt;login_password>"
+}
+'</span>@
+
+<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$env</span>:WAPI_HOST/wapi/v2.13.7/&lt;object-reference>"</span>
+<span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
+</code></pre></div>
+</div>
 <h2 id="success-response" tabindex="-1"><a class="header-anchor" href="#success-response"><span>Success Response</span></a></h2>
-<p>Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.</p>
+<p>Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.</p>
 <pre class="code-block language-json"><code class="language-json"><span class="token punctuation">[</span>
   <span class="token punctuation">{</span>
     <span class="token property">"_ref"</span><span class="token operator">:</span> <span class="token string">"msserver:dhcp/&lt;object-reference>"</span><span class="token punctuation">,</span>
-    <span class="token property">"comment"</span><span class="token operator">:</span> <span class="token string">"Example object returned by WAPI"</span>
+    <span class="token property">"address"</span><span class="token operator">:</span> <span class="token string">"192.0.2.10"</span>
   <span class="token punctuation">}</span>
 <span class="token punctuation">]</span>
 </code></pre><h2 id="error-guidance" tabindex="-1"><a class="header-anchor" href="#error-guidance"><span>Error Guidance</span></a></h2>
@@ -292,395 +1626,10 @@ response<span class="token punctuation">.</span>raise_for_status<span class="tok
 <h2 id="pagination-filtering-and-return-fields" tabindex="-1"><a class="header-anchor" href="#pagination-filtering-and-return-fields"><span>Pagination, Filtering, And Return Fields</span></a></h2>
 <p>Use <code>_return_fields</code> to restrict fields, <code>_return_fields+</code> to add fields, <code>_max_results</code> to limit results, and <code>_paging=1&amp;_return_as_object=1</code> for large result sets.</p>
 <h2 id="object-reference-handling" tabindex="-1"><a class="header-anchor" href="#object-reference-handling"><span>Object Reference Handling</span></a></h2>
-<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations.</p>
-<h2 id="migrated-reference" tabindex="-1"><a class="header-anchor" href="#migrated-reference"><span>Migrated Reference</span></a></h2>
-<section id="msserver-dhcp-microsoft-server-dhcp-properties-object">
+<p>Object references are installation-specific. Search first, store the returned <code>_ref</code>, and use that value for read, update, or delete operations where those methods are documented above.</p>
+<h2 id="additional-object-specific-notes" tabindex="-1"><a class="header-anchor" href="#additional-object-specific-notes"><span>Additional Object-Specific Notes</span></a></h2>
+<h1>msserver:dhcp : Microsoft Server DHCP properties object.</h1>
 <p>This object represents a subset of the Microsoft Server DHCP properties.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to msserver:dhcp are <a href="../../../getting-started/overview/index.html">object references</a>.
-The <em>name</em> part of a Microsoft Server DHCP properties object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The address of the Microsoft Server to which the DHCP properties apply.</p></li>
-</ul>
-</blockquote>
-<p>Example: msserver:dhcp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:1.0.0.1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>address</strong>.</p>
-<section id="address">
-<h3>address</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.address">
-address</dt>
-<dd></dd></dl>
-<p>The address or FQDN of the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The address is part of the base object.</p>
-<p>The address cannot be updated.</p>
-<p>address cannot be written.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.comment">
-comment</dt>
-<dd></dd></dl>
-<p>Comment from Microsoft Server</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The comment cannot be updated.</p>
-<p>comment cannot be written.</p>
-</section>
-<section id="dhcp-utilization">
-<h3>dhcp_utilization</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.dhcp_utilization">
-dhcp_utilization</dt>
-<dd></dd></dl>
-<p>The percentage of the total DHCP utilization of DHCP objects belonging
-to the DHCP Microsoft Server multiplied by 1000. This is the percentage
-of the total number of available IP addresses from all the DHCP objects
-belonging to the DHCP Microsoft Server versus the total number of all IP
-addresses in all of the DHCP objects on the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dhcp_utilization cannot be updated.</p>
-<p>dhcp_utilization cannot be written.</p>
-</section>
-<section id="dhcp-utilization-status">
-<h3>dhcp_utilization_status</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.dhcp_utilization_status">
-dhcp_utilization_status</dt>
-<dd></dd></dl>
-<p>A string describing the utilization level of
-DHCP objects that belong to the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FULL</p></li>
-<li><p>HIGH</p></li>
-<li><p>LOW</p></li>
-<li><p>NORMAL</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dhcp_utilization_status cannot be updated.</p>
-<p>dhcp_utilization_status cannot be written.</p>
-</section>
-<section id="dynamic-hosts">
-<h3>dynamic_hosts</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.dynamic_hosts">
-dynamic_hosts</dt>
-<dd></dd></dl>
-<p>The total number of DHCP leases issued for the DHCP objects on the
-DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The dynamic_hosts cannot be updated.</p>
-<p>dynamic_hosts cannot be written.</p>
-</section>
-<section id="last-sync-ts">
-<h3>last_sync_ts</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.last_sync_ts">
-last_sync_ts</dt>
-<dd></dd></dl>
-<p>Timestamp of the last synchronization attempt</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The last_sync_ts cannot be updated.</p>
-<p>last_sync_ts cannot be written.</p>
-</section>
-<section id="login-name">
-<h3>login_name</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.login_name">
-login_name</dt>
-<dd></dd></dl>
-<p>The login name of the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>login_name is associated with the field <a href="#migrated-reference">use_login</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="login-password">
-<h3>login_password</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.login_password">
-login_password</dt>
-<dd></dd></dl>
-<p>The login password of the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>login_password is associated with the field <a href="#migrated-reference">use_login</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-<p>login_password is not readable.</p>
-</section>
-<section id="network-view">
-<h3>network_view</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.network_view">
-network_view</dt>
-<dd></dd></dl>
-<p>Network view to update</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The network_view cannot be updated.</p>
-<p>network_view cannot be written.</p>
-</section>
-<section id="next-sync-control">
-<h3>next_sync_control</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.next_sync_control">
-next_sync_control</dt>
-<dd></dd></dl>
-<p>Defines what control to apply on the DHCP server</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>NONE</p></li>
-<li><p>START</p></li>
-<li><p>STOP</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="read-only">
-<h3>read_only</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.read_only">
-read_only</dt>
-<dd></dd></dl>
-<p>Whether Microsoft server is read only</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The read_only cannot be updated.</p>
-<p>read_only cannot be written.</p>
-</section>
-<section id="server-name">
-<h3>server_name</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.server_name">
-server_name</dt>
-<dd></dd></dl>
-<p>Microsoft server address</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The server_name cannot be updated.</p>
-<p>server_name cannot be written.</p>
-</section>
-<section id="static-hosts">
-<h3>static_hosts</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.static_hosts">
-static_hosts</dt>
-<dd></dd></dl>
-<p>The number of static DHCP addresses configured in DHCP objects that
-belong to the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The static_hosts cannot be updated.</p>
-<p>static_hosts cannot be written.</p>
-</section>
-<section id="status">
-<h3>status</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.status">
-status</dt>
-<dd></dd></dl>
-<p>Status of the Microsoft DHCP Service</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<dl>
-<dt>Valid values are:</dt><dd><ul>
-<li><p>FAILED</p></li>
-<li><p>INACTIVE</p></li>
-<li><p>OFFLINE</p></li>
-<li><p>UNKNOWN</p></li>
-<li><p>WARNING</p></li>
-<li><p>WORKING</p></li>
-</ul>
-</dd>
-</dl>
-<p><strong>Create</strong></p>
-<p>The default value is <em>undefined</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="status-detail">
-<h3>status_detail</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.status_detail">
-status_detail</dt>
-<dd></dd></dl>
-<p>Detailed status of the DHCP status</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status_detail cannot be updated.</p>
-<p>status_detail cannot be written.</p>
-</section>
-<section id="status-last-updated">
-<h3>status_last_updated</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.status_last_updated">
-status_last_updated</dt>
-<dd></dd></dl>
-<p>Timestamp of the last update</p>
-<p><strong>Type</strong></p>
-<p>Timestamp.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The status_last_updated cannot be updated.</p>
-<p>status_last_updated cannot be written.</p>
-</section>
-<section id="supports-failover">
-<h3>supports_failover</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.supports_failover">
-supports_failover</dt>
-<dd></dd></dl>
-<p>Flag indicating if the DHCP supports Failover</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The supports_failover cannot be updated.</p>
-<p>supports_failover cannot be written.</p>
-</section>
-<section id="synchronization-interval">
-<h3>synchronization_interval</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.synchronization_interval">
-synchronization_interval</dt>
-<dd></dd></dl>
-<p>The minimum number of minutes between two synchronizations.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>2</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>synchronization_interval is associated with the field <a href="#migrated-reference">use_synchronization_interval</a> (see <a href="../../glossary/index.html">use flag</a>).</p>
-</section>
-<section id="total-hosts">
-<h3>total_hosts</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.total_hosts">
-total_hosts</dt>
-<dd></dd></dl>
-<p>The total number of DHCP addresses configured in DHCP objects that
-belong to the DHCP Microsoft Server.</p>
-<p><strong>Type</strong></p>
-<p>Unsigned integer.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The total_hosts cannot be updated.</p>
-<p>total_hosts cannot be written.</p>
-</section>
-<section id="use-login">
-<h3>use_login</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.use_login">
-use_login</dt>
-<dd></dd></dl>
-<p>Use flag for: login_name
-, login_password</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="use-synchronization-interval">
-<h3>use_synchronization_interval</h3>
-<dl class="wapi attribute">
-<dt id="msserver:dhcp.use_synchronization_interval">
-use_synchronization_interval</dt>
-<dd></dd></dl>
-<p>Use flag for: synchronization_interval</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -851,7 +1800,6 @@ use_synchronization_interval</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
 
 </article>

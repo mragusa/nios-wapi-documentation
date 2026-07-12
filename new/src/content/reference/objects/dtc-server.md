@@ -8,19 +8,23 @@ sourcePath: "objects/dtc.server.html"
 permalink: "/reference/objects/dtc-server/index.html"
 ---
 
+<span id="module-dtc:server"></span><span id="dtc-server-dtc-server-object"></span>
+
 ## Purpose
 
 This is a DTC Server. Aka resource, virtual server or pool member.
 
-## Endpoint
+## Endpoints
 
-| Method | Path | Notes |
+| Method | URL | Behavior |
 |---|---|---|
-| GET | `/wapi/v2.13.7/dtc:server` | Search or list objects of this type. |
-| GET | `/wapi/v2.13.7/{object-reference}` | Read one object returned by a previous search. |
-| POST | `/wapi/v2.13.7/dtc:server` | Create an object when required fields are supplied. |
-| PUT | `/wapi/v2.13.7/{object-reference}` | Update fields on an existing object reference. |
-| DELETE | `/wapi/v2.13.7/{object-reference}` | Delete an existing object reference. |
+| GET | `https://<host>/wapi/v2.13.7/dtc:server` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/dtc:server` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
 ## Authentication
 
@@ -33,16 +37,669 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `host`
 - `name`
 
-## Read Or Search Example
+<span id="object-reference"></span>
+
+## Object References
+
+<p>References to dtc:server are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DTC Server object reference has the following components:</p>
+<blockquote><ul>
+<li><p>Name of DTC Server</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:server/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCServer1</p>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
+
+<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+
+## Fields
+
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`auto_create_host_record`](#field-auto-create-host-record) | Bool. | Optional/conditional | Yes | No | No |
+| [`comment`](#field-comment) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
+| [`disable`](#field-disable) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`extattrs`](#field-extattrs) | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . | Optional/conditional | Yes | Yes | Yes |
+| [`health`](#field-health) | A/An Health information struct. | Optional/conditional | Yes | No | No |
+| [`host`](#field-host) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`monitors`](#field-monitors) | A/An DTC Server Monitor struct array. | Optional/conditional | Yes | Yes | No |
+| [`name`](#field-name) | String. Values with leading or trailing white space are not valid for this field. | Required | Yes | Yes | Yes |
+| [`sni_hostname`](#field-sni-hostname) | String. | Optional/conditional | Yes | Yes | Yes |
+| [`use_sni_hostname`](#field-use-sni-hostname) | Bool. | Optional/conditional | Yes | Yes | No |
+| [`status_member`](#field-status-member) | String. | Search-only | No | No | Yes |
+
+<section class="field-detail" aria-labelledby="field-auto-create-host-record">
+<span id="auto-create-host-record"></span><span id="dtc-server-auto-create-host-record"></span><span id="dtc:server.auto_create_host_record"></span>
+
+<h3 id="field-auto-create-host-record"><code>auto_create_host_record</code></h3>
+
+<p>Enabling this option will auto-create a single read-only A/AAAA/CNAME
+record corresponding to the configured hostname and update it if the
+hostname changes.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+| Default | True |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>True</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### auto_create_host_record Examples
+
+<div class="field-examples" data-field-example="field-auto-create-host-record">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "auto_create_host_record": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-comment">
+<span id="comment"></span><span id="dtc-server-comment"></span><span id="dtc:server.comment"></span>
+
+<h3 id="field-comment"><code>comment</code></h3>
+
+<p>Comment for the DTC Server; maximum 256 characters.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The comment is part of the base object.</p></div>
+
+#### comment Examples
+
+<div class="field-examples" data-field-example="field-comment">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:server?comment=%3Ccomment%3E
+```
+
+Request body example:
+
+```json
+{
+  "comment": "<comment>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "comment": "<comment>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-disable">
+<span id="disable"></span><span id="dtc-server-disable"></span><span id="dtc:server.disable"></span>
+
+<h3 id="field-disable"><code>disable</code></h3>
+
+<p>Determines whether the DTC Server is disabled or not. When this is set
+to False, the fixed address is enabled.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### disable Examples
+
+<div class="field-examples" data-field-example="field-disable">
+
+Request body example:
+
+```json
+{
+  "disable": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "disable": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-extattrs">
+<span id="extattrs"></span><span id="dtc-server-extattrs"></span><span id="dtc:server.extattrs"></span>
+
+<h3 id="field-extattrs"><code>extattrs</code></h3>
+
+<p>Extensible attributes associated with the object.</p>
+<p>For valid values for extensible attributes,
+see <a href="/reference/extensible-attribute-reference/#extattrs-values">the following information</a>.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Extensible attributes. This field allows +/- to be specified as part of the field name when updating the object, see the following information . |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>For how to search extensible attributes, see <a href="/reference/extensible-attribute-reference/#extattrs-search">the following information</a>.</p></div>
+
+
+
+#### extattrs Examples
+
+<div class="field-examples" data-field-example="field-extattrs">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:server?extattrs=%3Cextattrs%3E
+```
+
+Request body example:
+
+```json
+{
+  "extattrs": "<extattrs>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "extattrs": "<extattrs>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-health">
+<span id="health"></span><span id="dtc-server-health"></span><span id="dtc:server.health"></span>
+
+<h3 id="field-health"><code>health</code></h3>
+
+<p>The health status.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An Health information struct. |
+| Create status | Optional or conditional when writable |
+| Readable | Yes |
+| Writable/updateable | No |
+| Searchable | No |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The health cannot be updated.</p>
+<p>health cannot be written.</p></div>
+
+#### health Examples
+
+<div class="field-examples" data-field-example="field-health">
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "health": {"value":"<health>"}
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-host">
+<span id="host"></span><span id="dtc-server-host"></span><span id="dtc:server.host"></span>
+
+<h3 id="field-host"><code>host</code></h3>
+
+<p>The address or FQDN of the server.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The host is part of the base object.</p></div>
+
+#### host Examples
+
+<div class="field-examples" data-field-example="field-host">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:server?host=%3Chost%3E
+```
+
+Request body example:
+
+```json
+{
+  "host": "<host>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "host": "<host>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-monitors">
+<span id="monitors"></span><span id="dtc-server-monitors"></span><span id="dtc:server.monitors"></span>
+
+<h3 id="field-monitors"><code>monitors</code></h3>
+
+<p>List of IP/FQDN and monitor pairs to be used for additional monitoring.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | A/An DTC Server Monitor struct array. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is:</p>
+<pre class="code-block"><code>empty
+</code></pre></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### monitors Examples
+
+<div class="field-examples" data-field-example="field-monitors">
+
+Request body example:
+
+```json
+{
+  "monitors": ["<monitors>"]
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "monitors": ["<monitors>"]
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-name">
+<span id="name"></span><span id="dtc-server-name"></span><span id="dtc:server.name"></span>
+
+<h3 id="field-name"><code>name</code></h3>
+
+<p>The DTC Server display name.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. Values with leading or trailing white space are not valid for this field. |
+| Create status | Required on create |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The field is required on creation.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>The name is part of the base object.</p></div>
+
+#### name Examples
+
+<div class="field-examples" data-field-example="field-name">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:server?name=%3Cname%3E
+```
+
+Request body example:
+
+```json
+{
+  "name": "<name>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "name": "<name>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-sni-hostname">
+<span id="sni-hostname"></span><span id="dtc-server-sni-hostname"></span><span id="dtc:server.sni_hostname"></span>
+
+<h3 id="field-sni-hostname"><code>sni_hostname</code></h3>
+
+<p>The hostname for Server Name Indication (SNI) in <a href="/reference/glossary/#glossary-fqdn">FQDN</a> format.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | Yes |
+| Default | empty |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>empty</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>sni_hostname is associated with the field <a href="/reference/objects/dtc-server/#dtc-server-use-sni-hostname">use_sni_hostname</a> (see <a href="/reference/glossary/#glossary-use">use flag</a>).</p></div>
+
+#### sni_hostname Examples
+
+<div class="field-examples" data-field-example="field-sni-hostname">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:server?sni_hostname=%3Csni_hostname%3E
+```
+
+Request body example:
+
+```json
+{
+  "sni_hostname": "<sni_hostname>"
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "sni_hostname": "<sni_hostname>"
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-use-sni-hostname">
+<span id="use-sni-hostname"></span><span id="dtc-server-use-sni-hostname"></span><span id="dtc:server.use_sni_hostname"></span>
+
+<h3 id="field-use-sni-hostname"><code>use_sni_hostname</code></h3>
+
+<p>Use flag for: sni_hostname</p>
+
+| Attribute | Value |
+|---|---|
+| Type | Bool. |
+| Create status | See create notes |
+| Readable | Yes |
+| Writable/updateable | Yes, when operation restrictions allow it |
+| Searchable | No |
+| Default | False |
+
+
+<div class="field-notes"><strong>Create/default notes:</strong>
+
+<p>The default value is <em>False</em>.</p></div>
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is not available for search.</p></div>
+
+
+
+#### use_sni_hostname Examples
+
+<div class="field-examples" data-field-example="field-use-sni-hostname">
+
+Request body example:
+
+```json
+{
+  "use_sni_hostname": true
+}
+```
+
+Response field example:
+
+```json
+{
+  "_ref": "dtc:server/<object-reference>",
+  "use_sni_hostname": true
+}
+```
+
+</div>
+
+</section>
+
+<section class="field-detail" aria-labelledby="field-status-member">
+<span id="status-member"></span><span id="dtc-server-status-member"></span><span id="dtc:server.status_member"></span>
+
+<h3 id="field-status-member"><code>status_member</code></h3>
+
+<p>The name of the status member to search for.</p>
+
+| Attribute | Value |
+|---|---|
+| Type | String. |
+| Create status | Optional or conditional when writable |
+| Readable | No |
+| Writable/updateable | No |
+| Searchable | Yes |
+
+
+
+
+<div class="field-notes"><strong>Search notes:</strong>
+
+<p>The field is available for search via</p>
+<ul>
+<li><p>‘~=’ (regular expression)</p></li>
+<li><p>‘=’ (exact equality)</p></li>
+<li><p>‘:=’ (case insensitive search)</p></li>
+</ul></div>
+
+<div class="field-notes"><strong>Additional notes:</strong>
+
+<p>status_member is a search-only field.</p></div>
+
+#### status_member Examples
+
+<div class="field-examples" data-field-example="field-status-member">
+
+Search by this field:
+
+```text
+GET https://<host>/wapi/v2.13.7/dtc:server?status_member=%3Cstatus_member%3E
+```
+
+</div>
+
+</section>
+
+## Examples
+
+### Read Or Search Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-106-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-106-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-106-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-106-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-106-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-106-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-106-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-106-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-149-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-149-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-149-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-149-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-149-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-149-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-149-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-149-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-106-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-curl-tab" data-language="curl">
+<div id="tabs-149-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-curl-tab" data-language="curl">
 
 ```bash
 : "${WAPI_HOST:?Set WAPI_HOST}"
@@ -52,11 +709,11 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:server?_return_fields%2B=comment&_max_results=25"
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:server?_return_fields=comment%2Chost%2Cname&_max_results=25"
 ```
 
 </div>
-<div id="tabs-106-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-python-tab" data-language="python">
+<div id="tabs-149-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-python-tab" data-language="python">
 
 ```python
 import os
@@ -67,7 +724,7 @@ username = os.environ["WAPI_USERNAME"]
 password = os.environ["WAPI_PASSWORD"]
 
 url = f"https://{host}/wapi/v2.13.7/dtc:server"
-params = {"_return_fields+": "comment", "_max_results": 25}
+params = {"_return_fields": "comment,host,name", "_max_results": 25}
 
 response = requests.get(
     url,
@@ -81,7 +738,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-106-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-bash-tab" data-language="bash">
+<div id="tabs-149-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -94,13 +751,13 @@ set -euo pipefail
 response=$(curl --fail-with-body --show-error --silent \
   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
   --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:server?_return_fields%2B=comment&_max_results=25")
+  "https://${WAPI_HOST}/wapi/v2.13.7/dtc:server?_return_fields=comment%2Chost%2Cname&_max_results=25")
 
 printf '%s\n' "$response"
 ```
 
 </div>
-<div id="tabs-106-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-106-powershell-tab" data-language="powershell">
+<div id="tabs-149-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-149-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
@@ -108,7 +765,7 @@ $UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
 $Credential = [pscredential]::new($UserName, $Password)
 
-$Uri = "https://$HostName/wapi/v2.13.7/dtc:server?_return_fields%2B=comment&_max_results=25"
+$Uri = "https://$HostName/wapi/v2.13.7/dtc:server?_return_fields=comment%2Chost%2Cname&_max_results=25"
 
 try {
     Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
@@ -122,16 +779,16 @@ catch {
 </div>
 </div>
 
-## Create Example
+### Create Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-107-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-107-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-107-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-107-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-107-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-107-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-150-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-150-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-150-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-150-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-150-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-150-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-150-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-150-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-107-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-curl-tab" data-language="curl">
+<div id="tabs-150-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-curl-tab" data-language="curl">
 
 ```bash
 curl --fail-with-body --show-error --silent \
@@ -144,7 +801,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-107-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-python-tab" data-language="python">
+<div id="tabs-150-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-python-tab" data-language="python">
 
 ```python
 import os
@@ -166,7 +823,7 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-107-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-bash-tab" data-language="bash">
+<div id="tabs-150-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
@@ -183,7 +840,7 @@ curl --fail-with-body --show-error --silent \
 ```
 
 </div>
-<div id="tabs-107-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-107-powershell-tab" data-language="powershell">
+<div id="tabs-150-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-150-powershell-tab" data-language="powershell">
 
 ```powershell
 $Body = @'
@@ -203,15 +860,87 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 </div>
 
+### Update Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-151-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-151-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-151-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-151-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-151-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-151-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-151-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-151-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-151-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request PUT   --data '{   "comment": "<comment>",   "disable": true }'   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-151-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {
+  "comment": "<comment>",
+  "disable": True
+}
+
+response = requests.put(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/<object-reference>",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-151-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{   "comment": "<comment>",   "disable": true }'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request PUT   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/<object-reference>"
+```
+
+</div>
+<div id="tabs-151-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-151-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{
+  "comment": "<comment>",
+  "disable": true
+}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/<object-reference>"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+
 ## Success Response
 
-Successful GET searches return a JSON list. Successful POST, PUT, and DELETE operations commonly return an object reference string unless return-field options request an object.
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
 ```json
 [
   {
     "_ref": "dtc:server/<object-reference>",
-    "comment": "Example object returned by WAPI"
+    "auto_create_host_record": true
   }
 ]
 ```
@@ -232,272 +961,16 @@ Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_
 
 ## Object Reference Handling
 
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations.
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Migrated Reference
+## Additional Object-Specific Notes
 
-<section id="dtc-server-dtc-server-object">
-
+<h1>dtc:server : DTC Server object.</h1>
 <p>This is a DTC Server. Aka resource, virtual server or pool member.</p>
-<section id="object-reference">
-<h2>Object Reference</h2>
-<p>References to dtc:server are <a href="/getting-started/overview/">object references</a>.
-The <em>name</em> part of a DTC Server object reference has the following components:</p>
-<blockquote><ul>
-<li><p>Name of DTC Server</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:server/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCServer1</p>
-</section>
-<section id="restrictions">
-<h2>Restrictions</h2>
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-</section>
-<section id="fields">
-<h2>Fields</h2>
-<p>These fields are actual members of the object;
-thus, they can be requested by using _return_fields,
-if the fields are readable.</p>
-<p>The basic version of the object contains the field(s): <strong>comment, host, name</strong>.</p>
-<p>The following fields are required to create this object:</p>
-<table class="docutils align-default">
-<colgroup>
-<col />
-<col />
-</colgroup>
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>host</p></td>
-<td></td>
-</tr>
-<tr class="row-odd"><td><p>name</p></td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<section id="auto-create-host-record">
-<h3>auto_create_host_record</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.auto_create_host_record">
-auto_create_host_record</dt>
-<dd></dd></dl>
 
-<p>Enabling this option will auto-create a single read-only A/AAAA/CNAME
-record corresponding to the configured hostname and update it if the
-hostname changes.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>True</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="comment">
-<h3>comment</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.comment">
-comment</dt>
-<dd></dd></dl>
 
-<p>Comment for the DTC Server; maximum 256 characters.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The comment is part of the base object.</p>
-</section>
-<section id="disable">
-<h3>disable</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.disable">
-disable</dt>
-<dd></dd></dl>
 
-<p>Determines whether the DTC Server is disabled or not. When this is set
-to False, the fixed address is enabled.</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="extattrs">
-<h3>extattrs</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.extattrs">
-extattrs</dt>
-<dd></dd></dl>
 
-<p>Extensible attributes associated with the object.</p>
-<p>For valid values for extensible attributes,
-see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Type</strong></p>
-<p>Extensible attributes.</p>
-<p>This field allows +/- to be specified as part of the field name when updating the object, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>For how to search extensible attributes, see <a href="/workflows/extensible-attributes/">the following information</a>.</p>
-</section>
-<section id="health">
-<h3>health</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.health">
-health</dt>
-<dd></dd></dl>
-
-<p>The health status.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">Health information</a> struct.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-<p><strong>Notes</strong></p>
-<p>The health cannot be updated.</p>
-<p>health cannot be written.</p>
-</section>
-<section id="host">
-<h3>host</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.host">
-host</dt>
-<dd></dd></dl>
-
-<p>The address or FQDN of the server.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The host is part of the base object.</p>
-</section>
-<section id="monitors">
-<h3>monitors</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.monitors">
-monitors</dt>
-<dd></dd></dl>
-
-<p>List of IP/FQDN and monitor pairs to be used for additional monitoring.</p>
-<p><strong>Type</strong></p>
-<p>A/An <a href="/reference/structs/">DTC Server Monitor</a> struct array.</p>
-<p><strong>Create</strong></p>
-<p>The default value is:</p>
-<pre class="code-block"><code>empty
-</code></pre>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-<section id="name">
-<h3>name</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.name">
-name</dt>
-<dd></dd></dl>
-
-<p>The DTC Server display name.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p>Values with leading or trailing white space are not valid for this field.</p>
-<p><strong>Create</strong></p>
-<p>The field is required on creation.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>The name is part of the base object.</p>
-</section>
-<section id="sni-hostname">
-<h3>sni_hostname</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.sni_hostname">
-sni_hostname</dt>
-<dd></dd></dl>
-
-<p>The hostname for Server Name Indication (SNI) in <a href="/reference/glossary/">FQDN</a> format.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>empty</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>sni_hostname is associated with the field <a href="#legacy-link">use_sni_hostname</a> (see <a href="/reference/glossary/">use flag</a>).</p>
-</section>
-<section id="use-sni-hostname">
-<h3>use_sni_hostname</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.use_sni_hostname">
-use_sni_hostname</dt>
-<dd></dd></dl>
-
-<p>Use flag for: sni_hostname</p>
-<p><strong>Type</strong></p>
-<p>Bool.</p>
-<p><strong>Create</strong></p>
-<p>The default value is <em>False</em>.</p>
-<p><strong>Search</strong></p>
-<p>The field is not available for search.</p>
-</section>
-</section>
-<section id="search-only-fields">
-<h2>Search-only Fields</h2>
-<p>These fields are used only for searching. They are not actual members of the object and therefore the server does not return these fields with this name unless they are nested return fields.</p>
-<section id="status-member">
-<h3>status_member</h3>
-<dl class="wapi attribute">
-<dt id="dtc:server.status_member">
-status_member</dt>
-<dd></dd></dl>
-
-<p>The name of the status member to search for.</p>
-<p><strong>Type</strong></p>
-<p>String.</p>
-<p><strong>Search</strong></p>
-<p>The field is available for search via</p>
-<ul>
-<li><p>‘~=’ (regular expression)</p></li>
-<li><p>‘=’ (exact equality)</p></li>
-<li><p>‘:=’ (case insensitive search)</p></li>
-</ul>
-<p><strong>Notes</strong></p>
-<p>status_member is a search-only field.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">
@@ -613,5 +1086,4 @@ status_member</dt>
 </tr>
 </tbody>
 </table>
-</section>
 </section>
