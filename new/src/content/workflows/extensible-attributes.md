@@ -10,10 +10,201 @@ Extensible attributes are name/value metadata attached to objects through the `e
 
 Extensible attribute values can be lists when the attribute definition allows multiple values. Search extensible attributes by prefixing the attribute name with `*`; supported search suffixes depend on the attribute value type.
 
-~~~text
-GET /wapi/v2.13.7/network?*Building:=Data%20Center
-~~~
+## Goal
+
+Find a network, search by the `Building` extensible attribute, add or update that attribute with `extattrs+`, and remove it with `extattrs-`.
+
+## Before You Start
+
+An extensible attribute definition named `Building` must already exist. The examples update an existing test network and then remove the `Building` value from that network.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `WAPI_HOST` | Appliance host name or address. |
+| `WAPI_USERNAME` | WAPI user name. |
+| `WAPI_PASSWORD` | WAPI password. |
+| `WAPI_NETWORK_CIDR` | Required existing test network CIDR. |
+| `WAPI_NETWORK_VIEW` | Optional network view. Defaults to `default`. |
+| `WAPI_EA_VALUE` | Optional `Building` value. Defaults to `Data Center`. |
+
+## Step 1: Fetch The Target Object
+
+Search the network by `network` and `network_view`, returning `_ref,network,extattrs`. Keep the returned `_ref` for updates.
+
+## Step 2: Search By Extensible Attribute
+
+Search extensible attributes by prefixing the attribute name with `*`. For a case-insensitive string match on `Building`, send `*Building:=<value>` as a query parameter.
+
+## Step 3: Add Or Update With extattrs+
+
+Use a JSON `PUT` body with `extattrs+` to add the value or update the existing value.
+
+## Step 4: Remove With extattrs-
+
+Use a JSON `PUT` body with `extattrs-` to remove the value. If you include a specific value under `extattrs-`, the appliance rejects the request when the current value differs.
+
+## Complete Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-5-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-5-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-5-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-5-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-5-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-5-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-5-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-5-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-5-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-curl-tab" data-language="curl">
+
+```bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_NETWORK_CIDR"
+
+WAPI_NETWORK_VIEW="${WAPI_NETWORK_VIEW:-default}"
+WAPI_EA_VALUE="${WAPI_EA_VALUE:-Data Center}"
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+
+search_response=$(curl --fail-with-body --show-error --silent --get   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Accept: application/json"   --data-urlencode "network=$WAPI_NETWORK_CIDR"   --data-urlencode "network_view=$WAPI_NETWORK_VIEW"   --data-urlencode "_return_fields=_ref,network,extattrs"   "$base_url/network")
+network_ref=$(printf '%s' "$search_response" | python3 -c 'import json,sys; data=json.load(sys.stdin); print(data[0]["_ref"] if data else "")')
+test -n "$network_ref"
+
+curl --fail-with-body --show-error --silent --get   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Accept: application/json"   --data-urlencode "*Building:=$WAPI_EA_VALUE"   --data-urlencode "_return_fields=network,extattrs"   "$base_url/network"
+
+update_body=$(printf '{"extattrs+":{"Building":{"value":"%s"}}}' "$WAPI_EA_VALUE")
+curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request PUT   --data "$update_body"   "$base_url/$network_ref?_return_fields=network,extattrs"
+
+remove_body='{"extattrs-":{"Building":{}}}'
+curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request PUT   --data "$remove_body"   "$base_url/$network_ref?_return_fields=network,extattrs"
+```
+
+</div>
+<div id="tabs-5-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+network_cidr = os.environ["WAPI_NETWORK_CIDR"]
+network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
+ea_value = os.environ.get("WAPI_EA_VALUE", "Data Center")
+base_url = f"https://{host}/wapi/v2.13.7"
+
+session = requests.Session()
+session.auth = (username, password)
+session.headers.update({"Accept": "application/json"})
+
+search = session.get(
+    f"{base_url}/network",
+    params={"network": network_cidr, "network_view": network_view, "_return_fields": "_ref,network,extattrs"},
+    timeout=30,
+)
+search.raise_for_status()
+matches = search.json()
+if not matches:
+    raise SystemExit("No matching network found")
+network_ref = matches[0]["_ref"]
+
+ea_search = session.get(
+    f"{base_url}/network",
+    params={"*Building:=" : ea_value, "_return_fields": "network,extattrs"},
+    timeout=30,
+)
+ea_search.raise_for_status()
+print("Networks with Building value:", ea_search.json())
+
+update = session.put(
+    f"{base_url}/{network_ref}",
+    params={"_return_fields": "network,extattrs"},
+    json={"extattrs+": {"Building": {"value": ea_value}}},
+    timeout=30,
+)
+update.raise_for_status()
+print("Updated extattrs:", update.json())
+
+remove = session.put(
+    f"{base_url}/{network_ref}",
+    params={"_return_fields": "network,extattrs"},
+    json={"extattrs-": {"Building": {}}},
+    timeout=30,
+)
+remove.raise_for_status()
+print("Removed extattr:", remove.json())
+```
+
+</div>
+<div id="tabs-5-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_NETWORK_CIDR"
+
+WAPI_NETWORK_VIEW="${WAPI_NETWORK_VIEW:-default}"
+WAPI_EA_VALUE="${WAPI_EA_VALUE:-Data Center}"
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+
+search_response=$(curl --fail-with-body --show-error --silent --get   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Accept: application/json"   --data-urlencode "network=$WAPI_NETWORK_CIDR"   --data-urlencode "network_view=$WAPI_NETWORK_VIEW"   --data-urlencode "_return_fields=_ref,network,extattrs"   "$base_url/network")
+network_ref=$(printf '%s' "$search_response" | python3 -c 'import json,sys; data=json.load(sys.stdin); print(data[0]["_ref"] if data else "")')
+test -n "$network_ref"
+
+curl --fail-with-body --show-error --silent --get   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Accept: application/json"   --data-urlencode "*Building:=$WAPI_EA_VALUE"   --data-urlencode "_return_fields=network,extattrs"   "$base_url/network"
+
+update_body=$(printf '{"extattrs+":{"Building":{"value":"%s"}}}' "$WAPI_EA_VALUE")
+curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request PUT   --data "$update_body"   "$base_url/$network_ref?_return_fields=network,extattrs"
+
+remove_body='{"extattrs-":{"Building":{}}}'
+curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request PUT   --data "$remove_body"   "$base_url/$network_ref?_return_fields=network,extattrs"
+```
+
+</div>
+<div id="tabs-5-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$NetworkCidr = $env:WAPI_NETWORK_CIDR
+$NetworkView = if ($env:WAPI_NETWORK_VIEW) { $env:WAPI_NETWORK_VIEW } else { 'default' }
+$EaValue = if ($env:WAPI_EA_VALUE) { $env:WAPI_EA_VALUE } else { 'Data Center' }
+$BaseUri = "https://$HostName/wapi/v2.13.7"
+
+$SearchUri = "$BaseUri/network?network=$([uri]::EscapeDataString($NetworkCidr))&network_view=$([uri]::EscapeDataString($NetworkView))&_return_fields=_ref,network,extattrs"
+$Matches = Invoke-RestMethod -Method Get -Uri $SearchUri -Credential $Credential -Headers @{ Accept = 'application/json' }
+if (-not $Matches) { throw 'No matching network found' }
+$NetworkRef = $Matches[0]._ref
+
+$EaSearchUri = "$BaseUri/network?*Building:=$([uri]::EscapeDataString($EaValue))&_return_fields=network,extattrs"
+Invoke-RestMethod -Method Get -Uri $EaSearchUri -Credential $Credential -Headers @{ Accept = 'application/json' }
+
+$UpdateBody = @{ 'extattrs+' = @{ Building = @{ value = $EaValue } } } | ConvertTo-Json -Depth 5
+Invoke-RestMethod -Method Put -Uri "$BaseUri/$NetworkRef?_return_fields=network,extattrs" -Credential $Credential -ContentType 'application/json' -Body $UpdateBody
+
+$RemoveBody = @{ 'extattrs-' = @{ Building = @{} } } | ConvertTo-Json -Depth 5
+Invoke-RestMethod -Method Put -Uri "$BaseUri/$NetworkRef?_return_fields=network,extattrs" -Credential $Credential -ContentType 'application/json' -Body $RemoveBody
+```
+
+</div>
+</div>
 
 Use JSON field suffixes such as `extattrs+` and `extattrs-` to add/update or remove values when supported. The appliance returns an error when the specified extensible attribute definition does not exist. Extensible attribute add/remove suffixes are supported only when using JSON.
+
+## Expected Result
+
+The update step returns the network with `extattrs` including `Building`. The remove step returns the same network without that value.
+
+## Troubleshooting
+
+If the appliance returns an extensible-attribute definition error, create the `Building` definition before running this workflow. If the search returns no network, verify `WAPI_NETWORK_CIDR` and `WAPI_NETWORK_VIEW`.
 
 See [Extensible Attribute Reference](/reference/extensible-attribute-reference/) for value formats, inheritance behavior, and update examples.

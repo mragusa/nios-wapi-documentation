@@ -69,77 +69,279 @@
     <h1>Batch Requests</h1>
     <p class="lead">Use the request object for multi-step workflows.</p>
   </header>
-  <p>The <code>request</code> object can execute a sequence of WAPI operations and pass state between steps. Use it when a workflow needs to search for a reference and then update that object in one request.</p>
+  <p>The <code>request</code> object can execute a sequence of WAPI operations and pass state between steps. Use it when a workflow needs to find a reference and then update that object in one POST to <code>/request</code>.</p>
+<h2 id="goal" tabindex="-1"><a class="header-anchor" href="#goal"><span>Goal</span></a></h2>
+<p>Use <code>STATE:ASSIGN</code>, <code>GET</code>, <code>assign_state</code>, <code>PUT</code>, and <code>STATE:DISPLAY</code> to update the comment on a test <code>record:host</code> object.</p>
+<h2 id="before-you-start" tabindex="-1"><a class="header-anchor" href="#before-you-start"><span>Before You Start</span></a></h2>
+<p>Use a host record that is safe to modify. This workflow updates the record comment and does not delete or restore the previous value.</p>
+<p>Required environment variables:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WAPI_HOST</code></td>
+<td>Appliance host name or address.</td>
+</tr>
+<tr>
+<td><code>WAPI_USERNAME</code></td>
+<td>WAPI user name.</td>
+</tr>
+<tr>
+<td><code>WAPI_PASSWORD</code></td>
+<td>WAPI password.</td>
+</tr>
+<tr>
+<td><code>WAPI_HOST_RECORD_NAME</code></td>
+<td>Required existing <code>record:host</code> name to update.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-1-seed-request-state" tabindex="-1"><a class="header-anchor" href="#step-1-seed-request-state"><span>Step 1: Seed Request State</span></a></h2>
+<p>The first request item uses <code>STATE:ASSIGN</code> to store the host name once. Later items read it with <code>##STATE:host_name:##</code>.</p>
+<h2 id="step-2-find-the-host-reference" tabindex="-1"><a class="header-anchor" href="#step-2-find-the-host-reference"><span>Step 2: Find The Host Reference</span></a></h2>
+<p>The <code>GET</code> item searches <code>record:host</code>, enables substitution, and copies the returned <code>_ref</code> into <code>host_ref</code> with <code>assign_state</code>. The item uses <code>discard: true</code> so the intermediate search result does not appear in the final response.</p>
+<h2 id="step-3-update-using-the-saved-reference" tabindex="-1"><a class="header-anchor" href="#step-3-update-using-the-saved-reference"><span>Step 3: Update Using The Saved Reference</span></a></h2>
+<p>The <code>PUT</code> item sets <code>object</code> to <code>##STATE:host_ref:##</code>, updates the comment, and stores the returned comment in <code>updated_comment</code>.</p>
+<h2 id="step-4-display-final-state" tabindex="-1"><a class="header-anchor" href="#step-4-display-final-state"><span>Step 4: Display Final State</span></a></h2>
+<p>The final <code>STATE:DISPLAY</code> item returns the state object so clients can verify which record was updated.</p>
+<h2 id="complete-example" tabindex="-1"><a class="header-anchor" href="#complete-example"><span>Complete Example</span></a></h2>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-5-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-5-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-5-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-5-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-5-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-5-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-5-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-5-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-6-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-6-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-6-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-6-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-6-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-6-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-6-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-6-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-5-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+<div id="tabs-6-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-curl-tab" data-language="curl">
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
-<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/request?_return_fields=_ref&amp;_max_results=25"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_HOST</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_PASSWORD</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_HOST_RECORD_NAME</span>"</span>
+
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">cat</span> <span class="token operator">&lt;&lt;</span><span class="token string">JSON
+[
+  {
+    "method": "STATE:ASSIGN",
+    "data": {
+      "host_name": "<span class="token variable">$WAPI_HOST_RECORD_NAME</span>"
+    }
+  },
+  {
+    "method": "GET",
+    "object": "record:host",
+    "data": {
+      "name": "##STATE:host_name:##"
+    },
+    "args": {
+      "_return_fields": "_ref,name,comment"
+    },
+    "assign_state": {
+      "host_ref": "_ref"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "PUT",
+    "object": "##STATE:host_ref:##",
+    "data": {
+      "comment": "Updated by WAPI batch workflow"
+    },
+    "args": {
+      "_return_fields": "comment"
+    },
+    "assign_state": {
+      "updated_comment": "comment"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "STATE:DISPLAY"
+  }
+]
+JSON</span>
+<span class="token variable">)</span></span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> POST   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">$WAPI_HOST</span>/wapi/v2.13.7/request"</span>
 </code></pre></div>
-<div id="tabs-5-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-python-tab" data-language="python">
+<div id="tabs-6-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
 <span class="token keyword">import</span> requests
 
-host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
-username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
-password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+payload <span class="token operator">=</span> <span class="token punctuation">[</span>
+  <span class="token punctuation">{</span>
+    <span class="token string">"method"</span><span class="token punctuation">:</span> <span class="token string">"STATE:ASSIGN"</span><span class="token punctuation">,</span>
+    <span class="token string">"data"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      <span class="token string">"host_name"</span><span class="token punctuation">:</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST_RECORD_NAME"</span><span class="token punctuation">]</span>
+    <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span>
+    <span class="token string">"method"</span><span class="token punctuation">:</span> <span class="token string">"GET"</span><span class="token punctuation">,</span>
+    <span class="token string">"object"</span><span class="token punctuation">:</span> <span class="token string">"record:host"</span><span class="token punctuation">,</span>
+    <span class="token string">"data"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      <span class="token string">"name"</span><span class="token punctuation">:</span> <span class="token string">"##STATE:host_name:##"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token string">"args"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      <span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"_ref,name,comment"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token string">"assign_state"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      <span class="token string">"host_ref"</span><span class="token punctuation">:</span> <span class="token string">"_ref"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token string">"enable_substitution"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span>
+    <span class="token string">"discard"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span>
+    <span class="token string">"method"</span><span class="token punctuation">:</span> <span class="token string">"PUT"</span><span class="token punctuation">,</span>
+    <span class="token string">"object"</span><span class="token punctuation">:</span> <span class="token string">"##STATE:host_ref:##"</span><span class="token punctuation">,</span>
+    <span class="token string">"data"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"Updated by WAPI batch workflow"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token string">"args"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      <span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token string">"assign_state"</span><span class="token punctuation">:</span> <span class="token punctuation">{</span>
+      <span class="token string">"updated_comment"</span><span class="token punctuation">:</span> <span class="token string">"comment"</span>
+    <span class="token punctuation">}</span><span class="token punctuation">,</span>
+    <span class="token string">"enable_substitution"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span>
+    <span class="token string">"discard"</span><span class="token punctuation">:</span> <span class="token boolean">True</span>
+  <span class="token punctuation">}</span><span class="token punctuation">,</span>
+  <span class="token punctuation">{</span>
+    <span class="token string">"method"</span><span class="token punctuation">:</span> <span class="token string">"STATE:DISPLAY"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">]</span>
 
-url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/request"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"_ref"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
-
-response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
-    url<span class="token punctuation">,</span>
-    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
-    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
+response <span class="token operator">=</span> requests<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">'WAPI_HOST'</span><span class="token punctuation">]</span><span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/request"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span>payload<span class="token punctuation">,</span>
+    auth<span class="token operator">=</span><span class="token punctuation">(</span>os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span><span class="token punctuation">,</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
     headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
 response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 <span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre></div>
-<div id="tabs-5-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-bash-tab" data-language="bash">
+<div id="tabs-6-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_HOST</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_PASSWORD</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_HOST_RECORD_NAME</span>"</span>
 
-<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/request?_return_fields=_ref&amp;_max_results=25"</span><span class="token variable">)</span></span>
+<span class="token assign-left variable">payload</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">cat</span> <span class="token operator">&lt;&lt;</span><span class="token string">JSON
+[
+  {
+    "method": "STATE:ASSIGN",
+    "data": {
+      "host_name": "<span class="token variable">$WAPI_HOST_RECORD_NAME</span>"
+    }
+  },
+  {
+    "method": "GET",
+    "object": "record:host",
+    "data": {
+      "name": "##STATE:host_name:##"
+    },
+    "args": {
+      "_return_fields": "_ref,name,comment"
+    },
+    "assign_state": {
+      "host_ref": "_ref"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "PUT",
+    "object": "##STATE:host_ref:##",
+    "data": {
+      "comment": "Updated by WAPI batch workflow"
+    },
+    "args": {
+      "_return_fields": "comment"
+    },
+    "assign_state": {
+      "updated_comment": "comment"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "STATE:DISPLAY"
+  }
+]
+JSON</span>
+<span class="token variable">)</span></span>
 
-<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> POST   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$payload</span>"</span>   <span class="token string">"https://<span class="token variable">$WAPI_HOST</span>/wapi/v2.13.7/request"</span>
 </code></pre></div>
-<div id="tabs-5-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-powershell-tab" data-language="powershell">
+<div id="tabs-6-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
-<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
-<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+<span class="token variable">$HostRecordName</span> = <span class="token variable">$env</span>:WAPI_HOST_RECORD_NAME
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/request?_return_fields=_ref&amp;_max_results=25"</span>
+<span class="token variable">$Body</span> = @<span class="token string">'
+[
+  {
+    "method": "STATE:ASSIGN",
+    "data": {
+      "host_name": "wapi-workflow.example.com"
+    }
+  },
+  {
+    "method": "GET",
+    "object": "record:host",
+    "data": {
+      "name": "##STATE:host_name:##"
+    },
+    "args": {
+      "_return_fields": "_ref,name,comment"
+    },
+    "assign_state": {
+      "host_ref": "_ref"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "PUT",
+    "object": "##STATE:host_ref:##",
+    "data": {
+      "comment": "Updated by WAPI batch workflow"
+    },
+    "args": {
+      "_return_fields": "comment"
+    },
+    "assign_state": {
+      "updated_comment": "comment"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "STATE:DISPLAY"
+  }
+]
+'</span>@ <span class="token operator">-replace</span> <span class="token string">'wapi-workflow.example.com'</span><span class="token punctuation">,</span> <span class="token variable">$HostRecordName</span>
 
-<span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
-<span class="token punctuation">}</span>
-<span class="token keyword">catch</span> <span class="token punctuation">{</span>
-    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
-    <span class="token keyword">throw</span>
-<span class="token punctuation">}</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/request"</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$Body</span>
 </code></pre></div>
 </div>
+<h2 id="expected-result" tabindex="-1"><a class="header-anchor" href="#expected-result"><span>Expected Result</span></a></h2>
+<p>The response contains the state object, including <code>host_name</code>, <code>host_ref</code>, and <code>updated_comment</code>. Intermediate items marked with <code>discard: true</code> are not returned separately.</p>
+<h2 id="troubleshooting" tabindex="-1"><a class="header-anchor" href="#troubleshooting"><span>Troubleshooting</span></a></h2>
+<p>If the batch fails at the <code>GET</code> item, verify <code>WAPI_HOST_RECORD_NAME</code> exactly matches an existing host record. If substitution does not occur, confirm <code>enable_substitution: true</code> is present on each item that uses <code>##STATE:...:##</code> tokens.</p>
+<p>Related references: <a href="../../reference/objects/request/index.html">request</a> and <a href="../../reference/request-body-samples/index.html">Request Body Samples</a>.</p>
 
 </article>
 

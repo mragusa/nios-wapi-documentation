@@ -37,6 +37,7 @@
 - [x] Define shared Bash scripting example pattern.
 - [x] Define shared PowerShell `Invoke-RestMethod` example pattern.
 - [x] Add examples to all object pages.
+- [x] Expand workflow pages with step-by-step cURL, Python, Bash, and PowerShell examples.
 - [x] Add per-field examples for every legacy documented object field and delete argument.
 - [x] Add representative success and error responses.
 - [x] Add status-code and failure-scenario guidance.
@@ -79,7 +80,7 @@
 - [x] Add and run core guide parity validation for required anchors and behavior phrases.
 - [x] Add and run supplemental page parity validation for migrated `additional/` pages.
 - [x] Add and run struct/member parity validation for 1903 legacy struct/member headings and anchors.
-- [x] Add and run unsafe example-pattern validation for credentials, insecure TLS flags, hard-coded lab hosts, incorrect object-reference operations, missing object language examples, and missing object Examples/TOC structure.
+- [x] Add and run unsafe example-pattern validation for credentials, insecure TLS flags, hard-coded lab hosts, incorrect object-reference operations, missing object language examples, missing object Examples/TOC structure, and incomplete workflow examples.
 - [x] Run `npm audit --audit-level high` with 0 vulnerabilities.
 - [x] Run `git diff --check` with no whitespace errors.
 - [ ] Optionally run live read-only schema validation with environment variables.

@@ -6,6 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const targets = ["src/content", "dist"].map((entry) => path.join(root, entry));
 const failures = [];
+const requiredLanguages = ["curl", "python", "bash", "powershell"];
 
 function walk(dir, files = []) {
   if (!fs.existsSync(dir)) return files;
@@ -34,7 +35,6 @@ for (const target of targets) {
 
 const objectPagesDir = path.join(root, "dist/reference/objects");
 if (fs.existsSync(objectPagesDir)) {
-  const requiredLanguages = ["curl", "python", "bash", "powershell"];
   for (const entry of fs.readdirSync(objectPagesDir, { withFileTypes: true })) {
     if (!entry.isDirectory()) continue;
     const file = path.join(objectPagesDir, entry.name, "index.html");
@@ -51,6 +51,41 @@ if (fs.existsSync(objectPagesDir)) {
       if (!text.includes(`data-language="${language}"`)) failures.push(`${relative(file)} missing ${language} example tab`);
     }
   }
+}
+
+const workflowPages = [
+  "networks",
+  "dns-records",
+  "extensible-attributes",
+  "request-body-batch"
+];
+
+function checkWorkflowPage(file, slug) {
+  if (!fs.existsSync(file)) return;
+  const text = fs.readFileSync(file, "utf8");
+  if (!/class="code-tabs"/.test(text)) failures.push(`${relative(file)} does not contain workflow language examples`);
+  for (const language of requiredLanguages) {
+    if (!text.includes(`data-language="${language}"`)) failures.push(`${relative(file)} missing ${language} workflow tab`);
+  }
+  for (const step of ["Step 1:", "Step 2:", "Step 3:", "Step 4:"]) {
+    if (!text.includes(step)) failures.push(`${relative(file)} missing ${step} workflow heading`);
+  }
+  if (slug === "request-body-batch") {
+    if (!text.includes("STATE:ASSIGN")) failures.push(`${relative(file)} missing request state assignment example`);
+    if (!text.includes("assign_state")) failures.push(`${relative(file)} missing request assign_state example`);
+    if (!text.includes("STATE:DISPLAY")) failures.push(`${relative(file)} missing request state display example`);
+    if (/\/wapi\/v2\.13\.7\/request\?_return_fields/.test(text)) failures.push(`${relative(file)} uses GET-style request object example`);
+  }
+  if (slug === "extensible-attributes") {
+    if (!text.includes("extattrs+")) failures.push(`${relative(file)} missing extattrs+ workflow example`);
+    if (!text.includes("extattrs-")) failures.push(`${relative(file)} missing extattrs- workflow example`);
+    if (!text.includes("*Building:=")) failures.push(`${relative(file)} missing extensible attribute search example`);
+  }
+}
+
+for (const slug of workflowPages) {
+  checkWorkflowPage(path.join(root, "src/content/workflows", `${slug}.md`), slug);
+  checkWorkflowPage(path.join(root, "dist/workflows", slug, "index.html"), slug);
 }
 
 if (failures.length) {

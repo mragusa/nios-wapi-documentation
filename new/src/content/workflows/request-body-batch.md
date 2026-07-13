@@ -4,46 +4,161 @@ title: "Batch Requests"
 description: "Use the request object for multi-step workflows."
 section: "Guide"
 ---
-The `request` object can execute a sequence of WAPI operations and pass state between steps. Use it when a workflow needs to search for a reference and then update that object in one request.
+The `request` object can execute a sequence of WAPI operations and pass state between steps. Use it when a workflow needs to find a reference and then update that object in one POST to `/request`.
+
+## Goal
+
+Use `STATE:ASSIGN`, `GET`, `assign_state`, `PUT`, and `STATE:DISPLAY` to update the comment on a test `record:host` object.
+
+## Before You Start
+
+Use a host record that is safe to modify. This workflow updates the record comment and does not delete or restore the previous value.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| `WAPI_HOST` | Appliance host name or address. |
+| `WAPI_USERNAME` | WAPI user name. |
+| `WAPI_PASSWORD` | WAPI password. |
+| `WAPI_HOST_RECORD_NAME` | Required existing `record:host` name to update. |
+
+## Step 1: Seed Request State
+
+The first request item uses `STATE:ASSIGN` to store the host name once. Later items read it with `##STATE:host_name:##`.
+
+## Step 2: Find The Host Reference
+
+The `GET` item searches `record:host`, enables substitution, and copies the returned `_ref` into `host_ref` with `assign_state`. The item uses `discard: true` so the intermediate search result does not appear in the final response.
+
+## Step 3: Update Using The Saved Reference
+
+The `PUT` item sets `object` to `##STATE:host_ref:##`, updates the comment, and stores the returned comment in `updated_comment`.
+
+## Step 4: Display Final State
+
+The final `STATE:DISPLAY` item returns the state object so clients can verify which record was updated.
+
+## Complete Example
 
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-5-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-5-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-5-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-5-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-5-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-5-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-5-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-5-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+<button id="tabs-6-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-6-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-6-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-6-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-6-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-6-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-6-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-6-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
-<div id="tabs-5-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-curl-tab" data-language="curl">
+<div id="tabs-6-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-curl-tab" data-language="curl">
 
 ```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+set -euo pipefail
 
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/request?_return_fields=_ref&_max_results=25"
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_HOST_RECORD_NAME"
+
+payload=$(cat <<JSON
+[
+  {
+    "method": "STATE:ASSIGN",
+    "data": {
+      "host_name": "$WAPI_HOST_RECORD_NAME"
+    }
+  },
+  {
+    "method": "GET",
+    "object": "record:host",
+    "data": {
+      "name": "##STATE:host_name:##"
+    },
+    "args": {
+      "_return_fields": "_ref,name,comment"
+    },
+    "assign_state": {
+      "host_ref": "_ref"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "PUT",
+    "object": "##STATE:host_ref:##",
+    "data": {
+      "comment": "Updated by WAPI batch workflow"
+    },
+    "args": {
+      "_return_fields": "comment"
+    },
+    "assign_state": {
+      "updated_comment": "comment"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "STATE:DISPLAY"
+  }
+]
+JSON
+)
+
+curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data "$payload"   "https://$WAPI_HOST/wapi/v2.13.7/request"
 ```
 
 </div>
-<div id="tabs-5-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-python-tab" data-language="python">
+<div id="tabs-6-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-python-tab" data-language="python">
 
 ```python
 import os
 import requests
 
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
+payload = [
+  {
+    "method": "STATE:ASSIGN",
+    "data": {
+      "host_name": os.environ["WAPI_HOST_RECORD_NAME"]
+    }
+  },
+  {
+    "method": "GET",
+    "object": "record:host",
+    "data": {
+      "name": "##STATE:host_name:##"
+    },
+    "args": {
+      "_return_fields": "_ref,name,comment"
+    },
+    "assign_state": {
+      "host_ref": "_ref"
+    },
+    "enable_substitution": True,
+    "discard": True
+  },
+  {
+    "method": "PUT",
+    "object": "##STATE:host_ref:##",
+    "data": {
+      "comment": "Updated by WAPI batch workflow"
+    },
+    "args": {
+      "_return_fields": "comment"
+    },
+    "assign_state": {
+      "updated_comment": "comment"
+    },
+    "enable_substitution": True,
+    "discard": True
+  },
+  {
+    "method": "STATE:DISPLAY"
+  }
+]
 
-url = f"https://{host}/wapi/v2.13.7/request"
-params = {"_return_fields": "_ref", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/request",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
     headers={"Accept": "application/json"},
     timeout=30,
 )
@@ -52,43 +167,130 @@ print(response.json())
 ```
 
 </div>
-<div id="tabs-5-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-bash-tab" data-language="bash">
+<div id="tabs-6-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-bash-tab" data-language="bash">
 
 ```bash
 #!/usr/bin/env bash
 set -euo pipefail
 
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_HOST_RECORD_NAME"
 
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/request?_return_fields=_ref&_max_results=25")
+payload=$(cat <<JSON
+[
+  {
+    "method": "STATE:ASSIGN",
+    "data": {
+      "host_name": "$WAPI_HOST_RECORD_NAME"
+    }
+  },
+  {
+    "method": "GET",
+    "object": "record:host",
+    "data": {
+      "name": "##STATE:host_name:##"
+    },
+    "args": {
+      "_return_fields": "_ref,name,comment"
+    },
+    "assign_state": {
+      "host_ref": "_ref"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "PUT",
+    "object": "##STATE:host_ref:##",
+    "data": {
+      "comment": "Updated by WAPI batch workflow"
+    },
+    "args": {
+      "_return_fields": "comment"
+    },
+    "assign_state": {
+      "updated_comment": "comment"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "STATE:DISPLAY"
+  }
+]
+JSON
+)
 
-printf '%s\n' "$response"
+curl --fail-with-body --show-error --silent   --user "$WAPI_USERNAME:$WAPI_PASSWORD"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://$WAPI_HOST/wapi/v2.13.7/request"
 ```
 
 </div>
-<div id="tabs-5-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-5-powershell-tab" data-language="powershell">
+<div id="tabs-6-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-6-powershell-tab" data-language="powershell">
 
 ```powershell
 $HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
 $Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$HostRecordName = $env:WAPI_HOST_RECORD_NAME
 
-$Uri = "https://$HostName/wapi/v2.13.7/request?_return_fields=_ref&_max_results=25"
+$Body = @'
+[
+  {
+    "method": "STATE:ASSIGN",
+    "data": {
+      "host_name": "wapi-workflow.example.com"
+    }
+  },
+  {
+    "method": "GET",
+    "object": "record:host",
+    "data": {
+      "name": "##STATE:host_name:##"
+    },
+    "args": {
+      "_return_fields": "_ref,name,comment"
+    },
+    "assign_state": {
+      "host_ref": "_ref"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "PUT",
+    "object": "##STATE:host_ref:##",
+    "data": {
+      "comment": "Updated by WAPI batch workflow"
+    },
+    "args": {
+      "_return_fields": "comment"
+    },
+    "assign_state": {
+      "updated_comment": "comment"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "STATE:DISPLAY"
+  }
+]
+'@ -replace 'wapi-workflow.example.com', $HostRecordName
 
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
+Invoke-RestMethod -Method Post -Uri "https://$HostName/wapi/v2.13.7/request" -Credential $Credential -ContentType 'application/json' -Body $Body
 ```
 
 </div>
 </div>
+
+## Expected Result
+
+The response contains the state object, including `host_name`, `host_ref`, and `updated_comment`. Intermediate items marked with `discard: true` are not returned separately.
+
+## Troubleshooting
+
+If the batch fails at the `GET` item, verify `WAPI_HOST_RECORD_NAME` exactly matches an existing host record. If substitution does not occur, confirm `enable_substitution: true` is present on each item that uses `##STATE:...:##` tokens.
+
+Related references: [request](/reference/objects/request/) and [Request Body Samples](/reference/request-body-samples/).

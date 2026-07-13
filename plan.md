@@ -126,8 +126,9 @@
 - Supplemental parity checks cover 5 generated supplemental pages from legacy `additional/` content.
 - Struct parity checks cover 1903 legacy struct/member headings and anchors.
 - Object parity checks cover all 282 legacy object pages, including required create fields, field anchors, field examples, legacy object/field aliases, duplicate generated IDs, field metadata text, and operation restrictions.
-- Example pattern checks reject legacy sample credentials, unsafe `curl -k1` usage, hard-coded lab hosts in generated output, collection-targeted PUT/DELETE examples, and any generated object page missing cURL, Python, Bash, PowerShell, visible Examples/operation headings, or an on-page TOC container.
+- Example pattern checks reject legacy sample credentials, unsafe `curl -k1` usage, hard-coded lab hosts in generated output, collection-targeted PUT/DELETE examples, any generated object page missing cURL, Python, Bash, PowerShell, visible Examples/operation headings, or an on-page TOC container, and any workflow page missing step headings or required language tabs.
 - Generated non-standard object pages now include multi-language examples for request-object POST workflows, function-call-only objects, and `deleted_objects` retrieval through `db_objects`.
+- Generated workflow pages now include step-by-step network, DNS record, extensible-attribute, and request-body batch examples with cURL, Python, Bash, and PowerShell tabs.
 - Generated object pages now preserve meaningful legacy body anchors, including module/object aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, and full WAPI definition aliases.
 - The sanitizer was corrected to avoid replacing the product/company name `Infoblox` with password placeholders while still removing credential contexts such as `admin:infoblox`, `admin:testpw`, and legacy password prose.
 - Latest completed checks: `npm run build`, `npm run validate`, `npm audit --audit-level high`, `git diff --check`, and `git diff --name-only -- current/10.113.21.71/wapidoc` all passed.

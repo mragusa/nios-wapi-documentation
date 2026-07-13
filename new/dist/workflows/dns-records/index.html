@@ -69,7 +69,55 @@
     <h1>DNS Record Workflow</h1>
     <p class="lead">Common DNS record operations with object references.</p>
   </header>
-  <p>DNS record objects such as <code>record:a</code>, <code>record:aaaa</code>, <code>record:cname</code>, and <code>record:host</code> are managed as WAPI objects. Search first, then reuse the returned <code>_ref</code> for updates or deletion.</p>
+  <p>DNS record objects such as <code>record:a</code>, <code>record:aaaa</code>, <code>record:cname</code>, and <code>record:host</code> are managed as WAPI objects. Search first, create only in a test zone, then reuse the returned <code>_ref</code> for updates or deletion.</p>
+<h2 id="goal" tabindex="-1"><a class="header-anchor" href="#goal"><span>Goal</span></a></h2>
+<p>Create a temporary <code>record:a</code> object in an existing DNS zone, verify the object reference, update TTL/comment fields, and remove the record.</p>
+<h2 id="before-you-start" tabindex="-1"><a class="header-anchor" href="#before-you-start"><span>Before You Start</span></a></h2>
+<p>The target DNS zone and view must already exist. Use a disposable host name in that zone so cleanup is safe.</p>
+<p>Required environment variables:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>WAPI_HOST</code></td>
+<td>Appliance host name or address.</td>
+</tr>
+<tr>
+<td><code>WAPI_USERNAME</code></td>
+<td>WAPI user name.</td>
+</tr>
+<tr>
+<td><code>WAPI_PASSWORD</code></td>
+<td>WAPI password.</td>
+</tr>
+<tr>
+<td><code>WAPI_DNS_NAME</code></td>
+<td>Required host name in an existing authoritative zone.</td>
+</tr>
+<tr>
+<td><code>WAPI_DNS_VIEW</code></td>
+<td>Optional DNS view. Defaults to <code>default</code>.</td>
+</tr>
+<tr>
+<td><code>WAPI_RECORD_IPV4</code></td>
+<td>Optional IPv4 address. Defaults to <code>192.0.2.10</code>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-1-confirm-the-record-is-disposable" tabindex="-1"><a class="header-anchor" href="#step-1-confirm-the-record-is-disposable"><span>Step 1: Confirm The Record Is Disposable</span></a></h2>
+<p>Search for the target <code>name</code> and <code>view</code>. If an existing production record is returned, do not continue with the create/update/delete sequence.</p>
+<h2 id="step-2-create-the-a-record" tabindex="-1"><a class="header-anchor" href="#step-2-create-the-a-record"><span>Step 2: Create The A Record</span></a></h2>
+<p>Create <code>record:a</code> with a short TTL and a comment identifying the record as workflow test data.</p>
+<h2 id="step-3-update-by-object-reference" tabindex="-1"><a class="header-anchor" href="#step-3-update-by-object-reference"><span>Step 3: Update By Object Reference</span></a></h2>
+<p>Use the returned <code>_ref</code> for <code>PUT</code> and request <code>name,ipv4addr,ttl,comment</code> in the response to verify the update.</p>
+<h2 id="step-4-delete-the-a-record" tabindex="-1"><a class="header-anchor" href="#step-4-delete-the-a-record"><span>Step 4: Delete The A Record</span></a></h2>
+<p>Delete only the object reference created by this workflow. Do not delete by collection URL.</p>
+<h2 id="complete-example" tabindex="-1"><a class="header-anchor" href="#complete-example"><span>Complete Example</span></a></h2>
 <div class="code-tabs">
 <div class="tab-list" role="tablist" aria-label="Language examples">
 <button id="tabs-4-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-4-curl" data-language="curl" tabindex="0">cURL</button>
@@ -78,14 +126,27 @@
 <button id="tabs-4-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-4-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
 </div>
 <div id="tabs-4-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-4-curl-tab" data-language="curl">
-<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+<pre class="code-block language-bash"><code class="language-bash"><span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
-<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/record:a?_return_fields=_ref&amp;_max_results=25"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_HOST</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_PASSWORD</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_DNS_NAME</span>"</span>
+
+<span class="token assign-left variable">WAPI_DNS_VIEW</span><span class="token operator">=</span><span class="token string">"<span class="token variable">${WAPI_DNS_VIEW<span class="token operator">:-</span>default}</span>"</span>
+<span class="token assign-left variable">WAPI_RECORD_IPV4</span><span class="token operator">=</span><span class="token string">"<span class="token variable">${WAPI_RECORD_IPV4<span class="token operator">:-</span>192.0.2.10}</span>"</span>
+<span class="token assign-left variable">base_url</span><span class="token operator">=</span><span class="token string">"https://<span class="token variable">$WAPI_HOST</span>/wapi/v2.13.7"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token parameter variable">--get</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   --data-urlencode <span class="token string">"name=<span class="token variable">$WAPI_DNS_NAME</span>"</span>   --data-urlencode <span class="token string">"view=<span class="token variable">$WAPI_DNS_VIEW</span>"</span>   --data-urlencode <span class="token string">"_return_fields=_ref,name,ipv4addr,view,comment"</span>   <span class="token string">"<span class="token variable">$base_url</span>/record:a"</span>
+
+<span class="token assign-left variable">create_body</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token builtin class-name">printf</span> <span class="token string">'{"name":"%s","ipv4addr":"%s","view":"%s","ttl":300,"use_ttl":true,"comment":"WAPI workflow temporary A record"}'</span> <span class="token string">"<span class="token variable">$WAPI_DNS_NAME</span>"</span> <span class="token string">"<span class="token variable">$WAPI_RECORD_IPV4</span>"</span> <span class="token string">"<span class="token variable">$WAPI_DNS_VIEW</span>"</span><span class="token variable">)</span></span>
+<span class="token assign-left variable">created_response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> POST   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$create_body</span>"</span>   <span class="token string">"<span class="token variable">$base_url</span>/record:a"</span><span class="token variable">)</span></span>
+<span class="token assign-left variable">record_ref</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token builtin class-name">printf</span> <span class="token string">'%s'</span> <span class="token string">"<span class="token variable">$created_response</span>"</span> <span class="token operator">|</span> python3 <span class="token parameter variable">-c</span> 'import json,sys<span class="token punctuation">;</span> <span class="token assign-left variable">value</span><span class="token operator">=</span>json.load<span class="token punctuation">(</span>sys.stdin<span class="token punctuation">)</span><span class="token punctuation">;</span> print<span class="token punctuation">(</span>value <span class="token keyword">if</span> isinstance<span class="token punctuation">(</span>value, str<span class="token punctuation">)</span> <span class="token keyword">else</span> value<span class="token punctuation">[</span><span class="token string">"_ref"</span><span class="token punctuation">]</span><span class="token variable">)</span></span>'<span class="token punctuation">)</span>
+
+<span class="token assign-left variable">update_body</span><span class="token operator">=</span><span class="token string">'{"ttl":600,"use_ttl":true,"comment":"WAPI workflow temporary A record - verified"}'</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$update_body</span>"</span>   <span class="token string">"<span class="token variable">$base_url</span>/<span class="token variable">$record_ref</span>?_return_fields=name,ipv4addr,ttl,comment"</span>
+
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>   <span class="token parameter variable">--request</span> DELETE   <span class="token string">"<span class="token variable">$base_url</span>/<span class="token variable">$record_ref</span>"</span>
 </code></pre></div>
 <div id="tabs-4-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-4-python-tab" data-language="python">
 <pre class="code-block language-python"><code class="language-python"><span class="token keyword">import</span> os
@@ -94,52 +155,108 @@
 host <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_HOST"</span><span class="token punctuation">]</span>
 username <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_USERNAME"</span><span class="token punctuation">]</span>
 password <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_PASSWORD"</span><span class="token punctuation">]</span>
+dns_name <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">[</span><span class="token string">"WAPI_DNS_NAME"</span><span class="token punctuation">]</span>
+dns_view <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_DNS_VIEW"</span><span class="token punctuation">,</span> <span class="token string">"default"</span><span class="token punctuation">)</span>
+ipv4addr <span class="token operator">=</span> os<span class="token punctuation">.</span>environ<span class="token punctuation">.</span>get<span class="token punctuation">(</span><span class="token string">"WAPI_RECORD_IPV4"</span><span class="token punctuation">,</span> <span class="token string">"192.0.2.10"</span><span class="token punctuation">)</span>
+base_url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7"</span></span>
 
-url <span class="token operator">=</span> <span class="token string-interpolation"><span class="token string">f"https://</span><span class="token interpolation"><span class="token punctuation">{</span>host<span class="token punctuation">}</span></span><span class="token string">/wapi/v2.13.7/record:a"</span></span>
-params <span class="token operator">=</span> <span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"_ref"</span><span class="token punctuation">,</span> <span class="token string">"_max_results"</span><span class="token punctuation">:</span> <span class="token number">25</span><span class="token punctuation">}</span>
+session <span class="token operator">=</span> requests<span class="token punctuation">.</span>Session<span class="token punctuation">(</span><span class="token punctuation">)</span>
+session<span class="token punctuation">.</span>auth <span class="token operator">=</span> <span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span>
+session<span class="token punctuation">.</span>headers<span class="token punctuation">.</span>update<span class="token punctuation">(</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
 
-response <span class="token operator">=</span> requests<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
-    url<span class="token punctuation">,</span>
-    params<span class="token operator">=</span>params<span class="token punctuation">,</span>
-    auth<span class="token operator">=</span><span class="token punctuation">(</span>username<span class="token punctuation">,</span> password<span class="token punctuation">)</span><span class="token punctuation">,</span>
-    headers<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"Accept"</span><span class="token punctuation">:</span> <span class="token string">"application/json"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+search <span class="token operator">=</span> session<span class="token punctuation">.</span>get<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>base_url<span class="token punctuation">}</span></span><span class="token string">/record:a"</span></span><span class="token punctuation">,</span>
+    params<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"name"</span><span class="token punctuation">:</span> dns_name<span class="token punctuation">,</span> <span class="token string">"view"</span><span class="token punctuation">:</span> dns_view<span class="token punctuation">,</span> <span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"_ref,name,ipv4addr,view,comment"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
     timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
 <span class="token punctuation">)</span>
-response<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span>response<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+search<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Existing matches:"</span><span class="token punctuation">,</span> search<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+create <span class="token operator">=</span> session<span class="token punctuation">.</span>post<span class="token punctuation">(</span>
+    <span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>base_url<span class="token punctuation">}</span></span><span class="token string">/record:a"</span></span><span class="token punctuation">,</span>
+    json<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"name"</span><span class="token punctuation">:</span> dns_name<span class="token punctuation">,</span> <span class="token string">"ipv4addr"</span><span class="token punctuation">:</span> ipv4addr<span class="token punctuation">,</span> <span class="token string">"view"</span><span class="token punctuation">:</span> dns_view<span class="token punctuation">,</span> <span class="token string">"ttl"</span><span class="token punctuation">:</span> <span class="token number">300</span><span class="token punctuation">,</span> <span class="token string">"use_ttl"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span> <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"WAPI workflow temporary A record"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+    timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+<span class="token punctuation">)</span>
+create<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+created <span class="token operator">=</span> create<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span>
+record_ref <span class="token operator">=</span> created <span class="token keyword">if</span> <span class="token builtin">isinstance</span><span class="token punctuation">(</span>created<span class="token punctuation">,</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token keyword">else</span> created<span class="token punctuation">[</span><span class="token string">"_ref"</span><span class="token punctuation">]</span>
+
+<span class="token keyword">try</span><span class="token punctuation">:</span>
+    update <span class="token operator">=</span> session<span class="token punctuation">.</span>put<span class="token punctuation">(</span>
+        <span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>base_url<span class="token punctuation">}</span></span><span class="token string">/</span><span class="token interpolation"><span class="token punctuation">{</span>record_ref<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">,</span>
+        params<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"_return_fields"</span><span class="token punctuation">:</span> <span class="token string">"name,ipv4addr,ttl,comment"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+        json<span class="token operator">=</span><span class="token punctuation">{</span><span class="token string">"ttl"</span><span class="token punctuation">:</span> <span class="token number">600</span><span class="token punctuation">,</span> <span class="token string">"use_ttl"</span><span class="token punctuation">:</span> <span class="token boolean">True</span><span class="token punctuation">,</span> <span class="token string">"comment"</span><span class="token punctuation">:</span> <span class="token string">"WAPI workflow temporary A record - verified"</span><span class="token punctuation">}</span><span class="token punctuation">,</span>
+        timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">,</span>
+    <span class="token punctuation">)</span>
+    update<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Updated object:"</span><span class="token punctuation">,</span> update<span class="token punctuation">.</span>json<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token keyword">finally</span><span class="token punctuation">:</span>
+    delete <span class="token operator">=</span> session<span class="token punctuation">.</span>delete<span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>base_url<span class="token punctuation">}</span></span><span class="token string">/</span><span class="token interpolation"><span class="token punctuation">{</span>record_ref<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">,</span> timeout<span class="token operator">=</span><span class="token number">30</span><span class="token punctuation">)</span>
+    delete<span class="token punctuation">.</span>raise_for_status<span class="token punctuation">(</span><span class="token punctuation">)</span>
 </code></pre></div>
 <div id="tabs-4-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-4-bash-tab" data-language="bash">
 <pre class="code-block language-bash"><code class="language-bash"><span class="token shebang important">#!/usr/bin/env bash</span>
 <span class="token builtin class-name">set</span> <span class="token parameter variable">-euo</span> pipefail
 
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_HOST<span class="token operator">:?</span>Set WAPI_HOST}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME<span class="token operator">:?</span>Set WAPI_USERNAME}</span>"</span>
-<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">${WAPI_PASSWORD<span class="token operator">:?</span>Set WAPI_PASSWORD}</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_HOST</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_PASSWORD</span>"</span>
+<span class="token builtin class-name">:</span> <span class="token string">"<span class="token variable">$WAPI_DNS_NAME</span>"</span>
 
-<span class="token assign-left variable">response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">${WAPI_USERNAME}</span>:<span class="token variable">${WAPI_PASSWORD}</span>"</span> <span class="token punctuation">\</span>
-  <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span> <span class="token punctuation">\</span>
-  <span class="token string">"https://<span class="token variable">${WAPI_HOST}</span>/wapi/v2.13.7/record:a?_return_fields=_ref&amp;_max_results=25"</span><span class="token variable">)</span></span>
+<span class="token assign-left variable">WAPI_DNS_VIEW</span><span class="token operator">=</span><span class="token string">"<span class="token variable">${WAPI_DNS_VIEW<span class="token operator">:-</span>default}</span>"</span>
+<span class="token assign-left variable">WAPI_RECORD_IPV4</span><span class="token operator">=</span><span class="token string">"<span class="token variable">${WAPI_RECORD_IPV4<span class="token operator">:-</span>192.0.2.10}</span>"</span>
+<span class="token assign-left variable">base_url</span><span class="token operator">=</span><span class="token string">"https://<span class="token variable">$WAPI_HOST</span>/wapi/v2.13.7"</span>
 
-<span class="token builtin class-name">printf</span> <span class="token string">'%s\n'</span> <span class="token string">"<span class="token variable">$response</span>"</span>
+<span class="token function-name function">parse_ref</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  python3 <span class="token parameter variable">-c</span> <span class="token string">'import json,sys; value=json.load(sys.stdin); print(value if isinstance(value, str) else value["_ref"])'</span>
+<span class="token punctuation">}</span>
+
+<span class="token assign-left variable">search_response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span> <span class="token parameter variable">--get</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Accept: application/json"</span>   --data-urlencode <span class="token string">"name=<span class="token variable">$WAPI_DNS_NAME</span>"</span>   --data-urlencode <span class="token string">"view=<span class="token variable">$WAPI_DNS_VIEW</span>"</span>   --data-urlencode <span class="token string">"_return_fields=_ref,name,ipv4addr,view,comment"</span>   <span class="token string">"<span class="token variable">$base_url</span>/record:a"</span><span class="token variable">)</span></span>
+<span class="token builtin class-name">printf</span> <span class="token string">'Existing matches: %s
+'</span> <span class="token string">"<span class="token variable">$search_response</span>"</span>
+
+<span class="token assign-left variable">create_body</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token builtin class-name">printf</span> <span class="token string">'{"name":"%s","ipv4addr":"%s","view":"%s","ttl":300,"use_ttl":true,"comment":"WAPI workflow temporary A record"}'</span> <span class="token string">"<span class="token variable">$WAPI_DNS_NAME</span>"</span> <span class="token string">"<span class="token variable">$WAPI_RECORD_IPV4</span>"</span> <span class="token string">"<span class="token variable">$WAPI_DNS_VIEW</span>"</span><span class="token variable">)</span></span>
+<span class="token assign-left variable">created_response</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> POST   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$create_body</span>"</span>   <span class="token string">"<span class="token variable">$base_url</span>/record:a"</span><span class="token variable">)</span></span>
+<span class="token assign-left variable">record_ref</span><span class="token operator">=</span><span class="token variable"><span class="token variable">$(</span><span class="token builtin class-name">printf</span> <span class="token string">'%s'</span> <span class="token string">"<span class="token variable">$created_response</span>"</span> <span class="token operator">|</span> parse_ref<span class="token variable">)</span></span>
+
+<span class="token function-name function">cleanup</span><span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token punctuation">{</span>
+  <span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>     <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>     <span class="token parameter variable">--request</span> DELETE     <span class="token string">"<span class="token variable">$base_url</span>/<span class="token variable">$record_ref</span>"</span> <span class="token operator">></span>/dev/null <span class="token operator">||</span> <span class="token boolean">true</span>
+<span class="token punctuation">}</span>
+<span class="token builtin class-name">trap</span> cleanup EXIT
+
+<span class="token assign-left variable">update_body</span><span class="token operator">=</span><span class="token string">'{"ttl":600,"use_ttl":true,"comment":"WAPI workflow temporary A record - verified"}'</span>
+<span class="token function">curl</span> --fail-with-body --show-error <span class="token parameter variable">--silent</span>   <span class="token parameter variable">--user</span> <span class="token string">"<span class="token variable">$WAPI_USERNAME</span>:<span class="token variable">$WAPI_PASSWORD</span>"</span>   <span class="token parameter variable">--header</span> <span class="token string">"Content-Type: application/json"</span>   <span class="token parameter variable">--request</span> PUT   <span class="token parameter variable">--data</span> <span class="token string">"<span class="token variable">$update_body</span>"</span>   <span class="token string">"<span class="token variable">$base_url</span>/<span class="token variable">$record_ref</span>?_return_fields=name,ipv4addr,ttl,comment"</span>
 </code></pre></div>
 <div id="tabs-4-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-4-powershell-tab" data-language="powershell">
 <pre class="code-block language-powershell"><code class="language-powershell"><span class="token variable">$HostName</span> = <span class="token variable">$env</span>:WAPI_HOST
-<span class="token variable">$UserName</span> = <span class="token variable">$env</span>:WAPI_USERNAME
 <span class="token variable">$Password</span> = <span class="token function">ConvertTo-SecureString</span> <span class="token variable">$env</span>:WAPI_PASSWORD <span class="token operator">-</span>AsPlainText <span class="token operator">-</span>Force
-<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$UserName</span><span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+<span class="token variable">$Credential</span> = <span class="token namespace">[pscredential]</span>::new<span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_USERNAME<span class="token punctuation">,</span> <span class="token variable">$Password</span><span class="token punctuation">)</span>
+<span class="token variable">$DnsName</span> = <span class="token variable">$env</span>:WAPI_DNS_NAME
+<span class="token variable">$DnsView</span> = <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_DNS_VIEW<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token variable">$env</span>:WAPI_DNS_VIEW <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span> <span class="token string">'default'</span> <span class="token punctuation">}</span>
+<span class="token variable">$Ipv4Addr</span> = <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token variable">$env</span>:WAPI_RECORD_IPV4<span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token variable">$env</span>:WAPI_RECORD_IPV4 <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span> <span class="token string">'192.0.2.10'</span> <span class="token punctuation">}</span>
+<span class="token variable">$BaseUri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7"</span>
 
-<span class="token variable">$Uri</span> = <span class="token string">"https://<span class="token variable">$HostName</span>/wapi/v2.13.7/record:a?_return_fields=_ref&amp;_max_results=25"</span>
+<span class="token variable">$SearchUri</span> = <span class="token string">"<span class="token variable">$BaseUri</span>/record:a?name=<span class="token function">$<span class="token punctuation">(</span><span class="token namespace">[uri]</span>::EscapeDataString<span class="token punctuation">(</span><span class="token variable">$DnsName</span><span class="token punctuation">)</span></span>)&amp;view=<span class="token function">$<span class="token punctuation">(</span><span class="token namespace">[uri]</span>::EscapeDataString<span class="token punctuation">(</span><span class="token variable">$DnsView</span><span class="token punctuation">)</span></span>)&amp;_return_fields=_ref,name,ipv4addr,view,comment"</span>
+<span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$SearchUri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+
+<span class="token variable">$CreateBody</span> = @<span class="token punctuation">{</span> name = <span class="token variable">$DnsName</span><span class="token punctuation">;</span> ipv4addr = <span class="token variable">$Ipv4Addr</span><span class="token punctuation">;</span> view = <span class="token variable">$DnsView</span><span class="token punctuation">;</span> ttl = 300<span class="token punctuation">;</span> use_ttl = <span class="token boolean">$true</span><span class="token punctuation">;</span> comment = <span class="token string">'WAPI workflow temporary A record'</span> <span class="token punctuation">}</span> <span class="token punctuation">|</span> <span class="token function">ConvertTo-Json</span>
+<span class="token variable">$Created</span> = <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Post <span class="token operator">-</span>Uri <span class="token string">"<span class="token variable">$BaseUri</span>/record:a"</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$CreateBody</span>
+<span class="token variable">$RecordRef</span> = <span class="token keyword">if</span> <span class="token punctuation">(</span><span class="token variable">$Created</span> <span class="token operator">-is</span> <span class="token namespace">[string]</span><span class="token punctuation">)</span> <span class="token punctuation">{</span> <span class="token variable">$Created</span> <span class="token punctuation">}</span> <span class="token keyword">else</span> <span class="token punctuation">{</span> <span class="token variable">$Created</span><span class="token punctuation">.</span>_ref <span class="token punctuation">}</span>
 
 <span class="token keyword">try</span> <span class="token punctuation">{</span>
-    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Get <span class="token operator">-</span>Uri <span class="token variable">$Uri</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>Headers @<span class="token punctuation">{</span> Accept = <span class="token string">'application/json'</span> <span class="token punctuation">}</span>
+    <span class="token variable">$UpdateBody</span> = @<span class="token punctuation">{</span> ttl = 600<span class="token punctuation">;</span> use_ttl = <span class="token boolean">$true</span><span class="token punctuation">;</span> comment = <span class="token string">'WAPI workflow temporary A record - verified'</span> <span class="token punctuation">}</span> <span class="token punctuation">|</span> <span class="token function">ConvertTo-Json</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Put <span class="token operator">-</span>Uri <span class="token string">"<span class="token variable">$BaseUri</span>/<span class="token variable">$RecordRef</span>?_return_fields=name,ipv4addr,ttl,comment"</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token operator">-</span>ContentType <span class="token string">'application/json'</span> <span class="token operator">-</span>Body <span class="token variable">$UpdateBody</span>
 <span class="token punctuation">}</span>
-<span class="token keyword">catch</span> <span class="token punctuation">{</span>
-    <span class="token function">Write-Error</span> <span class="token string">"WAPI request failed: <span class="token function">$<span class="token punctuation">(</span><span class="token variable">$_</span><span class="token punctuation">.</span>Exception<span class="token punctuation">.</span>Message<span class="token punctuation">)</span></span>"</span>
-    <span class="token keyword">throw</span>
+<span class="token keyword">finally</span> <span class="token punctuation">{</span>
+    <span class="token function">Invoke-RestMethod</span> <span class="token operator">-</span>Method Delete <span class="token operator">-</span>Uri <span class="token string">"<span class="token variable">$BaseUri</span>/<span class="token variable">$RecordRef</span>"</span> <span class="token operator">-</span>Credential <span class="token variable">$Credential</span> <span class="token punctuation">|</span> <span class="token function">Out-Null</span>
 <span class="token punctuation">}</span>
 </code></pre></div>
 </div>
+<h2 id="expected-result" tabindex="-1"><a class="header-anchor" href="#expected-result"><span>Expected Result</span></a></h2>
+<p>The create step returns an object reference for the new <code>record:a</code>. The update step returns the requested fields, including the changed TTL/comment. The cleanup step deletes the temporary record.</p>
+<h2 id="troubleshooting" tabindex="-1"><a class="header-anchor" href="#troubleshooting"><span>Troubleshooting</span></a></h2>
+<p>If create fails because the zone does not exist, set <code>WAPI_DNS_NAME</code> to a host name under an authoritative zone already configured in the Grid. If the record already exists, choose a disposable name or stop before Step 2.</p>
+<p>Related references: <a href="../../reference/objects/record-a/index.html">record:a</a>, <a href="../../reference/objects/record-aaaa/index.html">record:aaaa</a>, <a href="../../reference/objects/record-cname/index.html">record:cname</a>, and <a href="../../reference/objects/record-host/index.html">record:host</a>.</p>
 
 </article>
 

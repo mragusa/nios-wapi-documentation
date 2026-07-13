@@ -37,3 +37,5 @@
 - Strengthened example validation so every generated object page must include cURL, Python, Bash, and PowerShell example tabs.
 - Added object-page Examples and on-page TOC guardrails to validation so review builds fail if generated object pages lose visible example headings or TOC containers.
 - Added review-package guidance to `new/README.md` for Product and Engineering presentation, including proof points, intentional framework changes, and pre-review commands.
+- Expanded generated workflow pages into step-by-step network, DNS record, extensible-attribute, and request-body batch procedures with cURL, Python, Bash, and PowerShell examples.
+- Added workflow completeness checks for step headings, required language tabs, extensible-attribute examples, and request-body POST examples.

@@ -638,6 +638,600 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
   });
 }
 
+function networkWorkflowExamples() {
+  return codeTabs({
+    curl: `set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+
+WAPI_NETWORK_CIDR="${'${WAPI_NETWORK_CIDR:-192.0.2.0/24}'}"
+WAPI_NETWORK_VIEW="${'${WAPI_NETWORK_VIEW:-default}'}"
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+
+curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "network=$WAPI_NETWORK_CIDR" \
+  --data-urlencode "network_view=$WAPI_NETWORK_VIEW" \
+  --data-urlencode "_return_fields=_ref,network,network_view,comment" \
+  "$base_url/network"
+
+create_body=$(printf '{"network":"%s","network_view":"%s","comment":"WAPI workflow temporary network"}' "$WAPI_NETWORK_CIDR" "$WAPI_NETWORK_VIEW")
+created_response=$(curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data "$create_body" \
+  "$base_url/network")
+network_ref=$(printf '%s' "$created_response" | python3 -c 'import json,sys; value=json.load(sys.stdin); print(value if isinstance(value, str) else value["_ref"])')
+
+update_body='{"comment":"WAPI workflow temporary network - verified"}'
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request PUT \
+  --data "$update_body" \
+  "$base_url/$network_ref?_return_fields=network,comment"
+
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --request DELETE \
+  "$base_url/$network_ref"`,
+    python: `import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+network_cidr = os.environ.get("WAPI_NETWORK_CIDR", "192.0.2.0/24")
+network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
+base_url = f"https://{host}/wapi/v2.13.7"
+
+session = requests.Session()
+session.auth = (username, password)
+session.headers.update({"Accept": "application/json"})
+
+search = session.get(
+    f"{base_url}/network",
+    params={"network": network_cidr, "network_view": network_view, "_return_fields": "_ref,network,network_view,comment"},
+    timeout=30,
+)
+search.raise_for_status()
+print("Existing matches:", search.json())
+
+create = session.post(
+    f"{base_url}/network",
+    json={"network": network_cidr, "network_view": network_view, "comment": "WAPI workflow temporary network"},
+    timeout=30,
+)
+create.raise_for_status()
+created = create.json()
+network_ref = created if isinstance(created, str) else created["_ref"]
+
+try:
+    update = session.put(
+        f"{base_url}/{network_ref}",
+        params={"_return_fields": "network,comment"},
+        json={"comment": "WAPI workflow temporary network - verified"},
+        timeout=30,
+    )
+    update.raise_for_status()
+    print("Updated object:", update.json())
+finally:
+    delete = session.delete(f"{base_url}/{network_ref}", timeout=30)
+    delete.raise_for_status()`,
+    bash: `#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+
+WAPI_NETWORK_CIDR="${'${WAPI_NETWORK_CIDR:-192.0.2.0/24}'}"
+WAPI_NETWORK_VIEW="${'${WAPI_NETWORK_VIEW:-default}'}"
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+
+parse_ref() {
+  python3 -c 'import json,sys; value=json.load(sys.stdin); print(value if isinstance(value, str) else value["_ref"])'
+}
+
+search_response=$(curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "network=$WAPI_NETWORK_CIDR" \
+  --data-urlencode "network_view=$WAPI_NETWORK_VIEW" \
+  --data-urlencode "_return_fields=_ref,network,network_view,comment" \
+  "$base_url/network")
+printf 'Existing matches: %s\n' "$search_response"
+
+create_body=$(printf '{"network":"%s","network_view":"%s","comment":"WAPI workflow temporary network"}' "$WAPI_NETWORK_CIDR" "$WAPI_NETWORK_VIEW")
+created_response=$(curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$create_body" \
+  "$base_url/network")
+network_ref=$(printf '%s' "$created_response" | parse_ref)
+
+cleanup() {
+  curl --fail-with-body --show-error --silent \
+    --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+    --request DELETE \
+    "$base_url/$network_ref" >/dev/null || true
+}
+trap cleanup EXIT
+
+update_body='{"comment":"WAPI workflow temporary network - verified"}'
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request PUT \
+  --data "$update_body" \
+  "$base_url/$network_ref?_return_fields=network,comment"`,
+    powershell: `$HostName = $env:WAPI_HOST
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$NetworkCidr = if ($env:WAPI_NETWORK_CIDR) { $env:WAPI_NETWORK_CIDR } else { '192.0.2.0/24' }
+$NetworkView = if ($env:WAPI_NETWORK_VIEW) { $env:WAPI_NETWORK_VIEW } else { 'default' }
+$BaseUri = "https://$HostName/wapi/v2.13.7"
+
+$SearchUri = "$BaseUri/network?network=$([uri]::EscapeDataString($NetworkCidr))&network_view=$([uri]::EscapeDataString($NetworkView))&_return_fields=_ref,network,network_view,comment"
+Invoke-RestMethod -Method Get -Uri $SearchUri -Credential $Credential -Headers @{ Accept = 'application/json' }
+
+$CreateBody = @{ network = $NetworkCidr; network_view = $NetworkView; comment = 'WAPI workflow temporary network' } | ConvertTo-Json
+$Created = Invoke-RestMethod -Method Post -Uri "$BaseUri/network" -Credential $Credential -ContentType 'application/json' -Body $CreateBody
+$NetworkRef = if ($Created -is [string]) { $Created } else { $Created._ref }
+
+try {
+    $UpdateBody = @{ comment = 'WAPI workflow temporary network - verified' } | ConvertTo-Json
+    Invoke-RestMethod -Method Put -Uri "$BaseUri/$NetworkRef?_return_fields=network,comment" -Credential $Credential -ContentType 'application/json' -Body $UpdateBody
+}
+finally {
+    Invoke-RestMethod -Method Delete -Uri "$BaseUri/$NetworkRef" -Credential $Credential | Out-Null
+}`
+  });
+}
+
+function dnsRecordWorkflowExamples() {
+  return codeTabs({
+    curl: `set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_DNS_NAME"
+
+WAPI_DNS_VIEW="${'${WAPI_DNS_VIEW:-default}'}"
+WAPI_RECORD_IPV4="${'${WAPI_RECORD_IPV4:-192.0.2.10}'}"
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+
+curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "name=$WAPI_DNS_NAME" \
+  --data-urlencode "view=$WAPI_DNS_VIEW" \
+  --data-urlencode "_return_fields=_ref,name,ipv4addr,view,comment" \
+  "$base_url/record:a"
+
+create_body=$(printf '{"name":"%s","ipv4addr":"%s","view":"%s","ttl":300,"use_ttl":true,"comment":"WAPI workflow temporary A record"}' "$WAPI_DNS_NAME" "$WAPI_RECORD_IPV4" "$WAPI_DNS_VIEW")
+created_response=$(curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data "$create_body" \
+  "$base_url/record:a")
+record_ref=$(printf '%s' "$created_response" | python3 -c 'import json,sys; value=json.load(sys.stdin); print(value if isinstance(value, str) else value["_ref"])')
+
+update_body='{"ttl":600,"use_ttl":true,"comment":"WAPI workflow temporary A record - verified"}'
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request PUT \
+  --data "$update_body" \
+  "$base_url/$record_ref?_return_fields=name,ipv4addr,ttl,comment"
+
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --request DELETE \
+  "$base_url/$record_ref"`,
+    python: `import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+dns_name = os.environ["WAPI_DNS_NAME"]
+dns_view = os.environ.get("WAPI_DNS_VIEW", "default")
+ipv4addr = os.environ.get("WAPI_RECORD_IPV4", "192.0.2.10")
+base_url = f"https://{host}/wapi/v2.13.7"
+
+session = requests.Session()
+session.auth = (username, password)
+session.headers.update({"Accept": "application/json"})
+
+search = session.get(
+    f"{base_url}/record:a",
+    params={"name": dns_name, "view": dns_view, "_return_fields": "_ref,name,ipv4addr,view,comment"},
+    timeout=30,
+)
+search.raise_for_status()
+print("Existing matches:", search.json())
+
+create = session.post(
+    f"{base_url}/record:a",
+    json={"name": dns_name, "ipv4addr": ipv4addr, "view": dns_view, "ttl": 300, "use_ttl": True, "comment": "WAPI workflow temporary A record"},
+    timeout=30,
+)
+create.raise_for_status()
+created = create.json()
+record_ref = created if isinstance(created, str) else created["_ref"]
+
+try:
+    update = session.put(
+        f"{base_url}/{record_ref}",
+        params={"_return_fields": "name,ipv4addr,ttl,comment"},
+        json={"ttl": 600, "use_ttl": True, "comment": "WAPI workflow temporary A record - verified"},
+        timeout=30,
+    )
+    update.raise_for_status()
+    print("Updated object:", update.json())
+finally:
+    delete = session.delete(f"{base_url}/{record_ref}", timeout=30)
+    delete.raise_for_status()`,
+    bash: `#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_DNS_NAME"
+
+WAPI_DNS_VIEW="${'${WAPI_DNS_VIEW:-default}'}"
+WAPI_RECORD_IPV4="${'${WAPI_RECORD_IPV4:-192.0.2.10}'}"
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+
+parse_ref() {
+  python3 -c 'import json,sys; value=json.load(sys.stdin); print(value if isinstance(value, str) else value["_ref"])'
+}
+
+search_response=$(curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "name=$WAPI_DNS_NAME" \
+  --data-urlencode "view=$WAPI_DNS_VIEW" \
+  --data-urlencode "_return_fields=_ref,name,ipv4addr,view,comment" \
+  "$base_url/record:a")
+printf 'Existing matches: %s\n' "$search_response"
+
+create_body=$(printf '{"name":"%s","ipv4addr":"%s","view":"%s","ttl":300,"use_ttl":true,"comment":"WAPI workflow temporary A record"}' "$WAPI_DNS_NAME" "$WAPI_RECORD_IPV4" "$WAPI_DNS_VIEW")
+created_response=$(curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$create_body" \
+  "$base_url/record:a")
+record_ref=$(printf '%s' "$created_response" | parse_ref)
+
+cleanup() {
+  curl --fail-with-body --show-error --silent \
+    --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+    --request DELETE \
+    "$base_url/$record_ref" >/dev/null || true
+}
+trap cleanup EXIT
+
+update_body='{"ttl":600,"use_ttl":true,"comment":"WAPI workflow temporary A record - verified"}'
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request PUT \
+  --data "$update_body" \
+  "$base_url/$record_ref?_return_fields=name,ipv4addr,ttl,comment"`,
+    powershell: `$HostName = $env:WAPI_HOST
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$DnsName = $env:WAPI_DNS_NAME
+$DnsView = if ($env:WAPI_DNS_VIEW) { $env:WAPI_DNS_VIEW } else { 'default' }
+$Ipv4Addr = if ($env:WAPI_RECORD_IPV4) { $env:WAPI_RECORD_IPV4 } else { '192.0.2.10' }
+$BaseUri = "https://$HostName/wapi/v2.13.7"
+
+$SearchUri = "$BaseUri/record:a?name=$([uri]::EscapeDataString($DnsName))&view=$([uri]::EscapeDataString($DnsView))&_return_fields=_ref,name,ipv4addr,view,comment"
+Invoke-RestMethod -Method Get -Uri $SearchUri -Credential $Credential -Headers @{ Accept = 'application/json' }
+
+$CreateBody = @{ name = $DnsName; ipv4addr = $Ipv4Addr; view = $DnsView; ttl = 300; use_ttl = $true; comment = 'WAPI workflow temporary A record' } | ConvertTo-Json
+$Created = Invoke-RestMethod -Method Post -Uri "$BaseUri/record:a" -Credential $Credential -ContentType 'application/json' -Body $CreateBody
+$RecordRef = if ($Created -is [string]) { $Created } else { $Created._ref }
+
+try {
+    $UpdateBody = @{ ttl = 600; use_ttl = $true; comment = 'WAPI workflow temporary A record - verified' } | ConvertTo-Json
+    Invoke-RestMethod -Method Put -Uri "$BaseUri/$RecordRef?_return_fields=name,ipv4addr,ttl,comment" -Credential $Credential -ContentType 'application/json' -Body $UpdateBody
+}
+finally {
+    Invoke-RestMethod -Method Delete -Uri "$BaseUri/$RecordRef" -Credential $Credential | Out-Null
+}`
+  });
+}
+
+function extensibleAttributeWorkflowExamples() {
+  return codeTabs({
+    curl: `set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_NETWORK_CIDR"
+
+WAPI_NETWORK_VIEW="${'${WAPI_NETWORK_VIEW:-default}'}"
+WAPI_EA_VALUE="${'${WAPI_EA_VALUE:-Data Center}'}"
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+
+search_response=$(curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "network=$WAPI_NETWORK_CIDR" \
+  --data-urlencode "network_view=$WAPI_NETWORK_VIEW" \
+  --data-urlencode "_return_fields=_ref,network,extattrs" \
+  "$base_url/network")
+network_ref=$(printf '%s' "$search_response" | python3 -c 'import json,sys; data=json.load(sys.stdin); print(data[0]["_ref"] if data else "")')
+test -n "$network_ref"
+
+curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "*Building:=$WAPI_EA_VALUE" \
+  --data-urlencode "_return_fields=network,extattrs" \
+  "$base_url/network"
+
+update_body=$(printf '{"extattrs+":{"Building":{"value":"%s"}}}' "$WAPI_EA_VALUE")
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request PUT \
+  --data "$update_body" \
+  "$base_url/$network_ref?_return_fields=network,extattrs"
+
+remove_body='{"extattrs-":{"Building":{}}}'
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request PUT \
+  --data "$remove_body" \
+  "$base_url/$network_ref?_return_fields=network,extattrs"`,
+    python: `import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+network_cidr = os.environ["WAPI_NETWORK_CIDR"]
+network_view = os.environ.get("WAPI_NETWORK_VIEW", "default")
+ea_value = os.environ.get("WAPI_EA_VALUE", "Data Center")
+base_url = f"https://{host}/wapi/v2.13.7"
+
+session = requests.Session()
+session.auth = (username, password)
+session.headers.update({"Accept": "application/json"})
+
+search = session.get(
+    f"{base_url}/network",
+    params={"network": network_cidr, "network_view": network_view, "_return_fields": "_ref,network,extattrs"},
+    timeout=30,
+)
+search.raise_for_status()
+matches = search.json()
+if not matches:
+    raise SystemExit("No matching network found")
+network_ref = matches[0]["_ref"]
+
+ea_search = session.get(
+    f"{base_url}/network",
+    params={"*Building:=" : ea_value, "_return_fields": "network,extattrs"},
+    timeout=30,
+)
+ea_search.raise_for_status()
+print("Networks with Building value:", ea_search.json())
+
+update = session.put(
+    f"{base_url}/{network_ref}",
+    params={"_return_fields": "network,extattrs"},
+    json={"extattrs+": {"Building": {"value": ea_value}}},
+    timeout=30,
+)
+update.raise_for_status()
+print("Updated extattrs:", update.json())
+
+remove = session.put(
+    f"{base_url}/{network_ref}",
+    params={"_return_fields": "network,extattrs"},
+    json={"extattrs-": {"Building": {}}},
+    timeout=30,
+)
+remove.raise_for_status()
+print("Removed extattr:", remove.json())`,
+    bash: `#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_NETWORK_CIDR"
+
+WAPI_NETWORK_VIEW="${'${WAPI_NETWORK_VIEW:-default}'}"
+WAPI_EA_VALUE="${'${WAPI_EA_VALUE:-Data Center}'}"
+base_url="https://$WAPI_HOST/wapi/v2.13.7"
+
+search_response=$(curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "network=$WAPI_NETWORK_CIDR" \
+  --data-urlencode "network_view=$WAPI_NETWORK_VIEW" \
+  --data-urlencode "_return_fields=_ref,network,extattrs" \
+  "$base_url/network")
+network_ref=$(printf '%s' "$search_response" | python3 -c 'import json,sys; data=json.load(sys.stdin); print(data[0]["_ref"] if data else "")')
+test -n "$network_ref"
+
+curl --fail-with-body --show-error --silent --get \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Accept: application/json" \
+  --data-urlencode "*Building:=$WAPI_EA_VALUE" \
+  --data-urlencode "_return_fields=network,extattrs" \
+  "$base_url/network"
+
+update_body=$(printf '{"extattrs+":{"Building":{"value":"%s"}}}' "$WAPI_EA_VALUE")
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request PUT \
+  --data "$update_body" \
+  "$base_url/$network_ref?_return_fields=network,extattrs"
+
+remove_body='{"extattrs-":{"Building":{}}}'
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request PUT \
+  --data "$remove_body" \
+  "$base_url/$network_ref?_return_fields=network,extattrs"`,
+    powershell: `$HostName = $env:WAPI_HOST
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$NetworkCidr = $env:WAPI_NETWORK_CIDR
+$NetworkView = if ($env:WAPI_NETWORK_VIEW) { $env:WAPI_NETWORK_VIEW } else { 'default' }
+$EaValue = if ($env:WAPI_EA_VALUE) { $env:WAPI_EA_VALUE } else { 'Data Center' }
+$BaseUri = "https://$HostName/wapi/v2.13.7"
+
+$SearchUri = "$BaseUri/network?network=$([uri]::EscapeDataString($NetworkCidr))&network_view=$([uri]::EscapeDataString($NetworkView))&_return_fields=_ref,network,extattrs"
+$Matches = Invoke-RestMethod -Method Get -Uri $SearchUri -Credential $Credential -Headers @{ Accept = 'application/json' }
+if (-not $Matches) { throw 'No matching network found' }
+$NetworkRef = $Matches[0]._ref
+
+$EaSearchUri = "$BaseUri/network?*Building:=$([uri]::EscapeDataString($EaValue))&_return_fields=network,extattrs"
+Invoke-RestMethod -Method Get -Uri $EaSearchUri -Credential $Credential -Headers @{ Accept = 'application/json' }
+
+$UpdateBody = @{ 'extattrs+' = @{ Building = @{ value = $EaValue } } } | ConvertTo-Json -Depth 5
+Invoke-RestMethod -Method Put -Uri "$BaseUri/$NetworkRef?_return_fields=network,extattrs" -Credential $Credential -ContentType 'application/json' -Body $UpdateBody
+
+$RemoveBody = @{ 'extattrs-' = @{ Building = @{} } } | ConvertTo-Json -Depth 5
+Invoke-RestMethod -Method Put -Uri "$BaseUri/$NetworkRef?_return_fields=network,extattrs" -Credential $Credential -ContentType 'application/json' -Body $RemoveBody`
+  });
+}
+
+function requestBodyWorkflowExamples() {
+  const body = `[
+  {
+    "method": "STATE:ASSIGN",
+    "data": {
+      "host_name": "wapi-workflow.example.com"
+    }
+  },
+  {
+    "method": "GET",
+    "object": "record:host",
+    "data": {
+      "name": "##STATE:host_name:##"
+    },
+    "args": {
+      "_return_fields": "_ref,name,comment"
+    },
+    "assign_state": {
+      "host_ref": "_ref"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "PUT",
+    "object": "##STATE:host_ref:##",
+    "data": {
+      "comment": "Updated by WAPI batch workflow"
+    },
+    "args": {
+      "_return_fields": "comment"
+    },
+    "assign_state": {
+      "updated_comment": "comment"
+    },
+    "enable_substitution": true,
+    "discard": true
+  },
+  {
+    "method": "STATE:DISPLAY"
+  }
+]`;
+  const shellBody = body.replace(/"wapi-workflow\.example\.com"/g, '"$WAPI_HOST_RECORD_NAME"');
+  const pythonBody = body.replace(/"wapi-workflow\.example\.com"/g, 'os.environ["WAPI_HOST_RECORD_NAME"]').replace(/true/g, "True");
+  return codeTabs({
+    curl: `set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_HOST_RECORD_NAME"
+
+payload=$(cat <<JSON
+${shellBody}
+JSON
+)
+
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --header "Accept: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://$WAPI_HOST/wapi/v2.13.7/request"`,
+    python: `import os
+import requests
+
+payload = ${pythonBody}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/request",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())`,
+    bash: `#!/usr/bin/env bash
+set -euo pipefail
+
+: "$WAPI_HOST"
+: "$WAPI_USERNAME"
+: "$WAPI_PASSWORD"
+: "$WAPI_HOST_RECORD_NAME"
+
+payload=$(cat <<JSON
+${shellBody}
+JSON
+)
+
+curl --fail-with-body --show-error --silent \
+  --user "$WAPI_USERNAME:$WAPI_PASSWORD" \
+  --header "Content-Type: application/json" \
+  --request POST \
+  --data "$payload" \
+  "https://$WAPI_HOST/wapi/v2.13.7/request"`,
+    powershell: `$HostName = $env:WAPI_HOST
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+$HostRecordName = $env:WAPI_HOST_RECORD_NAME
+
+$Body = @'
+${body}
+'@ -replace 'wapi-workflow.example.com', $HostRecordName
+
+Invoke-RestMethod -Method Post -Uri "https://$HostName/wapi/v2.13.7/request" -Credential $Credential -ContentType 'application/json' -Body $Body`
+  });
+}
+
 function deletedObjectsExamples() {
   const endpoint = "/wapi/v2.13.7/db_objects";
   const fields = "object_type,object,last_sequence_id";
@@ -1278,14 +1872,107 @@ The server disregards any supplied name portion, including the leading colon. No
 Use the returned \`_ref\` value as the path suffix for PUT or DELETE requests.
 `],
     ["workflows/networks.md", "Network Workflow", "Create, search, update, and delete network objects safely.", `
-Network workflows usually start by searching for an existing network, then creating or modifying only if needed. Use temporary test networks for validation.
+Use this workflow to validate the full lifecycle for a temporary network object: search, create, verify, update, and delete. Run it only with a test CIDR that is safe to remove.
 
-${readExamples("network")}
+## Goal
+
+Create a temporary \`network\` object, update its comment through the returned \`_ref\`, and delete it when validation is complete.
+
+## Before You Start
+
+Use a non-production network view and a CIDR reserved for testing. The examples default to \`192.0.2.0/24\`; override that value if your Grid already uses it.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+| \`WAPI_NETWORK_CIDR\` | Optional test CIDR. Defaults to \`192.0.2.0/24\`. |
+| \`WAPI_NETWORK_VIEW\` | Optional network view. Defaults to \`default\`. |
+
+## Step 1: Search For An Existing Network
+
+Search by \`network\` and \`network_view\` before creating anything. If the search returns an object you did not create for this test, choose a different CIDR.
+
+## Step 2: Create The Temporary Network
+
+Create the network with a clear comment that identifies it as workflow test data. The create response commonly returns the new object reference string.
+
+## Step 3: Update By Object Reference
+
+Use the returned \`_ref\` as the path suffix for \`PUT\`. Do not send updates to the collection endpoint.
+
+## Step 4: Delete The Temporary Network
+
+Delete only the \`_ref\` created by the workflow. The Bash, Python, and PowerShell examples clean up in a finalization path after the update attempt.
+
+## Complete Example
+
+${networkWorkflowExamples()}
+
+## Expected Result
+
+The update step returns the network and updated comment when \`_return_fields=network,comment\` is accepted. The delete step returns a success response with no reusable object body.
+
+## Troubleshooting
+
+If create fails with an already-exists error, repeat Step 1 and choose a different test CIDR. If delete fails, search for the same network and remove only the object reference created by this workflow.
+
+Related reference: [network](/reference/objects/network/).
 `],
     ["workflows/dns-records.md", "DNS Record Workflow", "Common DNS record operations with object references.", `
-DNS record objects such as \`record:a\`, \`record:aaaa\`, \`record:cname\`, and \`record:host\` are managed as WAPI objects. Search first, then reuse the returned \`_ref\` for updates or deletion.
+DNS record objects such as \`record:a\`, \`record:aaaa\`, \`record:cname\`, and \`record:host\` are managed as WAPI objects. Search first, create only in a test zone, then reuse the returned \`_ref\` for updates or deletion.
 
-${readExamples("record:a")}
+## Goal
+
+Create a temporary \`record:a\` object in an existing DNS zone, verify the object reference, update TTL/comment fields, and remove the record.
+
+## Before You Start
+
+The target DNS zone and view must already exist. Use a disposable host name in that zone so cleanup is safe.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+| \`WAPI_DNS_NAME\` | Required host name in an existing authoritative zone. |
+| \`WAPI_DNS_VIEW\` | Optional DNS view. Defaults to \`default\`. |
+| \`WAPI_RECORD_IPV4\` | Optional IPv4 address. Defaults to \`192.0.2.10\`. |
+
+## Step 1: Confirm The Record Is Disposable
+
+Search for the target \`name\` and \`view\`. If an existing production record is returned, do not continue with the create/update/delete sequence.
+
+## Step 2: Create The A Record
+
+Create \`record:a\` with a short TTL and a comment identifying the record as workflow test data.
+
+## Step 3: Update By Object Reference
+
+Use the returned \`_ref\` for \`PUT\` and request \`name,ipv4addr,ttl,comment\` in the response to verify the update.
+
+## Step 4: Delete The A Record
+
+Delete only the object reference created by this workflow. Do not delete by collection URL.
+
+## Complete Example
+
+${dnsRecordWorkflowExamples()}
+
+## Expected Result
+
+The create step returns an object reference for the new \`record:a\`. The update step returns the requested fields, including the changed TTL/comment. The cleanup step deletes the temporary record.
+
+## Troubleshooting
+
+If create fails because the zone does not exist, set \`WAPI_DNS_NAME\` to a host name under an authoritative zone already configured in the Grid. If the record already exists, choose a disposable name or stop before Step 2.
+
+Related references: [record:a](/reference/objects/record-a/), [record:aaaa](/reference/objects/record-aaaa/), [record:cname](/reference/objects/record-cname/), and [record:host](/reference/objects/record-host/).
 `],
     ["workflows/extensible-attributes.md", "Extensible Attributes", "Search and update extensible attributes.", `
 <a id="extensible-attributes"></a>
@@ -1294,18 +1981,106 @@ Extensible attributes are name/value metadata attached to objects through the \`
 
 Extensible attribute values can be lists when the attribute definition allows multiple values. Search extensible attributes by prefixing the attribute name with \`*\`; supported search suffixes depend on the attribute value type.
 
-~~~text
-GET /wapi/v2.13.7/network?*Building:=Data%20Center
-~~~
+## Goal
+
+Find a network, search by the \`Building\` extensible attribute, add or update that attribute with \`extattrs+\`, and remove it with \`extattrs-\`.
+
+## Before You Start
+
+An extensible attribute definition named \`Building\` must already exist. The examples update an existing test network and then remove the \`Building\` value from that network.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+| \`WAPI_NETWORK_CIDR\` | Required existing test network CIDR. |
+| \`WAPI_NETWORK_VIEW\` | Optional network view. Defaults to \`default\`. |
+| \`WAPI_EA_VALUE\` | Optional \`Building\` value. Defaults to \`Data Center\`. |
+
+## Step 1: Fetch The Target Object
+
+Search the network by \`network\` and \`network_view\`, returning \`_ref,network,extattrs\`. Keep the returned \`_ref\` for updates.
+
+## Step 2: Search By Extensible Attribute
+
+Search extensible attributes by prefixing the attribute name with \`*\`. For a case-insensitive string match on \`Building\`, send \`*Building:=<value>\` as a query parameter.
+
+## Step 3: Add Or Update With extattrs+
+
+Use a JSON \`PUT\` body with \`extattrs+\` to add the value or update the existing value.
+
+## Step 4: Remove With extattrs-
+
+Use a JSON \`PUT\` body with \`extattrs-\` to remove the value. If you include a specific value under \`extattrs-\`, the appliance rejects the request when the current value differs.
+
+## Complete Example
+
+${extensibleAttributeWorkflowExamples()}
 
 Use JSON field suffixes such as \`extattrs+\` and \`extattrs-\` to add/update or remove values when supported. The appliance returns an error when the specified extensible attribute definition does not exist. Extensible attribute add/remove suffixes are supported only when using JSON.
+
+## Expected Result
+
+The update step returns the network with \`extattrs\` including \`Building\`. The remove step returns the same network without that value.
+
+## Troubleshooting
+
+If the appliance returns an extensible-attribute definition error, create the \`Building\` definition before running this workflow. If the search returns no network, verify \`WAPI_NETWORK_CIDR\` and \`WAPI_NETWORK_VIEW\`.
 
 See [Extensible Attribute Reference](/reference/extensible-attribute-reference/) for value formats, inheritance behavior, and update examples.
 `],
     ["workflows/request-body-batch.md", "Batch Requests", "Use the request object for multi-step workflows.", `
-The \`request\` object can execute a sequence of WAPI operations and pass state between steps. Use it when a workflow needs to search for a reference and then update that object in one request.
+The \`request\` object can execute a sequence of WAPI operations and pass state between steps. Use it when a workflow needs to find a reference and then update that object in one POST to \`/request\`.
 
-${readExamples("request")}
+## Goal
+
+Use \`STATE:ASSIGN\`, \`GET\`, \`assign_state\`, \`PUT\`, and \`STATE:DISPLAY\` to update the comment on a test \`record:host\` object.
+
+## Before You Start
+
+Use a host record that is safe to modify. This workflow updates the record comment and does not delete or restore the previous value.
+
+Required environment variables:
+
+| Variable | Purpose |
+| --- | --- |
+| \`WAPI_HOST\` | Appliance host name or address. |
+| \`WAPI_USERNAME\` | WAPI user name. |
+| \`WAPI_PASSWORD\` | WAPI password. |
+| \`WAPI_HOST_RECORD_NAME\` | Required existing \`record:host\` name to update. |
+
+## Step 1: Seed Request State
+
+The first request item uses \`STATE:ASSIGN\` to store the host name once. Later items read it with \`##STATE:host_name:##\`.
+
+## Step 2: Find The Host Reference
+
+The \`GET\` item searches \`record:host\`, enables substitution, and copies the returned \`_ref\` into \`host_ref\` with \`assign_state\`. The item uses \`discard: true\` so the intermediate search result does not appear in the final response.
+
+## Step 3: Update Using The Saved Reference
+
+The \`PUT\` item sets \`object\` to \`##STATE:host_ref:##\`, updates the comment, and stores the returned comment in \`updated_comment\`.
+
+## Step 4: Display Final State
+
+The final \`STATE:DISPLAY\` item returns the state object so clients can verify which record was updated.
+
+## Complete Example
+
+${requestBodyWorkflowExamples()}
+
+## Expected Result
+
+The response contains the state object, including \`host_name\`, \`host_ref\`, and \`updated_comment\`. Intermediate items marked with \`discard: true\` are not returned separately.
+
+## Troubleshooting
+
+If the batch fails at the \`GET\` item, verify \`WAPI_HOST_RECORD_NAME\` exactly matches an existing host record. If substitution does not occur, confirm \`enable_substitution: true\` is present on each item that uses \`##STATE:...:##\` tokens.
+
+Related references: [request](/reference/objects/request/) and [Request Body Samples](/reference/request-body-samples/).
 `]
   ];
 
@@ -1331,6 +2106,8 @@ function generateAdditionalPages() {
 }
 
 function generateObjectPages() {
+  // Tab IDs are page-local; keep object-page IDs stable when guide/workflow examples change.
+  tabCounter = 5;
   const objectsDir = path.join(currentRoot, "objects");
   const files = fs.readdirSync(objectsDir).filter((file) => file.endsWith(".html")).sort();
   const objects = [];

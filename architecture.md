@@ -86,7 +86,7 @@ new/
 - `check-additional-parity.mjs`: Verifies migrated supplemental pages from legacy `additional/` content.
 - `check-struct-parity.mjs`: Verifies generated struct/member headings and legacy anchors.
 - `check-object-parity.mjs`: Compares all generated object pages with legacy object pages for required fields, field anchors, field examples, legacy aliases, duplicate IDs, metadata text, and endpoint restrictions.
-- `check-example-patterns.mjs`: Rejects legacy credentials, unsafe `curl -k1` usage, hard-coded lab hosts, collection-targeted PUT/DELETE examples, and object pages missing cURL, Python, Bash, or PowerShell examples.
+- `check-example-patterns.mjs`: Rejects legacy credentials, unsafe `curl -k1` usage, hard-coded lab hosts, collection-targeted PUT/DELETE examples, object pages missing cURL, Python, Bash, or PowerShell examples, and workflow pages missing step headings or required language tabs.
 - `main.js`: Navigation, mobile sidebar, TOC behavior, and progressive enhancement.
 
 ## Parity Validation Coverage
@@ -97,6 +97,7 @@ new/
 - Struct parity validates 1903 struct/member headings and anchors.
 - Object parity validates all 282 object pages and expects meaningful legacy body anchors to remain available in generated output.
 - Example validation requires every generated object page to include at least one object-level code-tab group covering cURL, Python, Bash, and PowerShell, including non-CRUD and function-only objects, plus a visible `Examples` heading, at least one visible operation example heading, and an on-page TOC container.
+- Workflow validation requires each generated workflow page to include step headings and cURL, Python, Bash, and PowerShell tabs; request-body workflows must use POST `/request`, and extensible-attribute workflows must include search, `extattrs+`, and `extattrs-` examples.
 - `generate-content.mjs` preserves legacy object/module aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, and full WAPI definition aliases while removing duplicate legacy wrappers from migrated object-specific notes.
 - The sanitizer only replaces credential contexts and test passwords; it must not replace product/company names in technical prose or anchors.
 
