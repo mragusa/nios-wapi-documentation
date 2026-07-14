@@ -10,9 +10,11 @@ permalink: "/reference/objects/dhcp-statistics/index.html"
 
 <span id="module-dhcp:statistics"></span><span id="dhcp-statistics-dhcp-statistics-object"></span>
 
-## Purpose
+## Object Reference
 
-DHCP Statistics object is used to display information about DHCP utilization status, number of static and dynamic hosts, overall DHCP utilization in percentage. DHCP Statistics object supports references on following objects: network, range, sharednetwork, msserver:dhcp, member:dhcpproperties.
+<p>References to dhcp:statistics are <a href="/getting-started/overview/#glossary-references">object references</a>.
+There is no <em>name</em> part in a DHCP statistics object reference.</p>
+<p>Example: dhcp:statistics/5ldHdvcmskMTEuMC4</p>
 
 ## Endpoints
 
@@ -23,23 +25,11 @@ DHCP Statistics object is used to display information about DHCP utilization sta
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to dhcp:statistics are <a href="/getting-started/overview/#glossary-references">object references</a>.
-There is no <em>name</em> part in a DHCP statistics object reference.</p>
-<p>Example: dhcp:statistics/5ldHdvcmskMTEuMC4</p>
 
 ## Restrictions
 
@@ -55,11 +45,13 @@ There is no <em>name</em> part in a DHCP statistics object reference.</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -68,7 +60,6 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`dynamic_hosts`](#field-dynamic-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`static_hosts`](#field-static-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`total_hosts`](#field-total-hosts) | Unsigned integer. | Optional/conditional | Yes | No | No |
-| [`statistics_object`](#field-statistics-object) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-dhcp-utilization">
 <span id="dhcp-utilization"></span><span id="dhcp-statistics-dhcp-utilization"></span><span id="dhcp:statistics.dhcp_utilization"></span>
@@ -298,6 +289,14 @@ Response field example:
 
 </section>
 
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`statistics_object`](#field-statistics-object) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
+
 <section class="field-detail" aria-labelledby="field-statistics-object">
 <span id="statistics-object"></span><span id="dhcp-statistics-statistics-object"></span><span id="dhcp:statistics.statistics_object"></span>
 
@@ -442,7 +441,9 @@ This object is documented as not supporting update operations in the current WAP
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -455,7 +456,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -465,27 +466,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>dhcp:statistics : DHCP Statistics object.</h1>
-<p>DHCP Statistics object is used to display information about DHCP utilization
-status, number of static and dynamic hosts, overall DHCP utilization in
-percentage. DHCP Statistics object supports references on following objects:
-network, range, sharednetwork, msserver:dhcp, member:dhcpproperties.</p>
-<p>Note that get by reference is not allowed for this object. Search result
-returns the dhcp:statistics object itself (not a list).</p>
-<p>Note that read by reference is not supported.</p>
-
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -546,6 +533,7 @@ returns the dhcp:statistics object itself (not a list).</p>
 </tbody>
 </table>
 </section>
+
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>
 <table class="docutils align-default">

@@ -10,9 +10,18 @@ permalink: "/reference/objects/ipv6range/index.html"
 
 <span id="module-ipv6range"></span><span id="ipv6range-dhcp-ipv6-range-object"></span>
 
-## Purpose
+## Object Reference
 
-A DHCP IPv6 range defines the specified range of IP addresses in an IPv6 network. A DHCP IPv6 range should be added for an IPv6 network so the Infoblox appliance can assign IP addresses within that specified range to DHCP clients. If the client is on an IPv6 network that is assigned a DHCP IPv6 range, the device distributes an available IP address from that range to the DHCP client, or to a DHCP relay agent if the request came through an agent. The DHCP IPv6 range should also be assigned with a device. If devices are in a grid, the particular member serving DHCP for the DHCP IPv6 range must be specified. If the server is an independent device, this device must be specified as the member that serves the DHCP IPv6 range.
+<p>References to ipv6range are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DHCP IPv6 Range object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Start address of the range</p></li>
+<li><p>End address of the range</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: ipv6range/ZG5zLmJpbmRfY25h:abcd::1/abcd::10/external</p>
 
 ## Endpoints
 
@@ -26,11 +35,15 @@ A DHCP IPv6 range defines the specified range of IP addresses in an IPv6 network
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+The legacy reference does not list object-level restrictions for this object.
 
 ## Required Fields For Create
 
@@ -41,30 +54,9 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `network`
 - `start_addr`
 
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to ipv6range are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a DHCP IPv6 Range object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Start address of the range</p></li>
-<li><p>End address of the range</p></li>
-<li><p>Name of the view</p></li>
-</ul>
-</blockquote>
-<p>Example: ipv6range/ZG5zLmJpbmRfY25h:abcd::1/abcd::10/external</p>
-
-## Restrictions
-
-The legacy reference does not list object-level restrictions for this object.
-
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
-
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -2193,6 +2185,25 @@ Response field example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="next-available-ip">
+<a id="ipv6range-next-available-ip"></a><h3>next_available_ip</h3>
+<p>This function retrieves the next available IP in the range.</p>
+<p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>exclude</strong> ( String array. )
+A list of IP addresses to exclude.</p>
+<p><strong>num</strong> ( Unsigned integer. )
+The number of IP addresses you are requesting.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>ips</strong> ( String array. )
+The requested IP addresses.</p>
+</section>
+</section>
+
 ## Examples
 
 ### Read Or Search Example
@@ -2445,7 +2456,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2458,7 +2471,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2468,46 +2481,14 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Additional Object-Specific Notes
-
-<h1>ipv6range : DHCP IPv6 Range object.</h1>
-<p>A DHCP IPv6 range defines the specified range of IP addresses in an
-IPv6 network. A DHCP IPv6 range should be added for an IPv6 network
-so the Infoblox appliance can assign IP addresses within that specified
-range to DHCP clients. If the client is on an IPv6 network that is assigned
-a DHCP IPv6 range, the device distributes an available IP address from that
-range to the DHCP client, or to a DHCP relay agent if the request came
-through an agent. The DHCP IPv6 range should also be assigned with
-a device. If devices are in a grid, the particular member serving DHCP for
-the DHCP IPv6 range must be specified. If the server is an independent
-device, this device must be specified as the member that serves the DHCP
-IPv6 range.</p>
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="next-available-ip">
-<a id="ipv6range-next-available-ip"></a><h3>next_available_ip</h3>
-<p>This function retrieves the next available IP in the range.</p>
-<p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>exclude</strong> ( String array. )
-A list of IP addresses to exclude.</p>
-<p><strong>num</strong> ( Unsigned integer. )
-The number of IP addresses you are requesting.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>ips</strong> ( String array. )
-The requested IP addresses.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

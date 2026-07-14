@@ -39,3 +39,9 @@
 - Added review-package guidance to `new/README.md` for Product and Engineering presentation, including proof points, intentional framework changes, and pre-review commands.
 - Expanded generated workflow pages into step-by-step network, DNS record, extensible-attribute, and request-body batch procedures with cURL, Python, Bash, and PowerShell examples.
 - Added workflow completeness checks for step headings, required language tabs, extensible-attribute examples, and request-body POST examples.
+- Added concise function-call guidance before preserved object function sections on all function-bearing generated object pages.
+- Updated on-page TOC behavior so legacy function headings target their enclosing function section anchors when the headings themselves do not carry IDs.
+- Expanded object parity validation to cover 183 legacy function sections across 54 function-bearing object pages, including function names, anchors, input/output fields, unsupported extra sections, and TOC targetability.
+- Reordered generated object pages to follow the legacy object-page TOC flow while keeping modern endpoints, security, examples, and usage guidance in reader-friendly positions.
+- Added a legacy-style collapsible global sidebar with Introduction, Methods, Objects, Structs, Additional Information and Examples, Workflows, and all 282 generated object links.
+- Added validation for legacy object-page H2 relative order and the generated 282-object sidebar navigation.

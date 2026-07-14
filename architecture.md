@@ -85,9 +85,10 @@ new/
 - `check-core-parity.mjs`: Verifies required core-guide anchors, visible TOC headings, introduction topic links, and behavior phrases against legacy WAPI semantics.
 - `check-additional-parity.mjs`: Verifies migrated supplemental pages from legacy `additional/` content.
 - `check-struct-parity.mjs`: Verifies generated struct/member headings and legacy anchors.
-- `check-object-parity.mjs`: Compares all generated object pages with legacy object pages for required fields, field anchors, field examples, legacy aliases, duplicate IDs, metadata text, and endpoint restrictions.
+- `check-object-parity.mjs`: Compares all generated object pages with legacy object pages for required fields, field anchors, field examples, legacy aliases, duplicate IDs, metadata text, endpoint restrictions, relative H2 order, function sections, function inputs/outputs, and function TOC targetability.
 - `check-example-patterns.mjs`: Rejects legacy credentials, unsafe `curl -k1` usage, hard-coded lab hosts, collection-targeted PUT/DELETE examples, object pages missing cURL, Python, Bash, or PowerShell examples, and workflow pages missing step headings or required language tabs.
-- `main.js`: Navigation, mobile sidebar, TOC behavior, and progressive enhancement.
+- `main.js`: Navigation, mobile sidebar, TOC behavior, including heading IDs and legacy enclosing-section IDs, and progressive enhancement.
+- `base.njk`: Global navigation mirrors the legacy high-level TOC and uses native collapsible sections, including a generated list of all 282 WAPI object pages.
 
 ## Parity Validation Coverage
 
@@ -95,10 +96,11 @@ new/
 - Core parity currently validates 28 required anchors and behavior phrases, plus visible headings for legacy introduction topics and the Overview topic-link table.
 - Supplemental parity validates 5 generated pages derived from legacy `additional/` HTML.
 - Struct parity validates 1903 struct/member headings and anchors.
-- Object parity validates all 282 object pages and expects meaningful legacy body anchors to remain available in generated output.
+- Object parity validates all 282 object pages and expects meaningful legacy body anchors and relative H2 order to remain available in generated output, including 183 function sections across 54 function-bearing object pages.
+- HTML smoke validation checks that the generated sidebar includes the collapsible Objects navigation and all 282 object links.
 - Example validation requires every generated object page to include at least one object-level code-tab group covering cURL, Python, Bash, and PowerShell, including non-CRUD and function-only objects, plus a visible `Examples` heading, at least one visible operation example heading, and an on-page TOC container.
 - Workflow validation requires each generated workflow page to include step headings and cURL, Python, Bash, and PowerShell tabs; request-body workflows must use POST `/request`, and extensible-attribute workflows must include search, `extattrs+`, and `extattrs-` examples.
-- `generate-content.mjs` preserves legacy object/module aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, and full WAPI definition aliases while removing duplicate legacy wrappers from migrated object-specific notes.
+- `generate-content.mjs` preserves legacy object/module aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, function/action anchors, and full WAPI definition aliases while ordering generated object pages around the legacy object-page TOC flow.
 - The sanitizer only replaces credential contexts and test passwords; it must not replace product/company names in technical prose or anchors.
 
 ## Search Implementation

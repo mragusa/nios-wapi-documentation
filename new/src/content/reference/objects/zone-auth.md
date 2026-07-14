@@ -10,9 +10,17 @@ permalink: "/reference/objects/zone-auth/index.html"
 
 <span id="module-zone_auth"></span><span id="zone-auth-dns-authoritative-zone-object"></span>
 
-## Purpose
+## Object Reference
 
-An authoritative zone is a zone for which the local (primary or secondary) server references its own data when responding to queries. The local server is authoritative for the data in this zone and responds to queries for this data without referencing another server.
+<p>References to zone_auth are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DNS Auth Zone object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>FQDN of the zone</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: zone_auth/ZG5zLmhvc3QkLl9kZWZhd3QuaDE:zone.com/default</p>
 
 ## Endpoints
 
@@ -26,29 +34,11 @@ An authoritative zone is a zone for which the local (primary or secondary) serve
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `fqdn`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to zone_auth are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a DNS Auth Zone object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>FQDN of the zone</p></li>
-<li><p>Name of the view</p></li>
-</ul>
-</blockquote>
-<p>Example: zone_auth/ZG5zLmhvc3QkLl9kZWZhd3QuaDE:zone.com/default</p>
 
 ## Restrictions
 
@@ -61,11 +51,13 @@ components:</p>
 <li><p>Function calls</p></li>
 </ul>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `fqdn`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -186,7 +178,6 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`zone_format`](#field-zone-format) | String. Valid values are: FORWARD IPV4 IPV6 | Optional/conditional | Yes | Yes | Yes |
 | [`zone_not_queried_enabled_time`](#field-zone-not-queried-enabled-time) | Timestamp. | Optional/conditional | Yes | No | No |
-| [`remove_subzones`](#field-remove-subzones) | Bool. | Delete argument | No | No | No |
 
 <section class="field-detail" aria-labelledby="field-address">
 <span id="address"></span><span id="zone-auth-address"></span><span id="zone_auth.address"></span>
@@ -6337,6 +6328,149 @@ Response field example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="copyzonerecords">
+<a id="zone-auth-copyzonerecords"></a><h3>copyzonerecords</h3>
+<p>This function is used to copy records from this zone to another
+authoritative zone.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>clear_destination_first</strong> ( Bool. )
+Determines whether the records in destination zone are removed
+before copying.
+The default value is “False”.</p>
+<p><strong>destination_zone</strong> ( String. ). This parameter is mandatory.
+The destination DNS zone.</p>
+<p><strong>replace_existing_records</strong> ( Bool. )
+Determines whether the records in destination zone are replaced
+by copying records.
+The default value is “False”.</p>
+<p><strong>select_records</strong> ( String. Valid values are: “A”, “AAAA”, “CNAME”, “MX”, “PTR”, “SRV”, “TLSA”, “TXT”, “HOST”, “BULK_HOST”, “DNAME”, “NAPTR”, “CAA”, “Unknown”, “SVCB”, “HTTPS” )
+The types of records that should be copied. Omit this parameter to
+copy all records.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="dnssec-export">
+<a id="zone-auth-dnssec-export"></a><h3>dnssec_export</h3>
+<p>This function is used to download DNSSEC zone
+DS and DNSKEY records and trust anchors for
+this particular zone from the appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>operation</strong> ( String. Valid values are: “EXPORT_DS”, “EXPORT_ANCHORS”, “EXPORT_DNSKEY” ). This parameter is mandatory.
+Export operation.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="dnssec-get-zone-keys">
+<a id="zone-auth-dnssec-get-zone-keys"></a><h3>dnssec_get_zone_keys</h3>
+<p>This function is used to download DNSSEC zone
+keys for this particular zone from the appliance.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>key_pair_type</strong> ( String. Valid values are: “KSK”, “ZSK” ). This parameter is mandatory.
+Key pair to export.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>token</strong> ( String. )
+The token used for calling the downloadcomplete function.</p>
+<p><strong>url</strong> ( String. )
+For local (not remote) uploads, the URL from which the requested file
+is downloaded.</p>
+</section>
+<section id="dnssec-operation">
+<a id="zone-auth-dnssec-operation"></a><h3>dnssec_operation</h3>
+<p>This function performs DNSSEC operations on the zone.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>buffer</strong> ( String. )
+This field contains the imported KSK or DS record. The value
+must be a KSK or DS record, and it must belong
+to an immediate subzone of the zone to which the record
+is being imported. For more information, refer to the
+“DS Resource Records” section in the Infoblox NIOS Administrator
+Guide.”</p>
+<p><strong>operation</strong> ( String. Valid values are: “IMPORT_DS”, “ROLLOVER_KSK”, “SIGN”, “UNSIGN”, “ROLLOVER_ZSK”, “RESIGN” ). This parameter is mandatory.
+The DNSSEC operation to perform. When importing a keyset
+via “IMPORT_DS” the buffer field is mandatory;
+otherwise, it is ignored.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="dnssec-set-zone-keys">
+<a id="zone-auth-dnssec-set-zone-keys"></a><h3>dnssec_set_zone_keys</h3>
+<p>This function is used to upload DNSSEC zone
+keys for this particular zone.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>key_pair_type</strong> ( String. Valid values are: “KSK”, “ZSK” ). This parameter is mandatory.
+Key pair to import.</p>
+<p><strong>token</strong> ( String. ). This parameter is mandatory.
+The token returned by the uploadinit function call.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="dnssecgetkskrollover">
+<a id="zone-auth-dnssecgetkskrollover"></a><h3>dnssecgetkskrollover</h3>
+<p>This function is used to get the KSK rollover information.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>num_days_to_countdown</strong> ( Unsigned integer. )
+The number of days since the warning has been sent and before the
+rollover period expires.
+The default value is “7”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>zones</strong> ( A/An <a href="/reference/structs/#struct-zonerolloverinfo">The zone rollover information structure</a> struct array. )
+The list of rollover information per zone.</p>
+</section>
+<section id="execute-dns-parent-check">
+<a id="zone-auth-execute-dns-parent-check"></a><h3>execute_dns_parent_check</h3>
+<p>This function executes a check for DNS records from
+parent domain name servers for the zone.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="lock-unlock-zone">
+<a id="zone-auth-lock-unlock-zone"></a><h3>lock_unlock_zone</h3>
+<p>This function is used to lock or unlock a zone to prevent
+other administrators from making conflicting changes.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>operation</strong> ( String. Valid values are: “LOCK”, “UNLOCK” ). This parameter is mandatory.
+The operation to perform.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="run-scavenging">
+<a id="zone-auth-run-scavenging"></a><h3>run_scavenging</h3>
+<p>This function performs the scavenging of the DNS Records.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “ANALYZE”, “RECLAIM”, “ANALYZE_RECLAIM”, “RESET” ). This parameter is mandatory.
+The scavenging action to perform.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+
+## Delete Arguments
+
+Every documented legacy delete argument is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`remove_subzones`](#field-remove-subzones) | Bool. | Delete argument | No | No | No |
+
 <section class="field-detail" aria-labelledby="field-remove-subzones">
 <span id="remove-subzones"></span><span id="zone-auth-remove-subzones"></span><span id="zone_auth.remove_subzones"></span>
 
@@ -6620,7 +6754,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -6633,7 +6769,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -6643,167 +6779,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>zone_auth : DNS Authoritative Zone object.</h1>
-<p>An authoritative zone is a zone for which the local (primary or secondary)
-server references its own data when responding to queries. The local server
-is authoritative for the data in this zone and responds to queries for this
-data without referencing another server.</p>
-<p>If operating in a Cloud API environment and if the zone is in a delegated
-network view, grid_primary is a required field.</p>
-<p>There are two types of authoritative zones:</p>
-<ul>
-<li><p>Forwarding-mapping: An authoritative forward-mapping zone is an area of
-domain name space for which one or more name servers have the
-responsibility to respond authoritatively to name-to-address queries.</p></li>
-<li><p>Reverse-mapping: A reverse-mapping zone is an area or network space for
-which one or more name servers have the responsibility to respond to
-address-to-name queries.</p></li>
-</ul>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="copyzonerecords">
-<a id="zone-auth-copyzonerecords"></a><h3>copyzonerecords</h3>
-<p>This function is used to copy records from this zone to another
-authoritative zone.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>clear_destination_first</strong> ( Bool. )
-Determines whether the records in destination zone are removed
-before copying.
-The default value is “False”.</p>
-<p><strong>destination_zone</strong> ( String. ). This parameter is mandatory.
-The destination DNS zone.</p>
-<p><strong>replace_existing_records</strong> ( Bool. )
-Determines whether the records in destination zone are replaced
-by copying records.
-The default value is “False”.</p>
-<p><strong>select_records</strong> ( String. Valid values are: “A”, “AAAA”, “CNAME”, “MX”, “PTR”, “SRV”, “TLSA”, “TXT”, “HOST”, “BULK_HOST”, “DNAME”, “NAPTR”, “CAA”, “Unknown”, “SVCB”, “HTTPS” )
-The types of records that should be copied. Omit this parameter to
-copy all records.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-<section id="dnssec-export">
-<a id="zone-auth-dnssec-export"></a><h3>dnssec_export</h3>
-<p>This function is used to download DNSSEC zone
-DS and DNSKEY records and trust anchors for
-this particular zone from the appliance.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>operation</strong> ( String. Valid values are: “EXPORT_DS”, “EXPORT_ANCHORS”, “EXPORT_DNSKEY” ). This parameter is mandatory.
-Export operation.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>token</strong> ( String. )
-The token used for calling the downloadcomplete function.</p>
-<p><strong>url</strong> ( String. )
-For local (not remote) uploads, the URL from which the requested file
-is downloaded.</p>
-</section>
-<section id="dnssec-get-zone-keys">
-<a id="zone-auth-dnssec-get-zone-keys"></a><h3>dnssec_get_zone_keys</h3>
-<p>This function is used to download DNSSEC zone
-keys for this particular zone from the appliance.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>key_pair_type</strong> ( String. Valid values are: “KSK”, “ZSK” ). This parameter is mandatory.
-Key pair to export.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>token</strong> ( String. )
-The token used for calling the downloadcomplete function.</p>
-<p><strong>url</strong> ( String. )
-For local (not remote) uploads, the URL from which the requested file
-is downloaded.</p>
-</section>
-<section id="dnssec-operation">
-<a id="zone-auth-dnssec-operation"></a><h3>dnssec_operation</h3>
-<p>This function performs DNSSEC operations on the zone.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>buffer</strong> ( String. )
-This field contains the imported KSK or DS record. The value
-must be a KSK or DS record, and it must belong
-to an immediate subzone of the zone to which the record
-is being imported. For more information, refer to the
-“DS Resource Records” section in the Infoblox NIOS Administrator
-Guide.”</p>
-<p><strong>operation</strong> ( String. Valid values are: “IMPORT_DS”, “ROLLOVER_KSK”, “SIGN”, “UNSIGN”, “ROLLOVER_ZSK”, “RESIGN” ). This parameter is mandatory.
-The DNSSEC operation to perform. When importing a keyset
-via “IMPORT_DS” the buffer field is mandatory;
-otherwise, it is ignored.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-<section id="dnssec-set-zone-keys">
-<a id="zone-auth-dnssec-set-zone-keys"></a><h3>dnssec_set_zone_keys</h3>
-<p>This function is used to upload DNSSEC zone
-keys for this particular zone.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>key_pair_type</strong> ( String. Valid values are: “KSK”, “ZSK” ). This parameter is mandatory.
-Key pair to import.</p>
-<p><strong>token</strong> ( String. ). This parameter is mandatory.
-The token returned by the uploadinit function call.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-<section id="dnssecgetkskrollover">
-<a id="zone-auth-dnssecgetkskrollover"></a><h3>dnssecgetkskrollover</h3>
-<p>This function is used to get the KSK rollover information.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>num_days_to_countdown</strong> ( Unsigned integer. )
-The number of days since the warning has been sent and before the
-rollover period expires.
-The default value is “7”.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>zones</strong> ( A/An <a href="/reference/structs/#struct-zonerolloverinfo">The zone rollover information structure</a> struct array. )
-The list of rollover information per zone.</p>
-</section>
-<section id="execute-dns-parent-check">
-<a id="zone-auth-execute-dns-parent-check"></a><h3>execute_dns_parent_check</h3>
-<p>This function executes a check for DNS records from
-parent domain name servers for the zone.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>None</strong></p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-<section id="lock-unlock-zone">
-<a id="zone-auth-lock-unlock-zone"></a><h3>lock_unlock_zone</h3>
-<p>This function is used to lock or unlock a zone to prevent
-other administrators from making conflicting changes.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>operation</strong> ( String. Valid values are: “LOCK”, “UNLOCK” ). This parameter is mandatory.
-The operation to perform.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-<section id="run-scavenging">
-<a id="zone-auth-run-scavenging"></a><h3>run_scavenging</h3>
-<p>This function performs the scavenging of the DNS Records.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>action</strong> ( String. Valid values are: “ANALYZE”, “RECLAIM”, “ANALYZE_RECLAIM”, “RESET” ). This parameter is mandatory.
-The scavenging action to perform.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-</section>
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -7644,6 +7626,26 @@ The scavenging action to perform.</p>
 <td><p>Y</p></td>
 <td><p>N</p></td>
 <td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section id="delete-arguments-list">
+<h2>Delete Arguments List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>remove_subzones</p></td>
+<td><p>Bool</p></td>
 </tr>
 </tbody>
 </table>

@@ -10,9 +10,9 @@ permalink: "/reference/objects/record-nsec/index.html"
 
 <span id="module-record:nsec"></span><span id="record-nsec-dns-nsec-record-object"></span>
 
-## Purpose
+## Object Reference
 
-NSEC resource record is one of the resource records included in the DNS security extension mechanism (DNSSEC). This record is used to provide authenticated denial of existence of a resource record in response to a resolver query.
+<p>References to record:nsec are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 
 ## Endpoints
 
@@ -23,21 +23,11 @@ NSEC resource record is one of the resource records included in the DNS security
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to record:nsec are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 
 ## Restrictions
 
@@ -50,11 +40,13 @@ This object has no required create fields documented in the source reference, or
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -801,7 +793,9 @@ This object is documented as not supporting update operations in the current WAP
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -814,7 +808,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -824,33 +818,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>record:nsec : DNS NSEC record object.</h1>
-<p>NSEC resource record is one of the resource records included in the DNS
-security extension mechanism (DNSSEC). This record is used to provide
-authenticated denial of existence of a resource record in response to
-a resolver query.</p>
-<p>NSEC resource records are defined in RFC 4034.</p>
-<p>NSEC records are automatically generated upon the signing of an
-authoritative zone.</p>
-<p>The <em>name</em> part of a DNS NSEC object reference has the following components:</p>
-<blockquote><ul>
-<li><p>The name of the record.</p></li>
-<li><p>The name of the view.</p></li>
-</ul>
-</blockquote>
-<p>Example: record:nsec/ZG5zLmJpsaG9zdA:us.example.com/default.external</p>
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>

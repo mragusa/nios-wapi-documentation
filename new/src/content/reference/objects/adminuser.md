@@ -10,9 +10,15 @@ permalink: "/reference/objects/adminuser/index.html"
 
 <span id="module-adminuser"></span><span id="adminuser-admin-user-object"></span>
 
-## Purpose
+## Object Reference
 
-An admin account provides access to the Infoblox appliance. An admin account inherits the privileges and properties of the group to which it belongs.
+<p>References to adminuser are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a dmin User properties object reference has the following
+components:</p>
+<ul>
+<li><p>The name of the admin user</p></li>
+</ul>
+<p>Example: adminuser/ZG5zLm5ldHdvcmtfdmlldyQxMTk:user1</p>
 
 ## Endpoints
 
@@ -26,29 +32,11 @@ An admin account provides access to the Infoblox appliance. An admin account inh
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `admin_groups`
-- `name`
-- `password`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to adminuser are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a dmin User properties object reference has the following
-components:</p>
-<ul>
-<li><p>The name of the admin user</p></li>
-</ul>
-<p>Example: adminuser/ZG5zLm5ldHdvcmtfdmlldyQxMTk:user1</p>
 
 ## Restrictions
 
@@ -59,11 +47,15 @@ components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `admin_groups`
+- `name`
+- `password`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -84,7 +76,6 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`time_zone`](#field-time-zone) | String. | Optional/conditional | Yes | Yes | No |
 | [`use_ssh_keys`](#field-use-ssh-keys) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`use_time_zone`](#field-use-time-zone) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`role`](#field-role) | String. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-admin-groups">
 <span id="admin-groups"></span><span id="adminuser-admin-groups"></span><span id="adminuser.admin_groups"></span>
@@ -1036,6 +1027,14 @@ Response field example:
 
 </section>
 
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`role`](#field-role) | String. | Search-only | No | No | Yes |
+
 <section class="field-detail" aria-labelledby="field-role">
 <span id="role"></span><span id="adminuser-role"></span><span id="adminuser.role"></span>
 
@@ -1327,7 +1326,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1340,7 +1341,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1350,23 +1351,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>adminuser : Admin User object.</h1>
-<p>An admin account provides access to the Infoblox appliance.
-An admin account inherits the privileges and properties of the group
-to which it belongs.</p>
-
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -1512,6 +1503,7 @@ to which it belongs.</p>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
 </section>
+
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>
 <table class="docutils align-default">

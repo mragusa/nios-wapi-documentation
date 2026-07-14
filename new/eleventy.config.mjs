@@ -64,6 +64,7 @@ export default function(eleventyConfig) {
 
   eleventyConfig.addFilter("json", (value) => JSON.stringify(value));
   eleventyConfig.addFilter("readableDate", (value) => new Date(value).toISOString().slice(0, 10));
+  eleventyConfig.addFilter("startsWith", (value, prefix) => String(value || "").startsWith(prefix));
 
   return {
     dir: {

@@ -10,9 +10,16 @@ permalink: "/reference/objects/member/index.html"
 
 <span id="module-member"></span><span id="member-member-object"></span>
 
-## Purpose
+## Object Reference
 
-This object represents the Infoblox Grid Member. Support for the Liquid Crystal Display (LCD) fields lcd_input and use_lcd_input has been deprecated from NIOS 9.0.4 onwards.
+<p>References to member are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a member object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>The member host name.</p></li>
+</ul>
+</blockquote>
+<p>Example: member/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member.com</p>
 
 ## Endpoints
 
@@ -26,30 +33,11 @@ This object represents the Infoblox Grid Member. Support for the Liquid Crystal 
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `host_name`
-- `ipv6_setting`
-- `vip_setting`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to member are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a member object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>The member host name.</p></li>
-</ul>
-</blockquote>
-<p>Example: member/ZG5zLm5ldHdvcmtfdmlldyQxMTk:member.com</p>
 
 ## Restrictions
 
@@ -59,11 +47,15 @@ components:</p>
 <li><p>CSV export</p></li>
 </ul>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `host_name`
+- `ipv6_setting`
+- `vip_setting`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -150,8 +142,6 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`use_v4_vrrp`](#field-use-v4-vrrp) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`vip_setting`](#field-vip-setting) | A/An Network settings struct. | Required | Yes | Yes | No |
 | [`vpn_mtu`](#field-vpn-mtu) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
-| [`ipv4_address`](#field-ipv4-address) | String. | Search-only | No | No | Yes |
-| [`ipv6_address`](#field-ipv6-address) | String. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-active-position">
 <span id="active-position"></span><span id="member-active-position"></span><span id="member.active_position"></span>
@@ -4643,6 +4633,114 @@ Response field example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="capture-traffic-control">
+<a id="member-capture-traffic-control"></a><h3>capture_traffic_control</h3>
+<p>Starts/Stops a traffic capture session on the specified member node.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “START”, “STOP” ). This parameter is mandatory.
+The traffic capture action.</p>
+<p><strong>interface</strong> ( String. Valid values are: “ALL”, “HA”, “LAN1”, “LAN2”, “MGMT” ). This parameter is mandatory.
+The interface on which the traffic is captured.</p>
+<p><strong>seconds_to_run</strong> ( Unsigned integer. )
+The number of seconds for which the traffic capture
+is going to run.
+The default value is “30”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="capture-traffic-status">
+<a id="member-capture-traffic-status"></a><h3>capture_traffic_status</h3>
+<p>Gets traffic capture status on the specified member node.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>file_exists</strong> ( Bool. )
+Determines if the capture file for the member exist or not.</p>
+<p><strong>file_size</strong> ( Unsigned integer. )
+The size of the traffic capture file for the member.</p>
+<p><strong>status</strong> ( String. Valid values are: “STOPPED”, “RUNNING”, “UNKNOWN” )
+The status of the capture operation for the member.</p>
+</section>
+<section id="create-token">
+<a id="member-create-token"></a><h3>create_token</h3>
+<p>Creates tokens for all available physical nodes
+on the member (virtual_node) and returns an array
+of records for pnode_token (physical_oid, token,
+and token_exp_date).</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>pnode_tokens</strong> ( A/An <a href="/reference/structs/#struct-member-pnodetoken">Pysical Node Token</a> struct array. )
+An array of tokens. One token for each physical node of
+the Grid member.</p>
+</section>
+<section id="member-admin-operation">
+<a id="member-member-admin-operation"></a><h3>member_admin_operation</h3>
+<p>Performs requested admin operation on the specified member node.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>operation</strong> ( String. Valid values are: “FORCE_FAILOVER” ). This parameter is mandatory.
+The operation to be performed on the member.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="read-token">
+<a id="member-read-token"></a><h3>read_token</h3>
+<p>Returns tokens for all available physical nodes
+on the member (virtual_node).</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>pnode_tokens</strong> ( A/An <a href="/reference/structs/#struct-member-pnodetoken">Pysical Node Token</a> struct array. )
+An array of tokens. One token for each physical node of
+the Grid member.</p>
+</section>
+<section id="requestrestartservicestatus">
+<a id="member-requestrestartservicestatus"></a><h3>requestrestartservicestatus</h3>
+<p>Use this function to request the Member service status.
+This function will refresh <a href="#legacy-link">the restartservicestatus object</a>.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” )
+This field indicates the services for which you want to
+request status.
+The default value is “ALL”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="restartservices">
+<a id="member-restartservices"></a><h3>restartservices</h3>
+<p>This function controls the Member services.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>restart_option</strong> ( String. Valid values are: “FORCE_RESTART”, “RESTART_IF_NEEDED” ). This parameter is mandatory.
+This field controls whether services are restarted
+unconditionally or when needed.</p>
+<p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” ). This parameter is mandatory.
+This field indicates the services that the appliance
+restarts.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`ipv4_address`](#field-ipv4-address) | String. | Search-only | No | No | Yes |
+| [`ipv6_address`](#field-ipv6-address) | String. | Search-only | No | No | Yes |
+
 <section class="field-detail" aria-labelledby="field-ipv4-address">
 <span id="ipv4-address"></span><span id="member-ipv4-address"></span><span id="member.ipv4_address"></span>
 
@@ -4975,7 +5073,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -4988,7 +5088,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -4998,118 +5098,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>member : Member object.</h1>
-<p>This object represents the Infoblox Grid Member.
-Support for the Liquid Crystal Display (LCD) fields lcd_input and use_lcd_input has been deprecated from NIOS 9.0.4 onwards.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="capture-traffic-control">
-<a id="member-capture-traffic-control"></a><h3>capture_traffic_control</h3>
-<p>Starts/Stops a traffic capture session on the specified member node.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>action</strong> ( String. Valid values are: “START”, “STOP” ). This parameter is mandatory.
-The traffic capture action.</p>
-<p><strong>interface</strong> ( String. Valid values are: “ALL”, “HA”, “LAN1”, “LAN2”, “MGMT” ). This parameter is mandatory.
-The interface on which the traffic is captured.</p>
-<p><strong>seconds_to_run</strong> ( Unsigned integer. )
-The number of seconds for which the traffic capture
-is going to run.
-The default value is “30”.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-<section id="capture-traffic-status">
-<a id="member-capture-traffic-status"></a><h3>capture_traffic_status</h3>
-<p>Gets traffic capture status on the specified member node.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>None</strong></p>
-<p><strong>Output fields</strong></p>
-<p><strong>file_exists</strong> ( Bool. )
-Determines if the capture file for the member exist or not.</p>
-<p><strong>file_size</strong> ( Unsigned integer. )
-The size of the traffic capture file for the member.</p>
-<p><strong>status</strong> ( String. Valid values are: “STOPPED”, “RUNNING”, “UNKNOWN” )
-The status of the capture operation for the member.</p>
-</section>
-<section id="create-token">
-<a id="member-create-token"></a><h3>create_token</h3>
-<p>Creates tokens for all available physical nodes
-on the member (virtual_node) and returns an array
-of records for pnode_token (physical_oid, token,
-and token_exp_date).</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>None</strong></p>
-<p><strong>Output fields</strong></p>
-<p><strong>pnode_tokens</strong> ( A/An <a href="/reference/structs/#struct-member-pnodetoken">Pysical Node Token</a> struct array. )
-An array of tokens. One token for each physical node of
-the Grid member.</p>
-</section>
-<section id="member-admin-operation">
-<a id="member-member-admin-operation"></a><h3>member_admin_operation</h3>
-<p>Performs requested admin operation on the specified member node.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>operation</strong> ( String. Valid values are: “FORCE_FAILOVER” ). This parameter is mandatory.
-The operation to be performed on the member.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-<section id="read-token">
-<a id="member-read-token"></a><h3>read_token</h3>
-<p>Returns tokens for all available physical nodes
-on the member (virtual_node).</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>None</strong></p>
-<p><strong>Output fields</strong></p>
-<p><strong>pnode_tokens</strong> ( A/An <a href="/reference/structs/#struct-member-pnodetoken">Pysical Node Token</a> struct array. )
-An array of tokens. One token for each physical node of
-the Grid member.</p>
-</section>
-<section id="requestrestartservicestatus">
-<a id="member-requestrestartservicestatus"></a><h3>requestrestartservicestatus</h3>
-<p>Use this function to request the Member service status.
-This function will refresh <a href="#legacy-link">the restartservicestatus object</a>.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” )
-This field indicates the services for which you want to
-request status.
-The default value is “ALL”.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-<section id="restartservices">
-<a id="member-restartservices"></a><h3>restartservices</h3>
-<p>This function controls the Member services.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>restart_option</strong> ( String. Valid values are: “FORCE_RESTART”, “RESTART_IF_NEEDED” ). This parameter is mandatory.
-This field controls whether services are restarted
-unconditionally or when needed.</p>
-<p><strong>service_option</strong> ( String. Valid values are: “ALL”, “DHCP”, “DNS” ). This parameter is mandatory.
-This field indicates the services that the appliance
-restarts.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-</section>
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -5717,6 +5712,7 @@ restarts.</p>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
 </section>
+
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>
 <table class="docutils align-default">

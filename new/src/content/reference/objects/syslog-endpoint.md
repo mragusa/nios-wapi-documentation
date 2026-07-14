@@ -10,9 +10,9 @@ permalink: "/reference/objects/syslog-endpoint/index.html"
 
 <span id="module-syslog:endpoint"></span><span id="syslog-endpoint-the-syslog-endpoint-object"></span>
 
-## Purpose
+## Object Reference
 
-The name part of the syslog:endpoint object reference has the following components:
+<p>References to syslog:endpoint are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 
 ## Endpoints
 
@@ -26,22 +26,11 @@ The name part of the syslog:endpoint object reference has the following componen
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `name`
-- `outbound_member_type`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to syslog:endpoint are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 
 ## Restrictions
 
@@ -53,11 +42,14 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `name`
+- `outbound_member_type`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -690,6 +682,23 @@ Request body example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="test-syslog-connection">
+<a id="syslog-endpoint-test-syslog-connection"></a><h3>test_syslog_connection</h3>
+<p>Function to test a connection to the syslog endpoint server.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>syslog_server</strong> ( A/An <a href="/reference/structs/#struct-syslog-endpoint-servers">Syslog server structure</a> struct. ). This parameter is mandatory.
+The syslog server for testing the connection.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>result</strong> ( String. Valid values are: “CANNOT_CONNECT”, “TEST_OK”, “CERTIFICATE_IS_NOT_VALID” )
+The result of connection testing to the endpoint syslog server.</p>
+</section>
+</section>
+
 ## Examples
 
 ### Read Or Search Example
@@ -934,7 +943,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -947,7 +958,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -957,41 +968,14 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Additional Object-Specific Notes
-
-<h1>syslog:endpoint : The syslog endpoint object.</h1>
-<p>The <em>name</em> part of the syslog:endpoint object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of an endpoint.</p></li>
-</ul>
-</blockquote>
-<p>Example: syslog:endpoint/b25lLmVuZHBvaW50JDMzOQ:wintermute</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="test-syslog-connection">
-<a id="syslog-endpoint-test-syslog-connection"></a><h3>test_syslog_connection</h3>
-<p>Function to test a connection to the syslog endpoint server.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>syslog_server</strong> ( A/An <a href="/reference/structs/#struct-syslog-endpoint-servers">Syslog server structure</a> struct. ). This parameter is mandatory.
-The syslog server for testing the connection.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>result</strong> ( String. Valid values are: “CANNOT_CONNECT”, “TEST_OK”, “CERTIFICATE_IS_NOT_VALID” )
-The result of connection testing to the endpoint syslog server.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

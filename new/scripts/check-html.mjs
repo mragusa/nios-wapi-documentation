@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const dist = path.resolve(__dirname, "../dist");
+const objects = JSON.parse(fs.readFileSync(path.resolve(__dirname, "../src/data/objects.json"), "utf8"));
 const failures = [];
 
 function walk(dir, files = []) {
@@ -26,6 +27,14 @@ for (const file of walk(dist)) {
   if (!/<main\s[^>]*id="main-content"/.test(html)) failures.push(`${file}: missing main landmark`);
   if (!/<title>[^<]+<\/title>/.test(html)) failures.push(`${file}: missing title`);
   if (/<script[\s\S]*admin:/.test(html)) failures.push(`${file}: possible credential in script`);
+}
+
+const home = path.join(dist, "index.html");
+if (fs.existsSync(home)) {
+  const html = fs.readFileSync(home, "utf8");
+  const objectLinks = [...html.matchAll(/href="\.\/reference\/objects\/[^"#?]+\/index\.html"/g)].length;
+  if (!/<summary>Objects<\/summary>/.test(html)) failures.push(`${home}: missing collapsible Objects navigation`);
+  if (objectLinks < objects.length) failures.push(`${home}: expected ${objects.length} object navigation links, found ${objectLinks}`);
 }
 
 if (failures.length) {

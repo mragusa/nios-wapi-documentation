@@ -10,9 +10,10 @@ permalink: "/reference/objects/search/index.html"
 
 <span id="module-search"></span><span id="search-search-object"></span>
 
-## Purpose
+## Object Reference
 
-The search object is used to perform global searches for multiple object types in the database. This object contains only search parameters and returns objects that match the search criteria. The returned objects are base objects for the respective object types.
+<p><strong>search</strong> objects are search only and will not be returned.
+They can not be referenced.</p>
 
 ## Endpoints
 
@@ -22,22 +23,11 @@ The search object is used to perform global searches for multiple object types i
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p><strong>search</strong> objects are search only and will not be returned.
-They can not be referenced.</p>
 
 ## Restrictions
 
@@ -53,11 +43,13 @@ They can not be referenced.</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
 
-## Fields
+This object has no required create fields documented in the source reference, or creation is not supported.
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -334,6 +326,10 @@ GET https://<host>/wapi/v2.13.7/search?search_string=%3Csearch_string%3E
 
 </section>
 
+## Fields
+
+The legacy reference does not document object member fields for this object.
+
 ## Examples
 
 ### Read Or Search Example
@@ -435,7 +431,9 @@ This object is documented as not supporting update operations in the current WAP
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -447,7 +445,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -457,27 +455,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
-
-## Additional Object-Specific Notes
-
-<h1>search : Search object.</h1>
-<p>The <strong>search</strong> object is used to perform global searches for multiple object
-types in the database. This object contains only search parameters and
-returns objects that match the search criteria. The returned objects are
-base objects for the respective object types.</p>
-<p>Search is the only allowed operation for <strong>search</strong> objects.</p>
-<p>NOTE:
-Only one of the following can be used each time: ‘address’, ‘mac_address’,
-‘duid’ or ‘fqdn’.</p>
-
-
 
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>

@@ -10,9 +10,17 @@ permalink: "/reference/objects/msserver-adsites-site/index.html"
 
 <span id="module-msserver:adsites:site"></span><span id="msserver-adsites-site-active-directory-site-object"></span>
 
-## Purpose
+## Object Reference
 
-This object provides information about the Active Directory Site.
+<p>References to msserver:adsites:site are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of an Active Directory Site properties object reference
+has the following components:</p>
+<blockquote><ul>
+<li><p>Name of the Active Directory Site properties object</p></li>
+<li><p>Name of the Active Directory Domain to which the Site belongs</p></li>
+</ul>
+</blockquote>
+<p>Example: msserver:adsites:site/ZG5zLmJpbmRfY25h:somesite/somedomain</p>
 
 ## Endpoints
 
@@ -26,30 +34,11 @@ This object provides information about the Active Directory Site.
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `domain`
-- `name`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to msserver:adsites:site are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of an Active Directory Site properties object reference
-has the following components:</p>
-<blockquote><ul>
-<li><p>Name of the Active Directory Site properties object</p></li>
-<li><p>Name of the Active Directory Domain to which the Site belongs</p></li>
-</ul>
-</blockquote>
-<p>Example: msserver:adsites:site/ZG5zLmJpbmRfY25h:somesite/somedomain</p>
 
 ## Restrictions
 
@@ -60,11 +49,14 @@ has the following components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `domain`
+- `name`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -250,6 +242,23 @@ Response field example:
 
 </div>
 
+</section>
+
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="move-subnets">
+<a id="msserver-adsites-site-move-subnets"></a><h3>move_subnets</h3>
+<p>This function is used to move subnets to the site for the
+Active Directory Sites.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>networks</strong> ( An array of the following objects: <a href="#legacy-link">network</a>, <a href="#legacy-link">networkcontainer</a>, <a href="#legacy-link">ipv6network</a>, <a href="#legacy-link">ipv6networkcontainer</a>. ). This parameter is mandatory.
+The list of networks associated to this site.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
 </section>
 
 ## Examples
@@ -496,7 +505,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -509,7 +520,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -519,35 +530,14 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Additional Object-Specific Notes
-
-<h1>msserver:adsites:site : Active Directory Site object.</h1>
-<p>This object provides information about the Active Directory Site.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="move-subnets">
-<a id="msserver-adsites-site-move-subnets"></a><h3>move_subnets</h3>
-<p>This function is used to move subnets to the site for the
-Active Directory Sites.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>networks</strong> ( An array of the following objects: <a href="#legacy-link">network</a>, <a href="#legacy-link">networkcontainer</a>, <a href="#legacy-link">ipv6network</a>, <a href="#legacy-link">ipv6networkcontainer</a>. ). This parameter is mandatory.
-The list of networks associated to this site.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

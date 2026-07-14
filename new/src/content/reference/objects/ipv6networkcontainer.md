@@ -10,9 +10,17 @@ permalink: "/reference/objects/ipv6networkcontainer/index.html"
 
 <span id="module-ipv6networkcontainer"></span><span id="ipv6networkcontainer-dhcp-ipv6networkcontainer-object"></span>
 
-## Purpose
+## Object Reference
 
-A network can contain child networks. The network that contains child networks is called a network container. This object encapsulates an IPv6 network container object.
+<p>References to ipv6networkcontainer are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a nc object reference has the following components:</p>
+<blockquote><ul>
+<li><p>Address of the network container</p></li>
+<li><p>CIDR for the network container</p></li>
+<li><p>Name of the network view</p></li>
+</ul>
+</blockquote>
+<p>Example: ipv6networkcontainer/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
 
 ## Endpoints
 
@@ -26,29 +34,11 @@ A network can contain child networks. The network that contains child networks i
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `network`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to ipv6networkcontainer are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a nc object reference has the following components:</p>
-<blockquote><ul>
-<li><p>Address of the network container</p></li>
-<li><p>CIDR for the network container</p></li>
-<li><p>Name of the network view</p></li>
-</ul>
-</blockquote>
-<p>Example: ipv6networkcontainer/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
 
 ## Restrictions
 
@@ -57,11 +47,13 @@ The <em>name</em> part of a nc object reference has the following components:</p
 <li><p>CSV export</p></li>
 </ul>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `network`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -128,7 +120,6 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`utilization`](#field-utilization) | Unsigned integer. | Optional/conditional | Yes | No | No |
 | [`valid_lifetime`](#field-valid-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`zone_associations`](#field-zone-associations) | A/An Zone association struct array. | Optional/conditional | Yes | Yes | No |
-| [`remove_subnets`](#field-remove-subnets) | Bool. | Delete argument | No | No | No |
 
 <section class="field-detail" aria-labelledby="field-auto-create-reversezone">
 <span id="auto-create-reversezone"></span><span id="ipv6networkcontainer-auto-create-reversezone"></span><span id="ipv6networkcontainer.auto_create_reversezone"></span>
@@ -3481,6 +3472,37 @@ Response field example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="next-available-network">
+<a id="ipv6networkcontainer-next-available-network"></a><h3>next_available_network</h3>
+<p>This function will retrieve the next available network
+in the network container.</p>
+<p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>cidr</strong> ( Unsigned integer. )
+The <a href="/reference/glossary/#glossary-cidr">CIDR</a> of the requested network(s). This is a required
+parameter.</p>
+<p><strong>exclude</strong> ( String array. )
+An array of networks you want to exclude from the results.</p>
+<p><strong>num</strong> ( Unsigned integer. )
+The number of networks you are requesting.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>networks</strong> ( String array. )
+The requested network(s).</p>
+</section>
+</section>
+
+## Delete Arguments
+
+Every documented legacy delete argument is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`remove_subnets`](#field-remove-subnets) | Bool. | Delete argument | No | No | No |
+
 <section class="field-detail" aria-labelledby="field-remove-subnets">
 <span id="remove-subnets"></span><span id="ipv6networkcontainer-remove-subnets"></span><span id="ipv6networkcontainer.remove_subnets"></span>
 
@@ -3764,7 +3786,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -3777,7 +3801,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -3787,43 +3811,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>ipv6networkcontainer : DHCP IPv6NetworkContainer object.</h1>
-<p>A network can contain child networks. The network that contains child
-networks is called a network container. This object encapsulates an IPv6 network
-container object.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="next-available-network">
-<a id="ipv6networkcontainer-next-available-network"></a><h3>next_available_network</h3>
-<p>This function will retrieve the next available network
-in the network container.</p>
-<p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>cidr</strong> ( Unsigned integer. )
-The <a href="/reference/glossary/#glossary-cidr">CIDR</a> of the requested network(s). This is a required
-parameter.</p>
-<p><strong>exclude</strong> ( String array. )
-An array of networks you want to exclude from the results.</p>
-<p><strong>num</strong> ( Unsigned integer. )
-The number of networks you are requesting.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>networks</strong> ( String array. )
-The requested network(s).</p>
-</section>
-</section>
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -4286,6 +4280,26 @@ The requested network(s).</p>
 <td><p>N</p></td>
 <td><p>N</p></td>
 <td><p>N/A</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section id="delete-arguments-list">
+<h2>Delete Arguments List</h2>
+<table class="docutils align-default">
+<colgroup>
+<col />
+<col />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>remove_subnets</p></td>
+<td><p>Bool</p></td>
 </tr>
 </tbody>
 </table>

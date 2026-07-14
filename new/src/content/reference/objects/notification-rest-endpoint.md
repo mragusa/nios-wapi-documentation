@@ -10,37 +10,7 @@ permalink: "/reference/objects/notification-rest-endpoint/index.html"
 
 <span id="module-notification:rest:endpoint"></span><span id="notification-rest-endpoint-the-notification-restful-endpoint-object"></span>
 
-## Purpose
-
-The notification REST endpoint object represents settings of particular REST API endpoint.
-
-## Endpoints
-
-| Method | URL | Behavior |
-|---|---|---|
-| GET | `https://<host>/wapi/v2.13.7/notification:rest:endpoint` | Collection query. Returns matching objects; request body is not used. |
-| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
-| POST | `https://<host>/wapi/v2.13.7/notification:rest:endpoint` | Create operation against the object collection. Request body contains writable fields. |
-| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
-| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
-
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
-
-## Authentication
-
-Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
-
-<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `name`
-- `outbound_member_type`
-- `uri`
-
-<span id="object-reference"></span>
-
-## Object References
+## Object Reference
 
 <p>References to notification:rest:endpoint are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the notification:rest:endpoint object reference has the
@@ -54,6 +24,24 @@ following components:</p>
 </dd>
 </dl>
 
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/notification:rest:endpoint` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/notification:rest:endpoint` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
 ## Restrictions
 
 <p>The object does not support the following operations:</p>
@@ -64,11 +52,15 @@ following components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `name`
+- `outbound_member_type`
+- `uri`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -1157,6 +1149,36 @@ Request body example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="clear-outbound-worker-log">
+<a id="notification-rest-endpoint-clear-outbound-worker-log"></a><h3>clear_outbound_worker_log</h3>
+<p>Use this function to clear the outbound worker log for the endpoint.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_message</strong> ( String. )
+The error message.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
+The overall status of clearing procedure.</p>
+</section>
+<section id="test-connection">
+<a id="notification-rest-endpoint-test-connection"></a><h3>test_connection</h3>
+<p>Test connectivity to the REST API endpoint.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_message</strong> ( String. )
+The test connectivity failed error message.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
+The overall status of connectivity test.</p>
+</section>
+</section>
+
 ## Examples
 
 ### Read Or Search Example
@@ -1403,7 +1425,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1416,7 +1440,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1426,49 +1450,14 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Additional Object-Specific Notes
-
-<h1>notification:rest:endpoint : The notification RESTful endpoint object.</h1>
-<p>The notification REST endpoint object represents settings of
-particular REST API endpoint.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="clear-outbound-worker-log">
-<a id="notification-rest-endpoint-clear-outbound-worker-log"></a><h3>clear_outbound_worker_log</h3>
-<p>Use this function to clear the outbound worker log for the endpoint.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>None</strong></p>
-<p><strong>Output fields</strong></p>
-<p><strong>error_message</strong> ( String. )
-The error message.</p>
-<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
-The overall status of clearing procedure.</p>
-</section>
-<section id="test-connection">
-<a id="notification-rest-endpoint-test-connection"></a><h3>test_connection</h3>
-<p>Test connectivity to the REST API endpoint.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>None</strong></p>
-<p><strong>Output fields</strong></p>
-<p><strong>error_message</strong> ( String. )
-The test connectivity failed error message.</p>
-<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
-The overall status of connectivity test.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

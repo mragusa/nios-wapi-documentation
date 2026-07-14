@@ -10,9 +10,33 @@ permalink: "/reference/objects/fileop/index.html"
 
 <span id="module-fileop"></span><span id="fileop-file-operations-object"></span>
 
-## Purpose
+<section id="file-uploading">
+<h2>File uploading</h2>
+<p>If a call to ‘uploadinit’ is made, this will return a token and a URL, and
+the file will be uploaded to the URL. Depending on what the file is used
+for, the appropriate uploading function call will be executed. Example:
+setfiledest.</p>
+<p>For an invocation example, see the sample code section in the manual
+<a href="/reference/legacy-curl-samples/#samplecode-upload">here</a>.</p>
+</section>
 
-This object controls uploading and downloading data from the appliance.
+<section id="file-downloading">
+<h2>File downloading</h2>
+<p>If a call to the function that provides the requested data (such as
+getgriddata) is made, the appliance will return a token and a URL, and the
+file will be downloaded from the URL. Afterwards, ‘downloadcomplete’ needs
+to be called.</p>
+<p>For an invocation example, see the sample code section in the manual
+<a href="/reference/legacy-curl-samples/#samplecode-download">here</a>.</p>
+<p>Note: the returned URL should be used as-is, without further processing.
+Some functions, for example csv_snapshot_file, will return URLs with
+embedded %-encoded characters.</p>
+</section>
+
+## Object Reference
+
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
 
 ## Endpoints
 
@@ -22,22 +46,17 @@ This object controls uploading and downloading data from the appliance.
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>This object cannot be retrieved from the appliance, hence it does not
-support references.</p>
+<section id="scheduling">
+<h2>Scheduling</h2>
+<p>The ‘read’ and ‘csv_export’ functions support scheduling, other functions
+don’t; ‘csv_export’ supports scheduling only if exporting to a file.</p>
+</section>
 
 ## Restrictions
 
@@ -53,148 +72,15 @@ support references.</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
 
 ## Fields
 
 The legacy reference does not document object member fields for this object.
 
-## Examples
-
-### Read Or Search Example
-
-This object does not support standard read/search operations in the legacy reference.
-
-### Create Example
-
-This object is documented as not supporting create operations in the current WAPI reference.
-
-### Update Example
-
-This object is documented as not supporting update operations in the current WAPI reference.
-
-### Function Call Example
-
-This object exposes function calls rather than standard CRUD operations. The example calls `download_atp_rule_update`; replace placeholder values with the function-specific input documented below.
-
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-166-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-166-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-166-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-166-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-166-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-166-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-curl-tab" data-language="curl">
-
-```bash
-curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data '{}'   "https://${WAPI_HOST}/wapi/v2.13.7/fileop?_function=download_atp_rule_update"
-```
-
-</div>
-<div id="tabs-166-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-python-tab" data-language="python">
-
-```python
-import os
-import requests
-
-payload = {}
-
-response = requests.post(
-    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/fileop?_function=download_atp_rule_update",
-    json=payload,
-    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
-
-</div>
-<div id="tabs-166-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-payload='{}'
-
-curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/fileop?_function=download_atp_rule_update"
-```
-
-</div>
-<div id="tabs-166-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-powershell-tab" data-language="powershell">
-
-```powershell
-$Body = @'
-{}
-'@
-
-$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/fileop?_function=download_atp_rule_update"
-$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
-
-Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
-```
-
-</div>
-</div>
-
-
-## Success Response
-
-The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
-
-## Error Guidance
-
-| Status | Common Cause | Action |
-|---|---|---|
-| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
-| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
-| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
-| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
-| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
-
-## Pagination, Filtering, And Return Fields
-
-Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
-
-## Object Reference Handling
-
-The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
-
-## Additional Object-Specific Notes
-
-<h1>fileop : File operations object.</h1>
-<p>This object controls uploading and downloading data from the appliance.</p>
-<section id="file-uploading">
-<h2>File uploading</h2>
-<p>If a call to ‘uploadinit’ is made, this will return a token and a URL, and
-the file will be uploaded to the URL. Depending on what the file is used
-for, the appropriate uploading function call will be executed. Example:
-setfiledest.</p>
-<p>For an invocation example, see the sample code section in the manual
-<a href="/reference/legacy-curl-samples/#samplecode-upload">here</a>.</p>
-</section>
-<section id="file-downloading">
-<h2>File downloading</h2>
-<p>If a call to the function that provides the requested data (such as
-getgriddata) is made, the appliance will return a token and a URL, and the
-file will be downloaded from the URL. Afterwards, ‘downloadcomplete’ needs
-to be called.</p>
-<p>For an invocation example, see the sample code section in the manual
-<a href="/reference/legacy-curl-samples/#samplecode-download">here</a>.</p>
-<p>Note: the returned URL should be used as-is, without further processing.
-Some functions, for example csv_snapshot_file, will return URLs with
-embedded %-encoded characters.</p>
-</section>
-
-<section id="scheduling">
-<h2>Scheduling</h2>
-<p>The ‘read’ and ‘csv_export’ functions support scheduling, other functions
-don’t; ‘csv_export’ supports scheduling only if exporting to a file.</p>
-</section>
-
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 
 <section id="function-calls">
 <h2>Function Calls</h2>
@@ -1137,3 +1023,109 @@ For local (not remote) uploads, the URL from which the requested file
 is downloaded.</p>
 </section>
 </section>
+
+## Examples
+
+### Read Or Search Example
+
+This object does not support standard read/search operations in the legacy reference.
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+### Function Call Example
+
+This object exposes function calls rather than standard CRUD operations. The example calls `download_atp_rule_update`; replace placeholder values with the function-specific input documented below.
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-166-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-166-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-166-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-166-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-166-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-166-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-166-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-curl-tab" data-language="curl">
+
+```bash
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --header "Accept: application/json"   --request POST   --data '{}'   "https://${WAPI_HOST}/wapi/v2.13.7/fileop?_function=download_atp_rule_update"
+```
+
+</div>
+<div id="tabs-166-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+payload = {}
+
+response = requests.post(
+    f"https://{os.environ['WAPI_HOST']}/wapi/v2.13.7/fileop?_function=download_atp_rule_update",
+    json=payload,
+    auth=(os.environ["WAPI_USERNAME"], os.environ["WAPI_PASSWORD"]),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-166-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+payload='{}'
+
+curl --fail-with-body --show-error --silent   --user "${WAPI_USERNAME}:${WAPI_PASSWORD}"   --header "Content-Type: application/json"   --request POST   --data "$payload"   "https://${WAPI_HOST}/wapi/v2.13.7/fileop?_function=download_atp_rule_update"
+```
+
+</div>
+<div id="tabs-166-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-166-powershell-tab" data-language="powershell">
+
+```powershell
+$Body = @'
+{}
+'@
+
+$Uri = "https://$env:WAPI_HOST/wapi/v2.13.7/fileop?_function=download_atp_rule_update"
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($env:WAPI_USERNAME, $Password)
+
+Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'application/json' -Body $Body
+```
+
+</div>
+</div>
+
+
+## Usage Guidance
+
+### Success Response
+
+The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.

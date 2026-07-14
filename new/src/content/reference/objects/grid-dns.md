@@ -10,9 +10,15 @@ permalink: "/reference/objects/grid-dns/index.html"
 
 <span id="module-grid:dns"></span><span id="grid-dns-grid-dns-properties-object"></span>
 
-## Purpose
+## Object Reference
 
-This object supports DNS service management and configuration such as time-to-live (TTL) settings, zone transfers, queries, root name servers, dynamic updates, sort lists, Transaction Signatures (TSIG) for DNS and others, all at the grid level. The service configurations of a grid are inherited by all members, zones, and networks unless you specifically override them for selected members, zones, and networks. For this reason, it is recommended that you configure services at the grid level before configuring member, zone and network services.
+<p>References to grid:dns are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Grid DNS properties object reference has the following
+components:</p>
+<ul>
+<li><p>The name of the Infoblox Grid to which the DNS properties apply.</p></li>
+</ul>
+<p>Example: grid:dns/ZG5zLm5ldHdvcmtfdmlldyQxMTk:Infoblox</p>
 
 ## Endpoints
 
@@ -24,27 +30,11 @@ This object supports DNS service management and configuration such as time-to-li
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to grid:dns are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a Grid DNS properties object reference has the following
-components:</p>
-<ul>
-<li><p>The name of the Infoblox Grid to which the DNS properties apply.</p></li>
-</ul>
-<p>Example: grid:dns/ZG5zLm5ldHdvcmtfdmlldyQxMTk:Infoblox</p>
 
 ## Restrictions
 
@@ -58,11 +48,13 @@ components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -8277,6 +8269,22 @@ Response field example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="run-scavenging">
+<a id="grid-dns-run-scavenging"></a><h3>run_scavenging</h3>
+<p>This function performs the scavenging of the DNS Records.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>action</strong> ( String. Valid values are: “ANALYZE”, “RECLAIM”, “ANALYZE_RECLAIM”, “RESET” ). This parameter is mandatory.
+The scavenging action to perform.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+
 ## Examples
 
 ### Read Or Search Example
@@ -8444,7 +8452,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -8457,7 +8467,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -8467,41 +8477,14 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Additional Object-Specific Notes
-
-<h1>grid:dns : Grid DNS properties object.</h1>
-<p>This object supports DNS service management and configuration such as
-time-to-live (TTL) settings, zone transfers, queries, root name servers,
-dynamic updates, sort lists, Transaction Signatures (TSIG) for DNS and
-others, all at the grid level. The service configurations of a grid are
-inherited by all members, zones, and networks unless you specifically
-override them for selected members, zones, and networks. For this reason,
-it is recommended that you configure services at the grid level before
-configuring member, zone and network services.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="run-scavenging">
-<a id="grid-dns-run-scavenging"></a><h3>run_scavenging</h3>
-<p>This function performs the scavenging of the DNS Records.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>action</strong> ( String. Valid values are: “ANALYZE”, “RECLAIM”, “ANALYZE_RECLAIM”, “RESET” ). This parameter is mandatory.
-The scavenging action to perform.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

@@ -10,9 +10,16 @@ permalink: "/reference/objects/radius-authservice/index.html"
 
 <span id="module-radius:authservice"></span><span id="radius-authservice-the-radius-authentication-service-object"></span>
 
-## Purpose
+## Object Reference
 
-RADIUS provides authentication, accounting, and authorization functions.
+<p>References to radius:authservice are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a RADIUS authentication service has the following
+components:</p>
+<blockquote><ul>
+<li><p>The name of the RADIUS authentication service.</p></li>
+</ul>
+</blockquote>
+<p>Example:radius:authservice/ZG5zLm5ldHdvcmtfdmlldyQxMTk:RADIUSAuth</p>
 
 ## Endpoints
 
@@ -26,29 +33,11 @@ RADIUS provides authentication, accounting, and authorization functions.
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `name`
-- `servers`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to radius:authservice are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
-<p>The <em>name</em> part of a RADIUS authentication service has the following
-components:</p>
-<blockquote><ul>
-<li><p>The name of the RADIUS authentication service.</p></li>
-</ul>
-</blockquote>
-<p>Example:radius:authservice/ZG5zLm5ldHdvcmtfdmlldyQxMTk:RADIUSAuth</p>
 
 ## Restrictions
 
@@ -59,11 +48,14 @@ components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `name`
+- `servers`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -741,6 +733,34 @@ Response field example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="check-radius-server-settings">
+<a id="radius-authservice-check-radius-server-settings"></a><h3>check_radius_server_settings</h3>
+<p>Test connectivity to the server, authentication and accounting
+settings.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>acct_timeout</strong> ( Unsigned integer. )
+The accounting timeout in milliseconds.
+The default value is “5000”.</p>
+<p><strong>auth_timeout</strong> ( Unsigned integer. )
+The authentication timeout in milliseconds.
+The default value is “5000”.</p>
+<p><strong>radius_authservice</strong> ( String. )
+The name of the parent RADIUS authentication service.</p>
+<p><strong>radius_server</strong> ( A/An <a href="/reference/structs/#struct-radius-server">The RADIUS authentication server structure</a> struct. ). This parameter is mandatory.
+The RADIUS server which will be tested. The ‘disable’ flag is ignored.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_message</strong> ( String. )
+The detailed description of failure.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “SUCCESS”, “FAILED” )
+The overall status of the test.</p>
+</section>
+</section>
+
 ## Examples
 
 ### Read Or Search Example
@@ -985,7 +1005,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -998,7 +1020,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1008,59 +1030,14 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Additional Object-Specific Notes
-
-<h1>radius:authservice : The RADIUS authentication service object.</h1>
-<p>RADIUS provides authentication, accounting, and authorization functions.</p>
-<p>The NIOS appliance supports authentication using the following RADIUS
-servers: FreeRADIUS, Microsoft, Cisco, and Funk.</p>
-<p>When NIOS authenticates administrators against RADIUS servers, NIOS acts
-similarly to a network access server (NAS), which is a RADIUS client
-that sends authentication and accounting requests to a RADIUS server.</p>
-<p>To configure NIOS to use one or more RADIUS server groups to authenticate
-administrators, do the following:
-1. Configure at least one RADIUS authentication server
-group (authentication service)
-2. Define admin groups for the admins that are authenticated by the
-RADIUS servers and specify their privileges and settings
-3. Add the RADIUS server groups and the admin groups that match those on
-RADIUS server to authentication policy.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="check-radius-server-settings">
-<a id="radius-authservice-check-radius-server-settings"></a><h3>check_radius_server_settings</h3>
-<p>Test connectivity to the server, authentication and accounting
-settings.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>acct_timeout</strong> ( Unsigned integer. )
-The accounting timeout in milliseconds.
-The default value is “5000”.</p>
-<p><strong>auth_timeout</strong> ( Unsigned integer. )
-The authentication timeout in milliseconds.
-The default value is “5000”.</p>
-<p><strong>radius_authservice</strong> ( String. )
-The name of the parent RADIUS authentication service.</p>
-<p><strong>radius_server</strong> ( A/An <a href="/reference/structs/#struct-radius-server">The RADIUS authentication server structure</a> struct. ). This parameter is mandatory.
-The RADIUS server which will be tested. The ‘disable’ flag is ignored.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>error_message</strong> ( String. )
-The detailed description of failure.</p>
-<p><strong>overall_status</strong> ( String. Valid values are: “SUCCESS”, “FAILED” )
-The overall status of the test.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

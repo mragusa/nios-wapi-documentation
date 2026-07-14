@@ -10,9 +10,16 @@ permalink: "/reference/objects/record-host/index.html"
 
 <span id="module-record:host"></span><span id="record-host-dns-host-record-object"></span>
 
-## Purpose
+## Object Reference
 
-A host record defines attributes for a node, such as the name-to-address and address-to-name mapping. This alleviates having to specify an A record and a PTR record separately for the same node. A host can also define aliases and DHCP fixed address nodes. The zone must be created first before adding a host record for the zone.
+<p>References to record:host are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a Host Record object reference has the following components:</p>
+<blockquote><ul>
+<li><p>Name of the host record</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: record:host/ZG5zLmhvc3QkLl9kZWZhd3QuaDE:some.name.com/default</p>
 
 ## Endpoints
 
@@ -26,30 +33,11 @@ A host record defines attributes for a node, such as the name-to-address and add
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `ipv4addrs`
-- `ipv6addrs`
-- `name`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to record:host are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a Host Record object reference has the following components:</p>
-<blockquote><ul>
-<li><p>Name of the host record</p></li>
-<li><p>Name of the view</p></li>
-</ul>
-</blockquote>
-<p>Example: record:host/ZG5zLmhvc3QkLl9kZWZhd3QuaDE:some.name.com/default</p>
 
 ## Restrictions
 
@@ -58,11 +46,15 @@ The <em>name</em> part of a Host Record object reference has the following compo
 <li><p>Function calls</p></li>
 </ul>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `ipv4addrs`
+- `ipv6addrs`
+- `name`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -102,11 +94,6 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
 | [`view`](#field-view) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | Yes | Yes |
 | [`zone`](#field-zone) | String. Values with leading or trailing white space are not valid for this field. | Optional/conditional | Yes | No | Yes |
-| [`alias`](#field-alias) | String. | Search-only | No | No | Yes |
-| [`ipv4addr`](#field-ipv4addr) | String. | Search-only | No | No | Yes |
-| [`ipv6addr`](#field-ipv6addr) | String. | Search-only | No | No | Yes |
-| [`mac`](#field-mac) | String. | Search-only | No | No | Yes |
-| [`network`](#field-network) | String. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-aliases">
 <span id="aliases"></span><span id="record-host-aliases"></span><span id="record:host.aliases"></span>
@@ -2042,6 +2029,18 @@ Response field example:
 
 </section>
 
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`alias`](#field-alias) | String. | Search-only | No | No | Yes |
+| [`ipv4addr`](#field-ipv4addr) | String. | Search-only | No | No | Yes |
+| [`ipv6addr`](#field-ipv6addr) | String. | Search-only | No | No | Yes |
+| [`mac`](#field-mac) | String. | Search-only | No | No | Yes |
+| [`network`](#field-network) | String. | Search-only | No | No | Yes |
+
 <section class="field-detail" aria-labelledby="field-alias">
 <span id="alias"></span><span id="record-host-alias"></span><span id="record:host.alias"></span>
 
@@ -2516,7 +2515,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2529,7 +2530,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2539,26 +2540,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>record:host : DNS Host record object.</h1>
-<p>A host record defines attributes for a node, such as the
-name-to-address and address-to-name mapping. This
-alleviates having to specify an A record and a PTR record
-separately for the same node. A host can also define
-aliases and DHCP fixed address nodes. The zone must be
-created first before adding a host record for the zone.</p>
-
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -2837,6 +2825,7 @@ created first before adding a host record for the zone.</p>
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
 </section>
+
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>
 <table class="docutils align-default">

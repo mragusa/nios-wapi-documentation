@@ -10,36 +10,7 @@ permalink: "/reference/objects/zone-rp/index.html"
 
 <span id="module-zone_rp"></span><span id="zone-rp-dns-response-policy-zone-object"></span>
 
-## Purpose
-
-DNS RPZs (Response Policy Zones), a technology developed by ISC (Internet System Consortium) for allowing reputable sources to dynamically communicate domain name reputation so you can implement policy controls for DNS lookups. You can configure RPZs and define RPZ rules to block DNS resolution for malicious or unauthorized domain names, or redirect clients to a walled garden by substituting responses. You can assign actions to RPZ rules. For example, abc.com can have an action of pass thru or substitute (domain) with the domain xyz.com. You can also configure a Grid member to act as a lead secondary that receives RPZ updates from external reputation sources and redistributes the updates to other Grid members.
-
-## Endpoints
-
-| Method | URL | Behavior |
-|---|---|---|
-| GET | `https://<host>/wapi/v2.13.7/zone_rp` | Collection query. Returns matching objects; request body is not used. |
-| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
-| POST | `https://<host>/wapi/v2.13.7/zone_rp` | Create operation against the object collection. Request body contains writable fields. |
-| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
-| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
-
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
-
-## Authentication
-
-Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
-
-<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `fqdn`
-- `substitute_name`
-
-<span id="object-reference"></span>
-
-## Object References
+## Object Reference
 
 <dl>
 <dt>References to zone_rp are <a href="/getting-started/overview/#glossary-references">object references</a>.</dt><dd><p>The <em>name</em> part of a DNS Response Policy Zone object reference has
@@ -53,6 +24,24 @@ the following components:</p>
 </dd>
 </dl>
 
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/zone_rp` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/zone_rp` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
 ## Restrictions
 
 <p>The object does not support the following operations:</p>
@@ -61,11 +50,14 @@ the following components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `fqdn`
+- `substitute_name`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -2690,6 +2682,46 @@ Response field example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="copy-rpz-records">
+<a id="zone-rp-copy-rpz-records"></a><h3>copy_rpz_records</h3>
+<p>Copy RPZ records (rules) between DNS views.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>clear_destination_first</strong> ( Bool. )
+Remove all records in the destination zone before copying the records.
+The default value is “False”.</p>
+<p><strong>dest_view</strong> ( String. ). This parameter is mandatory.
+The destination DNS view.</p>
+<p><strong>dest_zone</strong> ( String. ). This parameter is mandatory.
+The destination DNS zone.</p>
+<p><strong>replace_existing_records</strong> ( Bool. )
+Replace any existing records with the copied records
+if duplicate records are not allowed.
+The default value is “False”.</p>
+<p><strong>select_records</strong> ( String. Valid values are: “PassthruIpaddr”, “PassthruDomain”, “BlockNxdomainIpaddr”, “BlockNxdomainDomain”, “BlockNoDataIpaddr”, “BlockNoDataDomain”, “SubstituteARecord”, “SubstituteAAAARecord”, “SubstituteCName”, “SubstituteHTTPSRecord”, “SubstituteMXRecord”, “SubstituteNAPTRRecord”, “SubstitutePTRRecord”, “SubstituteSRVRecord”, “SubstituteSVCBRecord”, “SubstituteTXTRecord”, “SubstituteIPv4AddressRecord”, “SubstituteIPv6AddressRecord”, “SubstituteIPAddressCname”, “PassthruClientIpaddr”, “BlockNxdomainClientIpaddr”, “BlockNoDataClientIpaddr”, “SubstituteClientIPAddressCname” )
+Contains types of records that should be copied.
+Omit this parameter to copy all records.
+The default value is “None”.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+<section id="lock-unlock-zone">
+<a id="zone-rp-lock-unlock-zone"></a><h3>lock_unlock_zone</h3>
+<p>This function is used to lock or unlock a zone to prevent
+other administrators from making conflicting changes.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>operation</strong> ( String. Valid values are: “LOCK”, “UNLOCK” ). This parameter is mandatory.
+The operation to perform.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+
 ## Examples
 
 ### Read Or Search Example
@@ -2934,7 +2966,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -2947,7 +2981,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -2957,67 +2991,14 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Additional Object-Specific Notes
-
-<h1>zone_rp : DNS Response Policy Zone object.</h1>
-<p>DNS RPZs (Response Policy Zones), a technology developed by ISC (Internet
-System Consortium) for allowing reputable sources to dynamically communicate
-domain name reputation so you can implement policy controls for DNS lookups.
-You can configure RPZs and define RPZ rules to block DNS resolution for
-malicious or unauthorized domain names, or redirect clients to a walled garden
-by substituting responses. You can assign actions to RPZ rules. For example,
-abc.com can have an action of pass thru or substitute (domain) with the domain
-xyz.com. You can also configure a Grid member to act as a lead secondary that
-receives RPZ updates from external reputation sources and redistributes the
-updates to other Grid members.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="copy-rpz-records">
-<a id="zone-rp-copy-rpz-records"></a><h3>copy_rpz_records</h3>
-<p>Copy RPZ records (rules) between DNS views.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>clear_destination_first</strong> ( Bool. )
-Remove all records in the destination zone before copying the records.
-The default value is “False”.</p>
-<p><strong>dest_view</strong> ( String. ). This parameter is mandatory.
-The destination DNS view.</p>
-<p><strong>dest_zone</strong> ( String. ). This parameter is mandatory.
-The destination DNS zone.</p>
-<p><strong>replace_existing_records</strong> ( Bool. )
-Replace any existing records with the copied records
-if duplicate records are not allowed.
-The default value is “False”.</p>
-<p><strong>select_records</strong> ( String. Valid values are: “PassthruIpaddr”, “PassthruDomain”, “BlockNxdomainIpaddr”, “BlockNxdomainDomain”, “BlockNoDataIpaddr”, “BlockNoDataDomain”, “SubstituteARecord”, “SubstituteAAAARecord”, “SubstituteCName”, “SubstituteHTTPSRecord”, “SubstituteMXRecord”, “SubstituteNAPTRRecord”, “SubstitutePTRRecord”, “SubstituteSRVRecord”, “SubstituteSVCBRecord”, “SubstituteTXTRecord”, “SubstituteIPv4AddressRecord”, “SubstituteIPv6AddressRecord”, “SubstituteIPAddressCname”, “PassthruClientIpaddr”, “BlockNxdomainClientIpaddr”, “BlockNoDataClientIpaddr”, “SubstituteClientIPAddressCname” )
-Contains types of records that should be copied.
-Omit this parameter to copy all records.
-The default value is “None”.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-<section id="lock-unlock-zone">
-<a id="zone-rp-lock-unlock-zone"></a><h3>lock_unlock_zone</h3>
-<p>This function is used to lock or unlock a zone to prevent
-other administrators from making conflicting changes.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>operation</strong> ( String. Valid values are: “LOCK”, “UNLOCK” ). This parameter is mandatory.
-The operation to perform.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

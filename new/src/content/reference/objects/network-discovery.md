@@ -10,9 +10,10 @@ permalink: "/reference/objects/network-discovery/index.html"
 
 <span id="module-network_discovery"></span><span id="network-discovery-network-discovery-object"></span>
 
-## Purpose
+## Object Reference
 
-This object can be used to control the network discovery process.
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
 
 ## Endpoints
 
@@ -22,22 +23,11 @@ This object can be used to control the network discovery process.
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>This object cannot be retrieved from the appliance, hence it does not
-support references.</p>
 
 ## Restrictions
 
@@ -53,11 +43,51 @@ support references.</p>
 <li><p>CSV export</p></li>
 </ul>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
 
 ## Fields
 
 The legacy reference does not document object member fields for this object.
+
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="clear-discovery-data">
+<a id="network-discovery-clear-discovery-data"></a><h3>clear_discovery_data</h3>
+<dl>
+<dt>Reset the discovery data on all discovered or converted</dt><dd><p>objects.</p>
+</dd>
+</dl>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>ip_address</strong> ( String. )
+IP address to be cleared. This parameter is mandatory if scope is
+‘IP_ADDRESS’.</p>
+<p><strong>network</strong> ( String. )
+Network containing IP objects to be cleared. This parameter is
+mandatory if scope is ‘NETWORK’ or ‘IP_ADDRESS’.</p>
+<p><strong>network_view</strong> ( String. )
+Network view name containing IP objects to be cleared. This
+parameter is optional (‘default’ network view is used by default).</p>
+<p><strong>scope</strong> ( String. Valid values are: “GLOBAL”, “TENANT”, “NETWORK”, “IP_ADDRESS”, “VDISCOVERY_TASK” ). This parameter is mandatory.
+Discovery data scope to clear.</p>
+<p><strong>tenant</strong> ( String. )
+Tenant containing the IP objects to be cleared. This parameter is
+mandatory if scope is ‘TENANT’.</p>
+<p><strong>usage</strong> ( String. Valid values are: “UNMANAGED”, “MANAGED”, “ALL” )
+Discovery data usage to clear. The value ‘ALL’ is allowed only
+for the ‘VDISCOVERY_TASK’ scope.
+The default value is “MANAGED”.</p>
+<p><strong>vdiscovery_task</strong> ( String. )
+VDiscoveryTask containing the IP objects to be cleared. This
+parameter is mandatory if scope is ‘VDISCOVERY_TASK’.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
 
 ## Examples
 
@@ -151,11 +181,13 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -165,53 +197,10 @@ The legacy reference does not document standard CRUD responses for this object. 
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
-
-## Additional Object-Specific Notes
-
-<h1>network_discovery : Network discovery object.</h1>
-<p>This object can be used to control the network discovery process.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="clear-discovery-data">
-<a id="network-discovery-clear-discovery-data"></a><h3>clear_discovery_data</h3>
-<dl>
-<dt>Reset the discovery data on all discovered or converted</dt><dd><p>objects.</p>
-</dd>
-</dl>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>ip_address</strong> ( String. )
-IP address to be cleared. This parameter is mandatory if scope is
-‘IP_ADDRESS’.</p>
-<p><strong>network</strong> ( String. )
-Network containing IP objects to be cleared. This parameter is
-mandatory if scope is ‘NETWORK’ or ‘IP_ADDRESS’.</p>
-<p><strong>network_view</strong> ( String. )
-Network view name containing IP objects to be cleared. This
-parameter is optional (‘default’ network view is used by default).</p>
-<p><strong>scope</strong> ( String. Valid values are: “GLOBAL”, “TENANT”, “NETWORK”, “IP_ADDRESS”, “VDISCOVERY_TASK” ). This parameter is mandatory.
-Discovery data scope to clear.</p>
-<p><strong>tenant</strong> ( String. )
-Tenant containing the IP objects to be cleared. This parameter is
-mandatory if scope is ‘TENANT’.</p>
-<p><strong>usage</strong> ( String. Valid values are: “UNMANAGED”, “MANAGED”, “ALL” )
-Discovery data usage to clear. The value ‘ALL’ is allowed only
-for the ‘VDISCOVERY_TASK’ scope.
-The default value is “MANAGED”.</p>
-<p><strong>vdiscovery_task</strong> ( String. )
-VDiscoveryTask containing the IP objects to be cleared. This
-parameter is mandatory if scope is ‘VDISCOVERY_TASK’.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-</section>

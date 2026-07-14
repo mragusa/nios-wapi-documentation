@@ -10,9 +10,16 @@ permalink: "/reference/objects/dxl-endpoint/index.html"
 
 <span id="module-dxl:endpoint"></span><span id="dxl-endpoint-the-data-exchange-layer-endpoint-object"></span>
 
-## Purpose
+## Object Reference
 
-The DXL endpoint object represents the settings of a particular DXL endpoint.
+<p>References to dxl:endpoint are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the dxl:endpoint object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of an endpoint.</p></li>
+</ul>
+</blockquote>
+<p>Example: dxl:endpoint/b25lLmVuZHBvaW50JDMzOQ:wintermute</p>
 
 ## Endpoints
 
@@ -26,32 +33,11 @@ The DXL endpoint object represents the settings of a particular DXL endpoint.
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `brokers`
-- `brokers_import_token`
-- `client_certificate_token`
-- `name`
-- `outbound_member_type`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to dxl:endpoint are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
-<p>The <em>name</em> part of the dxl:endpoint object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of an endpoint.</p></li>
-</ul>
-</blockquote>
-<p>Example: dxl:endpoint/b25lLmVuZHBvaW50JDMzOQ:wintermute</p>
 
 ## Restrictions
 
@@ -63,11 +49,17 @@ following components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `brokers`
+- `brokers_import_token`
+- `client_certificate_token`
+- `name`
+- `outbound_member_type`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -1090,6 +1082,43 @@ Request body example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="clear-outbound-worker-log">
+<a id="dxl-endpoint-clear-outbound-worker-log"></a><h3>clear_outbound_worker_log</h3>
+<p>Use this function to clear the outbound worker log for the endpoint.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_message</strong> ( String. )
+The error message.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
+The overall status of clearing procedure.</p>
+</section>
+<section id="test-broker-connectivity">
+<a id="dxl-endpoint-test-broker-connectivity"></a><h3>test_broker_connectivity</h3>
+<p>Use this function to test the DXL endpoint broker connectivity.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>broker</strong> ( A/An <a href="/reference/structs/#struct-dxl-endpoint-broker">The Data Exchange Layer endpoint broker structure</a> struct. ). This parameter is mandatory.
+The DXL endpoint broker that is the subject for the
+connectivity test.</p>
+<p><strong>client_certificate_token</strong> ( String. )
+The token returned by <a href="/reference/objects/fileop/#fileop-uploadinit">the uploadinit function call in object fileop</a>
+for a DXL endpoint client certificate.</p>
+<p><strong>endpoint</strong> ( String. )
+The DXL Endpoint name.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>error_message</strong> ( String. )
+The test connectivity failed error message.</p>
+<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
+The overall status of the connectivity test.</p>
+</section>
+</section>
+
 ## Examples
 
 ### Read Or Search Example
@@ -1340,7 +1369,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1353,7 +1384,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1363,56 +1394,14 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Additional Object-Specific Notes
-
-<h1>dxl:endpoint : The Data Exchange Layer endpoint object.</h1>
-<p>The DXL endpoint object represents the settings of a particular DXL
-endpoint.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="clear-outbound-worker-log">
-<a id="dxl-endpoint-clear-outbound-worker-log"></a><h3>clear_outbound_worker_log</h3>
-<p>Use this function to clear the outbound worker log for the endpoint.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>None</strong></p>
-<p><strong>Output fields</strong></p>
-<p><strong>error_message</strong> ( String. )
-The error message.</p>
-<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
-The overall status of clearing procedure.</p>
-</section>
-<section id="test-broker-connectivity">
-<a id="dxl-endpoint-test-broker-connectivity"></a><h3>test_broker_connectivity</h3>
-<p>Use this function to test the DXL endpoint broker connectivity.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>broker</strong> ( A/An <a href="/reference/structs/#struct-dxl-endpoint-broker">The Data Exchange Layer endpoint broker structure</a> struct. ). This parameter is mandatory.
-The DXL endpoint broker that is the subject for the
-connectivity test.</p>
-<p><strong>client_certificate_token</strong> ( String. )
-The token returned by <a href="/reference/objects/fileop/#fileop-uploadinit">the uploadinit function call in object fileop</a>
-for a DXL endpoint client certificate.</p>
-<p><strong>endpoint</strong> ( String. )
-The DXL Endpoint name.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>error_message</strong> ( String. )
-The test connectivity failed error message.</p>
-<p><strong>overall_status</strong> ( String. Valid values are: “FAILED”, “SUCCESS” )
-The overall status of the connectivity test.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

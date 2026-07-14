@@ -10,33 +10,7 @@ permalink: "/reference/objects/discovery-gridproperties/index.html"
 
 <span id="module-discovery:gridproperties"></span><span id="discovery-gridproperties-the-grid-discovery-properties-object"></span>
 
-## Purpose
-
-The object provides information about the Grid discovery properties.
-
-## Endpoints
-
-| Method | URL | Behavior |
-|---|---|---|
-| GET | `https://<host>/wapi/v2.13.7/discovery:gridproperties` | Collection query. Returns matching objects; request body is not used. |
-| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
-| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
-
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
-
-## Authentication
-
-Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
-
-<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
+## Object Reference
 
 <p>References to discovery:gridproperties are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the discovery:gridproperties object reference has the
@@ -51,6 +25,22 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </dd>
 </dl>
 
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/discovery:gridproperties` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
 ## Restrictions
 
 <p>The object does not support the following operations:</p>
@@ -63,11 +53,13 @@ ZGlzY292ZXJ5LmNsdXN0ZXJfZGlzY292ZXJ5X3Byb3BlcnRpZXMkMA:Infoblox</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -1487,6 +1479,125 @@ Response field example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="advisor-run-now">
+<a id="discovery-gridproperties-advisor-run-now"></a><h3>advisor_run_now</h3>
+<p>This function is used to launch Advisor immediately</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>None</strong></p>
+<p><strong>Output fields</strong></p>
+<p><strong>exec_status</strong> ( String. )
+OK if funccall succeeded, otherwise ERROR.</p>
+</section>
+<section id="advisor-test-connection">
+<a id="discovery-gridproperties-advisor-test-connection"></a><h3>advisor_test_connection</h3>
+<p>This function is used to test connection to Advisor central</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>address</strong> ( String. ). This parameter is mandatory.
+Host name or ip address of the Advisor server</p>
+<p><strong>auth_token</strong> ( String. )
+Advisor AUTH token</p>
+<p><strong>auth_type</strong> ( String. Valid values are: “TOKEN”, “CREDS” ). This parameter is mandatory.
+Authentication type used for Advisor server</p>
+<p><strong>enable_proxy</strong> ( Bool. )
+Use proxy server if true.</p>
+<p><strong>min_severity</strong> ( String. ). This parameter is mandatory.
+Advisor minimal severity</p>
+<p><strong>network_interface_type</strong> ( String. Valid values are: “MGMT”, “LAN1”, “LAN2”, “VLAN” ). This parameter is mandatory.
+The type of the network interface on consolidator member.</p>
+<p><strong>network_interface_virtual_ip</strong> ( String. )
+The interface for Advisor application on consolidator member.</p>
+<p><strong>password</strong> ( String. )
+Password for Advisor server</p>
+<p><strong>port</strong> ( Unsigned integer. ). This parameter is mandatory.
+Port number the Advisor server listens on</p>
+<p><strong>proxy_address</strong> ( String. )
+Host name or ip address of the proxy server.</p>
+<p><strong>proxy_password</strong> ( String. )
+Proxy password.</p>
+<p><strong>proxy_port</strong> ( Unsigned integer. )
+Port number the proxy listens on.</p>
+<p><strong>proxy_username</strong> ( String. )
+Proxy username.</p>
+<p><strong>use_proxy_username_passwd</strong> ( Bool. )
+Is proxy authorization required?</p>
+<p><strong>username</strong> ( String. )
+Username for Advisor server</p>
+<p><strong>Output fields</strong></p>
+<p><strong>last_exec_details</strong> ( String. )
+Details of the last execution attempt of Advisor.
+Describes the error or warning with a string</p>
+<p><strong>last_exec_status</strong> ( String. Valid values are: “OK”, “WARNING”, “ERROR” )
+Result of the last execution attempt of Advisor</p>
+<p><strong>last_exec_time</strong> ( Timestamp. )
+Timestamp of the Advisor last execution attempt’</p>
+</section>
+<section id="diagnostic">
+<a id="discovery-gridproperties-diagnostic"></a><h3>diagnostic</h3>
+<p>This function is used to execute a discovery diagnostic to help
+determine why a specific device is presenting difficulties in
+discovery.</p>
+<p>For example, a given device may be reachable but may show an overall
+status of Failed in the Discovery Status GUI dialog. Discovery
+diagnostic steps through a complete discovery process based on the
+configuration on the Probe member to which the device is assigned.
+The diagnostic runs all the way from fetching the SNMP object ID
+information to the ARP table reading and to ICMP pings and traceroutes.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>address</strong> ( String. ). This parameter is mandatory.
+The IPv4 or IPv6 address of the device on which you want to perform
+the test. The discovery diagnostic runs a full discovery procedure
+against the specified IP address.</p>
+<p><strong>community_string</strong> ( String. )
+The community string for the device if the required SNMP credential is
+not currently configured for the discovery member. It may not be
+necessary to enter a community string if the device is already
+discovered by NIOS and is a managed device.</p>
+<p><strong>discovery_member</strong> ( String. )
+Host name of the discovery member to use.
+You must specify a discovery member or a network view.</p>
+<p><strong>enable_snmp_debug</strong> ( Bool. )
+Determines whether SNMP debug is enabled.
+The default value is “True”.</p>
+<p><strong>force_test</strong> ( Bool. )
+Determines if a diagnostic against the device is forced.</p>
+<p><strong>network_view</strong> ( String. )
+Network view in which the IP address resides. NIOS conducts a
+discovery diagnostic for the IP address in the selected network view.
+You must specify a discovery member or a network view.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>session_id</strong> ( String. )
+The diagnostic session ID which can be used to retrieve status.</p>
+</section>
+<section id="diagnostic-status">
+<a id="discovery-gridproperties-diagnostic-status"></a><h3>diagnostic_status</h3>
+<p>This function is used to retrieve diagnostic status.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>session_id</strong> ( String. ). This parameter is mandatory.
+Session ID returned by the diagnostic function call.</p>
+<p><strong>start</strong> ( Integer. ). This parameter is mandatory.
+Start position of the text to return or be returned.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>end</strong> ( Integer. )
+End position of the resulting text string.</p>
+<p><strong>session_id</strong> ( String. )
+Session ID returned by the diagnostic function call.</p>
+<p><strong>start</strong> ( Integer. )
+Start position of the text to return or be returned.</p>
+<p><strong>status</strong> ( String. Valid values are: “INPROGRESS”, “COMPLETED”, “FAILED” )
+Status of the diagnostic.</p>
+<p><strong>text</strong> ( String. )
+The resulting text string.</p>
+</section>
+</section>
+
 ## Examples
 
 ### Read Or Search Example
@@ -1654,7 +1765,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1667,7 +1780,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1677,137 +1790,14 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
 
-## Additional Object-Specific Notes
-
-<h1>discovery:gridproperties : The Grid discovery properties object.</h1>
-<p>The object provides information about the Grid discovery properties.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="advisor-run-now">
-<a id="discovery-gridproperties-advisor-run-now"></a><h3>advisor_run_now</h3>
-<p>This function is used to launch Advisor immediately</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>None</strong></p>
-<p><strong>Output fields</strong></p>
-<p><strong>exec_status</strong> ( String. )
-OK if funccall succeeded, otherwise ERROR.</p>
-</section>
-<section id="advisor-test-connection">
-<a id="discovery-gridproperties-advisor-test-connection"></a><h3>advisor_test_connection</h3>
-<p>This function is used to test connection to Advisor central</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>address</strong> ( String. ). This parameter is mandatory.
-Host name or ip address of the Advisor server</p>
-<p><strong>auth_token</strong> ( String. )
-Advisor AUTH token</p>
-<p><strong>auth_type</strong> ( String. Valid values are: “TOKEN”, “CREDS” ). This parameter is mandatory.
-Authentication type used for Advisor server</p>
-<p><strong>enable_proxy</strong> ( Bool. )
-Use proxy server if true.</p>
-<p><strong>min_severity</strong> ( String. ). This parameter is mandatory.
-Advisor minimal severity</p>
-<p><strong>network_interface_type</strong> ( String. Valid values are: “MGMT”, “LAN1”, “LAN2”, “VLAN” ). This parameter is mandatory.
-The type of the network interface on consolidator member.</p>
-<p><strong>network_interface_virtual_ip</strong> ( String. )
-The interface for Advisor application on consolidator member.</p>
-<p><strong>password</strong> ( String. )
-Password for Advisor server</p>
-<p><strong>port</strong> ( Unsigned integer. ). This parameter is mandatory.
-Port number the Advisor server listens on</p>
-<p><strong>proxy_address</strong> ( String. )
-Host name or ip address of the proxy server.</p>
-<p><strong>proxy_password</strong> ( String. )
-Proxy password.</p>
-<p><strong>proxy_port</strong> ( Unsigned integer. )
-Port number the proxy listens on.</p>
-<p><strong>proxy_username</strong> ( String. )
-Proxy username.</p>
-<p><strong>use_proxy_username_passwd</strong> ( Bool. )
-Is proxy authorization required?</p>
-<p><strong>username</strong> ( String. )
-Username for Advisor server</p>
-<p><strong>Output fields</strong></p>
-<p><strong>last_exec_details</strong> ( String. )
-Details of the last execution attempt of Advisor.
-Describes the error or warning with a string</p>
-<p><strong>last_exec_status</strong> ( String. Valid values are: “OK”, “WARNING”, “ERROR” )
-Result of the last execution attempt of Advisor</p>
-<p><strong>last_exec_time</strong> ( Timestamp. )
-Timestamp of the Advisor last execution attempt’</p>
-</section>
-<section id="diagnostic">
-<a id="discovery-gridproperties-diagnostic"></a><h3>diagnostic</h3>
-<p>This function is used to execute a discovery diagnostic to help
-determine why a specific device is presenting difficulties in
-discovery.</p>
-<p>For example, a given device may be reachable but may show an overall
-status of Failed in the Discovery Status GUI dialog. Discovery
-diagnostic steps through a complete discovery process based on the
-configuration on the Probe member to which the device is assigned.
-The diagnostic runs all the way from fetching the SNMP object ID
-information to the ARP table reading and to ICMP pings and traceroutes.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>address</strong> ( String. ). This parameter is mandatory.
-The IPv4 or IPv6 address of the device on which you want to perform
-the test. The discovery diagnostic runs a full discovery procedure
-against the specified IP address.</p>
-<p><strong>community_string</strong> ( String. )
-The community string for the device if the required SNMP credential is
-not currently configured for the discovery member. It may not be
-necessary to enter a community string if the device is already
-discovered by NIOS and is a managed device.</p>
-<p><strong>discovery_member</strong> ( String. )
-Host name of the discovery member to use.
-You must specify a discovery member or a network view.</p>
-<p><strong>enable_snmp_debug</strong> ( Bool. )
-Determines whether SNMP debug is enabled.
-The default value is “True”.</p>
-<p><strong>force_test</strong> ( Bool. )
-Determines if a diagnostic against the device is forced.</p>
-<p><strong>network_view</strong> ( String. )
-Network view in which the IP address resides. NIOS conducts a
-discovery diagnostic for the IP address in the selected network view.
-You must specify a discovery member or a network view.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>session_id</strong> ( String. )
-The diagnostic session ID which can be used to retrieve status.</p>
-</section>
-<section id="diagnostic-status">
-<a id="discovery-gridproperties-diagnostic-status"></a><h3>diagnostic_status</h3>
-<p>This function is used to retrieve diagnostic status.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>session_id</strong> ( String. ). This parameter is mandatory.
-Session ID returned by the diagnostic function call.</p>
-<p><strong>start</strong> ( Integer. ). This parameter is mandatory.
-Start position of the text to return or be returned.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>end</strong> ( Integer. )
-End position of the resulting text string.</p>
-<p><strong>session_id</strong> ( String. )
-Session ID returned by the diagnostic function call.</p>
-<p><strong>start</strong> ( Integer. )
-Start position of the text to return or be returned.</p>
-<p><strong>status</strong> ( String. Valid values are: “INPROGRESS”, “COMPLETED”, “FAILED” )
-Status of the diagnostic.</p>
-<p><strong>text</strong> ( String. )
-The resulting text string.</p>
-</section>
-</section>
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

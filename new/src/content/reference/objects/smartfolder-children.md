@@ -10,31 +10,7 @@ permalink: "/reference/objects/smartfolder-children/index.html"
 
 <span id="module-smartfolder:children"></span><span id="smartfolder-children-smart-folder-children-object"></span>
 
-## Purpose
-
-The Smart Folder children object is used to read the objects that are associated with either a Smart Folder (global or personal) or a set of queries that users can make without saving a Smart Folder object on the appliance.
-
-## Endpoints
-
-| Method | URL | Behavior |
-|---|---|---|
-| GET | `https://<host>/wapi/v2.13.7/smartfolder:children` | Collection query. Returns matching objects; request body is not used. |
-
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
-
-## Authentication
-
-Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
-
-<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
+## Object Reference
 
 <p>References to smartfolder:children are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the Smart Folder object reference has the following
@@ -48,6 +24,20 @@ components:</p>
 ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:children</p>
 </dd>
 </dl>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/smartfolder:children` | Collection query. Returns matching objects; request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 
 ## Restrictions
 
@@ -63,21 +53,19 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:children</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 | [`resource`](#field-resource) | String. This field supports nested return fields as described here . | Optional/conditional | Yes | No | No |
 | [`value`](#field-value) | A/An Smart Folder query item value structure struct. | Optional/conditional | Yes | No | No |
 | [`value_type`](#field-value-type) | String. Valid values are: BOOLEAN DATE EMAIL ENUM INTEGER OBJTYPE STRING URL | Optional/conditional | Yes | No | No |
-| [`group_by_values`](#field-group-by-values) | A/An Smart Folder group by value structure struct array. | Search-only | No | No | Yes |
-| [`group_bys`](#field-group-bys) | A/An Smart Folder group by structure struct array. | Search-only | No | No | Yes |
-| [`query_items`](#field-query-items) | A/An Smart Folder query item structure struct array. | Search-only | No | No | Yes |
-| [`smart_folder`](#field-smart-folder) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-resource">
 <span id="resource"></span><span id="smartfolder-children-resource"></span><span id="smartfolder:children.resource"></span>
@@ -213,6 +201,17 @@ Response field example:
 </div>
 
 </section>
+
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`group_by_values`](#field-group-by-values) | A/An Smart Folder group by value structure struct array. | Search-only | No | No | Yes |
+| [`group_bys`](#field-group-bys) | A/An Smart Folder group by structure struct array. | Search-only | No | No | Yes |
+| [`query_items`](#field-query-items) | A/An Smart Folder query item structure struct array. | Search-only | No | No | Yes |
+| [`smart_folder`](#field-smart-folder) | String. This field supports nested return fields as described here . | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-group-by-values">
 <span id="group-by-values"></span><span id="smartfolder-children-group-by-values"></span><span id="smartfolder:children.group_by_values"></span>
@@ -487,7 +486,9 @@ This object is documented as not supporting update operations in the current WAP
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -500,7 +501,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -510,26 +511,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
-
-## Additional Object-Specific Notes
-
-<h1>smartfolder:children : Smart Folder children object.</h1>
-<p>The Smart Folder children object is used to read the objects that are
-associated with either a Smart Folder (global or personal) or a set of
-queries that users can make without saving a Smart Folder object on the
-appliance.</p>
-<p>The Smart Folder children object can be used for both “filtering” and
-“grouping” the results of Smart Folder associated objects.</p>
-
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -576,6 +564,7 @@ appliance.</p>
 </tbody>
 </table>
 </section>
+
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>
 <table class="docutils align-default">

@@ -10,9 +10,15 @@ permalink: "/reference/objects/dtc-pool/index.html"
 
 <span id="module-dtc:pool"></span><span id="dtc-pool-dtc-pool-object"></span>
 
-## Purpose
+## Object Reference
 
-The collection of IDNS resources (virtual servers).
+<p>References to dtc:pool are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DTC Pool object reference has the following components:</p>
+<blockquote><ul>
+<li><p>Name of DTC Pool</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:pool/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCPool1</p>
 
 ## Endpoints
 
@@ -26,30 +32,11 @@ The collection of IDNS resources (virtual servers).
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `lb_dynamic_ratio_preferred`
-- `lb_preferred_method`
-- `name`
-- `servers`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to dtc:pool are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a DTC Pool object reference has the following components:</p>
-<blockquote><ul>
-<li><p>Name of DTC Pool</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:pool/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCPool1</p>
 
 ## Restrictions
 
@@ -59,11 +46,16 @@ The <em>name</em> part of a DTC Pool object reference has the following componen
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `lb_dynamic_ratio_preferred`
+- `lb_preferred_method`
+- `name`
+- `servers`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -86,7 +78,6 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`servers`](#field-servers) | A/An DTC Server link struct array. | Required | Yes | Yes | No |
 | [`ttl`](#field-ttl) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`use_ttl`](#field-use-ttl) | Bool. | Optional/conditional | Yes | Yes | No |
-| [`status_member`](#field-status-member) | String. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-auto-consolidated-monitors">
 <span id="auto-consolidated-monitors"></span><span id="dtc-pool-auto-consolidated-monitors"></span><span id="dtc:pool.auto_consolidated_monitors"></span>
@@ -1115,6 +1106,14 @@ Response field example:
 
 </section>
 
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`status_member`](#field-status-member) | String. | Search-only | No | No | Yes |
+
 <section class="field-detail" aria-labelledby="field-status-member">
 <span id="status-member"></span><span id="dtc-pool-status-member"></span><span id="dtc:pool.status_member"></span>
 
@@ -1408,7 +1407,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1421,7 +1422,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1431,21 +1432,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>dtc:pool : DTC Pool object.</h1>
-<p>The collection of IDNS resources (virtual servers).</p>
-
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -1605,6 +1598,7 @@ Object references are installation-specific. Search first, store the returned `_
 </table>
 <p>* Required in some cases, see detailed field description above.</p>
 </section>
+
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>
 <table class="docutils align-default">

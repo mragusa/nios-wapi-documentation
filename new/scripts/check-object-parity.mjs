@@ -54,12 +54,49 @@ function sectionAt(html, index) {
   return html.slice(start);
 }
 
+function escapeRegex(value) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function sectionById(html, id) {
+  const match = new RegExp(`<section id="${escapeRegex(id)}"[^>]*>`, "i").exec(html);
+  if (!match) return "";
+  const sectionTag = /<\/?section\b[^>]*>/gi;
+  sectionTag.lastIndex = match.index;
+  let depth = 0;
+  let tag;
+  while ((tag = sectionTag.exec(html))) {
+    if (tag[0].startsWith("</")) depth -= 1;
+    else depth += 1;
+    if (depth === 0) return html.slice(match.index, sectionTag.lastIndex);
+  }
+  return html.slice(match.index);
+}
+
 function ids(html) {
   return [...html.matchAll(/\s(?:id|name)="([^"]+)"/g)].map((match) => match[1]);
 }
 
 function normalizedText(html) {
   return stripTags(html).toLowerCase().replace(/[^a-z0-9_:+<>=~!.-]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function normalizedHeading(value) {
+  return stripTags(value).toLowerCase().replace(/¶|#/g, "").replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+function h2Headings(html) {
+  return [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((heading) => normalizedHeading(heading[1])).filter(Boolean);
+}
+
+function hasRelativeHeadingOrder(expected, actual) {
+  let start = 0;
+  for (const heading of expected) {
+    const index = actual.findIndex((candidate, candidateIndex) => candidateIndex >= start && candidate === heading);
+    if (index < 0) return false;
+    start = index + 1;
+  }
+  return true;
 }
 
 function significantSnippet(text, limit = 120) {
@@ -94,6 +131,38 @@ function legacyFields(html) {
       create: strongSection(section, "Create"),
       search: strongSection(section, "Search"),
       notes: strongSection(section, "Notes")
+    };
+  });
+}
+
+function functionFieldNames(section, label) {
+  const marker = new RegExp(`<p><strong>${label}<\\/strong><\\/p>`, "i");
+  const match = marker.exec(section);
+  if (!match) return { present: false, names: [] };
+  const rest = section.slice(match.index + match[0].length);
+  const next = rest.search(/<p><strong>(?:Input fields|Output fields)<\/strong><\/p>|<\/section>|<section\b/i);
+  const block = next >= 0 ? rest.slice(0, next) : rest;
+  const names = [...block.matchAll(/<p><strong>([^<]+)<\/strong>/gi)]
+    .map((field) => stripTags(field[1]))
+    .filter((field) => field && !/^none$/i.test(field));
+  return { present: true, names };
+}
+
+function functionSections(html) {
+  const functionCalls = sectionById(html, "function-calls");
+  if (!functionCalls) return [];
+  const matches = [...functionCalls.matchAll(/<section id="([^"]+)"[^>]*>\s*(?:<(?:a|span)[^>]*><\/(?:a|span)>\s*)*<h3([^>]*)>([\s\S]*?)<\/h3>/gi)];
+  return matches.map((match, index) => {
+    const end = index + 1 < matches.length ? matches[index + 1].index : functionCalls.length;
+    const section = functionCalls.slice(match.index, end);
+    const headingId = /\sid="([^"]+)"/i.exec(match[2]);
+    return {
+      id: match[1],
+      headingId: headingId ? headingId[1] : "",
+      name: stripTags(match[3]).replace(/¶$/, "").trim(),
+      section,
+      input: functionFieldNames(section, "Input fields"),
+      output: functionFieldNames(section, "Output fields")
     };
   });
 }
@@ -134,6 +203,12 @@ for (const file of legacyFiles) {
   const duplicates = modernIds.filter((id, index) => modernIds.indexOf(id) !== index);
   if (duplicates.length) failures.push(`${file}: duplicate generated IDs ${[...new Set(duplicates)].slice(0, 5).join(", ")}`);
 
+  const legacyH2 = h2Headings(legacy);
+  const modernH2 = h2Headings(modern);
+  if (legacyH2.length && !hasRelativeHeadingOrder(legacyH2, modernH2)) {
+    failures.push(`${file}: generated H2 order does not preserve legacy relative order (${legacyH2.join(" > ")})`);
+  }
+
   for (const id of legacyIds(legacy)) {
     if (!modernIdSet.has(id)) failures.push(`${file}: missing legacy anchor #${id}`);
   }
@@ -152,6 +227,31 @@ for (const file of legacyFiles) {
       const snippet = significantSnippet(content);
       if (snippet.length >= 24 && !modernText.includes(snippet)) failures.push(`${file}: missing ${label} metadata text for ${field.name}`);
     }
+  }
+
+  const legacyFunctions = functionSections(legacy);
+  const modernFunctions = functionSections(modern);
+  const modernFunctionsById = new Map(modernFunctions.map((func) => [func.id, func]));
+  const legacyFunctionIds = new Set(legacyFunctions.map((func) => func.id));
+
+  for (const func of legacyFunctions) {
+    const modernFunc = modernFunctionsById.get(func.id);
+    if (!modernFunc) {
+      failures.push(`${file}: missing function section #${func.id}`);
+      continue;
+    }
+    if (!modernFunc.headingId && !modernFunc.id) failures.push(`${file}: function ${func.name} is not targetable by the generated TOC`);
+    if (!normalizedText(modernFunc.section).includes(normalizedText(func.name))) failures.push(`${file}: missing function name ${func.name}`);
+    for (const [label, fields] of [["input", func.input], ["output", func.output]]) {
+      if (fields.present && !normalizedText(modernFunc.section).includes(`${label} fields`)) failures.push(`${file}: missing ${label} fields label for function ${func.name}`);
+      for (const field of fields.names) {
+        if (!normalizedText(modernFunc.section).includes(normalizedText(field))) failures.push(`${file}: missing ${label} field ${field} for function ${func.name}`);
+      }
+    }
+  }
+
+  for (const func of modernFunctions) {
+    if (!legacyFunctionIds.has(func.id)) failures.push(`${file}: generated unsupported function section #${func.id}`);
   }
 
   const restrict = restrictions(legacy);

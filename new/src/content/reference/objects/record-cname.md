@@ -10,9 +10,17 @@ permalink: "/reference/objects/record-cname/index.html"
 
 <span id="module-record:cname"></span><span id="record-cname-dns-cname-record-object"></span>
 
-## Purpose
+## Object Reference
 
-A CNAME record maps an alias to a canonical name. You can use CNAME records in both forward- and IPv4 reverse-mapping zones to serve two different purposes. (At this time, you cannot use CNAME records with IPv6 reverse-mapping zones.)
+<p>References to record:cname are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DNS CNAME object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the record</p></li>
+<li><p>Name of the view</p></li>
+</ul>
+</blockquote>
+<p>Example: record:cname/ZG5zLmJpbmRfY25h:some.name.com/myview</p>
 
 ## Endpoints
 
@@ -26,30 +34,11 @@ A CNAME record maps an alias to a canonical name. You can use CNAME records in b
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `canonical`
-- `name`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to record:cname are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a DNS CNAME object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of the record</p></li>
-<li><p>Name of the view</p></li>
-</ul>
-</blockquote>
-<p>Example: record:cname/ZG5zLmJpbmRfY25h:some.name.com/myview</p>
 
 ## Restrictions
 
@@ -58,11 +47,14 @@ components:</p>
 <li><p>Function calls</p></li>
 </ul>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `canonical`
+- `name`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -1455,7 +1447,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1468,7 +1462,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1478,26 +1472,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>record:cname : DNS CNAME record object.</h1>
-<p>A CNAME record maps an alias to a canonical name. You can
-use CNAME records in both forward- and IPv4 reverse-mapping
-zones to serve two different purposes. (At this time, you
-cannot use CNAME records with IPv6 reverse-mapping zones.)</p>
-<p>In a forward-mapping zone, a CNAME record maps an alias to a
-canonical (or official) name. CNAME records are often more convenient to
-use than canonical names because they can be shorter or more descriptive.</p>
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>

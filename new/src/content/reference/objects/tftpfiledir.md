@@ -10,36 +10,12 @@ permalink: "/reference/objects/tftpfiledir/index.html"
 
 <span id="module-tftpfiledir"></span><span id="tftpfiledir-tftp-file-or-directory-object"></span>
 
-## Purpose
+<section id="note">
+<h2>Note</h2>
+<p>Parameter directory is required for object searches.</p>
+</section>
 
-The TFTP file/directory object provides facilities for creating a directory structure for file distribution, modifying the directory name and permission, creating virtual TFTP root directories, and browsing the contents of the directories.
-
-## Endpoints
-
-| Method | URL | Behavior |
-|---|---|---|
-| GET | `https://<host>/wapi/v2.13.7/tftpfiledir` | Collection query. Returns matching objects; request body is not used. |
-| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
-| POST | `https://<host>/wapi/v2.13.7/tftpfiledir` | Create operation against the object collection. Request body contains writable fields. |
-| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
-| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
-
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
-
-## Authentication
-
-Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
-
-<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `name`
-- `type`
-
-<span id="object-reference"></span>
-
-## Object References
+## Object Reference
 
 <p>References to tftpfiledir are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
 <p>The <em>name</em> part of the TFTP file/directory object reference has the
@@ -55,6 +31,24 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:dir1</p>
 </dd>
 </dl>
 
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/tftpfiledir` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+| POST | `https://<host>/wapi/v2.13.7/tftpfiledir` | Create operation against the object collection. Request body contains writable fields. |
+| PUT | `https://<host>/wapi/v2.13.7/<object-reference>` | Update operation against an existing object reference. Request body contains writable fields. |
+| DELETE | `https://<host>/wapi/v2.13.7/<object-reference>` | Delete operation against an existing object reference. Request body is not used. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
 ## Restrictions
 
 <p>The object does not support the following operations:</p>
@@ -64,11 +58,14 @@ ZG5zLm9wdGlvbl9kZWZpbml0aW9uJGluZm8uLmZhbHNlLjI1Mg:dir1</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `name`
+- `type`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -78,7 +75,6 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`name`](#field-name) | String. | Required | Yes | Yes | Yes |
 | [`type`](#field-type) | String. Valid values are: DIRECTORY FILE | Required | Yes | Yes | Yes |
 | [`vtftp_dir_members`](#field-vtftp-dir-members) | A/An Virtual TFTP directory member struct array. | Optional/conditional | Yes | Yes | No |
-| [`recursive`](#field-recursive) | Bool. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-directory">
 <span id="directory"></span><span id="tftpfiledir-directory"></span><span id="tftpfiledir.directory"></span>
@@ -413,6 +409,14 @@ Response field example:
 
 </section>
 
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`recursive`](#field-recursive) | Bool. | Search-only | No | No | Yes |
+
 <section class="field-detail" aria-labelledby="field-recursive">
 <span id="recursive"></span><span id="tftpfiledir-recursive"></span><span id="tftpfiledir.recursive"></span>
 
@@ -700,7 +704,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -713,7 +719,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -723,28 +729,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>tftpfiledir : TFTP file or directory object.</h1>
-<p>The TFTP file/directory object provides facilities for creating a
-directory structure for file distribution, modifying the directory name
-and permission, creating virtual TFTP root directories, and browsing the
-contents of the directories.</p>
-<section id="note">
-<h2>Note</h2>
-<p>Parameter directory is required for object searches.</p>
-</section>
-
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -812,6 +803,7 @@ contents of the directories.</p>
 </tbody>
 </table>
 </section>
+
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>
 <table class="docutils align-default">

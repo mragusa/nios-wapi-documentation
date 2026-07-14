@@ -10,9 +10,17 @@ permalink: "/reference/objects/sharedrecord-srv/index.html"
 
 <span id="module-sharedrecord:srv"></span><span id="sharedrecord-srv-dns-shared-srv-record-object"></span>
 
-## Purpose
+## Object Reference
 
-A shared SRV (service) record is similar to a regular SRV record. It provides information about available services. The difference is that a shared SRV record should be added to a shared record group. If the shared record group is associated with other zones, the shared SRV record is shared among these zones.
+<p>References to sharedrecord:srv are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a shared SRV record object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of the shared record</p></li>
+<li><p>Name of the shared record group</p></li>
+</ul>
+</blockquote>
+<p>Example: sharedrecord:srv/ZG5zLmJpbmRfdHh0U2Ig:some.name/sharedgroup</p>
 
 ## Endpoints
 
@@ -26,11 +34,19 @@ A shared SRV (service) record is similar to a regular SRV record. It provides in
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
+
+## Restrictions
+
+<p>The object does not support the following operations:</p>
+<ul>
+<li><p>CSV export</p></li>
+</ul>
+<p>The object cannot be managed on Cloud Platform members.</p>
 
 ## Required Fields For Create
 
@@ -41,33 +57,9 @@ Use HTTPS with Basic authentication or certificate authentication. The examples 
 - `target`
 - `weight`
 
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to sharedrecord:srv are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a shared SRV record object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of the shared record</p></li>
-<li><p>Name of the shared record group</p></li>
-</ul>
-</blockquote>
-<p>Example: sharedrecord:srv/ZG5zLmJpbmRfdHh0U2Ig:some.name/sharedgroup</p>
-
-## Restrictions
-
-<p>The object does not support the following operations:</p>
-<ul>
-<li><p>CSV export</p></li>
-</ul>
-<p>The object cannot be managed on Cloud Platform members.</p>
-
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
-
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -1085,7 +1077,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1098,7 +1092,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1108,23 +1102,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>sharedrecord:srv : DNS Shared SRV record object.</h1>
-<p>A shared SRV (service) record is similar to a regular SRV record. It provides
-information about available services. The difference is that a shared SRV
-record should be added to a shared record group. If the shared record group is
-associated with other zones, the shared SRV record is shared among these zones.</p>
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>

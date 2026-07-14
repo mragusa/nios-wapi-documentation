@@ -41,24 +41,54 @@
     <div class="site-shell">
       <aside id="site-sidebar" class="site-sidebar" aria-label="Documentation navigation">
         <nav>
-          <p class="nav-heading">Guides</p>
-          <a href="/getting-started/overview/">Overview</a>
-          <a href="/getting-started/authentication/">Authentication</a>
-          <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
-          <a href="/getting-started/methods/">Methods</a>
-          <a href="/getting-started/data-formats/">Data Formats</a>
-          <a href="/getting-started/errors/">Errors</a>
-          <a href="/getting-started/pagination-filtering-sorting/">Pagination and Filtering</a>
-          <a href="/getting-started/object-references/">Object References</a>
-          <p class="nav-heading">Workflows</p>
-          <a href="/workflows/networks/">Networks</a>
-          <a href="/workflows/dns-records/">DNS Records</a>
-          <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
-          <a href="/workflows/request-body-batch/">Batch Requests</a>
-          <p class="nav-heading">Reference</p>
-          <a href="/reference/objects/">Object Index</a>
-          <a href="/reference/glossary/">Glossary</a>
-          <a href="/reference/restrictions/">Restrictions</a>
+          <p class="nav-heading">Table of Contents</p>
+          <details class="nav-section"{% if page.url | startsWith('/getting-started/') %} open{% endif %}>
+            <summary>Introduction</summary>
+            <a href="/getting-started/overview/">Overview</a>
+            <a href="/getting-started/authentication/">Transport and Authentication</a>
+            <a href="/getting-started/transport-and-tls/">Transport and TLS</a>
+            <a href="/getting-started/data-formats/">Data Formats and XML</a>
+            <a href="/getting-started/errors/">Error Handling</a>
+            <a href="/getting-started/object-references/">Object Reference</a>
+          </details>
+          <details class="nav-section"{% if page.url | startsWith('/getting-started/methods/') %} open{% endif %}>
+            <summary>Methods</summary>
+            <a href="/getting-started/methods/">Methods Overview</a>
+            <a href="/getting-started/methods/#get">GET</a>
+            <a href="/getting-started/methods/#post">POST</a>
+            <a href="/getting-started/methods/#put">PUT</a>
+            <a href="/getting-started/methods/#delete">DELETE</a>
+            <a href="/getting-started/methods/#function-calls">Function Calls</a>
+          </details>
+          <details class="nav-section nav-objects"{% if page.url | startsWith('/reference/objects/') %} open{% endif %}>
+            <summary>Objects</summary>
+            <a href="/reference/objects/"{% if page.url == '/reference/objects/' %} class="active" aria-current="page"{% endif %}>Object Index</a>
+            <div class="object-nav-list" aria-label="WAPI objects">
+              {%- for object in objects %}
+              {%- set objectUrl = '/reference/objects/' + object.slug + '/' %}
+              <a href="{{ objectUrl }}"{% if page.url == objectUrl %} class="active" aria-current="page"{% endif %}><code>{{ object.objectName }}</code></a>
+              {%- endfor %}
+            </div>
+          </details>
+          <a class="nav-top-link" href="/reference/structs/">Structs</a>
+          <details class="nav-section"{% if page.url | startsWith('/reference/') and not (page.url | startsWith('/reference/objects/')) %} open{% endif %}>
+            <summary>Additional Information and Examples</summary>
+            <a href="/reference/legacy-curl-samples/">Examples accessing WAPI using Curl</a>
+            <a href="/reference/request-body-samples/">Examples using object body requests</a>
+            <a href="/reference/extensible-attribute-reference/">Valid values for extensible attributes</a>
+            <a href="/reference/extensible-attribute-reference/#extensible-attributes-inheritance">Extensible attributes inheritance</a>
+            <a href="/reference/extensible-attribute-reference/#extensible-attributes-search">Extensible attributes search</a>
+            <a href="/reference/extensible-attribute-reference/#extensible-attributes-update">Extensible attributes update</a>
+            <a href="/reference/glossary/">Glossary</a>
+            <a href="/reference/restrictions/">Object restrictions</a>
+          </details>
+          <details class="nav-section"{% if page.url | startsWith('/workflows/') %} open{% endif %}>
+            <summary>Workflows</summary>
+            <a href="/workflows/networks/">Networks</a>
+            <a href="/workflows/dns-records/">DNS Records</a>
+            <a href="/workflows/extensible-attributes/">Extensible Attributes</a>
+            <a href="/workflows/request-body-batch/">Batch Requests</a>
+          </details>
         </nav>
       </aside>
 

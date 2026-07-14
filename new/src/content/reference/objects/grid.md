@@ -10,32 +10,7 @@ permalink: "/reference/objects/grid/index.html"
 
 <span id="module-grid"></span><span id="grid-grid-object"></span>
 
-## Purpose
-
-This object represents the Infoblox Grid.
-
-## Endpoints
-
-| Method | URL | Behavior |
-|---|---|---|
-| GET | `https://<host>/wapi/v2.13.7/grid` | Collection query. Returns matching objects; request body is not used. |
-| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
-
-Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
-
-## Authentication
-
-Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
-
-<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
+## Object Reference
 
 <p>References to grid are <a href="/getting-started/overview/#glossary-references">object references</a>.
 The <em>name</em> part of a Grid object reference has the following
@@ -46,6 +21,21 @@ components:</p>
 </li>
 </ul>
 </blockquote>
+
+## Endpoints
+
+| Method | URL | Behavior |
+|---|---|---|
+| GET | `https://<host>/wapi/v2.13.7/grid` | Collection query. Returns matching objects; request body is not used. |
+| GET | `https://<host>/wapi/v2.13.7/<object-reference>` | Specific object read. Requires an object reference returned by a prior search or create response. |
+
+Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 
 ## Restrictions
 
@@ -63,11 +53,13 @@ components:</p>
 <li><p>Modify (update)</p></li>
 </ul>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -2867,144 +2859,7 @@ Response field example:
 
 </section>
 
-## Examples
-
-### Read Or Search Example
-
-<div class="code-tabs">
-<div class="tab-list" role="tablist" aria-label="Language examples">
-<button id="tabs-220-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-220-curl" data-language="curl" tabindex="0">cURL</button>
-<button id="tabs-220-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-python" data-language="python" tabindex="-1">Python</button>
-<button id="tabs-220-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-bash" data-language="bash" tabindex="-1">Bash</button>
-<button id="tabs-220-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
-</div>
-<div id="tabs-220-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-curl-tab" data-language="curl">
-
-```bash
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25"
-```
-
-</div>
-<div id="tabs-220-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-python-tab" data-language="python">
-
-```python
-import os
-import requests
-
-host = os.environ["WAPI_HOST"]
-username = os.environ["WAPI_USERNAME"]
-password = os.environ["WAPI_PASSWORD"]
-
-url = f"https://{host}/wapi/v2.13.7/grid"
-params = {"_return_fields": "allow_recursive_deletion,audit_log_format,audit_to_syslog_enable,automated_traffic_capture_setting", "_max_results": 25}
-
-response = requests.get(
-    url,
-    params=params,
-    auth=(username, password),
-    headers={"Accept": "application/json"},
-    timeout=30,
-)
-response.raise_for_status()
-print(response.json())
-```
-
-</div>
-<div id="tabs-220-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-bash-tab" data-language="bash">
-
-```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
-: "${WAPI_HOST:?Set WAPI_HOST}"
-: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
-: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
-
-response=$(curl --fail-with-body --show-error --silent \
-  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
-  --header "Accept: application/json" \
-  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25")
-
-printf '%s\n' "$response"
-```
-
-</div>
-<div id="tabs-220-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-powershell-tab" data-language="powershell">
-
-```powershell
-$HostName = $env:WAPI_HOST
-$UserName = $env:WAPI_USERNAME
-$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
-$Credential = [pscredential]::new($UserName, $Password)
-
-$Uri = "https://$HostName/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25"
-
-try {
-    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
-}
-catch {
-    Write-Error "WAPI request failed: $($_.Exception.Message)"
-    throw
-}
-```
-
-</div>
-</div>
-
-### Create Example
-
-This object is documented as not supporting create operations in the current WAPI reference.
-
-### Update Example
-
-This object is documented as not supporting update operations in the current WAPI reference.
-
-
-
-## Success Response
-
-Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
-
-```json
-[
-  {
-    "_ref": "grid/<object-reference>",
-    "allow_recursive_deletion": "<allow_recursive_deletion>"
-  }
-]
-```
-
-## Error Guidance
-
-| Status | Common Cause | Action |
-|---|---|---|
-| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
-| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
-| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
-| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
-| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
-
-## Pagination, Filtering, And Return Fields
-
-Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
-
-## Object Reference Handling
-
-Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>grid : Grid object.</h1>
-<p>This object represents the Infoblox Grid.</p>
-
-
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
 
 <section id="function-calls">
 <h2>Function Calls</h2>
@@ -3464,6 +3319,141 @@ An array for storing certificates serials/filenames
 and openssl messages.</p>
 </section>
 </section>
+
+## Examples
+
+### Read Or Search Example
+
+<div class="code-tabs">
+<div class="tab-list" role="tablist" aria-label="Language examples">
+<button id="tabs-220-curl-tab" role="tab" type="button" aria-selected="true" aria-controls="tabs-220-curl" data-language="curl" tabindex="0">cURL</button>
+<button id="tabs-220-python-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-python" data-language="python" tabindex="-1">Python</button>
+<button id="tabs-220-bash-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-bash" data-language="bash" tabindex="-1">Bash</button>
+<button id="tabs-220-powershell-tab" role="tab" type="button" aria-selected="false" aria-controls="tabs-220-powershell" data-language="powershell" tabindex="-1">PowerShell</button>
+</div>
+<div id="tabs-220-curl" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-curl-tab" data-language="curl">
+
+```bash
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25"
+```
+
+</div>
+<div id="tabs-220-python" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-python-tab" data-language="python">
+
+```python
+import os
+import requests
+
+host = os.environ["WAPI_HOST"]
+username = os.environ["WAPI_USERNAME"]
+password = os.environ["WAPI_PASSWORD"]
+
+url = f"https://{host}/wapi/v2.13.7/grid"
+params = {"_return_fields": "allow_recursive_deletion,audit_log_format,audit_to_syslog_enable,automated_traffic_capture_setting", "_max_results": 25}
+
+response = requests.get(
+    url,
+    params=params,
+    auth=(username, password),
+    headers={"Accept": "application/json"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json())
+```
+
+</div>
+<div id="tabs-220-bash" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-bash-tab" data-language="bash">
+
+```bash
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WAPI_HOST:?Set WAPI_HOST}"
+: "${WAPI_USERNAME:?Set WAPI_USERNAME}"
+: "${WAPI_PASSWORD:?Set WAPI_PASSWORD}"
+
+response=$(curl --fail-with-body --show-error --silent \
+  --user "${WAPI_USERNAME}:${WAPI_PASSWORD}" \
+  --header "Accept: application/json" \
+  "https://${WAPI_HOST}/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25")
+
+printf '%s\n' "$response"
+```
+
+</div>
+<div id="tabs-220-powershell" class="tab-panel" role="tabpanel" aria-labelledby="tabs-220-powershell-tab" data-language="powershell">
+
+```powershell
+$HostName = $env:WAPI_HOST
+$UserName = $env:WAPI_USERNAME
+$Password = ConvertTo-SecureString $env:WAPI_PASSWORD -AsPlainText -Force
+$Credential = [pscredential]::new($UserName, $Password)
+
+$Uri = "https://$HostName/wapi/v2.13.7/grid?_return_fields=allow_recursive_deletion%2Caudit_log_format%2Caudit_to_syslog_enable%2Cautomated_traffic_capture_setting&_max_results=25"
+
+try {
+    Invoke-RestMethod -Method Get -Uri $Uri -Credential $Credential -Headers @{ Accept = 'application/json' }
+}
+catch {
+    Write-Error "WAPI request failed: $($_.Exception.Message)"
+    throw
+}
+```
+
+</div>
+</div>
+
+### Create Example
+
+This object is documented as not supporting create operations in the current WAPI reference.
+
+### Update Example
+
+This object is documented as not supporting update operations in the current WAPI reference.
+
+
+
+## Usage Guidance
+
+### Success Response
+
+Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
+
+```json
+[
+  {
+    "_ref": "grid/<object-reference>",
+    "allow_recursive_deletion": "<allow_recursive_deletion>"
+  }
+]
+```
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned `_ref`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
+
+### Object Reference Handling
+
+Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
+
 <section id="fields-list">
 <h2>Fields List</h2>
 <table class="docutils align-default">

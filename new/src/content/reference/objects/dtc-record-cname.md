@@ -10,9 +10,22 @@ permalink: "/reference/objects/dtc-record-cname/index.html"
 
 <span id="module-dtc:record:cname"></span><span id="dtc-record-cname-dtc-cname-record-object"></span>
 
-## Purpose
+<section id="note">
+<h2>Note</h2>
+<p>Parameter dtc_server is required for object searches.</p>
+</section>
 
-A DTC CNAME object represents a DNS Traffic Control Canonical name (DTC CNAME) resource record. DTC CNAME record maps domain name alias to its canonical domain name.
+## Object Reference
+
+<p>References to dtc:record:cname are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of the DTC CNAME Record object reference has the
+following components:</p>
+<blockquote><ul>
+<li><p>The name of the DTC Server object with which the record is associated</p></li>
+<li><p>The canonical name of the DTC CNAME record</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:record:cname/ZG5zLmJpbmRfY25h:dtcserver/dtc.localdomain</p>
 
 ## Endpoints
 
@@ -26,30 +39,11 @@ A DTC CNAME object represents a DNS Traffic Control Canonical name (DTC CNAME) r
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `canonical`
-- `dtc_server`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to dtc:record:cname are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
-<p>The <em>name</em> part of the DTC CNAME Record object reference has the
-following components:</p>
-<blockquote><ul>
-<li><p>The name of the DTC Server object with which the record is associated</p></li>
-<li><p>The canonical name of the DTC CNAME record</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:record:cname/ZG5zLmJpbmRfY25h:dtcserver/dtc.localdomain</p>
 
 ## Restrictions
 
@@ -61,11 +55,14 @@ following components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `canonical`
+- `dtc_server`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -761,7 +758,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -774,7 +773,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -784,26 +783,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>dtc:record:cname : DTC CNAME Record object.</h1>
-<p>A DTC CNAME object represents a DNS Traffic Control Canonical name (DTC
-CNAME) resource record. DTC CNAME record maps domain name alias to its
-canonical domain name.</p>
-<section id="note">
-<h2>Note</h2>
-<p>Parameter dtc_server is required for object searches.</p>
-</section>
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>

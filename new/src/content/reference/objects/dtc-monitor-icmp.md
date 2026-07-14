@@ -10,9 +10,16 @@ permalink: "/reference/objects/dtc-monitor-icmp/index.html"
 
 <span id="module-dtc:monitor:icmp"></span><span id="dtc-monitor-icmp-dtc-icmp-monitor-object"></span>
 
-## Purpose
+## Object Reference
 
-The DTC ICMP monitor object is used to determine the health of a server by monitoring the response to an ICMP ping.
+<p>References to dtc:monitor:icmp are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a DTC ICMP monitor object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Name of DTC ICMP monitor</p></li>
+</ul>
+</blockquote>
+<p>Example: dtc:monitor:icmp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCIcmp1</p>
 
 ## Endpoints
 
@@ -26,28 +33,11 @@ The DTC ICMP monitor object is used to determine the health of a server by monit
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `name`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to dtc:monitor:icmp are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a DTC ICMP monitor object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Name of DTC ICMP monitor</p></li>
-</ul>
-</blockquote>
-<p>Example: dtc:monitor:icmp/ZG5zLm5ldHdvcmtfdmlldyQxMTk:DTCIcmp1</p>
 
 ## Restrictions
 
@@ -57,11 +47,13 @@ components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `name`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -714,7 +706,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -727,7 +721,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -737,21 +731,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>dtc:monitor:icmp : DTC ICMP monitor object.</h1>
-<p>The DTC ICMP monitor object is used to determine the health of a server
-by monitoring the response to an ICMP ping.</p>
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>

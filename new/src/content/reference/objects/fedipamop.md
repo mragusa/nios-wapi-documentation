@@ -10,9 +10,10 @@ permalink: "/reference/objects/fedipamop/index.html"
 
 <span id="module-fedipamop"></span><span id="fedipamop-federated-ipam-operations-object"></span>
 
-## Purpose
+## Object Reference
 
-Represents holder for Federated IPAM related functions.
+<p>This object cannot be retrieved from the appliance, hence it does not
+support references.</p>
 
 ## Endpoints
 
@@ -22,22 +23,11 @@ Represents holder for Federated IPAM related functions.
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-This object has no required create fields documented in the source reference, or creation is not supported.
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>This object cannot be retrieved from the appliance, hence it does not
-support references.</p>
 
 ## Restrictions
 
@@ -54,11 +44,36 @@ support references.</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+This object has no required create fields documented in the source reference, or creation is not supported.
 
 ## Fields
 
 The legacy reference does not document object member fields for this object.
+
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="get-ancestor-federated-realms">
+<a id="fedipamop-get-ancestor-federated-realms"></a><h3>get_ancestor_federated_realms</h3>
+<p>This function is used to get federated realms associated with ancestors of a given network/network-container</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>address</strong> ( String. )
+The ipv4/ipv6 network address.</p>
+<p><strong>cidr</strong> ( Unsigned integer. )
+The netmask of the network in WAPI:gls: format.</p>
+<p><strong>network_view</strong> ( String. )
+The network view name in which this network resides.</p>
+<p><strong>object_type</strong> ( String. )
+The object types the following object types are valid:network,ipv6network,networkcontainer, ipv6networkcontainer</p>
+<p><strong>Output fields</strong></p>
+<p><strong>federated_realm_id</strong> ( String array. )
+federated realm ids</p>
+</section>
+</section>
 
 ## Examples
 
@@ -152,11 +167,13 @@ Invoke-RestMethod -Method Post -Uri $Uri -Credential $Credential -ContentType 'a
 </div>
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 The legacy reference does not document standard CRUD responses for this object. Function-only objects return the object-specific function response documented in the Function Calls section. Objects that are returned only as nested data use the response format of the parent object that returns them.
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -166,38 +183,10 @@ The legacy reference does not document standard CRUD responses for this object. 
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 The legacy reference does not support standard object-reference read, update, or delete operations for this object. Use the documented collection query, search-only, or request-body behavior instead.
-
-## Additional Object-Specific Notes
-
-<h1>fedipamop : Federated IPAM operations object.</h1>
-<p>Represents holder for Federated IPAM related functions.</p>
-
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="get-ancestor-federated-realms">
-<a id="fedipamop-get-ancestor-federated-realms"></a><h3>get_ancestor_federated_realms</h3>
-<p>This function is used to get federated realms associated with ancestors of a given network/network-container</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>address</strong> ( String. )
-The ipv4/ipv6 network address.</p>
-<p><strong>cidr</strong> ( Unsigned integer. )
-The netmask of the network in WAPI:gls: format.</p>
-<p><strong>network_view</strong> ( String. )
-The network view name in which this network resides.</p>
-<p><strong>object_type</strong> ( String. )
-The object types the following object types are valid:network,ipv6network,networkcontainer, ipv6networkcontainer</p>
-<p><strong>Output fields</strong></p>
-<p><strong>federated_realm_id</strong> ( String array. )
-federated realm ids</p>
-</section>
-</section>

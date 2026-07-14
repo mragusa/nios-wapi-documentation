@@ -10,9 +10,17 @@ permalink: "/reference/objects/ipv6network/index.html"
 
 <span id="module-ipv6network"></span><span id="ipv6network-dhcp-ipv6network-object"></span>
 
-## Purpose
+## Object Reference
 
-When DHCP services are configured on an appliance, the network that it serves must be defined. After a network is created, you can either create all the subnets individually, or create a parent network that encompasses the subnets.
+<p>References to ipv6network are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a network object reference has the following components:</p>
+<blockquote><ul>
+<li><p>FQDN of the network</p></li>
+<li><p>CIDR for the network</p></li>
+<li><p>Name of the network view</p></li>
+</ul>
+</blockquote>
+<p>Example: ipv6network/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
 
 ## Endpoints
 
@@ -26,39 +34,23 @@ When DHCP services are configured on an appliance, the network that it serves mu
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
 
-## Required Fields For Create
-
-- `network`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to ipv6network are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a network object reference has the following components:</p>
-<blockquote><ul>
-<li><p>FQDN of the network</p></li>
-<li><p>CIDR for the network</p></li>
-<li><p>Name of the network view</p></li>
-</ul>
-</blockquote>
-<p>Example: ipv6network/5ldHdvcmskMTEuMC4:abcd%3A%3A/80/external</p>
-
 ## Restrictions
 
 The legacy reference does not list object-level restrictions for this object.
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `network`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -143,8 +135,6 @@ Every documented legacy field is listed below with a stable deep link, operation
 | [`valid_lifetime`](#field-valid-lifetime) | Unsigned integer. | Optional/conditional | Yes | Yes | No |
 | [`vlans`](#field-vlans) | A/An VLAN link struct array. | Optional/conditional | Yes | Yes | No |
 | [`zone_associations`](#field-zone-associations) | A/An Zone association struct array. | Optional/conditional | Yes | Yes | No |
-| [`contains_address`](#field-contains-address) | String. | Search-only | No | No | Yes |
-| [`shared_network_name`](#field-shared-network-name) | String. Values with leading or trailing white space are not valid for this field. | Search-only | No | No | Yes |
 
 <section class="field-detail" aria-labelledby="field-auto-create-reversezone">
 <span id="auto-create-reversezone"></span><span id="ipv6network-auto-create-reversezone"></span><span id="ipv6network.auto_create_reversezone"></span>
@@ -4492,6 +4482,111 @@ Response field example:
 
 </section>
 
+<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>
+
+<section id="function-calls">
+<h2>Function Calls</h2>
+<section id="expand-network">
+<a id="ipv6network-expand-network"></a><h3>expand_network</h3>
+<p>This function reduces the subnet mask of a network, joining all
+networks that fall under it. All the ranges and fixed addresses of the original
+networks are reparented to the new joined network. Any network containers that
+fall inside the bounds of the joined network are removed. The member
+assignments of all the encompassed networks are joined together. The default
+router and subnet mask overrided from the joined network,
+including all the ranges and fixed addresses, are all removed.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>auto_create_reversezone</strong> ( Bool. )
+Determines whether or not to automatically create reverse-mapping zones.</p>
+<p><strong>option_delete_ea</strong> ( String. Valid values are: “RETAIN”, “REMOVE” )
+The option to be applied on deleted networks with existing extensible attribute.</p>
+<p><strong>prefix</strong> ( Unsigned integer. ). This parameter is mandatory.
+The netmask of the networks after the expand operation.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>network</strong> ( String. )
+The reference to the resulting network that is created after the expand
+operation.</p>
+</section>
+<section id="next-available-ip">
+<a id="ipv6network-next-available-ip"></a><h3>next_available_ip</h3>
+<p>This function retrieves the next available IP in the network.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>exclude</strong> ( String array. )
+A list of IP addresses to exclude.</p>
+<p><strong>num</strong> ( Unsigned integer. )
+The number of IP addresses you are requesting.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>ips</strong> ( String array. )
+The requested IP addresses.</p>
+</section>
+<section id="next-available-network">
+<a id="ipv6network-next-available-network"></a><h3>next_available_network</h3>
+<p>This function will retrieve the next available network in the network</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>cidr</strong> ( Unsigned integer. )
+The <a href="/reference/glossary/#glossary-cidr">CIDR</a> of the requested network(s). This is a required
+parameter.</p>
+<p><strong>exclude</strong> ( String array. )
+An array of networks you want to exclude from the results.</p>
+<p><strong>num</strong> ( Unsigned integer. )
+The number of networks you are requesting.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>networks</strong> ( String array. )
+The requested network(s).</p>
+</section>
+<section id="next-available-vlan">
+<a id="ipv6network-next-available-vlan"></a><h3>next_available_vlan</h3>
+<p>This function retrieves the next available VLANs for
+network to assign by given VLAN View/Range as parent.</p>
+<p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>exclude</strong> ( String array. )
+A list of VLAN IDs to exclude.</p>
+<p><strong>num</strong> ( Unsigned integer. )
+The number of VLANs you are requesting.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>vlans</strong> ( A/An <a href="#legacy-link">vlan</a> object array. )
+The requested VLANs.
+The default value is “[]”.</p>
+</section>
+<section id="split-network">
+<a id="ipv6network-split-network"></a><h3>split_network</h3>
+<p>This function will split the current network into multiple smaller
+networks.</p>
+<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
+<p><strong>Input fields</strong></p>
+<p><strong>add_all_subnetworks</strong> ( Bool. )
+If this flag is True, all possible subnets are added.
+Otherwise, only networks with fixed addresses are added.</p>
+<p><strong>auto_create_reversezone</strong> ( Bool. )
+Determines whether or not to automatically create reverse-mapping zones
+for the subnets.</p>
+<p><strong>inherit_attributes</strong> ( Bool. )
+Determines if the extensible attributes for the pre-split network will be
+inherited by the resulting networks.</p>
+<p><strong>prefix</strong> ( Unsigned integer. ). This parameter is mandatory.
+The appropriate subnet mask for each subnet created after splitting
+the network.</p>
+<p><strong>prefix_collector_ipv6_network_addr</strong> ( String. )
+The address of a network that contains the DHCP IPv6FixedAddress and IPv6Range
+objects, whose address_type is ‘PREFIX’ after the network is split.</p>
+<p><strong>Output fields</strong></p>
+<p><strong>None</strong></p>
+</section>
+</section>
+
+## Search-only Fields
+
+Every documented legacy search-only field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
+
+| Field | Type | Create | Readable | Writable/Updateable | Searchable |
+|---|---|---|---|---|---|
+| [`contains_address`](#field-contains-address) | String. | Search-only | No | No | Yes |
+| [`shared_network_name`](#field-shared-network-name) | String. Values with leading or trailing white space are not valid for this field. | Search-only | No | No | Yes |
+
 <section class="field-detail" aria-labelledby="field-contains-address">
 <span id="contains-address"></span><span id="ipv6network-contains-address"></span><span id="ipv6network.contains_address"></span>
 
@@ -4824,7 +4919,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -4837,7 +4934,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -4847,115 +4944,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>ipv6network : DHCP IPv6Network object.</h1>
-<p>When DHCP services are configured on an appliance, the network that it serves
-must be defined. After a network is created, you can either create all the
-subnets individually, or create a parent network that encompasses the subnets.</p>
-
-
-<section id="function-calls">
-<h2>Function Calls</h2>
-<section id="expand-network">
-<a id="ipv6network-expand-network"></a><h3>expand_network</h3>
-<p>This function reduces the subnet mask of a network, joining all
-networks that fall under it. All the ranges and fixed addresses of the original
-networks are reparented to the new joined network. Any network containers that
-fall inside the bounds of the joined network are removed. The member
-assignments of all the encompassed networks are joined together. The default
-router and subnet mask overrided from the joined network,
-including all the ranges and fixed addresses, are all removed.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>auto_create_reversezone</strong> ( Bool. )
-Determines whether or not to automatically create reverse-mapping zones.</p>
-<p><strong>option_delete_ea</strong> ( String. Valid values are: “RETAIN”, “REMOVE” )
-The option to be applied on deleted networks with existing extensible attribute.</p>
-<p><strong>prefix</strong> ( Unsigned integer. ). This parameter is mandatory.
-The netmask of the networks after the expand operation.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>network</strong> ( String. )
-The reference to the resulting network that is created after the expand
-operation.</p>
-</section>
-<section id="next-available-ip">
-<a id="ipv6network-next-available-ip"></a><h3>next_available_ip</h3>
-<p>This function retrieves the next available IP in the network.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>exclude</strong> ( String array. )
-A list of IP addresses to exclude.</p>
-<p><strong>num</strong> ( Unsigned integer. )
-The number of IP addresses you are requesting.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>ips</strong> ( String array. )
-The requested IP addresses.</p>
-</section>
-<section id="next-available-network">
-<a id="ipv6network-next-available-network"></a><h3>next_available_network</h3>
-<p>This function will retrieve the next available network in the network</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>cidr</strong> ( Unsigned integer. )
-The <a href="/reference/glossary/#glossary-cidr">CIDR</a> of the requested network(s). This is a required
-parameter.</p>
-<p><strong>exclude</strong> ( String array. )
-An array of networks you want to exclude from the results.</p>
-<p><strong>num</strong> ( Unsigned integer. )
-The number of networks you are requesting.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>networks</strong> ( String array. )
-The requested network(s).</p>
-</section>
-<section id="next-available-vlan">
-<a id="ipv6network-next-available-vlan"></a><h3>next_available_vlan</h3>
-<p>This function retrieves the next available VLANs for
-network to assign by given VLAN View/Range as parent.</p>
-<p>This function supports multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>exclude</strong> ( String array. )
-A list of VLAN IDs to exclude.</p>
-<p><strong>num</strong> ( Unsigned integer. )
-The number of VLANs you are requesting.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>vlans</strong> ( A/An <a href="#legacy-link">vlan</a> object array. )
-The requested VLANs.
-The default value is “[]”.</p>
-</section>
-<section id="split-network">
-<a id="ipv6network-split-network"></a><h3>split_network</h3>
-<p>This function will split the current network into multiple smaller
-networks.</p>
-<p>This function does not support multiple object matches when called as part of an atomic insertion operation.</p>
-<p><strong>Input fields</strong></p>
-<p><strong>add_all_subnetworks</strong> ( Bool. )
-If this flag is True, all possible subnets are added.
-Otherwise, only networks with fixed addresses are added.</p>
-<p><strong>auto_create_reversezone</strong> ( Bool. )
-Determines whether or not to automatically create reverse-mapping zones
-for the subnets.</p>
-<p><strong>inherit_attributes</strong> ( Bool. )
-Determines if the extensible attributes for the pre-split network will be
-inherited by the resulting networks.</p>
-<p><strong>prefix</strong> ( Unsigned integer. ). This parameter is mandatory.
-The appropriate subnet mask for each subnet created after splitting
-the network.</p>
-<p><strong>prefix_collector_ipv6_network_addr</strong> ( String. )
-The address of a network that contains the DHCP IPv6FixedAddress and IPv6Range
-objects, whose address_type is ‘PREFIX’ after the network is split.</p>
-<p><strong>Output fields</strong></p>
-<p><strong>None</strong></p>
-</section>
-</section>
 
 <section id="fields-list">
 <h2>Fields List</h2>
@@ -5548,6 +5543,7 @@ objects, whose address_type is ‘PREFIX’ after the network is split.</p>
 </tbody>
 </table>
 </section>
+
 <section id="search-only-fields-list">
 <h2>Search-only Fields List</h2>
 <table class="docutils align-default">

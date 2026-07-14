@@ -176,6 +176,30 @@ function stripFirstHeading(html) {
   return html.replace(/^\s*<h[23][^>]*>[\s\S]*?<\/h[23]>\s*/i, "").trim();
 }
 
+function topLevelSections(html) {
+  const sections = [];
+  const sectionTag = /<\/?section\b[^>]*>/gi;
+  let depth = 0;
+  let current = null;
+  let match;
+  while ((match = sectionTag.exec(html))) {
+    if (!match[0].startsWith("</")) {
+      if (depth === 0) {
+        const id = /\sid="([^"]+)"/i.exec(match[0]);
+        current = { id: id ? id[1] : "", start: match.index };
+      }
+      depth += 1;
+    } else {
+      depth -= 1;
+      if (depth === 0 && current) {
+        sections.push({ ...current, html: html.slice(current.start, sectionTag.lastIndex) });
+        current = null;
+      }
+    }
+  }
+  return sections;
+}
+
 function strongSection(html, label) {
   const marker = new RegExp(`<p><strong>${label}<\\/strong><\\/p>`, "i");
   const match = marker.exec(html);
@@ -522,6 +546,11 @@ function parseFirstFunction(body) {
     name: stripTags(match[2]).replace(/¶$/, "").trim(),
     params: params.slice(0, 4)
   };
+}
+
+function functionCallGuidance(body) {
+  if (!sectionById(body, "function-calls")) return "";
+  return `<div class="callout info"><strong>Function calls:</strong> Call object functions with <code>POST</code> and the method-specific <code>_function</code> option. Supply documented input fields either as query arguments or in the request body, but not both. See the <a href="/getting-started/methods/#function-calls">function-call method guide</a> for the general request pattern; the function sections below remain the authoritative source for object-specific inputs, outputs, and restrictions.</div>`;
 }
 
 function functionCallExamples(objectName, func) {
@@ -1304,10 +1333,11 @@ function fieldExample(field, objectName, support) {
   return `<div class="field-examples" data-field-example="${field.anchor}">\n\n${snippets.join("\n\n")}\n\n</div>`;
 }
 
-function renderFields(fields, objectName, support) {
-  if (!fields.length) return "## Fields\n\nThe legacy reference does not document object member fields for this object.";
-  const rows = fields.map((field) => `| [\`${field.name}\`](#${field.anchor}) | ${field.type.replace(/\|/g, "\\|")} | ${field.required ? "Required" : field.mode === "search-only" ? "Search-only" : field.mode === "delete-argument" ? "Delete argument" : "Optional/conditional"} | ${field.readable ? "Yes" : "No"} | ${field.writable || field.updateable ? "Yes" : "No"} | ${field.searchable ? "Yes" : "No"} |`).join("\n");
-  const details = fields.map((field) => {
+function renderFieldSection(fields, objectName, support, mode, title, emptyMessage) {
+  const sectionFields = fields.filter((field) => field.mode === mode);
+  if (!sectionFields.length) return `## ${title}\n\n${emptyMessage}`;
+  const rows = sectionFields.map((field) => `| [\`${field.name}\`](#${field.anchor}) | ${field.type.replace(/\|/g, "\\|")} | ${field.required ? "Required" : mode === "search-only" ? "Search-only" : mode === "delete-argument" ? "Delete argument" : "Optional/conditional"} | ${field.readable ? "Yes" : "No"} | ${field.writable || field.updateable ? "Yes" : "No"} | ${field.searchable ? "Yes" : "No"} |`).join("\n");
+  const details = sectionFields.map((field) => {
     const aliases = [field.legacySection, field.legacyTarget, field.legacyAnchor]
       .filter(Boolean)
       .filter((id, index, all) => id !== field.anchor && all.indexOf(id) === index)
@@ -1341,15 +1371,33 @@ ${fieldExample(field, objectName, support)}
 
 </section>`;
   }).join("\n\n");
-  return `## Fields
+  return `## ${title}
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy ${mode === "field" ? "field" : mode === "search-only" ? "search-only field" : "delete argument"} is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
 ${rows}
 
 ${details}`;
+}
+
+function renderFields(fields, objectName, support) {
+  return renderFieldSection(fields, objectName, support, "field", "Fields", "The legacy reference does not document object member fields for this object.");
+}
+
+function renderSearchOnlyFields(fields, objectName, support) {
+  if (!fields.some((field) => field.mode === "search-only")) return "";
+  return renderFieldSection(fields, objectName, support, "search-only", "Search-only Fields", "The legacy reference does not document search-only fields for this object.");
+}
+
+function renderDeleteArguments(fields, objectName, support) {
+  if (!fields.some((field) => field.mode === "delete-argument")) return "";
+  return renderFieldSection(fields, objectName, support, "delete-argument", "Delete Arguments", "The legacy reference does not document delete arguments for this object.");
+}
+
+function demoteHeading(markdown) {
+  return markdown.replace(/^## /m, "### ");
 }
 
 function successResponseSection(objectName, support, fields) {
@@ -2127,7 +2175,6 @@ function generateObjectPages() {
     const restrictions = cleanHtml(stripFirstHeading(stripOuterSection(sectionById(body, "restrictions"))));
     const bodyWithoutPageAlias = body.replace(/^\s*<span class="target" id="[^"]+"[^>]*><\/span>\s*/i, "");
     const objectBody = stripFirstHeading(stripOuterSection(bodyWithoutPageAlias));
-    const migrated = cleanHtml(removeSectionsById(objectBody, ["object-reference", "restrictions", "fields", "search-only-fields", "delete-arguments", "delete-arguments-list"]));
     const pageAliasMatch = body.match(/<span class="target" id="([^"]+)"[^>]*><\/span>\s*<section id="([^"]+)">/i);
     const pageAliases = pageAliasMatch ? [...new Set(pageAliasMatch.slice(1))].map((id) => `<span id="${id}"></span>`).join("") : "";
     const firstFunction = parseFirstFunction(body);
@@ -2144,6 +2191,134 @@ function generateObjectPages() {
     const functionExample = firstFunction && !support.collectionGet && !support.create && !support.update
       ? `### Function Call Example\n\nThis object exposes function calls rather than standard CRUD operations. The example calls \`${firstFunction.name}\`; replace placeholder values with the function-specific input documented below.\n\n${functionCallExamples(objectName, firstFunction)}\n`
       : "";
+    const legacySections = topLevelSections(objectBody);
+    const appendixSections = new Set(["fields-list", "search-only-fields-list", "delete-arguments-list"]);
+    const renderedLegacyIds = new Set();
+    const legacyOrderedSections = [];
+    const appendixContent = [];
+    const functionGuidance = functionCallGuidance(body);
+    const objectReferenceSection = () => `## Object Reference
+
+${objectReference || "The legacy reference does not provide additional object-reference guidance for this object."}
+
+${endpointSection(objectName, support)}
+
+## Authentication And Security
+
+Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
+
+<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>`;
+    const restrictionsSection = () => `## Restrictions
+
+${restrictions || "The legacy reference does not list object-level restrictions for this object."}
+
+## Required Fields For Create
+
+${requiredFields.length ? requiredFields.map((field) => `- \`${field}\``).join("\n") : "This object has no required create fields documented in the source reference, or creation is not supported."}`;
+    const ensureObjectReference = () => {
+      if (renderedLegacyIds.has("object-reference")) return;
+      legacyOrderedSections.push(objectReferenceSection());
+      renderedLegacyIds.add("object-reference");
+    };
+    const ensureRestrictions = () => {
+      if (renderedLegacyIds.has("restrictions")) return;
+      legacyOrderedSections.push(restrictionsSection());
+      renderedLegacyIds.add("restrictions");
+    };
+
+    for (const section of legacySections) {
+      if (appendixSections.has(section.id)) {
+        appendixContent.push(cleanHtml(section.html));
+        continue;
+      }
+      if (section.id === "object-reference") {
+        ensureObjectReference();
+        continue;
+      }
+      if (section.id === "restrictions") {
+        ensureRestrictions();
+        continue;
+      }
+      if (section.id === "fields") {
+        ensureObjectReference();
+        ensureRestrictions();
+        legacyOrderedSections.push(renderFields(fields, objectName, support));
+        renderedLegacyIds.add("fields");
+        continue;
+      }
+      if (section.id === "search-only-fields") {
+        ensureObjectReference();
+        ensureRestrictions();
+        const searchOnlyFields = renderSearchOnlyFields(fields, objectName, support);
+        if (searchOnlyFields) legacyOrderedSections.push(searchOnlyFields);
+        renderedLegacyIds.add("search-only-fields");
+        continue;
+      }
+      if (section.id === "delete-arguments") {
+        ensureObjectReference();
+        ensureRestrictions();
+        const deleteArguments = renderDeleteArguments(fields, objectName, support);
+        if (deleteArguments) legacyOrderedSections.push(deleteArguments);
+        renderedLegacyIds.add("delete-arguments");
+        continue;
+      }
+      if (section.id === "function-calls") {
+        ensureObjectReference();
+        ensureRestrictions();
+        legacyOrderedSections.push(`${functionGuidance}\n\n${cleanHtml(section.html)}`.trim());
+        renderedLegacyIds.add("function-calls");
+        continue;
+      }
+      legacyOrderedSections.push(cleanHtml(section.html));
+    }
+
+    ensureObjectReference();
+    ensureRestrictions();
+    if (!renderedLegacyIds.has("fields")) legacyOrderedSections.push(renderFields(fields, objectName, support));
+    if (!renderedLegacyIds.has("search-only-fields")) {
+      const searchOnlyFields = renderSearchOnlyFields(fields, objectName, support);
+      if (searchOnlyFields) legacyOrderedSections.push(searchOnlyFields);
+    }
+    if (!renderedLegacyIds.has("delete-arguments")) {
+      const deleteArguments = renderDeleteArguments(fields, objectName, support);
+      if (deleteArguments) legacyOrderedSections.push(deleteArguments);
+    }
+
+    const examplesSection = `## Examples
+
+### Read Or Search Example
+
+${readExample}
+
+### Create Example
+
+${createExample}
+
+### Update Example
+
+${support.update ? updateExamples(objectName, fields) : "This object is documented as not supporting update operations in the current WAPI reference."}
+
+${functionExample}`;
+
+    const usageGuidanceSection = `## Usage Guidance
+
+${demoteHeading(successResponseSection(objectName, support, fields))}
+
+### Error Guidance
+
+| Status | Common Cause | Action |
+|---|---|---|
+| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
+| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
+| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
+| 404 | Object reference was not found. | Search again and use the returned \`_ref\`. |
+| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
+
+### Pagination, Filtering, And Return Fields
+
+Use \`_return_fields\` to restrict fields, \`_return_fields+\` to add fields, \`_max_results\` to limit results, and \`_paging=1&_return_as_object=1\` for large result sets.
+
+${demoteHeading(objectReferenceHandlingSection(support))}`;
 
     objects.push({ title, objectName, objectTitle, slug, description, sourcePath: `objects/${file}`, canCreate: support.create || support.requestPost, canUpdate: support.update, canDelete: support.delete, requiredFields, fieldCount: fields.length });
 
@@ -2158,76 +2333,16 @@ function generateObjectPages() {
     })}
 ${pageAliases}
 
-## Purpose
+${legacyOrderedSections.filter(Boolean).join("\n\n")}
 
-${description}
+${examplesSection}
 
-${endpointSection(objectName, support)}
+${usageGuidanceSection}
 
-## Authentication
-
-Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
-
-<div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-${requiredFields.length ? requiredFields.map((field) => `- \`${field}\``).join("\n") : "This object has no required create fields documented in the source reference, or creation is not supported."}
-
-<span id="object-reference"></span>
-
-## Object References
-
-${objectReference || "The legacy reference does not provide additional object-reference guidance for this object."}
-
-## Restrictions
-
-${restrictions || "The legacy reference does not list object-level restrictions for this object."}
-
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
-
-${renderFields(fields, objectName, support)}
-
-## Examples
-
-### Read Or Search Example
-
-${readExample}
-
-### Create Example
-
-${createExample}
-
-### Update Example
-
-${support.update ? updateExamples(objectName, fields) : "This object is documented as not supporting update operations in the current WAPI reference."}
-
-${functionExample}
-
-${successResponseSection(objectName, support, fields)}
-
-## Error Guidance
-
-| Status | Common Cause | Action |
-|---|---|---|
-| 400 | Invalid field, invalid search modifier, malformed JSON, or unsupported operation. | Check field names, required fields, and object restrictions. |
-| 401 | Missing or incorrect credentials. | Verify authentication variables and account status. |
-| 403 | User lacks permission for this object or operation. | Review WAPI user permissions. |
-| 404 | Object reference was not found. | Search again and use the returned \`_ref\`. |
-| 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
-
-## Pagination, Filtering, And Return Fields
-
-Use \`_return_fields\` to restrict fields, \`_return_fields+\` to add fields, \`_max_results\` to limit results, and \`_paging=1&_return_as_object=1\` for large result sets.
-
-${objectReferenceHandlingSection(support)}
-
-## Additional Object-Specific Notes
-
-${migrated || "All object-specific legacy content is represented in the structured sections above."}
+${appendixContent.join("\n\n")}
 `;
 
-    writeFile(path.join(contentRoot, "reference/objects", `${slug}.md`), content);
+    writeFile(path.join(contentRoot, "reference/objects", `${slug}.md`), `${content.trimEnd()}\n`);
   }
 
   const indexItems = objects.map((object) => `- [\`${object.objectName}\`](/reference/objects/${object.slug}/) - ${object.objectTitle || object.description}`).join("\n");

@@ -10,9 +10,61 @@ permalink: "/reference/objects/permission/index.html"
 
 <span id="module-permission"></span><span id="permission-permissions-object"></span>
 
-## Purpose
+<section id="note">
+<h2>Note</h2>
+<p>Only supported resource_type and object combinations are allowed. Refer to
+the Infoblox NIOS Administrator Guide for more information.</p>
+<p>For example, the following resource types are not supported when creating
+a global permission:</p>
+<blockquote><ul>
+<li><p>FILE_DIST_DIRECTORY</p></li>
+<li><p>FIXED_ADDRESS_TEMPLATE</p></li>
+<li><p>IPV6_NETWORK_CONTAINER</p></li>
+<li><p>IPV6_FIXED_ADDRESS_TEMPLATE</p></li>
+<li><p>IPV6_NETWORK_TEMPLATE</p></li>
+<li><p>IPV6_RANGE_TEMPLATE</p></li>
+<li><p>MEMBER_AAA_PROPERTIES</p></li>
+<li><p>MEMBER_DHCP_PROPERTIES</p></li>
+<li><p>MEMBER_DNS_PROPERTIES</p></li>
+<li><p>MEMBER_FILE_DIST_PROPERTIES</p></li>
+<li><p>MEMBER_SECURITY_PROPERTIES</p></li>
+<li><p>NETWORK_CONTAINER</p></li>
+<li><p>NETWORK_TEMPLATE</p></li>
+<li><p>RANGE_TEMPLATE</p></li>
+<li><p>RESTART_SERVICE</p></li>
+<li><p>SUB_GRID_NETWORK_VIEW_PARENT</p></li>
+</ul>
+</blockquote>
+</section>
 
-Limited-access admin groups can access certain DHCP resources only if their administrative permissions are defined. By default, the appliance denies access when a limited-access admin group does not have defined permissions. You can grant admin groups read-only or read/write permission, or deny access by using this object.
+<section id="legacy-examples">
+<h2>Examples</h2>
+<p>To create object permission for a specific zone, send the reference in the
+object field:
+{“group”: “1”, “permission”: “READ”,
+“object”: “zone_auth/ZG5zLnpvbmUkLl9kZWZhdWx0LmF6:az/default”}</p>
+<p>To create global permission for all IPv6 Network objects, send IPV6_NETWORK
+in the resource_type field:
+{“group”: “1”, “permission”: “READ”, “resource_type”: “IPV6_NETWORK”}</p>
+<p>To create permission for all IPv4 DHCP ranges inside a specific network
+container, send the reference in the object field and RANGE in the
+resource_type field:
+{“group”: “1”, “permission”: “READ”, “object”:
+“networkcontainer/ZG5zLm5ldHdvcmtfY29Iui4yMC4wLzI0LzA:2.2.20.0/24/default”,
+“resource_type”: “RANGE”}</p>
+</section>
+
+## Object Reference
+
+<p>References to permission are <a href="/getting-started/overview/#glossary-references">object references</a>.
+The <em>name</em> part of a permission object reference has the following
+components:</p>
+<blockquote><ul>
+<li><p>Group name</p></li>
+<li><p>Permission</p></li>
+</ul>
+</blockquote>
+<p>Example: permission:cname/ZG5zLmJpbmRfY25h:group1/WRITE</p>
 
 ## Endpoints
 
@@ -26,33 +78,11 @@ Limited-access admin groups can access certain DHCP resources only if their admi
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `group`
-- `object`
-- `permission`
-- `resource_type`
-- `role`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to permission are <a href="/getting-started/overview/#glossary-references">object references</a>.
-The <em>name</em> part of a permission object reference has the following
-components:</p>
-<blockquote><ul>
-<li><p>Group name</p></li>
-<li><p>Permission</p></li>
-</ul>
-</blockquote>
-<p>Example: permission:cname/ZG5zLmJpbmRfY25h:group1/WRITE</p>
 
 ## Restrictions
 
@@ -64,11 +94,17 @@ components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `group`
+- `object`
+- `permission`
+- `resource_type`
+- `role`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -641,7 +677,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -654,7 +692,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -664,66 +702,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>permission : Permissions object.</h1>
-<p>Limited-access admin groups can access certain DHCP resources only if their
-administrative permissions are defined. By default, the appliance denies
-access when a limited-access admin group does not have defined
-permissions. You can grant admin groups read-only or read/write permission,
-or deny access by using this object.</p>
-<section id="note">
-<h2>Note</h2>
-<p>Only supported resource_type and object combinations are allowed. Refer to
-the Infoblox NIOS Administrator Guide for more information.</p>
-<p>For example, the following resource types are not supported when creating
-a global permission:</p>
-<blockquote><ul>
-<li><p>FILE_DIST_DIRECTORY</p></li>
-<li><p>FIXED_ADDRESS_TEMPLATE</p></li>
-<li><p>IPV6_NETWORK_CONTAINER</p></li>
-<li><p>IPV6_FIXED_ADDRESS_TEMPLATE</p></li>
-<li><p>IPV6_NETWORK_TEMPLATE</p></li>
-<li><p>IPV6_RANGE_TEMPLATE</p></li>
-<li><p>MEMBER_AAA_PROPERTIES</p></li>
-<li><p>MEMBER_DHCP_PROPERTIES</p></li>
-<li><p>MEMBER_DNS_PROPERTIES</p></li>
-<li><p>MEMBER_FILE_DIST_PROPERTIES</p></li>
-<li><p>MEMBER_SECURITY_PROPERTIES</p></li>
-<li><p>NETWORK_CONTAINER</p></li>
-<li><p>NETWORK_TEMPLATE</p></li>
-<li><p>RANGE_TEMPLATE</p></li>
-<li><p>RESTART_SERVICE</p></li>
-<li><p>SUB_GRID_NETWORK_VIEW_PARENT</p></li>
-</ul>
-</blockquote>
-</section>
-<section id="legacy-examples">
-<h2>Examples</h2>
-<p>To create object permission for a specific zone, send the reference in the
-object field:
-{“group”: “1”, “permission”: “READ”,
-“object”: “zone_auth/ZG5zLnpvbmUkLl9kZWZhdWx0LmF6:az/default”}</p>
-<p>To create global permission for all IPv6 Network objects, send IPV6_NETWORK
-in the resource_type field:
-{“group”: “1”, “permission”: “READ”, “resource_type”: “IPV6_NETWORK”}</p>
-<p>To create permission for all IPv4 DHCP ranges inside a specific network
-container, send the reference in the object field and RANGE in the
-resource_type field:
-{“group”: “1”, “permission”: “READ”, “object”:
-“networkcontainer/ZG5zLm5ldHdvcmtfY29Iui4yMC4wLzI0LzA:2.2.20.0/24/default”,
-“resource_type”: “RANGE”}</p>
-</section>
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>

@@ -10,9 +10,16 @@ permalink: "/reference/objects/fixedaddresstemplate/index.html"
 
 <span id="module-fixedaddresstemplate"></span><span id="fixedaddresstemplate-the-fixed-address-template-object"></span>
 
-## Purpose
+## Object Reference
 
-The fixed address template used to create a fixed address objects in a quick and consistent way. Fixed address object created from a fixed address template will inherit most properties defined in fixed address template object so most of the fixed address template properties are the same as the fixed address object properties.
+<p>References to fixedaddresstemplate are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
+<p>The <em>name</em> part of a DHCP Fixed Address template object reference has
+the following components:</p>
+<blockquote><ul>
+<li><p>Name of the fixed address template</p></li>
+</ul>
+</blockquote>
+<p>Example: fixedaddresstemplate/ZG5zLmJpbmRfY25h:template_name</p>
 
 ## Endpoints
 
@@ -26,28 +33,11 @@ The fixed address template used to create a fixed address objects in a quick and
 
 Collection URLs target the object type. Reference URLs target a specific object reference value returned by WAPI. Unsupported operations are intentionally omitted instead of shown with placeholder URLs.
 
-## Authentication
+## Authentication And Security
 
 Use HTTPS with Basic authentication or certificate authentication. The examples below use environment variables and never embed real credentials.
 
 <div class="callout security"><strong>Security:</strong> Set <code>WAPI_HOST</code>, <code>WAPI_USERNAME</code>, and <code>WAPI_PASSWORD</code> at runtime. Avoid writing credentials to files, command history, logs, or generated output.</div>
-
-## Required Fields For Create
-
-- `name`
-
-<span id="object-reference"></span>
-
-## Object References
-
-<p>References to fixedaddresstemplate are <a href="/getting-started/overview/#glossary-references">object references</a>.</p>
-<p>The <em>name</em> part of a DHCP Fixed Address template object reference has
-the following components:</p>
-<blockquote><ul>
-<li><p>Name of the fixed address template</p></li>
-</ul>
-</blockquote>
-<p>Example: fixedaddresstemplate/ZG5zLmJpbmRfY25h:template_name</p>
 
 ## Restrictions
 
@@ -58,11 +48,13 @@ the following components:</p>
 </ul>
 <p>The object cannot be managed on Cloud Platform members.</p>
 
-<span id="search-only-fields"></span><span id="delete-arguments"></span><span id="delete-arguments-list"></span>
+## Required Fields For Create
+
+- `name`
 
 ## Fields
 
-Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only and search-only distinctions are preserved from the legacy reference.
+Every documented legacy field is listed below with a stable deep link, operational status, and at least one field-level example. Read-only, search-only, and delete-argument distinctions are preserved from the legacy reference.
 
 | Field | Type | Create | Readable | Writable/Updateable | Searchable |
 |---|---|---|---|---|---|
@@ -1821,7 +1813,9 @@ Invoke-RestMethod -Method Put -Uri $Uri -Credential $Credential -ContentType 'ap
 
 
 
-## Success Response
+## Usage Guidance
+
+### Success Response
 
 Successful collection GET requests return matching objects. Successful create, update, and delete operations commonly return an object reference string unless return-field options request an object.
 
@@ -1834,7 +1828,7 @@ Successful collection GET requests return matching objects. Successful create, u
 ]
 ```
 
-## Error Guidance
+### Error Guidance
 
 | Status | Common Cause | Action |
 |---|---|---|
@@ -1844,24 +1838,13 @@ Successful collection GET requests return matching objects. Successful create, u
 | 404 | Object reference was not found. | Search again and use the returned `_ref`. |
 | 500 | Appliance-side failure. | Retry if safe and collect the returned error body for troubleshooting. |
 
-## Pagination, Filtering, And Return Fields
+### Pagination, Filtering, And Return Fields
 
 Use `_return_fields` to restrict fields, `_return_fields+` to add fields, `_max_results` to limit results, and `_paging=1&_return_as_object=1` for large result sets.
 
-## Object Reference Handling
+### Object Reference Handling
 
 Object references are installation-specific. Search first, store the returned `_ref`, and use that value for read, update, or delete operations where those methods are documented above.
-
-## Additional Object-Specific Notes
-
-<h1>fixedaddresstemplate : The fixed address template object.</h1>
-<p>The fixed address template used to create a fixed address objects in a
-quick and consistent way. Fixed address object created from a fixed
-address template will inherit most properties defined in fixed address
-template object so most of the fixed address template properties are
-the same as the fixed address object properties.</p>
-
-
 
 <section id="fields-list">
 <h2>Fields List</h2>

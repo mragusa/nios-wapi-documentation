@@ -29,6 +29,8 @@
 - [x] Preserve readable URLs and stable anchors.
 - [x] Extract structured normal fields, search-only fields, and delete arguments from legacy object pages.
 - [x] Preserve legacy object, field, function/action, glossary, struct, and supplemental reference anchors where generated pages link to them.
+- [x] Add concise function-call guidance to all function-bearing object pages.
+- [x] Reorder generated object pages to preserve legacy object-page TOC flow while retaining modern examples and usage guidance.
 
 ## Example Modernization
 
@@ -57,6 +59,7 @@
 - [x] Add Pagefind search indexing.
 - [x] Add searchable sidebar/header search UI.
 - [x] Add persistent in-page table of contents.
+- [x] Add legacy-style collapsible global navigation with all 282 WAPI objects.
 - [x] Add language tabs for cURL, Python, Bash, and PowerShell.
 - [x] Add copy-to-clipboard controls.
 - [x] Add keyboard support for tabs and navigation controls.
@@ -77,6 +80,8 @@
 - [x] Validate serving the portable `new/` directory with a simple local static server.
 - [x] Add offline portability checks for root-relative URLs, external runtime links, hard-coded lab IPs, and broken same-page anchors.
 - [x] Add and run object parity validation for all 282 legacy object pages.
+- [x] Add and run function parity validation for 183 legacy function sections across 54 function-bearing object pages.
+- [x] Add and run legacy H2 order and generated object-sidebar validation.
 - [x] Add and run core guide parity validation for required anchors and behavior phrases.
 - [x] Add and run supplemental page parity validation for migrated `additional/` pages.
 - [x] Add and run struct/member parity validation for 1903 legacy struct/member headings and anchors.
