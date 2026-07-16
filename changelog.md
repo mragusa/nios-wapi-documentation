@@ -45,3 +45,4 @@
 - Reordered generated object pages to follow the legacy object-page TOC flow while keeping modern endpoints, security, examples, and usage guidance in reader-friendly positions.
 - Added a legacy-style collapsible global sidebar with Introduction, Methods, Objects, Structs, Additional Information and Examples, Workflows, and all 282 generated object links.
 - Added validation for legacy object-page H2 relative order and the generated 282-object sidebar navigation.
+- Ran live read-only schema validation against WAPI 2.13.7 with credentials supplied only through environment variables.

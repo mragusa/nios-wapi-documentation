@@ -133,7 +133,7 @@
 - Generated object pages now follow the legacy object-page TOC flow and place modern endpoints, security, examples, and usage guidance around that flow rather than before all legacy material.
 - The global sidebar now mimics the legacy top-level TOC and includes a collapsible generated list of all 282 WAPI objects.
 - The sanitizer was corrected to avoid replacing the product/company name `Infoblox` with password placeholders while still removing credential contexts such as `admin:infoblox`, `admin:testpw`, and legacy password prose.
-- Latest completed checks: `npm run build`, `npm run validate`, `npm audit --audit-level high`, `git diff --check`, and `git diff --name-only -- current/10.113.21.71/wapidoc` all passed.
+- Latest completed checks: `npm run build`, `npm run validate`, `npm audit --audit-level high`, `git diff --check`, `git diff --name-only -- current/10.113.21.71/wapidoc`, and live read-only schema validation all passed.
 - No separate `parity-report.md` is maintained; this section and `todo.md` are the source of truth for parity status.
 
 ## Risks, Assumptions, And Questions

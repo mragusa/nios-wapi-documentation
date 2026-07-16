@@ -88,7 +88,7 @@
 - [x] Add and run unsafe example-pattern validation for credentials, insecure TLS flags, hard-coded lab hosts, incorrect object-reference operations, missing object language examples, missing object Examples/TOC structure, and incomplete workflow examples.
 - [x] Run `npm audit --audit-level high` with 0 vulnerabilities.
 - [x] Run `git diff --check` with no whitespace errors.
-- [ ] Optionally run live read-only schema validation with environment variables.
+- [x] Run live read-only schema validation with environment variables.
 
 ## Documentation
 
