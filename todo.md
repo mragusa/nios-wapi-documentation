@@ -99,6 +99,26 @@
 - [x] Document review-package proof points and intentional framework changes for Product and Engineering review.
 - [x] Keep `changelog.md` current.
 
+## OpenAPI And Swagger UI
+
+- [x] Select and document OpenAPI 3.1.0 as the target specification version.
+- [x] Add a deterministic OpenAPI generator instead of manually maintaining `openapi.json`.
+- [x] Generate `openapi.json` from legacy documentation and normalized object metadata.
+- [x] Model collection GET, create POST, reference GET, reference PUT, and reference DELETE operations only where documented.
+- [x] Model `POST /request` for request-object body workflows.
+- [x] Model documented function calls using `_function` query parameters and standard WAPI paths.
+- [x] Add `x-wapi-functions` metadata for function-specific inputs, outputs, restrictions, and examples.
+- [x] Generate reusable object, create, update, response, function input, function output, object reference, paging, and error schemas.
+- [x] Add reusable parameters for return fields, paging, schema options, inheritance options, return type, object reference, and `_function`.
+- [x] Add reusable responses for success, create, object-reference returns, errors, unauthorized, forbidden, not found, and server errors.
+- [x] Add local Swagger UI assets with no CDN dependency.
+- [x] Add a Swagger UI viewer page linked from the main navigation.
+- [x] Add file/server preview guidance for Swagger UI and `openapi.json`.
+- [x] Add OpenAPI validation tooling and custom invariant checks.
+- [x] Validate `openapi.json` syntax, OpenAPI version, `$ref` resolution, unique operation IDs, local-only assets, no credentials, and expected object/function coverage.
+- [x] Regenerate committed offline output in `new/dist/`.
+- [x] Update `new/README.md`, `architecture.md`, `plan.md`, `todo.md`, and `changelog.md`.
+
 ## Git Review
 
 - [x] Confirm `current/10.113.21.71/wapidoc/` is unchanged.

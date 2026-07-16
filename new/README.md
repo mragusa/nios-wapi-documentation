@@ -37,6 +37,26 @@ npm run validate
 
 Validation checks generated internal links, basic HTML structure, accessibility smoke rules, and credential hygiene for the new documentation tree.
 
+## OpenAPI And Swagger UI
+
+The build generates `src/openapi.json` and copies it to `dist/openapi.json`. The interactive Swagger UI viewer is available at `dist/openapi/index.html` and uses local assets copied into `dist/assets/swagger-ui/`.
+
+```bash
+npm run generate
+npm run check:openapi
+npm run build
+```
+
+Function calls preserve the documented WAPI `_function` query-parameter model. Function-specific details are included in the `x-wapi-functions` vendor extension instead of virtual paths that are not real API endpoints.
+
+Swagger UI can be opened in the generated bundle, but browsers may block loading `openapi.json` from `file://`. For the most reliable offline preview, serve the portable directory locally:
+
+```bash
+python3 -m http.server 8000 --directory new
+```
+
+Open `http://localhost:8000/dist/openapi/`.
+
 ## Review Package
 
 Use this package to present the modern framework to Product and Engineering.

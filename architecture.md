@@ -34,17 +34,21 @@ new/
   scripts/
     audit-current-docs.mjs
     generate-content.mjs
+    generate-openapi.mjs
     validate-links.mjs
     check-core-parity.mjs
     check-additional-parity.mjs
     check-struct-parity.mjs
     check-object-parity.mjs
     check-example-patterns.mjs
+    check-openapi.mjs
     scan-secrets.mjs
     live-validate-schema.mjs
   dist/
     index.html
+    openapi.json
     assets/
+      swagger-ui/
     pagefind/
   index.html
 ```
@@ -58,7 +62,8 @@ new/
 5. Static assets are copied into `new/dist/assets/`.
 6. An Eleventy transform rewrites local root-relative links and assets to page-relative paths for portable offline use.
 7. Pagefind indexes `new/dist/` for offline search when served through HTTP.
-8. Validation scripts scan generated HTML, internal links, assets, same-page anchors, offline portability, content parity, example safety, and secrets.
+8. `generate-openapi.mjs` writes a deterministic OpenAPI 3.1 specification to `new/src/openapi.json`; Eleventy copies it to `new/dist/openapi.json` for the Swagger UI viewer.
+9. Validation scripts scan generated HTML, internal links, assets, same-page anchors, offline portability, content parity, OpenAPI validity, example safety, and secrets.
 
 ## Templates And Reusable Components
 
@@ -87,6 +92,7 @@ new/
 - `check-struct-parity.mjs`: Verifies generated struct/member headings and legacy anchors.
 - `check-object-parity.mjs`: Compares all generated object pages with legacy object pages for required fields, field anchors, field examples, legacy aliases, duplicate IDs, metadata text, endpoint restrictions, relative H2 order, function sections, function inputs/outputs, and function TOC targetability.
 - `check-example-patterns.mjs`: Rejects legacy credentials, unsafe `curl -k1` usage, hard-coded lab hosts, collection-targeted PUT/DELETE examples, object pages missing cURL, Python, Bash, or PowerShell examples, and workflow pages missing step headings or required language tabs.
+- `check-openapi.mjs`: Verifies `openapi.json` structure, OpenAPI 3.1 usage, resolved local references, unique operation IDs, expected WAPI object/function coverage, generated Swagger UI assets, and credential hygiene.
 - `main.js`: Navigation, mobile sidebar, TOC behavior, including heading IDs and legacy enclosing-section IDs, and progressive enhancement.
 - `base.njk`: Global navigation mirrors the legacy high-level TOC and uses native collapsible sections, including a generated list of all 282 WAPI object pages.
 
@@ -101,7 +107,18 @@ new/
 - Example validation requires every generated object page to include at least one object-level code-tab group covering cURL, Python, Bash, and PowerShell, including non-CRUD and function-only objects, plus a visible `Examples` heading, at least one visible operation example heading, and an on-page TOC container.
 - Workflow validation requires each generated workflow page to include step headings and cURL, Python, Bash, and PowerShell tabs; request-body workflows must use POST `/request`, and extensible-attribute workflows must include search, `extattrs+`, and `extattrs-` examples.
 - `generate-content.mjs` preserves legacy object/module aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, function/action anchors, and full WAPI definition aliases while ordering generated object pages around the legacy object-page TOC flow.
+- `generate-openapi.mjs` models the documented WAPI API with OpenAPI 3.1, including 282 object tags, concrete object collection paths, generic opaque object-reference operations, request-object workflows, reusable schemas and parameters, and `x-wapi-functions` metadata for the 183 documented function calls.
 - The sanitizer only replaces credential contexts and test passwords; it must not replace product/company names in technical prose or anchors.
+
+## OpenAPI And Swagger UI
+
+- `new/src/openapi.json` is generated; do not hand-edit it. Run `npm run generate` or `npm run build` to refresh it.
+- OpenAPI 3.1.0 is used because Swagger UI and Redocly CLI support it and it aligns with JSON Schema semantics without forcing a 3.0 compatibility layer.
+- The spec uses concrete object paths such as `/network` and `/record:a` for collection operations. Opaque object references are represented by `/{object_reference}` with `allowReserved: true`; browsers and Swagger UI may still require percent-encoded slashes and reserved characters.
+- Function calls preserve real WAPI semantics through `_function` query parameters on `POST /{object}` and the generic object-reference POST operation. Function-specific metadata is exposed through `x-wapi-functions` instead of fake documentation-only paths.
+- The Swagger UI viewer lives at `/openapi/`, loads `/openapi.json`, and uses local assets copied from `swagger-ui-dist` into `new/dist/assets/swagger-ui/`.
+- Try It Out is available with user-supplied server variables and authorization. No credentials are stored in the generated bundle, and browser trust of the appliance TLS certificate is still required.
+- Direct `file://` mode may be blocked by browser restrictions when Swagger UI loads `openapi.json`; use `python3 -m http.server 8000 --directory new` for portable preview.
 
 ## Search Implementation
 
@@ -137,6 +154,7 @@ npm run build
 npm run preview
 npm run preview:portable
 npm run validate
+npm run check:openapi
 ```
 
 `npm run preview` serves `new/dist/` as the web root. `npm run preview:portable` serves the whole `new/` directory, matching the copied-directory launch mode. The generated docs can also be opened directly with `file://.../new/index.html` or `file://.../new/dist/index.html`; search requires HTTP serving.

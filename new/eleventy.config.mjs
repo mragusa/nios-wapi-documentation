@@ -40,6 +40,10 @@ function rewritePortableLinks(content, pageOutputPath) {
 
 export default function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
+  eleventyConfig.addPassthroughCopy({ "src/openapi.json": "openapi.json" });
+  eleventyConfig.addPassthroughCopy({ "node_modules/swagger-ui-dist/swagger-ui.css": "assets/swagger-ui/swagger-ui.css" });
+  eleventyConfig.addPassthroughCopy({ "node_modules/swagger-ui-dist/swagger-ui-bundle.js": "assets/swagger-ui/swagger-ui-bundle.js" });
+  eleventyConfig.addPassthroughCopy({ "node_modules/swagger-ui-dist/swagger-ui-standalone-preset.js": "assets/swagger-ui/swagger-ui-standalone-preset.js" });
 
   eleventyConfig.addTransform("portable-offline-links", function(content) {
     return rewritePortableLinks(content, this.page.outputPath);

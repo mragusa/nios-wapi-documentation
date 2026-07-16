@@ -9,6 +9,11 @@
     <link rel="stylesheet" href="/assets/css/tokens.css">
     <link rel="stylesheet" href="/assets/css/theme.css">
     <link rel="stylesheet" href="/assets/css/docs.css">
+    {%- if extraCss %}
+      {%- for href in extraCss %}
+    <link rel="stylesheet" href="{{ href }}">
+      {%- endfor %}
+    {%- endif %}
     <script>
       (function () {
         document.documentElement.classList.add('js');
@@ -60,6 +65,7 @@
             <a href="/getting-started/methods/#delete">DELETE</a>
             <a href="/getting-started/methods/#function-calls">Function Calls</a>
           </details>
+          <a class="nav-top-link{% if page.url == '/openapi/' %} active{% endif %}" href="/openapi/"{% if page.url == '/openapi/' %} aria-current="page"{% endif %}>OpenAPI Explorer</a>
           <details class="nav-section nav-objects"{% if page.url | startsWith('/reference/objects/') %} open{% endif %}>
             <summary>Objects</summary>
             <a href="/reference/objects/"{% if page.url == '/reference/objects/' %} class="active" aria-current="page"{% endif %}>Object Index</a>
@@ -116,5 +122,10 @@
     <script src="/assets/js/copy-code.js" defer></script>
     <script src="/assets/js/search.js" defer></script>
     <script src="/assets/js/main.js" defer></script>
+    {%- if extraScripts %}
+      {%- for src in extraScripts %}
+    <script src="{{ src }}" defer></script>
+      {%- endfor %}
+    {%- endif %}
   </body>
 </html>

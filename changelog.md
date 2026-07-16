@@ -46,3 +46,6 @@
 - Added a legacy-style collapsible global sidebar with Introduction, Methods, Objects, Structs, Additional Information and Examples, Workflows, and all 282 generated object links.
 - Added validation for legacy object-page H2 relative order and the generated 282-object sidebar navigation.
 - Ran live read-only schema validation against WAPI 2.13.7 with credentials supplied only through environment variables.
+- Added deterministic OpenAPI 3.1 generation for the documented WAPI, including object operations, request-object workflows, reusable schemas, object-reference operations, and `x-wapi-functions` metadata for 183 documented function calls.
+- Added a local Swagger UI OpenAPI Explorer backed by committed `openapi.json` and local Swagger UI assets with no CDN dependency.
+- Added OpenAPI validation with Redocly CLI plus custom checks for references, operation IDs, expected coverage, generated viewer assets, and credential hygiene.

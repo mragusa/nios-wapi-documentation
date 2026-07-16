@@ -116,8 +116,22 @@
 - Run object parity checks that compare generated object pages against all legacy object pages for field anchors, field examples, legacy aliases, duplicate IDs, and operation semantics.
 - Verify code copy buttons, language tabs, search, theme toggle, and responsive layout.
 - Run a secret scan over source and generated output.
+- Validate generated `openapi.json` with OpenAPI tooling and repository-specific checks for resolved references, unique operation IDs, expected object/function coverage, local Swagger UI assets, and credential hygiene.
 - Confirm `git diff -- current/10.113.21.71/wapidoc` is empty.
 - Review final `git status --short --untracked-files=all`.
+
+## OpenAPI And Swagger UI Strategy
+
+- Generate a standards-compliant `openapi.json` from the immutable legacy WAPI documentation and normalized generated metadata instead of hand-maintaining a large specification.
+- Use OpenAPI 3.1.0 because no existing dependency requires OpenAPI 3.0, Swagger UI supports 3.1, and 3.1 aligns with JSON Schema semantics.
+- Treat `current/10.113.21.71/wapidoc/` as the authoritative source. Use generated Markdown and `new/src/data/objects.json` as normalized supporting metadata only.
+- Model real WAPI endpoint semantics: collection GET, create POST, object-reference GET/PUT/DELETE, request-object POST, and function calls only where the documentation supports them.
+- Model documented function calls with the standard WAPI form, using `POST /{object}?_function={function_name}` and `POST /{object_reference}?_function={function_name}` where the source documentation supports reference-targeted functions.
+- Do not create virtual function paths that are not real WAPI endpoints. Use `_function` query parameters, reusable function schemas, and `x-wapi-functions` vendor metadata for function-specific descriptions, inputs, outputs, restrictions, and examples.
+- Model object references as opaque path values with a reusable `object_reference` path parameter and document Swagger UI/browser limitations around encoded slashes and reserved characters.
+- Represent HTTP Basic authentication and certificate-based authentication without embedding credentials or configuring Swagger UI with stored secrets.
+- Add a local Swagger UI viewer that loads committed local assets and `openapi.json` without CDN dependencies. Try It Out requires the user to supply the API host and credentials and to trust the appliance TLS certificate in the browser.
+- The generated OpenAPI coverage includes 282 object tags, 274 collection GET paths, 166 object/request POST paths, generic object-reference GET/PUT/DELETE operations annotated with supported object lists, 183 function calls across 54 objects, and reusable error, paging, object-reference, object, create, update, function input, and function output schemas.
 
 ## Content-Parity Status
 
@@ -132,8 +146,9 @@
 - Generated object pages now preserve meaningful legacy body anchors, including module/object aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, function/action anchors, target aliases, and full WAPI definition aliases.
 - Generated object pages now follow the legacy object-page TOC flow and place modern endpoints, security, examples, and usage guidance around that flow rather than before all legacy material.
 - The global sidebar now mimics the legacy top-level TOC and includes a collapsible generated list of all 282 WAPI objects.
+- The OpenAPI Explorer now provides a local Swagger UI viewer backed by generated `openapi.json` and local `swagger-ui-dist` assets.
 - The sanitizer was corrected to avoid replacing the product/company name `Infoblox` with password placeholders while still removing credential contexts such as `admin:infoblox`, `admin:testpw`, and legacy password prose.
-- Latest completed checks: `npm run build`, `npm run validate`, `npm audit --audit-level high`, `git diff --check`, `git diff --name-only -- current/10.113.21.71/wapidoc`, and live read-only schema validation all passed.
+- Latest completed checks: `npm run build`, `npm run validate`, `npm run check:openapi`, `npm audit --audit-level high`, `git diff --check`, `git diff --name-only -- current/10.113.21.71/wapidoc`, and live read-only schema validation all passed.
 - No separate `parity-report.md` is maintained; this section and `todo.md` are the source of truth for parity status.
 
 ## Risks, Assumptions, And Questions

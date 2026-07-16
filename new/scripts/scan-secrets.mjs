@@ -28,6 +28,7 @@ function walk(filePath, files = []) {
 for (const target of targets) {
   for (const file of walk(target)) {
     if (path.basename(file) === "scan-secrets.mjs") continue;
+    if (path.relative(root, file).startsWith("dist/assets/swagger-ui/")) continue;
     if (/\.(png|jpg|jpeg|gif|ico|svg|woff2?)$/i.test(file)) continue;
     const text = fs.readFileSync(file, "utf8");
     patterns.forEach((pattern) => {
