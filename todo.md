@@ -119,6 +119,18 @@
 - [x] Regenerate committed offline output in `new/dist/`.
 - [x] Update `new/README.md`, `architecture.md`, `plan.md`, `todo.md`, and `changelog.md`.
 
+## UI/UX Review And Theme Consistency
+
+- [x] Review the main documentation layout, sidebar navigation, page-level TOC, theme variables, responsive behavior, and OpenAPI Explorer integration.
+- [x] Identify template structure as the source of the Methods/Objects versus OpenAPI Explorer/Structs navigation mismatch.
+- [x] Convert OpenAPI Explorer and Structs to the same native collapsible navigation pattern used by Methods and Objects.
+- [x] Normalize primary sidebar section headings, disclosure markers, indentation, hover states, active-page indicators, focus states, borders, and label wrapping.
+- [x] Add shared light/dark tokens for input surfaces, placeholders, disabled controls, focus rings, and status colors.
+- [x] Improve scoped Swagger UI overrides for endpoint panels, method badges, inputs, selects, textareas, buttons, tabs, request and response sections, code blocks, authorization dialogs, validation errors, and disabled states.
+- [x] Preserve offline behavior by using only local Swagger UI assets and local CSS overrides.
+- [x] Extend HTML smoke checks to enforce collapsible Methods, OpenAPI Explorer, Objects, and Structs navigation.
+- [x] Update `architecture.md`, `plan.md`, `todo.md`, and `changelog.md` with UI, theme, accessibility, and responsive changes.
+
 ## Git Review
 
 - [x] Confirm `current/10.113.21.71/wapidoc/` is unchanged.

@@ -56,7 +56,7 @@
             <a href="/getting-started/errors/">Error Handling</a>
             <a href="/getting-started/object-references/">Object Reference</a>
           </details>
-          <details class="nav-section"{% if page.url | startsWith('/getting-started/methods/') %} open{% endif %}>
+          <details class="nav-section nav-primary"{% if page.url | startsWith('/getting-started/methods/') %} open{% endif %}>
             <summary>Methods</summary>
             <a href="/getting-started/methods/">Methods Overview</a>
             <a href="/getting-started/methods/#get">GET</a>
@@ -65,8 +65,11 @@
             <a href="/getting-started/methods/#delete">DELETE</a>
             <a href="/getting-started/methods/#function-calls">Function Calls</a>
           </details>
-          <a class="nav-top-link{% if page.url == '/openapi/' %} active{% endif %}" href="/openapi/"{% if page.url == '/openapi/' %} aria-current="page"{% endif %}>OpenAPI Explorer</a>
-          <details class="nav-section nav-objects"{% if page.url | startsWith('/reference/objects/') %} open{% endif %}>
+          <details class="nav-section nav-primary"{% if page.url == '/openapi/' %} open{% endif %}>
+            <summary>OpenAPI Explorer</summary>
+            <a href="/openapi/"{% if page.url == '/openapi/' %} class="active" aria-current="page"{% endif %}>Interactive Explorer</a>
+          </details>
+          <details class="nav-section nav-primary nav-objects"{% if page.url | startsWith('/reference/objects/') %} open{% endif %}>
             <summary>Objects</summary>
             <a href="/reference/objects/"{% if page.url == '/reference/objects/' %} class="active" aria-current="page"{% endif %}>Object Index</a>
             <div class="object-nav-list" aria-label="WAPI objects">
@@ -76,8 +79,11 @@
               {%- endfor %}
             </div>
           </details>
-          <a class="nav-top-link" href="/reference/structs/">Structs</a>
-          <details class="nav-section"{% if page.url | startsWith('/reference/') and not (page.url | startsWith('/reference/objects/')) %} open{% endif %}>
+          <details class="nav-section nav-primary"{% if page.url == '/reference/structs/' %} open{% endif %}>
+            <summary>Structs</summary>
+            <a href="/reference/structs/"{% if page.url == '/reference/structs/' %} class="active" aria-current="page"{% endif %}>Structures</a>
+          </details>
+          <details class="nav-section"{% if page.url | startsWith('/reference/') and not (page.url | startsWith('/reference/objects/')) and page.url != '/reference/structs/' %} open{% endif %}>
             <summary>Additional Information and Examples</summary>
             <a href="/reference/legacy-curl-samples/">Examples accessing WAPI using Curl</a>
             <a href="/reference/request-body-samples/">Examples using object body requests</a>

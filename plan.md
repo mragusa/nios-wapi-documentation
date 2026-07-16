@@ -133,6 +133,15 @@
 - Add a local Swagger UI viewer that loads committed local assets and `openapi.json` without CDN dependencies. Try It Out requires the user to supply the API host and credentials and to trust the appliance TLS certificate in the browser.
 - The generated OpenAPI coverage includes 282 object tags, 274 collection GET paths, 166 object/request POST paths, generic object-reference GET/PUT/DELETE operations annotated with supported object lists, 183 function calls across 54 objects, and reusable error, paging, object-reference, object, create, update, function input, and function output schemas.
 
+## UI And Theme Review Status
+
+- Reviewed the current documentation layout, sidebar navigation, page-level TOC behavior, theme variables, responsive rules, and OpenAPI Explorer integration.
+- Identified the primary navigation inconsistency as a template-structure issue: Methods and Objects used native collapsible sections while OpenAPI Explorer and Structs were standalone links.
+- Standardized Methods, OpenAPI Explorer, Objects, and Structs on the same native collapsible sidebar pattern with shared heading weight, disclosure marker, indentation, active-page indicator, hover state, focus state, borders, and mobile wrapping.
+- Added shared light/dark tokens for input surfaces, placeholders, disabled controls, focus rings, and success/warning/error status colors.
+- Reworked scoped Swagger UI overrides so the OpenAPI Explorer inherits the documentation theme for panels, endpoint summaries, HTTP method badges, form controls, request bodies, response panels, code blocks, modals, tabs, disabled states, and validation errors.
+- Preserved offline compatibility by styling local `swagger-ui-dist` assets without adding CDNs, remote fonts, remote icons, or inline runtime dependencies.
+
 ## Content-Parity Status
 
 - Automated parity coverage is now part of `new/package.json` `npm run validate` and compares generated output against `current/10.113.21.71/wapidoc/`.
@@ -147,8 +156,9 @@
 - Generated object pages now follow the legacy object-page TOC flow and place modern endpoints, security, examples, and usage guidance around that flow rather than before all legacy material.
 - The global sidebar now mimics the legacy top-level TOC and includes a collapsible generated list of all 282 WAPI objects.
 - The OpenAPI Explorer now provides a local Swagger UI viewer backed by generated `openapi.json` and local `swagger-ui-dist` assets.
+- The primary sidebar sections for Methods, OpenAPI Explorer, Objects, and Structs now share the same collapsible navigation component and validation coverage.
 - The sanitizer was corrected to avoid replacing the product/company name `Infoblox` with password placeholders while still removing credential contexts such as `admin:infoblox`, `admin:testpw`, and legacy password prose.
-- Latest completed checks: `npm run build`, `npm run validate`, `npm run check:openapi`, `npm audit --audit-level high`, `git diff --check`, `git diff --name-only -- current/10.113.21.71/wapidoc`, and live read-only schema validation all passed.
+- Latest completed checks: `npm run build`, `npm run validate`, `npm run check:openapi`, `npm audit --audit-level high`, `git diff --check`, `git diff --name-only -- current/10.113.21.71/wapidoc`, OpenAPI static-server smoke testing, and live read-only schema validation all passed.
 - No separate `parity-report.md` is maintained; this section and `todo.md` are the source of truth for parity status.
 
 ## Risks, Assumptions, And Questions

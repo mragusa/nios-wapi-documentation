@@ -81,7 +81,8 @@ new/
 
 - `tokens.css`: Color, spacing, typography, border, shadow, and code-block tokens.
 - `theme.css`: Light/dark theme rules, system preference defaults, and manual override behavior.
-- `docs.css`: Layout, navigation, cards, tables, tabs, buttons, code blocks, and responsive rules.
+- `docs.css`: Layout, navigation, cards, tables, tabs, buttons, form controls, code blocks, focus states, and responsive rules.
+- `swagger.css`: Scoped Swagger UI overrides that map third-party explorer controls, panels, code blocks, dialogs, errors, and HTTP method badges to the documentation theme tokens.
 - `theme.js`: Manual theme toggle and persistence.
 - `tabs.js`: Keyboard-accessible language tabs and language preference persistence.
 - `copy-code.js`: Copy buttons for code blocks.
@@ -94,7 +95,7 @@ new/
 - `check-example-patterns.mjs`: Rejects legacy credentials, unsafe `curl -k1` usage, hard-coded lab hosts, collection-targeted PUT/DELETE examples, object pages missing cURL, Python, Bash, or PowerShell examples, and workflow pages missing step headings or required language tabs.
 - `check-openapi.mjs`: Verifies `openapi.json` structure, OpenAPI 3.1 usage, resolved local references, unique operation IDs, expected WAPI object/function coverage, generated Swagger UI assets, and credential hygiene.
 - `main.js`: Navigation, mobile sidebar, TOC behavior, including heading IDs and legacy enclosing-section IDs, and progressive enhancement.
-- `base.njk`: Global navigation mirrors the legacy high-level TOC and uses native collapsible sections, including a generated list of all 282 WAPI object pages.
+- `base.njk`: Global navigation mirrors the legacy high-level TOC and uses native collapsible sections, including Methods, OpenAPI Explorer, Objects, Structs, and a generated list of all 282 WAPI object pages.
 
 ## Parity Validation Coverage
 
@@ -103,7 +104,7 @@ new/
 - Supplemental parity validates 5 generated pages derived from legacy `additional/` HTML.
 - Struct parity validates 1903 struct/member headings and anchors.
 - Object parity validates all 282 object pages and expects meaningful legacy body anchors and relative H2 order to remain available in generated output, including 183 function sections across 54 function-bearing object pages.
-- HTML smoke validation checks that the generated sidebar includes the collapsible Objects navigation and all 282 object links.
+- HTML smoke validation checks that the generated sidebar includes collapsible Methods, OpenAPI Explorer, Objects, and Structs navigation plus all 282 object links.
 - Example validation requires every generated object page to include at least one object-level code-tab group covering cURL, Python, Bash, and PowerShell, including non-CRUD and function-only objects, plus a visible `Examples` heading, at least one visible operation example heading, and an on-page TOC container.
 - Workflow validation requires each generated workflow page to include step headings and cURL, Python, Bash, and PowerShell tabs; request-body workflows must use POST `/request`, and extensible-attribute workflows must include search, `extattrs+`, and `extattrs-` examples.
 - `generate-content.mjs` preserves legacy object/module aliases, object-reference aliases, search-only/delete section aliases, short field-section anchors, target aliases, function/action anchors, and full WAPI definition aliases while ordering generated object pages around the legacy object-page TOC flow.
@@ -117,6 +118,7 @@ new/
 - The spec uses concrete object paths such as `/network` and `/record:a` for collection operations. Opaque object references are represented by `/{object_reference}` with `allowReserved: true`; browsers and Swagger UI may still require percent-encoded slashes and reserved characters.
 - Function calls preserve real WAPI semantics through `_function` query parameters on `POST /{object}` and the generic object-reference POST operation. Function-specific metadata is exposed through `x-wapi-functions` instead of fake documentation-only paths.
 - The Swagger UI viewer lives at `/openapi/`, loads `/openapi.json`, and uses local assets copied from `swagger-ui-dist` into `new/dist/assets/swagger-ui/`.
+- Swagger UI is a third-party component, so `new/src/assets/css/swagger.css` intentionally overrides stable Swagger UI classes under `#swagger-ui` only. These overrides keep inputs, selects, textareas, buttons, endpoint rows, response panels, code blocks, authorization dialogs, validation errors, and disabled states readable in light and dark modes without changing vendored assets.
 - Try It Out is available with user-supplied server variables and authorization. No credentials are stored in the generated bundle, and browser trust of the appliance TLS certificate is still required.
 - Direct `file://` mode may be blocked by browser restrictions when Swagger UI loads `openapi.json`; use `python3 -m http.server 8000 --directory new` for portable preview.
 
@@ -134,6 +136,7 @@ new/
 - Default theme follows `prefers-color-scheme`.
 - Manual toggle writes `light`, `dark`, or `system` to `localStorage`.
 - CSS variables define all colors and are switched by `data-theme` on the document root.
+- Shared tokens include input backgrounds, placeholder colors, focus ring color, and success/warning/error status colors so documentation UI and OpenAPI Explorer controls use the same light/dark theme contract.
 - Theme script runs early to avoid flashing the wrong theme where practical.
 
 ## Code-Example Tab Structure

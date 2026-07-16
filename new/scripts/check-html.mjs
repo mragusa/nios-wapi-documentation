@@ -33,7 +33,11 @@ const home = path.join(dist, "index.html");
 if (fs.existsSync(home)) {
   const html = fs.readFileSync(home, "utf8");
   const objectLinks = [...html.matchAll(/href="\.\/reference\/objects\/[^"#?]+\/index\.html"/g)].length;
-  if (!/<summary>Objects<\/summary>/.test(html)) failures.push(`${home}: missing collapsible Objects navigation`);
+  for (const section of ["Methods", "OpenAPI Explorer", "Objects", "Structs"]) {
+    if (!new RegExp(`<details class="[^"]*nav-section[^"]*"[^>]*>\\s*<summary>${section}<\\/summary>`).test(html)) {
+      failures.push(`${home}: missing collapsible ${section} navigation`);
+    }
+  }
   if (objectLinks < objects.length) failures.push(`${home}: expected ${objects.length} object navigation links, found ${objectLinks}`);
 }
 

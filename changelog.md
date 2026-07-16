@@ -49,3 +49,6 @@
 - Added deterministic OpenAPI 3.1 generation for the documented WAPI, including object operations, request-object workflows, reusable schemas, object-reference operations, and `x-wapi-functions` metadata for 183 documented function calls.
 - Added a local Swagger UI OpenAPI Explorer backed by committed `openapi.json` and local Swagger UI assets with no CDN dependency.
 - Added OpenAPI validation with Redocly CLI plus custom checks for references, operation IDs, expected coverage, generated viewer assets, and credential hygiene.
+- Standardized the primary sidebar navigation so Methods, OpenAPI Explorer, Objects, and Structs all use the same native collapsible section treatment, active indicators, focus states, and responsive wrapping.
+- Added shared theme tokens for form controls, placeholders, focus rings, and status colors used by documentation pages and the OpenAPI Explorer.
+- Improved scoped Swagger UI styling for light and dark modes, including endpoint panels, method badges, inputs, selects, textareas, buttons, tabs, request and response code blocks, authorization dialogs, disabled controls, and validation errors.
